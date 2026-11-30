@@ -107,7 +107,10 @@ void main() {
   ) async {
     await open(tester);
     expect(find.byKey(const Key('itinerary-day-1')), findsOneWidget);
-    expect(find.text('Gion'), findsOneWidget);
+    // The zone is only a label; items are numbered in the one true order.
+    expect(find.textContaining('Gion'), findsWidgets);
+    expect(find.byKey(const Key('itinerary-zone-Gion-i2')), findsNothing);
+    expect(find.byKey(const Key('itinerary-number-i1')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-overlap-i6')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-actual-i8')), findsOneWidget);
     // Linked reservation: name and status from its section.
@@ -207,6 +210,27 @@ void main() {
     await open(tester, start: zero, end: zero);
     expect(find.byKey(const Key('itinerary-dates-empty')), findsOneWidget);
     expect(find.textContaining('non ha ancora le date'), findsOneWidget);
+  });
+
+  testWidgets('quick reorder: arrows on items without time', (tester) async {
+    final store = await open(
+      tester,
+      items: [
+        entry('x', 0, 'X').copyWith(order: 0),
+        entry('y', 0, 'Y').copyWith(order: 1),
+        entry('t', 0, 'T', time: '09:00'),
+      ],
+    );
+    expect(find.byKey(const Key('itinerary-up-t')), findsNothing);
+    // The last one cannot go further down.
+    expect(
+      tester
+          .widget<IconButton>(find.byKey(const Key('itinerary-down-y')))
+          .onPressed,
+      isNull,
+    );
+    await tapKey(tester, 'itinerary-down-x');
+    expect(store.updated.map((i) => '${i.id}:${i.order}'), ['y:0', 'x:1']);
   });
 
   testWidgets('filters and the map view with its panel', (tester) async {

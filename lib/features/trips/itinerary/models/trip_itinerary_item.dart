@@ -14,6 +14,18 @@ enum TripItineraryKind { ref, free, freeDay }
 /// Part of a transport: one item each, linked to the same transport.
 enum TripItineraryPart { departure, stop, arrival }
 
+/// One name per neighbourhood: "Taito City", "Taito-ku" and "Taito" are
+/// the same zone (Google adds "City", "Ward" or "-ku").
+String? tripItineraryZoneName(String? zone) {
+  var z = zone?.trim();
+  if (z == null || z.isEmpty) return null;
+  z = z.replaceFirst(
+    RegExp(r'([ -](city|ward|ku|shi)|[区市])$', caseSensitive: false),
+    '',
+  );
+  return z.trim().isEmpty ? zone!.trim() : z.trim();
+}
+
 /// A position on the map with its zone (area or city).
 class TripItineraryPlace {
   const TripItineraryPlace({
@@ -109,7 +121,8 @@ class TripItineraryItem implements TripSectionItem {
   @override
   String get displayName => title;
 
-  String? get zone => place?.zone;
+  /// The zone label, one name per neighbourhood.
+  String? get zone => tripItineraryZoneName(place?.zone);
 
   /// Who added the item (person filter).
   String get personUid => createdByUid;

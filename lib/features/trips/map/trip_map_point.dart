@@ -22,10 +22,11 @@ class TripMapPoint {
     this.status,
     this.personUid,
     this.freeDay = false,
+    this.number,
   });
 
   /// Point of an itinerary item (null when the item has no position).
-  static TripMapPoint? ofItem(TripItineraryItem i) =>
+  static TripMapPoint? ofItem(TripItineraryItem i, {int? number}) =>
       (i.place?.hasPosition ?? false)
       ? TripMapPoint(
           id: i.id,
@@ -37,6 +38,7 @@ class TripMapPoint {
           time: i.time,
           status: i.status,
           personUid: i.personUid,
+          number: number,
         )
       : null;
 
@@ -55,6 +57,9 @@ class TripMapPoint {
   /// Who added the element (person filter).
   final String? personUid;
   final bool freeDay;
+
+  /// Place in the itinerary order of its day (1, 2, 3...), on the pin.
+  final int? number;
 
   /// Section icon (a free item: the note icon).
   IconData get icon => section?.icon ?? Icons.edit_note_rounded;

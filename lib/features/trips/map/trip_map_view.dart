@@ -18,17 +18,29 @@ int _minutes(String? t) => t == null || t.length < 5
     ? 24 * 60
     : int.parse(t.substring(0, 2)) * 60 + int.parse(t.substring(3, 5));
 
-/// One route per day: the points of that day by time (two or more).
+/// One route per day (two or more points). Itinerary pins (numbered) keep
+/// the itinerary order; the others go by time, ties in the given order.
 List<List<TripMapPoint>> tripMapRoutes(List<TripMapPoint> points) {
-  final byDay = <DateTime, List<TripMapPoint>>{};
-  for (final p in points) {
+  final byDay = <DateTime, List<(int, TripMapPoint)>>{};
+  for (final (k, p) in points.indexed) {
     if (p.day == null) continue;
-    byDay.putIfAbsent(TripItineraryLogic.dateOnly(p.day!), () => []).add(p);
+    byDay.putIfAbsent(TripItineraryLogic.dateOnly(p.day!), () => []).add((
+      k,
+      p,
+    ));
   }
+  int key((int, TripMapPoint) e) => e.$2.number ?? _minutes(e.$2.time);
   return [
     for (final d in byDay.keys.toList()..sort())
       if (byDay[d]!.length > 1)
-        byDay[d]!..sort((a, b) => _minutes(a.time).compareTo(_minutes(b.time))),
+        [
+          for (final e
+              in byDay[d]!..sort((a, b) {
+                final c = key(a).compareTo(key(b));
+                return c != 0 ? c : a.$1.compareTo(b.$1);
+              }))
+            e.$2,
+        ],
   ];
 }
 

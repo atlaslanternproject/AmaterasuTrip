@@ -1,5 +1,5 @@
-// Test dei calcoli e dei dati dell'Itinerario: gruppi per zona,
-// sovrapposizioni (con ora di fine), giorni vuoti, distanza in linea
+// Test dei calcoli e dei dati dell'Itinerario: ordine unico, nome
+// della zona, sovrapposizioni (con ora di fine), giorni vuoti, distanza in linea
 // d'aria, pin raggruppati, codec da e verso Firestore, dati aggiornati
 // degli elementi collegati e riordino delle sole voci senza ora.
 
@@ -15,11 +15,14 @@ import '../sections/support/fake_section_store.dart';
 import 'support/itinerary_fixtures.dart';
 
 void main() {
-  test('zones by the time of their first item, no zone included', () {
-    final zones = TripItineraryLogic.zones(
-      TripItineraryLogic.ofDay(itineraryItems, itineraryDay(0)),
-    );
-    expect([for (final (z, _) in zones) z], [null, 'Gion']);
+  test('one order: time, then by hand; one name per neighbourhood', () {
+    final day = TripItineraryLogic.ofDay(itineraryItems, itineraryDay(0));
+    expect(day.map((i) => i.id), ['i1', 'i2', 'i3', 'i4']);
+    for (final z in ['Taito City', 'Taito-ku', 'Taito', ' Taito ward ']) {
+      expect(tripItineraryZoneName(z), 'Taito', reason: z);
+    }
+    expect(tripItineraryZoneName('  '), isNull);
+    expect(tripItineraryZoneName('City'), 'City');
   });
 
   test('overlaps: one hour without an end, the end time when there is one', () {
