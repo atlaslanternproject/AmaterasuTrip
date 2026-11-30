@@ -3807,6 +3807,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapGoTo => 'Take me to the item';
 
   @override
+  String get mapFilterInItinerary => 'In the itinerary';
+
+  @override
+  String get mapFilterInItineraryDim => 'Dim those already added';
+
+  @override
   String get mapLegend => 'Legend';
 
   @override

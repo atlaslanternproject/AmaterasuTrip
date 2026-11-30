@@ -1377,6 +1377,8 @@
   "itineraryNoDatesAction": "Set the dates",
   "mapOpenSection": "Open the section",
   "mapGoTo": "Take me to the item",
+  "mapFilterInItinerary": "In the itinerary",
+  "mapFilterInItineraryDim": "Dim those already added",
   "mapLegend": "Legend",
   "mapLegendHint": "The kind comes from the section, the category and the name of the place.",
   "mapKindStay": "Stay",

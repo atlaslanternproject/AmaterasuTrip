@@ -7295,6 +7295,18 @@ abstract class AppLocalizations {
   /// **'Take me to the item'**
   String get mapGoTo;
 
+  /// No description provided for @mapFilterInItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'In the itinerary'**
+  String get mapFilterInItinerary;
+
+  /// No description provided for @mapFilterInItineraryDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim those already added'**
+  String get mapFilterInItineraryDim;
+
   /// No description provided for @mapLegend.
   ///
   /// In en, this message translates to:

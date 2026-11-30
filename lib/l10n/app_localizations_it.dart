@@ -3807,6 +3807,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapGoTo => 'Portami alla selezione';
 
   @override
+  String get mapFilterInItinerary => 'In itinerario';
+
+  @override
+  String get mapFilterInItineraryDim => 'Attenua quelli già inseriti';
+
+  @override
   String get mapLegend => 'Legenda';
 
   @override
