@@ -3807,6 +3807,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapGoTo => 'Take me to the item';
 
   @override
+  String get mapLegend => 'Legend';
+
+  @override
+  String get mapLegendHint => 'The kind comes from the section, the category and the name of the place.';
+
+  @override
+  String get mapKindStay => 'Stay';
+
+  @override
+  String get mapKindFlight => 'Flight';
+
+  @override
+  String get mapKindTrain => 'Train';
+
+  @override
+  String get mapKindBus => 'Bus';
+
+  @override
+  String get mapKindFerry => 'Ferry';
+
+  @override
+  String get mapKindCar => 'Car and transfer';
+
+  @override
+  String get mapKindTransport => 'Other transport';
+
+  @override
+  String get mapKindTicket => 'Ticket or entry';
+
+  @override
+  String get mapKindTour => 'Tour or excursion';
+
+  @override
+  String get mapKindRestaurant => 'Restaurant and food';
+
+  @override
+  String get mapKindTemple => 'Temple, shrine or church';
+
+  @override
+  String get mapKindMuseum => 'Museum or gallery';
+
+  @override
+  String get mapKindPark => 'Park, garden and nature';
+
+  @override
+  String get mapKindSight => 'Sight';
+
+  @override
+  String get mapKindShopping => 'Shopping';
+
+  @override
+  String get mapKindNightlife => 'Nightlife';
+
+  @override
+  String get mapKindCity => 'City or area';
+
+  @override
+  String get mapKindExperience => 'Experience or event';
+
+  @override
+  String get mapKindPlace => 'Place';
+
+  @override
+  String get mapKindFree => 'Free item';
+
+  @override
   String get mapOpenMaps => 'Open in Maps';
 
   @override

@@ -11,6 +11,7 @@ import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_log
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_canvas.dart';
+import 'trip_map_legend.dart';
 import 'trip_map_missing.dart';
 import 'trip_map_panel.dart';
 import 'trip_map_point.dart';
@@ -106,53 +107,66 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
           top: 8,
           left: 12,
           right: 64,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Material(
-              color: AmaterasuColors.surfaceCard,
-              borderRadius: BorderRadius.circular(12),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: missing.isEmpty
-                    ? null
-                    : () => showTripMapMissing(
-                        context,
-                        tripId: widget.tripId,
-                        missing: missing,
-                      ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          [
-                            l10n.mapPlaces(widget.points.length),
-                            if (missing.isNotEmpty)
-                              l10n.mapWithoutPosition(missing.length),
-                          ].join(' · '),
-                          key: const Key('map-count'),
-                          style: const TextStyle(
-                            color: AmaterasuColors.textPrimary,
-                            fontSize: 12,
+          child: Row(
+            children: [
+              Flexible(
+                child: Material(
+                  color: AmaterasuColors.surfaceCard,
+                  borderRadius: BorderRadius.circular(12),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: missing.isEmpty
+                        ? null
+                        : () => showTripMapMissing(
+                            context,
+                            tripId: widget.tripId,
+                            missing: missing,
                           ),
-                        ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
                       ),
-                      if (missing.isNotEmpty)
-                        const Icon(
-                          Icons.chevron_right_rounded,
-                          size: 16,
-                          color: AmaterasuColors.textMuted,
-                        ),
-                    ],
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              [
+                                l10n.mapPlaces(widget.points.length),
+                                if (missing.isNotEmpty)
+                                  l10n.mapWithoutPosition(missing.length),
+                              ].join(' · '),
+                              key: const Key('map-count'),
+                              style: const TextStyle(
+                                color: AmaterasuColors.textPrimary,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          if (missing.isNotEmpty)
+                            const Icon(
+                              Icons.chevron_right_rounded,
+                              size: 16,
+                              color: AmaterasuColors.textMuted,
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+              const SizedBox(width: 6),
+              IconButton.filledTonal(
+                key: const Key('map-legend'),
+                tooltip: l10n.mapLegend,
+                visualDensity: VisualDensity.compact,
+                onPressed: widget.points.isEmpty
+                    ? null
+                    : () => showTripMapLegend(context, widget.points),
+                icon: const Icon(Icons.info_outline_rounded, size: 18),
+              ),
+            ],
           ),
         ),
         if (selected != null)

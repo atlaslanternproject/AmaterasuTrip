@@ -99,6 +99,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             time: t.departureTime,
             status: t.status,
             person: t.createdByUid,
+            category: t.type.code,
           ),
           // One pin per stop (1.75.0), between departure and arrival.
           for (final (i, stop) in t.extras.stops.indexed)
@@ -112,6 +113,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
               time: stop.arrivalTime ?? stop.departureTime,
               status: t.status,
               person: t.createdByUid,
+              category: t.type.code,
             ),
           tripMapPointOf(
             'transport-${t.id}-to',
@@ -124,6 +126,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             time: t.arrivalTime,
             status: t.status,
             person: t.createdByUid,
+            category: t.type.code,
           ),
         ],
         TripItineraryRef(
@@ -177,6 +180,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             time: r.time,
             status: r.status,
             person: r.createdByUid,
+            category: r.category.code,
           ),
         ],
         TripItineraryRef(
@@ -233,6 +237,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             zone: p.area,
             day: p.plannedDay,
             person: p.createdByUid,
+            category: p.category.code,
           ),
         ],
         TripItineraryRef(
@@ -257,6 +262,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             zone: b.city,
             person: b.createdByUid,
             placeId: b.googlePlaceId,
+            category: b.type.name,
           ),
         ],
         TripItineraryRef(

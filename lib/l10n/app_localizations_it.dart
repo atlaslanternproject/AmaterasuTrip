@@ -3807,6 +3807,72 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapGoTo => 'Portami alla selezione';
 
   @override
+  String get mapLegend => 'Legenda';
+
+  @override
+  String get mapLegendHint => 'Il tipo viene dalla sezione, dalla categoria e dal nome del luogo.';
+
+  @override
+  String get mapKindStay => 'Alloggio';
+
+  @override
+  String get mapKindFlight => 'Volo';
+
+  @override
+  String get mapKindTrain => 'Treno';
+
+  @override
+  String get mapKindBus => 'Bus';
+
+  @override
+  String get mapKindFerry => 'Traghetto';
+
+  @override
+  String get mapKindCar => 'Auto e transfer';
+
+  @override
+  String get mapKindTransport => 'Altro trasporto';
+
+  @override
+  String get mapKindTicket => 'Biglietto o ingresso';
+
+  @override
+  String get mapKindTour => 'Tour o escursione';
+
+  @override
+  String get mapKindRestaurant => 'Ristorante e cibo';
+
+  @override
+  String get mapKindTemple => 'Tempio, santuario o chiesa';
+
+  @override
+  String get mapKindMuseum => 'Museo o galleria';
+
+  @override
+  String get mapKindPark => 'Parco, giardino e natura';
+
+  @override
+  String get mapKindSight => 'Da vedere';
+
+  @override
+  String get mapKindShopping => 'Shopping';
+
+  @override
+  String get mapKindNightlife => 'Vita notturna';
+
+  @override
+  String get mapKindCity => 'Città o zona';
+
+  @override
+  String get mapKindExperience => 'Esperienza o evento';
+
+  @override
+  String get mapKindPlace => 'Luogo';
+
+  @override
+  String get mapKindFree => 'Voce libera';
+
+  @override
   String get mapOpenMaps => 'Apri su Maps';
 
   @override

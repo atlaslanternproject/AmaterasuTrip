@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.82.0",
+      "date": "2026-11-30",
+      "it": ["Mappa e vista Mappa dell'Itinerario: ogni pin ha l'icona del tipo di luogo (alloggio, volo, treno, ristorante, tempio, museo, parco, shopping…), ricavata da sezione, categoria e nome. Il pulsante «Legenda» spiega le icone presenti."],
+      "en": ["Map and Itinerary map view: each pin has the icon of its kind of place (stay, flight, train, restaurant, temple, museum, park, shopping…), taken from section, category and name. The «Legend» button explains the icons on the map."]
+    },
+    {
       "version": "1.81.0",
       "date": "2026-11-30",
       "it": ["Mappa: il riquadro in basso è una card con la foto del luogo (si carica solo toccando «Mostra foto»). «Apri la sezione» mostra prima una finestra con le informazioni importanti; poi «Portami alla selezione» apre la sezione, scorre fino all'elemento e lo evidenzia (anche nella bucket list)."],
