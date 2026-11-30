@@ -121,6 +121,8 @@ class _State extends ConsumerState<TripItineraryScreen> {
     });
     final actions = TripItineraryActions(
       units: ref.watch(amaterasuAppearanceProvider).units,
+      // Quick reorder with the arrows, only without filters.
+      onReorder: f.count > 0 ? null : (l) => _run(() => repo.reorder(l)),
       canDelete: (i) => i.createdByUid == _uid || trip?.ownerUid == _uid,
       onEdit: (i) => _run(() async {
         final changed = await editTripItineraryItem(

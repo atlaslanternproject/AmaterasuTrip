@@ -23,10 +23,19 @@ class TripItineraryTile extends StatelessWidget {
     required this.item,
     required this.onEdit,
     required this.onDelete,
+    this.number,
+    this.onUp,
+    this.onDown,
   });
 
   final TripItineraryItem item;
   final VoidCallback onEdit;
+
+  /// Place in the order of the day (1, 2, 3...), also on the map pin.
+  final int? number;
+
+  /// Quick reorder of an item without time (null: no arrow).
+  final VoidCallback? onUp, onDown;
 
   /// Null when the user may not delete (only author or owner).
   final VoidCallback? onDelete;
@@ -77,7 +86,33 @@ class TripItineraryTile extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TripItineraryThumb(icon: tripItineraryIcon(i)),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              TripItineraryThumb(icon: tripItineraryIcon(i)),
+              if (number != null)
+                Positioned(
+                  left: -6,
+                  top: -6,
+                  child: Container(
+                    key: Key('itinerary-number-${i.id}'),
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    decoration: BoxDecoration(
+                      color: AmaterasuColors.accentBudget,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '$number',
+                      style: const TextStyle(
+                        color: AmaterasuColors.textPrimary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -117,6 +152,34 @@ class TripItineraryTile extends StatelessWidget {
               ],
             ),
           ),
+          if (onUp != null || onDown != null)
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (key, icon, tap, tip) in [
+                  (
+                    'up',
+                    Icons.keyboard_arrow_up_rounded,
+                    onUp,
+                    l10n.itineraryMoveUp,
+                  ),
+                  (
+                    'down',
+                    Icons.keyboard_arrow_down_rounded,
+                    onDown,
+                    l10n.itineraryMoveDown,
+                  ),
+                ])
+                  IconButton(
+                    key: Key('itinerary-$key-${i.id}'),
+                    tooltip: tip,
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(icon),
+                    color: AmaterasuColors.textSecondary,
+                    onPressed: tap,
+                  ),
+              ],
+            ),
           AmaterasuEditButton(
             key: Key('itinerary-edit-${i.id}'),
             onPressed: onEdit,

@@ -1,12 +1,13 @@
 // Contenuto di un giorno dell'Itinerario (linea del tempo e giorno per
-// giorno): avvisi di sovrapposizione, giornate libere in cima, poi gruppi
-// per zona apribili (AmaterasuFoldSection) in ordine di orario della prima
-// voce; tra due tappe distanza in linea d'aria e "Apri a piedi".
+// giorno) nell'unico ordine vero (ora, poi ordine a mano): avvisi di
+// sovrapposizione, giornate libere in cima, poi le voci numerate 1, 2, 3
+// (stessi numeri dei pin) con la zona come sola etichetta; tra una voce e
+// la successiva distanza in linea d'aria e "Apri a piedi"; frecce su/giù
+// per le voci senza ora (quando non ci sono filtri).
 
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
-import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
@@ -22,6 +23,7 @@ class TripItineraryActions {
     required this.units,
     required this.canDelete,
     this.launch,
+    this.onReorder,
   });
 
   final ValueChanged<TripItineraryItem> onEdit;
@@ -33,7 +35,19 @@ class TripItineraryActions {
   /// "km" or "mi" from Aspetto.
   final String units;
   final AmaterasuLaunch? launch;
+
+  /// The items without time of a day in their new order (null: filters
+  /// are on, no quick reorder).
+  final ValueChanged<List<TripItineraryItem>>? onReorder;
 }
+
+/// Items of a day in the one true order, without free days, numbered from 1
+/// (the same numbers on the cards and on the map pins).
+List<TripItineraryItem> tripItineraryNumbered(List<TripItineraryItem> day) =>
+    TripItineraryLogic.ofDay(
+      day,
+      day.first.day,
+    ).where((i) => i.kind != TripItineraryKind.freeDay).toList();
 
 class TripItineraryDayContent extends StatelessWidget {
   const TripItineraryDayContent({
@@ -53,45 +67,48 @@ class TripItineraryDayContent extends StatelessWidget {
     final freeDays = ordered
         .where((i) => i.kind == TripItineraryKind.freeDay)
         .toList();
-    final timedOrPlaced = ordered
-        .where((i) => i.kind != TripItineraryKind.freeDay)
-        .toList();
-    final positioned = timedOrPlaced
-        .where((i) => i.place?.hasPosition ?? false)
-        .toList();
-    TripItineraryItem? nextOf(TripItineraryItem i) {
-      final k = positioned.indexOf(i);
-      return k < 0 || k + 1 >= positioned.length ? null : positioned[k + 1];
+    final numbered = tripItineraryNumbered(items);
+    final untimed = numbered.where((i) => i.time == null).toList();
+    // The distance goes to the NEXT item with a position.
+    TripItineraryItem? nextOf(TripItineraryItem i) => numbered
+        .skip(numbered.indexOf(i) + 1)
+        .where((n) => n.place?.hasPosition ?? false)
+        .firstOrNull;
+    VoidCallback? move(TripItineraryItem i, int by) {
+      final reorder = actions.onReorder;
+      final k = untimed.indexOf(i);
+      if (reorder == null || k < 0 || k + by < 0 || k + by >= untimed.length) {
+        return null;
+      }
+      return () {
+        final list = [...untimed];
+        list.insert(k + by, list.removeAt(k));
+        reorder(list);
+      };
     }
 
-    Widget tile(TripItineraryItem i) => TripItineraryTile(
+    Widget tile(TripItineraryItem i, [int? number]) => TripItineraryTile(
       item: i,
+      number: number,
       onEdit: () => actions.onEdit(i),
       onDelete: actions.canDelete(i) ? () => actions.onDelete(i) : null,
+      onUp: move(i, -1),
+      onDown: move(i, 1),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (a, b) in TripItineraryLogic.overlaps(timedOrPlaced))
+        for (final (a, b) in TripItineraryLogic.overlaps(numbered))
           TripItineraryNotice(
             key: Key('itinerary-overlap-${a.id}'),
             text: l10n.itineraryOverlap(a.title, b.title),
           ),
         for (final f in freeDays) tile(f),
-        for (final (zone, group) in TripItineraryLogic.zones(timedOrPlaced))
-          AmaterasuFoldSection(
-            key: Key('itinerary-zone-${zone ?? 'none'}-${group.first.id}'),
-            title: zone ?? l10n.itineraryNoZone,
-            icon: Icons.place_outlined,
-            summary: l10n.itineraryZoneSummary(group.length),
-            children: [
-              for (final i in group) ...[
-                tile(i),
-                if (nextOf(i) case final next?)
-                  TripItineraryLeg(from: i, to: next, actions: actions),
-              ],
-            ],
-          ),
+        for (final (n, i) in numbered.indexed) ...[
+          tile(i, n + 1),
+          if ((i.place?.hasPosition ?? false) && nextOf(i) != null)
+            TripItineraryLeg(from: i, to: nextOf(i)!, actions: actions),
+        ],
       ],
     );
   }

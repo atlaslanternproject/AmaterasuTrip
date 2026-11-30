@@ -6875,12 +6875,6 @@ abstract class AppLocalizations {
   /// **'Create the folder here'**
   String get driveBrowserCreateHere;
 
-  /// No description provided for @itineraryDraft.
-  ///
-  /// In en, this message translates to:
-  /// **'Draft: example data, not saved'**
-  String get itineraryDraft;
-
   /// No description provided for @itineraryViewTimeline.
   ///
   /// In en, this message translates to:
@@ -6910,12 +6904,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No zone'**
   String get itineraryNoZone;
-
-  /// No description provided for @itineraryZoneSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 item} other{{count} items}}'**
-  String itineraryZoneSummary(int count);
 
   /// No description provided for @itineraryFreeDay.
   ///
@@ -6988,12 +6976,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From a section'**
   String get itineraryAddExisting;
-
-  /// No description provided for @itineraryEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Itinerary item'**
-  String get itineraryEditTitle;
 
   /// No description provided for @itineraryBlockWhat.
   ///
@@ -7114,6 +7096,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day and time come from the linked element: change them in its section and they update here by themselves.'**
   String get itineraryDatesFromElement;
+
+  /// No description provided for @itineraryMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get itineraryMoveUp;
+
+  /// No description provided for @itineraryMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get itineraryMoveDown;
 
   /// No description provided for @itineraryReorder.
   ///

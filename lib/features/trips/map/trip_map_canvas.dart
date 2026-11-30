@@ -81,8 +81,11 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
         Marker(
           markerId: MarkerId(c.points.map((i) => i.id).join('+')),
           position: c.single ? _at(first) : LatLng(c.latitude, c.longitude),
+          // Itinerary pins show their number in the order of the day.
           icon: c.single
-              ? await TripMapMarkers.icon(first.icon)
+              ? (first.number == null
+                    ? await TripMapMarkers.icon(first.icon)
+                    : await TripMapMarkers.count(first.number!))
               : await TripMapMarkers.count(c.points.length),
           alpha: c.points.every((p) => widget.dimmed.contains(p.id)) ? 0.4 : 1,
           onTap: () => c.single || _zoom >= 18

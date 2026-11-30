@@ -3575,9 +3575,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveBrowserCreateHere => 'Create the folder here';
 
   @override
-  String get itineraryDraft => 'Draft: example data, not saved';
-
-  @override
   String get itineraryViewTimeline => 'Timeline';
 
   @override
@@ -3593,17 +3590,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itineraryNoZone => 'No zone';
-
-  @override
-  String itineraryZoneSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count items',
-      one: '1 item',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get itineraryFreeDay => 'Free day';
@@ -3648,9 +3634,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itineraryAddExisting => 'From a section';
-
-  @override
-  String get itineraryEditTitle => 'Itinerary item';
 
   @override
   String get itineraryBlockWhat => 'What';
@@ -3721,6 +3704,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itineraryDatesFromElement => 'Day and time come from the linked element: change them in its section and they update here by themselves.';
+
+  @override
+  String get itineraryMoveUp => 'Move up';
+
+  @override
+  String get itineraryMoveDown => 'Move down';
 
   @override
   String get itineraryReorder => 'Reorder';

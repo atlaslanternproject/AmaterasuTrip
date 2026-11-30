@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
+import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_day_view.dart';
 import 'trip_itinerary_timeline.dart';
@@ -66,7 +67,14 @@ class TripItineraryBody extends StatelessWidget {
         onAdd: onAdd,
       );
     }
-    final points = [for (final i in shown) ?TripMapPoint.ofItem(i)];
+    // Pins in the one true order of each day, numbered like the cards.
+    final points = [
+      for (final d in days)
+        if (TripItineraryLogic.ofDay(shown, d) case final day
+            when day.isNotEmpty)
+          for (final (n, i) in tripItineraryNumbered(day).indexed)
+            ?TripMapPoint.ofItem(i, number: n + 1),
+    ];
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(

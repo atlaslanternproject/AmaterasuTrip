@@ -1,6 +1,6 @@
 // Calcoli dell'Itinerario (solo funzioni pure): giorni del viaggio, voci
-// di un giorno in ordine (ora, poi ordine a mano), gruppi per zona in
-// ordine di orario della prima voce, sovrapposizioni, giorni senza voci e
+// di un giorno nell'unico ordine vero (ora, poi ordine a mano: la zona è
+// solo un'etichetta e non riordina), sovrapposizioni, giorni senza voci e
 // distanza in linea d'aria tra due tappe (formula dell'emisenoverso).
 
 import 'dart:math' as math;
@@ -81,20 +81,6 @@ abstract final class TripItineraryLogic {
           (a.kind == TripItineraryKind.freeDay ? 1 : 0);
       return free != 0 ? free : compare(a, b);
     });
-  }
-
-  /// Zone groups of one day, by the time of their first item; items
-  /// without a zone form the group with a null key.
-  static List<(String?, List<TripItineraryItem>)> zones(
-    List<TripItineraryItem> dayItems,
-  ) {
-    final groups = <String?, List<TripItineraryItem>>{};
-    for (final item in dayItems) {
-      groups.putIfAbsent(item.zone, () => []).add(item);
-    }
-    final list = groups.entries.map((e) => (e.key, e.value)).toList()
-      ..sort((a, b) => compare(a.$2.first, b.$2.first));
-    return list;
   }
 
   /// Pairs of timed items of the same day that overlap: the next one
