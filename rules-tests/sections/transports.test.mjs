@@ -14,7 +14,9 @@ import {
   base,
   sectionCommonTests,
   setDoc,
+  serverTimestamp,
   setupSectionRules,
+  updateDoc,
 } from './section-rules-support.mjs';
 
 setupSectionRules('demo-amaterasu-transports-rules');
@@ -56,6 +58,13 @@ const {ref} = sectionCommonTests('transports', 'transports', transport, [
   {extras: {departureZone: 'Europe/Rome; x'}},
   {extras: {arrivalCity: 'x'.repeat(121)}},
   {extras: {other: 1}},
+  {extras: {stops: 'Doha'}},
+  {extras: {stops: [1, 2, 3, 4].map(() => ({placeName: 'Doha'}))}},
+  {extras: {stops: [{placeAddress: 'senza nome'}]}},
+  {extras: {stops: [{placeName: 'Doha', arrivalTime: '25:00'}]}},
+  {extras: {stops: [{placeName: 'Doha', arrivalDate: '9/4/2027'}]}},
+  {extras: {stops: [{placeName: 'Doha'}, {placeName: 'x'.repeat(201)}]}},
+  {extras: {stops: [{placeName: 'Doha', gate: 'B12'}]}},
 ], {status: 'cancelled', carrier: 'Trenitalia'});
 
 test('transports: a complete trip with every optional field', async () => {
@@ -100,4 +109,31 @@ test('transports: a complete trip with every optional field', async () => {
     delete data.type;
     return data;
   })()));
+});
+
+test('transports: up to 3 stops with place and times (v1.75.0)', async () => {
+  await assertSucceeds(setDoc(ref(MEMBER, 'stops'), transport(MEMBER, {
+    extras: {stops: [
+      {placeName: 'Doha', placeLatitude: 25.27, placeLongitude: 51.6,
+        arrivalDate: '2027-04-09', arrivalTime: '14:05',
+        departureDate: '2027-04-09', departureTime: '16:30', zone: 'Asia/Qatar'},
+      {placeName: 'Bangkok'},
+      {placeName: 'Taipei', departureTime: '08:00'},
+    ]},
+  })));
+  // Another member edits the full transport, the heavier check.
+  await assertSucceeds(updateDoc(ref('carol', 'stops'), {
+    updatedByUid: 'carol', updatedAt: serverTimestamp(),
+    'extras.stops': [
+      {placeName: 'Doha', placeAddress: 'Hamad International Airport', placePlaceId: 'ChIJ-doh',
+        placeLatitude: 25.27, placeLongitude: 51.6, arrivalDate: '2027-04-09', arrivalTime: '14:05',
+        departureDate: '2027-04-09', departureTime: '16:30', zone: 'Asia/Qatar'},
+      {placeName: 'Bangkok', arrivalDate: '2027-04-10', arrivalTime: '06:00'},
+      {placeName: 'Taipei', departureDate: '2027-04-10', departureTime: '08:00'},
+    ],
+  }));
+  await assertFails(updateDoc(ref('carol', 'stops'), {
+    updatedByUid: 'carol', updatedAt: serverTimestamp(),
+    'extras.stops': [{placeName: 'Doha~x'}],
+  }));
 });

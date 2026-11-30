@@ -29,6 +29,8 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport_ty
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_extras.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -87,6 +89,18 @@ List<Override> sources() => [
           departureDate: day1,
           from: tokyo,
           to: kyoto,
+          // One pin per stop, between departure and arrival (1.75.0).
+          extras: const TripTransportExtras(
+            stops: [
+              TripTransportStop(
+                place: TripSectionPlace(
+                  name: 'Nagoya',
+                  latitude: 35.17,
+                  longitude: 136.88,
+                ),
+              ),
+            ],
+          ),
         ),
         TripTransport(
           id: 'x',
@@ -170,6 +184,7 @@ void main() {
       containsAll([
         'stay-s1',
         'transport-t-from',
+        'transport-t-stop-0',
         'transport-t-to',
         'place-p',
         'bucket-b',
@@ -213,7 +228,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('5 luoghi · 1 senza posizione'), findsOneWidget);
+      expect(find.text('6 luoghi · 1 senza posizione'), findsOneWidget);
       expect(find.textContaining('Bozza'), findsNothing);
       // The counter lists the elements without a position.
       await tapKey(tester, 'map-count');

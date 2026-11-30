@@ -1865,3 +1865,12 @@ Prova: Impostazioni > Assistenza > Segnala un problema / Suggerisci un'idea: si 
 
 ### Riepilogo Giro 2 (1.72.0 - 1.74.0)
 Fatto: schema finale (1.72.0), spaziature (1.73.0), flusso unico per email (1.74.0). Prossimo: Giro 3 Itinerario (modello dati), con CHIEDI OK sullo schema degli Scali dei Trasporti.
+
+## Giro 3 Itinerario: modello dati (prompt del 30/11/2026, giri 1-2 fatti)
+Passi: 3a Scali nei Trasporti; 3b voci dei trasporti in più parti e date automatiche lette dall'elemento (day + endDay); 3c ordine unico (numeri, distanze verso la voce successiva, zona solo etichetta con un nome per quartiere, frecce di riordino, nuova voce in fondo al giorno); 3d "Nuovo" dall'itinerario.
+Regole costi Google (30/11): una foto per luogo, mai in automatico, solo al tocco con cache; quota esaurita (429) = icona senza riprovare; nessuna chiamata nuova senza dirlo; campi minimi.
+
+### 3a Scali nei Trasporti (1.75.0)
+Decisione del proprietario (26/11): fino a 3 scali in extras.stops; ogni scalo luogo (nome obbligatorio; indirizzo, placeId, posizione facoltativi), arrivo e ripartenza (giorno e ora), fuso facoltativo.
+Valutazione (regola 1): (a) i trasporti avevano solo da/a e lo scalo calcolato dal codice di prenotazione; (b) nuovo modello TripTransportStop dentro gli extras (stesso schema dei campi rari), blocco a tendina AmaterasuFoldSection con i campi comuni (luogo Google come da/a, giorno, ora): nessuna chiamata Google nuova, la ricerca è quella che c'era; (c) firestore.rules: validTransportExtras accetta "stops", controllo compatto per scalo (testi uniti da "~" in un solo confronto, perché con controlli separati il terzo scalo superava il limite di 1000 operazioni; l'app cambia "~" in "-"); posizione: le regole controllano che sia un numero, l'intervallo lo controlla l'app. Test regole: 7 casi sbagliati, 3 scali creati e modificati da un altro membro. Test Flutter: salvataggio, card, editor, pin sulla Mappa.
+Prova: Trasporti > nuovo volo > Scali > Aggiungi scalo (Doha, orari) > Salva: la card mostra "Scali: Doha 14:05–16:30"; la Mappa ha il pin di Doha tra partenza e arrivo.

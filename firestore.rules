@@ -995,7 +995,8 @@ service cloud.firestore {
           && extras.keys().hasOnly([
             'seatsByPassenger', 'checkInHoursBefore', 'checkInUrl',
             'airportMinutesBefore', 'fuelPolicy', 'deductible',
-            'departureZone', 'departureCity', 'arrivalZone', 'arrivalCity'
+            'departureZone', 'departureCity', 'arrivalZone', 'arrivalCity',
+            'stops'
           ])
           && (!('seatsByPassenger' in extras)
             || (extras.seatsByPassenger is map
@@ -1009,7 +1010,39 @@ service cloud.firestore {
           && extras.get('departureZone', 'UTC').matches('^[A-Za-z0-9_+/-]{1,64}$')
           && extras.get('arrivalZone', 'UTC').matches('^[A-Za-z0-9_+/-]{1,64}$')
           && extras.get('departureCity', '').matches('(?s)^.{0,120}$')
-          && extras.get('arrivalCity', '').matches('(?s)^.{0,120}$');
+          && extras.get('arrivalCity', '').matches('(?s)^.{0,120}$')
+          && validTransportStops(extras);
+      }
+
+      // Stops (v1.75.0): up to 3, each checked by index (no loops in rules).
+      function validTransportStops(extras) {
+        return !('stops' in extras)
+          || (extras.stops is list
+            && extras.stops.size() <= 3
+            && (extras.stops.size() < 1 || validTransportStop(extras.stops[0]))
+            && (extras.stops.size() < 2 || validTransportStop(extras.stops[1]))
+            && (extras.stops.size() < 3 || validTransportStop(extras.stops[2])));
+      }
+
+      // One compact check per stop: the transport already uses many
+      // operations (limit 1000 per check). All texts joined by "~" and
+      // tested by one pattern (none of them may contain "~").
+      function validTransportStop(stop) {
+        return stop is map
+          && stop.keys().hasOnly([
+            'placeName', 'placeAddress', 'placePlaceId',
+            'placeLatitude', 'placeLongitude',
+            'arrivalDate', 'arrivalTime', 'departureDate', 'departureTime',
+            'zone'
+          ])
+          && (stop.placeName + '~' + stop.get('placeAddress', '')
+            + '~' + stop.get('placePlaceId', '')
+            + '~' + stop.get('arrivalDate', '') + '~' + stop.get('arrivalTime', '')
+            + '~' + stop.get('departureDate', '') + '~' + stop.get('departureTime', '')
+            + '~' + stop.get('zone', 'UTC'))
+            .matches('^[^~]{1,200}~[^~]{0,300}~[^~]{0,300}~([0-9]{4}-[0-9]{2}-[0-9]{2})?~(([01][0-9]|2[0-3]):[0-5][0-9])?~([0-9]{4}-[0-9]{2}-[0-9]{2})?~(([01][0-9]|2[0-3]):[0-5][0-9])?~[A-Za-z0-9_+/-]{1,64}$')
+          && stop.get('placeLatitude', 0) is number
+          && stop.get('placeLongitude', 0) is number;
       }
 
       function sectionOffset(data, key) {

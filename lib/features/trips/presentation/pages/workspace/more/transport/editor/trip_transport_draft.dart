@@ -17,6 +17,8 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_extras.dart';
 import 'trip_transport_extras_block.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
+import 'trip_transport_stops_block.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 
 class TripTransportDraft {
@@ -72,6 +74,12 @@ class TripTransportDraft {
   final TextEditingController notes;
   final Set<String> passengers;
   final TripTransportExtrasDraft extras;
+
+  /// Stops in order (1.75.0); empty ones are not saved.
+  late final stops = [
+    for (final s in _initial?.extras.stops ?? const <TripTransportStop>[])
+      TripTransportStopDraft(s),
+  ];
   final TripSectionCostDraft cost;
 
   /// Useful links, as in the bucket list.
@@ -134,7 +142,11 @@ class TripTransportDraft {
             departureCity: departureZone?.city,
             arrivalZone: arrivalZone?.zone,
             arrivalCity: arrivalZone?.city,
-          ),
+          )
+          .withStops([
+            for (final s in stops)
+              if (s.place.name.text.trim().isNotEmpty) s.toStop(),
+          ]),
       estimatedCostMinorUnits: cost.minorUnits,
       estimatedCostCurrency: cost.savedCurrency,
       expenseId: initial?.expenseId,
@@ -156,6 +168,9 @@ class TripTransportDraft {
       c.dispose();
     }
     extras.dispose();
+    for (final s in stops) {
+      s.dispose();
+    }
     from.dispose();
     to.dispose();
     cost.dispose();
