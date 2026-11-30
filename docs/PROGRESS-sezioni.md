@@ -1910,3 +1910,7 @@ Prova: Mappa > tocca un pin: card con "Mostra foto"; "Apri la sezione" > finestr
 ### 4d Icone dei pin per tipo di luogo e Legenda (1.82.0)
 Valutazione (regola 1): (a) i pin avevano l'icona della sezione; nessun tipo di luogo; (b) nuovo trip_map_kind.dart: tipo ricavato da sezione, categoria (tipo di trasporto, categoria di prenotazioni e luoghi, tipo della bucket list) e parole del nome (tempio/santuario/-ji/chiesa, museo/galleria, parco/giardino/lago) senza richieste a Google; TripMapPoint.kind dà l'icona del pin (stesso disegno dei marcatori); Legenda con i tipi presenti (pulsante accanto al contatore, anche nella vista Mappa dell'Itinerario); (c) solo mappa; test trip_map_kind_test.
 Prova: Mappa: icone diverse (treno, tempio, ristorante...); "Legenda" (i) elenca i tipi presenti.
+
+### 4e Filtro "In itinerario" nella Mappa (1.83.0)
+Valutazione (regola 1): (a) i filtri della Mappa (TripItineraryFilters) attenuavano già i luoghi senza giorno; (b) stesso meccanismo: valore inItinerary nei filtri, gruppo mostrato solo nella pagina Mappa; le voci dell'itinerario si leggono solo mentre il filtro è attivo (nessun ascoltatore altrimenti); (c) solo Mappa; test in trip_map_test.
+Prova: Mappa > Filtri > In itinerario > "Attenua quelli già inseriti": gli elementi già nell'itinerario diventano trasparenti.

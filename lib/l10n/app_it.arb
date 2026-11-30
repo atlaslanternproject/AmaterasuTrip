@@ -1309,6 +1309,8 @@
   "itineraryNoDatesAction": "Imposta le date",
   "mapOpenSection": "Apri la sezione",
   "mapGoTo": "Portami alla selezione",
+  "mapFilterInItinerary": "In itinerario",
+  "mapFilterInItineraryDim": "Attenua quelli già inseriti",
   "mapLegend": "Legenda",
   "mapLegendHint": "Il tipo viene dalla sezione, dalla categoria e dal nome del luogo.",
   "mapKindStay": "Alloggio",

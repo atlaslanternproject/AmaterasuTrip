@@ -35,6 +35,9 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
+import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import '../sections/support/fake_section_store.dart';
 import '../stays/support/fake_trip_stays.dart';
 
@@ -247,4 +250,43 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('"In itinerario": elements already added are dimmed', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    bigWindow(tester);
+    await tester.pumpWidget(
+      sectionsTestApp(
+        const TripMapScreen(tripId: 't1'),
+        overrides: [
+          ...sources(),
+          tripMapCanvasProvider.overrideWithValue(fakeCanvas),
+          tripItineraryStoreProvider.overrideWithValue(
+            FakeSectionStore<TripItineraryItem>(
+              items: [
+                TripItineraryItem(
+                  id: 'i1',
+                  tripId: 't1',
+                  day: day1,
+                  kind: TripItineraryKind.ref,
+                  title: 'Hotel',
+                  section: TripSearchSection.stays,
+                  refId: 's1',
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pin-stay-s1')), findsOneWidget);
+    await tapKey(tester, 'itinerary-filters');
+    await tapKey(tester, 'itinerary-filter-in-itinerary-true');
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pin-stay-s1-dim')), findsOneWidget);
+    expect(find.byKey(const Key('pin-place-p')), findsOneWidget);
+  });
 }

@@ -1,6 +1,8 @@
 // Filtri di Itinerario e Mappa con il pannello condiviso dei filtri
 // (showAmaterasuFilterSheet): sezione (o voce libera), persona, stato e,
-// nella Mappa, giorno. Un valore nullo vuol dire "tutti".
+// nella Mappa, giorno e "In itinerario" (gli elementi già inseriti diventano
+// trasparenti, come i luoghi fuori dal giorno). Un valore nullo vuol dire
+// "tutti".
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +23,7 @@ class TripItineraryFilters {
     this.person,
     this.status,
     this.day,
+    this.inItinerary,
   });
 
   /// A TripSearchSection name, or "free" for free items and free days.
@@ -29,8 +32,16 @@ class TripItineraryFilters {
   final TripBookingStatus? status;
   final DateTime? day;
 
-  int get count =>
-      [section, person, status, day].where((v) => v != null).length;
+  /// Map only: true dims the elements already in the itinerary.
+  final bool? inItinerary;
+
+  int get count => [
+    section,
+    person,
+    status,
+    day,
+    inItinerary,
+  ].where((v) => v != null).length;
 
   bool matches(TripItineraryItem i) =>
       (section == null || (i.section?.name ?? 'free') == section) &&
@@ -56,11 +67,13 @@ class TripItineraryFilters {
     String? Function()? person,
     TripBookingStatus? Function()? status,
     DateTime? Function()? day,
+    bool? Function()? inItinerary,
   }) => TripItineraryFilters(
     section: section == null ? this.section : section(),
     person: person == null ? this.person : person(),
     status: status == null ? this.status : status(),
     day: day == null ? this.day : day(),
+    inItinerary: inItinerary == null ? this.inItinerary : inItinerary(),
   );
 }
 
@@ -70,6 +83,7 @@ Future<void> showTripItineraryFilters(
   required Map<String, String> names,
   required ValueChanged<TripItineraryFilters> onChanged,
   List<DateTime> days = const [],
+  bool inItineraryFilter = false,
 }) {
   final l10n = AppLocalizations.of(context)!;
   AmaterasuFilterGroup group<T>(
@@ -151,6 +165,16 @@ Future<void> showTripItineraryFilters(
             for (final d in days) (d, AmaterasuDates.day(context, d)),
           ],
           (v) => f.copy(day: () => v),
+          update,
+        ),
+      // Map page only.
+      if (inItineraryFilter)
+        group<bool>(
+          'in-itinerary',
+          l10n.mapFilterInItinerary,
+          f.inItinerary,
+          [(null, l10n.itineraryAll), (true, l10n.mapFilterInItineraryDim)],
+          (v) => f.copy(inItinerary: () => v),
           update,
         ),
     ],

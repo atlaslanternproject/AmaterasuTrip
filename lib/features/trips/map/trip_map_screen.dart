@@ -10,6 +10,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_logic.dart';
+import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
+import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_filters.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
@@ -73,6 +75,7 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                     filters: _filters,
                     names: names,
                     days: days,
+                    inItineraryFilter: true,
                     onChanged: (v) => setState(() => _filters.value = v),
                   ),
                 ),
@@ -90,6 +93,22 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                   ),
                 ),
                 data: (d) {
+                  // Read only while the filter is on (no listener otherwise).
+                  final linked = f.inItinerary != true
+                      ? const <String>{}
+                      : {
+                          for (final i
+                              in ref
+                                      .watch(
+                                        tripItineraryItemsProvider(
+                                          widget.tripId,
+                                        ),
+                                      )
+                                      .asData
+                                      ?.value ??
+                                  const <TripItineraryItem>[])
+                            '${i.section?.name}/${i.refId}',
+                        };
                   final shown = [
                     for (final p in d.points)
                       if (f.matchesPoint(p)) p,
@@ -102,6 +121,10 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                       if (f.day != null)
                         for (final p in shown)
                           if (p.day == null) p.id,
+                      // "In itinerario": the elements already inserted.
+                      for (final p in shown)
+                        if (linked.contains('${p.section?.name}/${p.refId}'))
+                          p.id,
                     },
                     withoutPosition: d.withoutPosition,
                   );
