@@ -3712,6 +3712,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itineraryMoveDown => 'Sposta giù';
 
   @override
+  String get itineraryAddNew => 'Nuovo (apri l\'editor della sezione)';
+
+  @override
   String get itineraryReorder => 'Riordina';
 
   @override

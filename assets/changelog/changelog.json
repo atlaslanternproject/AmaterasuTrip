@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.78.0",
+      "date": "2026-11-30",
+      "it": ["Itinerario: con «+» > una sezione ora c'è anche «Nuovo», che apre l'editor vero della sezione (alloggio, trasporto, prenotazione, ristorante o luogo salvato); salvato l'elemento, nasce subito la sua voce nell'itinerario. Per la bucket list resta «Cerca»."],
+      "en": ["Itinerary: «+» > a section now also has «New», which opens the real editor of the section (stay, transport, booking, restaurant or saved place); once the item is saved, its itinerary entry is created at once. The bucket list keeps «Search»."]
+    },
+    {
       "version": "1.77.0",
       "date": "2026-11-30",
       "it": ["Itinerario: un solo ordine, quello che decidi tu (giorno, ora, poi l'ordine a mano). Le voci sono numerate 1, 2, 3 con gli stessi numeri dei pin sulla mappa, la linea della mappa e le distanze (verso la voce successiva) seguono quell'ordine.","La zona ora è solo un'etichetta e non raggruppa né riordina più; un solo nome per quartiere («Taito City» e «Taito» sono la stessa zona). Frecce su e giù per spostare subito le voci senza ora."],
