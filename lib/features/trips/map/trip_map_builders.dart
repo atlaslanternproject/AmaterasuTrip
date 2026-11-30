@@ -39,6 +39,7 @@ TripMapPoint? tripMapPointAt(
   String? time,
   TripBookingStatus? status,
   String? person,
+  String? placeId,
 }) => lat == null || lng == null
     ? null
     : TripMapPoint(
@@ -56,6 +57,7 @@ TripMapPoint? tripMapPointAt(
         time: time,
         status: status,
         personUid: person,
+        placeId: placeId,
       );
 
 TripMapPoint? tripMapPointOf(
@@ -82,6 +84,7 @@ TripMapPoint? tripMapPointOf(
   time: time,
   status: status,
   person: person,
+  placeId: p.placeId,
 );
 
 /// A section place as an itinerary place (null without a name).

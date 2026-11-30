@@ -23,6 +23,7 @@ class TripMapPoint {
     this.personUid,
     this.freeDay = false,
     this.number,
+    this.placeId,
   });
 
   /// Point of an itinerary item (null when the item has no position).
@@ -60,6 +61,9 @@ class TripMapPoint {
 
   /// Place in the itinerary order of its day (1, 2, 3...), on the pin.
   final int? number;
+
+  /// Google place (photo of the panel, only on tap), when known.
+  final String? placeId;
 
   /// Section icon (a free item: the note icon).
   IconData get icon => section?.icon ?? Icons.edit_note_rounded;

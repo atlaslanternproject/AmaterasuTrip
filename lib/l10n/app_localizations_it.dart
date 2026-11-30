@@ -3804,6 +3804,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapOpenSection => 'Apri la sezione';
 
   @override
+  String get mapGoTo => 'Portami alla selezione';
+
+  @override
   String get mapOpenMaps => 'Apri su Maps';
 
   @override

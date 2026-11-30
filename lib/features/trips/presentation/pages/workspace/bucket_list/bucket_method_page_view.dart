@@ -553,9 +553,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                             style: const TextStyle(color: muted, fontSize: 12),
                           ),
                         if (_loading)
-                          const Center(
-                            child: AmaterasuLoader(),
-                          )
+                          const Center(child: AmaterasuLoader())
                         else ...[
                           if (_error != null)
                             Text(
@@ -567,10 +565,12 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                               style: const TextStyle(color: orange),
                             ),
                           for (final item in visible)
-                            if (_viewMode == 'cards')
-                              _buildActivityCard(item)
-                            else
-                              brief(item, _viewMode == 'details'),
+                            _focused(
+                              item,
+                              _viewMode == 'cards'
+                                  ? _buildActivityCard(item)
+                                  : brief(item, _viewMode == 'details'),
+                            ),
                           if (visible.isEmpty && _error == null)
                             Text(
                               _t('Nessun risultato.', 'No results.'),

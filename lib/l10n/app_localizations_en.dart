@@ -3804,6 +3804,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapOpenSection => 'Open the section';
 
   @override
+  String get mapGoTo => 'Take me to the item';
+
+  @override
   String get mapOpenMaps => 'Open in Maps';
 
   @override

@@ -1,9 +1,9 @@
-// Riquadro in basso della Mappa al tocco di un pin: miniatura quadrata,
-// nome, sezione, giorno e ora se ci sono; "Apri la sezione" (stessa pagina
-// di Cerca) e "Apri su Maps" (AmaterasuLinkOpener.openMaps). Chiudibile.
+// Riquadro in basso della Mappa al tocco di un pin, come una card: una foto
+// del luogo (solo al tocco, regole di costo), nome, sezione, giorno e ora;
+// "Apri la sezione" apre prima la finestra Info (trip_map_info.dart), poi
+// "Portami alla selezione"; "Apri su Maps". Chiudibile.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -12,6 +12,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_thumb.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
+import 'trip_map_info.dart';
 import 'trip_map_point.dart';
 
 class TripMapPanel extends StatelessWidget {
@@ -51,6 +53,19 @@ class TripMapPanel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (p.placeId != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: AmaterasuPlacePhotoCarousel(
+                  placeId: p.placeId,
+                  placeholderIcon: p.icon,
+                  keyPrefix: 'map',
+                  height: 110,
+                ),
+              ),
+            ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -96,7 +111,7 @@ class TripMapPanel extends StatelessWidget {
                   icon: section.icon,
                   label: l10n.mapOpenSection,
                   onPressed: () =>
-                      context.go(section.route(tripId, p.refId ?? '')),
+                      showTripMapInfo(context, tripId: tripId, point: p),
                 ),
               AmaterasuButton.tertiary(
                 key: const Key('map-open-maps'),

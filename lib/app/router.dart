@@ -347,7 +347,10 @@ final amaterasuRouter = GoRouter(
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
 
-            return TripBucketListPage(tripId: tripId);
+            return TripBucketListPage(
+              tripId: tripId,
+              focusId: state.uri.queryParameters['focus'],
+            );
           },
         ),
 
