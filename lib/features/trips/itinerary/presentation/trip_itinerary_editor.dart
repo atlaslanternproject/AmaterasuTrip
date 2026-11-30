@@ -17,16 +17,25 @@ Future<TripItineraryItem?> editTripItineraryItem(
   BuildContext context, {
   required TripItineraryItem item,
   required List<DateTime> days,
+  bool datesFromElement = false,
 }) => showAmaterasuSheet<TripItineraryItem>(
   context,
-  builder: (_) => _Editor(item: item, days: days),
+  builder: (_) =>
+      _Editor(item: item, days: days, datesFromElement: datesFromElement),
 );
 
 class _Editor extends StatefulWidget {
-  const _Editor({required this.item, required this.days});
+  const _Editor({
+    required this.item,
+    required this.days,
+    required this.datesFromElement,
+  });
 
   final TripItineraryItem item;
   final List<DateTime> days;
+
+  /// Day and time are read from the linked element: changed there.
+  final bool datesFromElement;
 
   @override
   State<_Editor> createState() => _EditorState();
@@ -117,30 +126,37 @@ class _EditorState extends State<_Editor> {
               icon: Icons.schedule_outlined,
               initiallyOpen: false,
               children: [
-                TripSectionChoices<DateTime>(
-                  keyPrefix: 'itinerary-edit-day',
-                  values: widget.days,
-                  codeOf: (d) => '${widget.days.indexOf(d) + 1}',
-                  labelOf: (d) => AmaterasuDates.day(context, d),
-                  selected: _day,
-                  onChanged: (d) => setState(() => _day = d ?? _day),
-                ),
-                if (!freeDay)
-                  TextField(
-                    key: const Key('itinerary-edit-time'),
-                    controller: _time,
-                    decoration: InputDecoration(
-                      labelText: l10n.itineraryFieldTime,
-                    ),
+                if (widget.datesFromElement)
+                  Text(
+                    l10n.itineraryDatesFromElement,
+                    key: const Key('itinerary-edit-dates-from-element'),
+                  )
+                else ...[
+                  TripSectionChoices<DateTime>(
+                    keyPrefix: 'itinerary-edit-day',
+                    values: widget.days,
+                    codeOf: (d) => '${widget.days.indexOf(d) + 1}',
+                    labelOf: (d) => AmaterasuDates.day(context, d),
+                    selected: _day,
+                    onChanged: (d) => setState(() => _day = d ?? _day),
                   ),
-                if (!freeDay)
-                  TextField(
-                    key: const Key('itinerary-edit-end'),
-                    controller: _end,
-                    decoration: InputDecoration(
-                      labelText: l10n.itineraryFieldEndTime,
+                  if (!freeDay)
+                    TextField(
+                      key: const Key('itinerary-edit-time'),
+                      controller: _time,
+                      decoration: InputDecoration(
+                        labelText: l10n.itineraryFieldTime,
+                      ),
                     ),
-                  ),
+                  if (!freeDay)
+                    TextField(
+                      key: const Key('itinerary-edit-end'),
+                      controller: _end,
+                      decoration: InputDecoration(
+                        labelText: l10n.itineraryFieldEndTime,
+                      ),
+                    ),
+                ],
               ],
             ),
             if (!freeDay)

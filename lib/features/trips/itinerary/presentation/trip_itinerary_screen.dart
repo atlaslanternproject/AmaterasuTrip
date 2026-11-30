@@ -105,7 +105,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
             ? TripItineraryView.day
             : TripItineraryView.timeline);
     Future<void> add() => _run(() async {
-      final item = await addTripItineraryItem(
+      final items = await addTripItineraryItem(
         context,
         day: f.day ?? (days.contains(today) ? today : days.first),
         days: days,
@@ -114,7 +114,10 @@ class _State extends ConsumerState<TripItineraryScreen> {
         catalog: catalog,
         linked: {for (final i in saved) '${i.section?.name}/${i.refId}'},
       );
-      if (item != null) await repo.save(item);
+      // New items always at the end of their day; then the user reorders.
+      for (final i in TripItineraryLogic.atEnd(saved, items ?? const [])) {
+        await repo.save(i);
+      }
     });
     final actions = TripItineraryActions(
       units: ref.watch(amaterasuAppearanceProvider).units,
@@ -124,10 +127,22 @@ class _State extends ConsumerState<TripItineraryScreen> {
           context,
           item: i,
           days: days,
+          datesFromElement:
+              live['${i.section?.name}/${i.refId}']?.dated ?? false,
         );
         if (changed != null) await repo.save(changed);
       }),
-      onDelete: (i) => _run(() => repo.delete(i)),
+      // A transport part takes the other parts of the same transport along.
+      onDelete: (i) => _run(() async {
+        for (final x
+            in i.part == null
+                ? [i]
+                : saved.where(
+                    (x) => x.section == i.section && x.refId == i.refId,
+                  )) {
+          await repo.delete(x);
+        }
+      }),
     );
     return Scaffold(
       backgroundColor: AmaterasuColors.surfaceDeep,

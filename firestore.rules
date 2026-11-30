@@ -1248,7 +1248,8 @@ service cloud.firestore {
           'day', 'kind', 'title', 'order', 'time', 'endTime',
           'refSection', 'refId', 'note', 'zone',
           'placeName', 'placeAddress', 'placePlaceId', 'placeLatitude',
-          'placeLongitude', 'actualText', 'actualSection', 'actualRefId'
+          'placeLongitude', 'actualText', 'actualSection', 'actualRefId',
+          'endDay', 'part', 'stopIndex'
         ])
           && data.kind in ['ref', 'free', 'freeDay']
           && data.order is int && data.order >= 0 && data.order <= 10000
@@ -1270,7 +1271,15 @@ service cloud.firestore {
           && sectionText(data, 'note', 2000)
           && sectionText(data, 'zone', 80)
           && sectionText(data, 'actualText', 500)
-          && sectionPlace(data, 'place');
+          && sectionPlace(data, 'place')
+          // v1.76.0: last day of an item over more days; transport part
+          // (one item each) and the index of a stop.
+          && sectionDay(data, 'endDay')
+          && sectionIn(data, 'part', ['departure', 'stop', 'arrival'])
+          && (!('stopIndex' in data)
+            || (data.get('part', '') == 'stop'
+              && data.stopIndex is int
+              && data.stopIndex >= 0 && data.stopIndex <= 2));
       }
 
       match /itinerary/{itemId} {

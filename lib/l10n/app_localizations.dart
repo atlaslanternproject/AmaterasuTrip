@@ -7079,6 +7079,42 @@ abstract class AppLocalizations {
   /// **'«{name}» leaves the itinerary; the section element stays.'**
   String itineraryDeleteBody(String name);
 
+  /// No description provided for @itineraryDeleteLegsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every part of this transport (departure, stops and arrival) leaves the itinerary; the transport stays in its section.'**
+  String get itineraryDeleteLegsBody;
+
+  /// No description provided for @itineraryPartDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure from {place}'**
+  String itineraryPartDeparture(String place);
+
+  /// No description provided for @itineraryPartStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop in {place}'**
+  String itineraryPartStop(String place);
+
+  /// No description provided for @itineraryPartArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival in {place}'**
+  String itineraryPartArrival(String place);
+
+  /// No description provided for @itineraryUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {day}'**
+  String itineraryUntil(String day);
+
+  /// No description provided for @itineraryDatesFromElement.
+  ///
+  /// In en, this message translates to:
+  /// **'Day and time come from the linked element: change them in its section and they update here by themselves.'**
+  String get itineraryDatesFromElement;
+
   /// No description provided for @itineraryReorder.
   ///
   /// In en, this message translates to:

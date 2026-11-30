@@ -29,6 +29,26 @@ abstract final class TripItineraryLogic {
       });
   }
 
+  /// [added] at the end of their day, after [existing] (the order of a new
+  /// item; then the user reorders).
+  static List<TripItineraryItem> atEnd(
+    List<TripItineraryItem> existing,
+    List<TripItineraryItem> added,
+  ) {
+    final next = <DateTime, int>{};
+    for (final i in existing) {
+      final d = dateOnly(i.day);
+      next[d] = math.max(next[d] ?? 0, i.order + 1);
+    }
+    return [
+      for (final i in added)
+        i.copyWith(
+          order:
+              next.update(dateOnly(i.day), (o) => o + 1, ifAbsent: () => 1) - 1,
+        ),
+    ];
+  }
+
   static List<DateTime> days(DateTime start, DateTime end) {
     final out = <DateTime>[];
     for (var d = dateOnly(start); !d.isAfter(dateOnly(end));) {
@@ -99,7 +119,15 @@ abstract final class TripItineraryLogic {
     List<DateTime> tripDays,
   ) => [
     for (final d in tripDays)
-      if (ofDay(items, d).isEmpty) d,
+      if (ofDay(items, d).isEmpty &&
+          // A stay over more nights covers its days too.
+          !items.any(
+            (i) =>
+                i.endDay != null &&
+                d.isAfter(dateOnly(i.day)) &&
+                !d.isAfter(dateOnly(i.endDay!)),
+          ))
+        d,
   ];
 
   /// Straight-line distance in km between two places with a position.

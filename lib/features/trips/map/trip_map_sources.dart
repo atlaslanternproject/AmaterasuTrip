@@ -18,6 +18,7 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
+import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'trip_map_builders.dart';
 import 'trip_map_point.dart';
 
@@ -72,6 +73,9 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           refId: x.id,
           title: x.name,
           zone: x.city,
+          day: x.checkInDate,
+          time: x.checkInTime,
+          endDay: x.checkOutDate,
           status: x.status == TripStayStatus.booked
               ? TripBookingStatus.booked
               : TripBookingStatus.toBook,
@@ -127,6 +131,33 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           title: title,
           zone: t.extras.departureCity,
           status: t.status,
+          day: t.departureDate,
+          time: t.departureTime,
+          legs: [
+            TripItineraryLeg(
+              part: TripItineraryPart.departure,
+              placeName: t.from.name ?? title,
+              place: tripItineraryPlaceOf(t.from, t.extras.departureCity),
+              day: t.departureDate,
+              time: t.departureTime,
+            ),
+            for (final (i, stop) in t.extras.stops.indexed)
+              TripItineraryLeg(
+                part: TripItineraryPart.stop,
+                stopIndex: i,
+                placeName: stop.name ?? title,
+                place: tripItineraryPlaceOf(stop.place, null),
+                day: stop.day,
+                time: stop.arrivalTime ?? stop.departureTime,
+              ),
+            TripItineraryLeg(
+              part: TripItineraryPart.arrival,
+              placeName: t.to.name ?? title,
+              place: tripItineraryPlaceOf(t.to, t.extras.arrivalCity),
+              day: t.arrivalDate ?? t.departureDate,
+              time: t.arrivalTime,
+            ),
+          ],
         ),
       );
     }
@@ -153,6 +184,8 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           title: r.name,
           zone: r.zoneCity,
           status: r.status,
+          day: r.date,
+          time: r.time,
         ),
       );
     }
@@ -179,6 +212,8 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           refId: r.id,
           title: r.name,
           zone: r.zoneCity,
+          day: r.reservationDate,
+          time: r.reservationTime,
           status: r.status == TripRestaurantStatus.booked
               ? TripBookingStatus.booked
               : null,
@@ -204,6 +239,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           refId: p.id,
           title: p.name,
           zone: p.area,
+          day: p.plannedDay,
         ),
       );
     }

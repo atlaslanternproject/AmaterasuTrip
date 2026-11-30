@@ -83,3 +83,14 @@ TripMapPoint? tripMapPointOf(
   status: status,
   person: person,
 );
+
+/// A section place as an itinerary place (null without a name).
+TripItineraryPlace? tripItineraryPlaceOf(TripSectionPlace p, String? zone) =>
+    p.name == null
+    ? null
+    : TripItineraryPlace(
+        name: p.name!,
+        latitude: p.latitude,
+        longitude: p.longitude,
+        zone: zone,
+      );

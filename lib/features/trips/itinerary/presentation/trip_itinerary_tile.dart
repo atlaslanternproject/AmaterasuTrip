@@ -36,7 +36,9 @@ class TripItineraryTile extends StatelessWidget {
     final ok = await confirmAmaterasuAction(
       context,
       title: l10n.itineraryDeleteTitle,
-      body: l10n.itineraryDeleteBody(item.title),
+      body: item.part == null
+          ? l10n.itineraryDeleteBody(item.title)
+          : l10n.itineraryDeleteLegsBody,
       confirmLabel: l10n.itineraryDelete,
       destructive: true,
       icon: Icons.delete_outline_rounded,
@@ -53,8 +55,16 @@ class TripItineraryTile extends StatelessWidget {
     final meta = [
       if (i.time != null) AmaterasuDates.time(context, i.time!),
       i.zone ?? l10n.itineraryNoZone,
+      if (i.endDay != null)
+        l10n.itineraryUntil(AmaterasuDates.day(context, i.endDay!)),
       tripItinerarySectionLabel(l10n, i),
     ].join(' · ');
+    final title = switch (i.part) {
+      TripItineraryPart.departure => l10n.itineraryPartDeparture(i.title),
+      TripItineraryPart.stop => l10n.itineraryPartStop(i.title),
+      TripItineraryPart.arrival => l10n.itineraryPartArrival(i.title),
+      null => i.title,
+    };
     return Container(
       key: Key('itinerary-item-${i.id}'),
       margin: const EdgeInsets.only(bottom: 8),
@@ -74,7 +84,7 @@ class TripItineraryTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  i.title,
+                  title,
                   style: TextStyle(
                     color: changed
                         ? AmaterasuColors.textMuted

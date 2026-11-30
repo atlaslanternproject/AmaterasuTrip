@@ -45,6 +45,11 @@ sectionCommonTests('itinerary', 'itinerary', item, [
   {zone: 'x'.repeat(81)},
   {actualText: 'x'.repeat(501)},
   {placeLatitude: 120},
+  {endDay: '12/04/2027'},
+  {part: 'middle'},
+  {part: 'departure', stopIndex: 0},
+  {part: 'stop', stopIndex: 3},
+  {part: 'stop', stopIndex: '1'},
 ], {title: 'Cena a Pontocho', time: '19:30'});
 
 test('itinerary: references, free days and "done instead"', async () => {
@@ -64,4 +69,21 @@ test('itinerary: references, free days and "done instead"', async () => {
   await assertFails(setDoc(ref('a2'), item(MEMBER, {
     actualSection: 'budget', actualRefId: 'p1',
   })));
+});
+
+test('itinerary: stays over more days and transport parts (v1.76.0)', async () => {
+  const ref = (id) => doc(db(MEMBER), 'trips', TRIP, 'itinerary', id);
+  await assertSucceeds(setDoc(ref('s1'), item(MEMBER, {
+    kind: 'ref', refSection: 'stays', refId: 'h1', title: 'Ryokan',
+    time: '15:00', endDay: '2027-04-12',
+  })));
+  for (const [id, part, extra] of [
+    ['t1', 'departure', {}], ['t2', 'stop', {stopIndex: 0}],
+    ['t3', 'stop', {stopIndex: 2}], ['t4', 'arrival', {}],
+  ]) {
+    await assertSucceeds(setDoc(ref(id), item(MEMBER, {
+      kind: 'ref', refSection: 'transports', refId: 'f1', title: 'Doha',
+      part, ...extra,
+    })));
+  }
 });

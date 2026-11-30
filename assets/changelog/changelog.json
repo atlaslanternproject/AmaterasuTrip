@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.76.0",
+      "date": "2026-11-30",
+      "it": ["Itinerario: gli elementi che hanno già date e orari (alloggi, trasporti, prenotazioni, ristoranti prenotati, luoghi con il giorno previsto) entrano da soli nel giorno giusto, senza chiederli, e si aggiornano se cambi l'elemento.","Un trasporto diventa una voce per parte: «Partenza da…», «Scalo a…» e «Arrivo a…»; toglierne una le toglie tutte (il trasporto resta). Un alloggio mostra «fino al» giorno del check-out. Le voci nuove vanno in fondo al giorno."],
+      "en": ["Itinerary: items that already have dates and times (stays, transport, bookings, booked restaurants, places with a planned day) go into the right day by themselves, without asking, and update when you change the item.","A transport becomes one item per part: «Departure from…», «Stop in…» and «Arrival in…»; removing one removes them all (the transport stays). A stay shows «until» the check-out day. New items go at the end of the day."]
+    },
+    {
       "version": "1.75.0",
       "date": "2026-11-30",
       "it": ["Trasporti: nuova sezione a tendina «Scali» nell'editor, fino a 3 scali con luogo, arrivo e ripartenza (tutto facoltativo). Gli scali compaiono sulla card e sulla Mappa, con un pin ciascuno."],
