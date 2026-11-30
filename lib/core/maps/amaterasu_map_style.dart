@@ -1,6 +1,8 @@
 // Stile scuro delle mappe Google dell'app (prima solo nella mappa della
-// destinazione, spostato qui senza cambiamenti per usarlo anche in Mappa e
-// Itinerario).
+// destinazione, spostato qui senza cambiamenti) e la sua versione pulita per
+// Mappa e Itinerario (1.80.0): senza luoghi e negozi di Google, trasporti,
+// icone delle strade e nomi delle vie minori. Solo estetica; le icone di
+// Google nascoste non si possono toccare (come clickableIcons false).
 
 const String amaterasuDarkMapStyle = '''
 [
@@ -78,3 +80,22 @@ const String amaterasuDarkMapStyle = '''
   }
 ]
 ''';
+
+/// Dark style without Google points of interest, transit, road icons and
+/// minor labels: only the trip pins stand out.
+final String amaterasuCleanMapStyle = amaterasuDarkMapStyle.replaceFirst(
+  RegExp(r'\]\s*$'),
+  ''',
+  {"featureType": "poi", "stylers": [{"visibility": "off"}]},
+  {"featureType": "transit", "stylers": [{"visibility": "off"}]},
+  {"featureType": "road", "elementType": "labels.icon",
+   "stylers": [{"visibility": "off"}]},
+  {"featureType": "road.local", "elementType": "labels",
+   "stylers": [{"visibility": "off"}]},
+  {"featureType": "administrative.land_parcel",
+   "stylers": [{"visibility": "off"}]},
+  {"featureType": "administrative.neighborhood", "elementType": "labels",
+   "stylers": [{"visibility": "off"}]}
+]
+''',
+);

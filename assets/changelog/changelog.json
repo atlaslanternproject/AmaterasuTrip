@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.80.0",
+      "date": "2026-11-30",
+      "it": ["Mappa e vista Mappa dell'Itinerario più pulite: niente negozi, luoghi e fermate di Google, solo i tuoi pin. Toccando un pin la mappa si avvicina; se più voci sono nello stesso luogo, nel riquadro in basso si scorrono con le frecce («1/3»)."],
+      "en": ["Cleaner Map and Itinerary map view: no Google shops, places or stops, only your pins. Tapping a pin zooms in; when more items are at the same place, the panel at the bottom scrolls through them with arrows («1/3»)."]
+    },
+    {
       "version": "1.79.0",
       "date": "2026-11-30",
       "it": ["Costi Google più bassi: le foto dei luoghi non si caricano più da sole quando apri liste, Mappa o Itinerario. Su ogni card c'è «Mostra foto»: si carica una sola foto per luogo, ricordata finché l'app resta aperta. Se Google rifiuta (limite giornaliero raggiunto) resta l'icona e l'app non riprova.","La ricerca dei luoghi parte da 3 caratteri e chiede a Google solo i dati necessari."],

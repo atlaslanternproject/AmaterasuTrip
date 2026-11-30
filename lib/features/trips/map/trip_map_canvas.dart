@@ -1,6 +1,7 @@
 // Mappa Google di Mappa e Itinerario (google_maps_flutter già nel progetto,
-// stessa chiave, stile scuro comune): pin raggruppati a griglia secondo lo
-// zoom, tocco su un gruppo = più vicino, tocco su un pin = riquadro; linea
+// stessa chiave, stile scuro pulito): pin raggruppati a griglia secondo lo
+// zoom, tocco su un gruppo = più vicino, tocco su un pin = zoom sul pin e
+// riquadro; linea
 // tratteggiata tra le voci di ogni giorno, solo estetica.
 
 import 'dart:math' as math;
@@ -89,7 +90,7 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
               : await TripMapMarkers.count(c.points.length),
           alpha: c.points.every((p) => widget.dimmed.contains(p.id)) ? 0.4 : 1,
           onTap: () => c.single || _zoom >= 18
-              ? widget.onSelect(first)
+              ? _select(first)
               : _controller?.animateCamera(
                   CameraUpdate.newLatLngZoom(
                     LatLng(c.latitude, c.longitude),
@@ -127,6 +128,14 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
     });
   }
 
+  /// One pin touched: zoom on it, then its panel.
+  void _select(TripMapPoint p) {
+    _controller?.animateCamera(
+      CameraUpdate.newLatLngZoom(_at(p), math.max(_zoom, 16)),
+    );
+    widget.onSelect(p);
+  }
+
   /// Back to north, same place and zoom.
   void _north() => _controller?.animateCamera(
     CameraUpdate.newCameraPosition(
@@ -158,7 +167,7 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
           : _at(widget.points.first),
       zoom: _zoom,
     ),
-    style: amaterasuDarkMapStyle,
+    style: amaterasuCleanMapStyle,
     markers: _markers,
     polylines: {
       for (final (n, route) in widget.routes.indexed)
