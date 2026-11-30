@@ -122,7 +122,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
           builder: (context, setDialogState) {
             Future<void> findPlaces() async {
               final query = search.text.trim();
-              if (query.length < 2 || searching || selecting) return;
+              if (query.length < 3 || searching || selecting) return;
 
               setDialogState(() {
                 searching = true;

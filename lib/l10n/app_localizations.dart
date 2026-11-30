@@ -10739,6 +10739,12 @@ abstract class AppLocalizations {
   /// **'Open the photos'**
   String get placesPhotoOpen;
 
+  /// No description provided for @placesPhotoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show photo'**
+  String get placesPhotoShow;
+
   /// No description provided for @placesGoogleMark.
   ///
   /// In en, this message translates to:

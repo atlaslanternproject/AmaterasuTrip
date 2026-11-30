@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.79.0",
+      "date": "2026-11-30",
+      "it": ["Costi Google più bassi: le foto dei luoghi non si caricano più da sole quando apri liste, Mappa o Itinerario. Su ogni card c'è «Mostra foto»: si carica una sola foto per luogo, ricordata finché l'app resta aperta. Se Google rifiuta (limite giornaliero raggiunto) resta l'icona e l'app non riprova.","La ricerca dei luoghi parte da 3 caratteri e chiede a Google solo i dati necessari."],
+      "en": ["Lower Google costs: place photos no longer load by themselves when you open lists, the Map or the Itinerary. Each card has «Show photo»: one photo per place is loaded and remembered while the app stays open. If Google refuses (daily limit reached) the icon stays and the app does not retry.","Place search starts from 3 characters and asks Google only for the data it needs."]
+    },
+    {
       "version": "1.78.0",
       "date": "2026-11-30",
       "it": ["Itinerario: con «+» > una sezione ora c'è anche «Nuovo», che apre l'editor vero della sezione (alloggio, trasporto, prenotazione, ristorante o luogo salvato); salvato l'elemento, nasce subito la sua voce nell'itinerario. Per la bucket list resta «Cerca»."],

@@ -1,7 +1,10 @@
-// Test automatici del carosello foto degli alloggi.
-// Casi, ad esempio: "without a Google place there is a placeholder and no request", "only cards near the screen ask for photos".
+// Test automatici delle foto degli alloggi con le regole di costo
+// (30/11/2026): nessuna richiesta all'apertura della lista, UNA foto al
+// tocco di "Mostra foto" ricordata per la sessione, visore con l'autore,
+// al primo errore resta l'icona e non si riprova.
 
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
+import 'package:amaterasutrip/core/places/amaterasu_photo_budget.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +32,8 @@ class _ThrowingInfo extends FakePlaceInfo {
 }
 
 void main() {
+  setUp(AmaterasuPhotoBudget.reset);
+
   testWidgets('without a Google place there is a placeholder and no request', (
     tester,
   ) async {
@@ -46,56 +51,47 @@ void main() {
     expect(info.photoCalls, isEmpty);
   });
 
-  testWidgets('first photo in the card; viewer with arrows and authors', (
+  testWidgets('one photo only on tap; viewer with its author; no new request', (
     tester,
   ) async {
     final info = FakePlaceInfo(photosResult: _photos);
-    await tester.pumpWidget(
-      staysTestApp(
-        const TripHotelsPage(tripId: 't1'),
-        stays: [testStay('s1', placeId: 'ChIJ1')],
-        repository: FakeTripStaysRepository(),
-        placeInfo: info,
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('stay-photos')), findsOneWidget);
-    // In the card: first photo, count and Google mark, no author names.
-    expect(find.text('Aiko'), findsNothing);
-    expect(find.byKey(const Key('stay-photo-count')), findsOneWidget);
-    expect(find.text('Google Maps'), findsOneWidget);
-    expect(find.byKey(const Key('stay-photo-next')), findsNothing);
+    Future<void> open() async {
+      await tester.pumpWidget(
+        staysTestApp(
+          const TripHotelsPage(tripId: 't1'),
+          stays: [testStay('s1', placeId: 'ChIJ1')],
+          repository: FakeTripStaysRepository(),
+          placeInfo: info,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
 
+    await open();
+    // Opening the list asks nothing.
+    expect(info.photoCalls, isEmpty);
+    expect(find.byKey(const Key('stay-photo-placeholder')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('stay-photo-load')));
+    await tester.pumpAndSettle();
+    expect(info.photoCalls, ['ChIJ1']);
+    expect(find.byKey(const Key('stay-photos')), findsOneWidget);
+    expect(find.byKey(const Key('stay-photo-count')), findsNothing);
+    expect(find.text('Google Maps'), findsOneWidget);
     await tester.tap(find.byKey(const Key('stay-photos')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('stay-photo-viewer')), findsOneWidget);
     expect(find.text('Aiko'), findsOneWidget);
-    expect(find.byKey(const Key('stay-photo-prev')), findsNothing);
-
-    await tester.tap(find.byKey(const Key('stay-photo-next')));
-    await tester.pumpAndSettle();
-    expect(find.text('Ben'), findsOneWidget);
-    expect(find.byKey(const Key('stay-photo-prev')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('stay-photo-next')));
-    await tester.pumpAndSettle();
     expect(find.byKey(const Key('stay-photo-next')), findsNothing);
     await tester.tap(find.byKey(const Key('stay-photo-close')));
     await tester.pumpAndSettle();
-
-    // Rebuilding the page does not ask Google again.
-    await tester.pumpWidget(
-      staysTestApp(
-        const TripHotelsPage(tripId: 't1'),
-        stays: [testStay('s1', placeId: 'ChIJ1')],
-        repository: FakeTripStaysRepository(),
-        placeInfo: info,
-      ),
-    );
-    await tester.pumpAndSettle();
+    // Opening again shows the remembered photo without asking Google.
+    await open();
+    expect(find.byKey(const Key('stay-photos')), findsOneWidget);
     expect(info.photoCalls, ['ChIJ1']);
   });
 
-  testWidgets('a failed request shows the placeholder', (tester) async {
+  testWidgets('a failed request: icon, and no more photos this session', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       staysTestApp(
         const TripHotelsPage(tripId: 't1'),
@@ -105,7 +101,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('stay-photo-load')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('stay-photo-placeholder')), findsOneWidget);
+    // Quota exhausted: no button, no retry.
+    expect(find.byKey(const Key('stay-photo-load')), findsNothing);
+    expect(AmaterasuPhotoBudget.blocked, isTrue);
   });
 
   for (final (width, height) in [(1000.0, 220.0), (360.0, 160.0)]) {
@@ -131,7 +132,7 @@ void main() {
     });
   }
 
-  testWidgets('only cards near the screen ask for photos', (tester) async {
+  testWidgets('a list of 12 stays asks no photo', (tester) async {
     final info = FakePlaceInfo(photosResult: _photos);
     await tester.pumpWidget(
       staysTestApp(
@@ -151,7 +152,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(info.photoCalls.length, lessThan(6));
-    expect(info.photoCalls.first, 'p0');
+    expect(info.photoCalls, isEmpty);
   });
 }
