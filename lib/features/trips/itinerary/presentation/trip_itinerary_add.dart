@@ -17,6 +17,7 @@ import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_ref.dart';
 import 'trip_itinerary_add_search.dart';
 import 'trip_itinerary_editor.dart';
+import 'trip_itinerary_new_element.dart';
 
 /// Singular name of a section in the "+" choice.
 String tripItinerarySectionName(AppLocalizations l10n, TripSearchSection s) =>
@@ -38,6 +39,7 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
   required String uid,
   required List<TripItineraryRef> catalog,
   required Set<String> linked,
+  Future<TripItineraryRef?> Function(TripSearchSection section)? createNew,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   TripItineraryItem free(TripItineraryKind kind) => TripItineraryItem(
@@ -113,12 +115,18 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
   if (picked is TripItineraryKind) {
     start = free(picked);
   } else {
-    final ref = await searchTripItineraryRef(
+    final section = picked as TripSearchSection;
+    final found = await searchTripItineraryRef(
       context,
-      section: picked as TripSearchSection,
+      section: section,
       catalog: catalog,
       linked: linked,
+      canCreate:
+          createNew != null && tripItineraryNewSections.contains(section),
     );
+    if (found == null || !context.mounted) return null;
+    // "Nuovo": the real editor of the section, then the item.
+    final ref = found.createNew ? await createNew!(section) : found.ref;
     if (ref == null) return null;
     final items = ref.newItems(tripId: tripId, uid: uid, fallbackDay: day);
     // Dates of the element: taken automatically, nothing to ask.

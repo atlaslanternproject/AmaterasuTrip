@@ -1,11 +1,13 @@
 // "Cerca" del "+" dell'Itinerario: gli elementi esistenti di una sezione
 // (catalogo letto con la Mappa), cercati per nome; quelli non ancora
 // nell'itinerario per primi, gli altri con la scritta "Già
-// nell'itinerario". Restituisce l'elemento scelto.
+// nell'itinerario". In cima "Nuovo" (editor vero della sezione) dove si
+// può. Restituisce l'elemento scelto oppure la richiesta di uno nuovo.
 
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_text_field.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
@@ -36,14 +38,23 @@ List<TripItineraryRef> tripItinerarySearch(
     });
 }
 
-Future<TripItineraryRef?> searchTripItineraryRef(
+/// The element chosen, or [createNew] when "Nuovo" was tapped.
+typedef TripItinerarySearchResult = ({TripItineraryRef? ref, bool createNew});
+
+Future<TripItinerarySearchResult?> searchTripItineraryRef(
   BuildContext context, {
   required TripSearchSection section,
   required List<TripItineraryRef> catalog,
   required Set<String> linked,
-}) => showAmaterasuSheet<TripItineraryRef>(
+  bool canCreate = false,
+}) => showAmaterasuSheet<TripItinerarySearchResult>(
   context,
-  builder: (_) => _Search(section: section, catalog: catalog, linked: linked),
+  builder: (_) => _Search(
+    section: section,
+    catalog: catalog,
+    linked: linked,
+    canCreate: canCreate,
+  ),
 );
 
 class _Search extends StatefulWidget {
@@ -51,8 +62,10 @@ class _Search extends StatefulWidget {
     required this.section,
     required this.catalog,
     required this.linked,
+    required this.canCreate,
   });
 
+  final bool canCreate;
   final TripSearchSection section;
   final List<TripItineraryRef> catalog;
   final Set<String> linked;
@@ -89,6 +102,16 @@ class _SearchState extends State<_Search> {
               ),
             ),
             const SizedBox(height: 8),
+            if (widget.canCreate) ...[
+              AmaterasuButton.secondary(
+                key: const Key('itinerary-add-new'),
+                icon: Icons.add_rounded,
+                label: l10n.itineraryAddNew,
+                onPressed: () =>
+                    Navigator.pop(context, (ref: null, createNew: true)),
+              ),
+              const SizedBox(height: 8),
+            ],
             AmaterasuTextField(
               key: const Key('itinerary-search'),
               hintText: l10n.itinerarySearchHint,
@@ -119,7 +142,7 @@ class _SearchState extends State<_Search> {
                         ),
                       )
                     : null,
-                onTap: () => Navigator.pop(context, c),
+                onTap: () => Navigator.pop(context, (ref: c, createNew: false)),
               ),
           ],
         ),

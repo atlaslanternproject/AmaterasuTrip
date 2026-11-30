@@ -24,6 +24,7 @@ import 'trip_itinerary_body.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_editor.dart';
 import 'trip_itinerary_filters.dart';
+import 'trip_itinerary_new_element.dart';
 import 'trip_itinerary_view.dart';
 
 class TripItineraryScreen extends ConsumerStatefulWidget {
@@ -113,6 +114,23 @@ class _State extends ConsumerState<TripItineraryScreen> {
         uid: _uid ?? '',
         catalog: catalog,
         linked: {for (final i in saved) '${i.section?.name}/${i.refId}'},
+        createNew: (section) async {
+          final id = await createTripSectionElement(
+            context,
+            ref,
+            tripId: widget.tripId,
+            uid: _uid ?? '',
+            section: section,
+          );
+          if (id == null) return null;
+          // Read again: the new element comes with its dates and parts.
+          final data = await ref.refresh(
+            tripMapDataProvider(widget.tripId).future,
+          );
+          return data.catalog
+              .where((c) => c.section == section && c.refId == id)
+              .firstOrNull;
+        },
       );
       // New items always at the end of their day; then the user reorders.
       for (final i in TripItineraryLogic.atEnd(saved, items ?? const [])) {

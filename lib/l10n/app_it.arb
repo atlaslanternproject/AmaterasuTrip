@@ -1278,6 +1278,7 @@
   "itineraryDatesFromElement": "Giorno e ora vengono dall'elemento collegato: si cambiano nella sua sezione e qui si aggiornano da soli.",
   "itineraryMoveUp": "Sposta su",
   "itineraryMoveDown": "Sposta giù",
+  "itineraryAddNew": "Nuovo (apri l'editor della sezione)",
   "itineraryReorder": "Riordina",
   "itineraryReorderDone": "Fine",
   "itineraryReorderHint": "Trascina le voci senza ora. Per spostare una voce con ora cambia la sua ora.",

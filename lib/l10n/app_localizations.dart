@@ -7109,6 +7109,12 @@ abstract class AppLocalizations {
   /// **'Move down'**
   String get itineraryMoveDown;
 
+  /// No description provided for @itineraryAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New (open the section editor)'**
+  String get itineraryAddNew;
+
   /// No description provided for @itineraryReorder.
   ///
   /// In en, this message translates to:

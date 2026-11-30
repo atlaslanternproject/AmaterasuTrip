@@ -1345,6 +1345,7 @@
   "itineraryDatesFromElement": "Day and time come from the linked element: change them in its section and they update here by themselves.",
   "itineraryMoveUp": "Move up",
   "itineraryMoveDown": "Move down",
+  "itineraryAddNew": "New (open the section editor)",
   "itineraryReorder": "Reorder",
   "itineraryReorderDone": "Done",
   "itineraryReorderHint": "Drag the items without a time. To move an item with a time, change its time.",
