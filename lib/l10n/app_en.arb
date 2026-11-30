@@ -1376,6 +1376,7 @@
   "itineraryNoDates": "The trip has no dates yet: set them to build the itinerary day by day.",
   "itineraryNoDatesAction": "Set the dates",
   "mapOpenSection": "Open the section",
+  "mapGoTo": "Take me to the item",
   "mapOpenMaps": "Open in Maps",
   "mapPlaces": "{count, plural, =1{1 place} other{{count} places}}",
   "@mapPlaces": {"placeholders":{"count":{"type":"int"}}},

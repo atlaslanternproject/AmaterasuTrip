@@ -47,11 +47,15 @@ part 'bucket_method_vote.dart';
 part 'bucket_method_page_view.dart';
 part 'bucket_total_count.dart';
 part 'bucket_method_preferences.dart';
+part 'bucket_focus_part.dart';
 
 class TripBucketListPage extends StatefulWidget {
-  const TripBucketListPage({super.key, required this.tripId});
+  const TripBucketListPage({super.key, required this.tripId, this.focusId});
 
   final String tripId;
+
+  /// Activity to reach and highlight (from the Map, ?focus=).
+  final String? focusId;
 
   @override
   State<TripBucketListPage> createState() => _TripBucketListPageState();
@@ -63,6 +67,9 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   final DestinationPlacesService _places = const DestinationPlacesService();
 
   final List<BucketListItem> _items = [];
+  late String? _focusId = widget.focusId;
+  bool _focusShown = false;
+  final _focusKey = GlobalKey();
   String? _bucketOwnerUid;
   Future<List<_BucketPendingGroup>> _pendingDeletionFuture = Future.value([]);
   final Map<String, Map<String, BucketPriority>> _itemVotes = {};

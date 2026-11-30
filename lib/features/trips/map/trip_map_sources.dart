@@ -66,6 +66,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
                 ? TripBookingStatus.booked
                 : TripBookingStatus.toBook,
             person: x.createdByUid,
+            placeId: x.googlePlaceId,
           ),
         ],
         TripItineraryRef(
@@ -255,6 +256,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             b.longitude,
             zone: b.city,
             person: b.createdByUid,
+            placeId: b.googlePlaceId,
           ),
         ],
         TripItineraryRef(

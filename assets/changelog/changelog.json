@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.81.0",
+      "date": "2026-11-30",
+      "it": ["Mappa: il riquadro in basso è una card con la foto del luogo (si carica solo toccando «Mostra foto»). «Apri la sezione» mostra prima una finestra con le informazioni importanti; poi «Portami alla selezione» apre la sezione, scorre fino all'elemento e lo evidenzia (anche nella bucket list)."],
+      "en": ["Map: the bottom panel is a card with the place photo (it loads only when you tap «Show photo»). «Open the section» first shows a window with the key information; then «Take me to the item» opens the section, scrolls to the item and highlights it (also in the bucket list)."]
+    },
+    {
       "version": "1.80.0",
       "date": "2026-11-30",
       "it": ["Mappa e vista Mappa dell'Itinerario più pulite: niente negozi, luoghi e fermate di Google, solo i tuoi pin. Toccando un pin la mappa si avvicina; se più voci sono nello stesso luogo, nel riquadro in basso si scorrono con le frecce («1/3»)."],

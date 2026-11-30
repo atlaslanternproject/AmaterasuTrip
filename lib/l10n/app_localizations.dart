@@ -7289,6 +7289,12 @@ abstract class AppLocalizations {
   /// **'Open the section'**
   String get mapOpenSection;
 
+  /// No description provided for @mapGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take me to the item'**
+  String get mapGoTo;
+
   /// No description provided for @mapOpenMaps.
   ///
   /// In en, this message translates to:

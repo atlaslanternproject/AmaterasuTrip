@@ -1308,6 +1308,7 @@
   "itineraryNoDates": "Il viaggio non ha ancora le date: impostale per costruire l'itinerario giorno per giorno.",
   "itineraryNoDatesAction": "Imposta le date",
   "mapOpenSection": "Apri la sezione",
+  "mapGoTo": "Portami alla selezione",
   "mapOpenMaps": "Apri su Maps",
   "mapPlaces": "{count, plural, =1{1 luogo} other{{count} luoghi}}",
   "mapNorth": "Nord in alto",
