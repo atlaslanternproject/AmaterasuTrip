@@ -1,6 +1,7 @@
 // Vista mappa comune a Mappa e Itinerario: la mappa (o quella finta dei
 // test), il numero dei luoghi mostrati (e di quelli senza posizione, che
-// si toccano per vederne l'elenco) e il riquadro del luogo toccato. Linee tratteggiate per giorno, in ordine.
+// si toccano per vederne l'elenco) e il riquadro del luogo toccato (più
+// voci nello stesso luogo: frecce "1/3"). Linee tratteggiate per giorno.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,14 +69,25 @@ class TripMapView extends ConsumerStatefulWidget {
   ConsumerState<TripMapView> createState() => _TripMapViewState();
 }
 
+/// Points at the same place as [p] (within about ten metres), [p] first.
+List<TripMapPoint> tripMapSamePlace(List<TripMapPoint> all, TripMapPoint p) => [
+  p,
+  for (final o in all)
+    if (o.id != p.id &&
+        (o.latitude - p.latitude).abs() < 1e-4 &&
+        (o.longitude - p.longitude).abs() < 1e-4)
+      o,
+];
+
 class _TripMapViewState extends ConsumerState<TripMapView> {
-  TripMapPoint? _selected;
+  List<TripMapPoint> _group = const [];
+  int _index = 0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final canvas = ref.watch(tripMapCanvasProvider);
-    final selected = _selected;
+    final selected = _group.isEmpty ? null : _group[_index];
     final missing = widget.withoutPosition;
     return Stack(
       children: [
@@ -83,7 +95,10 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
           child: canvas(
             widget.points,
             widget.routes,
-            (p) => setState(() => _selected = p),
+            (p) => setState(() {
+              _group = tripMapSamePlace(widget.points, p);
+              _index = 0;
+            }),
             widget.dimmed,
           ),
         ),
@@ -148,10 +163,41 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 560),
-                child: TripMapPanel(
-                  tripId: widget.tripId,
-                  point: selected,
-                  onClose: () => setState(() => _selected = null),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_group.length > 1)
+                      Material(
+                        key: const Key('map-same-place'),
+                        color: AmaterasuColors.surfaceCard,
+                        borderRadius: BorderRadius.circular(12),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              key: const Key('map-prev'),
+                              icon: const Icon(Icons.chevron_left_rounded),
+                              onPressed: _index == 0
+                                  ? null
+                                  : () => setState(() => _index--),
+                            ),
+                            Text('${_index + 1}/${_group.length}'),
+                            IconButton(
+                              key: const Key('map-next'),
+                              icon: const Icon(Icons.chevron_right_rounded),
+                              onPressed: _index == _group.length - 1
+                                  ? null
+                                  : () => setState(() => _index++),
+                            ),
+                          ],
+                        ),
+                      ),
+                    TripMapPanel(
+                      tripId: widget.tripId,
+                      point: selected,
+                      onClose: () => setState(() => _group = const []),
+                    ),
+                  ],
                 ),
               ),
             ),
