@@ -25,6 +25,9 @@ import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_priority.
 import 'package:amaterasutrip/features/trips/bucket_list/presentation/widgets/bucket_place_photo.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_element.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 
 part 'bucket_activity_editor_part.dart';
 part 'bucket_activity_delete_request_part.dart';

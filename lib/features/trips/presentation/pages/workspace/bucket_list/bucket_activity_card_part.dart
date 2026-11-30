@@ -129,6 +129,18 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   ),
                 ),
               ),
+              // Same action as the cards of the new sections (1.84.0).
+              IconButton(
+                key: Key('bucket-add-itinerary-${item.id}'),
+                tooltip: AppLocalizations.of(context)!.itineraryAddThis,
+                onPressed: () => addElementToTripItinerary(
+                  context,
+                  tripId: widget.tripId,
+                  section: TripSearchSection.bucketList,
+                  refId: item.id,
+                ),
+                icon: const Icon(Icons.playlist_add_rounded, color: amber),
+              ),
               IconButton(
                 tooltip: _t('Modifica attività', 'Edit activity'),
                 onPressed: () => _openEditor(item),
