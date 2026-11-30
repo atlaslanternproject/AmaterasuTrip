@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
+import 'trip_map_kind.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 
 class TripMapPoint {
@@ -24,6 +25,7 @@ class TripMapPoint {
     this.freeDay = false,
     this.number,
     this.placeId,
+    this.givenKind,
   });
 
   /// Point of an itinerary item (null when the item has no position).
@@ -66,7 +68,14 @@ class TripMapPoint {
   final String? placeId;
 
   /// Section icon (a free item: the note icon).
-  IconData get icon => section?.icon ?? Icons.edit_note_rounded;
+  /// Kind set by the source (with its category); else from section and name.
+  final TripMapKind? givenKind;
+
+  /// Kind of place (pin icon and legend): from the section, the category
+  /// and the name.
+  TripMapKind get kind => givenKind ?? tripMapKindOf(section, name: title);
+
+  IconData get icon => kind.icon;
 
   double get latitude => place.latitude!;
   double get longitude => place.longitude!;

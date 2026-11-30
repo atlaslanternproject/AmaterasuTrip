@@ -7,6 +7,7 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
+import 'trip_map_kind.dart';
 import 'trip_map_point.dart';
 
 /// Collects points, counts the elements without a position and keeps the
@@ -40,6 +41,7 @@ TripMapPoint? tripMapPointAt(
   TripBookingStatus? status,
   String? person,
   String? placeId,
+  String? category,
 }) => lat == null || lng == null
     ? null
     : TripMapPoint(
@@ -58,6 +60,7 @@ TripMapPoint? tripMapPointAt(
         status: status,
         personUid: person,
         placeId: placeId,
+        givenKind: tripMapKindOf(section, category: category, name: title),
       );
 
 TripMapPoint? tripMapPointOf(
@@ -71,6 +74,7 @@ TripMapPoint? tripMapPointOf(
   String? time,
   TripBookingStatus? status,
   String? person,
+  String? category,
 }) => tripMapPointAt(
   id,
   s,
@@ -85,6 +89,7 @@ TripMapPoint? tripMapPointOf(
   status: status,
   person: person,
   placeId: p.placeId,
+  category: category,
 );
 
 /// A section place as an itinerary place (null without a name).

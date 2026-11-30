@@ -7295,6 +7295,138 @@ abstract class AppLocalizations {
   /// **'Take me to the item'**
   String get mapGoTo;
 
+  /// No description provided for @mapLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get mapLegend;
+
+  /// No description provided for @mapLegendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kind comes from the section, the category and the name of the place.'**
+  String get mapLegendHint;
+
+  /// No description provided for @mapKindStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get mapKindStay;
+
+  /// No description provided for @mapKindFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight'**
+  String get mapKindFlight;
+
+  /// No description provided for @mapKindTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get mapKindTrain;
+
+  /// No description provided for @mapKindBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus'**
+  String get mapKindBus;
+
+  /// No description provided for @mapKindFerry.
+  ///
+  /// In en, this message translates to:
+  /// **'Ferry'**
+  String get mapKindFerry;
+
+  /// No description provided for @mapKindCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Car and transfer'**
+  String get mapKindCar;
+
+  /// No description provided for @mapKindTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Other transport'**
+  String get mapKindTransport;
+
+  /// No description provided for @mapKindTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket or entry'**
+  String get mapKindTicket;
+
+  /// No description provided for @mapKindTour.
+  ///
+  /// In en, this message translates to:
+  /// **'Tour or excursion'**
+  String get mapKindTour;
+
+  /// No description provided for @mapKindRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant and food'**
+  String get mapKindRestaurant;
+
+  /// No description provided for @mapKindTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple, shrine or church'**
+  String get mapKindTemple;
+
+  /// No description provided for @mapKindMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum or gallery'**
+  String get mapKindMuseum;
+
+  /// No description provided for @mapKindPark.
+  ///
+  /// In en, this message translates to:
+  /// **'Park, garden and nature'**
+  String get mapKindPark;
+
+  /// No description provided for @mapKindSight.
+  ///
+  /// In en, this message translates to:
+  /// **'Sight'**
+  String get mapKindSight;
+
+  /// No description provided for @mapKindShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get mapKindShopping;
+
+  /// No description provided for @mapKindNightlife.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightlife'**
+  String get mapKindNightlife;
+
+  /// No description provided for @mapKindCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City or area'**
+  String get mapKindCity;
+
+  /// No description provided for @mapKindExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience or event'**
+  String get mapKindExperience;
+
+  /// No description provided for @mapKindPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get mapKindPlace;
+
+  /// No description provided for @mapKindFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free item'**
+  String get mapKindFree;
+
   /// No description provided for @mapOpenMaps.
   ///
   /// In en, this message translates to:
