@@ -46,6 +46,9 @@ class TripItineraryCodec implements TripSectionCodec<TripItineraryItem> {
     'actualText',
     'actualSection',
     'actualRefId',
+    'endDay',
+    'part',
+    'stopIndex',
   ];
 
   @override
@@ -71,6 +74,9 @@ class TripItineraryCodec implements TripSectionCodec<TripItineraryItem> {
     'actualText': ?TripSectionFields.clean(i.actual),
     'actualSection': ?i.actualSection?.name,
     'actualRefId': ?i.actualRefId,
+    if (i.endDay != null) 'endDay': TripStayDates.format(i.endDay!),
+    'part': ?i.part?.name,
+    'stopIndex': ?i.stopIndex,
   };
 
   static TripSearchSection? _section(Object? name) =>
@@ -119,6 +125,11 @@ class TripItineraryCodec implements TripSectionCodec<TripItineraryItem> {
       actual: text('actualText'),
       actualSection: _section(data['actualSection']),
       actualRefId: text('actualRefId'),
+      endDay: TripStayDates.parse(data['endDay']),
+      part: TripItineraryPart.values
+          .where((p) => p.name == data['part'])
+          .firstOrNull,
+      stopIndex: data['stopIndex'] is int ? data['stopIndex'] as int : null,
     );
   }
 
@@ -148,6 +159,15 @@ class TripItineraryCodec implements TripSectionCodec<TripItineraryItem> {
             (i.section == null || i.refId == null),
         TripSectionProblemKind.other,
         'ref',
+      )
+      ..check(
+        (i.stopIndex != null &&
+                (i.part != TripItineraryPart.stop ||
+                    i.stopIndex! < 0 ||
+                    i.stopIndex! > 2)) ||
+            (i.endDay != null && i.endDay!.isBefore(i.day)),
+        TripSectionProblemKind.other,
+        'part',
       )
       ..check(
         badId(i.refId) || badId(i.actualRefId),

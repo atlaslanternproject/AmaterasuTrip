@@ -1,7 +1,9 @@
 // "Aggiungi voce" dell'Itinerario (decisione 13): prima si sceglie cosa
 // aggiungere (voce libera, giornata libera o una sezione); per una sezione
-// si cerca tra i suoi elementi ("Nuovo" arriva al passo 3). Poi lo stesso
-// editor con giorno e ora facoltativa; l'autore è chi aggiunge.
+// si cerca tra i suoi elementi ("Nuovo" arriva al passo 3d). Se l'elemento
+// ha già le sue date le voci nascono subito (un trasporto: una per parte),
+// altrimenti lo stesso editor con giorno e ora facoltativa. Autore: chi
+// aggiunge.
 
 import 'package:flutter/material.dart';
 
@@ -27,7 +29,8 @@ String tripItinerarySectionName(AppLocalizations l10n, TripSearchSection s) =>
       _ => l10n.itineraryKindBucket,
     };
 
-Future<TripItineraryItem?> addTripItineraryItem(
+/// The new items (several for a transport, one per part), or null.
+Future<List<TripItineraryItem>?> addTripItineraryItem(
   BuildContext context, {
   required DateTime day,
   required List<DateTime> days,
@@ -106,7 +109,7 @@ Future<TripItineraryItem?> addTripItineraryItem(
     ),
   );
   if (picked == null || !context.mounted) return null;
-  final TripItineraryItem? start;
+  final TripItineraryItem start;
   if (picked is TripItineraryKind) {
     start = free(picked);
   } else {
@@ -116,8 +119,13 @@ Future<TripItineraryItem?> addTripItineraryItem(
       catalog: catalog,
       linked: linked,
     );
-    start = ref?.newItem(tripId: tripId, uid: uid, day: day);
+    if (ref == null) return null;
+    final items = ref.newItems(tripId: tripId, uid: uid, fallbackDay: day);
+    // Dates of the element: taken automatically, nothing to ask.
+    if (ref.dated) return items;
+    start = items.single;
   }
-  if (start == null || !context.mounted) return null;
-  return editTripItineraryItem(context, item: start, days: days);
+  if (!context.mounted) return null;
+  final edited = await editTripItineraryItem(context, item: start, days: days);
+  return edited == null ? null : [edited];
 }

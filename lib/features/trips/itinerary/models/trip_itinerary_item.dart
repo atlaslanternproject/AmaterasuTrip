@@ -2,13 +2,17 @@
 // trips/{tripId}/itinerary: riferimento a un elemento di una sezione, voce
 // libera o giornata libera; giorno, ora e ora di fine facoltative, ordine a
 // mano, luogo con zona, "fatto invece" (testo o elemento). L'autore è chi
-// l'ha aggiunta (filtro persona).
+// l'ha aggiunta (filtro persona). Le voci collegate leggono giorno, ora e
+// ultimo giorno dall'elemento; un trasporto ha una voce per parte.
 
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 
 enum TripItineraryKind { ref, free, freeDay }
+
+/// Part of a transport: one item each, linked to the same transport.
+enum TripItineraryPart { departure, stop, arrival }
 
 /// A position on the map with its zone (area or city).
 class TripItineraryPlace {
@@ -47,6 +51,9 @@ class TripItineraryItem implements TripSectionItem {
     this.actual,
     this.actualSection,
     this.actualRefId,
+    this.endDay,
+    this.part,
+    this.stopIndex,
   });
 
   @override
@@ -81,6 +88,21 @@ class TripItineraryItem implements TripSectionItem {
   final TripSearchSection? actualSection;
   final String? actualRefId;
 
+  /// Last day of an item over more days (e.g. the check-out of a stay).
+  final DateTime? endDay;
+
+  /// Transport part and, for a stop, its index (0..2).
+  final TripItineraryPart? part;
+  final int? stopIndex;
+
+  /// Key of the linked element part: "section/id" or "section/id/part/n".
+  String get refKey => [
+    section?.name,
+    refId,
+    if (part != null) part!.name,
+    if (stopIndex != null) stopIndex,
+  ].join('/');
+
   @override
   String? get expenseId => null;
 
@@ -103,6 +125,7 @@ class TripItineraryItem implements TripSectionItem {
     String? Function()? actual,
     TripItineraryPlace? Function()? place,
     TripBookingStatus? Function()? status,
+    DateTime? Function()? endDay,
   }) => TripItineraryItem(
     id: id ?? this.id,
     tripId: tripId,
@@ -121,5 +144,8 @@ class TripItineraryItem implements TripSectionItem {
     actual: actual == null ? this.actual : actual(),
     actualSection: actualSection,
     actualRefId: actualRefId,
+    endDay: endDay == null ? this.endDay : endDay(),
+    part: part,
+    stopIndex: stopIndex,
   );
 }

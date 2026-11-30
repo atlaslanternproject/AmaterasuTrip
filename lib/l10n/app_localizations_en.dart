@@ -3697,6 +3697,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get itineraryDeleteLegsBody => 'Every part of this transport (departure, stops and arrival) leaves the itinerary; the transport stays in its section.';
+
+  @override
+  String itineraryPartDeparture(String place) {
+    return 'Departure from $place';
+  }
+
+  @override
+  String itineraryPartStop(String place) {
+    return 'Stop in $place';
+  }
+
+  @override
+  String itineraryPartArrival(String place) {
+    return 'Arrival in $place';
+  }
+
+  @override
+  String itineraryUntil(String day) {
+    return 'until $day';
+  }
+
+  @override
+  String get itineraryDatesFromElement => 'Day and time come from the linked element: change them in its section and they update here by themselves.';
+
+  @override
   String get itineraryReorder => 'Reorder';
 
   @override
