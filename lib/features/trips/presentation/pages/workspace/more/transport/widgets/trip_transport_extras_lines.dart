@@ -1,4 +1,5 @@
-// Righe e link aggiunti alla card di un trasporto: scalo calcolato, posti
+// Righe e link aggiunti alla card di un trasporto: scali scritti (1.75.0)
+// con l'ora di arrivo e ripartenza, scalo calcolato, posti
 // per passeggero, apertura del check-in online, ora per arrivare in
 // aeroporto, noleggio (carburante e franchigia) e "Stato del volo".
 
@@ -7,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_schedule.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_transport_labels.dart';
 
@@ -24,7 +26,17 @@ List<TripSectionLine> tripTransportExtraLines(
     for (final e in extras.seats.entries)
       if (!e.value.isEmpty) '${nameOf(e.key)} ${e.value.label}',
   ];
+  String stop(TripTransportStop s) => [
+    s.name ?? '',
+    [s.arrivalTime, s.departureTime].whereType<String>().join('–'),
+  ].where((p) => p.isNotEmpty).join(' ');
   return [
+    if (extras.stops.isNotEmpty)
+      TripSectionLine(
+        Icons.more_horiz_rounded,
+        l10n.transportStopsValue(extras.stops.map(stop).join(' · ')),
+        key: Key('transport-stops-${item.id}'),
+      ),
     if (layover != null)
       TripSectionLine(
         Icons.connecting_airports_rounded,

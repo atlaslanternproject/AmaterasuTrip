@@ -95,6 +95,19 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             status: t.status,
             person: t.createdByUid,
           ),
+          // One pin per stop (1.75.0), between departure and arrival.
+          for (final (i, stop) in t.extras.stops.indexed)
+            tripMapPointOf(
+              'transport-${t.id}-stop-$i',
+              TripSearchSection.transports,
+              t.id,
+              title,
+              stop.place,
+              day: stop.day,
+              time: stop.arrivalTime ?? stop.departureTime,
+              status: t.status,
+              person: t.createdByUid,
+            ),
           tripMapPointOf(
             'transport-${t.id}-to',
             TripSearchSection.transports,

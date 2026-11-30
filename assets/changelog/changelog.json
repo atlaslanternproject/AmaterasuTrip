@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.75.0",
+      "date": "2026-11-30",
+      "it": ["Trasporti: nuova sezione a tendina «Scali» nell'editor, fino a 3 scali con luogo, arrivo e ripartenza (tutto facoltativo). Gli scali compaiono sulla card e sulla Mappa, con un pin ciascuno."],
+      "en": ["Transport: new «Stops» drop-down section in the editor, up to 3 stops with place, arrival and departure (all optional). Stops appear on the card and on the Map, one pin each."]
+    },
+    {
       "version": "1.74.0",
       "date": "2026-11-26",
       "it": ["Assistenza: «Segnala un problema» e «Suggerisci un'idea» ora funzionano come «Contatti»: aprono la tua app di posta con un'email già pronta (oggetto, versione, build e lingua). L'app non salva più i messaggi su Firebase.","Informativa (7.1) e tabella della conformità aggiornate."],

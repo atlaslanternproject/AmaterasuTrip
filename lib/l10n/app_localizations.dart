@@ -9191,6 +9191,48 @@ abstract class AppLocalizations {
   /// **'Seats: {seats}'**
   String transportSeatsValue(String seats);
 
+  /// No description provided for @transportStops.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops'**
+  String get transportStops;
+
+  /// No description provided for @transportStopsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No stops'**
+  String get transportStopsNone;
+
+  /// No description provided for @transportStopNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {number}'**
+  String transportStopNumber(int number);
+
+  /// No description provided for @transportStopPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop place'**
+  String get transportStopPlace;
+
+  /// No description provided for @transportStopAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a stop'**
+  String get transportStopAdd;
+
+  /// No description provided for @transportStopRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the stop'**
+  String get transportStopRemove;
+
+  /// No description provided for @transportStopsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops: {stops}'**
+  String transportStopsValue(String stops);
+
   /// No description provided for @transportBookedViaValue.
   ///
   /// In en, this message translates to:

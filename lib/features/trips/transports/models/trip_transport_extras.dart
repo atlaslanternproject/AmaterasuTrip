@@ -1,9 +1,11 @@
 // Dettagli aggiunti ai trasporti nella 1.27.0: posto per passeggero
 // (lettera/carrozza e numero), apertura del check-in online e link,
-// anticipo per arrivare in aeroporto, carburante e franchigia del noleggio.
+// anticipo per arrivare in aeroporto, carburante e franchigia del noleggio;
+// fusi per città (1.38.0) e scali (1.75.0, TripTransportStop).
 
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_problem.dart';
+import 'trip_transport_stop.dart';
 
 class TripTransportSeat {
   const TripTransportSeat({this.letter, this.seat});
@@ -30,6 +32,7 @@ class TripTransportExtras {
     this.departureCity,
     this.arrivalZone,
     this.arrivalCity,
+    this.stops = const [],
   });
 
   static const textMax = 60;
@@ -58,6 +61,9 @@ class TripTransportExtras {
   final String? arrivalZone;
   final String? arrivalCity;
 
+  /// Stops between departure and arrival, in order (at most 3).
+  final List<TripTransportStop> stops;
+
   static final zonePattern = RegExp(r'^[A-Za-z0-9_+/-]{1,64}$');
 
   TripTransportExtras withZones({
@@ -65,18 +71,31 @@ class TripTransportExtras {
     required String? departureCity,
     required String? arrivalZone,
     required String? arrivalCity,
-  }) => TripTransportExtras(
-    seats: seats,
-    checkInHoursBefore: checkInHoursBefore,
-    checkInUrl: checkInUrl,
-    airportMinutesBefore: airportMinutesBefore,
-    fuelPolicy: fuelPolicy,
-    deductible: deductible,
-    departureZone: departureZone,
-    departureCity: departureCity,
-    arrivalZone: arrivalZone,
-    arrivalCity: arrivalCity,
-  );
+  }) => _with(zones: (departureZone, departureCity, arrivalZone, arrivalCity));
+
+  /// The same extras with [list] as stops.
+  TripTransportExtras withStops(List<TripTransportStop> list) =>
+      _with(stops: list);
+
+  TripTransportExtras _with({
+    (String?, String?, String?, String?)? zones,
+    List<TripTransportStop>? stops,
+  }) {
+    final z = zones ?? (departureZone, departureCity, arrivalZone, arrivalCity);
+    return TripTransportExtras(
+      seats: seats,
+      checkInHoursBefore: checkInHoursBefore,
+      checkInUrl: checkInUrl,
+      airportMinutesBefore: airportMinutesBefore,
+      fuelPolicy: fuelPolicy,
+      deductible: deductible,
+      departureZone: z.$1,
+      departureCity: z.$2,
+      arrivalZone: z.$3,
+      arrivalCity: z.$4,
+      stops: stops ?? this.stops,
+    );
+  }
 
   /// Saved together in the "extras" map of the transport document.
   static const keys = ['extras'];
@@ -102,6 +121,7 @@ class TripTransportExtras {
       'departureCity': ?clean(departureCity),
       'arrivalZone': ?clean(arrivalZone),
       'arrivalCity': ?clean(arrivalCity),
+      if (stops.isNotEmpty) 'stops': [for (final s in stops) s.toMap()],
     };
     return map.isEmpty ? const {} : {'extras': map};
   }
@@ -137,6 +157,7 @@ class TripTransportExtras {
       departureCity: text('departureCity'),
       arrivalZone: text('arrivalZone'),
       arrivalCity: text('arrivalCity'),
+      stops: TripTransportStop.listFrom(data['stops']),
     );
   }
 
@@ -176,6 +197,11 @@ class TripTransportExtras {
         minutes != null && (minutes < 0 || minutes > airportMinutesMax),
         other,
         'airportMinutes',
+      )
+      ..check(
+        stops.length > TripTransportStop.max || stops.any((s) => s.invalid),
+        other,
+        'stops',
       )
       ..check(
         TripSectionFields.badLink(checkInUrl),

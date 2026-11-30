@@ -25,6 +25,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_transport_labels.dart';
 import 'trip_transport_draft.dart';
 import 'trip_transport_extras_block.dart';
+import 'trip_transport_stops_block.dart';
 
 part 'trip_transport_editor_blocks.dart';
 
@@ -113,6 +114,12 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         _typeBlock(l10n),
         _routeBlock(l10n),
         _timesBlock(l10n),
+        TripTransportStopsBlock(
+          stops: _draft.stops,
+          places: widget.places,
+          firstDay: _draft.departureDate,
+          onChanged: _changed,
+        ),
         _serviceBlock(l10n),
         _bookingBlock(l10n),
         TripTransportExtrasBlock(

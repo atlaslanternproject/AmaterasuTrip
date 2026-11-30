@@ -4867,6 +4867,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get transportStops => 'Stops';
+
+  @override
+  String get transportStopsNone => 'No stops';
+
+  @override
+  String transportStopNumber(int number) {
+    return 'Stop $number';
+  }
+
+  @override
+  String get transportStopPlace => 'Stop place';
+
+  @override
+  String get transportStopAdd => 'Add a stop';
+
+  @override
+  String get transportStopRemove => 'Remove the stop';
+
+  @override
+  String transportStopsValue(String stops) {
+    return 'Stops: $stops';
+  }
+
+  @override
   String transportBookedViaValue(String name) {
     return 'Booked on $name';
   }

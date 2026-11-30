@@ -4867,6 +4867,31 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get transportStops => 'Scali';
+
+  @override
+  String get transportStopsNone => 'Nessuno scalo';
+
+  @override
+  String transportStopNumber(int number) {
+    return 'Scalo $number';
+  }
+
+  @override
+  String get transportStopPlace => 'Luogo dello scalo';
+
+  @override
+  String get transportStopAdd => 'Aggiungi scalo';
+
+  @override
+  String get transportStopRemove => 'Togli scalo';
+
+  @override
+  String transportStopsValue(String stops) {
+    return 'Scali: $stops';
+  }
+
+  @override
   String transportBookedViaValue(String name) {
     return 'Prenotato su $name';
   }
