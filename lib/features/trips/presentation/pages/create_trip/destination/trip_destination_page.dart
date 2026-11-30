@@ -77,7 +77,8 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
 
     final query = value.trim();
 
-    if (query.length < 2) {
+    // Cost rules: at least 3 characters and a pause while typing.
+    if (query.length < 3) {
       setState(() {
         _predictions = const [];
         _searching = false;
@@ -88,7 +89,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
       return;
     }
 
-    _debounce = Timer(const Duration(milliseconds: 350), () => _search(query));
+    _debounce = Timer(const Duration(milliseconds: 600), () => _search(query));
   }
 
   Future<void> _search(String query) async {
@@ -284,9 +285,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                   if (_searching || _loadingDetails)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 18),
-                      child: Center(
-                        child: AmaterasuLoader(),
-                      ),
+                      child: Center(child: AmaterasuLoader()),
                     ),
 
                   if (_hasError || _noPlaceAtMapPoint)

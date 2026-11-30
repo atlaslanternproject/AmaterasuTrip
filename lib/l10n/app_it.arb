@@ -1887,6 +1887,7 @@
   "sectionsGooglePrice": "Prezzo indicativo su Google: {range}",
   "sectionsGooglePriceConverted": "Circa {range} al cambio di oggi",
   "placesPhotoOpen": "Apri le foto",
+  "placesPhotoShow": "Mostra foto",
   "placesGoogleMark": "Google Maps",
   "tripMoreChecklists": "Checklist",
   "tripMoreChecklistsSubtitle": "Valigia, documenti e cose da non dimenticare",

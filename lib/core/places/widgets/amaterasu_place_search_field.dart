@@ -59,7 +59,8 @@ class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
   }
 
   Future<void> _find() async {
-    if (_search.text.trim().length < 2 || _busy) return;
+    // Cost rules: at least 3 characters, searched only on request.
+    if (_search.text.trim().length < 3 || _busy) return;
     final l10n = AppLocalizations.of(context)!;
     setState(() => _results = null);
     await _run(() async {

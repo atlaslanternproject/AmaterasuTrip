@@ -2020,6 +2020,7 @@
   "sectionsGooglePriceConverted": "About {range} at today's rate",
   "@sectionsGooglePriceConverted": {"placeholders":{"range":{"type":"String"}}},
   "placesPhotoOpen": "Open the photos",
+  "placesPhotoShow": "Show photo",
   "placesGoogleMark": "Google Maps",
   "tripMoreChecklists": "Checklists",
   "tripMoreChecklistsSubtitle": "Packing, documents and things not to forget",

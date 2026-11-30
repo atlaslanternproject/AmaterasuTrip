@@ -54,5 +54,5 @@ abstract interface class AmaterasuPlaceInfoService {
     required String languageCode,
   });
 
-  static const maxPhotos = 5;
+  static const maxPhotos = 1;
 }

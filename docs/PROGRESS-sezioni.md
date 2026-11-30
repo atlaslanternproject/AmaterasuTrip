@@ -1891,3 +1891,10 @@ Prova: Itinerario > "+" > Ristorante > Nuovo: si apre l'editor dei ristoranti; s
 ### Riepilogo Giro 3 (1.75.0 - 1.78.0)
 Fatto: scali nei trasporti (1.75.0), date automatiche e trasporti in più voci (1.76.0), ordine unico con numeri, distanze, zona etichetta e frecce (1.77.0), "Nuovo" dall'itinerario (1.78.0). Giorni del viaggio, "Fuori dalle date", "+" con Cerca, regole e duplicazione erano già nella 1.63.0.
 Prossimo: Giro 4, prima l'audit dei costi Google (solo analisi), poi le correzioni dei costi e le funzioni di Mappa e card; CHIEDI OK sui confini delle città.
+
+## Giro 4 Mappa, card e costi Google
+### 4a Audit dei costi e regole applicate (1.79.0)
+Audit completo in docs/audit/COSTI-GOOGLE.md (chiamate, campi, sessioni, uso tipico, risparmio stimato).
+Valutazione (regola 1): (a) foto chieste in automatico da AmaterasuPlacePhotoCarousel e BucketPlacePhoto, fino a 5 per luogo; ricerca da 2 caratteri; Place Details con displayName (Pro); (b) nuovo modulo condiviso AmaterasuPhotoBudget (una foto per luogo, solo al tocco, max 8 per sessione, memoria di sessione, stop al primo errore o 429) usato identico dai due componenti; maxPhotos = 1; ricerca da 3 caratteri, pausa 600 ms nella destinazione; Place Details senza displayName quando c'è il suggerimento (Essentials); (c) bucket list (modulo approvato): cambia solo il momento della richiesta della foto e il minimo di 3 caratteri; nessun dato o regola; test foto degli alloggi riscritti, nuovo test della bucket list.
+Non fatto con motivo: mappa unica tra due pagine (costo zero entro la soglia), clickableIcons (non esiste in Flutter: arriva con lo stile pulito).
+Prova: apri Alloggi e Bucket list: nessuna foto, solo "Mostra foto"; toccalo: una foto; riapri: la foto c'è senza nuova richiesta. Crea un luogo: la ricerca parte da 3 lettere.

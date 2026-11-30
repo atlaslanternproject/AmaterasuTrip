@@ -5712,6 +5712,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placesPhotoOpen => 'Apri le foto';
 
   @override
+  String get placesPhotoShow => 'Mostra foto';
+
+  @override
   String get placesGoogleMark => 'Google Maps';
 
   @override

@@ -1,13 +1,18 @@
-// Foto Google in testa alle card (alloggi e sezioni). Nella card c'è solo la
-// prima foto: si chiede una volta per luogo, quando la card sta per apparire
-// (elenco "pigro", cache di sessione). Toccandola si apre il visore con fino
-// a 5 foto, scaricate solo lì. Nella card solo la scritta "Google Maps".
+// Foto Google in testa alle card (alloggi e sezioni), con le regole di
+// costo (AmaterasuPhotoBudget): all'apertura delle liste nessuna richiesta,
+// solo l'icona del luogo e "Mostra foto"; al tocco UNA foto, ricordata per
+// la sessione (un'altra card dello stesso luogo la riusa). Se la quota è
+// esaurita o la foto non si carica resta l'icona e non si riprova.
+// Toccando la foto si apre il visore (autori della foto e "Google Maps").
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
+import 'package:amaterasutrip/core/places/amaterasu_photo_budget.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
+import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_place_photo_marks.dart';
 import 'amaterasu_place_photo_parts.dart';
@@ -32,7 +37,7 @@ class AmaterasuPlacePhotoCarousel extends ConsumerStatefulWidget {
   final String keyPrefix;
   final double height;
 
-  /// False in the small photo of the "Elenco" view: no count, no viewer.
+  /// False in the small photo of the "Elenco" view: no button, no viewer.
   final bool controls;
 
   @override
@@ -40,81 +45,110 @@ class AmaterasuPlacePhotoCarousel extends ConsumerStatefulWidget {
 }
 
 class _CarouselState extends ConsumerState<AmaterasuPlacePhotoCarousel> {
-  Future<List<AmaterasuPlacePhoto>>? _photos;
-  String? _loadedFor;
+  List<AmaterasuPlacePhoto> _photos = const [];
+  bool _loading = false;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _load();
-  }
+  String get _id => widget.placeId?.trim() ?? '';
 
-  /// Asks for the photos only when the place or the language changes.
-  void _load() {
-    final id = widget.placeId?.trim() ?? '';
-    final language = Localizations.localeOf(context).languageCode;
-    final key = '$id|$language';
-    if (key == _loadedFor) return;
-    _loadedFor = key;
-    _photos = id.isEmpty
-        ? Future.value(const [])
-        : ref
-              .read(amaterasuPlaceInfoProvider)
-              .photos(id, languageCode: language);
-  }
-
-  @override
-  void didUpdateWidget(covariant AmaterasuPlacePhotoCarousel oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.placeId != widget.placeId) _load();
+  /// One photo, only on the user's tap.
+  Future<void> _ask() async {
+    final id = _id;
+    if (id.isEmpty || !AmaterasuPhotoBudget.take()) {
+      setState(() {});
+      return;
+    }
+    setState(() => _loading = true);
+    try {
+      final found = await ref
+          .read(amaterasuPlaceInfoProvider)
+          .photos(
+            id,
+            languageCode: Localizations.localeOf(context).languageCode,
+          );
+      final first = found.isEmpty ? null : found.first;
+      AmaterasuPhotoBudget.remember(id, first);
+      if (mounted) setState(() => _photos = [?first]);
+    } catch (_) {
+      AmaterasuPhotoBudget.block(id);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final prefix = widget.keyPrefix;
+    final id = _id;
     final placeholder = AmaterasuPhotoPlaceholder(
       icon: widget.placeholderIcon,
       keyPrefix: prefix,
     );
+    // Already seen in this session (also from another card): no request.
+    final photos = _photos.isNotEmpty
+        ? _photos
+        : [?AmaterasuPhotoBudget.photoOf<AmaterasuPlacePhoto>(id)];
+    final url = photos.isEmpty ? null : photos.first.url;
+    final canAsk =
+        widget.controls &&
+        id.isNotEmpty &&
+        !AmaterasuPhotoBudget.known(id) &&
+        AmaterasuPhotoBudget.canAsk;
     return SizedBox(
       height: widget.height,
       width: double.infinity,
-      child: FutureBuilder<List<AmaterasuPlacePhoto>>(
-        future: _photos,
-        builder: (context, snapshot) {
-          final photos = snapshot.data ?? const <AmaterasuPlacePhoto>[];
-          if (snapshot.hasError || photos.isEmpty) return placeholder;
-          return GestureDetector(
-            key: Key('$prefix-photos'),
-            onTap: widget.controls
-                ? () => showAmaterasuPhotoViewer(
-                    context,
-                    photos: photos,
-                    keyPrefix: prefix,
-                    placeholderIcon: widget.placeholderIcon,
-                  )
-                : null,
-            child: Stack(
+      child: url == null
+          ? Stack(
               fit: StackFit.expand,
               children: [
-                Image.network(
-                  photos.first.url,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => placeholder,
-                ),
-                if (widget.controls && photos.length > 1)
-                  AmaterasuPhotoCount(
-                    key: Key('$prefix-photo-count'),
-                    count: photos.length,
-                    tooltip: l10n.placesPhotoOpen,
+                placeholder,
+                if (_loading)
+                  const Center(child: AmaterasuLoader(size: 24))
+                else if (canAsk)
+                  Align(
+                    alignment: Alignment.bottomRight,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: TextButton.icon(
+                        key: Key('$prefix-photo-load'),
+                        style: TextButton.styleFrom(
+                          backgroundColor: AmaterasuColors.surfaceCard,
+                          foregroundColor: AmaterasuColors.textPrimary,
+                        ),
+                        onPressed: _ask,
+                        icon: const Icon(Icons.photo_camera_outlined, size: 16),
+                        label: Text(l10n.placesPhotoShow),
+                      ),
+                    ),
                   ),
-                if (widget.controls) const AmaterasuGoogleMark(),
               ],
+            )
+          : GestureDetector(
+              key: Key('$prefix-photos'),
+              onTap: widget.controls
+                  ? () => showAmaterasuPhotoViewer(
+                      context,
+                      photos: photos,
+                      keyPrefix: prefix,
+                      placeholderIcon: widget.placeholderIcon,
+                    )
+                  : null,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.network(
+                    url,
+                    fit: BoxFit.cover,
+                    // Quota exhausted (429) or an error: stop for the session.
+                    errorBuilder: (_, _, _) {
+                      AmaterasuPhotoBudget.block(id);
+                      return placeholder;
+                    },
+                  ),
+                  if (widget.controls) const AmaterasuGoogleMark(),
+                ],
+              ),
             ),
-          );
-        },
-      ),
     );
   }
 }

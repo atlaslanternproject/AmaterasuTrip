@@ -147,7 +147,8 @@
   ) => {
     const normalizedQuery = String(query || '').trim();
 
-    if (normalizedQuery.length < 2) {
+    // Cost rules (30/11/2026): at least 3 characters.
+    if (normalizedQuery.length < 3) {
       return JSON.stringify([]);
     }
 
@@ -222,10 +223,12 @@ language: normalizeLanguage(languageCode),
           requestedLanguage: normalizeLanguage(languageCode),
         });
 
+    // Only the needed fields. With a suggestion of this session the name
+    // comes from it, so "displayName" (a higher SKU) is not asked.
     await place.fetchFields({
       fields: [
         'id',
-        'displayName',
+        ...(prediction ? [] : ['displayName']),
         'formattedAddress',
         'location',
         'addressComponents',
@@ -238,7 +241,9 @@ language: normalizeLanguage(languageCode),
 
     const destination = destinationFromComponents({
       placeId: place.id || normalizedPlaceId,
-      displayName: place.displayName || '',
+      displayName:
+        (prediction ? prediction.mainText?.toString() : place.displayName) ||
+        '',
       formattedAddress: place.formattedAddress || '',
       latitude: place.location.lat(),
       longitude: place.location.lng(),
