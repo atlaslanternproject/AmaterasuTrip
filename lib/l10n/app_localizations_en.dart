@@ -3715,6 +3715,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itineraryAddNew => 'New (open the section editor)';
 
   @override
+  String get itineraryAddThis => 'Add to the itinerary';
+
+  @override
+  String get itineraryAdded => 'Added to the itinerary.';
+
+  @override
+  String get itineraryOpen => 'Open';
+
+  @override
   String get itineraryReorder => 'Reorder';
 
   @override

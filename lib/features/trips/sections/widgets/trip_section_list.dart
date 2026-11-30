@@ -44,6 +44,7 @@ class TripSectionList<T extends TripSectionItem>
     this.launch,
     this.onOpen,
     this.groupOf,
+    this.onItinerary,
   });
 
   final String keyPrefix;
@@ -74,6 +75,10 @@ class TripSectionList<T extends TripSectionItem>
   /// Group title of an item (items already sorted by group); a title is
   /// shown above the first item of each group.
   final String Function(T item)? groupOf;
+
+  /// "Aggiungi all'itinerario" from the card (sections the itinerary
+  /// links); null: no button.
+  final void Function(T item)? onItinerary;
 
   @override
   ConsumerState<TripSectionList<T>> createState() => _TripSectionListState<T>();

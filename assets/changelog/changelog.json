@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.84.0",
+      "date": "2026-12-01",
+      "it": ["«Aggiungi all'itinerario» direttamente dalle card di trasporti, prenotazioni, ristoranti, luoghi salvati e bucket list: se l'elemento ha già data e ora entra subito nel giorno giusto, altrimenti scegli giorno e ora. Se è già nell'itinerario te lo dice, senza duplicarlo."],
+      "en": ["«Add to the itinerary» right from the cards of transport, bookings, restaurants, saved places and bucket list: if the item already has a date and time it goes into the right day at once, otherwise you choose day and time. If it is already in the itinerary you are told, without a copy."]
+    },
+    {
       "version": "1.83.0",
       "date": "2026-11-30",
       "it": ["Mappa: nuovo filtro «In itinerario»: gli elementi già inseriti nell'itinerario diventano trasparenti, così vedi subito cosa manca."],

@@ -7115,6 +7115,24 @@ abstract class AppLocalizations {
   /// **'New (open the section editor)'**
   String get itineraryAddNew;
 
+  /// No description provided for @itineraryAddThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the itinerary'**
+  String get itineraryAddThis;
+
+  /// No description provided for @itineraryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the itinerary.'**
+  String get itineraryAdded;
+
+  /// No description provided for @itineraryOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get itineraryOpen;
+
   /// No description provided for @itineraryReorder.
   ///
   /// In en, this message translates to:

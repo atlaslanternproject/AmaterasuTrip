@@ -1,6 +1,7 @@
 // Azioni rapide di un elemento come icone (viste Elenco e Dettagli, e
 // riga in fondo alla card): Mappa, Spesa, Contatta (se c'è un contatto),
-// Modifica e il menu con Elimina per chi può eliminare.
+// "Aggiungi all'itinerario" (sezioni che l'Itinerario collega), Modifica e
+// il cestino per chi può eliminare.
 
 import 'package:flutter/material.dart';
 
@@ -19,6 +20,7 @@ class TripSectionQuickActions extends StatelessWidget {
     this.onEdit,
     this.menu,
     this.launch,
+    this.onItinerary,
   });
 
   final String keyPrefix;
@@ -27,6 +29,7 @@ class TripSectionQuickActions extends StatelessWidget {
   final VoidCallback? onEdit;
   final Widget? menu;
   final AmaterasuLaunch? launch;
+  final VoidCallback? onItinerary;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +57,13 @@ class TripSectionQuickActions extends StatelessWidget {
             ),
           ),
         ?expense,
+        if (onItinerary != null)
+          TripSectionQuickButton(
+            key: Key('$keyPrefix-quick-itinerary-$id'),
+            icon: Icons.playlist_add_rounded,
+            tooltip: l10n.itineraryAddThis,
+            onPressed: onItinerary!,
+          ),
         if (hasContacts)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-contact-$id'),
