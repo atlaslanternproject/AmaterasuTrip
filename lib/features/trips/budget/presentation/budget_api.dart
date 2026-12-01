@@ -306,6 +306,19 @@ class BudgetApi {
     });
   }
 
+  /// Links one of my PERSONAL expenses to a trip item (only I read it);
+  /// null clears it. Only the source changes (1.104.2).
+  Future<void> setPrivateExpenseSource(
+    String expenseId,
+    (String, String)? source,
+  ) async {
+    await _functions.httpsCallable('setBudgetPrivateExpenseSource').call({
+      'tripId': tripId,
+      'expenseId': expenseId,
+      'source': source == null ? null : {'section': source.$1, 'id': source.$2},
+    });
+  }
+
   Future<void> requestCancellation(String expenseId) async {
     await _functions.httpsCallable('requestBudgetCancellation').call({
       'tripId': tripId,

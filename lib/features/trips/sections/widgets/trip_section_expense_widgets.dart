@@ -10,20 +10,22 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_expense_actions.dart';
+import 'trip_section_personal_expense.dart';
 import 'trip_section_quick_button.dart';
 
 void _view(
   BuildContext context,
   BudgetApi api,
   String id,
-  Map<String, dynamic> data,
-) => showDialog<void>(
+  Map<String, dynamic> data, {
+  bool private = false,
+}) => showDialog<void>(
   context: context,
   builder: (_) => BudgetExpenseDetailsDialog(
     expense: data,
     expenseId: id,
     api: api,
-    isPrivate: false,
+    isPrivate: private,
   ),
 );
 
@@ -63,27 +65,59 @@ class TripSectionExpenseFooter extends StatelessWidget {
     const accent = TextStyle(color: AmaterasuColors.accentBudget);
     final expenseId = target.expenseId;
     if (expenseId == null) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Wrap(
-          spacing: 8,
-          children: [
-            TextButton.icon(
-              key: Key('$p-expense-create-$id'),
-              onPressed: () => createTripSectionExpense(context, api, target),
-              icon: const Icon(Icons.add_card_outlined, size: 18),
-              label: Text(l10n.sectionsExpenseCreate, style: accent),
-            ),
-            TextButton(
-              key: Key('$p-expense-link-$id'),
-              onPressed: () =>
-                  linkExistingTripSectionExpense(context, api, target),
-              child: Text(
-                l10n.sectionsExpenseLinkExisting,
-                style: const TextStyle(color: AmaterasuColors.textSecondary),
+      return TripSectionPersonalExpense(
+        api: api,
+        section: target.section,
+        id: id,
+        personal: (context, pid, data) => Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Wrap(
+            key: Key('$p-expense-personal-$id'),
+            spacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Icon(
+                Icons.lock_outline_rounded,
+                size: 18,
+                color: AmaterasuColors.accentBudget,
               ),
-            ),
-          ],
+              _ExpenseLine(
+                title: l10n.sectionsExpensePersonalTitle(
+                  data['title']?.toString() ?? '',
+                ),
+                expense: data,
+                amount: tripExpenseDocAmount(data),
+              ),
+              TextButton(
+                key: Key('$p-expense-view-$id'),
+                onPressed: () => _view(context, api, pid, data, private: true),
+                child: Text(l10n.sectionsExpenseView, style: accent),
+              ),
+            ],
+          ),
+        ),
+        none: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                key: Key('$p-expense-create-$id'),
+                onPressed: () => createTripSectionExpense(context, api, target),
+                icon: const Icon(Icons.add_card_outlined, size: 18),
+                label: Text(l10n.sectionsExpenseCreate, style: accent),
+              ),
+              TextButton(
+                key: Key('$p-expense-link-$id'),
+                onPressed: () =>
+                    linkExistingTripSectionExpense(context, api, target),
+                child: Text(
+                  l10n.sectionsExpenseLinkExisting,
+                  style: const TextStyle(color: AmaterasuColors.textSecondary),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -148,26 +182,37 @@ class TripSectionExpenseButton extends StatelessWidget {
     final key = Key('${target.keyPrefix}-quick-expense-${target.id}');
     final expenseId = target.expenseId;
     if (expenseId == null) {
-      return PopupMenuButton<bool>(
-        key: key,
-        tooltip: l10n.sectionsExpense,
-        padding: EdgeInsets.zero,
-        iconSize: TripSectionQuickButton.iconSize,
-        icon: const Icon(
-          Icons.add_card_outlined,
-          color: AmaterasuColors.accentBudget,
+      return TripSectionPersonalExpense(
+        api: api,
+        section: target.section,
+        id: target.id,
+        personal: (context, pid, data) => TripSectionQuickButton(
+          key: key,
+          icon: Icons.lock_outline_rounded,
+          tooltip: l10n.sectionsExpenseView,
+          onPressed: () => _view(context, api, pid, data, private: true),
         ),
-        color: AmaterasuColors.surfaceCard,
-        onSelected: (create) => create
-            ? createTripSectionExpense(context, api, target)
-            : linkExistingTripSectionExpense(context, api, target),
-        itemBuilder: (_) => [
-          PopupMenuItem(value: true, child: Text(l10n.sectionsExpenseCreate)),
-          PopupMenuItem(
-            value: false,
-            child: Text(l10n.sectionsExpenseLinkExisting),
+        none: PopupMenuButton<bool>(
+          key: key,
+          tooltip: l10n.sectionsExpense,
+          padding: EdgeInsets.zero,
+          iconSize: TripSectionQuickButton.iconSize,
+          icon: const Icon(
+            Icons.add_card_outlined,
+            color: AmaterasuColors.accentBudget,
           ),
-        ],
+          color: AmaterasuColors.surfaceCard,
+          onSelected: (create) => create
+              ? createTripSectionExpense(context, api, target)
+              : linkExistingTripSectionExpense(context, api, target),
+          itemBuilder: (_) => [
+            PopupMenuItem(value: true, child: Text(l10n.sectionsExpenseCreate)),
+            PopupMenuItem(
+              value: false,
+              child: Text(l10n.sectionsExpenseLinkExisting),
+            ),
+          ],
+        ),
       );
     }
     return _withExpense(

@@ -144,6 +144,15 @@ class FakeBudgetApi extends BudgetApi {
   Stream<QuerySnapshot<Map<String, dynamic>>> sharedExpenses() =>
       _replay(FakeQuery(shared));
 
+  /// Personal expenses linked with setPrivateExpenseSource (1.104.2).
+  final privateSources = <(String, (String, String)?)>[];
+
+  @override
+  Future<void> setPrivateExpenseSource(
+    String expenseId,
+    (String, String)? source,
+  ) async => privateSources.add((expenseId, source));
+
   @override
   Stream<QuerySnapshot<Map<String, dynamic>>> privateExpenses() =>
       _replay(FakeQuery(private));

@@ -24,3 +24,4 @@ export {closeBudgetDebt} from "./budget-debt-closure";
 export {listBudgetHistory} from "./budget-history";
 export {declareBudgetPayment} from "./budget-declare-payment";
 export {voidBudgetPayment} from "./budget-void-payment";
+export {setBudgetPrivateExpenseSource} from "./budget-private-source";
