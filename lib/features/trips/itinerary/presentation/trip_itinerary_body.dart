@@ -95,6 +95,7 @@ class TripItineraryBody extends StatelessWidget {
             actions: actions,
           ),
           TripItineraryView.day => TripItineraryDayView(
+            tripId: tripId,
             all: all,
             shown: shown,
             days: days,

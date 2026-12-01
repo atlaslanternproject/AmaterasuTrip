@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.106.1",
+      "date": "2026-12-01",
+      "it": ["Itinerario: aggiungendo un'attività, il giorno predefinito è quello che stai guardando nella vista \"Giorno per giorno\" (o l'ultimo giorno usato), anche da \"Aggiungi all'itinerario\" sulle card; la voce va in fondo a quel giorno."],
+      "en": ["Itinerary: when you add an activity, the default day is the one you are looking at in the \"Day by day\" view (or the last day used), also from \"Add to itinerary\" on the cards; the item goes at the end of that day."]
+    },
+    {
       "version": "1.106.0",
       "date": "2026-12-01",
       "it": ["Itinerario, \"+\": anche per la bucket list c'è \"Nuovo\" oltre a \"Cerca\": apre l'editor della bucket list e, salvata l'attività, la aggiunge all'itinerario e torna qui."],
