@@ -4830,6 +4830,44 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripHomePackingTitle => 'Valigia';
 
   @override
+  String get tripHomeTodayTitle => 'Oggi';
+
+  @override
+  String get tripHomeTodayEmpty => 'Niente in programma per oggi.';
+
+  @override
+  String tripHomeTodayCheckIn(String name) {
+    return 'Check-in: $name';
+  }
+
+  @override
+  String tripHomeTodayCheckOut(String name) {
+    return 'Check-out: $name';
+  }
+
+  @override
+  String tripHomeNext(String time, String name) {
+    return 'Prossimo alle $time: $name';
+  }
+
+  @override
+  String get tripHomePlaceTitle => 'Sul posto';
+
+  @override
+  String tripHomeLocalTime(String time, String zone) {
+    return 'Ora locale $time ($zone)';
+  }
+
+  @override
+  String get tripHomeQuickTitle => 'Azioni rapide';
+
+  @override
+  String get tripHomeAddExpense => 'Aggiungi spesa';
+
+  @override
+  String get tripHomeAddNote => 'Aggiungi nota';
+
+  @override
   String get bucketLinkOpenFailed => 'Impossibile aprire il link. Puoi copiarlo e aprirlo nel browser.';
 
   @override

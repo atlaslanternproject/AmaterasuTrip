@@ -9077,6 +9077,66 @@ abstract class AppLocalizations {
   /// **'Packing'**
   String get tripHomePackingTitle;
 
+  /// No description provided for @tripHomeTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tripHomeTodayTitle;
+
+  /// No description provided for @tripHomeTodayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned for today.'**
+  String get tripHomeTodayEmpty;
+
+  /// No description provided for @tripHomeTodayCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in: {name}'**
+  String tripHomeTodayCheckIn(String name);
+
+  /// No description provided for @tripHomeTodayCheckOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out: {name}'**
+  String tripHomeTodayCheckOut(String name);
+
+  /// No description provided for @tripHomeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next at {time}: {name}'**
+  String tripHomeNext(String time, String name);
+
+  /// No description provided for @tripHomePlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On site'**
+  String get tripHomePlaceTitle;
+
+  /// No description provided for @tripHomeLocalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Local time {time} ({zone})'**
+  String tripHomeLocalTime(String time, String zone);
+
+  /// No description provided for @tripHomeQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get tripHomeQuickTitle;
+
+  /// No description provided for @tripHomeAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get tripHomeAddExpense;
+
+  /// No description provided for @tripHomeAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get tripHomeAddNote;
+
   /// No description provided for @bucketLinkOpenFailed.
   ///
   /// In en, this message translates to:
