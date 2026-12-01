@@ -225,6 +225,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                       displayCurrency: _displayCurrency ?? currency,
                       filters: _filters,
                       categoryNames: categories.data ?? const {},
+                      onAdd: () => _addExpense(currency),
                     ),
                   ),
                 ],

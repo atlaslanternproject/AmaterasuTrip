@@ -2,6 +2,7 @@
 // letta dalla Cloud Function listBudgetHistory.
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -128,7 +129,7 @@ class _BudgetHistoryListState extends State<BudgetHistoryList> {
                     _money(event),
                     event.at == null
                         ? l10n.b86UnknownTime
-                        : '${local.formatMediumDate(event.at!)} '
+                        : '${AmaterasuDates.day(context, event.at!)} '
                               '${local.formatTimeOfDay(TimeOfDay.fromDateTime(event.at!))}',
                     if (event.reason != null) l10n.b86Reason(event.reason!),
                   ].where((part) => part.isNotEmpty).join('\n'),

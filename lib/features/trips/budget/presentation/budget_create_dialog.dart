@@ -4,6 +4,7 @@
 // pagamento, link facoltativo e sezione di origine (aperto dalle sezioni).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 import 'budget_dialog_chrome.dart';
 import 'budget_create_section.dart';
@@ -239,11 +240,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                     ListTile(
                       leading: const Icon(Icons.calendar_today_outlined),
                       title: Text(budgetL10n(it).btCreateExpenseDate),
-                      subtitle: Text(
-                        MaterialLocalizations.of(
-                          context,
-                        ).formatMediumDate(_expenseDate),
-                      ),
+                      subtitle: Text(AmaterasuDates.day(context, _expenseDate)),
                       onTap: _saving
                           ? null
                           : () async {

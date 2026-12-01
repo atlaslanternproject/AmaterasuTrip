@@ -2,6 +2,7 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -99,7 +100,7 @@ class BudgetExpenseHistory extends StatelessWidget {
                                 final actor = person(entry['actorUid']);
                                 final stamp = date == null
                                     ? '—'
-                                    : '${local.formatMediumDate(date)} ${local.formatTimeOfDay(TimeOfDay.fromDateTime(date))}';
+                                    : '${AmaterasuDates.day(context, date)} ${local.formatTimeOfDay(TimeOfDay.fromDateTime(date))}';
                                 if (collection == 'fxRateChanges') {
                                   final before = BudgetFxQuote.fromLocked(
                                     entry['previous'],

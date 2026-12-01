@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.103.0",
+      "date": "2026-12-01",
+      "it": ["Spese: colori della ciambella più distinti tra categorie vicine.","Le date delle spese, dei rimborsi e dello storico seguono il formato scelto in Aspetto.","Elenco spese vuoto: riquadro con l'icona e il pulsante \"Aggiungi spesa\", come nelle altre sezioni."],
+      "en": ["Expenses: more distinct pie chart colors between neighbouring categories.","Dates of expenses, reimbursements and history follow the format chosen in Appearance.","Empty expense list: box with the icon and the \"Add expense\" button, as in the other sections."]
+    },
+    {
       "version": "1.102.0",
       "date": "2026-12-01",
       "it": ["Spese: quando non devi nulla e nessuno ti deve, un solo messaggio \"Sei in pari\" al posto dei due riquadri vuoti.","Un solo selettore Condivise/Personali in alto, valido per il cruscotto e per l'elenco delle spese.","Nomi dei totali più chiari: \"Totale del gruppo\", \"La mia parte\", \"Ho pagato\", con la spiegazione toccando la \"i\"."],
