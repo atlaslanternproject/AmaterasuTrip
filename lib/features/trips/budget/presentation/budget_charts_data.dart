@@ -34,7 +34,8 @@ class BudgetTrend {
 
   /// [amounts] are expense amounts by day, already in the display
   /// currency. Empty days in between are kept, so time reads correctly.
-  factory BudgetTrend.from(Map<DateTime, int> amounts) {
+  /// [daily] keeps one bar per day also beyond [maxDailySpan].
+  factory BudgetTrend.from(Map<DateTime, int> amounts, {bool daily = false}) {
     if (amounts.isEmpty) return const BudgetTrend([], monthly: false);
     final days = <DateTime, int>{};
     for (final entry in amounts.entries) {
@@ -50,7 +51,7 @@ class BudgetTrend {
       last.day,
     ).difference(DateTime.utc(first.year, first.month, first.day)).inDays;
 
-    if (span < maxDailySpan) {
+    if (span < maxDailySpan || daily) {
       return BudgetTrend([
         for (var i = 0; i <= span; i++)
           () {

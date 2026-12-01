@@ -1,6 +1,7 @@
 // Parte di budget_category_dashboard.dart: sezione di riepilogo
 // con totali, grafici e filtri.
 
+// ignore_for_file: invalid_use_of_protected_member
 part of 'budget_category_dashboard.dart';
 
 extension _BudgetCategoryDashboardStateSummary
@@ -37,7 +38,8 @@ extension _BudgetCategoryDashboardStateSummary
     final ordered = totals.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     final partial = excludedCount > 0;
-    final trend = BudgetTrend.from(daily);
+    final long = BudgetTrend.from(daily).monthly;
+    final trend = BudgetTrend.from(daily, daily: long && _trendDaily);
     String categoryLabel(String key) =>
         custom[key] ?? BudgetCategoryPicker.label(key, it);
     final hasExpenses = docs.isNotEmpty;
@@ -222,6 +224,17 @@ extension _BudgetCategoryDashboardStateSummary
               fontSize: 12,
             ),
           ),
+          if (long)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                key: const Key('budget-trend-switch'),
+                onPressed: () => setState(() => _trendDaily = !_trendDaily),
+                child: Text(
+                  _trendDaily ? l10n.budgetTrendByMonth : l10n.budgetTrendByDay,
+                ),
+              ),
+            ),
           const SizedBox(height: 10),
           BudgetTrendChart(
             key: const Key('b85-trend-chart'),

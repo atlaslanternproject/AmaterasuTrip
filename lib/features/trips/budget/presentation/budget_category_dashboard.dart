@@ -65,6 +65,9 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
   late Stream<Map<String, String>> _categories;
 
   bool _ownPersonal = false;
+
+  /// Budget 2 point 8: one bar per day also for long trips.
+  bool _trendDaily = false;
   bool get _chartPersonal => widget.personal ?? _ownPersonal;
 
   String? _cachedFxKey;
