@@ -61,7 +61,13 @@ extension _BudgetExpenseDetailsDialogLabels on BudgetExpenseDetailsDialog {
     }
   }
 
-  Widget _amountRows(Map<String, dynamic> amounts, bool it) {
+  /// [shown]: per person the amount in the shown currency and the
+  /// original in small (1.110.1); null: the original amounts.
+  Widget _amountRows(
+    Map<String, dynamic> amounts,
+    bool it, {
+    Map<String, (String, String)>? shown,
+  }) {
     if (amounts.isEmpty) {
       return Text(
         budgetL10n(it).btDetailsNoAmountsRecorded,
@@ -106,13 +112,34 @@ extension _BudgetExpenseDetailsDialogLabels on BudgetExpenseDetailsDialog {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  _formatMoney(entry.value),
-                  style: const TextStyle(
-                    color: AmaterasuColors.textPrimary,
-                    fontWeight: FontWeight.w600,
+                if (shown?[entry.key] case (final amount, final original))
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        amount,
+                        style: const TextStyle(
+                          color: AmaterasuColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        original,
+                        style: const TextStyle(
+                          color: AmaterasuColors.textSecondary,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  Text(
+                    _formatMoney(entry.value),
+                    style: const TextStyle(
+                      color: AmaterasuColors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
