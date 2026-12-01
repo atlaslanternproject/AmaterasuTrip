@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.104.0",
+      "date": "2026-12-01",
+      "it": ["Spese: in alto solo tre pulsanti (Filtri con il numero dei filtri attivi, Aggiungi, menu \"⋮\" con Aggiorna ed Esporta).","Annullare una spesa usa il pulsante rosso e la doppia conferma comune dell'app."],
+      "en": ["Expenses: only three buttons at the top (Filters with the number of active filters, Add, \"⋮\" menu with Refresh and Export).","Cancelling an expense uses the red button and the app's common double confirmation."]
+    },
+    {
       "version": "1.103.0",
       "date": "2026-12-01",
       "it": ["Spese: colori della ciambella più distinti tra categorie vicine.","Le date delle spese, dei rimborsi e dello storico seguono il formato scelto in Aspetto.","Elenco spese vuoto: riquadro con l'icona e il pulsante \"Aggiungi spesa\", come nelle altre sezioni."],

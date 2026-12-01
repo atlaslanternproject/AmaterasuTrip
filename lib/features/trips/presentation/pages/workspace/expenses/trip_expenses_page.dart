@@ -4,6 +4,7 @@
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -80,16 +81,10 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
           style: const TextStyle(color: _cream, fontWeight: FontWeight.w700),
         ),
         actions: [
-          IconButton(
-            tooltip: budgetL10n(it).btPageRefresh,
-            onPressed: _refresh,
-            icon: const Icon(Icons.refresh_rounded, color: _cream),
-          ),
-          TripExpensesExportButton(api: _api),
-          IconButton(
-            tooltip: budgetL10n(it).btPageFilters,
+          AmaterasuFilterIconButton(
+            keyPrefix: 'expenses',
+            activeCount: _activeFilters,
             onPressed: _openExpenseFilters,
-            icon: const Icon(Icons.tune_rounded, color: _gold),
           ),
           FutureBuilder<String>(
             future: _currency,
@@ -107,6 +102,11 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                 ),
               );
             },
+          ),
+          TripExpensesExportButton(
+            api: _api,
+            onRefresh: _refresh,
+            refreshLabel: budgetL10n(it).btPageRefresh,
           ),
           const SizedBox(width: AmaterasuSpacing.sm),
         ],
