@@ -1,26 +1,32 @@
-// Panoramica del viaggio: copertina, stato, date e accesso rapido
-// alle sezioni.
+// Home del viaggio (HOME-VIAGGIO.md): copertina invariata, poi la
+// dashboard della fase (Prima, Durante, Dopo) con i riquadri in phases/.
+// Dalla 1.96.0 niente riquadri che ripetono la barra inferiore.
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'phases/trip_home_countdown.dart';
+import 'phases/trip_home_phase.dart';
+
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 part 'trip_overview_page_hero.dart';
 part 'trip_overview_page_hero_parts.dart';
 part 'trip_overview_page_widgets.dart';
 
 class TripOverviewPage extends ConsumerWidget {
-  const TripOverviewPage({super.key, required this.tripId});
+  const TripOverviewPage({super.key, required this.tripId, this.now});
 
   final String tripId;
+
+  /// "Now" for the phase; tests set it.
+  final DateTime? now;
 
   static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
 
@@ -32,8 +38,7 @@ class TripOverviewPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: _backgroundColor,
       body: tripAsync.when(
-        loading: () =>
-            const Center(child: AmaterasuLoader()),
+        loading: () => const Center(child: AmaterasuLoader()),
         error: (error, stackTrace) => _TripOverviewMessage(
           icon: Icons.error_outline,
           message: l10n.tripOverviewError,
@@ -46,7 +51,7 @@ class TripOverviewPage extends ConsumerWidget {
             );
           }
 
-          return _TripOverviewContent(trip: trip);
+          return _TripOverviewContent(trip: trip, now: now ?? DateTime.now());
         },
       ),
     );
@@ -54,16 +59,17 @@ class TripOverviewPage extends ConsumerWidget {
 }
 
 class _TripOverviewContent extends StatelessWidget {
-  const _TripOverviewContent({required this.trip});
+  const _TripOverviewContent({required this.trip, required this.now});
 
   final Trip trip;
+  final DateTime now;
 
   static const Color _titleColor = AmaterasuColors.textCreamSoft;
-  static const Color _secondaryTextColor = Color(0xFFB9AA9B);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final phase = tripHomePhaseOf(trip, now);
 
     return Column(
       children: [
@@ -85,7 +91,12 @@ class _TripOverviewContent extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
               children: [
                 Text(
-                  l10n.tripOverviewTitle,
+                  switch (phase) {
+                    TripHomePhase.before => l10n.tripHomeBefore,
+                    TripHomePhase.during => l10n.tripHomeDuring,
+                    TripHomePhase.after => l10n.tripHomeAfter,
+                  },
+                  key: Key('trip-home-phase-${phase.name}'),
                   style: const TextStyle(
                     color: _titleColor,
                     fontSize: 26,
@@ -93,42 +104,8 @@ class _TripOverviewContent extends StatelessWidget {
                     letterSpacing: -0.4,
                   ),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.tripOverviewExploreSubtitle,
-                  style: const TextStyle(
-                    color: _secondaryTextColor,
-                    fontSize: 14,
-                    height: 1.45,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                _OverviewActionCard(
-                  icon: Icons.route_outlined,
-                  title: l10n.tripOverviewItinerary,
-                  description: l10n.tripOverviewItinerarySubtitle,
-                  onTap: () {
-                    context.go('/trips/${trip.id}/itinerary');
-                  },
-                ),
-                const SizedBox(height: 12),
-                _OverviewActionCard(
-                  icon: Icons.favorite_border_rounded,
-                  title: l10n.tripOverviewBucketList,
-                  description: l10n.tripOverviewBucketListSubtitle,
-                  onTap: () {
-                    context.go('/trips/${trip.id}/bucket-list');
-                  },
-                ),
-                const SizedBox(height: 12),
-                _OverviewActionCard(
-                  icon: Icons.grid_view_rounded,
-                  title: l10n.tripOverviewMore,
-                  description: l10n.tripOverviewMoreSubtitle,
-                  onTap: () {
-                    context.go('/trips/${trip.id}/more');
-                  },
-                ),
+                const SizedBox(height: 16),
+                TripHomeCountdown(trip: trip, phase: phase, now: now),
               ],
             ),
           ),

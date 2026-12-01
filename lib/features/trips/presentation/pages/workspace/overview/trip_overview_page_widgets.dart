@@ -1,4 +1,4 @@
-// Parte di trip_overview_page.dart: stato del viaggio, card delle azioni
+// Parte di trip_overview_page.dart: stato del viaggio
 // e messaggi.
 
 part of 'trip_overview_page.dart';
@@ -72,88 +72,6 @@ class _TripStatusChip extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _OverviewActionCard extends StatelessWidget {
-  const _OverviewActionCard({
-    required this.icon,
-    required this.title,
-    required this.description,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String description;
-  final VoidCallback onTap;
-
-  static const Color _surfaceColor = Color(0xFF1A1411);
-  static const Color _borderColor = Color(0xFF4B2A20);
-  static const Color _accentColor = AmaterasuColors.accentOrangeBright;
-  static const Color _titleColor = AmaterasuColors.textCreamSoft;
-  static const Color _secondaryTextColor = Color(0xFFB9AA9B);
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: _surfaceColor,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          padding: const EdgeInsets.all(AmaterasuSpacing.md),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: _borderColor),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF281711),
-                  borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-                  border: Border.all(color: const Color(0xFF5A2B1D)),
-                ),
-                child: Icon(icon, color: _accentColor, size: 25),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        color: _titleColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: AmaterasuSpacing.xs),
-                    Text(
-                      description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: _secondaryTextColor,
-                        fontSize: 13,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AmaterasuSpacing.sm),
-              const Icon(Icons.chevron_right_rounded, color: Color(0xFFB96A42)),
-            ],
-          ),
-        ),
       ),
     );
   }

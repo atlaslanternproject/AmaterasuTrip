@@ -2297,65 +2297,17 @@ abstract class AppLocalizations {
   /// **'Manage expenses, splits and reimbursements'**
   String get tripExpensesSubtitle;
 
-  /// No description provided for @tripOverviewItinerary.
-  ///
-  /// In en, this message translates to:
-  /// **'Itinerary'**
-  String get tripOverviewItinerary;
-
-  /// No description provided for @tripOverviewBucketListSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep together everything you want to see and do'**
-  String get tripOverviewBucketListSubtitle;
-
-  /// No description provided for @tripOverviewMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get tripOverviewMore;
-
   /// No description provided for @tripOverviewNotFound.
   ///
   /// In en, this message translates to:
   /// **'Trip not found'**
   String get tripOverviewNotFound;
 
-  /// No description provided for @tripOverviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get tripOverviewTitle;
-
   /// No description provided for @tripOverviewError.
   ///
   /// In en, this message translates to:
   /// **'Unable to load the trip'**
   String get tripOverviewError;
-
-  /// No description provided for @tripOverviewMoreSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Map, expenses, travellers, bookings and more'**
-  String get tripOverviewMoreSubtitle;
-
-  /// No description provided for @tripOverviewItinerarySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Organise days, stops and activities'**
-  String get tripOverviewItinerarySubtitle;
-
-  /// No description provided for @tripOverviewExploreSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Access the main sections of your trip'**
-  String get tripOverviewExploreSubtitle;
-
-  /// No description provided for @tripOverviewBucketList.
-  ///
-  /// In en, this message translates to:
-  /// **'Bucket List'**
-  String get tripOverviewBucketList;
 
   /// No description provided for @tripCoverRemoveError.
   ///
@@ -9004,6 +8956,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load the trips. Try again later.'**
   String get homeTripsError;
+
+  /// No description provided for @tripHomeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before the trip'**
+  String get tripHomeBefore;
+
+  /// No description provided for @tripHomeDuring.
+  ///
+  /// In en, this message translates to:
+  /// **'During the trip'**
+  String get tripHomeDuring;
+
+  /// No description provided for @tripHomeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After the trip'**
+  String get tripHomeAfter;
+
+  /// No description provided for @tripHomeCountdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get tripHomeCountdownTitle;
+
+  /// No description provided for @tripHomeDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{We leave today} =1{1 day to go} other{{count} days to go}}'**
+  String tripHomeDaysLeft(int count);
+
+  /// No description provided for @tripHomeDuringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tripHomeDuringTitle;
+
+  /// No description provided for @tripHomeAfterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip over'**
+  String get tripHomeAfterTitle;
+
+  /// No description provided for @tripHomeEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {day}'**
+  String tripHomeEnded(String day);
 
   /// No description provided for @bucketLinkOpenFailed.
   ///
