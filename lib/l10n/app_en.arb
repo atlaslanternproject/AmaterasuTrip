@@ -1419,6 +1419,8 @@
   "mapFilterInItineraryDim": "Dim those already added",
   "mapLegend": "Legend",
   "mapLegendHint": "The kind comes from the section, the category and the name of the place.",
+  "mapLegendRoutes": "Dashed line and numbers: order of the day, not a route",
+  "mapLegendRoutesHint": "It joins the stops of each day in the itinerary order. For the real way, open the route on Google Maps.",
   "mapKindStay": "Stay",
   "mapKindFlight": "Flight",
   "mapKindTrain": "Train",

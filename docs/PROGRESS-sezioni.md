@@ -2139,3 +2139,8 @@ Prova: apri "The Bridge Hotel Shinsaibashi" (52925 JPY, 4 persone, Aspetto EUR) 
 Decisione dell'utente: nascondere dall'interfaccia l'assegnatario e il filtro per persona senza cancellare dati; le checklist personali restano.
 Valutazione (regola 1): (a) l'assegnatario compariva nella riga della voce, nel pannello della voce, nel filtro per persona, in stampa e CSV; (b) tolti dall'interfaccia: filtro solo per stato, nessun nome accanto alle voci, nessuna scelta nel pannello; stampa e CSV senza nomi (colonna vuota); il campo assigneeUid resta nel modello, nelle regole e nei dati, e salvando una voce il valore già salvato resta uguale; (c) nessun dato o regola cambiato. Test: caso corretto in trip_checklists_page_test (il nome "Bruno" non si vede più); nuovo test "nessun assegnatario, dati mantenuti".
 Prova: apri una checklist: nessun nome accanto alle voci, Filtri solo con lo stato, il pannello della voce senza "Assegnatario".
+
+#### 2) Mappa: linee tra le tappe come "ordine del giorno" (1.112.0)
+Decisione dell'utente: tenere le linee tra le tappe con i numeri e scrivere in legenda "ordine del giorno, non percorso".
+Valutazione (regola 1): (a) le linee tratteggiate (polylines) e i numeri sui pin esistevano già; la legenda (trip_map_legend.dart) mostrava solo i tipi di pin; (b) la legenda, quando ci sono linee, aggiunge in testa "Linea tratteggiata e numeri: ordine del giorno, non percorso" con la spiegazione (la strada vera si apre su Google Maps); stessa legenda per Mappa e vista Mappa dell'Itinerario; (c) nessun dato cambiato. Test: legenda con e senza linee (trip_map_kind_test).
+Prova: Mappa con un giorno pianificato > Legenda: la prima riga spiega la linea tratteggiata.

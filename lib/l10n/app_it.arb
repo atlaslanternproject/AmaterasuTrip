@@ -1351,6 +1351,8 @@
   "mapFilterInItineraryDim": "Attenua quelli già inseriti",
   "mapLegend": "Legenda",
   "mapLegendHint": "Il tipo viene dalla sezione, dalla categoria e dal nome del luogo.",
+  "mapLegendRoutes": "Linea tratteggiata e numeri: ordine del giorno, non percorso",
+  "mapLegendRoutesHint": "Collega le tappe di ogni giorno nell'ordine dell'itinerario. Per la strada vera apri il percorso su Google Maps.",
   "mapKindStay": "Alloggio",
   "mapKindFlight": "Volo",
   "mapKindTrain": "Treno",

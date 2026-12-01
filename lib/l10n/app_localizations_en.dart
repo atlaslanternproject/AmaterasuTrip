@@ -3931,6 +3931,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapLegendHint => 'The kind comes from the section, the category and the name of the place.';
 
   @override
+  String get mapLegendRoutes => 'Dashed line and numbers: order of the day, not a route';
+
+  @override
+  String get mapLegendRoutesHint => 'It joins the stops of each day in the itinerary order. For the real way, open the route on Google Maps.';
+
+  @override
   String get mapKindStay => 'Stay';
 
   @override

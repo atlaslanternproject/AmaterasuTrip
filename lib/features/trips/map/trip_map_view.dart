@@ -163,7 +163,11 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                 visualDensity: VisualDensity.compact,
                 onPressed: widget.points.isEmpty
                     ? null
-                    : () => showTripMapLegend(context, widget.points),
+                    : () => showTripMapLegend(
+                        context,
+                        widget.points,
+                        withRoutes: widget.routes.isNotEmpty,
+                      ),
                 icon: const Icon(Icons.info_outline_rounded, size: 18),
               ),
             ],

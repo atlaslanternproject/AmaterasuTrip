@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.112.0",
+      "date": "2026-12-01",
+      "it": ["Mappa e vista Mappa dell'Itinerario: la legenda spiega che la linea tratteggiata e i numeri sono l'ordine del giorno, non un percorso (la strada si apre su Google Maps)."],
+      "en": ["Map and the Itinerary map view: the legend explains that the dashed line and the numbers are the order of the day, not a route (the way opens on Google Maps)."]
+    },
+    {
       "version": "1.111.0",
       "date": "2026-12-01",
       "it": ["Checklist: niente più assegnatario né filtro per persona (anche in stampa e CSV); le voci già assegnate restano salvate come prima."],
