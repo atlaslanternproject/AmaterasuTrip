@@ -77,7 +77,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _t('Richieste da gestire', 'Requests to review'),
+                            _l.bucketRequestsToReview,
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               color: AmaterasuColors.textPrimary,
@@ -85,10 +85,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                           ),
                           const SizedBox(height: AmaterasuSpacing.xs),
                           Text(
-                            _t(
-                              '${groups.length} attività con eliminazione proposta',
-                              '${groups.length} activities proposed for deletion',
-                            ),
+                            _l.bucketProposedDeletions(groups.length),
                             style: const TextStyle(
                               color: AmaterasuColors.textSecondary,
                             ),
@@ -126,7 +123,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                 children: [
                   Expanded(
                     child: Text(
-                      _t('Richieste di eliminazione', 'Deletion requests'),
+                      _l.bucketDeletionRequests,
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -178,7 +175,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                             padding: const EdgeInsets.only(bottom: 8),
                             child: Text(
                               '${request.requestedByUid}: '
-                              '${request.reason.isEmpty ? _t('Nessuna motivazione', 'No reason provided') : request.reason}',
+                              '${request.reason.isEmpty ? _l.bucketNoReasonProvided : request.reason}',
                               style: const TextStyle(
                                 color: AmaterasuColors.textPrimary,
                               ),
@@ -192,7 +189,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                                   Navigator.pop(sheetContext);
                                   _decidePendingDeletion(group, approve: false);
                                 },
-                                child: Text(_t('Rifiuta', 'Reject')),
+                                child: Text(_l.bucketReject),
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -202,7 +199,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                                   Navigator.pop(sheetContext);
                                   _decidePendingDeletion(group, approve: true);
                                 },
-                                child: Text(_t('Approva', 'Approve')),
+                                child: Text(_l.bucketApprove),
                               ),
                             ),
                           ],
@@ -228,34 +225,22 @@ extension _BucketDeletionReview on _TripBucketListPageState {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AmaterasuColors.surfaceSheet,
         title: Text(
-          approve
-              ? _t('Eliminare definitivamente?', 'Delete permanently?')
-              : _t('Rifiutare la richiesta?', 'Reject the request?'),
+          approve ? _l.bucketDeletePermanently : _l.bucketRejectTheRequest,
         ),
         content: Text(
           approve
-              ? _t(
-                  'L’attività "${group.activity.name}" e i suoi voti '
-                      'saranno eliminati definitivamente.',
-                  'The activity "${group.activity.name}" and its votes '
-                      'will be permanently deleted.',
-                )
-              : _t(
-                  'L’attività rimarrà nella Bucket List.',
-                  'The activity will remain in the Bucket List.',
-                ),
+              ? _l.bucketDeleteForever(group.activity.name)
+              : _l.bucketTheActivityWillRemain,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(_t('Annulla', 'Cancel')),
+            child: Text(_l.bucketCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
-              approve
-                  ? _t('Elimina definitivamente', 'Delete permanently')
-                  : _t('Conferma rifiuto', 'Confirm rejection'),
+              approve ? _l.bucketDeletePermanently2 : _l.bucketConfirmRejection,
             ),
           ),
         ],
@@ -296,9 +281,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            approve
-                ? _t('Attività eliminata.', 'Activity deleted.')
-                : _t('Richiesta rifiutata.', 'Request rejected.'),
+            approve ? _l.bucketActivityDeleted : _l.bucketRequestRejected,
           ),
         ),
       );
@@ -306,14 +289,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _t(
-              'Operazione non completata. Aggiorna e riprova.',
-              'Operation not completed. Refresh and retry.',
-            ),
-          ),
-        ),
+        SnackBar(content: Text(_l.bucketOperationNotCompletedRefresh)),
       );
     } finally {
       if (mounted) await _refresh();

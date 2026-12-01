@@ -4749,6 +4749,366 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stripNext => 'Forward';
 
   @override
+  String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
+
+  @override
+  String get bucketDeleteRequestBody => 'You are about to request deletion of this activity. It will not be deleted immediately: the trip owner must review the request.';
+
+  @override
+  String get bucketFindPlaceHint => 'Find a place on Google Maps or enter details manually.';
+
+  @override
+  String get bucketCheckFields => 'Check required fields, duration and links (up to 20 valid URLs).';
+
+  @override
+  String get bucketNoDuplicateCreated => 'No duplicate was created. You can change the name or select another place.';
+
+  @override
+  String bucketProposedDeletions(int count) {
+    return '$count activities proposed for deletion';
+  }
+
+  @override
+  String bucketDeleteForever(String name) {
+    return 'The activity \"$name\" and its votes will be permanently deleted.';
+  }
+
+  @override
+  String bucketTotalLoaded(int total, int loaded) {
+    return '$total total activities · $loaded loaded';
+  }
+
+  @override
+  String get bucketLoadFailed => 'Load failed. Please retry.';
+
+  @override
+  String get bucketCouldNotOpenGoogle => 'Could not open Google Maps.';
+
+  @override
+  String get bucketEditActivity => 'Edit activity';
+
+  @override
+  String get bucketGroup => 'Group';
+
+  @override
+  String get bucketVotes => 'votes';
+
+  @override
+  String get bucketOpenLink => 'Open link';
+
+  @override
+  String get bucketTheLinkIsInvalid => 'The link is invalid.';
+
+  @override
+  String get bucketCopyLink => 'Copy link';
+
+  @override
+  String get bucketYourPriority => 'Your priority';
+
+  @override
+  String get bucketNoVotes => 'No votes';
+
+  @override
+  String get bucketAverage => 'Average';
+
+  @override
+  String get bucketEveryoneHasVoted => 'Everyone has voted';
+
+  @override
+  String get bucketWaitingForOtherTravelers => 'Waiting for other travelers';
+
+  @override
+  String get bucketAddToItinerary => 'Add to itinerary';
+
+  @override
+  String get bucketRequestDeletion => 'Request deletion?';
+
+  @override
+  String get bucketCancel => 'Cancel';
+
+  @override
+  String get bucketContinue => 'Continue';
+
+  @override
+  String get bucketConfirmTheRequest => 'Confirm the request';
+
+  @override
+  String get bucketTypeDeleteToConfirm => 'Type DELETE to confirm.';
+
+  @override
+  String get bucketDelete => 'DELETE';
+
+  @override
+  String get bucketSendRequest => 'Send request';
+
+  @override
+  String get bucketRequestSentTheActivity => 'Request sent. The activity remains visible pending review.';
+
+  @override
+  String get bucketRequestFailedOrAlready => 'Request failed or already exists. Check your permissions.';
+
+  @override
+  String get bucketUnableToSaveThe => 'Unable to save the activity. Please try again.';
+
+  @override
+  String get bucketThisActivityAlreadyExists => 'This activity already exists in the Bucket List.';
+
+  @override
+  String get bucketSignInToSave => 'Sign in to save the activity.';
+
+  @override
+  String get bucketYouDoNotHave => 'You do not have permission to create this activity.';
+
+  @override
+  String get bucketThisActivityNoLonger => 'This activity no longer exists. Refresh the Bucket List.';
+
+  @override
+  String get bucketTheActivityWasChanged => 'The activity was changed elsewhere. Refresh the Bucket List.';
+
+  @override
+  String get bucketSomeProtectedActivityInformation => 'Some protected activity information cannot be changed.';
+
+  @override
+  String get bucketSearchUnavailablePleaseRetry => 'Search unavailable. Please retry.';
+
+  @override
+  String get bucketUnableToLoadThis => 'Unable to load this place.';
+
+  @override
+  String get bucketNewActivity => 'New activity';
+
+  @override
+  String get bucketFindAPlace => 'Find a place';
+
+  @override
+  String get bucketSearchPlaces => 'Search places';
+
+  @override
+  String get bucketSearch => 'Search';
+
+  @override
+  String get bucketGoogleMapsPlaceLinked => 'Google Maps place linked';
+
+  @override
+  String get bucketRemovePlace => 'Remove place';
+
+  @override
+  String get bucketOpenMap => 'Open map';
+
+  @override
+  String get bucketActivityDetails => 'Activity details';
+
+  @override
+  String get bucketActivityName => 'Activity name *';
+
+  @override
+  String get bucketCityArea => 'City / area *';
+
+  @override
+  String get bucketCountry => 'Country *';
+
+  @override
+  String get bucketCategory => 'Category';
+
+  @override
+  String get bucketCustomCategoryOptional => 'Custom category (optional)';
+
+  @override
+  String get bucketDurationInMinutesOptional => 'Duration in minutes (optional)';
+
+  @override
+  String get bucketUsefulLinks => 'Useful links';
+
+  @override
+  String get bucketLink => 'Link';
+
+  @override
+  String get bucketRemoveLink => 'Remove link';
+
+  @override
+  String get bucketAddALink => 'Add a link';
+
+  @override
+  String get bucketNotesAndInformation => 'Notes and information';
+
+  @override
+  String get bucketNotes => 'Notes';
+
+  @override
+  String get bucketDelete2 => 'Delete';
+
+  @override
+  String get bucketActivityAlreadyExists => 'Activity already exists';
+
+  @override
+  String get bucketContinueEditing => 'Continue editing';
+
+  @override
+  String get bucketOpenExistingActivity => 'Open existing activity';
+
+  @override
+  String get bucketSaving => 'Saving...';
+
+  @override
+  String get bucketSave => 'Save';
+
+  @override
+  String get bucketAttraction => 'Attraction';
+
+  @override
+  String get bucketArea => 'Area';
+
+  @override
+  String get bucketCity => 'City';
+
+  @override
+  String get bucketExperience => 'Experience';
+
+  @override
+  String get bucketEvent => 'Event';
+
+  @override
+  String get bucketOther => 'Other';
+
+  @override
+  String get bucketRequestsToReview => 'Requests to review';
+
+  @override
+  String get bucketDeletionRequests => 'Deletion requests';
+
+  @override
+  String get bucketNoReasonProvided => 'No reason provided';
+
+  @override
+  String get bucketReject => 'Reject';
+
+  @override
+  String get bucketApprove => 'Approve';
+
+  @override
+  String get bucketDeletePermanently => 'Delete permanently?';
+
+  @override
+  String get bucketRejectTheRequest => 'Reject the request?';
+
+  @override
+  String get bucketTheActivityWillRemain => 'The activity will remain in the Bucket List.';
+
+  @override
+  String get bucketDeletePermanently2 => 'Delete permanently';
+
+  @override
+  String get bucketConfirmRejection => 'Confirm rejection';
+
+  @override
+  String get bucketActivityDeleted => 'Activity deleted.';
+
+  @override
+  String get bucketRequestRejected => 'Request rejected.';
+
+  @override
+  String get bucketOperationNotCompletedRefresh => 'Operation not completed. Refresh and retry.';
+
+  @override
+  String get bucketEdit => 'Edit';
+
+  @override
+  String get bucketSearchActivityCityCategory => 'Search activity, city, category...';
+
+  @override
+  String get bucketLoadingActivities => 'Loading activities...';
+
+  @override
+  String get bucketAll => 'All';
+
+  @override
+  String get bucketPriority => 'Priority';
+
+  @override
+  String get bucketVotes2 => 'Votes';
+
+  @override
+  String get bucketComplete => 'Complete';
+
+  @override
+  String get bucketPending => 'Pending';
+
+  @override
+  String get bucketMyVote => 'My vote';
+
+  @override
+  String get bucketVoted => 'Voted';
+
+  @override
+  String get bucketToVote => 'To vote';
+
+  @override
+  String get bucketSort => 'Sort';
+
+  @override
+  String get bucketGroupPriority => 'Group priority';
+
+  @override
+  String get bucketAverageVote => 'Average vote';
+
+  @override
+  String get bucketVoters => 'Voters';
+
+  @override
+  String get bucketName => 'Name';
+
+  @override
+  String get bucketCreationDate => 'Creation date';
+
+  @override
+  String get bucketSortDirection => 'Sort direction';
+
+  @override
+  String get bucketAscending => 'Ascending ↑';
+
+  @override
+  String get bucketDescending => 'Descending ↓';
+
+  @override
+  String get bucketResetFiltersAndSorting => 'Reset filters and sorting';
+
+  @override
+  String get bucketRefresh => 'Refresh';
+
+  @override
+  String get bucketFiltersAndSorting => 'Filters and sorting';
+
+  @override
+  String get bucketCards => 'Cards';
+
+  @override
+  String get bucketList => 'List';
+
+  @override
+  String get bucketDetails => 'Details';
+
+  @override
+  String get bucketCountingActivities => 'Counting activities…';
+
+  @override
+  String get bucketFiltersApplyToLoaded => 'Filters apply to loaded activities.';
+
+  @override
+  String get bucketNoResults => 'No results.';
+
+  @override
+  String get bucketLoadMoreActivities => 'Load more activities';
+
+  @override
+  String get bucketThisGoogleMapsPlace => 'This Google Maps place is already in the Bucket List.';
+
+  @override
+  String get bucketAnActivityWithThe => 'An activity with the same name and city already exists.';
+
+  @override
+  String get bucketVoteNotSavedPlease => 'Vote not saved. Please retry.';
+
+  @override
   String get sectionsContact => 'Contact';
 
   @override

@@ -13,25 +13,16 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
       builder: (context) => AlertDialog(
         backgroundColor: AmaterasuColors.surfaceSheet,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(_t('Richiedere l’eliminazione?', 'Request deletion?')),
-        content: Text(
-          _t(
-            'Stai per proporre l’eliminazione di questa attività. '
-                'Non sarà rimossa immediatamente: servirà la revisione '
-                'del proprietario del viaggio.',
-            'You are about to request deletion of this activity. '
-                'It will not be deleted immediately: the trip owner '
-                'must review the request.',
-          ),
-        ),
+        title: Text(_l.bucketRequestDeletion),
+        content: Text(_l.bucketDeleteRequestBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(_t('Annulla', 'Cancel')),
+            child: Text(_l.bucketCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(_t('Continua', 'Continue')),
+            child: Text(_l.bucketContinue),
           ),
         ],
       ),
@@ -50,24 +41,19 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
-                title: Text(_t('Conferma la richiesta', 'Confirm the request')),
+                title: Text(_l.bucketConfirmTheRequest),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      _t(
-                        'Scrivi ELIMINA per confermare.',
-                        'Type DELETE to confirm.',
-                      ),
-                    ),
+                    Text(_l.bucketTypeDeleteToConfirm),
                     const SizedBox(height: AmaterasuSpacing.md),
                     TextField(
                       controller: confirmation,
                       autofocus: true,
                       onChanged: (_) => refresh(() {}),
                       decoration: InputDecoration(
-                        hintText: _t('ELIMINA', 'DELETE'),
+                        hintText: _l.bucketDelete,
                         border: const OutlineInputBorder(),
                       ),
                     ),
@@ -76,14 +62,13 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context, false),
-                    child: Text(_t('Annulla', 'Cancel')),
+                    child: Text(_l.bucketCancel),
                   ),
                   FilledButton(
-                    onPressed:
-                        confirmation.text.trim() == _t('ELIMINA', 'DELETE')
+                    onPressed: confirmation.text.trim() == _l.bucketDelete
                         ? () => Navigator.pop(context, true)
                         : null,
-                    child: Text(_t('Invia richiesta', 'Send request')),
+                    child: Text(_l.bucketSendRequest),
                   ),
                 ],
               ),
@@ -105,28 +90,14 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
       );
       if (dialogContext.mounted) {
         ScaffoldMessenger.of(dialogContext).showSnackBar(
-          SnackBar(
-            content: Text(
-              _t(
-                'Richiesta inviata. L’attività rimane visibile in attesa di revisione.',
-                'Request sent. The activity remains visible pending review.',
-              ),
-            ),
-          ),
+          SnackBar(content: Text(_l.bucketRequestSentTheActivity)),
         );
       }
       return true;
     } catch (_) {
       if (dialogContext.mounted) {
         ScaffoldMessenger.of(dialogContext).showSnackBar(
-          SnackBar(
-            content: Text(
-              _t(
-                'Richiesta non riuscita o già presente. Verifica le autorizzazioni.',
-                'Request failed or already exists. Check your permissions.',
-              ),
-            ),
-          ),
+          SnackBar(content: Text(_l.bucketRequestFailedOrAlready)),
         );
       }
       return false;

@@ -45,12 +45,7 @@ extension _BucketMethodSaveActivity on _TripBucketListPageState {
       if (placeId != null &&
           placeId.trim().isNotEmpty &&
           otherPlace == placeId.trim()) {
-        throw StateError(
-          _t(
-            'Questo luogo Google Maps è già nella Bucket List.',
-            'This Google Maps place is already in the Bucket List.',
-          ),
-        );
+        throw StateError(_l.bucketThisGoogleMapsPlace);
       }
       String norm(Object? v) => (v?.toString() ?? '')
           .trim()
@@ -59,12 +54,7 @@ extension _BucketMethodSaveActivity on _TripBucketListPageState {
       if (normalizedName.isNotEmpty &&
           normalizedName == norm(fields['name']) &&
           normalizedCity == norm(fields['city'])) {
-        throw StateError(
-          _t(
-            'Un’attività con lo stesso nome e città è già presente.',
-            'An activity with the same name and city already exists.',
-          ),
-        );
+        throw StateError(_l.bucketAnActivityWithThe);
       }
     }
     await _registerCategory(customCategory);

@@ -25,55 +25,31 @@ extension _BucketActivityEditor on _TripBucketListPageState {
 
   String _bucketErrorText(Object error) {
     if (error is! StateError) {
-      return _t(
-        'Impossibile salvare l’attività. Riprova.',
-        'Unable to save the activity. Please try again.',
-      );
+      return _l.bucketUnableToSaveThe;
     }
 
     final message = error.message.toString();
 
     if (_bucketIsDuplicateError(error)) {
-      return _t(
-        'Questa attività è già presente nella Bucket List.',
-        'This activity already exists in the Bucket List.',
-      );
+      return _l.bucketThisActivityAlreadyExists;
     }
 
     switch (message) {
       case 'Authentication required':
-        return _t(
-          'Accedi al tuo account per salvare l’attività.',
-          'Sign in to save the activity.',
-        );
+        return _l.bucketSignInToSave;
       case 'Creator must be current user':
-        return _t(
-          'Non hai il permesso di creare questa attività.',
-          'You do not have permission to create this activity.',
-        );
+        return _l.bucketYouDoNotHave;
       case 'Activity not found':
-        return _t(
-          'L’attività non esiste più. Aggiorna la Bucket List.',
-          'This activity no longer exists. Refresh the Bucket List.',
-        );
+        return _l.bucketThisActivityNoLonger;
       case 'Outdated activity update':
-        return _t(
-          'L’attività è stata modificata altrove. Aggiorna la Bucket List.',
-          'The activity was changed elsewhere. Refresh the Bucket List.',
-        );
+        return _l.bucketTheActivityWasChanged;
     }
 
     if (message.startsWith('Immutable activity field changed:')) {
-      return _t(
-        'Alcuni dati protetti dell’attività non possono essere modificati.',
-        'Some protected activity information cannot be changed.',
-      );
+      return _l.bucketSomeProtectedActivityInformation;
     }
 
-    return _t(
-      'Impossibile salvare l’attività. Riprova.',
-      'Unable to save the activity. Please try again.',
-    );
+    return _l.bucketUnableToSaveThe;
   }
 
   Future<void> _openEditor([BucketListItem? existing]) async {
@@ -140,10 +116,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               } catch (_) {
                 if (!dialogContext.mounted) return;
                 setDialogState(() {
-                  searchError = _t(
-                    'Ricerca non disponibile. Riprova.',
-                    'Search unavailable. Please retry.',
-                  );
+                  searchError = _l.bucketSearchUnavailablePleaseRetry;
                 });
               } finally {
                 if (dialogContext.mounted) {
@@ -181,10 +154,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               } catch (_) {
                 if (!dialogContext.mounted) return;
                 setDialogState(() {
-                  searchError = _t(
-                    'Impossibile caricare questo luogo.',
-                    'Unable to load this place.',
-                  );
+                  searchError = _l.bucketUnableToLoadThis;
                 });
               } finally {
                 if (dialogContext.mounted) {
@@ -229,8 +199,8 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                   Expanded(
                     child: Text(
                       existing == null
-                          ? _t('Nuova attività', 'New activity')
-                          : _t('Modifica attività', 'Edit activity'),
+                          ? _l.bucketNewActivity
+                          : _l.bucketEditActivity,
                       style: const TextStyle(
                         color: AmaterasuColors.textCream,
                         fontSize: 21,
@@ -256,12 +226,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _t(
-                            'Trova un luogo su Google Maps oppure inserisci '
-                                'i dati manualmente.',
-                            'Find a place on Google Maps or enter '
-                                'details manually.',
-                          ),
+                          _l.bucketFindPlaceHint,
                           style: const TextStyle(color: Color(0xFFC4B2A3)),
                         ),
                         const SizedBox(height: AmaterasuSpacing.md),
@@ -276,7 +241,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               ),
                               const SizedBox(width: 9),
                               Text(
-                                _t('Cerca un luogo', 'Find a place'),
+                                _l.bucketFindAPlace,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
                                   fontSize: 15,
@@ -293,14 +258,14 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 controller: search,
                                 onSubmitted: (_) => findPlaces(),
                                 decoration: decoration(
-                                  _t('Cerca un luogo', 'Search places'),
+                                  _l.bucketSearchPlaces,
                                   Icons.travel_explore_outlined,
                                 ),
                               ),
                             ),
                             const SizedBox(width: AmaterasuSpacing.sm),
                             IconButton.filled(
-                              tooltip: _t('Cerca', 'Search'),
+                              tooltip: _l.bucketSearch,
                               onPressed: searching || selecting || saving
                                   ? null
                                   : findPlaces,
@@ -360,17 +325,14 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               const SizedBox(width: AmaterasuSpacing.sm),
                               Expanded(
                                 child: Text(
-                                  _t(
-                                    'Luogo Google Maps collegato',
-                                    'Google Maps place linked',
-                                  ),
+                                  _l.bucketGoogleMapsPlaceLinked,
                                   style: const TextStyle(
                                     color: AmaterasuColors.accentAmber,
                                   ),
                                 ),
                               ),
                               IconButton(
-                                tooltip: _t('Rimuovi luogo', 'Remove place'),
+                                tooltip: _l.bucketRemovePlace,
                                 onPressed: saving
                                     ? null
                                     : () {
@@ -408,7 +370,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 );
                               },
                               icon: const Icon(Icons.open_in_new),
-                              label: Text(_t('Apri mappa', 'Open map')),
+                              label: Text(_l.bucketOpenMap),
                             ),
                         ],
                         const SizedBox(height: 14),
@@ -423,10 +385,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               ),
                               const SizedBox(width: 9),
                               Text(
-                                _t(
-                                  'Dettagli dell’attività',
-                                  'Activity details',
-                                ),
+                                _l.bucketActivityDetails,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
                                   fontSize: 15,
@@ -440,7 +399,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           controller: name,
                           maxLength: 200,
                           decoration: decoration(
-                            _t('Nome attività *', 'Activity name *'),
+                            _l.bucketActivityName,
                             Icons.edit_outlined,
                           ),
                         ),
@@ -449,7 +408,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           controller: city,
                           maxLength: 150,
                           decoration: decoration(
-                            _t('Città / area *', 'City / area *'),
+                            _l.bucketCityArea,
                             Icons.location_city_outlined,
                           ),
                         ),
@@ -458,7 +417,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           controller: country,
                           maxLength: 150,
                           decoration: decoration(
-                            _t('Paese *', 'Country *'),
+                            _l.bucketCountry,
                             Icons.public_outlined,
                           ),
                         ),
@@ -467,7 +426,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           initialValue: type,
                           isExpanded: true,
                           decoration: decoration(
-                            _t('Categoria', 'Category'),
+                            _l.bucketCategory,
                             Icons.category_outlined,
                           ),
                           items: BucketItemType.values.map((value) {
@@ -490,10 +449,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                             controller: customCategory,
                             maxLength: 60,
                             decoration: decoration(
-                              _t(
-                                'Categoria personalizzata (facoltativa)',
-                                'Custom category (optional)',
-                              ),
+                              _l.bucketCustomCategoryOptional,
                               Icons.label_outline,
                             ),
                           ),
@@ -516,16 +472,13 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           controller: duration,
                           keyboardType: TextInputType.number,
                           decoration: decoration(
-                            _t(
-                              'Durata in minuti (facoltativa)',
-                              'Duration in minutes (optional)',
-                            ),
+                            _l.bucketDurationInMinutesOptional,
                             Icons.schedule_outlined,
                           ),
                         ),
                         const SizedBox(height: 14),
                         Text(
-                          _t('Link utili', 'Useful links'),
+                          _l.bucketUsefulLinks,
                           style: const TextStyle(
                             color: AmaterasuColors.textCream,
                           ),
@@ -541,7 +494,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                   keyboardType: TextInputType.url,
                                   decoration: decoration(
                                     [
-                                      _t('Link', 'Link'),
+                                      _l.bucketLink,
                                       (i + 1).toString(),
                                     ].join(' '),
                                     Icons.link_outlined,
@@ -549,7 +502,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 ),
                               ),
                               IconButton(
-                                tooltip: _t('Rimuovi link', 'Remove link'),
+                                tooltip: _l.bucketRemoveLink,
                                 onPressed: saving
                                     ? null
                                     : () {
@@ -583,7 +536,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                   ),
                                 ),
                           icon: const Icon(Icons.add_link),
-                          label: Text(_t('Aggiungi un link', 'Add a link')),
+                          label: Text(_l.bucketAddALink),
                         ),
                         const SizedBox(height: 14),
                         Padding(
@@ -597,10 +550,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               ),
                               const SizedBox(width: 9),
                               Text(
-                                _t(
-                                  'Note personali e informazioni',
-                                  'Notes and information',
-                                ),
+                                _l.bucketNotesAndInformation,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
                                   fontSize: 15,
@@ -615,7 +565,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLines: 4,
                           maxLength: 10000,
                           decoration: decoration(
-                            _t('Note', 'Notes'),
+                            _l.bucketNotes,
                             Icons.notes_outlined,
                           ),
                         ),
@@ -649,7 +599,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               color: AmaterasuColors.accentSalmon,
                             ),
                             label: Text(
-                              _t('Elimina', 'Delete'),
+                              _l.bucketDelete2,
                               style: const TextStyle(
                                 color: AmaterasuColors.accentSalmon,
                               ),
@@ -661,7 +611,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           onPressed: saving
                               ? null
                               : () => Navigator.pop(dialogContext),
-                          child: Text(_t('Annulla', 'Cancel')),
+                          child: Text(_l.bucketCancel),
                         ),
                       ),
                       Expanded(
@@ -704,14 +654,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                       dialogContext,
                                     ).showSnackBar(
                                       SnackBar(
-                                        content: Text(
-                                          _t(
-                                            'Controlla campi obbligatori, durata '
-                                                'e link (massimo 20 URL validi).',
-                                            'Check required fields, duration '
-                                                'and links (up to 20 valid URLs).',
-                                          ),
-                                        ),
+                                        content: Text(_l.bucketCheckFields),
                                       ),
                                     );
                                     return;
@@ -817,10 +760,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                                 const SizedBox(width: 10),
                                                 Expanded(
                                                   child: Text(
-                                                    _t(
-                                                      'Attività già presente',
-                                                      'Activity already exists',
-                                                    ),
+                                                    _l.bucketActivityAlreadyExists,
                                                     style: const TextStyle(
                                                       color: Color(0xFFF9EDE4),
                                                       fontSize: 19,
@@ -845,14 +785,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                                 ),
                                                 const SizedBox(height: 12),
                                                 Text(
-                                                  _t(
-                                                    'Non è stata creata una seconda attività. '
-                                                        'Puoi modificare il nome o scegliere '
-                                                        'un luogo diverso.',
-                                                    'No duplicate was created. '
-                                                        'You can change the name or select '
-                                                        'another place.',
-                                                  ),
+                                                  _l.bucketNoDuplicateCreated,
                                                   style: const TextStyle(
                                                     color: Color(0xFFDECBC0),
                                                     height: 1.4,
@@ -885,14 +818,8 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                                 ),
                                                 child: Text(
                                                   duplicateTarget == null
-                                                      ? _t(
-                                                          'Continua a modificare',
-                                                          'Continue editing',
-                                                        )
-                                                      : _t(
-                                                          'Apri attività esistente',
-                                                          'Open existing activity',
-                                                        ),
+                                                      ? _l.bucketContinueEditing
+                                                      : _l.bucketOpenExistingActivity,
                                                 ),
                                               ),
                                             ],
@@ -913,11 +840,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                   }
                                 },
                           icon: const Icon(Icons.check),
-                          label: Text(
-                            saving
-                                ? _t('Salvataggio...', 'Saving...')
-                                : _t('Salva', 'Save'),
-                          ),
+                          label: Text(saving ? _l.bucketSaving : _l.bucketSave),
                         ),
                       ),
                     ],

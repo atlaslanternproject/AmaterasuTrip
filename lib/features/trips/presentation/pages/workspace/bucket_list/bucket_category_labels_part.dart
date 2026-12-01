@@ -6,17 +6,17 @@ extension _BucketCategoryLabels on _TripBucketListPageState {
   String _typeLabel(BucketItemType value) {
     switch (value) {
       case BucketItemType.attraction:
-        return _t('Attrazione', 'Attraction');
+        return _l.bucketAttraction;
       case BucketItemType.area:
-        return _t('Zona', 'Area');
+        return _l.bucketArea;
       case BucketItemType.city:
-        return _t('Città', 'City');
+        return _l.bucketCity;
       case BucketItemType.experience:
-        return _t('Esperienza', 'Experience');
+        return _l.bucketExperience;
       case BucketItemType.event:
-        return _t('Evento', 'Event');
+        return _l.bucketEvent;
       case BucketItemType.other:
-        return _t('Altro', 'Other');
+        return _l.bucketOther;
     }
   }
 }

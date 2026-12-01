@@ -30,13 +30,9 @@ extension _BucketMethodVote on _TripBucketListPageState {
         return;
       }
       setState(() => _itemVotes[item.id] = previous);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _t('Voto non salvato. Riprova.', 'Vote not saved. Please retry.'),
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_l.bucketVoteNotSavedPlease)));
     } finally {
       _pendingVoteIds.remove(item.id);
     }

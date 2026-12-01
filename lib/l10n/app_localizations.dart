@@ -8987,6 +8987,714 @@ abstract class AppLocalizations {
   /// **'Forward'**
   String get stripNext;
 
+  /// No description provided for @bucketLinkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link. You can copy it and open it in your browser.'**
+  String get bucketLinkOpenFailed;
+
+  /// No description provided for @bucketDeleteRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about to request deletion of this activity. It will not be deleted immediately: the trip owner must review the request.'**
+  String get bucketDeleteRequestBody;
+
+  /// No description provided for @bucketFindPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a place on Google Maps or enter details manually.'**
+  String get bucketFindPlaceHint;
+
+  /// No description provided for @bucketCheckFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Check required fields, duration and links (up to 20 valid URLs).'**
+  String get bucketCheckFields;
+
+  /// No description provided for @bucketNoDuplicateCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'No duplicate was created. You can change the name or select another place.'**
+  String get bucketNoDuplicateCreated;
+
+  /// No description provided for @bucketProposedDeletions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} activities proposed for deletion'**
+  String bucketProposedDeletions(int count);
+
+  /// No description provided for @bucketDeleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity \"{name}\" and its votes will be permanently deleted.'**
+  String bucketDeleteForever(String name);
+
+  /// No description provided for @bucketTotalLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} total activities · {loaded} loaded'**
+  String bucketTotalLoaded(int total, int loaded);
+
+  /// No description provided for @bucketLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Load failed. Please retry.'**
+  String get bucketLoadFailed;
+
+  /// No description provided for @bucketCouldNotOpenGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Google Maps.'**
+  String get bucketCouldNotOpenGoogle;
+
+  /// No description provided for @bucketEditActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit activity'**
+  String get bucketEditActivity;
+
+  /// No description provided for @bucketGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get bucketGroup;
+
+  /// No description provided for @bucketVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'votes'**
+  String get bucketVotes;
+
+  /// No description provided for @bucketOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get bucketOpenLink;
+
+  /// No description provided for @bucketTheLinkIsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is invalid.'**
+  String get bucketTheLinkIsInvalid;
+
+  /// No description provided for @bucketCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get bucketCopyLink;
+
+  /// No description provided for @bucketYourPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Your priority'**
+  String get bucketYourPriority;
+
+  /// No description provided for @bucketNoVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No votes'**
+  String get bucketNoVotes;
+
+  /// No description provided for @bucketAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get bucketAverage;
+
+  /// No description provided for @bucketEveryoneHasVoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has voted'**
+  String get bucketEveryoneHasVoted;
+
+  /// No description provided for @bucketWaitingForOtherTravelers.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for other travelers'**
+  String get bucketWaitingForOtherTravelers;
+
+  /// No description provided for @bucketAddToItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to itinerary'**
+  String get bucketAddToItinerary;
+
+  /// No description provided for @bucketRequestDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Request deletion?'**
+  String get bucketRequestDeletion;
+
+  /// No description provided for @bucketCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get bucketCancel;
+
+  /// No description provided for @bucketContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get bucketContinue;
+
+  /// No description provided for @bucketConfirmTheRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the request'**
+  String get bucketConfirmTheRequest;
+
+  /// No description provided for @bucketTypeDeleteToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm.'**
+  String get bucketTypeDeleteToConfirm;
+
+  /// No description provided for @bucketDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get bucketDelete;
+
+  /// No description provided for @bucketSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get bucketSendRequest;
+
+  /// No description provided for @bucketRequestSentTheActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The activity remains visible pending review.'**
+  String get bucketRequestSentTheActivity;
+
+  /// No description provided for @bucketRequestFailedOrAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Request failed or already exists. Check your permissions.'**
+  String get bucketRequestFailedOrAlready;
+
+  /// No description provided for @bucketUnableToSaveThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save the activity. Please try again.'**
+  String get bucketUnableToSaveThe;
+
+  /// No description provided for @bucketThisActivityAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity already exists in the Bucket List.'**
+  String get bucketThisActivityAlreadyExists;
+
+  /// No description provided for @bucketSignInToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save the activity.'**
+  String get bucketSignInToSave;
+
+  /// No description provided for @bucketYouDoNotHave.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to create this activity.'**
+  String get bucketYouDoNotHave;
+
+  /// No description provided for @bucketThisActivityNoLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity no longer exists. Refresh the Bucket List.'**
+  String get bucketThisActivityNoLonger;
+
+  /// No description provided for @bucketTheActivityWasChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity was changed elsewhere. Refresh the Bucket List.'**
+  String get bucketTheActivityWasChanged;
+
+  /// No description provided for @bucketSomeProtectedActivityInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Some protected activity information cannot be changed.'**
+  String get bucketSomeProtectedActivityInformation;
+
+  /// No description provided for @bucketSearchUnavailablePleaseRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Search unavailable. Please retry.'**
+  String get bucketSearchUnavailablePleaseRetry;
+
+  /// No description provided for @bucketUnableToLoadThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this place.'**
+  String get bucketUnableToLoadThis;
+
+  /// No description provided for @bucketNewActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get bucketNewActivity;
+
+  /// No description provided for @bucketFindAPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a place'**
+  String get bucketFindAPlace;
+
+  /// No description provided for @bucketSearchPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Search places'**
+  String get bucketSearchPlaces;
+
+  /// No description provided for @bucketSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get bucketSearch;
+
+  /// No description provided for @bucketGoogleMapsPlaceLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps place linked'**
+  String get bucketGoogleMapsPlaceLinked;
+
+  /// No description provided for @bucketRemovePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove place'**
+  String get bucketRemovePlace;
+
+  /// No description provided for @bucketOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get bucketOpenMap;
+
+  /// No description provided for @bucketActivityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity details'**
+  String get bucketActivityDetails;
+
+  /// No description provided for @bucketActivityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity name *'**
+  String get bucketActivityName;
+
+  /// No description provided for @bucketCityArea.
+  ///
+  /// In en, this message translates to:
+  /// **'City / area *'**
+  String get bucketCityArea;
+
+  /// No description provided for @bucketCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country *'**
+  String get bucketCountry;
+
+  /// No description provided for @bucketCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get bucketCategory;
+
+  /// No description provided for @bucketCustomCategoryOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom category (optional)'**
+  String get bucketCustomCategoryOptional;
+
+  /// No description provided for @bucketDurationInMinutesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes (optional)'**
+  String get bucketDurationInMinutesOptional;
+
+  /// No description provided for @bucketUsefulLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful links'**
+  String get bucketUsefulLinks;
+
+  /// No description provided for @bucketLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get bucketLink;
+
+  /// No description provided for @bucketRemoveLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove link'**
+  String get bucketRemoveLink;
+
+  /// No description provided for @bucketAddALink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get bucketAddALink;
+
+  /// No description provided for @bucketNotesAndInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes and information'**
+  String get bucketNotesAndInformation;
+
+  /// No description provided for @bucketNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get bucketNotes;
+
+  /// No description provided for @bucketDelete2.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get bucketDelete2;
+
+  /// No description provided for @bucketActivityAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity already exists'**
+  String get bucketActivityAlreadyExists;
+
+  /// No description provided for @bucketContinueEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue editing'**
+  String get bucketContinueEditing;
+
+  /// No description provided for @bucketOpenExistingActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Open existing activity'**
+  String get bucketOpenExistingActivity;
+
+  /// No description provided for @bucketSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get bucketSaving;
+
+  /// No description provided for @bucketSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get bucketSave;
+
+  /// No description provided for @bucketAttraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Attraction'**
+  String get bucketAttraction;
+
+  /// No description provided for @bucketArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get bucketArea;
+
+  /// No description provided for @bucketCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get bucketCity;
+
+  /// No description provided for @bucketExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get bucketExperience;
+
+  /// No description provided for @bucketEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get bucketEvent;
+
+  /// No description provided for @bucketOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get bucketOther;
+
+  /// No description provided for @bucketRequestsToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to review'**
+  String get bucketRequestsToReview;
+
+  /// No description provided for @bucketDeletionRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion requests'**
+  String get bucketDeletionRequests;
+
+  /// No description provided for @bucketNoReasonProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'No reason provided'**
+  String get bucketNoReasonProvided;
+
+  /// No description provided for @bucketReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get bucketReject;
+
+  /// No description provided for @bucketApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get bucketApprove;
+
+  /// No description provided for @bucketDeletePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently?'**
+  String get bucketDeletePermanently;
+
+  /// No description provided for @bucketRejectTheRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject the request?'**
+  String get bucketRejectTheRequest;
+
+  /// No description provided for @bucketTheActivityWillRemain.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity will remain in the Bucket List.'**
+  String get bucketTheActivityWillRemain;
+
+  /// No description provided for @bucketDeletePermanently2.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get bucketDeletePermanently2;
+
+  /// No description provided for @bucketConfirmRejection.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm rejection'**
+  String get bucketConfirmRejection;
+
+  /// No description provided for @bucketActivityDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity deleted.'**
+  String get bucketActivityDeleted;
+
+  /// No description provided for @bucketRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected.'**
+  String get bucketRequestRejected;
+
+  /// No description provided for @bucketOperationNotCompletedRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation not completed. Refresh and retry.'**
+  String get bucketOperationNotCompletedRefresh;
+
+  /// No description provided for @bucketEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get bucketEdit;
+
+  /// No description provided for @bucketSearchActivityCityCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search activity, city, category...'**
+  String get bucketSearchActivityCityCategory;
+
+  /// No description provided for @bucketLoadingActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading activities...'**
+  String get bucketLoadingActivities;
+
+  /// No description provided for @bucketAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get bucketAll;
+
+  /// No description provided for @bucketPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get bucketPriority;
+
+  /// No description provided for @bucketVotes2.
+  ///
+  /// In en, this message translates to:
+  /// **'Votes'**
+  String get bucketVotes2;
+
+  /// No description provided for @bucketComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get bucketComplete;
+
+  /// No description provided for @bucketPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get bucketPending;
+
+  /// No description provided for @bucketMyVote.
+  ///
+  /// In en, this message translates to:
+  /// **'My vote'**
+  String get bucketMyVote;
+
+  /// No description provided for @bucketVoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Voted'**
+  String get bucketVoted;
+
+  /// No description provided for @bucketToVote.
+  ///
+  /// In en, this message translates to:
+  /// **'To vote'**
+  String get bucketToVote;
+
+  /// No description provided for @bucketSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get bucketSort;
+
+  /// No description provided for @bucketGroupPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Group priority'**
+  String get bucketGroupPriority;
+
+  /// No description provided for @bucketAverageVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Average vote'**
+  String get bucketAverageVote;
+
+  /// No description provided for @bucketVoters.
+  ///
+  /// In en, this message translates to:
+  /// **'Voters'**
+  String get bucketVoters;
+
+  /// No description provided for @bucketName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get bucketName;
+
+  /// No description provided for @bucketCreationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Creation date'**
+  String get bucketCreationDate;
+
+  /// No description provided for @bucketSortDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort direction'**
+  String get bucketSortDirection;
+
+  /// No description provided for @bucketAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending ↑'**
+  String get bucketAscending;
+
+  /// No description provided for @bucketDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending ↓'**
+  String get bucketDescending;
+
+  /// No description provided for @bucketResetFiltersAndSorting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters and sorting'**
+  String get bucketResetFiltersAndSorting;
+
+  /// No description provided for @bucketRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get bucketRefresh;
+
+  /// No description provided for @bucketFiltersAndSorting.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters and sorting'**
+  String get bucketFiltersAndSorting;
+
+  /// No description provided for @bucketCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get bucketCards;
+
+  /// No description provided for @bucketList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get bucketList;
+
+  /// No description provided for @bucketDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get bucketDetails;
+
+  /// No description provided for @bucketCountingActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting activities…'**
+  String get bucketCountingActivities;
+
+  /// No description provided for @bucketFiltersApplyToLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters apply to loaded activities.'**
+  String get bucketFiltersApplyToLoaded;
+
+  /// No description provided for @bucketNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results.'**
+  String get bucketNoResults;
+
+  /// No description provided for @bucketLoadMoreActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more activities'**
+  String get bucketLoadMoreActivities;
+
+  /// No description provided for @bucketThisGoogleMapsPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google Maps place is already in the Bucket List.'**
+  String get bucketThisGoogleMapsPlace;
+
+  /// No description provided for @bucketAnActivityWithThe.
+  ///
+  /// In en, this message translates to:
+  /// **'An activity with the same name and city already exists.'**
+  String get bucketAnActivityWithThe;
+
+  /// No description provided for @bucketVoteNotSavedPlease.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote not saved. Please retry.'**
+  String get bucketVoteNotSavedPlease;
+
   /// No description provided for @sectionsContact.
   ///
   /// In en, this message translates to:

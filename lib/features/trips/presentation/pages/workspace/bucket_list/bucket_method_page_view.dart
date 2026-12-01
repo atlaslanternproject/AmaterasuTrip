@@ -138,8 +138,8 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '${_t('Gruppo', 'Group')}: ${_priorityFor(item)}  ·  '
-                        '${_t('Media', 'Average')}: ${count == 0 ? '-' : average.toStringAsFixed(1)}',
+                        '${_l.bucketGroup}: ${_priorityFor(item)}  ·  '
+                        '${_l.bucketAverage}: ${count == 0 ? '-' : average.toStringAsFixed(1)}',
                         style: const TextStyle(
                           color: gold,
                           fontSize: 12,
@@ -151,7 +151,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                 ),
 
                 IconButton(
-                  tooltip: _t('Modifica', 'Edit'),
+                  tooltip: _l.bucketEdit,
                   onPressed: () => _openEditor(item),
                   icon: const Icon(Icons.edit_outlined, color: gold),
                 ),
@@ -160,7 +160,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             ...[
               const SizedBox(height: 10),
               Text(
-                _t('La tua priorità', 'Your priority'),
+                _l.bucketYourPriority,
                 style: const TextStyle(color: muted, fontSize: 12),
               ),
               const SizedBox(height: 6),
@@ -207,10 +207,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
           children: [
             TextField(
               decoration: InputDecoration(
-                hintText: _t(
-                  'Cerca attività, città, categoria...',
-                  'Search activity, city, category...',
-                ),
+                hintText: _l.bucketSearchActivityCityCategory,
                 prefixIcon: const Icon(Icons.search),
                 border: const OutlineInputBorder(),
               ),
@@ -224,9 +221,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             if (_searchLoading)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  _t('Caricamento attività...', 'Loading activities...'),
-                ),
+                child: Text(_l.bucketLoadingActivities),
               ),
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 360),
@@ -236,19 +231,19 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                   runSpacing: 6,
                   children: [
                     filter(
-                      _t('Città', 'City'),
+                      _l.bucketCity,
                       _filterCity,
                       [
-                        option('', _t('Tutte', 'All')),
+                        option('', _l.bucketAll),
                         for (final city in cities) option(city, city),
                       ],
                       (value) => update(() => _filterCity = value ?? ''),
                     ),
                     filter(
-                      _t('Categoria', 'Category'),
+                      _l.bucketCategory,
                       _filterCategory,
                       [
-                        option('', _t('Tutte', 'All')),
+                        option('', _l.bucketAll),
                         for (final category in cats)
                           option(
                             category,
@@ -266,48 +261,45 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                       (value) => update(() => _filterCategory = value ?? ''),
                     ),
                     filter(
-                      _t('Priorità', 'Priority'),
+                      _l.bucketPriority,
                       _filterPriority,
                       [
-                        option('', _t('Tutte', 'All')),
+                        option('', _l.bucketAll),
                         for (final priority in ['SS', 'S', 'A', 'B', '-'])
                           option(priority, priority),
                       ],
                       (value) => update(() => _filterPriority = value ?? ''),
                     ),
                     filter(
-                      _t('Votazioni', 'Votes'),
+                      _l.bucketVotes2,
                       _filterVoting,
                       [
-                        option('', _t('Tutte', 'All')),
-                        option('complete', _t('Complete', 'Complete')),
-                        option('pending', _t('In attesa', 'Pending')),
+                        option('', _l.bucketAll),
+                        option('complete', _l.bucketComplete),
+                        option('pending', _l.bucketPending),
                       ],
                       (value) => update(() => _filterVoting = value ?? ''),
                     ),
                     filter(
-                      _t('Il mio voto', 'My vote'),
+                      _l.bucketMyVote,
                       _filterMine,
                       [
-                        option('', _t('Tutte', 'All')),
-                        option('voted', _t('Già votate', 'Voted')),
-                        option('pending', _t('Da votare', 'To vote')),
+                        option('', _l.bucketAll),
+                        option('voted', _l.bucketVoted),
+                        option('pending', _l.bucketToVote),
                       ],
                       (value) => update(() => _filterMine = value ?? ''),
                     ),
                     filter(
-                      _t('Ordina', 'Sort'),
+                      _l.bucketSort,
                       _sortMode,
                       [
-                        option(
-                          'priority',
-                          _t('Priorità gruppo', 'Group priority'),
-                        ),
-                        option('average', _t('Media voti', 'Average vote')),
-                        option('interested', _t('Votanti', 'Voters')),
-                        option('city', _t('Città', 'City')),
-                        option('name', _t('Nome', 'Name')),
-                        option('date', _t('Data creazione', 'Creation date')),
+                        option('priority', _l.bucketGroupPriority),
+                        option('average', _l.bucketAverageVote),
+                        option('interested', _l.bucketVoters),
+                        option('city', _l.bucketCity),
+                        option('name', _l.bucketName),
+                        option('date', _l.bucketCreationDate),
                       ],
                       (value) => update(() => _sortMode = value ?? 'priority'),
                     ),
@@ -317,21 +309,15 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             ),
             const SizedBox(height: 12),
             Text(
-              _t('Direzione ordinamento', 'Sort direction'),
+              _l.bucketSortDirection,
               style: const TextStyle(color: cream, fontSize: 13),
             ),
             const SizedBox(height: AmaterasuSpacing.sm),
             SegmentedButton<bool>(
               showSelectedIcon: false,
               segments: [
-                ButtonSegment(
-                  value: true,
-                  label: Text(_t('Crescente ↑', 'Ascending ↑')),
-                ),
-                ButtonSegment(
-                  value: false,
-                  label: Text(_t('Decrescente ↓', 'Descending ↓')),
-                ),
+                ButtonSegment(value: true, label: Text(_l.bucketAscending)),
+                ButtonSegment(value: false, label: Text(_l.bucketDescending)),
               ],
               selected: {_sortAscending},
               onSelectionChanged: (value) =>
@@ -341,12 +327,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
               alignment: Alignment.centerRight,
               child: TextButton.icon(
                 icon: const Icon(Icons.filter_alt_off_outlined, size: 17),
-                label: Text(
-                  _t(
-                    'Resetta filtri e ordinamento',
-                    'Reset filters and sorting',
-                  ),
-                ),
+                label: Text(_l.bucketResetFiltersAndSorting),
                 onPressed: () => update(() {
                   _filterCity = '';
                   _filterCategory = '';
@@ -395,17 +376,22 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                         ),
                       ),
                       IconButton(
-                        tooltip: _t('Aggiorna', 'Refresh'),
+                        tooltip: _l.bucketRefresh,
                         onPressed: _refresh,
                         icon: const Icon(Icons.refresh, color: cream),
                       ),
 
-                      IconButton(
-                        tooltip: _t(
-                          'Filtri e ordinamento',
-                          'Filters and sorting',
-                        ),
-                        icon: const Icon(Icons.tune_rounded, color: gold),
+                      // Shared filter button with the count (COERENZA E5).
+                      AmaterasuFilterIconButton(
+                        keyPrefix: 'bucket',
+                        activeCount: [
+                          _filterCity,
+                          _filterCategory,
+                          _filterPriority,
+                          _filterVoting,
+                          _filterMine,
+                          _filterSearch.trim(),
+                        ].where((v) => v.isNotEmpty).length,
                         onPressed: () {
                           showModalBottomSheet<void>(
                             context: context,
@@ -435,10 +421,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                                             children: [
                                               Expanded(
                                                 child: Text(
-                                                  _t(
-                                                    'Filtri e ordinamento',
-                                                    'Filters and sorting',
-                                                  ),
+                                                  _l.bucketFiltersAndSorting,
                                                   style: const TextStyle(
                                                     color: cream,
                                                     fontSize: 20,
@@ -470,7 +453,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                         },
                       ),
                       IconButton(
-                        tooltip: _t('Nuova attività', 'New activity'),
+                        tooltip: _l.bucketNewActivity,
                         onPressed: () => _openEditor(),
                         icon: const Icon(
                           Icons.add_circle_outline,
@@ -487,17 +470,17 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                     segments: [
                       ButtonSegment(
                         value: 'cards',
-                        label: Text(_t('Card', 'Cards')),
+                        label: Text(_l.bucketCards),
                         icon: const Icon(Icons.grid_view),
                       ),
                       ButtonSegment(
                         value: 'list',
-                        label: Text(_t('Elenco', 'List')),
+                        label: Text(_l.bucketList),
                         icon: const Icon(Icons.view_list),
                       ),
                       ButtonSegment(
                         value: 'details',
-                        label: Text(_t('Dettagli', 'Details')),
+                        label: Text(_l.bucketDetails),
                         icon: const Icon(Icons.table_rows),
                       ),
                     ],
@@ -528,13 +511,10 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                               padding: const EdgeInsets.only(bottom: 12),
                               child: Text(
                                 total == null
-                                    ? _t(
-                                        'Conteggio attività…',
-                                        'Counting activities…',
-                                      )
-                                    : _t(
-                                        '$total attività totali · ${visible.length} caricate',
-                                        '$total total activities · ${visible.length} loaded',
+                                    ? _l.bucketCountingActivities
+                                    : _l.bucketTotalLoaded(
+                                        total,
+                                        visible.length,
                                       ),
                                 style: const TextStyle(
                                   color: muted,
@@ -546,10 +526,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                         ),
                         if (_hasMore)
                           Text(
-                            _t(
-                              'Filtri applicati alle attività caricate.',
-                              'Filters apply to loaded activities.',
-                            ),
+                            _l.bucketFiltersApplyToLoaded,
                             style: const TextStyle(color: muted, fontSize: 12),
                           ),
                         if (_loading)
@@ -557,11 +534,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                         else ...[
                           if (_error != null)
                             Text(
-                              _t(
-                                // TODO(audit): L6 testo solo in italiano: spostarlo in lib/l10n con la traduzione inglese.
-                                'Errore nel caricamento. Riprova.',
-                                'Load failed. Please retry.',
-                              ),
+                              _l.bucketLoadFailed,
                               style: const TextStyle(color: orange),
                             ),
                           for (final item in visible)
@@ -573,19 +546,14 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                             ),
                           if (visible.isEmpty && _error == null)
                             Text(
-                              _t('Nessun risultato.', 'No results.'),
+                              _l.bucketNoResults,
                               style: const TextStyle(color: muted),
                             ),
                           if (_hasMore)
                             Center(
                               child: OutlinedButton(
                                 onPressed: _busy ? null : _loadMore,
-                                child: Text(
-                                  _t(
-                                    'Carica altre attività',
-                                    'Load more activities',
-                                  ),
-                                ),
+                                child: Text(_l.bucketLoadMoreActivities),
                               ),
                             ),
                         ],
