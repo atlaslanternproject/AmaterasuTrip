@@ -2051,3 +2051,8 @@ Valutazione (regola 1): (a) esistevano già la richiesta del Meteo (tripWeatherP
 Rinviati con richiesta di OK: "Debiti aperti" e "Conti da saldare" (calcolo dentro il budget approvato, da estrarre).
 Prova: un viaggio che parte entro 16 giorni: "Meteo alla partenza"; in corso: "Meteo di oggi", "Spese: Finora ... / Oggi ..." uguali alla pagina Statistiche.
 Prossimo: passo 5 (Dopo: statistiche, ricordi e PDF).
+
+#### Passo 5: Dopo - statistiche e ricordi (1.100.0)
+Valutazione (regola 1): (a) esistevano già la lettura e i calcoli delle Statistiche (tripStatsProvider, TripStats, totali del budget), le pagine Ricordi ed Esporta e il link della cartella del viaggio (cloudArchive.folderUrl, modulo link comune); (b) riusati identici in phases/trip_home_after_tiles.dart: tre numeri (notti, città, spese condivise) con tocco verso le Statistiche e riquadro Ricordi (diario e album, Esporta, cartella se collegata); testi già esistenti, nessuna chiave nuova; (c) solo la home del viaggio, nessun dato o regola, budget in sola lettura. Test trip_home_after_test (numeri, pulsanti, 130 %).
+Prova: un viaggio concluso: "Statistiche" con notti, città e spese; "Ricordi" apre il diario, "Esporta" la pagina di esportazione, "Cartella del viaggio" Drive (solo se collegata).
+Gruppo C completato tranne "Debiti aperti" e "Conti da saldare": serve l'OK per estrarre il calcolo dei debiti dal budget approvato.

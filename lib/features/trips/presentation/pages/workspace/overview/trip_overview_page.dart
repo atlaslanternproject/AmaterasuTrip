@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'phases/trip_home_after_tiles.dart';
 import 'phases/trip_home_before_tiles.dart';
 import 'phases/trip_home_countdown.dart';
 import 'phases/trip_home_during_tiles.dart';
@@ -113,6 +114,8 @@ class _TripOverviewContent extends StatelessWidget {
                   TripHomeBeforeTiles(trip: trip, now: now),
                 if (phase == TripHomePhase.during)
                   TripHomeDuringTiles(tripId: trip.id, now: now),
+                if (phase == TripHomePhase.after)
+                  TripHomeAfterTiles(trip: trip),
                 if (phase != TripHomePhase.after)
                   TripHomeMoneyTiles(
                     tripId: trip.id,
