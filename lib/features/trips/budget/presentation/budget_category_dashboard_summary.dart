@@ -65,9 +65,10 @@ extension _BudgetCategoryDashboardStateSummary
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              budgetInfoLabel(
                 _chartPersonal ? l10n.b6PersonalTotal : l10n.b6MyShare,
-                style: const TextStyle(
+                _chartPersonal ? null : l10n.budgetMyShareInfo,
+                const TextStyle(
                   color: _BudgetCategoryDashboardState._muted,
                   fontSize: 13,
                 ),
@@ -109,12 +110,17 @@ extension _BudgetCategoryDashboardStateSummary
           runSpacing: 10,
           children: [
             if (!_chartPersonal && people.isNotEmpty)
-              _overviewMetric(l10n.b6GroupTotal, _money(total, target)),
+              _overviewMetric(
+                l10n.b6GroupTotal,
+                _money(total, target),
+                info: l10n.budgetGroupTotalInfo,
+              ),
             _overviewMetric(
               budgetL10n(it).btDashMyAdvances,
               converted == 0 && hasExpenses
                   ? '— $target'
                   : _money(myAdvances, target),
+              info: l10n.budgetIPaidInfo,
             ),
             _overviewMetric(l10n.b6PaidToSuppliers, visiblePaid),
             _overviewMetric(

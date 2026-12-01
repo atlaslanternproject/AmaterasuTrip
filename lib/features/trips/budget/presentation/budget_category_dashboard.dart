@@ -14,6 +14,7 @@ import 'budget_category_picker.dart';
 import 'budget_category_totals.dart';
 import 'budget_charts.dart';
 import 'budget_expense_filters.dart';
+import 'budget_info_label.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
@@ -32,6 +33,7 @@ class BudgetCategoryDashboard extends StatefulWidget {
     required this.displayCurrency,
     required this.filters,
     required this.onFiltersChanged,
+    this.personal,
   });
 
   final BudgetApi api;
@@ -39,6 +41,10 @@ class BudgetCategoryDashboard extends StatefulWidget {
   final String displayCurrency;
   final BudgetExpenseFilters filters;
   final ValueChanged<BudgetExpenseFilters> onFiltersChanged;
+
+  /// Shared or personal chosen by the page (one selector, A3); null: the
+  /// dashboard keeps its own selector.
+  final bool? personal;
 
   @override
   State<BudgetCategoryDashboard> createState() =>
@@ -58,7 +64,8 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
   late Stream<QuerySnapshot<Map<String, dynamic>>> _private;
   late Stream<Map<String, String>> _categories;
 
-  bool _chartPersonal = false;
+  bool _ownPersonal = false;
+  bool get _chartPersonal => widget.personal ?? _ownPersonal;
 
   String? _cachedFxKey;
   Future<Map<String, BudgetFxQuote?>>? _cachedFx;
@@ -124,27 +131,33 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: AmaterasuColors.surfaceRaised,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: AmaterasuColors.borderTrack,
+                        if (widget.personal == null) ...[
+                          Container(
+                            padding: const EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              color: AmaterasuColors.surfaceRaised,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: AmaterasuColors.borderTrack,
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                _tab(
+                                  l10n.b6Group,
+                                  Icons.groups_outlined,
+                                  false,
+                                ),
+                                _tab(
+                                  l10n.b6Personal,
+                                  Icons.lock_outline_rounded,
+                                  true,
+                                ),
+                              ],
                             ),
                           ),
-                          child: Row(
-                            children: [
-                              _tab(l10n.b6Group, Icons.groups_outlined, false),
-                              _tab(
-                                l10n.b6Personal,
-                                Icons.lock_outline_rounded,
-                                true,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 15),
+                          const SizedBox(height: 15),
+                        ],
                         Text(
                           _chartPersonal
                               ? l10n.b6PersonalByCategory

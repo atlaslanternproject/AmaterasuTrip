@@ -16,7 +16,7 @@ extension _BudgetCategoryDashboardStateWidgets
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: () => setState(() => _chartPersonal = personal),
+          onTap: () => setState(() => _ownPersonal = personal),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 7),
             child: Row(
@@ -50,7 +50,12 @@ extension _BudgetCategoryDashboardStateWidgets
     );
   }
 
-  Widget _overviewMetric(String label, String value, {bool accent = false}) {
+  Widget _overviewMetric(
+    String label,
+    String value, {
+    bool accent = false,
+    String? info,
+  }) {
     return Container(
       width: 220,
       padding: const EdgeInsets.all(14),
@@ -62,9 +67,10 @@ extension _BudgetCategoryDashboardStateWidgets
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          budgetInfoLabel(
             label,
-            style: const TextStyle(
+            info,
+            const TextStyle(
               color: _BudgetCategoryDashboardState._muted,
               fontSize: 12,
             ),

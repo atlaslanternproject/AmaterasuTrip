@@ -174,22 +174,6 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
 
                   const SizedBox(height: 26),
 
-                  BudgetCategoryDashboard(
-                    api: _api,
-                    mainCurrency: currency,
-                    displayCurrency: _displayCurrency ?? currency,
-                    filters: _filters,
-                    onFiltersChanged: (value) =>
-                        setState(() => _filters = value),
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  _sectionHeading(
-                    budgetL10n(it).btPageTripExpenseList,
-                    Icons.receipt_long_outlined,
-                  ),
-
                   Container(
                     padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
@@ -215,6 +199,23 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                   ),
 
                   const SizedBox(height: 14),
+
+                  BudgetCategoryDashboard(
+                    personal: _showPersonal,
+                    api: _api,
+                    mainCurrency: currency,
+                    displayCurrency: _displayCurrency ?? currency,
+                    filters: _filters,
+                    onFiltersChanged: (value) =>
+                        setState(() => _filters = value),
+                  ),
+
+                  const SizedBox(height: 28),
+
+                  _sectionHeading(
+                    budgetL10n(it).btPageTripExpenseList,
+                    Icons.receipt_long_outlined,
+                  ),
 
                   StreamBuilder<Map<String, String>>(
                     stream: _api.budgetCategories(),
