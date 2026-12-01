@@ -1755,6 +1755,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get budgetYouOwe => 'Devi restituire';
 
   @override
+  String get budgetEven => 'Sei in pari: nessun rimborso da dare o da ricevere.';
+
+  @override
+  String get budgetMyShareInfo => 'La somma delle tue parti nelle spese condivise a cui partecipi.';
+
+  @override
+  String get budgetGroupTotalInfo => 'Il totale delle spese condivise a cui partecipi, di tutto il gruppo.';
+
+  @override
+  String get budgetIPaidInfo => 'Quanto hai pagato tu di tasca tua per il gruppo.';
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override
@@ -1854,7 +1866,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get b6PersonalTotal => 'Totale delle mie spese';
 
   @override
-  String get b6GroupTotal => 'Totale delle spese condivise a cui partecipo';
+  String get b6GroupTotal => 'Totale del gruppo';
 
   @override
   String get b6PartialTotal => 'Totale parziale: alcune valute non sono convertibili.';
@@ -1863,7 +1875,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get b6ExpenseCount => 'Numero spese';
 
   @override
-  String get b6MyShare => 'La tua quota delle spese condivise';
+  String get b6MyShare => 'La mia parte';
 
   @override
   String get b6LatestExpense => 'Ultima spesa';
@@ -2050,7 +2062,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get btAmountExchangeRateUnavailable => 'Tasso di cambio non disponibile';
 
   @override
-  String get btDashMyAdvances => 'I miei anticipi';
+  String get btDashMyAdvances => 'Ho pagato';
 
   @override
   String get btCatAccommodation => 'Alloggio';
@@ -2071,7 +2083,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get btHistHistoryUnavailable => 'Storico non disponibile';
 
   @override
-  String get btHistShare => 'Quota';
+  String get btHistShare => 'Parte';
 
   @override
   String get btHistAdvance => 'Anticipo';
@@ -2362,7 +2374,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get btPersonalPlannedBudget => 'Budget previsto';
 
   @override
-  String get btPersonalYourSharePaidAnd => 'Spesa a tuo carico (pagata e da saldare)';
+  String get btPersonalYourSharePaidAnd => 'La mia parte (pagata e da saldare)';
 
   @override
   String get btPersonalRemainingUnavailableAnAmount => 'Rimanente non determinabile: manca un importo o un tasso di cambio.';

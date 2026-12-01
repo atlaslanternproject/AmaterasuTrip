@@ -3515,6 +3515,30 @@ abstract class AppLocalizations {
   /// **'You owe'**
   String get budgetYouOwe;
 
+  /// No description provided for @budgetEven.
+  ///
+  /// In en, this message translates to:
+  /// **'You are even: nothing to pay back or to receive.'**
+  String get budgetEven;
+
+  /// No description provided for @budgetMyShareInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The sum of your shares in the shared expenses you take part in.'**
+  String get budgetMyShareInfo;
+
+  /// No description provided for @budgetGroupTotalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The total of the shared expenses you take part in, for the whole group.'**
+  String get budgetGroupTotalInfo;
+
+  /// No description provided for @budgetIPaidInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'How much you paid out of your pocket for the group.'**
+  String get budgetIPaidInfo;
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:
@@ -3716,7 +3740,7 @@ abstract class AppLocalizations {
   /// No description provided for @b6GroupTotal.
   ///
   /// In en, this message translates to:
-  /// **'Total of shared expenses involving me'**
+  /// **'Group total'**
   String get b6GroupTotal;
 
   /// No description provided for @b6PartialTotal.
@@ -3734,7 +3758,7 @@ abstract class AppLocalizations {
   /// No description provided for @b6MyShare.
   ///
   /// In en, this message translates to:
-  /// **'Your share of group expenses'**
+  /// **'My share'**
   String get b6MyShare;
 
   /// No description provided for @b6LatestExpense.
@@ -4052,7 +4076,7 @@ abstract class AppLocalizations {
   /// No description provided for @btDashMyAdvances.
   ///
   /// In en, this message translates to:
-  /// **'My advances'**
+  /// **'I paid'**
   String get btDashMyAdvances;
 
   /// No description provided for @btCatAccommodation.
@@ -4652,7 +4676,7 @@ abstract class AppLocalizations {
   /// No description provided for @btPersonalYourSharePaidAnd.
   ///
   /// In en, this message translates to:
-  /// **'Your share (paid and outstanding)'**
+  /// **'My share (paid and outstanding)'**
   String get btPersonalYourSharePaidAnd;
 
   /// No description provided for @btPersonalRemainingUnavailableAnAmount.

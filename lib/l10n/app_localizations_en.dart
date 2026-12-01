@@ -1755,6 +1755,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetYouOwe => 'You owe';
 
   @override
+  String get budgetEven => 'You are even: nothing to pay back or to receive.';
+
+  @override
+  String get budgetMyShareInfo => 'The sum of your shares in the shared expenses you take part in.';
+
+  @override
+  String get budgetGroupTotalInfo => 'The total of the shared expenses you take part in, for the whole group.';
+
+  @override
+  String get budgetIPaidInfo => 'How much you paid out of your pocket for the group.';
+
+  @override
   String get budgetYourBalance => 'Your finances';
 
   @override
@@ -1854,7 +1866,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b6PersonalTotal => 'My expense total';
 
   @override
-  String get b6GroupTotal => 'Total of shared expenses involving me';
+  String get b6GroupTotal => 'Group total';
 
   @override
   String get b6PartialTotal => 'Partial total: some currencies are unavailable.';
@@ -1863,7 +1875,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b6ExpenseCount => 'Expense count';
 
   @override
-  String get b6MyShare => 'Your share of group expenses';
+  String get b6MyShare => 'My share';
 
   @override
   String get b6LatestExpense => 'Latest expense';
@@ -2050,7 +2062,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btAmountExchangeRateUnavailable => 'Exchange rate unavailable';
 
   @override
-  String get btDashMyAdvances => 'My advances';
+  String get btDashMyAdvances => 'I paid';
 
   @override
   String get btCatAccommodation => 'Accommodation';
@@ -2362,7 +2374,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btPersonalPlannedBudget => 'Planned budget';
 
   @override
-  String get btPersonalYourSharePaidAnd => 'Your share (paid and outstanding)';
+  String get btPersonalYourSharePaidAnd => 'My share (paid and outstanding)';
 
   @override
   String get btPersonalRemainingUnavailableAnAmount => 'Remaining unavailable: an amount or exchange rate is missing.';

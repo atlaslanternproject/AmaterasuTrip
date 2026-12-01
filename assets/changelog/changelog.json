@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.102.0",
+      "date": "2026-12-01",
+      "it": ["Spese: quando non devi nulla e nessuno ti deve, un solo messaggio \"Sei in pari\" al posto dei due riquadri vuoti.","Un solo selettore Condivise/Personali in alto, valido per il cruscotto e per l'elenco delle spese.","Nomi dei totali più chiari: \"Totale del gruppo\", \"La mia parte\", \"Ho pagato\", con la spiegazione toccando la \"i\"."],
+      "en": ["Expenses: when you owe nothing and nobody owes you, a single \"You are even\" message instead of two empty boxes.","One Shared/Personal selector at the top, for both the dashboard and the expense list.","Clearer total names: \"Group total\", \"My share\", \"I paid\", with an explanation when you tap the \"i\"."]
+    },
+    {
       "version": "1.101.0",
       "date": "2026-12-01",
       "it": ["Home del viaggio: \"Debiti aperti\" (prima e durante) e \"Conti da saldare\" (dopo) con chi devi pagare e chi ti deve, stessi importi del riepilogo dei conti del budget; un tocco apre le spese."],

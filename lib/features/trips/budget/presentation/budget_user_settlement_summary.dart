@@ -345,43 +345,63 @@ class _BudgetUserSettlementSummaryState
                   ),
                 ),
                 const SizedBox(height: 20),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final wide = constraints.maxWidth >= 680;
-                    final cardWidth = wide
-                        ? (constraints.maxWidth - 12) / 2
-                        : constraints.maxWidth;
+                if (BudgetUserBalances.rows(incoming).isEmpty &&
+                    BudgetUserBalances.rows(outgoing).isEmpty)
+                  Row(
+                    key: const Key('budget-even'),
+                    children: [
+                      const Icon(
+                        Icons.check_circle_outline_rounded,
+                        color: _gold,
+                        size: 20,
+                      ),
+                      const SizedBox(width: AmaterasuSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          l10n.budgetEven,
+                          style: const TextStyle(color: _cream),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final wide = constraints.maxWidth >= 680;
+                      final cardWidth = wide
+                          ? (constraints.maxWidth - 12) / 2
+                          : constraints.maxWidth;
 
-                    return Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        SizedBox(
-                          width: cardWidth,
-                          child: balanceGroup(
-                            l10n.budgetOthersOweYou,
-                            l10n.budgetNothingToReceive,
-                            incoming,
-                            incomingPending,
-                            icon: Icons.south_west_rounded,
-                            incomingBalance: true,
+                      return Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          SizedBox(
+                            width: cardWidth,
+                            child: balanceGroup(
+                              l10n.budgetOthersOweYou,
+                              l10n.budgetNothingToReceive,
+                              incoming,
+                              incomingPending,
+                              icon: Icons.south_west_rounded,
+                              incomingBalance: true,
+                            ),
                           ),
-                        ),
-                        SizedBox(
-                          width: cardWidth,
-                          child: balanceGroup(
-                            l10n.budgetYouOwe,
-                            l10n.budgetNothingToPay,
-                            outgoing,
-                            outgoingPending,
-                            icon: Icons.north_east_rounded,
-                            incomingBalance: false,
+                          SizedBox(
+                            width: cardWidth,
+                            child: balanceGroup(
+                              l10n.budgetYouOwe,
+                              l10n.budgetNothingToPay,
+                              outgoing,
+                              outgoingPending,
+                              icon: Icons.north_east_rounded,
+                              incomingBalance: false,
+                            ),
                           ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
+                        ],
+                      );
+                    },
+                  ),
                 const Divider(
                   color: AmaterasuColors.borderStrongAlt,
                   height: 30,
