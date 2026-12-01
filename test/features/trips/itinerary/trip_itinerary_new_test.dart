@@ -1,7 +1,7 @@
 // Test di "Nuovo" dal "+" dell'Itinerario (1.78.0): per una sezione si apre
 // l'editor vero (qui i ristoranti), salvato l'elemento nasce la voce che lo
-// richiama; la bucket list ha solo "Cerca" (editor dentro il modulo
-// approvato).
+// richiama; dalla 1.106.0 anche la bucket list ha "Nuovo" (apre la sua
+// pagina con il suo editor).
 
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
@@ -79,7 +79,8 @@ void main() {
     await tester.pumpAndSettle();
     await tapKey(tester, 'itinerary-add');
     await tapKey(tester, 'itinerary-add-section-bucketList');
-    expect(find.byKey(const Key('itinerary-add-new')), findsNothing);
+    // 1.106.0: Nuovo also for the bucket list.
+    expect(find.byKey(const Key('itinerary-add-new')), findsOneWidget);
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
     await tapKey(tester, 'itinerary-add');

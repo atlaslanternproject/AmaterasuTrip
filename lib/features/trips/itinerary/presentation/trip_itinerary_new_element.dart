@@ -2,11 +2,12 @@
 // sezione, identico a quello della sua pagina (alloggi, trasporti,
 // prenotazioni, ristoranti, luoghi salvati), e restituisce l'identificativo
 // dell'elemento salvato; poi l'Itinerario crea la voce che lo richiama. La
-// bucket list ha l'editor dentro la sua pagina (modulo approvato): solo
-// "Cerca".
+// bucket list ha l'editor dentro la sua pagina: "Nuovo" apre la pagina con
+// il suo editor, che poi aggiunge l'attività e torna qui (1.106.0).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
@@ -31,6 +32,7 @@ const tripItineraryNewSections = {
   TripSearchSection.reservations,
   TripSearchSection.restaurants,
   TripSearchSection.savedPlaces,
+  TripSearchSection.bucketList,
 };
 
 /// Opens the editor of [section]; the id of the saved element, or null.
@@ -106,6 +108,10 @@ Future<String?> createTripSectionElement(
             id = await ref.read(tripSavedPlacesStoreProvider).create(p),
       ),
     ),
+    TripSearchSection.bucketList => () {
+      GoRouter.of(context).go('/trips/$tripId/bucket-list?new=itinerary');
+      return false;
+    }(),
     _ => false,
   };
   return saved ? id : null;
