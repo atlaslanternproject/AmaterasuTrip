@@ -20,6 +20,7 @@ class BudgetExpenseHistory extends StatelessWidget {
     required this.expenseId,
     required this.private,
     this.expense,
+    this.displayCurrency,
   });
 
   final BudgetApi api;
@@ -29,17 +30,25 @@ class BudgetExpenseHistory extends StatelessWidget {
   /// The expense document, used for names recorded in it (B8.6).
   final Map<String, dynamic>? expense;
 
-  String money(dynamic raw) {
+  /// Currency of the page (1.110.1): recorded amounts in another currency
+  /// are labelled "Originale".
+  final String? displayCurrency;
+
+  String money(dynamic raw, [String? originalLabel]) {
     if (raw is! Map ||
         raw['currency'] is! String ||
         raw['minorUnits'] is! int) {
       return '—';
     }
     try {
-      return BudgetMoneyFormatter.format(
+      final text = BudgetMoneyFormatter.format(
         raw['minorUnits'] as int,
         raw['currency'] as String,
       );
+      final shown = displayCurrency;
+      return originalLabel == null || shown == null || shown == raw['currency']
+          ? text
+          : '$originalLabel: $text';
     } on ArgumentError {
       return "${raw['minorUnits']} · ${raw['currency']}";
     }
@@ -130,7 +139,7 @@ class BudgetExpenseHistory extends StatelessWidget {
                                       : (budgetL10n(it).btHistAdvance);
                                   for (final value in values.entries) {
                                     details.add(
-                                      '$label · ${person(value.key)} · ${money(value.value)}',
+                                      '$label · ${person(value.key)} · ${money(value.value, budgetL10n(it).btAmountOriginal)}',
                                     );
                                   }
                                 }
@@ -147,7 +156,7 @@ class BudgetExpenseHistory extends StatelessWidget {
                                 }
                                 return ListTile(
                                   title: Text(
-                                    '${budgetL10n(it).btHistRevision} ${entry['number']} · ${money(snapshot['total'])}',
+                                    '${budgetL10n(it).btHistRevision} ${entry['number']} · ${money(snapshot['total'], budgetL10n(it).btAmountOriginal)}',
                                   ),
                                   subtitle: Text(details.join('\n')),
                                 );

@@ -135,7 +135,8 @@ extension _BudgetReimbursementsPanelStateActions
             child: Text(
               '${_methodLabel(entry.method)}'
               '${entry.otherLabel == null ? "" : " (${entry.otherLabel})"}'
-              ' · ${BudgetMoneyFormatter.format(entry.minorUnits, currency)}',
+              ' · ${budgetL10n(_it).btAmountOriginal}: '
+              '${BudgetMoneyFormatter.format(entry.minorUnits, currency)}',
               style: const TextStyle(
                 color: AmaterasuColors.textPrimary,
                 fontSize: 12,

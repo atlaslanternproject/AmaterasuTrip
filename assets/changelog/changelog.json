@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.110.1",
+      "date": "2026-12-01",
+      "it": ["Dettaglio spesa: \"Come si divide la spesa\" e \"Chi ha pagato il fornitore\" mostrano le quote nella stessa valuta del totale (stesso cambio), con l'importo originale in piccolo; la somma delle quote torna esattamente al totale.","Storico della spesa e metodi dichiarati: gli importi nella valuta della spesa sono indicati come \"Originale\"."],
+      "en": ["Expense details: \"How the expense is split\" and \"Who paid the supplier\" show the shares in the same currency as the total (same rate), with the original amount in small; the shares add up exactly to the total.","Expense history and declared methods: amounts in the expense currency are marked \"Original\"."]
+    },
+    {
       "version": "1.110.0",
       "date": "2026-12-01",
       "it": ["Crea spesa, quote personalizzate: oltre agli importi puoi dividere per percentuali (es. 50 % / 25 % / 25 %) o per parti (es. 2 parti a Yato, 1 a Leo); l'app calcola gli importi di ognuno al centesimo prima di salvare."],

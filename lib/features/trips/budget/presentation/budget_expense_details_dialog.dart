@@ -1,7 +1,9 @@
 // Dialogo con i dettagli di una spesa: importi, quote, pagatori,
 // stato, cambio, revisioni, rimborsi e storico.
 
+import '../calculations/budget_converted_split.dart';
 import '../calculations/budget_money_formatter.dart';
+import '../data/budget_fx_service.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +21,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 
 part 'budget_expense_details_dialog_labels.dart';
+part 'budget_expense_details_dialog_shown.dart';
 
 class BudgetExpenseDetailsDialog extends StatelessWidget {
   const BudgetExpenseDetailsDialog({
@@ -177,18 +180,19 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                       BudgetDialogChrome.section(
                         title: l10n.budgetSplitExpense,
                         icon: Icons.groups_outlined,
-                        children: [_amountRows(shares, it)],
+                        children: [_shownRows(shares, it)],
                       ),
                       BudgetDialogChrome.section(
                         title: l10n.budgetSupplierPayments,
                         icon: Icons.account_balance_wallet_outlined,
-                        children: [_amountRows(advances, it)],
+                        children: [_shownRows(advances, it)],
                       ),
                       BudgetExpenseHistory(
                         api: api,
                         expenseId: expenseId,
                         private: isPrivate,
                         expense: expense,
+                        displayCurrency: displayCurrency,
                       ),
                       if (notes.isNotEmpty)
                         BudgetDialogChrome.section(
