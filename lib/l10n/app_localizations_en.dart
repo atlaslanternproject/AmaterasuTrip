@@ -1767,6 +1767,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetIPaidInfo => 'How much you paid out of your pocket for the group.';
 
   @override
+  String get budgetPlanGroupTitle => 'Group budget by category';
+
+  @override
+  String get budgetPlanPersonalTitle => 'My budget by category';
+
+  @override
+  String get budgetPlanEdit => 'Set';
+
+  @override
+  String get budgetPlanSave => 'Save';
+
+  @override
+  String budgetPlanHint(String currency) {
+    return 'Planned amounts in $currency; leave empty not to set it.';
+  }
+
+  @override
+  String budgetPlanLine(String spent, String planned) {
+    return 'Spent $spent of $planned';
+  }
+
+  @override
+  String budgetPlanOverBy(String amount) {
+    return 'Over the plan by $amount';
+  }
+
+  @override
+  String budgetPlanOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories over the plan',
+      one: '1 category over the plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetPlanPartial => 'Partial: some amounts have no exchange rate.';
+
+  @override
   String get budgetYourBalance => 'Your finances';
 
   @override

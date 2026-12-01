@@ -3539,6 +3539,60 @@ abstract class AppLocalizations {
   /// **'How much you paid out of your pocket for the group.'**
   String get budgetIPaidInfo;
 
+  /// No description provided for @budgetPlanGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group budget by category'**
+  String get budgetPlanGroupTitle;
+
+  /// No description provided for @budgetPlanPersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My budget by category'**
+  String get budgetPlanPersonalTitle;
+
+  /// No description provided for @budgetPlanEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get budgetPlanEdit;
+
+  /// No description provided for @budgetPlanSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get budgetPlanSave;
+
+  /// No description provided for @budgetPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned amounts in {currency}; leave empty not to set it.'**
+  String budgetPlanHint(String currency);
+
+  /// No description provided for @budgetPlanLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {spent} of {planned}'**
+  String budgetPlanLine(String spent, String planned);
+
+  /// No description provided for @budgetPlanOverBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the plan by {amount}'**
+  String budgetPlanOverBy(String amount);
+
+  /// No description provided for @budgetPlanOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 category over the plan} other{{count} categories over the plan}}'**
+  String budgetPlanOver(int count);
+
+  /// No description provided for @budgetPlanPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial: some amounts have no exchange rate.'**
+  String get budgetPlanPartial;
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:

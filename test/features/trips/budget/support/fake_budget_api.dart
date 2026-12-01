@@ -4,6 +4,7 @@
 // Test doubles of Firestore results: implementing them is intended here.
 // ignore_for_file: subtype_of_sealed_class
 
+import 'package:amaterasutrip/features/trips/budget/models/budget_plan.dart';
 import 'dart:async';
 
 import 'package:amaterasutrip/features/trips/budget/data/personal_trip_budget_repository.dart';
@@ -143,6 +144,23 @@ class FakeBudgetApi extends BudgetApi {
   @override
   Stream<QuerySnapshot<Map<String, dynamic>>> sharedExpenses() =>
       _replay(FakeQuery(shared));
+
+  /// Budget 2 plans (1.109.0), in memory.
+  BudgetPlan? groupPlan;
+  BudgetPlan? personalPlan;
+  bool owner = true;
+
+  @override
+  Stream<BudgetPlan?> watchBudgetPlan({required bool personal}) =>
+      _replay(personal ? personalPlan : groupPlan);
+
+  @override
+  Future<void> saveBudgetPlan(BudgetPlan plan, {required bool personal}) async {
+    personal ? personalPlan = plan : groupPlan = plan;
+  }
+
+  @override
+  Future<bool> isTripOwner() async => owner;
 
   /// Personal expenses linked with setPrivateExpenseSource (1.104.2).
   final privateSources = <(String, (String, String)?)>[];

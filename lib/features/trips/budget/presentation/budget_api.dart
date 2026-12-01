@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../models/budget_plan.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'budget_currency.dart';
@@ -52,6 +53,22 @@ class BudgetApi {
 
     return names;
   });
+
+  /// Budget 2 (1.109.0): planned amounts per category, group or mine.
+  late final BudgetPlanRepository _plans = BudgetPlanRepository(_db, tripId);
+
+  Stream<BudgetPlan?> watchBudgetPlan({required bool personal}) =>
+      _plans.watch(personalUid: personal ? currentUid : null);
+
+  Future<void> saveBudgetPlan(BudgetPlan plan, {required bool personal}) =>
+      _plans.save(plan, uid: currentUid, personal: personal);
+
+  /// The group plan is set only by the trip owner.
+  Future<bool> isTripOwner() async {
+    final doc = await _db.collection('trips').doc(tripId).get();
+    return doc.data()?['ownerUid'] == currentUid;
+  }
+
   Future<String> tripCurrency() async {
     final doc = await _db.collection('trips').doc(tripId).get();
     if (!doc.exists) {

@@ -15,6 +15,7 @@ import 'budget_category_totals.dart';
 import 'budget_charts.dart';
 import 'budget_expense_filters.dart';
 import 'budget_info_label.dart';
+import 'budget_plan_block.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
