@@ -1960,3 +1960,8 @@ ID client OAuth web inserito in .env.local.json (escluso da git) come GOOGLE_DRI
 Valutazione (regola 1): (a) tutti i blocchi degli editor partivano aperti; (b) un solo componente: TripSectionEditorFrame(isNew) mette i blocchi essenziali in cima e quelli di dettaglio (TripSectionBlock.detail o widget che dichiarano TripSectionDetailBlock) in un'unica tendina chiusa "Aggiungi dettagli", aperta da sola se c'è un errore; in Modifica nessun cambiamento. Essenziali: trasporti tipo/percorso/orari (Scali già a tendina), prenotazioni nome e quando/dove, ristoranti luogo, luoghi salvati luogo e categoria, note testo, shopping acquisto; checklist e ricordi invariati (già brevi); (c) solo editor delle sezioni nuove, nessun dato; l'aiuto dei test apre "Aggiungi dettagli" dopo "Nuovo" (come una persona); nuovo trip_section_details_test.
 Prova: Trasporti > Nuovo: tipo, percorso e orari, poi "Aggiungi dettagli" per compagnia, prenotazione, costo...; Modifica di un trasporto: tutto come prima.
 Prossimo: 5d passi guidati di alloggi e bucket list (moduli approvati), 5e categorie delle checklist ridotte.
+
+### 5e Sezioni espandibili ridotte all'inizio (1.88.0)
+Dall'elenco dei casi: l'unica che partiva aperta erano le categorie delle checklist (AmaterasuFoldSection); ora partono ridotte con il riepilogo "3/8". Gli altri casi (budget, Converti, storico della spesa) erano già chiusi; le Novità aprono solo l'ultima versione (resta). Test checklist aggiornati (aprono la categoria come una persona).
+Prova: Checklist > una lista: categorie chiuse con "3/8"; tocca per aprire.
+Prossimo: 5d passi guidati di alloggi e bucket list (moduli approvati).

@@ -78,6 +78,8 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
       title: widget.name,
       icon: Icons.checklist_rounded,
       summary: l10n.checklistDoneOf(done, widget.all.length),
+      // Sections that open and close start reduced (Giro 5, 1.88.0).
+      initiallyOpen: false,
       children: [
         TripChecklistProgress(done: done, total: widget.all.length),
         const SizedBox(height: 4),

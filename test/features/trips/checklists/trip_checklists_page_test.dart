@@ -140,6 +140,8 @@ void main() {
       const TripChecklistDetailPage(tripId: 't1', listId: 'l1'),
       lists: [sample],
     );
+    // Categories start reduced (1.88.0): open the one to use.
+    await tapKey(tester, 'checklist-category-Vestiti');
     expect(find.text('Bruno'), findsOneWidget);
     await tapKey(tester, 'checklist-check-b');
     await tester.enterText(
@@ -174,6 +176,8 @@ void main() {
       const TripChecklistDetailPage(tripId: 't1', listId: 'l1'),
       lists: [sample],
     );
+    // Categories start reduced (1.88.0): open the one to use.
+    await tapKey(tester, 'checklist-category-Vestiti');
     await tapKey(tester, 'checklist-entry-a');
     await tester.enterText(
       find.byKey(const Key('checklist-entry-quantity')),
