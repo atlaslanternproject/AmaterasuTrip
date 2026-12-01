@@ -350,6 +350,7 @@ final amaterasuRouter = GoRouter(
             return TripBucketListPage(
               tripId: tripId,
               focusId: state.uri.queryParameters['focus'],
+              newForItinerary: state.uri.queryParameters['new'] == 'itinerary',
             );
           },
         ),

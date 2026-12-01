@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.106.0",
+      "date": "2026-12-01",
+      "it": ["Itinerario, \"+\": anche per la bucket list c'è \"Nuovo\" oltre a \"Cerca\": apre l'editor della bucket list e, salvata l'attività, la aggiunge all'itinerario e torna qui."],
+      "en": ["Itinerary \"+\": the bucket list also has \"New\" besides \"Search\": it opens the bucket list editor and, once the activity is saved, adds it to the itinerary and comes back."]
+    },
+    {
       "version": "1.105.0",
       "date": "2026-12-01",
       "it": ["Itinerario: un alloggio diventa due voci legate, \"Check-in\" il giorno di arrivo e \"Check-out\" il giorno di partenza, con gli orari dell'alloggio; cambiano insieme alle date dell'alloggio e si tolgono insieme.","Mappa dell'itinerario: un solo pin per alloggio."],

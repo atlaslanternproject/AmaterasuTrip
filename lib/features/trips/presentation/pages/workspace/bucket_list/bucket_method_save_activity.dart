@@ -88,6 +88,7 @@ extension _BucketMethodSaveActivity on _TripBucketListPageState {
       );
 
       await _activities.create(item);
+      _createdForItinerary = id;
     } else {
       final updated = BucketListItem(
         id: existing.id,

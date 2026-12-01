@@ -55,14 +55,24 @@ part 'bucket_method_page_view.dart';
 part 'bucket_total_count.dart';
 part 'bucket_method_preferences.dart';
 part 'bucket_focus_part.dart';
+part 'bucket_itinerary_new_part.dart';
 
 class TripBucketListPage extends StatefulWidget {
-  const TripBucketListPage({super.key, required this.tripId, this.focusId});
+  const TripBucketListPage({
+    super.key,
+    required this.tripId,
+    this.focusId,
+    this.newForItinerary = false,
+  });
 
   final String tripId;
 
   /// Activity to reach and highlight (from the Map, ?focus=).
   final String? focusId;
+
+  /// "Nuovo" from the itinerary "+" (?new=itinerary, 1.106.0): opens the
+  /// editor, then adds the new activity to the itinerary.
+  final bool newForItinerary;
 
   @override
   State<TripBucketListPage> createState() => _TripBucketListPageState();
@@ -75,6 +85,9 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
 
   final List<BucketListItem> _items = [];
   late String? _focusId = widget.focusId;
+
+  /// Activity just created when the editor opened from the itinerary.
+  String? _createdForItinerary;
   bool _focusShown = false;
   final _focusKey = GlobalKey();
   String? _bucketOwnerUid;
@@ -115,6 +128,11 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
     _loadBucketPreferences();
     _totalCountFuture = _readBucketTotal();
     _refresh();
+    if (widget.newForItinerary) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _openNewForItinerary(),
+      );
+    }
   }
 
   @override
