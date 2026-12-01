@@ -69,5 +69,32 @@ void main() {
     expect(find.byKey(const Key('map-legend-stay')), findsOneWidget);
     expect(find.byKey(const Key('map-legend-temple')), findsOneWidget);
     expect(find.byKey(const Key('map-legend-train')), findsNothing);
+    // No day routes here: no line in the legend.
+    expect(find.byKey(const Key('map-legend-routes')), findsNothing);
+  });
+
+  // 1.112.0: with the lines of the day, the legend explains them.
+  testWidgets('legend: order of the day, not a route', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('it'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () =>
+                showTripMapLegend(context, const [], withRoutes: true),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('map-legend-routes')), findsOneWidget);
+    expect(
+      find.textContaining('ordine del giorno, non percorso'),
+      findsOneWidget,
+    );
   });
 }

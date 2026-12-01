@@ -7499,6 +7499,18 @@ abstract class AppLocalizations {
   /// **'The kind comes from the section, the category and the name of the place.'**
   String get mapLegendHint;
 
+  /// No description provided for @mapLegendRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashed line and numbers: order of the day, not a route'**
+  String get mapLegendRoutes;
+
+  /// No description provided for @mapLegendRoutesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It joins the stops of each day in the itinerary order. For the real way, open the route on Google Maps.'**
+  String get mapLegendRoutesHint;
+
   /// No description provided for @mapKindStay.
   ///
   /// In en, this message translates to:

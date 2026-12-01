@@ -3931,6 +3931,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapLegendHint => 'Il tipo viene dalla sezione, dalla categoria e dal nome del luogo.';
 
   @override
+  String get mapLegendRoutes => 'Linea tratteggiata e numeri: ordine del giorno, non percorso';
+
+  @override
+  String get mapLegendRoutesHint => 'Collega le tappe di ogni giorno nell\'ordine dell\'itinerario. Per la strada vera apri il percorso su Google Maps.';
+
+  @override
   String get mapKindStay => 'Alloggio';
 
   @override

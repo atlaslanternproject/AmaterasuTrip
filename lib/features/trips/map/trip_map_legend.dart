@@ -1,5 +1,7 @@
 // Legenda dei pin (1.82.0) di Mappa e vista Mappa dell'Itinerario: i tipi
-// di luogo presenti sulla mappa con la loro icona, nell'ordine dei tipi.
+// di luogo presenti sulla mappa con la loro icona, nell'ordine dei tipi; con
+// le linee tra le tappe (1.112.0) dice che sono l'ordine del giorno, numerato,
+// e non un percorso (i percorsi si aprono su Google Maps).
 
 import 'package:flutter/material.dart';
 
@@ -11,8 +13,9 @@ import 'trip_map_point.dart';
 
 Future<void> showTripMapLegend(
   BuildContext context,
-  List<TripMapPoint> points,
-) {
+  List<TripMapPoint> points, {
+  bool withRoutes = false,
+}) {
   final l10n = AppLocalizations.of(context)!;
   final kinds = {for (final p in points) p.kind}.toList()
     ..sort((a, b) => a.index.compareTo(b.index));
@@ -42,6 +45,26 @@ Future<void> showTripMapLegend(
               ),
             ),
             const SizedBox(height: 8),
+            if (withRoutes)
+              ListTile(
+                key: const Key('map-legend-routes'),
+                contentPadding: EdgeInsets.zero,
+                leading: const SizedBox(
+                  width: 36,
+                  child: Icon(
+                    Icons.more_horiz_rounded,
+                    color: AmaterasuColors.accentGold,
+                  ),
+                ),
+                title: Text(
+                  l10n.mapLegendRoutes,
+                  style: const TextStyle(color: AmaterasuColors.textPrimary),
+                ),
+                subtitle: Text(
+                  l10n.mapLegendRoutesHint,
+                  style: const TextStyle(color: AmaterasuColors.textSecondary),
+                ),
+              ),
             for (final k in kinds)
               ListTile(
                 key: Key('map-legend-${k.name}'),
