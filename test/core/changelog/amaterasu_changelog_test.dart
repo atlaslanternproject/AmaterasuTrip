@@ -68,6 +68,11 @@ void main() {
         ),
       ),
     );
+    // The file is over 50 KB: Flutter reads it in another isolate (real
+    // async work), as in the next test.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Novità della versione 1.36.0'), findsOneWidget);
     await tester.tap(find.byKey(const Key('whats-new-ok')));
