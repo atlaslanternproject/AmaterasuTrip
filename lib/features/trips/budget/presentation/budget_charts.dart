@@ -16,13 +16,13 @@ part 'budget_charts_trend.dart';
 abstract final class BudgetChartPalette {
   static const colors = <Color>[
     AmaterasuColors.accentOrange,
-    AmaterasuColors.accentGold,
-    AmaterasuColors.accentBudget,
     AmaterasuColors.textPrimary,
-    AmaterasuColors.accentSettings,
+    AmaterasuColors.success,
+    AmaterasuColors.accentGold,
+    AmaterasuColors.primary,
     AmaterasuColors.textMuted,
-    AmaterasuColors.accentFlame,
-    AmaterasuColors.textSecondary,
+    AmaterasuColors.accentSettings,
+    AmaterasuColors.accentRose,
   ];
 
   static Color at(int index) => colors[index % colors.length];

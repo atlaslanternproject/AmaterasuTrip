@@ -3,6 +3,7 @@
 
 import '../calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 import 'budget_dialog_chrome.dart';
 import 'budget_expense_source_links.dart';
@@ -108,12 +109,7 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 18),
-                      if (day != null)
-                        Text(
-                          MaterialLocalizations.of(
-                            context,
-                          ).formatMediumDate(day),
-                        ),
+                      if (day != null) Text(AmaterasuDates.day(context, day)),
                       if (expense['createdByUid'] == api.currentUid)
                         FutureBuilder<String>(
                           future: api.tripCurrency(),

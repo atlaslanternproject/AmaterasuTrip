@@ -2,6 +2,8 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'budget_api.dart';
@@ -22,6 +24,7 @@ class BudgetExpenseList extends StatelessWidget {
     required this.filters,
     required this.displayCurrency,
     this.categoryNames = const {},
+    this.onAdd,
   });
 
   final BudgetApi api;
@@ -29,6 +32,9 @@ class BudgetExpenseList extends StatelessWidget {
   final BudgetExpenseFilters filters;
   final String displayCurrency;
   final Map<String, String> categoryNames;
+
+  /// "Aggiungi spesa" of the empty state (A14); null: text only.
+  final VoidCallback? onAdd;
 
   static const _cream = AmaterasuColors.textPrimary;
   static const _muted = AmaterasuColors.textSecondary;
@@ -64,6 +70,19 @@ class BudgetExpenseList extends StatelessWidget {
             .toList();
         // B8.1.1: applicare un solo ordinamento, quello scelto.
         docs.sort((a, b) => filters.compare(a.data(), b.data()));
+
+        if (docs.isEmpty && onAdd != null) {
+          return SizedBox(
+            height: 320,
+            child: TripSectionEmpty(
+              keyPrefix: 'budget',
+              icon: Icons.receipt_long_outlined,
+              text: budgetL10n(it).btListNoExpensesToDisplay,
+              addLabel: AppLocalizations.of(context)!.budgetAddExpense,
+              onAdd: onAdd!,
+            ),
+          );
+        }
 
         if (docs.isEmpty) {
           return Padding(

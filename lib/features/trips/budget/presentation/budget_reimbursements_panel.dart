@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 
 import '../calculations/budget_money_formatter.dart';
@@ -181,7 +182,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                               for (final field in ['createdAt', 'decidedAt'])
                                 if (data[field] is Timestamp)
                                   Text(
-                                    '${field == "createdAt" ? (budgetL10n(_it).btRefundsRequested) : (budgetL10n(_it).btRefundsDecision)} · ${MaterialLocalizations.of(context).formatMediumDate((data[field] as Timestamp).toDate())} · ${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime((data[field] as Timestamp).toDate()))}',
+                                    '${field == "createdAt" ? (budgetL10n(_it).btRefundsRequested) : (budgetL10n(_it).btRefundsDecision)} · ${AmaterasuDates.day(context, (data[field] as Timestamp).toDate())} · ${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime((data[field] as Timestamp).toDate()))}',
                                   ),
                               if (data['decidedByUid'] is String)
                                 Text(

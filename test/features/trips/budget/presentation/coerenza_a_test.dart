@@ -1,7 +1,9 @@
 // Test della coerenza delle spese (gruppo A, 1.102.0): "Sei in pari" al
 // posto dei due riquadri vuoti (A2) e i due riquadri quando c'è un saldo;
-// nomi dei totali con spiegazione (A4).
+// nomi dei totali con spiegazione (A4); stato vuoto comune (A14).
 
+import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_filters.dart';
+import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_list.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_info_label.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_user_settlement_summary.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -19,6 +21,7 @@ Widget app(Widget child) => MaterialApp(
 );
 
 void main() {
+  emptyStateTests();
   testWidgets('A2: even when nothing to give or receive', (tester) async {
     await tester.pumpWidget(
       app(
@@ -57,5 +60,30 @@ void main() {
     await tester.tap(find.text('La mia parte'));
     await tester.pumpAndSettle();
     expect(find.text('Spiegazione'), findsOneWidget);
+  });
+}
+
+// A14 (1.103.0): the common empty state with "Aggiungi spesa".
+void emptyStateTests() {
+  testWidgets('A14: empty list with add button', (tester) async {
+    var added = 0;
+    tester.view.physicalSize = const Size(600, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      app(
+        BudgetExpenseList(
+          api: FakeBudgetApi(),
+          private: false,
+          filters: const BudgetExpenseFilters(),
+          displayCurrency: 'EUR',
+          onAdd: () => added++,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('budget-empty')), findsOneWidget);
+    await tester.tap(find.text('Aggiungi spesa'));
+    expect(added, 1);
   });
 }
