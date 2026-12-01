@@ -1,6 +1,7 @@
 // Test automatici delle correzioni del dialogo spese (Crea spesa): tipo
 // "Con tutti" e "Anticipata per altri", pulsante "Tutti", prezzo per
-// persona (totale = prezzo x partecipanti), link e sezione di origine.
+// persona (totale = prezzo x partecipanti), link e sezione di origine;
+// quote per parti (Budget 2, punto 4, 1.110.0) trasformate in importi.
 // Casi, ad esempio: "per person: total is price times participants", "everyone button".
 
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
@@ -103,5 +104,37 @@ void main() {
     expect(saved['participants'], ['A', 'B', 'C']);
     expect(saved['source'], ('reservations', 'r1'));
     expect(saved['link'], 'https://museo.jp');
+  });
+
+  testWidgets('parts: 2 to Anna, 1 to Bruno, 1 to Carla become amounts', (
+    tester,
+  ) async {
+    final fake = api();
+    await pump(
+      tester,
+      BudgetCreateDialog(api: fake, currency: 'EUR', initialTitle: 'Cena'),
+    );
+    await tap(tester, find.text('Con tutti'));
+    await next(tester);
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Importo totale'),
+      '100',
+    );
+    await tap(tester, find.text('Personalizzate'));
+    await tap(tester, find.text('Parti'));
+    final fields = find.widgetWithText(TextField, 'parti');
+    for (final (i, v) in ['2', '1', '1'].indexed) {
+      await tester.enterText(fields.at(i), v);
+    }
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FilledButton).last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byType(FilledButton).last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final saved = fake.createdExpenses.single;
+    expect(saved['minorUnits'], 10000);
+    expect(saved['customShares'], {'A': 5000, 'B': 2500, 'C': 2500});
   });
 }

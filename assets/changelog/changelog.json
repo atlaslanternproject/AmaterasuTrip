@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.110.0",
+      "date": "2026-12-01",
+      "it": ["Crea spesa, quote personalizzate: oltre agli importi puoi dividere per percentuali (es. 50 % / 25 % / 25 %) o per parti (es. 2 parti a Yato, 1 a Leo); l'app calcola gli importi di ognuno al centesimo prima di salvare."],
+      "en": ["Create expense, custom shares: besides amounts you can split by percentages (e.g. 50 % / 25 % / 25 %) or by parts (e.g. 2 parts to Yato, 1 to Leo); the app works out everyone's amount to the cent before saving."]
+    },
+    {
       "version": "1.109.0",
       "date": "2026-12-01",
       "it": ["Spese: budget previsto per categoria. Quello di gruppo lo imposta l'organizzatore e lo vedono tutti; il tuo personale per categoria lo vedi solo tu.","Ogni categoria mostra \"Speso X su Y\" con la barra; se superi il previsto compare un avviso nella pagina (nessuna notifica), \"parziale\" se manca un tasso di cambio."],

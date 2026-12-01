@@ -11,6 +11,8 @@ import 'budget_create_section.dart';
 import 'budget_traveler_tile.dart';
 import '../calculations/budget_expense_split_preview.dart';
 import '../calculations/budget_money_formatter.dart';
+import '../calculations/weighted_split_calculator.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'budget_api.dart';
 import 'budget_category_picker.dart';
 import 'budget_money_input.dart';
@@ -27,6 +29,7 @@ part 'budget_create_dialog_currency.dart';
 part 'budget_create_dialog_kind.dart';
 part 'budget_create_dialog_preview.dart';
 part 'budget_create_dialog_save.dart';
+part 'budget_create_dialog_weights.dart';
 
 class BudgetCreateDialog extends StatefulWidget {
   const BudgetCreateDialog({
@@ -96,6 +99,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
   List<Map<String, String>> _travelers = [];
   final Set<String> _selected = {};
   bool _customSplit = false;
+
+  /// Custom shares as 'amounts', 'percent' or 'parts' (Budget 2, point 4).
+  String _shareKind = 'amounts';
   final Map<String, TextEditingController> _shareInputs = {};
   List<BudgetPaymentAllocation> _paymentAllocations = [];
 
@@ -370,6 +376,8 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                             ),
                           ],
                         ),
+                      if (!_perPerson && _customSplit)
+                        _shareKindSelector(modeButton),
                       _allButton(it),
                       for (final person in _travelers) ...[
                         BudgetTravelerTile(
@@ -414,7 +422,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                                 labelText: budgetL10n(
                                   it,
                                 ).btCreateShare('${person["name"]}'),
-                                suffixText: _selectedCurrency,
+                                suffixText: _shareSuffix(),
                                 border: const OutlineInputBorder(),
                               ),
                             ),

@@ -3593,6 +3593,42 @@ abstract class AppLocalizations {
   /// **'Partial: some amounts have no exchange rate.'**
   String get budgetPlanPartial;
 
+  /// No description provided for @budgetSplitAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get budgetSplitAmounts;
+
+  /// No description provided for @budgetSplitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentages'**
+  String get budgetSplitPercent;
+
+  /// No description provided for @budgetSplitParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts'**
+  String get budgetSplitParts;
+
+  /// No description provided for @budgetSplitPartsSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'parts'**
+  String get budgetSplitPartsSuffix;
+
+  /// No description provided for @budgetSplitPercentSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentages must add up to 100 % (up to two decimals).'**
+  String get budgetSplitPercentSum;
+
+  /// No description provided for @budgetSplitPartsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a whole number of parts for each person (at least one part in total).'**
+  String get budgetSplitPartsInvalid;
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:

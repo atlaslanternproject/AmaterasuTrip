@@ -1808,6 +1808,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get budgetPlanPartial => 'Parziale: alcuni importi non hanno un tasso di cambio.';
 
   @override
+  String get budgetSplitAmounts => 'Importi';
+
+  @override
+  String get budgetSplitPercent => 'Percentuali';
+
+  @override
+  String get budgetSplitParts => 'Parti';
+
+  @override
+  String get budgetSplitPartsSuffix => 'parti';
+
+  @override
+  String get budgetSplitPercentSum => 'Le percentuali devono fare 100 % (fino a due decimali).';
+
+  @override
+  String get budgetSplitPartsInvalid => 'Scrivi un numero intero di parti per ogni persona (almeno una parte in tutto).';
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override

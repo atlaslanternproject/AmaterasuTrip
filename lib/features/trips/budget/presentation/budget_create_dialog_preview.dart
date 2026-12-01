@@ -18,14 +18,7 @@ extension _BudgetCreateDialogStatePreview on _BudgetCreateDialogState {
       Map<String, int>? custom;
 
       if (_shared && _customSplit) {
-        custom = {
-          for (final uid in participants)
-            uid: BudgetMoneyInput.parse(
-              _shareInputs[uid]?.text ?? '',
-              _selectedCurrency,
-              allowZero: true,
-            ),
-        };
+        custom = _customShares(total);
       }
 
       final shares = BudgetExpenseSplitPreview.calculate(

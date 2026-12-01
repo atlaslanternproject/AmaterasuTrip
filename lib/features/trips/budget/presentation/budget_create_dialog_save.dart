@@ -56,20 +56,9 @@ extension _BudgetCreateDialogStateSave on _BudgetCreateDialogState {
           );
         }
 
-        customShares = <String, int>{};
-        var sum = 0;
-
-        for (final uid in _selected) {
-          final input = _shareInputs[uid]?.text ?? '';
-          final value = BudgetMoneyInput.parse(
-            input,
-            _selectedCurrency,
-            allowZero: true,
-          );
-
-          customShares[uid] = value;
-          sum += value;
-        }
+        // Amounts, or percentages / parts made into amounts (point 4).
+        customShares = _customShares(minorUnits);
+        final sum = customShares.values.fold<int>(0, (a, b) => a + b);
 
         if (sum != minorUnits) {
           throw FormatException(
