@@ -89,6 +89,7 @@ Future<void> createTripSectionExpense(
       : (preferred ?? await api.tripCurrency());
   if (!context.mounted) return;
   String? createdId;
+  var shared = true;
   await showDialog<bool>(
     context: context,
     // Same look as on the expenses page.
@@ -106,14 +107,27 @@ Future<void> createTripSectionExpense(
         initialCategory: target.category,
         initialDate: target.date,
         initialMinorUnits: hasCost ? target.minorUnits : null,
-        sharedOnly: true,
         source: (target.section, target.id),
         onCreated: (id) => createdId = id,
+        onCreatedShared: (value) => shared = value,
       ),
     ),
   );
   final id = createdId;
   if (id == null || !context.mounted) return;
+  // A personal expense is private: it stays in the author's budget (with
+  // "Vai a ...") and is not linked to the shared item, which the other
+  // travelers see.
+  if (!shared) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context)!.sectionsExpensePersonalCreated,
+        ),
+      ),
+    );
+    return;
+  }
   await _link(context, target, id, justCreated: true);
 }
 

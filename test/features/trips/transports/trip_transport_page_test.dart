@@ -183,7 +183,8 @@ void main() {
     );
     expect(dialog.initialCategory, 'transport');
     expect(dialog.initialDate, DateTime(2027, 4, 12));
-    expect(dialog.sharedOnly, isTrue);
+    // 1.105.0: same choices as the expenses page, Personale included.
+    expect(dialog.sharedOnly, isFalse);
   });
 
   testWidgets('Crea spesa from the card: several travelers can be chosen', (

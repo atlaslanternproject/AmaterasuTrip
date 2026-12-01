@@ -39,6 +39,7 @@ class BudgetCreateDialog extends StatefulWidget {
     this.initialMinorUnits,
     this.sharedOnly = false,
     this.onCreated,
+    this.onCreatedShared,
     this.source,
   });
 
@@ -56,6 +57,9 @@ class BudgetCreateDialog extends StatefulWidget {
 
   /// Called with the ID of the created expense, before the dialog closes.
   final void Function(String expenseId)? onCreated;
+
+  /// Whether the created expense is shared (false: personal, private).
+  final void Function(bool shared)? onCreatedShared;
 
   /// Section and item that open the dialog ("Go to the transport").
   final (String, String)? source;

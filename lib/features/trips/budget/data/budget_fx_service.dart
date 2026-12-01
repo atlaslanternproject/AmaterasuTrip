@@ -16,6 +16,7 @@ class BudgetFxQuote {
     required this.requestedDate,
     required this.source,
     this.manual = false,
+    this.estimated = false,
   });
 
   final String base;
@@ -25,6 +26,22 @@ class BudgetFxQuote {
   final DateTime? requestedDate;
   final String source;
   final bool manual;
+
+  /// Latest rate used for an expense dated in the future (no rate of its
+  /// day exists yet): "Cambio stimato", replaced by the rate of the day
+  /// once the date arrives (the server locks it then).
+  final bool estimated;
+
+  BudgetFxQuote asEstimated() => BudgetFxQuote(
+    base: base,
+    quote: quote,
+    rate: rate,
+    observedDate: observedDate,
+    requestedDate: requestedDate,
+    source: source,
+    manual: manual,
+    estimated: true,
+  );
 
   String get observedIso => BudgetFxService.isoDate(observedDate);
 
@@ -88,6 +105,17 @@ class BudgetFxService {
 
   Future<BudgetFxQuote> historical(String base, String quote, DateTime date) =>
       _request(base, quote, DateTime(date.year, date.month, date.day));
+
+  /// True when [day] is after today: no rate of that day exists yet.
+  static bool isFuture(DateTime day) =>
+      isoDate(day).compareTo(isoDate(DateTime.now())) > 0;
+
+  /// Rate of an expense day: the historical one, or for a future day the
+  /// latest one marked as estimated.
+  Future<BudgetFxQuote> forDay(String base, String quote, DateTime day) =>
+      isFuture(day)
+      ? latest(base, quote).then((q) => q.asEstimated())
+      : historical(base, quote, day);
 
   Future<BudgetFxQuote> _request(String base, String quote, DateTime? date) {
     if (!validCurrency(base) || !validCurrency(quote) || base == quote) {

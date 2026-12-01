@@ -104,6 +104,7 @@ extension _BudgetCreateDialogStateSave on _BudgetCreateDialogState {
         source: widget.source,
         link: link.isEmpty ? null : link,
       );
+      widget.onCreatedShared?.call(_shared);
       widget.onCreated?.call(expenseId);
 
       if (mounted) Navigator.pop(context, true);

@@ -54,6 +54,7 @@ extension _BudgetCategoryDashboardStateRates on _BudgetCategoryDashboardState {
               currency is String &&
               currency != widget.mainCurrency &&
               _createdAt(data) != null &&
+              !BudgetFxService.isFuture(_createdAt(data)!) &&
               !_pinsRequested.contains('$_chartPersonal:${doc.id}');
         })
         .take(4)

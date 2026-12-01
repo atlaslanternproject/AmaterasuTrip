@@ -68,8 +68,9 @@ void main() {
     expect(dialog.initialTitle, 'Hotel Kyoto');
     expect(dialog.initialCategory, 'accommodation');
     expect(dialog.initialDate, DateTime(2027, 4, 12));
-    expect(dialog.sharedOnly, isTrue);
-    expect(find.text('Personale'), findsNothing);
+    // 1.105.0: same choices as the expenses page, Personale included.
+    expect(dialog.sharedOnly, isFalse);
+    expect(find.text('Personale'), findsOneWidget);
   });
 
   for (final fail in [false, true]) {
@@ -117,6 +118,37 @@ void main() {
       }
     });
   }
+
+  // 1.105.0: a personal expense stays private and is not linked.
+  testWidgets('Crea spesa as Personale: created, not linked', (tester) async {
+    await big(tester);
+    final repo = FakeTripStaysRepository();
+    await tester.pumpWidget(
+      staysTestApp(
+        const TripHotelsPage(tripId: 't1'),
+        stays: [testStay('s1')],
+        repository: repo,
+        budget: FakeBudgetApi(
+          uid: 'anna',
+          members: [
+            {'uid': 'anna', 'name': 'Anna'},
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('stay-expense-create-s1')));
+    await tester.pumpAndSettle();
+    final dialog = tester.widget<BudgetCreateDialog>(
+      find.byType(BudgetCreateDialog),
+    );
+    dialog.onCreatedShared!(false);
+    dialog.onCreated!('exp-p');
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(repo.links, isEmpty);
+    expect(find.textContaining('Spesa personale creata'), findsOneWidget);
+  });
 
   testWidgets('an existing shared expense can be linked later', (tester) async {
     await big(tester);

@@ -69,7 +69,7 @@ extension _PersonalTripBudgetCardStateSpending on _PersonalTripBudgetCardState {
           final createdAt = budgetExpenseDay(data);
 
           if (createdAt != null) {
-            quote = await _fx.historical(share.currency, target, createdAt);
+            quote = await _fx.forDay(share.currency, target, createdAt);
           }
         }
 
