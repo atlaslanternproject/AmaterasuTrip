@@ -10,7 +10,8 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_restaurant_food_labels.dart';
 
-class TripRestaurantFoodBlock extends StatelessWidget {
+class TripRestaurantFoodBlock extends StatelessWidget
+    implements TripSectionDetailBlock {
   const TripRestaurantFoodBlock({
     super.key,
     required this.allergens,
@@ -52,6 +53,7 @@ class TripRestaurantFoodBlock extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionBlock(
       title: l10n.restaurantBlockFood,
+      detail: true,
       icon: Icons.no_food_outlined,
       summary: [
         ...allergens.map((c) => TripRestaurantFoodLabels.allergen(c, l10n)),

@@ -133,6 +133,17 @@ Future<void> tapKey(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(Key(key)));
   await tester.tap(find.byKey(Key(key)));
   await tester.pumpAndSettle();
+  // A new item (1.87.0): open "Aggiungi dettagli", as a person would, so
+  // that every field can be reached.
+  if (key.endsWith('-add')) {
+    final details = find.byKey(
+      Key('${key.substring(0, key.length - 4)}-details'),
+    );
+    if (details.evaluate().isNotEmpty) {
+      await tester.tap(details);
+      await tester.pumpAndSettle();
+    }
+  }
 }
 
 /// Opens the filters sheet of [prefix], picks [key] and closes the sheet.

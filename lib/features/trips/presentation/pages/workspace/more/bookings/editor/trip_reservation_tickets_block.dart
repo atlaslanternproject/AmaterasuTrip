@@ -14,7 +14,8 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_reservation_draft.dart';
 
-class TripReservationTicketsBlock extends StatelessWidget {
+class TripReservationTicketsBlock extends StatelessWidget
+    implements TripSectionDetailBlock {
   const TripReservationTicketsBlock({
     super.key,
     required this.draft,
@@ -30,6 +31,7 @@ class TripReservationTicketsBlock extends StatelessWidget {
     final d = draft;
     return TripSectionBlock(
       title: l10n.reservationBlockTickets,
+      detail: true,
       icon: Icons.qr_code_2_rounded,
       children: [
         if (d.status == TripBookingStatus.toBook)

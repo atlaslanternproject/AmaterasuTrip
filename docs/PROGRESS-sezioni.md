@@ -1952,3 +1952,11 @@ Valutazione (regola 1): (a) alloggi e bucket list (approvati) non avevano Info; 
 Prova: Alloggi > "i" su una card: date, notti, codice; Bucket list > "i" accanto ad "Aggiungi all'itinerario".
 Prossimo: 5c "Aggiungi dettagli" negli editor del "Nuovo" (sezioni nuove).
 Drive: il valore ricevuto il 01/12 era il segreto del client (GOCSPX-...), non l'ID: non inserito; chiesto l'ID client (.apps.googleusercontent.com) e di rigenerare il segreto.
+
+### Drive (01/12/2026)
+ID client OAuth web inserito in .env.local.json (escluso da git) come GOOGLE_DRIVE_WEB_CLIENT_ID; sito ripubblicato (1.86.0+95). Il segreto non è usato dall'app; il proprietario ha deciso di non rigenerarlo.
+
+### 5c "Aggiungi dettagli" negli editor del "Nuovo" (1.87.0)
+Valutazione (regola 1): (a) tutti i blocchi degli editor partivano aperti; (b) un solo componente: TripSectionEditorFrame(isNew) mette i blocchi essenziali in cima e quelli di dettaglio (TripSectionBlock.detail o widget che dichiarano TripSectionDetailBlock) in un'unica tendina chiusa "Aggiungi dettagli", aperta da sola se c'è un errore; in Modifica nessun cambiamento. Essenziali: trasporti tipo/percorso/orari (Scali già a tendina), prenotazioni nome e quando/dove, ristoranti luogo, luoghi salvati luogo e categoria, note testo, shopping acquisto; checklist e ricordi invariati (già brevi); (c) solo editor delle sezioni nuove, nessun dato; l'aiuto dei test apre "Aggiungi dettagli" dopo "Nuovo" (come una persona); nuovo trip_section_details_test.
+Prova: Trasporti > Nuovo: tipo, percorso e orari, poi "Aggiungi dettagli" per compagnia, prenotazione, costo...; Modifica di un trasporto: tutto come prima.
+Prossimo: 5d passi guidati di alloggi e bucket list (moduli approvati), 5e categorie delle checklist ridotte.

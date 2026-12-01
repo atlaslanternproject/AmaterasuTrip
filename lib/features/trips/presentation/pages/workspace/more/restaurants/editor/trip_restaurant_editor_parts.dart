@@ -25,6 +25,7 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
   Widget _kindBlock(AppLocalizations l10n, TripRestaurantDraft d) =>
       TripSectionBlock(
         title: l10n.restaurantBlockKind,
+        detail: true,
         icon: Icons.ramen_dining_outlined,
         children: [
           TripSectionChoices<TripRestaurantStatus>(

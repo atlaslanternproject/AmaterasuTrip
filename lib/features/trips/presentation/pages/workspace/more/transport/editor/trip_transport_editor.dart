@@ -103,6 +103,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'transport',
       title: _draft.isNew
           ? l10n.transportEditorNewTitle
@@ -130,6 +131,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
+          detail: true,
           icon: Icons.payments_outlined,
           children: [
             TripSectionCostField(
@@ -141,6 +143,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
+          detail: true,
           icon: Icons.notes_outlined,
           children: [
             TextField(

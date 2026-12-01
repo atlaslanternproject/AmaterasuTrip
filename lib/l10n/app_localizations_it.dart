@@ -4734,6 +4734,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsInfo => 'Info';
 
   @override
+  String get sectionsAddDetails => 'Aggiungi dettagli';
+
+  @override
   String get sectionsContact => 'Contatta';
 
   @override

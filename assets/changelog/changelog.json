@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.87.0",
+      "date": "2026-12-01",
+      "it": ["Editor più semplici quando crei qualcosa di nuovo: trasporti, prenotazioni, ristoranti, luoghi salvati, note e shopping mostrano solo l'essenziale; il resto (prenotazione, biglietti, costo, note, servizi…) è sotto «Aggiungi dettagli». In Modifica tutto resta come prima."],
+      "en": ["Simpler editors when you create something new: transport, bookings, restaurants, saved places, notes and shopping show only the essentials; the rest (booking, tickets, cost, notes, services…) is under «Add details». When editing, everything stays as before."]
+    },
+    {
       "version": "1.86.0",
       "date": "2026-12-01",
       "it": ["«Info» anche sugli alloggi (check-in, check-out, notti, stato, codice, note e link) e sulle attività della bucket list: le informazioni importanti in una card semplice, senza entrare in Modifica."],

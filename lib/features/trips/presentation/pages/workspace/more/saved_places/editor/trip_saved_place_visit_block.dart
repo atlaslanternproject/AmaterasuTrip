@@ -14,7 +14,8 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_saved_place_draft.dart';
 
-class TripSavedPlaceVisitBlock extends StatelessWidget {
+class TripSavedPlaceVisitBlock extends StatelessWidget
+    implements TripSectionDetailBlock {
   const TripSavedPlaceVisitBlock({
     super.key,
     required this.draft,
@@ -30,6 +31,7 @@ class TripSavedPlaceVisitBlock extends StatelessWidget {
     final d = draft;
     return TripSectionBlock(
       title: l10n.savedPlaceBlockVisit,
+      detail: true,
       icon: Icons.directions_walk_rounded,
       children: [
         Text(l10n.savedPlacePriority),

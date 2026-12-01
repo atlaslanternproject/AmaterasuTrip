@@ -101,6 +101,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'restaurant',
       title: d.isNew
           ? l10n.restaurantEditorNewTitle
@@ -140,6 +141,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         ),
         TripSectionBlock(
           title: l10n.restaurantBlockReservation,
+          detail: true,
           icon: Icons.event_seat_outlined,
           children: [
             TripSectionDayButton(
@@ -172,6 +174,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
+          detail: true,
           icon: Icons.payments_outlined,
           children: [
             TripSectionCostField(
@@ -183,6 +186,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
+          detail: true,
           icon: Icons.notes_outlined,
           children: [
             _text('notes', d.notes, l10n.sectionsNotes, max: 10000, lines: 2),
