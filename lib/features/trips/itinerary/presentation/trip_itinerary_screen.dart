@@ -21,6 +21,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../data/trip_itinerary_repository.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
+import '../models/trip_itinerary_day_memory.dart';
 import 'trip_itinerary_add.dart';
 import 'trip_itinerary_body.dart';
 import 'trip_itinerary_day_content.dart';
@@ -119,7 +120,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
     Future<void> add() => _run(() async {
       final items = await addTripItineraryItem(
         context,
-        day: f.day ?? (days.contains(today) ? today : days.first),
+        day: f.day ?? TripItineraryDayMemory.pick(widget.tripId, days, today),
         days: days,
         tripId: widget.tripId,
         uid: _uid ?? '',
@@ -146,6 +147,10 @@ class _State extends ConsumerState<TripItineraryScreen> {
       // New items always at the end of their day; then the user reorders.
       for (final i in TripItineraryLogic.atEnd(saved, items ?? const [])) {
         await repo.save(i);
+      }
+      // The day just used is the default of the next addition.
+      if (items != null && items.isNotEmpty) {
+        TripItineraryDayMemory.remember(widget.tripId, items.last.day);
       }
     });
     final actions = TripItineraryActions(
@@ -181,7 +186,10 @@ class _State extends ConsumerState<TripItineraryScreen> {
           datesFromElement:
               live['${i.section?.name}/${i.refId}']?.dated ?? false,
         );
-        if (changed != null) await repo.save(changed);
+        if (changed != null) {
+          await repo.save(changed);
+          TripItineraryDayMemory.remember(widget.tripId, changed.day);
+        }
       }),
       // A transport part takes the other parts of the same transport along.
       onDelete: (i) => _run(() async {

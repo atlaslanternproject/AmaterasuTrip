@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
+import '../models/trip_itinerary_day_memory.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_reorder.dart';
 import 'trip_itinerary_outside.dart';
@@ -32,11 +33,15 @@ class TripItineraryDayView extends StatefulWidget {
     required this.actions,
     required this.filtered,
     required this.onReorder,
+    this.tripId = '',
   });
 
   final List<TripItineraryItem> all, shown;
   final List<DateTime> days;
   final TripItineraryActions actions;
+
+  /// Trip of the remembered day (1.106.1).
+  final String tripId;
 
   /// Filters are active: reordering is off.
   final bool filtered;
@@ -47,7 +52,11 @@ class TripItineraryDayView extends StatefulWidget {
 }
 
 class _TripItineraryDayViewState extends State<TripItineraryDayView> {
-  late DateTime _day = tripItineraryStartDay(widget.days, DateTime.now());
+  late DateTime _day = TripItineraryDayMemory.pick(
+    widget.tripId,
+    widget.days,
+    DateTime.now(),
+  );
   bool _reordering = false;
 
   /// The "Fuori dalle date" group is shown instead of a day.
@@ -85,6 +94,7 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
                   ),
                   onSelected: (_) => setState(() {
                     _day = d;
+                    TripItineraryDayMemory.remember(widget.tripId, d);
                     _outside = false;
                     _reordering = false;
                   }),

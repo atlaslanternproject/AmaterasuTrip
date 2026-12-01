@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.da
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../data/trip_itinerary_repository.dart';
 import '../models/trip_itinerary_logic.dart';
+import '../models/trip_itinerary_day_memory.dart';
 import 'trip_itinerary_editor.dart';
 
 Future<void> addElementToTripItinerary(
@@ -59,11 +60,10 @@ Future<void> addElementToTripItinerary(
     if (existing.any((i) => i.section == section && i.refId == refId)) {
       return say(l10n.itineraryAlreadyIn, open: true);
     }
-    final today = TripItineraryLogic.dateOnly(DateTime.now());
     var items = element.newItems(
       tripId: tripId,
       uid: container.read(tripSearchUidProvider) ?? '',
-      fallbackDay: days.contains(today) ? today : days.first,
+      fallbackDay: TripItineraryDayMemory.pick(tripId, days, DateTime.now()),
     );
     if (!element.dated) {
       if (!context.mounted) return;
@@ -79,6 +79,7 @@ Future<void> addElementToTripItinerary(
     for (final i in TripItineraryLogic.atEnd(existing, items)) {
       await repo.save(i);
     }
+    TripItineraryDayMemory.remember(tripId, items.last.day);
     say(l10n.itineraryAdded, open: true);
   } catch (_) {
     say(l10n.sectionsSaveError);
