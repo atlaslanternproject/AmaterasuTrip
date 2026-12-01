@@ -2000,3 +2000,11 @@ Prova: Itinerario > Giorno per giorno: frecce, trascinamento col mouse, rotella;
 Moduli approvati: alloggi, cambia solo l'aspetto e la conferma; nessun dato, campo o regola. Test: eliminazione aggiornata, nuovo trip_stays_focus_test; suite 762.
 Prova: Cerca un alloggio o "Portami alla selezione" dalla Mappa: l'alloggio è evidenziato; Modifica: sezioni a tendina; Elimina: due conferme; Aspetto > formato data: cambia anche negli alloggi.
 Prossimo: gruppo E (bucket list).
+
+### Punto di ripresa (01/12/2026, dopo la 1.92.0)
+Fatto nel Giro 7: gruppo D (1.92.0); prima, la striscia dei giorni con frecce e mouse (1.91.0).
+Gruppo E (bucket list) misurato, da fare in tre rilasci:
+- E-a: E1 "+" in alto a destra come le sezioni (oggi in basso nella pagina), E2 matita in alto (c'è già; togliere la voce di menu se rimasta), E5 filtri con il componente condiviso, E6 nomi dei votanti con la funzione comune dello username, E7 18 colori scritti a mano in token e prova al 130 %.
+- E-b: E3 circa 137 testi _t(...) in 9 file da spostare in app_it.arb / app_en.arb (chiavi bucket...), senza cambiare le frasi.
+- E-c: E4 sostituire le copie della bucket list con i moduli comuni lib/core/links e lib/core/places (stesso comportamento; test prima e dopo).
+Poi: gruppo B (Home globale), C (Home del viaggio per fase, HOME-VIAGGIO.md, 5 passi), A per ultimo (budget: test prima e dopo, A4 verificare il significato dei totali prima di rinominarli).
