@@ -147,7 +147,11 @@ void main() {
     await tester.tap(find.byKey(const Key('stay-menu-mine')));
     await tester.pumpAndSettle();
     expect(find.text('Eliminare questo alloggio?'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('stay-delete-confirm')));
+    // Shared double confirmation (COERENZA D4).
+    await tester.tap(find.byKey(const Key('stay-delete-ok')));
+    await tester.pumpAndSettle();
+    expect(repository.deleted, isEmpty);
+    await tester.tap(find.byKey(const Key('stay-delete-ok')));
     await tester.pumpAndSettle();
     expect(repository.deleted, ['mine']);
     expect(find.text('Alloggio eliminato.'), findsOneWidget);

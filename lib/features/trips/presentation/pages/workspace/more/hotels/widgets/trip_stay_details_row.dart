@@ -5,6 +5,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_cancellation.dart';
@@ -92,9 +94,7 @@ class TripStayDetailsRow extends StatelessWidget {
             Tooltip(
               message: l10n.staysCancellationSoon(
                 TripStayCancellation.daysLeft(stay, now)!,
-                MaterialLocalizations.of(
-                  context,
-                ).formatMediumDate(stay.freeCancellationUntil!),
+                AmaterasuDates.day(context, stay.freeCancellationUntil!),
               ),
               child: Icon(
                 Icons.warning_amber_rounded,

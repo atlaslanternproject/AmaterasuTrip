@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -16,7 +18,7 @@ class TripStayCardDates extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final format = MaterialLocalizations.of(context).formatMediumDate;
+    String format(DateTime d) => AmaterasuDates.day(context, d);
     return Container(
       key: Key('stay-dates-${stay.id}'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

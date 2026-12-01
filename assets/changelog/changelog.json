@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.92.0",
+      "date": "2026-12-01",
+      "it": ["Alloggi più coerenti con le altre sezioni: aperti da Cerca o dalla Mappa portano all'alloggio e lo evidenziano; l'editor ha le sezioni a tendina; l'eliminazione chiede la doppia conferma rossa; date nel formato scelto in Aspetto; i testi lunghi al 130 % restano nello spazio."],
+      "en": ["Stays more consistent with the other sections: opened from Search or the Map they take you to the stay and highlight it; the editor has drop-down sections; deleting asks the red double confirmation; dates in the format chosen in Appearance; long texts at 130 % stay in place."]
+    },
+    {
       "version": "1.91.0",
       "date": "2026-12-01",
       "it": ["Itinerario, «Giorno per giorno»: la striscia dei giorni ora ha le frecce ai lati (spostano di qualche giorno e si spengono agli estremi) e si scorre anche tenendo premuto e trascinando con il mouse o con la rotella, oltre che con il dito; il giorno scelto resta sempre in vista. Stessa striscia per le ore del Meteo."],
