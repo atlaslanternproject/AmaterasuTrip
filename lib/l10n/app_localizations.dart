@@ -986,7 +986,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDeleteDialogData.
   ///
   /// In en, this message translates to:
-  /// **'The personal data associated with your account will be deleted and you will be removed from the trips and groups you belong to.'**
+  /// **'Your account\'s personal data will be deleted and, in the trips where you are a traveller, your notes, personal checklists and private budget; shared expenses stay with your name.'**
   String get accountDeleteDialogData;
 
   /// No description provided for @accountDeleteDialogIrreversible.
@@ -1082,7 +1082,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDeleteBlockedByTrips.
   ///
   /// In en, this message translates to:
-  /// **'Before deleting your account, leave your trips or delete them.'**
+  /// **'Before deleting your account, delete the trips you organise. You will leave the other trips automatically.'**
   String get accountDeleteBlockedByTrips;
 
   /// No description provided for @privacyTitle.

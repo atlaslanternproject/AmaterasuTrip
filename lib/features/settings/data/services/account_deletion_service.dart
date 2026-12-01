@@ -2,6 +2,7 @@
 // del profilo e dello username, poi dell'utente Firebase Auth.
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:amaterasutrip/core/storage/remember_me_storage.dart';
@@ -9,7 +10,7 @@ import 'package:amaterasutrip/features/profile/data/services/profile_photo_stora
 import 'package:amaterasutrip/features/settings/domain/account_deletion_profile_photo.dart';
 import 'package:amaterasutrip/features/settings/domain/account_deletion_trip_guard.dart';
 
-// TODO(audit): S5 molti debugPrint passo-passo: quelli con email/UID sono già solo in debug; valutare di toglierli. C4: la pulizia lato server esiste ma non è collegata.
+// TODO(audit): S5 molti debugPrint passo-passo: quelli con email/UID sono già solo in debug; valutare di toglierli.
 class AccountDeletionService {
   const AccountDeletionService._();
 
@@ -51,10 +52,27 @@ class AccountDeletionService {
         .limit(1)
         .get();
 
+    // 1.113.0: trips owned by the user still block (the organiser deletes
+    // them first); in the others the server removes the user's notes,
+    // personal checklists and private budget, then the membership.
     AccountDeletionTripGuard.requireNoTripReferences(
       ownsTrip: ownedTrips.docs.isNotEmpty,
-      participatesInTrip: participatingTrips.docs.isNotEmpty,
+      participatesInTrip: false,
     );
+    if (participatingTrips.docs.isNotEmpty) {
+      await FirebaseFunctions.instanceFor(
+        region: 'europe-west1',
+      ).httpsCallable('cleanupAccountTripData').call<Object?>();
+      final left = await firestore
+          .collection('trips')
+          .where('memberUids', arrayContains: uid)
+          .limit(1)
+          .get();
+      AccountDeletionTripGuard.requireNoTripReferences(
+        ownsTrip: false,
+        participatesInTrip: left.docs.isNotEmpty,
+      );
+    }
 
     final providerIds = user.providerData
         .map((provider) => provider.providerId)

@@ -109,6 +109,14 @@ emu_declared_payment() {
 }
 
 # deleteTrip con le copertine in Storage (Firestore+Auth+Storage+Functions).
+# Cancellazione account (1.113.0): note, checklist personali e budget
+# privato dell'utente eliminati, uscita dai membri, proprietario fermato.
+emu_account_deletion() {
+  firebase emulators:exec --config "$EMU_CONFIG" \
+    --project demo-amaterasu-deletion --only firestore \
+    "node --test functions/test/account-deletion-trip-data.emulator.cjs"
+}
+
 emu_delete_trip_storage() {
   firebase emulators:exec --config "$EMU_CONFIG" \
     --project demo-amaterasu-delete-trip \
@@ -138,6 +146,7 @@ step "emulatore: integrazione budget" emu_budget_rc
 step "emulatore: regole Storage" emu_storage_rules
 step "emulatore: regole Firestore e soggiorni" emu_firestore_rules
 step "emulatore: segna come pagato" emu_declared_payment
+step "emulatore: cancellazione account e dati di viaggio" emu_account_deletion
 step "emulatore: deleteTrip e copertine" emu_delete_trip_storage
 step "emulatore: deleteTrip con Storage in errore" emu_delete_trip_storage_down
 

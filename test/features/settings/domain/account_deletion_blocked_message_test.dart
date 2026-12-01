@@ -25,11 +25,15 @@ void main() {
   test('blocked message in Italian and English', () {
     expect(
       lookupAppLocalizations(const Locale('it')).accountDeleteBlockedByTrips,
-      "Prima di eliminare l'account esci dai viaggi o eliminali.",
+      // 1.113.0: only the trips you organise block; the others are left
+      // automatically.
+      "Prima di eliminare l'account elimina i viaggi di cui sei "
+      'organizzatore. Dagli altri viaggi uscirai in automatico.',
     );
     expect(
       lookupAppLocalizations(const Locale('en')).accountDeleteBlockedByTrips,
-      'Before deleting your account, leave your trips or delete them.',
+      'Before deleting your account, delete the trips you organise. '
+      'You will leave the other trips automatically.',
     );
   });
 

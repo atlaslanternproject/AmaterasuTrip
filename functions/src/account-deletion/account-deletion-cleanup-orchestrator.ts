@@ -4,11 +4,9 @@ import {
 } from "./account-deletion-trip-inventory";
 
 /**
- * Experimental account-deletion cleanup orchestration.
- *
- * NOT connected to a production callable.
- * The storage adapter must independently enforce atomic ownership checks,
- * authenticated identity, membership restrictions and E2EE revocation.
+ * Account-deletion cleanup orchestration, used by cleanupAccountTripData
+ * (1.113.0). The storage adapter enforces atomic ownership checks and
+ * membership restrictions (E2EE was removed from the app).
  */
 export interface AccountDeletionCleanupPort {
   listOwnedTripIds(uid: string): Promise<string[]>;

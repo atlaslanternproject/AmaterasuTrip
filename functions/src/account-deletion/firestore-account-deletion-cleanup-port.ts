@@ -9,12 +9,9 @@ import type {
 } from "./account-deletion-cleanup-orchestrator";
 
 /**
- * Experimental Firestore adapter.
- *
- * NOT wired into account deletion or any production callable.
- * Membership deletion alone does NOT revoke E2EE keys.
- * Do not use until cryptographic revocation and deletion-state
- * coordination are implemented and tested.
+ * Firestore adapter of the account-deletion cleanup, used by
+ * cleanupAccountTripData (1.113.0) after the user's own content in each
+ * trip is removed (ContentCleanupPort). E2EE was removed from the app.
  */
 export class FirestoreAccountDeletionCleanupPort
 implements AccountDeletionCleanupPort {

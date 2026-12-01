@@ -465,7 +465,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteDialogIntro => 'You are about to permanently delete your Amaterasu account.';
 
   @override
-  String get accountDeleteDialogData => 'The personal data associated with your account will be deleted and you will be removed from the trips and groups you belong to.';
+  String get accountDeleteDialogData => 'Your account\'s personal data will be deleted and, in the trips where you are a traveller, your notes, personal checklists and private budget; shared expenses stay with your name.';
 
   @override
   String get accountDeleteDialogIrreversible => 'This action is irreversible and deleted data cannot be recovered.';
@@ -513,7 +513,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteError => 'We could not complete the account deletion. No further data will be deleted. Please try again.';
 
   @override
-  String get accountDeleteBlockedByTrips => 'Before deleting your account, leave your trips or delete them.';
+  String get accountDeleteBlockedByTrips => 'Before deleting your account, delete the trips you organise. You will leave the other trips automatically.';
 
   @override
   String get privacyTitle => 'Privacy and legal';

@@ -42,10 +42,13 @@ export {
 } from "./trip-management/delete-trip";
 
 // TODO(audit): C4 funzione esportata ma mai chiamata dall'app.
-// La pulizia lato server della cancellazione account
-// (src/account-deletion) non è collegata: completarla o toglierla.
+// Cancellazione account (1.113.0): la pulizia lato server dei dati di
+// viaggio è collegata (cleanupAccountTripData, chiamata dall'app prima di
+// eliminare l'account); inspectAccountDeletionTrips resta in sola lettura.
 export {inspectAccountDeletionTrips} from
   "./account-deletion/inspect-account-deletion-trips";
+export {cleanupAccountTripData} from
+  "./account-deletion/cleanup-account-trip-data";
 
 export {
   approveBucketActivityDeletion,
