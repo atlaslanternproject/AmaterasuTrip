@@ -87,3 +87,16 @@ test('itinerary: stays over more days and transport parts (v1.76.0)', async () =
     })));
   }
 });
+
+test('itinerary: check-in and check-out of a stay (v1.105.0)', async () => {
+  const ref = (id) => doc(db(MEMBER), 'trips', TRIP, 'itinerary', id);
+  for (const [id, part] of [['c1', 'checkIn'], ['c2', 'checkOut']]) {
+    await assertSucceeds(setDoc(ref(id), item(MEMBER, {
+      kind: 'ref', refSection: 'stays', refId: 'h1', title: 'Ryokan', part,
+    })));
+  }
+  await assertFails(setDoc(ref('c3'), item(MEMBER, {
+    kind: 'ref', refSection: 'stays', refId: 'h1', title: 'Ryokan',
+    part: 'checkOut', stopIndex: 0,
+  })));
+});

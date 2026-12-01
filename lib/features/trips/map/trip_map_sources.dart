@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/restaurants/providers/trip_restaura
 import 'package:amaterasutrip/features/trips/saved_places/providers/trip_saved_places_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/data/trip_bucket_reader.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
@@ -80,6 +81,24 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           status: x.status == TripStayStatus.booked
               ? TripBookingStatus.booked
               : TripBookingStatus.toBook,
+          // 1.105.0: two linked items, check-in and check-out, at the
+          // same position (one pin on the Map).
+          legs: [
+            TripItineraryLeg(
+              part: TripItineraryPart.checkIn,
+              placeName: x.name,
+              place: _stayPlace(x),
+              day: x.checkInDate,
+              time: x.checkInTime,
+            ),
+            TripItineraryLeg(
+              part: TripItineraryPart.checkOut,
+              placeName: x.name,
+              place: _stayPlace(x),
+              day: x.checkOutDate,
+              time: x.checkOutTime,
+            ),
+          ],
         ),
       );
     }
@@ -286,3 +305,14 @@ final tripMapDataProvider = FutureProvider.autoDispose
     .family<TripMapData, String>(
       (ref, tripId) => ref.watch(tripMapLoaderProvider)(tripId),
     );
+
+/// Position of a stay for its check-in and check-out items.
+TripItineraryPlace? _stayPlace(TripStay s) =>
+    s.latitude == null || s.longitude == null
+    ? null
+    : TripItineraryPlace(
+        name: s.name,
+        latitude: s.latitude,
+        longitude: s.longitude,
+        zone: s.city,
+      );

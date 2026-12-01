@@ -1273,9 +1273,12 @@ service cloud.firestore {
           && sectionText(data, 'actualText', 500)
           && sectionPlace(data, 'place')
           // v1.76.0: last day of an item over more days; transport part
-          // (one item each) and the index of a stop.
+          // (one item each) and the index of a stop; v1.105.0: check-in
+          // and check-out of a stay.
           && sectionDay(data, 'endDay')
-          && sectionIn(data, 'part', ['departure', 'stop', 'arrival'])
+          && sectionIn(data, 'part', [
+            'departure', 'stop', 'arrival', 'checkIn', 'checkOut'
+          ])
           && (!('stopIndex' in data)
             || (data.get('part', '') == 'stop'
               && data.stopIndex is int

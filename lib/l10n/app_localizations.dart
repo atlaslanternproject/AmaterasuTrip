@@ -7067,6 +7067,18 @@ abstract class AppLocalizations {
   /// **'Arrival in {place}'**
   String itineraryPartArrival(String place);
 
+  /// No description provided for @itineraryPartCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in {place}'**
+  String itineraryPartCheckIn(String place);
+
+  /// No description provided for @itineraryPartCheckOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out {place}'**
+  String itineraryPartCheckOut(String place);
+
   /// No description provided for @itineraryUntil.
   ///
   /// In en, this message translates to:
