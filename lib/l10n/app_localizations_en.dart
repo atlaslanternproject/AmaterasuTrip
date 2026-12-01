@@ -4780,6 +4780,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tripHomeReadyTitle => 'Are you ready?';
+
+  @override
+  String get tripHomeReadyStays => 'A stay for every night';
+
+  @override
+  String tripHomeReadyStaysMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights without a stay',
+      one: '1 night without a stay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripHomeReadyOutbound => 'Outbound transport';
+
+  @override
+  String get tripHomeReadyReturn => 'Return transport';
+
+  @override
+  String get tripHomeReadyPacking => 'Packing done';
+
+  @override
+  String get tripHomeReadyBudget => 'Personal budget set';
+
+  @override
+  String get tripHomeDeadlinesTitle => 'Next deadlines';
+
+  @override
+  String tripHomeBookBy(String day, String name) {
+    return '$day · book by: $name';
+  }
+
+  @override
+  String tripHomeFreeCancel(String day, String name) {
+    return '$day · free cancellation: $name';
+  }
+
+  @override
+  String tripHomeCheckIn(String day, String name) {
+    return '$day · online check-in opens: $name';
+  }
+
+  @override
+  String get tripHomePackingTitle => 'Packing';
+
+  @override
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
 
   @override
