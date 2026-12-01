@@ -1767,6 +1767,47 @@ class AppLocalizationsIt extends AppLocalizations {
   String get budgetIPaidInfo => 'Quanto hai pagato tu di tasca tua per il gruppo.';
 
   @override
+  String get budgetPlanGroupTitle => 'Budget del gruppo per categoria';
+
+  @override
+  String get budgetPlanPersonalTitle => 'Il mio budget per categoria';
+
+  @override
+  String get budgetPlanEdit => 'Imposta';
+
+  @override
+  String get budgetPlanSave => 'Salva';
+
+  @override
+  String budgetPlanHint(String currency) {
+    return 'Importi previsti in $currency; lascia vuoto per non impostarlo.';
+  }
+
+  @override
+  String budgetPlanLine(String spent, String planned) {
+    return 'Speso $spent su $planned';
+  }
+
+  @override
+  String budgetPlanOverBy(String amount) {
+    return 'Oltre il previsto di $amount';
+  }
+
+  @override
+  String budgetPlanOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categorie oltre il previsto',
+      one: '1 categoria oltre il previsto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetPlanPartial => 'Parziale: alcuni importi non hanno un tasso di cambio.';
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override

@@ -30,6 +30,9 @@ class BudgetCategoryPicker extends StatelessWidget {
     'other',
   ];
 
+  /// Built-in categories, in order (Budget 2: the planned amounts).
+  static List<String> get builtIn => _ids;
+
   static String label(String id, bool it) {
     switch (id) {
       case 'accommodation':

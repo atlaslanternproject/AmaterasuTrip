@@ -208,6 +208,15 @@ extension _BudgetCategoryDashboardStateSummary
           ),
           const SizedBox(height: 13),
         ],
+        BudgetPlanBlock(
+          api: widget.api,
+          personal: _chartPersonal,
+          spent: totals,
+          target: target,
+          partial: partial,
+          labelOf: categoryLabel,
+          categories: [...BudgetCategoryPicker.builtIn, ...custom.keys],
+        ),
         if (trend.points.isNotEmpty && total > 0) ...[
           const SizedBox(height: 10),
           Text(

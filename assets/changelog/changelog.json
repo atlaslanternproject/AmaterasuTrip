@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.109.0",
+      "date": "2026-12-01",
+      "it": ["Spese: budget previsto per categoria. Quello di gruppo lo imposta l'organizzatore e lo vedono tutti; il tuo personale per categoria lo vedi solo tu.","Ogni categoria mostra \"Speso X su Y\" con la barra; se superi il previsto compare un avviso nella pagina (nessuna notifica), \"parziale\" se manca un tasso di cambio."],
+      "en": ["Expenses: planned budget by category. The group one is set by the organiser and seen by everyone; your personal one by category only by you.","Each category shows \"Spent X of Y\" with a bar; when you go over the plan a warning appears on the page (no notification), \"partial\" if an exchange rate is missing."]
+    },
+    {
       "version": "1.108.0",
       "date": "2026-12-01",
       "it": ["Statistiche: nuovo riquadro \"Previsto e speso\" per alloggi, trasporti, prenotazioni e ristoranti: costo previsto, spese collegate e differenza nella valuta del budget.","Spese, andamento nel tempo: per i viaggi lunghi puoi passare da \"Per mese\" a \"Per giorno\"."],

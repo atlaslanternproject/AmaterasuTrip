@@ -555,6 +555,31 @@ service cloud.firestore {
         }
       }
 
+      // Budget 2 (v1.109.0): planned amounts per category, compared with
+      // the expenses in the app (no money calculation, no balance).
+      function validBudgetPlan(data) {
+        return data.keys().hasAll(['currency', 'categories', 'updatedAt'])
+          && data.currency is string
+          && data.currency.matches('^[A-Z]{3}$')
+          && data.categories is map
+          && data.categories.size() <= 40
+          && data.updatedAt == request.time;
+      }
+
+      match /budgetPlans/{planId} {
+        allow get, list: if budgetActiveMember();
+        allow create, update: if planId == 'group'
+          && budgetActiveMember()
+          && get(/databases/$(database)/documents/trips/$(tripId))
+            .data.get('ownerUid', '') == request.auth.uid
+          && request.resource.data.keys().hasOnly([
+            'currency', 'categories', 'updatedAt', 'updatedByUid'
+          ])
+          && request.resource.data.get('updatedByUid', '') == request.auth.uid
+          && validBudgetPlan(request.resource.data);
+        allow delete: if false;
+      }
+
       match /budgetCategories/{categoryId} {
         allow get, list: if budgetActiveMember();
         allow create, update, delete: if false;
@@ -586,6 +611,18 @@ service cloud.firestore {
             && request.resource.data.updatedAt == request.time;
 
           allow delete: if settingId == 'personalBudget'
+            && budgetPrivateOwner(ownerUid);
+
+          // Budget 2 (v1.109.0): personal planned amounts per category.
+          allow get: if settingId == 'personalPlan'
+            && budgetPrivateOwner(ownerUid);
+          allow create, update: if settingId == 'personalPlan'
+            && budgetPrivateOwner(ownerUid)
+            && request.resource.data.keys().hasOnly([
+              'currency', 'categories', 'updatedAt'
+            ])
+            && validBudgetPlan(request.resource.data);
+          allow delete: if settingId == 'personalPlan'
             && budgetPrivateOwner(ownerUid);
         }
 
