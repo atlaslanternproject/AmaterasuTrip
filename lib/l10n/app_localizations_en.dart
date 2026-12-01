@@ -4728,6 +4728,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsOpenMap => 'Open in Google Maps';
 
   @override
+  String get sectionsInfo => 'Info';
+
+  @override
   String get sectionsContact => 'Contact';
 
   @override

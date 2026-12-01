@@ -26,6 +26,7 @@ class TripItineraryTile extends StatelessWidget {
     this.number,
     this.onUp,
     this.onDown,
+    this.onInfo,
   });
 
   final TripItineraryItem item;
@@ -36,6 +37,9 @@ class TripItineraryTile extends StatelessWidget {
 
   /// Quick reorder of an item without time (null: no arrow).
   final VoidCallback? onUp, onDown;
+
+  /// "Info" (1.85.0): the important data, without the editor.
+  final VoidCallback? onInfo;
 
   /// Null when the user may not delete (only author or owner).
   final VoidCallback? onDelete;
@@ -179,6 +183,14 @@ class TripItineraryTile extends StatelessWidget {
                     onPressed: tap,
                   ),
               ],
+            ),
+          if (onInfo != null)
+            IconButton(
+              key: Key('itinerary-info-${i.id}'),
+              tooltip: l10n.sectionsInfo,
+              color: AmaterasuColors.textSecondary,
+              icon: const Icon(Icons.info_outline_rounded),
+              onPressed: onInfo,
             ),
           AmaterasuEditButton(
             key: Key('itinerary-edit-${i.id}'),

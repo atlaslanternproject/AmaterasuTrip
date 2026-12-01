@@ -118,6 +118,10 @@ void main() {
     expect(find.textContaining('Tenryū-ji (biglietto)'), findsWidgets);
     expect(find.text('Tenryū-ji'), findsNothing);
     expect(find.byKey(const Key('itinerary-leg-i6')), findsOneWidget);
+    // Info without the editor (same window as the Map).
+    await tapKey(tester, 'itinerary-info-i1');
+    expect(find.byKey(const Key('map-info')), findsOneWidget);
+    expect(find.byKey(const Key('itinerary-edit-save')), findsNothing);
   });
 
   testWidgets('bin only for the author or owner, double confirmation', (

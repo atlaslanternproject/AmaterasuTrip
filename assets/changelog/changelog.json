@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.85.0",
+      "date": "2026-12-01",
+      "it": ["Nuovo pulsante «Info» sulle card di trasporti, prenotazioni, ristoranti, luoghi, note, shopping, checklist e ricordi, e sulle voci dell'Itinerario: mostra le informazioni importanti in una card semplice, senza entrare in Modifica."],
+      "en": ["New «Info» button on the cards of transport, bookings, restaurants, places, notes, shopping, checklists and memories, and on the Itinerary items: it shows the key information in a simple card, without opening the editor."]
+    },
+    {
       "version": "1.84.0",
       "date": "2026-12-01",
       "it": ["«Aggiungi all'itinerario» direttamente dalle card di trasporti, prenotazioni, ristoranti, luoghi salvati e bucket list: se l'elemento ha già data e ora entra subito nel giorno giusto, altrimenti scegli giorno e ora. Se è già nell'itinerario te lo dice, senza duplicarlo."],

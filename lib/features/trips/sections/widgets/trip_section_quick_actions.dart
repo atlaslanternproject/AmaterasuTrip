@@ -1,5 +1,5 @@
 // Azioni rapide di un elemento come icone (viste Elenco e Dettagli, e
-// riga in fondo alla card): Mappa, Spesa, Contatta (se c'è un contatto),
+// riga in fondo alla card): Info (1.85.0), Mappa, Spesa, Contatta (se c'è un contatto),
 // "Aggiungi all'itinerario" (sezioni che l'Itinerario collega), Modifica e
 // il cestino per chi può eliminare.
 
@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_contact_dialog.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_entry.dart';
+import 'trip_section_info.dart';
 import 'trip_section_quick_button.dart';
 
 class TripSectionQuickActions extends StatelessWidget {
@@ -44,6 +45,13 @@ class TripSectionQuickActions extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        TripSectionQuickButton(
+          key: Key('$keyPrefix-quick-info-$id'),
+          icon: Icons.info_outline_rounded,
+          tooltip: l10n.sectionsInfo,
+          onPressed: () =>
+              showTripSectionInfo(context, keyPrefix: keyPrefix, entry: entry),
+        ),
         if (maps != null)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-map-$id'),
