@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.113.0",
+      "date": "2026-12-01",
+      "it": ["Cancellazione dell'account: nei viaggi in cui sei viaggiatore vengono eliminate le tue note, le tue checklist personali e il tuo budget privato, e lasci il viaggio in automatico; le spese condivise restano con il tuo nome. Bloccano solo i viaggi di cui sei organizzatore."],
+      "en": ["Account deletion: in the trips where you are a traveller your notes, personal checklists and private budget are deleted and you leave the trip automatically; shared expenses stay with your name. Only the trips you organise block it."]
+    },
+    {
       "version": "1.112.0",
       "date": "2026-12-01",
       "it": ["Mappa e vista Mappa dell'Itinerario: la legenda spiega che la linea tratteggiata e i numeri sono l'ordine del giorno, non un percorso (la strada si apre su Google Maps)."],
