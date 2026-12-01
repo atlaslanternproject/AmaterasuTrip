@@ -4477,6 +4477,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysBookingUrl => 'Booking link (optional)';
 
   @override
+  String get staysInfoBooking => 'Booking';
+
+  @override
   String get staysPropertyUrl => 'Property website link (optional)';
 
   @override

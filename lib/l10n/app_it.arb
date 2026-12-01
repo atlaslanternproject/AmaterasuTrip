@@ -1516,6 +1516,7 @@
   "staysBookedViaNone": "Non indicato",
   "staysBookedViaOther": "Quale piattaforma?",
   "staysBookingUrl": "Link della prenotazione (facoltativo)",
+  "staysInfoBooking": "Prenotazione",
   "staysPropertyUrl": "Link del sito dell'alloggio (facoltativo)",
   "staysCode": "Codice di conferma (facoltativo)",
   "staysGuestsHint": "Chi dorme qui (facoltativo)",

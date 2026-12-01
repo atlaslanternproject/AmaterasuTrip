@@ -8525,6 +8525,12 @@ abstract class AppLocalizations {
   /// **'Booking link (optional)'**
   String get staysBookingUrl;
 
+  /// No description provided for @staysInfoBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get staysInfoBooking;
+
   /// No description provided for @staysPropertyUrl.
   ///
   /// In en, this message translates to:

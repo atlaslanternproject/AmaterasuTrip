@@ -129,6 +129,44 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   ),
                 ),
               ),
+              // "Info" (1.86.0): the shared card of the sections, read only.
+              IconButton(
+                key: Key('bucket-info-button-${item.id}'),
+                tooltip: AppLocalizations.of(context)!.sectionsInfo,
+                onPressed: () => showTripSectionInfo(
+                  context,
+                  keyPrefix: 'bucket',
+                  entry: TripSectionEntry(
+                    id: item.id,
+                    icon: Icons.favorite_rounded,
+                    title: item.name,
+                    subtitle: [
+                      item.city,
+                      item.country,
+                    ].where((v) => v.trim().isNotEmpty).join(', '),
+                    chips: [
+                      TripSectionChip(
+                        label: _typeLabel(item.type),
+                        color: amber,
+                      ),
+                      if (item.customCategory case final c?)
+                        TripSectionChip(label: c, color: amber),
+                    ],
+                    lines: [
+                      if (item.address case final a?)
+                        TripSectionLine(Icons.place_outlined, a),
+                      if (item.notes.trim().isNotEmpty)
+                        TripSectionLine(Icons.notes_rounded, item.notes),
+                    ],
+                    links: [
+                      for (final url in item.usefulLinks)
+                        (Uri.tryParse(url)?.host ?? url, url),
+                    ],
+                    photoPlaceId: item.googlePlaceId,
+                  ),
+                ),
+                icon: const Icon(Icons.info_outline_rounded, color: muted),
+              ),
               // Same action as the cards of the new sections (1.84.0).
               IconButton(
                 key: Key('bucket-add-itinerary-${item.id}'),

@@ -1600,6 +1600,7 @@
   "staysBookedViaNone": "Not specified",
   "staysBookedViaOther": "Which platform?",
   "staysBookingUrl": "Booking link (optional)",
+  "staysInfoBooking": "Booking",
   "staysPropertyUrl": "Property website link (optional)",
   "staysCode": "Confirmation code (optional)",
   "staysGuestsHint": "Who sleeps here (optional)",

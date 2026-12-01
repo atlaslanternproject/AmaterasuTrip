@@ -4477,6 +4477,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get staysBookingUrl => 'Link della prenotazione (facoltativo)';
 
   @override
+  String get staysInfoBooking => 'Prenotazione';
+
+  @override
   String get staysPropertyUrl => 'Link del sito dell\'alloggio (facoltativo)';
 
   @override

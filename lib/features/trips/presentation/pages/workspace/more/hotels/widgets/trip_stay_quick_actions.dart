@@ -1,5 +1,5 @@
 // Azioni rapide di un soggiorno come icone con suggerimento (viste Elenco
-// e Dettagli): Mappa, Spesa, Contatta (solo se c'è un contatto), Modifica
+// e Dettagli): Info (1.86.0), Mappa, Spesa, Contatta (solo se c'è un contatto), Modifica
 // e il menu con Elimina per chi può eliminare.
 
 import 'package:flutter/material.dart';
@@ -10,6 +10,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_contact_dialog.dart';
+import 'trip_stay_info.dart';
 
 class TripStayQuickActions extends StatelessWidget {
   const TripStayQuickActions({
@@ -45,6 +46,12 @@ class TripStayQuickActions extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        TripStayQuickButton(
+          key: Key('stay-quick-info-${stay.id}'),
+          icon: Icons.info_outline_rounded,
+          tooltip: l10n.sectionsInfo,
+          onPressed: () => showTripStayInfo(context, stay),
+        ),
         if (maps != null)
           TripStayQuickButton(
             key: Key('stay-quick-map-${stay.id}'),

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.86.0",
+      "date": "2026-12-01",
+      "it": ["«Info» anche sugli alloggi (check-in, check-out, notti, stato, codice, note e link) e sulle attività della bucket list: le informazioni importanti in una card semplice, senza entrare in Modifica."],
+      "en": ["«Info» also on stays (check-in, check-out, nights, status, code, notes and links) and on bucket list activities: the key information in a simple card, without opening the editor."]
+    },
+    {
       "version": "1.85.0",
       "date": "2026-12-01",
       "it": ["Nuovo pulsante «Info» sulle card di trasporti, prenotazioni, ristoranti, luoghi, note, shopping, checklist e ricordi, e sulle voci dell'Itinerario: mostra le informazioni importanti in una card semplice, senza entrare in Modifica."],

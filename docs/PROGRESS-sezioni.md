@@ -1946,3 +1946,9 @@ Ordine proposto dei rilasci: 5a Info sulle card delle sezioni nuove e dell'Itine
 Valutazione (regola 1): (a) le card mostrano tutto ma per i dettagli si entrava in Modifica; (b) un solo componente showTripSectionInfo costruito dallo stesso TripSectionEntry della card (stesse righe TripSectionCardLine, etichette e link; foto solo al tocco) e un pulsante "Info" nelle azioni rapide comuni (tutte le sezioni nuove insieme); voci dell'Itinerario: la finestra Info della Mappa (trip_map_info) riusata; (c) solo componenti comuni, nessun dato; test trip_section_info_test e Itinerario.
 Prova: Prenotazioni (o un'altra sezione) > icona "i" su una card: card semplice con le informazioni; Itinerario > "i" su una voce: finestra Info con "Portami alla selezione".
 Prossimo: 5b Info su alloggi e bucket list.
+
+### 5b "Info" su alloggi e bucket list (1.86.0)
+Valutazione (regola 1): (a) alloggi e bucket list (approvati) non avevano Info; (b) stessa finestra comune showTripSectionInfo: per gli alloggi il contenuto si costruisce dai dati dell'alloggio (trip_stay_info.dart: check-in/out con orari, notti, stato e tipo, codice, note, link, foto al tocco), pulsante nelle azioni rapide (Elenco, Dettagli) e accanto a Modifica nella vista Card; per la bucket list dalla card (tipo, categoria, indirizzo, note, link utili); (c) moduli approvati, cosa cambia: solo un pulsante in più che apre la finestra in sola lettura; nessun dato, funzione o regola. Test trip_stay_info_test; suite completa 753.
+Prova: Alloggi > "i" su una card: date, notti, codice; Bucket list > "i" accanto ad "Aggiungi all'itinerario".
+Prossimo: 5c "Aggiungi dettagli" negli editor del "Nuovo" (sezioni nuove).
+Drive: il valore ricevuto il 01/12 era il segreto del client (GOCSPX-...), non l'ID: non inserito; chiesto l'ID client (.apps.googleusercontent.com) e di rigenerare il segreto.
