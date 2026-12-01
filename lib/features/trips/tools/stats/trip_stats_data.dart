@@ -55,21 +55,13 @@ class TripStatsData {
   final TripStatsExpenses? expenses;
 }
 
-typedef TripStatsLoader = Future<TripStatsData> Function(String tripId);
+typedef TripStatsExpensesLoader =
+    Future<TripStatsExpenses?> Function(String tripId);
 
-final tripStatsLoaderProvider = Provider<TripStatsLoader>(
+/// Shared expenses with the totals of the budget module, or null when
+/// the budget cannot be read now (Statistics and the trip home).
+final tripStatsExpensesLoaderProvider = Provider<TripStatsExpensesLoader>(
   (ref) => (tripId) async {
-    final stays = ref.read(tripStaysRepositoryProvider).watch(tripId).first;
-    final transports = ref
-        .read(tripTransportsStoreProvider)
-        .watch(tripId)
-        .first;
-    final restaurants = ref
-        .read(tripRestaurantsStoreProvider)
-        .watch(tripId)
-        .first;
-    final places = ref.read(tripSavedPlacesStoreProvider).watch(tripId).first;
-    TripStatsExpenses? expenses;
     try {
       final api = ref.read(tripStaysBudgetApiProvider(tripId));
       // Same currency as the budget page (Appearance, else the trip one).
@@ -86,7 +78,7 @@ final tripStatsLoaderProvider = Provider<TripStatsLoader>(
         currency,
         BudgetFxService(),
       );
-      expenses = TripStatsExpenses(
+      return TripStatsExpenses(
         currency: currency,
         totals: BudgetCategoryTotals.compute(
           docs,
@@ -98,8 +90,26 @@ final tripStatsLoaderProvider = Provider<TripStatsLoader>(
         names: await api.travelerNameMap,
       );
     } catch (_) {
-      expenses = null;
+      return null;
     }
+  },
+);
+
+typedef TripStatsLoader = Future<TripStatsData> Function(String tripId);
+
+final tripStatsLoaderProvider = Provider<TripStatsLoader>(
+  (ref) => (tripId) async {
+    final stays = ref.read(tripStaysRepositoryProvider).watch(tripId).first;
+    final transports = ref
+        .read(tripTransportsStoreProvider)
+        .watch(tripId)
+        .first;
+    final restaurants = ref
+        .read(tripRestaurantsStoreProvider)
+        .watch(tripId)
+        .first;
+    final places = ref.read(tripSavedPlacesStoreProvider).watch(tripId).first;
+    final expenses = await ref.read(tripStatsExpensesLoaderProvider)(tripId);
     return TripStatsData(
       stays: await stays,
       transports: await transports,

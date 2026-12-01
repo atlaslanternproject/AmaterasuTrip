@@ -4868,6 +4868,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripHomeAddNote => 'Add note';
 
   @override
+  String get tripHomeWeatherToday => 'Today\'s weather';
+
+  @override
+  String tripHomeWeatherStart(String day) {
+    return 'Weather on departure ($day)';
+  }
+
+  @override
+  String get tripHomeSpentTitle => 'Expenses';
+
+  @override
+  String tripHomeSpentSoFar(String amount) {
+    return 'So far: $amount';
+  }
+
+  @override
+  String tripHomeSpentToday(String amount) {
+    return 'Today: $amount';
+  }
+
+  @override
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
 
   @override
