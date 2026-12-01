@@ -34,7 +34,7 @@ Future<BudgetFxQuote?> budgetCategoryQuoteFor(
     if (created == null) {
       return null;
     }
-    return await fx.historical(source, target, created);
+    return await fx.forDay(source, target, created);
   } catch (_) {
     return null;
   }
@@ -168,7 +168,8 @@ class BudgetCategoryTotals {
       }
       if (fx != null) {
         r.observations['$source/$target'] =
-            '${fx.source} ${fx.observedIso}${fx.manual ? ' · Manual' : ''}';
+            '${fx.source} ${fx.observedIso}${fx.manual ? ' · Manual' : ''}'
+            '${fx.estimated ? ' · ~' : ''}';
       }
     }
     return r;

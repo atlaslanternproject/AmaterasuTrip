@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.104.1",
+      "date": "2026-12-01",
+      "it": ["Spese con data futura in un'altra valuta (es. un alloggio prenotato in yen): ora mostrano l'importo con \"Cambio stimato\" (ultimo tasso disponibile) invece di \"Tasso non disponibile\", e contano nei totali, nelle Statistiche e nella home; quando arriva la data viene bloccato il tasso di quel giorno.","\"Crea spesa\" da alloggi, trasporti, prenotazioni, ristoranti e shopping offre le stesse scelte della pagina spese, compresa \"Personale\" (privata, solo tua).","Nell'elenco delle spese ogni spesa ha l'etichetta \"Personale\" o \"Gruppo\"."],
+      "en": ["Future-dated expenses in another currency (e.g. a stay booked in yen) now show the amount with \"Estimated rate\" (latest available rate) instead of \"Rate unavailable\", and count in totals, Statistics and the home; when the date arrives the rate of that day is locked.","\"Create expense\" from stays, transports, bookings, restaurants and shopping offers the same choices as the expenses page, including \"Personal\" (private, only yours).","In the expense list every expense is labelled \"Personal\" or \"Group\"."]
+    },
+    {
       "version": "1.104.0",
       "date": "2026-12-01",
       "it": ["Spese: in alto solo tre pulsanti (Filtri con il numero dei filtri attivi, Aggiungi, menu \"⋮\" con Aggiorna ed Esporta).","Annullare una spesa usa il pulsante rosso e la doppia conferma comune dell'app."],

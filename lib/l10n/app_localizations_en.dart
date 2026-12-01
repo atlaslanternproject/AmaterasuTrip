@@ -2056,6 +2056,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btAmountAutomaticExchangeRate => 'Automatic exchange rate';
 
   @override
+  String get btAmountEstimatedExchangeRate => 'Estimated rate';
+
+  @override
+  String get btAmountEstimatedInfo => 'The expense is in a future date: the latest available rate is used. When the date arrives, the rate of that day is locked.';
+
+  @override
+  String get budgetKindPersonal => 'Personal';
+
+  @override
+  String get budgetKindGroup => 'Group';
+
+  @override
+  String get sectionsExpensePersonalCreated => 'Personal expense created in your budget (only you can see it).';
+
+  @override
   String get btAmountConverting => 'Converting';
 
   @override

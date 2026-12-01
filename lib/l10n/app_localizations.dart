@@ -4061,6 +4061,36 @@ abstract class AppLocalizations {
   /// **'Automatic exchange rate'**
   String get btAmountAutomaticExchangeRate;
 
+  /// No description provided for @btAmountEstimatedExchangeRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated rate'**
+  String get btAmountEstimatedExchangeRate;
+
+  /// No description provided for @btAmountEstimatedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The expense is in a future date: the latest available rate is used. When the date arrives, the rate of that day is locked.'**
+  String get btAmountEstimatedInfo;
+
+  /// No description provided for @budgetKindPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get budgetKindPersonal;
+
+  /// No description provided for @budgetKindGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get budgetKindGroup;
+
+  /// No description provided for @sectionsExpensePersonalCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal expense created in your budget (only you can see it).'**
+  String get sectionsExpensePersonalCreated;
+
   /// No description provided for @btAmountConverting.
   ///
   /// In en, this message translates to:

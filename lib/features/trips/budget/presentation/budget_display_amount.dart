@@ -34,7 +34,7 @@ Future<BudgetFxQuote?> budgetDisplayQuote({
       }
       final day = budgetExpenseDay(expense);
       if (day == null) return null;
-      return await budgetDisplayFx.historical(from, to, day);
+      return await budgetDisplayFx.forDay(from, to, day);
     }
     return await (loader ?? budgetDisplayFx.latest)(from, to);
   } catch (_) {
@@ -121,6 +121,7 @@ class _BudgetDisplayAmountState extends State<BudgetDisplayAmount> {
       String? warning,
       String? source,
       bool showOriginal = true,
+      bool estimated = false,
     }) {
       return Column(
         mainAxisSize: MainAxisSize.min,
@@ -153,9 +154,13 @@ class _BudgetDisplayAmountState extends State<BudgetDisplayAmount> {
             ),
           if (source != null)
             Tooltip(
-              message: source,
+              message: estimated
+                  ? '${budgetL10n(it).btAmountEstimatedInfo}\n$source'
+                  : source,
               child: Text(
-                budgetL10n(it).btAmountAutomaticExchangeRate,
+                estimated
+                    ? budgetL10n(it).btAmountEstimatedExchangeRate
+                    : budgetL10n(it).btAmountAutomaticExchangeRate,
                 style: const TextStyle(
                   color: AmaterasuColors.textSecondary,
                   fontSize: 10,
@@ -207,6 +212,7 @@ class _BudgetDisplayAmountState extends State<BudgetDisplayAmount> {
           source: quote == null
               ? null
               : '${quote.source} · ${quote.observedIso}',
+          estimated: quote?.estimated ?? false,
         );
       },
     );

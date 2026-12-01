@@ -2056,6 +2056,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get btAmountAutomaticExchangeRate => 'Cambio automatico';
 
   @override
+  String get btAmountEstimatedExchangeRate => 'Cambio stimato';
+
+  @override
+  String get btAmountEstimatedInfo => 'La spesa è in una data futura: si usa l\'ultimo tasso disponibile. Quando arriva la data, viene bloccato il tasso di quel giorno.';
+
+  @override
+  String get budgetKindPersonal => 'Personale';
+
+  @override
+  String get budgetKindGroup => 'Gruppo';
+
+  @override
+  String get sectionsExpensePersonalCreated => 'Spesa personale creata nel tuo budget (visibile solo a te).';
+
+  @override
   String get btAmountConverting => 'Conversione in corso';
 
   @override

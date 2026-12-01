@@ -217,6 +217,47 @@ class BudgetExpenseList extends StatelessWidget {
                                         displayCurrency: displayCurrency,
                                       ),
                                       Container(
+                                        key: Key('budget-kind-${doc.id}'),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 9,
+                                          vertical: 5,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                            color: AmaterasuColors.borderStrong,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              private
+                                                  ? Icons.lock_outline_rounded
+                                                  : Icons.groups_outlined,
+                                              size: 14,
+                                              color: _gold,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              private
+                                                  ? AppLocalizations.of(
+                                                      context,
+                                                    )!.budgetKindPersonal
+                                                  : AppLocalizations.of(
+                                                      context,
+                                                    )!.budgetKindGroup,
+                                              style: const TextStyle(
+                                                color: _cream,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Container(
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 9,
                                           vertical: 5,
