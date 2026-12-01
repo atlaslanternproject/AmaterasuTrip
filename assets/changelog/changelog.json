@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.100.0",
+      "date": "2026-12-01",
+      "it": ["Home del viaggio, a viaggio concluso: notti, città e spese condivise (come nelle Statistiche, un tocco per aprirle).","Riquadro Ricordi: diario e album, Esporta in PDF e cartella del viaggio su Drive (se collegata)."],
+      "en": ["Trip home, after the trip: nights, cities and shared expenses (as in Statistics, tap to open them).","Memories tile: diary and albums, Export to PDF and the trip folder on Drive (when linked)."]
+    },
+    {
       "version": "1.99.0",
       "date": "2026-12-01",
       "it": ["Home del viaggio: meteo della partenza (prima del viaggio) o di oggi (durante), con un tocco per la pagina Meteo.","Spese finora e, durante il viaggio, spese di oggi: stessi totali delle Statistiche e del budget."],
