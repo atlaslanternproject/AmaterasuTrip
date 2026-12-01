@@ -92,14 +92,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                 }
                 if (!opened) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        _t(
-                          'Impossibile aprire Google Maps.',
-                          'Could not open Google Maps.',
-                        ),
-                      ),
-                    ),
+                    SnackBar(content: Text(_l.bucketCouldNotOpenGoogle)),
                   );
                 }
               },
@@ -180,7 +173,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                 icon: const Icon(Icons.playlist_add_rounded, color: amber),
               ),
               IconButton(
-                tooltip: _t('Modifica attività', 'Edit activity'),
+                tooltip: _l.bucketEditActivity,
                 onPressed: () => _openEditor(item),
                 icon: const Icon(Icons.edit_outlined, color: amber),
               ),
@@ -215,12 +208,12 @@ extension _BucketActivityCard on _TripBucketListPageState {
                 ),
               infoPill(
                 Icons.workspace_premium_outlined,
-                '${_t('Gruppo', 'Group')} $groupPriority',
+                '${_l.bucketGroup} $groupPriority',
                 foreground: amber,
               ),
               infoPill(
                 Icons.groups_outlined,
-                '$count/${_members.length} ${_t('voti', 'votes')}',
+                '$count/${_members.length} ${_l.bucketVotes}',
               ),
             ],
           ),
@@ -234,7 +227,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   ActionChip(
                     avatar: const Icon(Icons.open_in_new, size: 15),
                     label: Text(
-                      Uri.tryParse(link)?.host ?? _t('Apri link', 'Open link'),
+                      Uri.tryParse(link)?.host ?? _l.bucketOpenLink,
                       overflow: TextOverflow.ellipsis,
                     ),
                     // TODO(audit): stessa logica di lib/core/links (AmaterasuLinkOpener.openWebLink, AmaterasuLinkChip): spostarla lì quando la pagina sarà provabile nei test.
@@ -248,14 +241,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                         if (!mounted) return;
 
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              _t(
-                                'Il link non è valido.',
-                                'The link is invalid.',
-                              ),
-                            ),
-                          ),
+                          SnackBar(content: Text(_l.bucketTheLinkIsInvalid)),
                         );
                         return;
                       }
@@ -276,17 +262,9 @@ extension _BucketActivityCard on _TripBucketListPageState {
 
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
-                            _t(
-                              'Impossibile aprire il link. '
-                                  'Puoi copiarlo e aprirlo nel browser.',
-                              'Could not open the link. '
-                                  'You can copy it and open it '
-                                  'in your browser.',
-                            ),
-                          ),
+                          content: Text(_l.bucketLinkOpenFailed),
                           action: SnackBarAction(
-                            label: _t('Copia link', 'Copy link'),
+                            label: _l.bucketCopyLink,
                             onPressed: () {
                               Clipboard.setData(
                                 ClipboardData(text: uri.toString()),
@@ -314,7 +292,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
             children: [
               Expanded(
                 child: Text(
-                  _t('La tua priorità', 'Your priority'),
+                  _l.bucketYourPriority,
                   style: const TextStyle(
                     color: cream,
                     fontSize: 13,
@@ -324,8 +302,8 @@ extension _BucketActivityCard on _TripBucketListPageState {
               ),
               Text(
                 average == null
-                    ? _t('Nessun voto', 'No votes')
-                    : '${_t('Media', 'Average')} ${average.toStringAsFixed(1)}/10',
+                    ? _l.bucketNoVotes
+                    : '${_l.bucketAverage} ${average.toStringAsFixed(1)}/10',
                 style: const TextStyle(
                   color: amber,
                   fontSize: 12,
@@ -377,11 +355,8 @@ extension _BucketActivityCard on _TripBucketListPageState {
               Expanded(
                 child: Text(
                   allVoted
-                      ? _t('Tutti hanno votato', 'Everyone has voted')
-                      : _t(
-                          'In attesa degli altri viaggiatori',
-                          'Waiting for other travelers',
-                        ),
+                      ? _l.bucketEveryoneHasVoted
+                      : _l.bucketWaitingForOtherTravelers,
                   style: TextStyle(
                     color: allVoted ? amber : muted,
                     fontSize: 12,
@@ -396,7 +371,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
             child: OutlinedButton.icon(
               onPressed: null,
               icon: const Icon(Icons.event_note_outlined, size: 17),
-              label: Text(_t('Aggiungi a itinerario', 'Add to itinerary')),
+              label: Text(_l.bucketAddToItinerary),
             ),
           ),
         ],

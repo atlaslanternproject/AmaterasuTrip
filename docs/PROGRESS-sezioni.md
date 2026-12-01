@@ -2008,3 +2008,14 @@ Gruppo E (bucket list) misurato, da fare in tre rilasci:
 - E-b: E3 circa 137 testi _t(...) in 9 file da spostare in app_it.arb / app_en.arb (chiavi bucket...), senza cambiare le frasi.
 - E-c: E4 sostituire le copie della bucket list con i moduli comuni lib/core/links e lib/core/places (stesso comportamento; test prima e dopo).
 Poi: gruppo B (Home globale), C (Home del viaggio per fase, HOME-VIAGGIO.md, 5 passi), A per ultimo (budget: test prima e dopo, A4 verificare il significato dei totali prima di rinominarli).
+
+### Gruppo E - Bucket list (1.93.0)
+- E1 "+" in alto a destra: già così (intestazione della pagina), nessuna modifica.
+- E2 matita in alto nella card: già così, nessun menu con "Modifica".
+- E3: i 136 testi _t('it', 'en') in lib/l10n (126 automatici con le stesse frasi, chiavi bucket..., 109 chiavi; 9 a mano con segnaposto per numeri e nome); tolti _t e la scelta della lingua della pagina (era la stessa lingua dell'app); AUDIT L5/L6: bucket list risolta.
+- E5: pulsante comune dei filtri (AmaterasuFilterIconButton) con il numero dei filtri attivi; il pannello resta il suo (ricerca e ordinamento non sono nel pannello comune), "Azzera filtri" c'era già.
+- E6: la bucket list non mostra nomi dei votanti (solo conteggi e medie): niente da cambiare.
+- E7: i colori scritti a mano compaiono al massimo due volte ciascuno (regola: token da tre usi): restano; prova al 130 % da fare a mano.
+Moduli approvati: bucket list, cambiano solo il pulsante dei filtri e da dove arrivano i testi (identici). Suite 762, controllo traduzioni ok.
+Prova: Bucket list in italiano e in inglese: stesse frasi di prima; Filtri: il pulsante mostra il numero dei filtri attivi. Al 130 % su telefono: nessun testo fuori dallo spazio.
+Prossimo: E4 (moduli comuni di link e luoghi nella bucket list), poi B, C, A.
