@@ -71,31 +71,12 @@ extension _BucketActivityCard on _TripBucketListPageState {
         borderRadius: BorderRadius.circular(16),
         onTap: placeId == null || placeId.isEmpty
             ? null
-            : () async {
-                // TODO(audit): stessa logica di lib/core/links (AmaterasuWebLink.googleMaps + AmaterasuLinkOpener.openMaps).
-                final uri = Uri.https('www.google.com', '/maps/search/', {
-                  'api': '1',
-                  'query': item.name,
-                  'query_place_id': placeId,
-                });
-                bool opened;
-                try {
-                  opened = await launchUrl(
-                    uri,
-                    mode: LaunchMode.platformDefault,
-                  );
-                } catch (_) {
-                  opened = false;
-                }
-                if (!mounted) {
-                  return;
-                }
-                if (!opened) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(_l.bucketCouldNotOpenGoogle)),
-                  );
-                }
-              },
+            // Shared links module (COERENZA E4): same link, same error.
+            : () => AmaterasuLinkOpener.openMaps(
+                context,
+                AmaterasuWebLink.googleMaps(name: item.name, placeId: placeId)!,
+                failedMessage: _l.bucketCouldNotOpenGoogle,
+              ),
         child: BucketPlacePhoto(
           placeId: item.googlePlaceId,
           height: compact ? 154 : 224,
@@ -230,50 +211,15 @@ extension _BucketActivityCard on _TripBucketListPageState {
                       Uri.tryParse(link)?.host ?? _l.bucketOpenLink,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    // TODO(audit): stessa logica di lib/core/links (AmaterasuLinkOpener.openWebLink, AmaterasuLinkChip): spostarla lì quando la pagina sarà provabile nei test.
-                    // AMATERASU_USEFUL_LINK_DESKTOP_V1
-                    onPressed: () async {
-                      final uri = Uri.tryParse(link.trim());
-
-                      if (uri == null ||
-                          (uri.scheme != 'https' && uri.scheme != 'http') ||
-                          uri.host.isEmpty) {
-                        if (!mounted) return;
-
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(_l.bucketTheLinkIsInvalid)),
-                        );
-                        return;
-                      }
-
-                      bool opened = false;
-
-                      try {
-                        opened = await launchUrl(
-                          uri,
-                          mode: LaunchMode.externalApplication,
-                          webOnlyWindowName: '_blank',
-                        );
-                      } catch (_) {
-                        opened = false;
-                      }
-
-                      if (!mounted || opened) return;
-
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(_l.bucketLinkOpenFailed),
-                          action: SnackBarAction(
-                            label: _l.bucketCopyLink,
-                            onPressed: () {
-                              Clipboard.setData(
-                                ClipboardData(text: uri.toString()),
-                              );
-                            },
-                          ),
-                        ),
-                      );
-                    },
+                    // Shared links module (COERENZA E4): new tab, invalid
+                    // link explained, "Copia link" when it does not open.
+                    onPressed: () => AmaterasuLinkOpener.openWebLink(
+                      context,
+                      link,
+                      invalidMessage: _l.bucketTheLinkIsInvalid,
+                      failedMessage: _l.bucketLinkOpenFailed,
+                      copyLabel: _l.bucketCopyLink,
+                    ),
                   ),
               ],
             ),

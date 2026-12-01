@@ -2019,3 +2019,8 @@ Poi: gruppo B (Home globale), C (Home del viaggio per fase, HOME-VIAGGIO.md, 5 p
 Moduli approvati: bucket list, cambiano solo il pulsante dei filtri e da dove arrivano i testi (identici). Suite 762, controllo traduzioni ok.
 Prova: Bucket list in italiano e in inglese: stesse frasi di prima; Filtri: il pulsante mostra il numero dei filtri attivi. Al 130 % su telefono: nessun testo fuori dallo spazio.
 Prossimo: E4 (moduli comuni di link e luoghi nella bucket list), poi B, C, A.
+
+### Gruppo E4 - moduli comuni nella bucket list (1.94.0)
+Valutazione (regola 1): (a) la bucket list aveva tre copie della logica dei link (Maps dalla foto, link utili, "Apri mappa" nell'editor) e un suo ponte JavaScript per la foto (amaterasu_bucket_photos.js); (b) link: AmaterasuWebLink.googleMaps + AmaterasuLinkOpener.openMaps/openWebLink (stessi testi, stessa nuova scheda, "Copia link"); foto: servizio comune amaterasuPlaceInfoProvider (stessa richiesta, cache di sessione e budget foto); tolti i tre file del caricatore, il file JS e la sua riga in index.html; (c) bucket list (approvata), cambia solo da dove passano link e foto: nessun dato o regola; la ricerca dei luoghi della bucket list resta la sua (ha il controllo dei doppioni). Test foto aggiornato; suite verde.
+Prova: Bucket list: tocca la foto (Mostra foto), poi la foto per Google Maps; un link utile si apre in una nuova scheda; "Apri mappa" nell'editor.
+Gruppo E completato. Prossimo: gruppo B (Home globale).

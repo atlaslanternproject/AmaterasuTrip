@@ -6,7 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'bucket_place_photo_loader.dart' as loader;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/core/places/amaterasu_photo_budget.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -74,8 +75,22 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
     final id = _id;
     if (id.isEmpty || !AmaterasuPhotoBudget.take()) return setState(() {});
     setState(() {
-      _photo = loader
-          .loadBucketPlacePhoto(id, languageCode: widget.languageCode)
+      // Shared place service (COERENZA E4): same request and session cache
+      // as the other sections, first photo with its authors.
+      _photo = ProviderScope.containerOf(context, listen: false)
+          .read(amaterasuPlaceInfoProvider)
+          .photos(id, languageCode: widget.languageCode)
+          .then(
+            (photos) => photos.isEmpty
+                ? null
+                : BucketPlacePhotoData(
+                    url: photos.first.url,
+                    authors: [
+                      for (final a in photos.first.authors)
+                        BucketPhotoAuthor(name: a.name, uri: a.uri),
+                    ],
+                  ),
+          )
           .then(
             (photo) {
               AmaterasuPhotoBudget.remember(id, photo);

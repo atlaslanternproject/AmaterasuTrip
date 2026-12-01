@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.94.0",
+      "date": "2026-12-01",
+      "it": ["Bucket list: link, «Apri in Google Maps» e foto usano gli stessi moduli delle altre sezioni (nuova scheda, «Copia link» se un link non si apre, foto con la stessa memoria di sessione). Nessun cambiamento nei dati."],
+      "en": ["Bucket list: links, «Open in Google Maps» and photos use the same modules as the other sections (new tab, «Copy link» when a link does not open, photos with the same session memory). No change to the data."]
+    },
+    {
       "version": "1.93.0",
       "date": "2026-12-01",
       "it": ["Bucket list più coerente: il pulsante dei filtri è quello comune, con il numero dei filtri attivi; tutti i testi della pagina passano ora dalle traduzioni (stesse frasi in italiano e inglese)."],
