@@ -543,7 +543,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyExportTitle => 'Esportazione dei dati';
 
   @override
-  String get privacyExportSubtitle => 'Informazioni sulla possibilità di ottenere una copia dei tuoi dati.';
+  String get privacyExportSubtitle => 'Scarica in un file una copia dei tuoi dati.';
 
   @override
   String get privacyPermissionsIntro => 'Amaterasu richiede solamente i permessi necessari alle funzionalità che utilizzi. Alcuni permessi potranno essere introdotti quando saranno disponibili nuove funzioni.';
@@ -591,7 +591,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyExportHeading => 'Una copia dei tuoi dati';
 
   @override
-  String get privacyExportBody => 'La funzione di esportazione completa dei dati personali sarà disponibile quando saranno implementate le funzionalità di gestione ed esportazione dei dati di viaggio. Non viene mostrato alcun comando di esportazione finché la funzione non sarà realmente disponibile.';
+  String get privacyExportBody => 'Il file (formato JSON) contiene il tuo profilo, le tue segnalazioni e, per ogni viaggio di cui fai parte, i dati che vedi nell\'app: sezioni, note e checklist condivise e le tue private, le spese in cui partecipi, le tue spese e il tuo budget privati. Viene creato nel browser e non passa da nessun server: tienilo come backup.';
 
   @override
   String get profileUsername => 'Username';
@@ -1824,6 +1824,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get budgetSplitPartsInvalid => 'Scrivi un numero intero di parti per ogni persona (almeno una parte in tutto).';
+
+  @override
+  String get privacyExportButton => 'Scarica i miei dati';
+
+  @override
+  String get privacyExportBusy => 'Preparo il file...';
+
+  @override
+  String get privacyExportDone => 'File scaricato: tienilo come copia dei tuoi dati.';
+
+  @override
+  String get privacyExportError => 'Non è stato possibile creare il file. Riprova.';
 
   @override
   String get budgetYourBalance => 'La tua situazione';

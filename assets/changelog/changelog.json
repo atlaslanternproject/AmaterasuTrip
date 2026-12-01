@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.114.0",
+      "date": "2026-12-01",
+      "it": ["Impostazioni > Privacy > Esportazione dei dati: \"Scarica i miei dati\" crea un solo file con il tuo profilo, le tue segnalazioni e i dati dei tuoi viaggi (sezioni, note e checklist, spese, budget). Viene creato nel browser senza passare da un server: tienilo come backup."],
+      "en": ["Settings > Privacy > Data export: \"Download my data\" creates a single file with your profile, your reports and the data of your trips (sections, notes and checklists, expenses, budget). It is created in the browser without any server: keep it as a backup."]
+    },
+    {
       "version": "1.113.0",
       "date": "2026-12-01",
       "it": ["Cancellazione dell'account: nei viaggi in cui sei viaggiatore vengono eliminate le tue note, le tue checklist personali e il tuo budget privato, e lasci il viaggio in automatico; le spese condivise restano con il tuo nome. Bloccano solo i viaggi di cui sei organizzatore."],
