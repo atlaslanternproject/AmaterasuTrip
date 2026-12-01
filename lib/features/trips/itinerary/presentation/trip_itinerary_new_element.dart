@@ -24,6 +24,8 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/shopping/editor/trip_shopping_editors.dart';
+import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
 
 /// Sections whose editor opens from the itinerary without changing it.
 const tripItineraryNewSections = {
@@ -33,6 +35,7 @@ const tripItineraryNewSections = {
   TripSearchSection.restaurants,
   TripSearchSection.savedPlaces,
   TripSearchSection.bucketList,
+  TripSearchSection.shopping,
 };
 
 /// Opens the editor of [section]; the id of the saved element, or null.
@@ -106,6 +109,16 @@ Future<String?> createTripSectionElement(
         currency: currency,
         onSave: (p) async =>
             id = await ref.read(tripSavedPlacesStoreProvider).create(p),
+      ),
+    ),
+    TripSearchSection.shopping => await open(
+      TripShoppingEditor(
+        tripId: tripId,
+        authorUid: uid,
+        memberNames: names,
+        defaultCurrency: currency,
+        onSave: (s) async =>
+            id = await ref.read(tripShoppingStoreProvider).create(s),
       ),
     ),
     TripSearchSection.bucketList => () {

@@ -25,7 +25,6 @@ import 'editor/trip_transport_editor.dart';
 import 'widgets/trip_transport_entry.dart';
 import 'widgets/trip_transport_filters.dart';
 import 'widgets/trip_transport_labels.dart';
-import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_element.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'widgets/trip_transport_warnings.dart';
 
@@ -125,12 +124,7 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
             ),
             Expanded(
               child: TripSectionList<TripTransport>(
-                onItinerary: (item) => addElementToTripItinerary(
-                  context,
-                  tripId: widget.tripId,
-                  section: TripSearchSection.transports,
-                  refId: item.id,
-                ),
+                itinerarySection: TripSearchSection.transports,
                 keyPrefix: 'transport',
                 items: shown,
                 view: view,

@@ -27,6 +27,7 @@ String tripItinerarySectionName(AppLocalizations l10n, TripSearchSection s) =>
       TripSearchSection.reservations => l10n.itineraryKindReservation,
       TripSearchSection.restaurants => l10n.itineraryKindRestaurant,
       TripSearchSection.savedPlaces => l10n.itineraryKindSavedPlace,
+      TripSearchSection.shopping => l10n.itineraryKindShopping,
       _ => l10n.itineraryKindBucket,
     };
 

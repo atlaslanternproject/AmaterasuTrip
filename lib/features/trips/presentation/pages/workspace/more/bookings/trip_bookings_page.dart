@@ -28,7 +28,6 @@ import 'editor/trip_reservation_editor.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_pickers.dart';
 import 'widgets/trip_reservation_entry.dart';
-import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_element.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'widgets/trip_reservation_ticket.dart';
 
@@ -144,12 +143,7 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
             ),
             Expanded(
               child: TripSectionList<TripReservation>(
-                onItinerary: (item) => addElementToTripItinerary(
-                  context,
-                  tripId: widget.tripId,
-                  section: TripSearchSection.reservations,
-                  refId: item.id,
-                ),
+                itinerarySection: TripSearchSection.reservations,
                 keyPrefix: 'reservation',
                 items: shown,
                 view: view,

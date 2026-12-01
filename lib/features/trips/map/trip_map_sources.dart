@@ -12,6 +12,8 @@ import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_
 import 'package:amaterasutrip/features/trips/restaurants/providers/trip_restaurants_provider.dart';
 import 'package:amaterasutrip/features/trips/saved_places/providers/trip_saved_places_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/data/trip_bucket_reader.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
+import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
@@ -48,6 +50,10 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
         .first;
     final places = ref.read(tripSavedPlacesStoreProvider).watch(tripId).first;
     final bucket = ref.read(tripBucketReaderProvider)(tripId);
+    // Optional: without shopping the Map and the itinerary still work.
+    final shopping = Future(
+      () => ref.read(tripShoppingStoreProvider).watch(tripId).first,
+    ).catchError((Object _) => <TripShoppingItem>[]);
     final out = TripMapPoints();
     for (final x in await stays) {
       if (x.status == TripStayStatus.cancelled) continue;
@@ -289,6 +295,19 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
           refId: b.id,
           title: b.name,
           zone: b.city,
+        ),
+      );
+    }
+    // Shopping goes in the itinerary by its "where": not on the Map.
+    for (final s in await shopping) {
+      final where = (s.where ?? '').trim();
+      if (where.isEmpty) continue;
+      out.catalog.add(
+        TripItineraryRef(
+          section: TripSearchSection.shopping,
+          refId: s.id,
+          title: s.name,
+          place: TripItineraryPlace(name: where),
         ),
       );
     }

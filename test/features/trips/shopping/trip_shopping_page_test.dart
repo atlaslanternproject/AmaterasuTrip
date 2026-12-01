@@ -98,6 +98,23 @@ void main() {
     },
   );
 
+  // 1.107.0: in the itinerary only with "where" (Info has the button too).
+  testWidgets('itinerary button only when it has a place', (tester) async {
+    const kimono = TripShoppingItem(
+      id: 'kimono',
+      tripId: 't1',
+      createdByUid: 'anna',
+      name: 'Kimono',
+      where: 'Gion',
+    );
+    await open(tester, shopping: [tea, kimono]);
+    expect(
+      find.byKey(const Key('shopping-quick-itinerary-kimono')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('shopping-quick-itinerary-tea')), findsNothing);
+  });
+
   testWidgets('phone width without overflow', (tester) async {
     await open(tester, width: 360, shopping: [tea]);
     await tapKey(tester, 'shopping-add');

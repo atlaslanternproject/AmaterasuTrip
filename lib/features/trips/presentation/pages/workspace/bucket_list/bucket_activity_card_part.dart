@@ -138,20 +138,25 @@ extension _BucketActivityCard on _TripBucketListPageState {
                     ],
                     photoPlaceId: item.googlePlaceId,
                   ),
+                  actions: [
+                    TripItineraryAddButton(
+                      tripId: widget.tripId,
+                      section: TripSearchSection.bucketList,
+                      refId: item.id,
+                      labeled: true,
+                    ),
+                  ],
                 ),
                 icon: const Icon(Icons.info_outline_rounded, color: muted),
               ),
               // Same action as the cards of the new sections (1.84.0).
-              IconButton(
-                key: Key('bucket-add-itinerary-${item.id}'),
-                tooltip: AppLocalizations.of(context)!.itineraryAddThis,
-                onPressed: () => addElementToTripItinerary(
-                  context,
-                  tripId: widget.tripId,
-                  section: TripSearchSection.bucketList,
-                  refId: item.id,
-                ),
-                icon: const Icon(Icons.playlist_add_rounded, color: amber),
+              TripItineraryAddButton(
+                tripId: widget.tripId,
+                section: TripSearchSection.bucketList,
+                refId: item.id,
+                buttonKey: Key('bucket-add-itinerary-${item.id}'),
+                color: amber,
+                iconSize: 24,
               ),
               IconButton(
                 tooltip: _l.bucketEditActivity,

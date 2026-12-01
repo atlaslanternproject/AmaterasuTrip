@@ -43,8 +43,9 @@ class TripStayQuickActions extends StatelessWidget {
       latitude: stay.latitude,
       longitude: stay.longitude,
     );
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // A second line only when the icons do not fit (phone, 1.107.0).
+    return Wrap(
+      alignment: WrapAlignment.end,
       children: [
         TripStayQuickButton(
           key: Key('stay-quick-info-${stay.id}'),
@@ -65,6 +66,7 @@ class TripStayQuickActions extends StatelessWidget {
             ),
           ),
         ?expense,
+        tripStayItineraryButton(stay),
         if (tripStayHasContacts(stay))
           TripStayQuickButton(
             key: Key('stay-quick-contact-${stay.id}'),

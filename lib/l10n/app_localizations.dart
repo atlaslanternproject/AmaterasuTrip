@@ -7265,6 +7265,12 @@ abstract class AppLocalizations {
   /// **'Bucket list'**
   String get itineraryKindBucket;
 
+  /// No description provided for @itineraryKindShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get itineraryKindShopping;
+
   /// No description provided for @itinerarySearchHint.
   ///
   /// In en, this message translates to:

@@ -4,6 +4,8 @@
 // link. Sola lettura, nessun dato dell'alloggio cambiato.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -66,6 +68,16 @@ Future<void> showTripStayInfo(BuildContext context, TripStay stay) =>
       context,
       keyPrefix: 'stay',
       entry: tripStayInfoEntry(context, stay),
+      actions: [tripStayItineraryButton(stay).asLabeled()],
+    );
+
+/// "Aggiungi all'itinerario" of a stay (1.107.0).
+TripItineraryAddButton tripStayItineraryButton(TripStay stay) =>
+    TripItineraryAddButton(
+      tripId: stay.tripId,
+      section: TripSearchSection.stays,
+      refId: stay.id,
+      buttonKey: Key('stay-quick-itinerary-${stay.id}'),
     );
 
 extension on String {

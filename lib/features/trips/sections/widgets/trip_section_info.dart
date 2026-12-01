@@ -16,6 +16,7 @@ Future<void> showTripSectionInfo(
   BuildContext context, {
   required String keyPrefix,
   required TripSectionEntry entry,
+  List<Widget> actions = const [],
 }) => showAmaterasuSheet<void>(
   context,
   builder: (_) => Padding(
@@ -89,6 +90,7 @@ Future<void> showTripSectionInfo(
               ],
             ),
           ],
+          for (final a in actions) ...[const SizedBox(height: 12), a],
         ],
       ),
     ),

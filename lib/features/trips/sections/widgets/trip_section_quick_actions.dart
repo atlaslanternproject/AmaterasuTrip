@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_contact_dialog.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
 import 'trip_section_entry.dart';
 import 'trip_section_info.dart';
 import 'trip_section_quick_button.dart';
@@ -21,7 +22,7 @@ class TripSectionQuickActions extends StatelessWidget {
     this.onEdit,
     this.menu,
     this.launch,
-    this.onItinerary,
+    this.itinerary,
   });
 
   final String keyPrefix;
@@ -30,7 +31,9 @@ class TripSectionQuickActions extends StatelessWidget {
   final VoidCallback? onEdit;
   final Widget? menu;
   final AmaterasuLaunch? launch;
-  final VoidCallback? onItinerary;
+
+  /// "Aggiungi all'itinerario" / "Già nell'itinerario" (1.107.0).
+  final TripItineraryAddButton? itinerary;
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +52,12 @@ class TripSectionQuickActions extends StatelessWidget {
           key: Key('$keyPrefix-quick-info-$id'),
           icon: Icons.info_outline_rounded,
           tooltip: l10n.sectionsInfo,
-          onPressed: () =>
-              showTripSectionInfo(context, keyPrefix: keyPrefix, entry: entry),
+          onPressed: () => showTripSectionInfo(
+            context,
+            keyPrefix: keyPrefix,
+            entry: entry,
+            actions: [?itinerary?.asLabeled()],
+          ),
         ),
         if (maps != null)
           TripSectionQuickButton(
@@ -65,13 +72,7 @@ class TripSectionQuickActions extends StatelessWidget {
             ),
           ),
         ?expense,
-        if (onItinerary != null)
-          TripSectionQuickButton(
-            key: Key('$keyPrefix-quick-itinerary-$id'),
-            icon: Icons.playlist_add_rounded,
-            tooltip: l10n.itineraryAddThis,
-            onPressed: onItinerary!,
-          ),
+        ?itinerary,
         if (hasContacts)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-contact-$id'),
