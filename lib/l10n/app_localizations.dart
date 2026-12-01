@@ -8945,6 +8945,12 @@ abstract class AppLocalizations {
   /// **'Open in Google Maps'**
   String get sectionsOpenMap;
 
+  /// No description provided for @sectionsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get sectionsInfo;
+
   /// No description provided for @sectionsContact.
   ///
   /// In en, this message translates to:

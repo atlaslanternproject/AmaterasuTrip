@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
+import 'package:amaterasutrip/features/trips/map/trip_map_info.dart';
+import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_sources.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
@@ -141,6 +143,21 @@ class _State extends ConsumerState<TripItineraryScreen> {
       units: ref.watch(amaterasuAppearanceProvider).units,
       // Quick reorder with the arrows, only without filters.
       onReorder: f.count > 0 ? null : (l) => _run(() => repo.reorder(l)),
+      // Same Info window as the Map (with "Portami alla selezione").
+      onInfo: (i) => showTripMapInfo(
+        context,
+        tripId: widget.tripId,
+        point: TripMapPoint(
+          id: i.id,
+          title: i.title,
+          place: i.place ?? TripItineraryPlace(name: i.title),
+          section: i.section,
+          refId: i.refId,
+          day: i.day,
+          time: i.time,
+          status: i.status,
+        ),
+      ),
       canDelete: (i) => i.createdByUid == _uid || trip?.ownerUid == _uid,
       onEdit: (i) => _run(() async {
         final changed = await editTripItineraryItem(

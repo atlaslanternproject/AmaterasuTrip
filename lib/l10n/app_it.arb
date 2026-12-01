@@ -1586,6 +1586,7 @@
   "sectionsDeleted": "Eliminato.",
   "sectionsDeleteError": "Eliminazione non riuscita: può eliminare solo chi l'ha creato o il proprietario del viaggio.",
   "sectionsOpenMap": "Apri in Google Maps",
+  "sectionsInfo": "Info",
   "sectionsContact": "Contatta",
   "sectionsContactTitle": "Contatta {name}",
   "sectionsExpense": "Spesa",

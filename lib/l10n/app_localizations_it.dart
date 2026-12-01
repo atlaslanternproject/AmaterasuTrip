@@ -4728,6 +4728,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsOpenMap => 'Apri in Google Maps';
 
   @override
+  String get sectionsInfo => 'Info';
+
+  @override
   String get sectionsContact => 'Contatta';
 
   @override

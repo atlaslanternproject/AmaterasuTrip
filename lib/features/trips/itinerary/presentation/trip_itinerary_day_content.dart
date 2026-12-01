@@ -24,6 +24,7 @@ class TripItineraryActions {
     required this.canDelete,
     this.launch,
     this.onReorder,
+    this.onInfo,
   });
 
   final ValueChanged<TripItineraryItem> onEdit;
@@ -39,6 +40,9 @@ class TripItineraryActions {
   /// The items without time of a day in their new order (null: filters
   /// are on, no quick reorder).
   final ValueChanged<List<TripItineraryItem>>? onReorder;
+
+  /// "Info": the important data without opening the editor.
+  final ValueChanged<TripItineraryItem>? onInfo;
 }
 
 /// Items of a day in the one true order, without free days, numbered from 1
@@ -91,6 +95,7 @@ class TripItineraryDayContent extends StatelessWidget {
       item: i,
       number: number,
       onEdit: () => actions.onEdit(i),
+      onInfo: actions.onInfo == null ? null : () => actions.onInfo!(i),
       onDelete: actions.canDelete(i) ? () => actions.onDelete(i) : null,
       onUp: move(i, -1),
       onDown: move(i, 1),
