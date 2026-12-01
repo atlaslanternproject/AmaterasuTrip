@@ -111,6 +111,7 @@ class _TripNoteEditorState extends State<TripNoteEditor>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'note',
       title: widget.initial == null
           ? l10n.noteEditorNewTitle
@@ -168,6 +169,7 @@ class _TripNoteEditorState extends State<TripNoteEditor>
         ),
         TripSectionBlock(
           title: l10n.noteBlockLink,
+          detail: true,
           icon: Icons.link_rounded,
           children: [
             TripNoteLinkField(
@@ -179,6 +181,7 @@ class _TripNoteEditorState extends State<TripNoteEditor>
         ),
         TripSectionBlock(
           title: l10n.noteBlockChecklist,
+          detail: true,
           icon: Icons.checklist_rounded,
           children: [
             TripNoteChecklistEditor(

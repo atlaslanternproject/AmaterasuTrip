@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
+import 'trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 /// Opens [editor] in a dialog; true when it was saved (it pops with true).
@@ -36,7 +38,12 @@ class TripSectionEditorFrame extends StatelessWidget {
     required this.messages,
     required this.saving,
     required this.onSave,
+    this.isNew = false,
   });
+
+  /// A new item: essential blocks open, the others under "Aggiungi
+  /// dettagli" (one closed fold); when editing, every block as before.
+  final bool isNew;
 
   final String keyPrefix;
   final String title;
@@ -44,6 +51,27 @@ class TripSectionEditorFrame extends StatelessWidget {
   final List<String> messages;
   final bool saving;
   final VoidCallback onSave;
+
+  static bool _isDetail(Widget w) =>
+      w is TripSectionDetailBlock || (w is TripSectionBlock && w.detail);
+
+  List<Widget> _blocks(BuildContext context) {
+    final details = children.where(_isDetail).toList();
+    if (!isNew || details.isEmpty) return children;
+    return [
+      for (final c in children)
+        if (!_isDetail(c)) c,
+      AmaterasuFoldSection(
+        key: Key('$keyPrefix-details'),
+        title: AppLocalizations.of(context)!.sectionsAddDetails,
+        icon: Icons.add_circle_outline_rounded,
+        initiallyOpen: false,
+        // A problem in a detail: open so that it can be seen.
+        forceOpen: messages.isNotEmpty,
+        children: details,
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +94,7 @@ class TripSectionEditorFrame extends StatelessWidget {
         Flexible(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(children: children),
+            child: Column(children: _blocks(context)),
           ),
         ),
         for (final message in messages)

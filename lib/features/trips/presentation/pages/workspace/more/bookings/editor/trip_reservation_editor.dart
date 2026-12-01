@@ -92,6 +92,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'reservation',
       title: d.isNew
           ? l10n.reservationEditorNewTitle
@@ -132,6 +133,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         ),
         TripSectionBlock(
           title: l10n.reservationBlockBooking,
+          detail: true,
           icon: Icons.receipt_outlined,
           children: [
             _text('code', d.bookingCode, l10n.sectionsBookingCode, 100),
@@ -151,6 +153,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripReservationTicketsBlock(draft: d, onChanged: _changed),
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
+          detail: true,
           icon: Icons.payments_outlined,
           children: [
             TripSectionCostField(
@@ -162,6 +165,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
+          detail: true,
           icon: Icons.notes_outlined,
           children: [
             _text('notes', d.notes, l10n.sectionsNotes, 10000, lines: 2),

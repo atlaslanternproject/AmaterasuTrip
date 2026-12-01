@@ -88,6 +88,7 @@ class _TripChecklistEditorState extends State<TripChecklistEditor>
     final l10n = AppLocalizations.of(context)!;
     final templates = TripChecklistTemplates.all(l10n);
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'checklist',
       title: widget.initial == null
           ? l10n.checklistAdd

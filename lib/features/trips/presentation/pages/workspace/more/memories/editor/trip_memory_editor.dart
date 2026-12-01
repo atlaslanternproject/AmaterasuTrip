@@ -116,6 +116,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
     final l10n = AppLocalizations.of(context)!;
     final album = _kind == TripMemoryKind.album;
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'memory',
       title: _i == null
           ? l10n.memoryEditorNewTitle

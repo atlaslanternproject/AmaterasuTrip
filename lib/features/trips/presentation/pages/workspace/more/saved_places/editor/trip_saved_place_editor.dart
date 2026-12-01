@@ -96,6 +96,7 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'saved-place',
       title: d.isNew
           ? l10n.savedPlaceEditorNewTitle

@@ -8957,6 +8957,12 @@ abstract class AppLocalizations {
   /// **'Info'**
   String get sectionsInfo;
 
+  /// No description provided for @sectionsAddDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get sectionsAddDetails;
+
   /// No description provided for @sectionsContact.
   ///
   /// In en, this message translates to:

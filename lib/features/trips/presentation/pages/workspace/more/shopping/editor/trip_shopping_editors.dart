@@ -74,6 +74,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
     final d = _d;
     void changed() => setState(() {});
     return TripSectionEditorFrame(
+      isNew: widget.initial == null,
       keyPrefix: 'shopping',
       title: d.isNew
           ? l10n.shoppingEditorNewTitle
@@ -144,6 +145,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
+          detail: true,
           icon: Icons.payments_outlined,
           children: [
             TripSectionCostField(

@@ -1686,6 +1686,7 @@
   "sectionsDeleteError": "Could not delete: only its creator or the trip owner can delete it.",
   "sectionsOpenMap": "Open in Google Maps",
   "sectionsInfo": "Info",
+  "sectionsAddDetails": "Add details",
   "sectionsContact": "Contact",
   "sectionsContactTitle": "Contact {name}",
   "@sectionsContactTitle": {"placeholders":{"name":{"type":"String"}}},

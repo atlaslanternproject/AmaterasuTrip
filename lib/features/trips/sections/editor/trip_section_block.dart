@@ -1,6 +1,7 @@
 // Blocco di un editor delle sezioni: sezione a tendina condivisa
 // (AmaterasuFoldSection) con icona, titolo, riepilogo da chiusa e freccia.
-// Si apre da solo quando contiene un errore ([forceOpen]).
+// Si apre da solo quando contiene un errore ([forceOpen]). Con [detail]
+// (o dentro TripSectionDetail) nel "Nuovo" sta sotto "Aggiungi dettagli".
 
 import 'package:flutter/material.dart';
 
@@ -15,6 +16,7 @@ class TripSectionBlock extends StatelessWidget {
     this.summary,
     this.initiallyOpen = true,
     this.forceOpen = false,
+    this.detail = false,
   });
 
   final String title;
@@ -23,6 +25,9 @@ class TripSectionBlock extends StatelessWidget {
   final String? summary;
   final bool initiallyOpen;
   final bool forceOpen;
+
+  /// Not essential: in a new item it goes under "Aggiungi dettagli".
+  final bool detail;
 
   @override
   Widget build(BuildContext context) => AmaterasuFoldSection(
@@ -33,4 +38,18 @@ class TripSectionBlock extends StatelessWidget {
     forceOpen: forceOpen,
     children: children,
   );
+}
+
+/// A block widget that is always a detail (e.g. tickets, food, extras).
+abstract interface class TripSectionDetailBlock {}
+
+/// Marks a block built by another widget as a detail (see [detail]).
+class TripSectionDetail extends StatelessWidget
+    implements TripSectionDetailBlock {
+  const TripSectionDetail({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
 }

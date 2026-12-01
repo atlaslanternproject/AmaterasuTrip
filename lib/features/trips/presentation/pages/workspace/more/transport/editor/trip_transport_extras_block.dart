@@ -85,7 +85,8 @@ class TripTransportExtrasDraft {
   }
 }
 
-class TripTransportExtrasBlock extends StatelessWidget {
+class TripTransportExtrasBlock extends StatelessWidget
+    implements TripSectionDetailBlock {
   const TripTransportExtrasBlock({
     super.key,
     required this.draft,
@@ -118,6 +119,7 @@ class TripTransportExtrasBlock extends StatelessWidget {
     final flight = type == TripTransportType.flight;
     return TripSectionBlock(
       title: l10n.transportBlockExtras,
+      detail: true,
       icon: Icons.event_seat_outlined,
       initiallyOpen: false,
       children: [
