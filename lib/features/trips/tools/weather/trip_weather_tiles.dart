@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_horizontal_strip.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_weather_data.dart';
@@ -156,11 +157,13 @@ class TripWeatherHoursBlock extends StatelessWidget {
         ),
         Text(l10n.weatherWindUv(_n(day.wind), _n(day.uv)), style: small),
         const SizedBox(height: 8),
-        SizedBox(
-          height: MediaQuery.textScalerOf(context).scale(96),
-          child: ListView(
-            key: const Key('weather-hours'),
-            scrollDirection: Axis.horizontal,
+        KeyedSubtree(
+          key: const Key('weather-hours'),
+          child: AmaterasuHorizontalStrip(
+            keyPrefix: 'weather-hours',
+            height: MediaQuery.textScalerOf(context).scale(96),
+            previousLabel: AppLocalizations.of(context)!.stripPrevious,
+            nextLabel: AppLocalizations.of(context)!.stripNext,
             children: [
               for (final h in hours)
                 Container(

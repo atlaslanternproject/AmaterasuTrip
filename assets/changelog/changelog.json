@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.91.0",
+      "date": "2026-12-01",
+      "it": ["Itinerario, «Giorno per giorno»: la striscia dei giorni ora ha le frecce ai lati (spostano di qualche giorno e si spengono agli estremi) e si scorre anche tenendo premuto e trascinando con il mouse o con la rotella, oltre che con il dito; il giorno scelto resta sempre in vista. Stessa striscia per le ore del Meteo."],
+      "en": ["Itinerary, «Day by day»: the strip of days now has arrows on both sides (they move a few days and turn off at the ends) and also scrolls by dragging with the mouse or with the wheel, besides the finger; the chosen day always stays in view. Same strip for the hours of the Weather."]
+    },
+    {
       "version": "1.90.0",
       "date": "2026-12-01",
       "it": ["Itinerario: in «Previsto / fatto» puoi collegare anche un elemento del viaggio a «Fatto invece» (per esempio il ristorante dove sei andato davvero); la voce mostra il suo nome aggiornato.","«Condividi il giorno» usa gli stessi numeri e titoli dell'elenco (per esempio «2. 10:00 Arrivo a Narita») e aggiunge il «fatto invece»."],

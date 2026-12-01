@@ -1689,6 +1689,8 @@
   "sectionsOpenMap": "Open in Google Maps",
   "sectionsInfo": "Info",
   "sectionsAddDetails": "Add details",
+  "stripPrevious": "Back",
+  "stripNext": "Forward",
   "sectionsContact": "Contact",
   "sectionsContactTitle": "Contact {name}",
   "@sectionsContactTitle": {"placeholders":{"name":{"type":"String"}}},

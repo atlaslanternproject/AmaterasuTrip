@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_horizontal_strip.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
@@ -62,45 +63,47 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
         : TripItineraryLogic.ofDay(widget.shown, _day);
     return Column(
       children: [
-        SizedBox(
+        // Shared strip: arrows, mouse drag and wheel, chosen day in view.
+        AmaterasuHorizontalStrip(
+          keyPrefix: 'itinerary-day',
           height: 48,
-          child: ListView(
-            key: const Key('itinerary-day-strip'),
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              for (final (n, d) in widget.days.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    key: Key('itinerary-strip-${n + 1}'),
-                    label: Text(AmaterasuDates.day(context, d)),
-                    selected: !showOutside && d == _day,
-                    selectedColor: AmaterasuColors.accentBudget.withValues(
-                      alpha: 0.25,
-                    ),
-                    onSelected: (_) => setState(() {
-                      _day = d;
-                      _outside = false;
-                      _reordering = false;
-                    }),
-                  ),
-                ),
-              if (outside.isNotEmpty)
-                ChoiceChip(
-                  key: const Key('itinerary-strip-outside'),
-                  label: Text(l10n.itineraryOutsideDates),
-                  selected: showOutside,
+          selected: showOutside
+              ? widget.days.length
+              : widget.days.indexOf(_day),
+          previousLabel: l10n.stripPrevious,
+          nextLabel: l10n.stripNext,
+          children: [
+            for (final (n, d) in widget.days.indexed)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  key: Key('itinerary-strip-${n + 1}'),
+                  label: Text(AmaterasuDates.day(context, d)),
+                  selected: !showOutside && d == _day,
                   selectedColor: AmaterasuColors.accentBudget.withValues(
                     alpha: 0.25,
                   ),
                   onSelected: (_) => setState(() {
-                    _outside = true;
+                    _day = d;
+                    _outside = false;
                     _reordering = false;
                   }),
                 ),
-            ],
-          ),
+              ),
+            if (outside.isNotEmpty)
+              ChoiceChip(
+                key: const Key('itinerary-strip-outside'),
+                label: Text(l10n.itineraryOutsideDates),
+                selected: showOutside,
+                selectedColor: AmaterasuColors.accentBudget.withValues(
+                  alpha: 0.25,
+                ),
+                onSelected: (_) => setState(() {
+                  _outside = true;
+                  _reordering = false;
+                }),
+              ),
+          ],
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
