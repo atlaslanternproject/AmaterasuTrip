@@ -3286,6 +3286,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsSpent => 'Shared expenses';
 
   @override
+  String get statsPlannedTitle => 'Planned and spent';
+
+  @override
+  String get statsPlannedStays => 'Stays';
+
+  @override
+  String get statsPlannedTransports => 'Transports';
+
+  @override
+  String get statsPlannedBookings => 'Bookings';
+
+  @override
+  String get statsPlannedRestaurants => 'Restaurants';
+
+  @override
+  String statsPlannedLine(String planned, String spent, String diff) {
+    return 'Planned $planned · Spent $spent · Difference $diff';
+  }
+
+  @override
+  String get statsPlannedPartial => 'Partial: some amounts have no exchange rate.';
+
+  @override
+  String get statsPlannedNote => 'Planned: expected cost of the items. Spent: total of the linked expenses. Cancelled items excluded.';
+
+  @override
+  String get budgetTrendByDay => 'By day';
+
+  @override
+  String get budgetTrendByMonth => 'By month';
+
+  @override
   String get statsByCategory => 'Expenses by category';
 
   @override

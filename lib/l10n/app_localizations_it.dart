@@ -3286,6 +3286,38 @@ class AppLocalizationsIt extends AppLocalizations {
   String get statsSpent => 'Spese condivise';
 
   @override
+  String get statsPlannedTitle => 'Previsto e speso';
+
+  @override
+  String get statsPlannedStays => 'Alloggi';
+
+  @override
+  String get statsPlannedTransports => 'Trasporti';
+
+  @override
+  String get statsPlannedBookings => 'Prenotazioni';
+
+  @override
+  String get statsPlannedRestaurants => 'Ristoranti';
+
+  @override
+  String statsPlannedLine(String planned, String spent, String diff) {
+    return 'Previsto $planned · Speso $spent · Differenza $diff';
+  }
+
+  @override
+  String get statsPlannedPartial => 'Parziale: alcuni importi non hanno un tasso di cambio.';
+
+  @override
+  String get statsPlannedNote => 'Previsto: costo previsto degli elementi. Speso: totale delle spese collegate. Elementi annullati esclusi.';
+
+  @override
+  String get budgetTrendByDay => 'Per giorno';
+
+  @override
+  String get budgetTrendByMonth => 'Per mese';
+
+  @override
   String get statsByCategory => 'Spese per categoria';
 
   @override

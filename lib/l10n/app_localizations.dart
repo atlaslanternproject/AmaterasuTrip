@@ -6341,6 +6341,66 @@ abstract class AppLocalizations {
   /// **'Shared expenses'**
   String get statsSpent;
 
+  /// No description provided for @statsPlannedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned and spent'**
+  String get statsPlannedTitle;
+
+  /// No description provided for @statsPlannedStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays'**
+  String get statsPlannedStays;
+
+  /// No description provided for @statsPlannedTransports.
+  ///
+  /// In en, this message translates to:
+  /// **'Transports'**
+  String get statsPlannedTransports;
+
+  /// No description provided for @statsPlannedBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get statsPlannedBookings;
+
+  /// No description provided for @statsPlannedRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get statsPlannedRestaurants;
+
+  /// No description provided for @statsPlannedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned {planned} · Spent {spent} · Difference {diff}'**
+  String statsPlannedLine(String planned, String spent, String diff);
+
+  /// No description provided for @statsPlannedPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial: some amounts have no exchange rate.'**
+  String get statsPlannedPartial;
+
+  /// No description provided for @statsPlannedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned: expected cost of the items. Spent: total of the linked expenses. Cancelled items excluded.'**
+  String get statsPlannedNote;
+
+  /// No description provided for @budgetTrendByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'By day'**
+  String get budgetTrendByDay;
+
+  /// No description provided for @budgetTrendByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get budgetTrendByMonth;
+
   /// No description provided for @statsByCategory.
   ///
   /// In en, this message translates to:

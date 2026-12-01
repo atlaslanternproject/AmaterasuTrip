@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.108.0",
+      "date": "2026-12-01",
+      "it": ["Statistiche: nuovo riquadro \"Previsto e speso\" per alloggi, trasporti, prenotazioni e ristoranti: costo previsto, spese collegate e differenza nella valuta del budget.","Spese, andamento nel tempo: per i viaggi lunghi puoi passare da \"Per mese\" a \"Per giorno\"."],
+      "en": ["Statistics: new \"Planned and spent\" box for stays, transports, bookings and restaurants: expected cost, linked expenses and difference in the budget currency.","Expenses, trend over time: for long trips you can switch from \"By month\" to \"By day\"."]
+    },
+    {
       "version": "1.107.0",
       "date": "2026-12-01",
       "it": ["\"Aggiungi all'itinerario\" su tutte le card dove ha senso: alloggi, trasporti, prenotazioni, ristoranti, luoghi salvati, bucket list e shopping (quando ha \"dove\"), anche nella finestra \"Info\".","Se l'elemento è già nell'itinerario il pulsante diventa \"Già nell'itinerario\" e un tocco apre l'Itinerario.","Shopping nel \"+\" dell'Itinerario, con \"Cerca\" e \"Nuovo\"."],

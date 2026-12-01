@@ -10,7 +10,10 @@ import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_totals.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_filters.dart';
+import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
+import 'package:amaterasutrip/features/trips/reservations/providers/trip_reservations_provider.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant.dart';
+import 'trip_stats_planned.dart';
 import 'package:amaterasutrip/features/trips/restaurants/providers/trip_restaurants_provider.dart';
 import 'package:amaterasutrip/features/trips/saved_places/models/trip_saved_place.dart';
 import 'package:amaterasutrip/features/trips/saved_places/providers/trip_saved_places_provider.dart';
@@ -27,6 +30,8 @@ class TripStatsExpenses {
     required this.totals,
     required this.customCategories,
     required this.names,
+    this.spentById = const {},
+    this.unconvertedIds = const {},
   });
 
   final String currency;
@@ -35,6 +40,12 @@ class TripStatsExpenses {
 
   /// Username of each traveler (the budget's shared name list).
   final Map<String, String> names;
+
+  /// Total of each expense in [currency] (Previsto e speso).
+  final Map<String, int> spentById;
+
+  /// Expenses whose total has no rate to [currency].
+  final Set<String> unconvertedIds;
 }
 
 class TripStatsData {
@@ -43,13 +54,19 @@ class TripStatsData {
     this.transports = const [],
     this.restaurants = const [],
     this.places = const [],
+    this.reservations = const [],
     this.expenses,
+    this.estimateRates = const {},
   });
 
   final List<TripStay> stays;
   final List<TripTransport> transports;
   final List<TripRestaurant> restaurants;
   final List<TripSavedPlace> places;
+  final List<TripReservation> reservations;
+
+  /// Rate of each estimate currency to the budget one (latest).
+  final Map<String, BudgetFxQuote?> estimateRates;
 
   /// Null when the budget cannot be read now (the rest still shows).
   final TripStatsExpenses? expenses;
@@ -78,7 +95,26 @@ final tripStatsExpensesLoaderProvider = Provider<TripStatsExpensesLoader>(
         currency,
         BudgetFxService(),
       );
+      final spentById = <String, int>{};
+      final unconverted = <String>{};
+      for (final doc in docs) {
+        final total = doc.data()['snapshot'] is Map
+            ? (doc.data()['snapshot'] as Map)['total']
+            : null;
+        final minor = total is Map ? total['minorUnits'] : null;
+        final from = total is Map ? total['currency']?.toString() : null;
+        if (minor is! int || from == null) continue;
+        final v = BudgetFxService.convertMinor(
+          minor,
+          from,
+          currency,
+          quotes[doc.id],
+        );
+        v == null ? unconverted.add(doc.id) : spentById[doc.id] = v;
+      }
       return TripStatsExpenses(
+        spentById: spentById,
+        unconvertedIds: unconverted,
         currency: currency,
         totals: BudgetCategoryTotals.compute(
           docs,
@@ -109,13 +145,21 @@ final tripStatsLoaderProvider = Provider<TripStatsLoader>(
         .watch(tripId)
         .first;
     final places = ref.read(tripSavedPlacesStoreProvider).watch(tripId).first;
+    // Optional (Previsto e speso): the rest shows without it.
+    final reservations = Future(
+      () => ref.read(tripReservationsStoreProvider).watch(tripId).first,
+    ).catchError((Object _) => <TripReservation>[]);
     final expenses = await ref.read(tripStatsExpensesLoaderProvider)(tripId);
-    return TripStatsData(
+    final base = TripStatsData(
       stays: await stays,
       transports: await transports,
       restaurants: await restaurants,
       places: await places,
+      reservations: await reservations,
       expenses: expenses,
+    );
+    return base.withEstimateRates(
+      await tripStatsEstimateRates(base, BudgetFxService()),
     );
   },
 );

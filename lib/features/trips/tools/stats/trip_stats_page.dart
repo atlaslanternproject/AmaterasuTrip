@@ -17,6 +17,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_stats.dart';
 import 'trip_stats_data.dart';
 import 'trip_stats_expenses.dart';
+import 'trip_stats_planned_block.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
 const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
@@ -78,6 +79,7 @@ class TripStatsPage extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         TripStatsExpenseBlocks(expenses: e),
+        TripStatsPlannedBlock(data: data),
         TripSectionBlock(
           title: l10n.statsPlaces,
           icon: Icons.public_outlined,
