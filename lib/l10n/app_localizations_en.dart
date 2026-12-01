@@ -4830,6 +4830,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripHomePackingTitle => 'Packing';
 
   @override
+  String get tripHomeTodayTitle => 'Today';
+
+  @override
+  String get tripHomeTodayEmpty => 'Nothing planned for today.';
+
+  @override
+  String tripHomeTodayCheckIn(String name) {
+    return 'Check-in: $name';
+  }
+
+  @override
+  String tripHomeTodayCheckOut(String name) {
+    return 'Check-out: $name';
+  }
+
+  @override
+  String tripHomeNext(String time, String name) {
+    return 'Next at $time: $name';
+  }
+
+  @override
+  String get tripHomePlaceTitle => 'On site';
+
+  @override
+  String tripHomeLocalTime(String time, String zone) {
+    return 'Local time $time ($zone)';
+  }
+
+  @override
+  String get tripHomeQuickTitle => 'Quick actions';
+
+  @override
+  String get tripHomeAddExpense => 'Add expense';
+
+  @override
+  String get tripHomeAddNote => 'Add note';
+
+  @override
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
 
   @override

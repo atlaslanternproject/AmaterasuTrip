@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.98.0",
+      "date": "2026-12-01",
+      "it": ["Home del viaggio, durante il viaggio: \"Oggi\" con gli impegni del giorno in ordine di orario (alloggi, trasporti, prenotazioni, ristoranti, voci libere dell'Itinerario) e il prossimo evento evidenziato.","\"Sul posto\": ora locale della destinazione e numeri di emergenza del paese.","Azioni rapide: Aggiungi spesa e Aggiungi nota direttamente dalla home."],
+      "en": ["Trip home, during the trip: \"Today\" with the day's plans in time order (stays, transports, bookings, restaurants, free Itinerary items) and the next event highlighted.","\"On site\": local time at the destination and the country's emergency numbers.","Quick actions: Add expense and Add note right from the home."]
+    },
+    {
       "version": "1.97.0",
       "date": "2026-12-01",
       "it": ["Home del viaggio, prima della partenza: riquadro \"Sei pronto?\" (alloggio per ogni notte, andata, ritorno, valigia, budget personale); un tocco apre la sezione.","Prossime scadenze: da prenotare entro, cancellazione gratuita, apertura del check-in online.","Avanzamento della Valigia con la stessa barra delle checklist."],

@@ -1,0 +1,111 @@
+// Riquadro "Oggi" della fase "Durante" (1.98.0): gli impegni di oggi in
+// ordine di orario, con il prossimo evento evidenziato; un tocco apre la
+// sezione (le voci libere aprono l'Itinerario).
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_home_during_data.dart';
+import 'trip_home_tile.dart';
+
+class TripHomeTodayTile extends StatelessWidget {
+  const TripHomeTodayTile({
+    super.key,
+    required this.tripId,
+    required this.data,
+    required this.now,
+  });
+
+  final String tripId;
+  final TripHomeDuring data;
+  final DateTime now;
+
+  static IconData _icon(TripHomeTodayKind kind) => switch (kind) {
+    TripHomeTodayKind.checkIn => Icons.login_rounded,
+    TripHomeTodayKind.checkOut => Icons.logout_rounded,
+    TripHomeTodayKind.transport => Icons.directions_transit_outlined,
+    TripHomeTodayKind.reservation => Icons.confirmation_number_outlined,
+    TripHomeTodayKind.restaurant => Icons.restaurant_outlined,
+    TripHomeTodayKind.itinerary => Icons.route_outlined,
+  };
+
+  String _label(AppLocalizations l10n, TripHomeTodayEntry e) =>
+      switch (e.kind) {
+        TripHomeTodayKind.checkIn => l10n.tripHomeTodayCheckIn(e.name),
+        TripHomeTodayKind.checkOut => l10n.tripHomeTodayCheckOut(e.name),
+        _ => e.name,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final today = data.today(now);
+    final next = TripHomeDuring.next(today, now);
+    void open(String page) => context.go(
+      page.isEmpty ? '/trips/$tripId/itinerary' : '/trips/$tripId/more/$page',
+    );
+    return TripHomeTile(
+      key: const Key('trip-home-today'),
+      icon: Icons.today_outlined,
+      title: l10n.tripHomeTodayTitle,
+      children: [
+        if (today.isEmpty)
+          Text(
+            l10n.tripHomeTodayEmpty,
+            style: const TextStyle(color: AmaterasuColors.textSecondary),
+          ),
+        if (next != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              l10n.tripHomeNext(next.time!, _label(l10n, next)),
+              key: const Key('trip-home-next'),
+              style: const TextStyle(
+                color: AmaterasuColors.accentGold,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        for (final e in today)
+          InkWell(
+            onTap: () => open(e.page),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 52,
+                    child: Text(
+                      e.time ?? '–',
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    _icon(e.kind),
+                    size: 18,
+                    color: AmaterasuColors.accentBudget,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _label(l10n, e),
+                      style: TextStyle(
+                        color: AmaterasuColors.textPrimary,
+                        fontWeight: identical(e, next)
+                            ? FontWeight.w700
+                            : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
