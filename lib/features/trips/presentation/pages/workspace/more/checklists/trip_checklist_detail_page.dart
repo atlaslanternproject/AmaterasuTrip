@@ -60,8 +60,9 @@ class _TripChecklistDetailPageState
     final list = lists.asData?.value
         .where((l) => l.id == widget.listId)
         .firstOrNull;
-    String? nameOf(String? uid) =>
-        uid == null ? null : (names[uid] ?? l10n.sectionsFormerMember);
+    // Decision of 01/12/2026: no assignee in the interface (list, print
+    // and CSV); the saved data is kept as it is.
+    String? nameOf(String? uid) => null;
 
     return Scaffold(
       backgroundColor: AmaterasuColors.surfaceDeep,

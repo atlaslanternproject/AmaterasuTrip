@@ -52,7 +52,8 @@ class _EntrySheetState extends State<_EntrySheet> {
     text: widget.entry.quantity?.toString() ?? '',
   );
   late String _category = widget.entry.category;
-  late String? _assignee = widget.entry.assigneeUid;
+  // Not shown (decision 01/12/2026): kept as saved.
+  late final String? _assignee = widget.entry.assigneeUid;
   late final _links = AmaterasuLinksDraft(
     widget.entry.usefulLinks,
     max: TripChecklistCodec.entryLinksMax,
@@ -132,18 +133,6 @@ class _EntrySheetState extends State<_EntrySheet> {
             labelOf: (c) => c,
             selected: _category,
             onChanged: (c) => setState(() => _category = c ?? _category),
-          ),
-          const SizedBox(height: 12),
-          Text(l10n.checklistAssignee),
-          const SizedBox(height: 6),
-          TripSectionChoices<String>(
-            keyPrefix: 'checklist-entry-assignee',
-            values: widget.memberNames.keys.toList(),
-            codeOf: (uid) => uid,
-            labelOf: (uid) => widget.memberNames[uid] ?? uid,
-            selected: _assignee,
-            allowNone: true,
-            onChanged: (uid) => setState(() => _assignee = uid),
           ),
           const SizedBox(height: 12),
           Text(l10n.commonUsefulLinks),

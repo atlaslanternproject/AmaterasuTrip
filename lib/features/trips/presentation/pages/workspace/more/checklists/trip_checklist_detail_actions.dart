@@ -115,18 +115,6 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
               onTap: () => update((code, f.$2)),
             ),
         ]),
-        AmaterasuFilterGroup(l10n.checklistAssignee, [
-          for (final (code, label) in [
-            ('all', l10n.sectionsAll),
-            for (final e in names.entries) (e.key, e.value),
-          ])
-            AmaterasuFilterOption(
-              key: 'checklist-entries-person-$code',
-              label: label,
-              selected: f.$2 == code,
-              onTap: () => update((f.$1, code)),
-            ),
-        ]),
       ],
     );
   }
