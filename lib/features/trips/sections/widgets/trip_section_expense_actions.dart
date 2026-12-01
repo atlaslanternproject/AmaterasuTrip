@@ -3,7 +3,6 @@
 // data, costo previsto) e poi la collega; "Collega spesa esistente" sceglie
 // tra le spese condivise.
 
-import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +12,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_d
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_actions.dart'
     show tripStayExpenseAmount;
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'trip_section_personal_expense.dart';
 
 /// What the expense of an item starts from, and how to link it.
 class TripSectionExpenseTarget {
@@ -136,49 +135,19 @@ Future<void> linkExistingTripSectionExpense(
   BudgetApi api,
   TripSectionExpenseTarget target,
 ) async {
-  final l10n = AppLocalizations.of(context)!;
-  final chosen = await showDialog<String>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      title: Text(
-        l10n.sectionsExpensePickTitle,
-        style: const TextStyle(color: AmaterasuColors.textPrimary),
-      ),
-      content: SizedBox(
-        width: 440,
-        child: StreamBuilder(
-          stream: api.sharedExpenses(),
-          builder: (context, snapshot) {
-            if (snapshot.hasError) return Text(l10n.sectionsExpenseLoadError);
-            if (!snapshot.hasData) return const AmaterasuLoader();
-            final docs = snapshot.data!.docs
-                .where((doc) => doc.data()['lifecycle'] != 'cancelled')
-                .toList();
-            if (docs.isEmpty) return Text(l10n.sectionsExpensePickEmpty);
-            return ListView(
-              shrinkWrap: true,
-              children: [
-                for (final doc in docs)
-                  ListTile(
-                    key: Key('${target.keyPrefix}-pick-${doc.id}'),
-                    title: Text(doc.data()['title']?.toString() ?? ''),
-                    subtitle: Text(tripSectionExpenseAmount(doc.data())),
-                    onTap: () => Navigator.pop(dialogContext, doc.id),
-                  ),
-              ],
-            );
-          },
-        ),
-      ),
-      actions: [
-        AmaterasuButton.tertiary(
-          onPressed: () => Navigator.pop(dialogContext),
-          label: l10n.sectionsCancel,
-        ),
-      ],
-    ),
+  final chosen = await pickTripSectionExpense(
+    context,
+    api,
+    keyPrefix: target.keyPrefix,
   );
   if (chosen == null || !context.mounted) return;
-  await _link(context, target, chosen, justCreated: false);
+  final (id, personal) = chosen;
+  if (personal) {
+    await linkTripSectionPersonalExpense(context, api, id, (
+      target.section,
+      target.id,
+    ));
+    return;
+  }
+  await _link(context, target, id, justCreated: false);
 }

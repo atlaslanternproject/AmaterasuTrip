@@ -3,9 +3,9 @@
 // valuta del costo previsto se c'è) e poi la
 // collega; "Collega spesa esistente" sceglie tra le spese condivise.
 
-import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_personal_expense.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
@@ -106,51 +106,14 @@ Future<void> linkExistingExpenseToStay(
   TripStaysRepository repository,
   TripStay stay,
 ) async {
-  final l10n = AppLocalizations.of(context)!;
-  final chosen = await showDialog<String>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      title: Text(
-        l10n.staysExpensePickTitle,
-        style: const TextStyle(color: AmaterasuColors.textPrimary),
-      ),
-      content: SizedBox(
-        width: 440,
-        child: StreamBuilder(
-          stream: api.sharedExpenses(),
-          builder: (context, snapshot) {
-            if (snapshot.hasError) return Text(l10n.staysExpenseLoadError);
-            if (!snapshot.hasData) return const AmaterasuLoader();
-            final docs = snapshot.data!.docs
-                .where((doc) => doc.data()['lifecycle'] != 'cancelled')
-                .toList();
-            if (docs.isEmpty) return Text(l10n.staysExpensePickEmpty);
-            return ListView(
-              shrinkWrap: true,
-              children: [
-                for (final doc in docs)
-                  ListTile(
-                    key: Key('stay-pick-${doc.id}'),
-                    title: Text(doc.data()['title']?.toString() ?? ''),
-                    subtitle: Text(_amount(doc.data())),
-                    onTap: () => Navigator.pop(dialogContext, doc.id),
-                  ),
-              ],
-            );
-          },
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: Text(l10n.staysCancel),
-        ),
-      ],
-    ),
-  );
+  final chosen = await pickTripSectionExpense(context, api, keyPrefix: 'stay');
   if (chosen == null || !context.mounted) return;
-  await _link(context, repository, stay, chosen, justCreated: false);
+  final (id, personal) = chosen;
+  if (personal) {
+    await linkTripSectionPersonalExpense(context, api, id, ('stays', stay.id));
+    return;
+  }
+  await _link(context, repository, stay, id, justCreated: false);
 }
 
 /// Total of an expense document, formatted in its currency.

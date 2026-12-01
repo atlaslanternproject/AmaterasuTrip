@@ -4088,8 +4088,26 @@ abstract class AppLocalizations {
   /// No description provided for @sectionsExpensePersonalCreated.
   ///
   /// In en, this message translates to:
-  /// **'Personal expense created in your budget (only you can see it).'**
+  /// **'Personal expense created and linked (only you can see it).'**
   String get sectionsExpensePersonalCreated;
+
+  /// No description provided for @sectionsExpensePickAnyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an expense'**
+  String get sectionsExpensePickAnyTitle;
+
+  /// No description provided for @sectionsExpensePersonalLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal expense linked (only you can see it).'**
+  String get sectionsExpensePersonalLinked;
+
+  /// No description provided for @sectionsExpensePersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal expense: {title}'**
+  String sectionsExpensePersonalTitle(String title);
 
   /// No description provided for @btAmountConverting.
   ///

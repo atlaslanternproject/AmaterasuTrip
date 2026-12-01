@@ -2068,7 +2068,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetKindGroup => 'Group';
 
   @override
-  String get sectionsExpensePersonalCreated => 'Personal expense created in your budget (only you can see it).';
+  String get sectionsExpensePersonalCreated => 'Personal expense created and linked (only you can see it).';
+
+  @override
+  String get sectionsExpensePickAnyTitle => 'Choose an expense';
+
+  @override
+  String get sectionsExpensePersonalLinked => 'Personal expense linked (only you can see it).';
+
+  @override
+  String sectionsExpensePersonalTitle(String title) {
+    return 'Personal expense: $title';
+  }
 
   @override
   String get btAmountConverting => 'Converting';

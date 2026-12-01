@@ -75,6 +75,7 @@ export {
   listBudgetHistory,
   declareBudgetPayment,
   voidBudgetPayment,
+  setBudgetPrivateExpenseSource,
 } from "./budget/budget-functions";
 
 // Weather of the trip destination (v1.50.0), shared cache per trip.

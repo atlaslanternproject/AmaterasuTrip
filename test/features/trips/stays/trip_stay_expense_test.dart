@@ -175,12 +175,50 @@ void main() {
 
     await tester.tap(find.byKey(const Key('stay-expense-link-s1')));
     await tester.pumpAndSettle();
-    expect(find.text('Scegli una spesa condivisa'), findsOneWidget);
+    // 1.104.2: shared and personal expenses (title without 'condivisa').
+    expect(find.text('Scegli una spesa'), findsOneWidget);
     expect(find.byKey(const Key('stay-pick-e-gone')), findsNothing);
     await tester.tap(find.byKey(const Key('stay-pick-e-hotel')));
     await tester.pumpAndSettle();
     expect(repo.links, [('s1', 'e-hotel')]);
     expect(find.text('Spesa collegata all\'alloggio.'), findsOneWidget);
+  });
+
+  // 1.104.2: my personal expense, found by its source, only for me.
+  testWidgets('personal expense: linked by its source, picker labels', (
+    tester,
+  ) async {
+    await big(tester);
+    final budget = FakeBudgetApi(
+      uid: 'anna',
+      shared: [FakeDoc('e-hotel', hotelExpense())],
+      private: [
+        FakeDoc('p-1', {
+          ...hotelExpense(),
+          'title': 'Mia',
+          'source': {'section': 'stays', 'id': 's2'},
+        }),
+        FakeDoc('p-2', {...hotelExpense(), 'title': 'Libera'}),
+      ],
+    );
+    await tester.pumpWidget(
+      staysTestApp(
+        const TripHotelsPage(tripId: 't1'),
+        stays: [testStay('s1'), testStay('s2')],
+        repository: FakeTripStaysRepository(),
+        budget: budget,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('stay-expense-personal-s2')), findsOneWidget);
+    expect(find.textContaining('Spesa personale: Mia'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('stay-expense-link-s1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Personale'), findsWidgets);
+    expect(find.text('Gruppo'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('stay-pick-p-2')));
+    await tester.pumpAndSettle();
+    expect(budget.privateSources, [('p-2', ('stays', 's1'))]);
   });
 
   testWidgets('a failed link is explained', (tester) async {

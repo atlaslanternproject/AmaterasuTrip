@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/stays/data/trip_stays_repository.da
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_expense_actions.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_personal_expense.dart';
 
 class TripStayExpenseFooter extends StatelessWidget {
   const TripStayExpenseFooter({
@@ -32,28 +33,68 @@ class TripStayExpenseFooter extends StatelessWidget {
     const accent = TextStyle(color: AmaterasuColors.accentBudget);
 
     if (expenseId == null) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Wrap(
-          spacing: 8,
-          children: [
-            TextButton.icon(
-              key: Key('stay-expense-create-${stay.id}'),
-              onPressed: () =>
-                  createExpenseForStay(context, api, repository, stay),
-              icon: const Icon(Icons.add_card_outlined, size: 18),
-              label: Text(l10n.staysExpenseCreate, style: accent),
-            ),
-            TextButton(
-              key: Key('stay-expense-link-${stay.id}'),
-              onPressed: () =>
-                  linkExistingExpenseToStay(context, api, repository, stay),
-              child: Text(
-                l10n.staysExpenseLinkExisting,
-                style: const TextStyle(color: AmaterasuColors.textSecondary),
+      return TripSectionPersonalExpense(
+        api: api,
+        section: 'stays',
+        id: stay.id,
+        personal: (context, pid, data) => Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Wrap(
+            key: Key('stay-expense-personal-${stay.id}'),
+            spacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Icon(
+                Icons.lock_outline_rounded,
+                size: 18,
+                color: AmaterasuColors.accentBudget,
               ),
-            ),
-          ],
+              _linkedLine(
+                l10n.sectionsExpensePersonalTitle(
+                  data['title']?.toString() ?? '',
+                ),
+                data,
+                tripExpenseDocAmount(data),
+              ),
+              TextButton(
+                key: Key('stay-expense-view-${stay.id}'),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => BudgetExpenseDetailsDialog(
+                    expense: data,
+                    expenseId: pid,
+                    api: api,
+                    isPrivate: true,
+                  ),
+                ),
+                child: Text(l10n.staysExpenseView, style: accent),
+              ),
+            ],
+          ),
+        ),
+        none: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                key: Key('stay-expense-create-${stay.id}'),
+                onPressed: () =>
+                    createExpenseForStay(context, api, repository, stay),
+                icon: const Icon(Icons.add_card_outlined, size: 18),
+                label: Text(l10n.staysExpenseCreate, style: accent),
+              ),
+              TextButton(
+                key: Key('stay-expense-link-${stay.id}'),
+                onPressed: () =>
+                    linkExistingExpenseToStay(context, api, repository, stay),
+                child: Text(
+                  l10n.staysExpenseLinkExisting,
+                  style: const TextStyle(color: AmaterasuColors.textSecondary),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
