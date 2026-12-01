@@ -1808,6 +1808,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetPlanPartial => 'Partial: some amounts have no exchange rate.';
 
   @override
+  String get budgetSplitAmounts => 'Amounts';
+
+  @override
+  String get budgetSplitPercent => 'Percentages';
+
+  @override
+  String get budgetSplitParts => 'Parts';
+
+  @override
+  String get budgetSplitPartsSuffix => 'parts';
+
+  @override
+  String get budgetSplitPercentSum => 'Percentages must add up to 100 % (up to two decimals).';
+
+  @override
+  String get budgetSplitPartsInvalid => 'Write a whole number of parts for each person (at least one part in total).';
+
+  @override
   String get budgetYourBalance => 'Your finances';
 
   @override
