@@ -1927,3 +1927,17 @@ Prova: Prenotazioni > icona "aggiungi all'itinerario" su una card con data: mess
 ### Riepilogo Giro 4 (1.79.0 - 1.84.0)
 Fatto: audit e regole dei costi Google (1.79.0, docs/audit/COSTI-GOOGLE.md), mappa pulita con zoom e voci nello stesso luogo (1.80.0), riquadro come card con foto al tocco, finestra Info e "Portami alla selezione" con aggancio della bucket list (1.81.0), icone per tipo di luogo e Legenda (1.82.0), filtro "In itinerario" (1.83.0), "Aggiungi all'itinerario" dalle card (1.84.0).
 In attesa: ok sul perimetro delle città (4g). Poi Giro 5 (generale: Info sulle card, editor a step, sezioni ridotte).
+
+### Decisione 4g (01/12/2026)
+Perimetro delle città: non si fa (decisione del proprietario). La zona resta un'etichetta.
+
+## Giro 5 Generale: elenco dei casi (01/12/2026, prima di toccare)
+1. Pulsante "Info" su ogni card (card semplice con le informazioni importanti, senza entrare in Modifica):
+   - Sezioni nuove (trasporti, prenotazioni, ristoranti, luoghi salvati, note, shopping, checklist, ricordi): tutte passano da TripSectionList e TripSectionQuickActions; l'Info si costruisce dallo stesso TripSectionEntry (titolo, luogo, date, righe, chip, link) con un solo componente: un pulsante "Info" nelle azioni rapide, uguale per tutte.
+   - Alloggi (approvati): TripStayQuickActions; stesso pulsante con le informazioni dell'alloggio (date, notti, prenotazione, cancellazione, servizi).
+   - Bucket list (approvata): card con molti dettagli già visibili; pulsante "Info" accanto a "Aggiungi all'itinerario".
+   - Itinerario: la voce ha già Modifica; Info = finestra della Mappa (trip_map_info) riusata.
+   - I miei viaggi (TripCard) e card delle impostazioni: non sono elementi con dettagli (si aprono o si espandono): esclusi.
+2. Editor "a step" per il "Nuovo" (componente unico): oggi tutti i blocchi (TripSectionBlock) partono aperti. Proposta: nel "Nuovo" restano aperti i blocchi essenziali (nome/luogo e quando), gli altri si chiudono sotto "Aggiungi dettagli"; in Modifica tutto come oggi. Casi: trasporti (7 blocchi; passi guidati per le tratte: già gli Scali a tendina), prenotazioni (6), ristoranti (6), luoghi salvati (3), note (3), shopping (2 editor), checklist (2), ricordi (3); alloggi (approvati, editor a sezioni proprie: passi guidati richiesti, da fare con il loro componente senza cambiare dati); bucket list (approvata, editor dentro la pagina: solo "Aggiungi dettagli" se possibile senza cambiare la logica).
+3. Card con sezioni espandi/riduci che devono iniziare ridotte: categorie delle checklist (AmaterasuFoldSection, oggi aperte), storico della spesa e blocchi dei dialoghi del budget (già chiusi), novità (aperta solo l'ultima: resta), blocchi di Converti (già chiusi). Da cambiare: categorie delle checklist.
+Ordine proposto dei rilasci: 5a Info sulle card delle sezioni nuove e dell'Itinerario; 5b Info su alloggi e bucket list; 5c "Aggiungi dettagli" negli editor delle sezioni nuove; 5d passi guidati di alloggi e bucket list; 5e categorie delle checklist ridotte.
