@@ -2,6 +2,8 @@
 // decisione e annullamento delle spese personali.
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'budget_api.dart';
@@ -57,26 +59,6 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
     }
   }
 
-  Future<bool> _confirm() async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(budgetL10n(_it).btControlsConfirmAction),
-          content: Text(budgetL10n(_it).btControlsTheExpenseWillBe),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(budgetL10n(_it).btActionCancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(budgetL10n(_it).btActionConfirm),
-            ),
-          ],
-        ),
-      ) ??
-      false;
-
   @override
   Widget build(BuildContext context) {
     final data = widget.expense;
@@ -115,11 +97,20 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
             label: Text(AppLocalizations.of(context)!.b6EditCategory),
           ),
         const SizedBox(height: 10),
-        OutlinedButton.icon(
+        AmaterasuButton.destructive(
+          key: const Key('budget-cancel-expense'),
           onPressed: _busy
               ? null
               : () async {
-                  if (!await _confirm()) {
+                  if (!await confirmAmaterasuAction(
+                    context,
+                    title: budgetL10n(_it).btControlsConfirmAction,
+                    body: budgetL10n(_it).btControlsTheExpenseWillBe,
+                    confirmLabel: budgetL10n(_it).btActionConfirm,
+                    destructive: true,
+                    icon: Icons.delete_outline,
+                    keyPrefix: 'budget-cancel',
+                  )) {
                     return;
                   }
                   await _perform(
@@ -128,12 +119,10 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
                         : widget.api.requestCancellation(widget.expenseId),
                   );
                 },
-          icon: const Icon(Icons.delete_outline),
-          label: Text(
-            widget.isPrivate
-                ? (budgetL10n(_it).btControlsCancelPersonalExpense)
-                : (budgetL10n(_it).btControlsProposeCancellation),
-          ),
+          icon: Icons.delete_outline,
+          label: widget.isPrivate
+              ? (budgetL10n(_it).btControlsCancelPersonalExpense)
+              : (budgetL10n(_it).btControlsProposeCancellation),
         ),
         if (!widget.isPrivate)
           StreamBuilder<Map<String, dynamic>?>(

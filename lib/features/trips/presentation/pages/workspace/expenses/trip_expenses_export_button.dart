@@ -20,12 +20,18 @@ class TripExpensesExportButton extends StatelessWidget {
     this.load = loadBudgetExport,
     this.download = amaterasuDownloadText,
     this.print = amaterasuPrintHtml,
+    this.onRefresh,
+    this.refreshLabel,
   });
 
   final BudgetApi api;
   final Future<BudgetExport> Function(BudgetApi api) load;
   final bool Function(String name, String mime, String text) download;
   final bool Function(String html) print;
+
+  /// With a refresh the button is the "⋮" menu of the page (A7).
+  final VoidCallback? onRefresh;
+  final String? refreshLabel;
 
   static BudgetExportTexts texts(AppLocalizations l10n, bool it) =>
       BudgetExportTexts(
@@ -68,16 +74,23 @@ class TripExpensesExportButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return PopupMenuButton<bool>(
+    return PopupMenuButton<bool?>(
       key: const Key('expenses-export'),
-      tooltip: l10n.budgetExportTitle,
+      tooltip: onRefresh == null ? l10n.budgetExportTitle : null,
       color: AmaterasuColors.surfaceCard,
-      icon: const Icon(
-        Icons.ios_share_rounded,
+      icon: Icon(
+        onRefresh == null ? Icons.ios_share_rounded : Icons.more_vert_rounded,
         color: AmaterasuColors.textPrimary,
       ),
-      onSelected: (pdf) => _export(context, pdf),
+      onSelected: (pdf) =>
+          pdf == null ? onRefresh?.call() : _export(context, pdf),
       itemBuilder: (_) => [
+        if (onRefresh != null)
+          PopupMenuItem<bool?>(
+            key: const Key('expenses-refresh'),
+            value: null,
+            child: Text(refreshLabel ?? ''),
+          ),
         PopupMenuItem(
           key: const Key('expenses-export-csv'),
           value: false,

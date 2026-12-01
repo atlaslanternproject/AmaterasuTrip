@@ -5,6 +5,12 @@
 part of 'trip_expenses_page.dart';
 
 extension _TripExpensesPageStateActions on _TripExpensesPageState {
+  /// Filters different from the defaults (the sort is not a filter).
+  int get _activeFilters =>
+      (_filters.category.isEmpty ? 0 : 1) +
+      (_filters.status.isEmpty ? 0 : 1) +
+      (_filters.days == 0 ? 0 : 1);
+
   void _refresh() {
     setState(() {
       _currency = _api.tripCurrency();
