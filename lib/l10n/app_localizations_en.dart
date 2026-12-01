@@ -1126,34 +1126,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripExpensesSubtitle => 'Manage expenses, splits and reimbursements';
 
   @override
-  String get tripOverviewItinerary => 'Itinerary';
-
-  @override
-  String get tripOverviewBucketListSubtitle => 'Keep together everything you want to see and do';
-
-  @override
-  String get tripOverviewMore => 'More';
-
-  @override
   String get tripOverviewNotFound => 'Trip not found';
 
   @override
-  String get tripOverviewTitle => 'Overview';
-
-  @override
   String get tripOverviewError => 'Unable to load the trip';
-
-  @override
-  String get tripOverviewMoreSubtitle => 'Map, expenses, travellers, bookings and more';
-
-  @override
-  String get tripOverviewItinerarySubtitle => 'Organise days, stops and activities';
-
-  @override
-  String get tripOverviewExploreSubtitle => 'Access the main sections of your trip';
-
-  @override
-  String get tripOverviewBucketList => 'Bucket List';
 
   @override
   String get tripCoverRemoveError => 'The cover could not be removed.';
@@ -4767,6 +4743,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTripsError => 'Could not load the trips. Try again later.';
+
+  @override
+  String get tripHomeBefore => 'Before the trip';
+
+  @override
+  String get tripHomeDuring => 'During the trip';
+
+  @override
+  String get tripHomeAfter => 'After the trip';
+
+  @override
+  String get tripHomeCountdownTitle => 'Countdown';
+
+  @override
+  String tripHomeDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days to go',
+      one: '1 day to go',
+      zero: 'We leave today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripHomeDuringTitle => 'Today';
+
+  @override
+  String get tripHomeAfterTitle => 'Trip over';
+
+  @override
+  String tripHomeEnded(String day) {
+    return 'Ended on $day';
+  }
 
   @override
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';

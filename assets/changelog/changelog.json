@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.96.0",
+      "date": "2026-12-01",
+      "it": ["Home del viaggio per fase: sotto la copertina (invariata) ora c'è la fase del viaggio, «Prima», «Durante» o «Dopo», con il primo riquadro: il conto alla rovescia («Mancano 12 giorni»), il giorno del viaggio o «Viaggio concluso». Tolti i tre riquadri che ripetevano la barra in basso."],
+      "en": ["Trip home by phase: under the cover (unchanged) there is now the phase of the trip, «Before», «During» or «After», with its first tile: the countdown («12 days to go»), the day of the trip or «Trip over». The three tiles repeating the bottom bar are gone."]
+    },
+    {
       "version": "1.95.0",
       "date": "2026-12-01",
       "it": ["Nuova Home: ti saluta con il tuo username, mette in evidenza il viaggio in corso o il prossimo (con «Parte tra N giorni»), poi gli altri viaggi, e ha i pulsanti «Nuovo viaggio» e «Tutti i miei viaggi». Non mostra più email né codici dell'account."],

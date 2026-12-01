@@ -1126,34 +1126,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripExpensesSubtitle => 'Gestisci spese, divisioni e rimborsi';
 
   @override
-  String get tripOverviewItinerary => 'Itinerario';
-
-  @override
-  String get tripOverviewBucketListSubtitle => 'Raccogli ciò che vuoi vedere e fare';
-
-  @override
-  String get tripOverviewMore => 'Altro';
-
-  @override
   String get tripOverviewNotFound => 'Viaggio non trovato';
 
   @override
-  String get tripOverviewTitle => 'Panoramica';
-
-  @override
   String get tripOverviewError => 'Impossibile caricare il viaggio';
-
-  @override
-  String get tripOverviewMoreSubtitle => 'Mappa, spese, viaggiatori, prenotazioni e altro';
-
-  @override
-  String get tripOverviewItinerarySubtitle => 'Organizza giorni, tappe e attività';
-
-  @override
-  String get tripOverviewExploreSubtitle => 'Accedi alle sezioni principali del viaggio';
-
-  @override
-  String get tripOverviewBucketList => 'Bucket List';
 
   @override
   String get tripCoverRemoveError => 'Non è stato possibile rimuovere la copertina.';
@@ -4767,6 +4743,41 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeTripsError => 'Impossibile caricare i viaggi. Riprova più tardi.';
+
+  @override
+  String get tripHomeBefore => 'Prima del viaggio';
+
+  @override
+  String get tripHomeDuring => 'Durante il viaggio';
+
+  @override
+  String get tripHomeAfter => 'Dopo il viaggio';
+
+  @override
+  String get tripHomeCountdownTitle => 'Conto alla rovescia';
+
+  @override
+  String tripHomeDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $count giorni',
+      one: 'Manca 1 giorno',
+      zero: 'Si parte oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripHomeDuringTitle => 'Oggi';
+
+  @override
+  String get tripHomeAfterTitle => 'Viaggio concluso';
+
+  @override
+  String tripHomeEnded(String day) {
+    return 'Finito il $day';
+  }
 
   @override
   String get bucketLinkOpenFailed => 'Impossibile aprire il link. Puoi copiarlo e aprirlo nel browser.';
