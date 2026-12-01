@@ -8975,6 +8975,18 @@ abstract class AppLocalizations {
   /// **'Add details'**
   String get sectionsAddDetails;
 
+  /// No description provided for @stripPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get stripPrevious;
+
+  /// No description provided for @stripNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get stripNext;
+
   /// No description provided for @sectionsContact.
   ///
   /// In en, this message translates to:

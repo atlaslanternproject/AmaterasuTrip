@@ -4743,6 +4743,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsAddDetails => 'Aggiungi dettagli';
 
   @override
+  String get stripPrevious => 'Indietro';
+
+  @override
+  String get stripNext => 'Avanti';
+
+  @override
   String get sectionsContact => 'Contatta';
 
   @override

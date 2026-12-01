@@ -1591,6 +1591,8 @@
   "sectionsOpenMap": "Apri in Google Maps",
   "sectionsInfo": "Info",
   "sectionsAddDetails": "Aggiungi dettagli",
+  "stripPrevious": "Indietro",
+  "stripNext": "Avanti",
   "sectionsContact": "Contatta",
   "sectionsContactTitle": "Contatta {name}",
   "sectionsExpense": "Spesa",
