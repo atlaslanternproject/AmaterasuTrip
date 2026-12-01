@@ -1989,3 +1989,14 @@ Prossimo: Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo).
 ### Striscia dei giorni scorrevole con il mouse (1.91.0, richiesta del 01/12)
 Valutazione (regola 1): (a) la striscia dei giorni dell'Itinerario (ListView orizzontale) non si trascinava col mouse sul Web; la striscia delle ore del Meteo era uguale; (b) nuovo componente comune AmaterasuHorizontalStrip (lib/core/widgets/layout): frecce ai lati che spostano del 70 % della larghezza e si spengono agli estremi, trascinamento con dito/mouse/trackpad, rotella (anche verticale), elemento scelto centrato in vista; usato identico da Itinerario e Meteo (le altre strisce orizzontali sono selettori a segmenti o il percorso del Drive, non strisce di elementi); (c) nessun dato; test del componente (3).
 Prova: Itinerario > Giorno per giorno: frecce, trascinamento col mouse, rotella; il giorno scelto resta visibile. Meteo: le ore si scorrono allo stesso modo.
+
+## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
+### Gruppo D - Alloggi (1.92.0)
+- D1: l'elenco degli alloggi usa il segno comune tripSectionFocusProvider (Cerca e "Portami alla selezione" della Mappa): scorre fino all'alloggio e lo evidenzia 3 secondi.
+- D2: le sezioni dell'editor sono i blocchi a tendina comuni (TripSectionBlock); pulsanti comuni (AmaterasuButton) fissi in basso; "Aggiungi dettagli" già dalla 1.89.0.
+- D3: titoli flessibili (blocco comune) e tendina "Prenotato su" a tutta larghezza (isExpanded).
+- D4: eliminazione con la doppia conferma rossa comune (confirmAmaterasuAction).
+- D5: date nel formato di Aspetto (AmaterasuDates) in card, dettagli, editor, cancellazione e periodo.
+Moduli approvati: alloggi, cambia solo l'aspetto e la conferma; nessun dato, campo o regola. Test: eliminazione aggiornata, nuovo trip_stays_focus_test; suite 762.
+Prova: Cerca un alloggio o "Portami alla selezione" dalla Mappa: l'alloggio è evidenziato; Modifica: sezioni a tendina; Elimina: due conferme; Aspetto > formato data: cambia anche negli alloggi.
+Prossimo: gruppo E (bucket list).

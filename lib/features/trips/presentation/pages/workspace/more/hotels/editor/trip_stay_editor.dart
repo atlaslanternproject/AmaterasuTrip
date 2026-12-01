@@ -7,6 +7,8 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
@@ -189,18 +191,15 @@ class _TripStayEditorState extends State<TripStayEditor> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              TextButton(
+              AmaterasuButton.tertiary(
+                label: l10n.staysCancel,
                 onPressed: _saving ? null : () => Navigator.pop(context, false),
-                child: Text(l10n.staysCancel),
               ),
               const SizedBox(width: 8),
-              FilledButton(
+              AmaterasuButton.primary(
                 key: const Key('stay-save'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AmaterasuColors.accentBudget,
-                ),
+                label: l10n.staysSave,
                 onPressed: _saving ? null : _save,
-                child: Text(l10n.staysSave),
               ),
             ],
           ),

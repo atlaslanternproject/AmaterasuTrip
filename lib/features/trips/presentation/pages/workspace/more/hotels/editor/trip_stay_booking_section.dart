@@ -38,6 +38,8 @@ class TripStayBookingSection extends StatelessWidget {
       children: [
         DropdownButtonFormField<TripStayBookingPlatform?>(
           key: const Key('stay-booked-via'),
+          // Long names at 130 % stay inside (COERENZA D3).
+          isExpanded: true,
           initialValue: draft.bookedVia,
           decoration: InputDecoration(labelText: l10n.staysBookedViaLabel),
           items: [

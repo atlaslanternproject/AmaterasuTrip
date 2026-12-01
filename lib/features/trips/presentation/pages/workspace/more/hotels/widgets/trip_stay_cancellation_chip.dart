@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_cancellation.dart';
@@ -24,7 +26,7 @@ class TripStayCancellationChip extends StatelessWidget {
     final until = stay.freeCancellationUntil;
     if (state == null || until == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
-    final date = MaterialLocalizations.of(context).formatMediumDate(until);
+    final date = AmaterasuDates.day(context, until);
     final (color, text, icon) = switch (state) {
       TripStayCancellationState.open => (
         AmaterasuColors.success,

@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_amenity.dart';
@@ -84,9 +86,8 @@ abstract final class TripStayLabels {
 
   /// Short period with nights, e.g. "12 apr – 15 apr 2027 · 3 notti".
   static String period(BuildContext context, TripStay stay) {
-    final dates = MaterialLocalizations.of(context);
     final nights = AppLocalizations.of(context)!.staysNights(stay.nights);
-    return '${dates.formatShortMonthDay(stay.checkInDate)} – '
-        '${dates.formatMediumDate(stay.checkOutDate)} · $nights';
+    return '${AmaterasuDates.day(context, stay.checkInDate)} – '
+        '${AmaterasuDates.day(context, stay.checkOutDate)} · $nights';
   }
 }
