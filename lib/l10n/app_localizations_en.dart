@@ -3718,6 +3718,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itineraryAddThis => 'Add to the itinerary';
 
   @override
+  String get itineraryActualLink => 'Link an item';
+
+  @override
+  String get itineraryActualLinked => 'Linked item';
+
+  @override
   String get itineraryAdded => 'Added to the itinerary.';
 
   @override

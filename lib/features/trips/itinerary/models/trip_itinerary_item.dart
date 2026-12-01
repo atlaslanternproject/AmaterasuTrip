@@ -139,6 +139,7 @@ class TripItineraryItem implements TripSectionItem {
     TripItineraryPlace? Function()? place,
     TripBookingStatus? Function()? status,
     DateTime? Function()? endDay,
+    (TripSearchSection?, String?) Function()? actualRef,
   }) => TripItineraryItem(
     id: id ?? this.id,
     tripId: tripId,
@@ -155,8 +156,8 @@ class TripItineraryItem implements TripSectionItem {
     note: note == null ? this.note : note(),
     status: status == null ? this.status : status(),
     actual: actual == null ? this.actual : actual(),
-    actualSection: actualSection,
-    actualRefId: actualRefId,
+    actualSection: actualRef == null ? actualSection : actualRef().$1,
+    actualRefId: actualRef == null ? actualRefId : actualRef().$2,
     endDay: endDay == null ? this.endDay : endDay(),
     part: part,
     stopIndex: stopIndex,

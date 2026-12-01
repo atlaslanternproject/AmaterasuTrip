@@ -11,17 +11,25 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import '../models/trip_itinerary_item.dart';
+import '../models/trip_itinerary_ref.dart';
+import 'trip_itinerary_actual_pick.dart';
 
 Future<TripItineraryItem?> editTripItineraryItem(
   BuildContext context, {
   required TripItineraryItem item,
   required List<DateTime> days,
   bool datesFromElement = false,
+  List<TripItineraryRef> catalog = const [],
 }) => showAmaterasuSheet<TripItineraryItem>(
   context,
-  builder: (_) =>
-      _Editor(item: item, days: days, datesFromElement: datesFromElement),
+  builder: (_) => _Editor(
+    item: item,
+    days: days,
+    datesFromElement: datesFromElement,
+    catalog: catalog,
+  ),
 );
 
 class _Editor extends StatefulWidget {
@@ -29,7 +37,11 @@ class _Editor extends StatefulWidget {
     required this.item,
     required this.days,
     required this.datesFromElement,
+    required this.catalog,
   });
+
+  /// Elements of the trip for "Fatto invece" with an element.
+  final List<TripItineraryRef> catalog;
 
   final TripItineraryItem item;
   final List<DateTime> days;
@@ -48,6 +60,18 @@ class _EditorState extends State<_Editor> {
   late final _zone = TextEditingController(text: widget.item.zone ?? '');
   late final _note = TextEditingController(text: widget.item.note ?? '');
   late final _actual = TextEditingController(text: widget.item.actual ?? '');
+
+  /// "Fatto invece" with an element: section and id (kept even when the
+  /// element is not in the catalog), with its name when known.
+  late (TripSearchSection?, String?) _actualIds = (
+    widget.item.actualSection,
+    widget.item.actualRefId,
+  );
+
+  String? get _actualName => widget.catalog
+      .where((c) => c.section == _actualIds.$1 && c.refId == _actualIds.$2)
+      .firstOrNull
+      ?.title;
   late DateTime _day = widget.item.day;
 
   static final _hhmm = RegExp(r'^([01]\d|2[0-3]):[0-5]\d$');
@@ -78,6 +102,7 @@ class _EditorState extends State<_Editor> {
             _hhmm.hasMatch(_end.text.trim()) ? _end.text.trim() : null,
         note: () => _text(_note),
         actual: () => _text(_actual),
+        actualRef: () => _actualIds,
         place: () => place == null && zone == null
             ? null
             : TripItineraryPlace(
@@ -186,6 +211,39 @@ class _EditorState extends State<_Editor> {
                     labelText: l10n.itineraryFieldActual,
                   ),
                 ),
+                const SizedBox(height: 8),
+                if (_actualIds.$2 != null)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: InputChip(
+                      key: const Key('itinerary-edit-actual-ref'),
+                      avatar: Icon(
+                        _actualIds.$1?.icon ?? Icons.link_rounded,
+                        size: 16,
+                      ),
+                      label: Text(_actualName ?? l10n.itineraryActualLinked),
+                      onDeleted: () =>
+                          setState(() => _actualIds = (null, null)),
+                    ),
+                  )
+                else if (widget.catalog.isNotEmpty)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: AmaterasuButton.tertiary(
+                      key: const Key('itinerary-edit-actual-link'),
+                      icon: Icons.link_rounded,
+                      label: l10n.itineraryActualLink,
+                      onPressed: () async {
+                        final c = await pickTripItineraryActual(
+                          context,
+                          widget.catalog,
+                        );
+                        if (c != null) {
+                          setState(() => _actualIds = (c.section, c.refId));
+                        }
+                      },
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 12),

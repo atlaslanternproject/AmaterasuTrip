@@ -1973,3 +1973,15 @@ Prova: Alloggi > Nuovo alloggio: luogo, tipo, date e stato; "Aggiungi dettagli" 
 ### Riepilogo Giro 5 (1.85.0 - 1.89.0)
 Fatto: Info sulle card delle sezioni nuove e dell'Itinerario (1.85.0), Info su alloggi e bucket list (1.86.0), "Aggiungi dettagli" negli editor del Nuovo (1.87.0), categorie delle checklist ridotte (1.88.0), passi guidati degli alloggi (1.89.0).
 Prossimo: Giro 6, Itinerario passi 2-5 (MAPPA-ITINERARIO sezione 7) con le decisioni dei giri 3-4.
+
+## Giro 6 Itinerario passi 2-5
+Confronto con MAPPA-ITINERARIO sezione 7 (le decisioni dei giri 3-4 prevalgono):
+- Passo 2 (giorno per giorno, riordino, avvisi): fatto (1.63.0, 1.76.0-1.77.0: vista giorno, riordino delle sole voci senza ora con RIORDINA e frecce, sovrapposizioni con ora di fine, giorni senza voci, "Fuori dalle date").
+- Passo 3 ("Nuovo" dall'itinerario): fatto (1.78.0, tutte le sezioni con editor richiamabile; bucket list solo Cerca).
+- Passo 4 (previsto/fatto, condividi il giorno): completato nella 1.90.0 (sotto).
+- Passo 5 (Mappa con filtri, gruppi, riquadro, distanza e "Apri su Maps"): fatto (1.62.0, 1.77.0, 1.80.0-1.84.0).
+
+### Passo 4 completato (1.90.0)
+Valutazione (regola 1): (a) "fatto invece" accettava solo testo (decisione 5: testo o elemento; actualSection/actualRefId erano già nei dati e nelle regole); la condivisione usava il titolo grezzo senza numeri; (b) editor: "Collega un elemento" con ricerca nel catalogo già letto (trip_itinerary_actual_pick.dart), chip per toglierlo; la riga mostra "Fatto invece: <nome aggiornato>"; in Modifica l'editor riceve la voce salvata; condivisione con tripItineraryNumbered e tripItineraryTitle (funzione comune con la riga); (c) nessuna regola cambiata; test trip_itinerary_done_share_test.
+Prova: Itinerario > Modifica una voce > Previsto / fatto > Collega un elemento > scegli: la voce mostra "Fatto invece: <nome>"; Giorno per giorno > Condividi: righe numerate "1. 09:00 ...", "Arrivo a ...".
+Prossimo: Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo).
