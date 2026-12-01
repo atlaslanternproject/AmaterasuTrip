@@ -9005,6 +9005,78 @@ abstract class AppLocalizations {
   /// **'Ended on {day}'**
   String tripHomeEnded(String day);
 
+  /// No description provided for @tripHomeReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you ready?'**
+  String get tripHomeReadyTitle;
+
+  /// No description provided for @tripHomeReadyStays.
+  ///
+  /// In en, this message translates to:
+  /// **'A stay for every night'**
+  String get tripHomeReadyStays;
+
+  /// No description provided for @tripHomeReadyStaysMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 night without a stay} other{{count} nights without a stay}}'**
+  String tripHomeReadyStaysMissing(int count);
+
+  /// No description provided for @tripHomeReadyOutbound.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound transport'**
+  String get tripHomeReadyOutbound;
+
+  /// No description provided for @tripHomeReadyReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return transport'**
+  String get tripHomeReadyReturn;
+
+  /// No description provided for @tripHomeReadyPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing done'**
+  String get tripHomeReadyPacking;
+
+  /// No description provided for @tripHomeReadyBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal budget set'**
+  String get tripHomeReadyBudget;
+
+  /// No description provided for @tripHomeDeadlinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next deadlines'**
+  String get tripHomeDeadlinesTitle;
+
+  /// No description provided for @tripHomeBookBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · book by: {name}'**
+  String tripHomeBookBy(String day, String name);
+
+  /// No description provided for @tripHomeFreeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · free cancellation: {name}'**
+  String tripHomeFreeCancel(String day, String name);
+
+  /// No description provided for @tripHomeCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · online check-in opens: {name}'**
+  String tripHomeCheckIn(String day, String name);
+
+  /// No description provided for @tripHomePackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing'**
+  String get tripHomePackingTitle;
+
   /// No description provided for @bucketLinkOpenFailed.
   ///
   /// In en, this message translates to:

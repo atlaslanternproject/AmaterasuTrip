@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.97.0",
+      "date": "2026-12-01",
+      "it": ["Home del viaggio, prima della partenza: riquadro \"Sei pronto?\" (alloggio per ogni notte, andata, ritorno, valigia, budget personale); un tocco apre la sezione.","Prossime scadenze: da prenotare entro, cancellazione gratuita, apertura del check-in online.","Avanzamento della Valigia con la stessa barra delle checklist."],
+      "en": ["Trip home, before leaving: \"Are you ready?\" tile (a stay for every night, outbound, return, packing, personal budget); a tap opens the section.","Next deadlines: book by, free cancellation, online check-in opening.","Packing progress with the same bar as the checklists."]
+    },
+    {
       "version": "1.96.0",
       "date": "2026-12-01",
       "it": ["Home del viaggio per fase: sotto la copertina (invariata) ora c'è la fase del viaggio, «Prima», «Durante» o «Dopo», con il primo riquadro: il conto alla rovescia («Mancano 12 giorni»), il giorno del viaggio o «Viaggio concluso». Tolti i tre riquadri che ripetevano la barra in basso."],
