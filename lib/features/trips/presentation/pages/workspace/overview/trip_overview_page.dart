@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'phases/trip_home_after_tiles.dart';
 import 'phases/trip_home_before_tiles.dart';
 import 'phases/trip_home_countdown.dart';
+import 'phases/trip_home_debts_tile.dart';
 import 'phases/trip_home_during_tiles.dart';
 import 'phases/trip_home_money_tiles.dart';
 import 'phases/trip_home_phase.dart';
@@ -116,6 +117,10 @@ class _TripOverviewContent extends StatelessWidget {
                   TripHomeDuringTiles(tripId: trip.id, now: now),
                 if (phase == TripHomePhase.after)
                   TripHomeAfterTiles(trip: trip),
+                TripHomeDebtsTile(
+                  tripId: trip.id,
+                  after: phase == TripHomePhase.after,
+                ),
                 if (phase != TripHomePhase.after)
                   TripHomeMoneyTiles(
                     tripId: trip.id,

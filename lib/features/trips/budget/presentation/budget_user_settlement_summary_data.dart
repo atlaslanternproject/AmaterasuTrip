@@ -70,11 +70,6 @@ extension _BudgetUserSettlementSummaryStateData
         : <String, dynamic>{};
   }
 
-  List<_DebtLine> _debts(Map<String, dynamic> snapshot) => [
-    for (final debt in BudgetSnapshotDebts.allocate(snapshot))
-      _DebtLine(debt.debtorUid, debt.creditorUid, debt.minorUnits),
-  ];
-
   /// B8.6: current name, then the name recorded in the expenses,
   /// never an internal ID.
   String _person(String uid, Map<String, String> names) => BudgetPeople.name(

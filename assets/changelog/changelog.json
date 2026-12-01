@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.101.0",
+      "date": "2026-12-01",
+      "it": ["Home del viaggio: \"Debiti aperti\" (prima e durante) e \"Conti da saldare\" (dopo) con chi devi pagare e chi ti deve, stessi importi del riepilogo dei conti del budget; un tocco apre le spese."],
+      "en": ["Trip home: \"Open debts\" (before and during) and \"Bills to settle\" (after) with who you owe and who owes you, same amounts as the budget's balance summary; tap to open expenses."]
+    },
+    {
       "version": "1.100.0",
       "date": "2026-12-01",
       "it": ["Home del viaggio, a viaggio concluso: notti, città e spese condivise (come nelle Statistiche, un tocco per aprirle).","Riquadro Ricordi: diario e album, Esporta in PDF e cartella del viaggio su Drive (se collegata)."],
