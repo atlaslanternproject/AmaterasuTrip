@@ -26,7 +26,15 @@ extension _TripSectionListItem<T extends TripSectionItem>
           ? TripSectionExpenseButton(target: target, api: api)
           : null,
       onEdit: compact ? () => onEdit(item) : null,
-      onItinerary: w.onItinerary == null ? null : () => w.onItinerary!(item),
+      itinerary:
+          w.itinerarySection == null || !(w.itineraryIf?.call(item) ?? true)
+          ? null
+          : TripItineraryAddButton(
+              tripId: item.tripId,
+              section: w.itinerarySection!,
+              refId: item.id,
+              buttonKey: Key('$keyPrefix-quick-itinerary-${item.id}'),
+            ),
       launch: launch,
       menu: TripSectionMenu(
         keyPrefix: keyPrefix,

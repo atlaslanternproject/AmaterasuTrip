@@ -3,6 +3,7 @@
 // editor, spesa collegata (categoria shopping) ed eliminazione.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
@@ -136,6 +137,8 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
             ),
             Expanded(
               child: TripSectionList<TripShoppingItem>(
+                itinerarySection: TripSearchSection.shopping,
+                itineraryIf: (i) => (i.where ?? '').trim().isNotEmpty,
                 keyPrefix: 'shopping',
                 items: shown,
                 view: view,

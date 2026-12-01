@@ -1307,6 +1307,7 @@
   "itineraryKindRestaurant": "Ristorante",
   "itineraryKindSavedPlace": "Luogo salvato",
   "itineraryKindBucket": "Bucket list",
+  "itineraryKindShopping": "Shopping",
   "itinerarySearchHint": "Cerca per nome",
   "itinerarySearchNone": "Nessun elemento trovato in questa sezione.",
   "itineraryAlreadyIn": "Già nell'itinerario",

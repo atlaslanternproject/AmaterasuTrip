@@ -1261,11 +1261,11 @@ service cloud.firestore {
           && data.get('actualRefId', 'x').matches('^[A-Za-z0-9_-]{1,128}$')
           && sectionIn(data, 'refSection', [
             'stays', 'transports', 'reservations', 'restaurants',
-            'savedPlaces', 'bucketList'
+            'savedPlaces', 'bucketList', 'shopping'
           ])
           && sectionIn(data, 'actualSection', [
             'stays', 'transports', 'reservations', 'restaurants',
-            'savedPlaces', 'bucketList'
+            'savedPlaces', 'bucketList', 'shopping'
           ])
           && (data.kind != 'ref' || ('refSection' in data && 'refId' in data))
           && sectionText(data, 'note', 2000)

@@ -26,7 +26,6 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_restaurant_editor.dart';
 import 'widgets/trip_restaurant_entry.dart';
-import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_element.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'widgets/trip_restaurant_votes_bar.dart';
 
@@ -124,12 +123,7 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
             ),
             Expanded(
               child: TripSectionList<TripRestaurant>(
-                onItinerary: (item) => addElementToTripItinerary(
-                  context,
-                  tripId: widget.tripId,
-                  section: TripSearchSection.restaurants,
-                  refId: item.id,
-                ),
+                itinerarySection: TripSearchSection.restaurants,
                 keyPrefix: 'restaurant',
                 items: shown,
                 view: view,

@@ -25,7 +25,6 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolb
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_saved_place_editor.dart';
-import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_element.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'widgets/trip_saved_place_entry.dart';
 
@@ -121,12 +120,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
             ),
             Expanded(
               child: TripSectionList<TripSavedPlace>(
-                onItinerary: (item) => addElementToTripItinerary(
-                  context,
-                  tripId: widget.tripId,
-                  section: TripSearchSection.savedPlaces,
-                  refId: item.id,
-                ),
+                itinerarySection: TripSearchSection.savedPlaces,
                 keyPrefix: 'saved-place',
                 items: shown,
                 view: view,

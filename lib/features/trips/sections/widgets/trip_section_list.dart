@@ -6,6 +6,8 @@
 // raggiunto e messo in risalto per qualche secondo (tappa 2b).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -44,7 +46,8 @@ class TripSectionList<T extends TripSectionItem>
     this.launch,
     this.onOpen,
     this.groupOf,
-    this.onItinerary,
+    this.itinerarySection,
+    this.itineraryIf,
   });
 
   final String keyPrefix;
@@ -77,8 +80,10 @@ class TripSectionList<T extends TripSectionItem>
   final String Function(T item)? groupOf;
 
   /// "Aggiungi all'itinerario" from the card (sections the itinerary
-  /// links); null: no button.
-  final void Function(T item)? onItinerary;
+  /// links); null: no button. [itineraryIf]: only some items (shopping
+  /// with a place).
+  final TripSearchSection? itinerarySection;
+  final bool Function(T item)? itineraryIf;
 
   @override
   ConsumerState<TripSectionList<T>> createState() => _TripSectionListState<T>();

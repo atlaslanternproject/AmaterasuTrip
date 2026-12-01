@@ -3798,6 +3798,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itineraryKindBucket => 'Bucket list';
 
   @override
+  String get itineraryKindShopping => 'Shopping';
+
+  @override
   String get itinerarySearchHint => 'Cerca per nome';
 
   @override

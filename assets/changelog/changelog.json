@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.107.0",
+      "date": "2026-12-01",
+      "it": ["\"Aggiungi all'itinerario\" su tutte le card dove ha senso: alloggi, trasporti, prenotazioni, ristoranti, luoghi salvati, bucket list e shopping (quando ha \"dove\"), anche nella finestra \"Info\".","Se l'elemento è già nell'itinerario il pulsante diventa \"Già nell'itinerario\" e un tocco apre l'Itinerario.","Shopping nel \"+\" dell'Itinerario, con \"Cerca\" e \"Nuovo\"."],
+      "en": ["\"Add to itinerary\" on every card where it makes sense: stays, transports, bookings, restaurants, saved places, bucket list and shopping (when it has \"where\"), also in the \"Info\" window.","When the item is already in the itinerary the button becomes \"Already in the itinerary\" and a tap opens the Itinerary.","Shopping in the Itinerary \"+\", with \"Search\" and \"New\"."]
+    },
+    {
       "version": "1.106.1",
       "date": "2026-12-01",
       "it": ["Itinerario: aggiungendo un'attività, il giorno predefinito è quello che stai guardando nella vista \"Giorno per giorno\" (o l'ultimo giorno usato), anche da \"Aggiungi all'itinerario\" sulle card; la voce va in fondo a quel giorno."],

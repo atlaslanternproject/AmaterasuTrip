@@ -100,3 +100,14 @@ test('itinerary: check-in and check-out of a stay (v1.105.0)', async () => {
     part: 'checkOut', stopIndex: 0,
   })));
 });
+
+test('itinerary: a shopping item by its place (v1.107.0)', async () => {
+  const ref = (id) => doc(db(MEMBER), 'trips', TRIP, 'itinerary', id);
+  await assertSucceeds(setDoc(ref('sh1'), item(MEMBER, {
+    kind: 'ref', refSection: 'shopping', refId: 'k1', title: 'Kimono',
+    placeName: 'Gion',
+  })));
+  await assertFails(setDoc(ref('sh2'), item(MEMBER, {
+    kind: 'ref', refSection: 'notes', refId: 'n1', title: 'Nota',
+  })));
+});

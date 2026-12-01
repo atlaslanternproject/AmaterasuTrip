@@ -18,6 +18,7 @@ const tripItineraryRefSections = [
   TripSearchSection.restaurants,
   TripSearchSection.savedPlaces,
   TripSearchSection.bucketList,
+  TripSearchSection.shopping,
 ];
 
 class TripItineraryCodec implements TripSectionCodec<TripItineraryItem> {
