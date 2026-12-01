@@ -3691,6 +3691,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String itineraryPartCheckIn(String place) {
+    return 'Check-in $place';
+  }
+
+  @override
+  String itineraryPartCheckOut(String place) {
+    return 'Check-out $place';
+  }
+
+  @override
   String itineraryUntil(String day) {
     return 'until $day';
   }

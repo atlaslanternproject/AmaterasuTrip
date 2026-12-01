@@ -11,8 +11,9 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.da
 
 enum TripItineraryKind { ref, free, freeDay }
 
-/// Part of a transport: one item each, linked to the same transport.
-enum TripItineraryPart { departure, stop, arrival }
+/// Part of a transport (departure, stops, arrival) or of a stay (check-in,
+/// check-out, 1.105.0): one item each, linked to the same element.
+enum TripItineraryPart { departure, stop, arrival, checkIn, checkOut }
 
 /// One name per neighbourhood: "Taito City", "Taito-ku" and "Taito" are
 /// the same zone (Google adds "City", "Ward" or "-ku").

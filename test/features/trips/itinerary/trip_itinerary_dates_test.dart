@@ -105,6 +105,13 @@ Future<FakeSectionStore<TripItineraryItem>> open(
   return store;
 }
 
+/// Parts of a transport (stays have check-in and check-out, 1.105.0).
+const transportParts = [
+  TripItineraryPart.departure,
+  TripItineraryPart.stop,
+  TripItineraryPart.arrival,
+];
+
 void main() {
   test('parts read the live data; new items at the end of the day', () {
     final items = flight.newItems(
@@ -112,7 +119,7 @@ void main() {
       uid: 'anna',
       fallbackDay: itineraryDay(2),
     );
-    expect(items.map((i) => i.part), TripItineraryPart.values);
+    expect(items.map((i) => i.part), transportParts);
     expect(items.map((i) => i.day), [
       itineraryDay(0),
       itineraryDay(0),
@@ -157,7 +164,7 @@ void main() {
     await tapKey(tester, 'itinerary-add-existing-f1');
     // No editor: the dates come from the transport.
     expect(find.byKey(const Key('itinerary-edit-save')), findsNothing);
-    expect(store.created.map((i) => i.part), TripItineraryPart.values);
+    expect(store.created.map((i) => i.part), transportParts);
     expect(store.created.first.order, 1);
   });
 

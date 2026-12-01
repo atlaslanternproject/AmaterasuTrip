@@ -67,13 +67,19 @@ class TripItineraryBody extends StatelessWidget {
         onAdd: onAdd,
       );
     }
-    // Pins in the one true order of each day, numbered like the cards.
+    // Pins in the one true order of each day, numbered like the cards; a
+    // stay has one pin (its first item), not one per item (1.105.0).
+    final stayPins = <String>{};
+    bool pinned(TripItineraryItem i) =>
+        (i.part != TripItineraryPart.checkIn &&
+            i.part != TripItineraryPart.checkOut) ||
+        stayPins.add('${i.section?.name}/${i.refId}');
     final points = [
       for (final d in days)
         if (TripItineraryLogic.ofDay(shown, d) case final day
             when day.isNotEmpty)
           for (final (n, i) in tripItineraryNumbered(day).indexed)
-            ?TripMapPoint.ofItem(i, number: n + 1),
+            if (pinned(i)) ?TripMapPoint.ofItem(i, number: n + 1),
     ];
     return Align(
       alignment: Alignment.topCenter,

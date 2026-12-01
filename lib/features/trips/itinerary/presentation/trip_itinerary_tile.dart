@@ -23,6 +23,8 @@ String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) =>
       TripItineraryPart.departure => l10n.itineraryPartDeparture(i.title),
       TripItineraryPart.stop => l10n.itineraryPartStop(i.title),
       TripItineraryPart.arrival => l10n.itineraryPartArrival(i.title),
+      TripItineraryPart.checkIn => l10n.itineraryPartCheckIn(i.title),
+      TripItineraryPart.checkOut => l10n.itineraryPartCheckOut(i.title),
       null => i.title,
     };
 

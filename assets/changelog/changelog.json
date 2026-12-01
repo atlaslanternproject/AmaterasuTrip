@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.105.0",
+      "date": "2026-12-01",
+      "it": ["Itinerario: un alloggio diventa due voci legate, \"Check-in\" il giorno di arrivo e \"Check-out\" il giorno di partenza, con gli orari dell'alloggio; cambiano insieme alle date dell'alloggio e si tolgono insieme.","Mappa dell'itinerario: un solo pin per alloggio."],
+      "en": ["Itinerary: a stay becomes two linked items, \"Check-in\" on the arrival day and \"Check-out\" on the departure day, with the stay's times; they follow the stay's dates and are removed together.","Itinerary map: one pin per stay."]
+    },
+    {
       "version": "1.104.2",
       "date": "2026-12-01",
       "it": ["Spesa personale da una sezione: dopo \"Crea spesa\" > Personale la card mostra \"Spesa personale\" con \"Vedi spesa\", visibile solo a te (gli altri non sanno che esiste).","\"Collega spesa esistente\" elenca anche le tue spese personali, con l'etichetta \"Personale\" o \"Gruppo\"; vale per alloggi, trasporti, prenotazioni, ristoranti e shopping."],
