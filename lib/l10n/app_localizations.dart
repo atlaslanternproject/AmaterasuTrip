@@ -539,48 +539,6 @@ abstract class AppLocalizations {
   /// **'Amaterasu Trip'**
   String get appName;
 
-  /// No description provided for @loginCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Login completed!'**
-  String get loginCompleted;
-
-  /// No description provided for @name.
-  ///
-  /// In en, this message translates to:
-  /// **'Name:'**
-  String get name;
-
-  /// No description provided for @noName.
-  ///
-  /// In en, this message translates to:
-  /// **'No name'**
-  String get noName;
-
-  /// No description provided for @email.
-  ///
-  /// In en, this message translates to:
-  /// **'Email:'**
-  String get email;
-
-  /// No description provided for @noEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'No email'**
-  String get noEmail;
-
-  /// No description provided for @uid.
-  ///
-  /// In en, this message translates to:
-  /// **'UID:'**
-  String get uid;
-
-  /// No description provided for @logoutTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Test logout'**
-  String get logoutTest;
-
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -8986,6 +8944,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forward'**
   String get stripNext;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi!'**
+  String get homeGreetingNoName;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up your trips from here.'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeNowTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'On the road now'**
+  String get homeNowTrip;
+
+  /// No description provided for @homeNextTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next trip'**
+  String get homeNextTrip;
+
+  /// No description provided for @homeCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Starts today} =1{Starts tomorrow} other{Starts in {count} days}}'**
+  String homeCountdown(int count);
+
+  /// No description provided for @homeOtherTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Other trips'**
+  String get homeOtherTrips;
+
+  /// No description provided for @homeNoTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no trips planned yet: create one to start.'**
+  String get homeNoTrips;
+
+  /// No description provided for @homeAllTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'All my trips'**
+  String get homeAllTrips;
+
+  /// No description provided for @homeTripsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the trips. Try again later.'**
+  String get homeTripsError;
 
   /// No description provided for @bucketLinkOpenFailed.
   ///
