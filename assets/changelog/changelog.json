@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.90.0",
+      "date": "2026-12-01",
+      "it": ["Itinerario: in «Previsto / fatto» puoi collegare anche un elemento del viaggio a «Fatto invece» (per esempio il ristorante dove sei andato davvero); la voce mostra il suo nome aggiornato.","«Condividi il giorno» usa gli stessi numeri e titoli dell'elenco (per esempio «2. 10:00 Arrivo a Narita») e aggiunge il «fatto invece»."],
+      "en": ["Itinerary: in «Planned / done» you can also link an item of the trip to «Done instead» (for example the restaurant you really went to); the entry shows its current name.","«Share the day» uses the same numbers and titles as the list (for example «2. 10:00 Arrival in Narita») and adds the «done instead»."]
+    },
+    {
       "version": "1.89.0",
       "date": "2026-12-01",
       "it": ["Alloggi: il nuovo alloggio parte dall'essenziale (luogo, tipo, date e stato); contatti, prenotazione, costo, servizi, arrivo, ospiti e note sono sotto «Aggiungi dettagli». In Modifica tutto resta come prima."],

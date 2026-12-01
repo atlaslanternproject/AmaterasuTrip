@@ -96,9 +96,18 @@ class _State extends ConsumerState<TripItineraryScreen> {
         ref.watch(tripItineraryItemsProvider(widget.tripId)).asData?.value ??
         const <TripItineraryItem>[];
     // Linked items always show the current data of their element.
+    TripItineraryItem liveOf(TripItineraryItem i) =>
+        live['${i.section?.name}/${i.refId}']?.applyTo(i) ?? i;
+    // "Fatto invece" with an element: its current name on the row.
     final all = [
-      for (final i in saved)
-        live['${i.section?.name}/${i.refId}']?.applyTo(i) ?? i,
+      for (final i in saved.map(liveOf))
+        i.actual == null && i.actualRefId != null
+            ? i.copyWith(
+                actual: () =>
+                    live['${i.actualSection?.name}/${i.actualRefId}']?.title ??
+                    l10n.itineraryActualLinked,
+              )
+            : i,
     ];
     final f = _filters.value;
     final today = TripItineraryLogic.dateOnly(DateTime.now());
@@ -159,11 +168,16 @@ class _State extends ConsumerState<TripItineraryScreen> {
         ),
       ),
       canDelete: (i) => i.createdByUid == _uid || trip?.ownerUid == _uid,
-      onEdit: (i) => _run(() async {
+      onEdit: (shown) => _run(() async {
+        // The saved item (not the row with the name of the element).
+        final i = liveOf(
+          saved.where((s) => s.id == shown.id).firstOrNull ?? shown,
+        );
         final changed = await editTripItineraryItem(
           context,
           item: i,
           days: days,
+          catalog: catalog,
           datesFromElement:
               live['${i.section?.name}/${i.refId}']?.dated ?? false,
         );

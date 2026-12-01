@@ -17,6 +17,15 @@ import 'trip_itinerary_thumb.dart';
 
 export 'trip_itinerary_thumb.dart';
 
+/// Title of an item as shown: "Partenza da Venezia" for a transport part.
+String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) =>
+    switch (i.part) {
+      TripItineraryPart.departure => l10n.itineraryPartDeparture(i.title),
+      TripItineraryPart.stop => l10n.itineraryPartStop(i.title),
+      TripItineraryPart.arrival => l10n.itineraryPartArrival(i.title),
+      null => i.title,
+    };
+
 class TripItineraryTile extends StatelessWidget {
   const TripItineraryTile({
     super.key,
@@ -72,12 +81,7 @@ class TripItineraryTile extends StatelessWidget {
         l10n.itineraryUntil(AmaterasuDates.day(context, i.endDay!)),
       tripItinerarySectionLabel(l10n, i),
     ].join(' · ');
-    final title = switch (i.part) {
-      TripItineraryPart.departure => l10n.itineraryPartDeparture(i.title),
-      TripItineraryPart.stop => l10n.itineraryPartStop(i.title),
-      TripItineraryPart.arrival => l10n.itineraryPartArrival(i.title),
-      null => i.title,
-    };
+    final title = tripItineraryTitle(l10n, i);
     return Container(
       key: Key('itinerary-item-${i.id}'),
       margin: const EdgeInsets.only(bottom: 8),

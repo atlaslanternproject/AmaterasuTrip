@@ -7121,6 +7121,18 @@ abstract class AppLocalizations {
   /// **'Add to the itinerary'**
   String get itineraryAddThis;
 
+  /// No description provided for @itineraryActualLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an item'**
+  String get itineraryActualLink;
+
+  /// No description provided for @itineraryActualLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked item'**
+  String get itineraryActualLinked;
+
   /// No description provided for @itineraryAdded.
   ///
   /// In en, this message translates to:

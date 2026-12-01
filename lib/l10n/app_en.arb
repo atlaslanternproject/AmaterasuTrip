@@ -1347,6 +1347,8 @@
   "itineraryMoveDown": "Move down",
   "itineraryAddNew": "New (open the section editor)",
   "itineraryAddThis": "Add to the itinerary",
+  "itineraryActualLink": "Link an item",
+  "itineraryActualLinked": "Linked item",
   "itineraryAdded": "Added to the itinerary.",
   "itineraryOpen": "Open",
   "itineraryReorder": "Reorder",
