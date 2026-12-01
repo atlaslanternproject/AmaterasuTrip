@@ -21,8 +21,9 @@ segna come lacuna o "da verificare". Da far rivedere a un professionista
 
 ## Lacune e punti da verificare
 1. Termini d'uso: da scrivere e pubblicare (oggi c'è solo l'informativa).
-2. Portabilità (GDPR art. 20): manca l'esportazione dei propri dati in un
-   file (oggi c'è solo l'esportazione delle spese del viaggio).
+2. RISOLTA (1.114.0): Impostazioni > Privacy > Esportazione dei dati scarica
+   in un solo file JSON (creato nel browser, nessun server) profilo,
+   segnalazioni e i dati dei propri viaggi; da citare nell'informativa.
 3. RISOLTA (1.49.1): le segnalazioni e le idee si cancellano insieme al
    profilo quando l'utente cancella l'account; l'informativa privacy le
    descrive (sezione "Segnalazioni e idee").

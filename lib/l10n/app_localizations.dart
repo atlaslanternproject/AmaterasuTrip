@@ -1142,7 +1142,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyExportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Information about obtaining a copy of your data.'**
+  /// **'Download a copy of your data in a file.'**
   String get privacyExportSubtitle;
 
   /// No description provided for @privacyPermissionsIntro.
@@ -1238,7 +1238,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyExportBody.
   ///
   /// In en, this message translates to:
-  /// **'Full personal data export will become available when travel data management and export features are implemented. No export control is shown until the feature is genuinely available.'**
+  /// **'The file (JSON format) contains your profile, your reports and, for every trip you are part of, the data you see in the app: sections, shared notes and checklists plus your private ones, the expenses you take part in, your private expenses and budget. It is created in the browser and goes through no server: keep it as a backup.'**
   String get privacyExportBody;
 
   /// No description provided for @profileUsername.
@@ -3628,6 +3628,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write a whole number of parts for each person (at least one part in total).'**
   String get budgetSplitPartsInvalid;
+
+  /// No description provided for @privacyExportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get privacyExportButton;
+
+  /// No description provided for @privacyExportBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file...'**
+  String get privacyExportBusy;
+
+  /// No description provided for @privacyExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'File downloaded: keep it as a copy of your data.'**
+  String get privacyExportDone;
+
+  /// No description provided for @privacyExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be created. Please try again.'**
+  String get privacyExportError;
 
   /// No description provided for @budgetYourBalance.
   ///

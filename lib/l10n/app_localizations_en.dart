@@ -543,7 +543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportTitle => 'Data export';
 
   @override
-  String get privacyExportSubtitle => 'Information about obtaining a copy of your data.';
+  String get privacyExportSubtitle => 'Download a copy of your data in a file.';
 
   @override
   String get privacyPermissionsIntro => 'Amaterasu only requests permissions required by the features you choose to use. Additional permissions may be introduced when new features become available.';
@@ -591,7 +591,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportHeading => 'A copy of your data';
 
   @override
-  String get privacyExportBody => 'Full personal data export will become available when travel data management and export features are implemented. No export control is shown until the feature is genuinely available.';
+  String get privacyExportBody => 'The file (JSON format) contains your profile, your reports and, for every trip you are part of, the data you see in the app: sections, shared notes and checklists plus your private ones, the expenses you take part in, your private expenses and budget. It is created in the browser and goes through no server: keep it as a backup.';
 
   @override
   String get profileUsername => 'Username';
@@ -1824,6 +1824,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetSplitPartsInvalid => 'Write a whole number of parts for each person (at least one part in total).';
+
+  @override
+  String get privacyExportButton => 'Download my data';
+
+  @override
+  String get privacyExportBusy => 'Preparing the file...';
+
+  @override
+  String get privacyExportDone => 'File downloaded: keep it as a copy of your data.';
+
+  @override
+  String get privacyExportError => 'The file could not be created. Please try again.';
 
   @override
   String get budgetYourBalance => 'Your finances';
