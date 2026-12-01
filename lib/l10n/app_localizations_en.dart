@@ -241,27 +241,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Amaterasu Trip';
 
   @override
-  String get loginCompleted => 'Login completed!';
-
-  @override
-  String get name => 'Name:';
-
-  @override
-  String get noName => 'No name';
-
-  @override
-  String get email => 'Email:';
-
-  @override
-  String get noEmail => 'No email';
-
-  @override
-  String get uid => 'UID:';
-
-  @override
-  String get logoutTest => 'Test logout';
-
-  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -4747,6 +4726,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stripNext => 'Forward';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get homeGreetingNoName => 'Hi!';
+
+  @override
+  String get homeSubtitle => 'Pick up your trips from here.';
+
+  @override
+  String get homeNowTrip => 'On the road now';
+
+  @override
+  String get homeNextTrip => 'Your next trip';
+
+  @override
+  String homeCountdown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Starts in $count days',
+      one: 'Starts tomorrow',
+      zero: 'Starts today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOtherTrips => 'Other trips';
+
+  @override
+  String get homeNoTrips => 'You have no trips planned yet: create one to start.';
+
+  @override
+  String get homeAllTrips => 'All my trips';
+
+  @override
+  String get homeTripsError => 'Could not load the trips. Try again later.';
 
   @override
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';

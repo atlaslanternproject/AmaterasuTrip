@@ -10,6 +10,7 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import '../widgets/trip_card.dart';
+import '../widgets/trip_card_for.dart';
 import '../widgets/trip_section_title.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -37,14 +38,13 @@ class TripsPage extends ConsumerWidget {
         final completedTrips = <Trip>[];
 
         for (final trip in trips) {
-          final startDate = _dateOnly(trip.startDate);
-
-          if (trip.status == TripStatus.closed) {
-            completedTrips.add(trip);
-          } else if (today.isBefore(startDate)) {
-            upcomingTrips.add(trip);
-          } else {
-            inProgressTrips.add(trip);
+          switch (tripCardStatusOf(trip, today)) {
+            case TripCardStatus.completed:
+              completedTrips.add(trip);
+            case TripCardStatus.upcoming:
+              upcomingTrips.add(trip);
+            case TripCardStatus.inProgress:
+              inProgressTrips.add(trip);
           }
         }
 
@@ -202,18 +202,12 @@ class TripsPage extends ConsumerWidget {
         separatorBuilder: (context, index) =>
             const SizedBox(height: AmaterasuSpacing.md),
         itemBuilder: (context, index) {
-          final trip = trips[index];
-
-          return TripCard(
+          // Shared card (also on the global Home), unchanged.
+          return tripCardFor(
+            context,
+            trips[index],
             status: status,
-            coverUrl: trip.coverUrl,
-            statusLabel: _statusLabel(l10n, status),
-            title: trip.name,
-            date: _formatDateRange(context, trip),
-            destination: trip.destination,
-            footer: _footerForTrip(l10n, trip, status, today),
-            progress: _progressForTrip(trip, status, today),
-            onTap: () => context.go('/trips/${trip.id}'),
+            today: today,
           );
         },
       ),
@@ -270,81 +264,6 @@ class TripsPage extends ConsumerWidget {
         ),
       ],
     );
-  }
-
-  String _statusLabel(AppLocalizations l10n, TripCardStatus status) {
-    switch (status) {
-      case TripCardStatus.inProgress:
-        return l10n.tripsInProgress;
-      case TripCardStatus.upcoming:
-        return l10n.tripsUpcoming;
-      case TripCardStatus.completed:
-        return l10n.tripsCompleted;
-    }
-  }
-
-  String _footerForTrip(
-    AppLocalizations l10n,
-    Trip trip,
-    TripCardStatus status,
-    DateTime today,
-  ) {
-    switch (status) {
-      case TripCardStatus.inProgress:
-        final totalDays =
-            _dateOnly(
-              trip.endDate,
-            ).difference(_dateOnly(trip.startDate)).inDays +
-            1;
-
-        final currentDay =
-            today.difference(_dateOnly(trip.startDate)).inDays + 1;
-
-        return l10n.tripsDayProgress(currentDay.clamp(1, totalDays), totalDays);
-
-      case TripCardStatus.upcoming:
-        return l10n.tripsUpcomingStatus;
-
-      case TripCardStatus.completed:
-        return l10n.tripsCompletedStatus;
-    }
-  }
-
-  double _progressForTrip(Trip trip, TripCardStatus status, DateTime today) {
-    switch (status) {
-      case TripCardStatus.inProgress:
-        final startDate = _dateOnly(trip.startDate);
-        final endDate = _dateOnly(trip.endDate);
-
-        final totalDays = endDate.difference(startDate).inDays + 1;
-
-        if (totalDays <= 0) {
-          return 0;
-        }
-
-        final currentDay = today.difference(startDate).inDays + 1;
-
-        return (currentDay / totalDays).clamp(0.0, 1.0);
-
-      case TripCardStatus.upcoming:
-        return 0;
-
-      case TripCardStatus.completed:
-        return 1;
-    }
-  }
-
-  String _formatDateRange(BuildContext context, Trip trip) {
-    final localizations = MaterialLocalizations.of(context);
-
-    final start = localizations.formatMediumDate(trip.startDate);
-    final end = localizations.formatMediumDate(trip.endDate);
-
-    return '$start — $end';
-  }
-
-  DateTime _dateOnly(DateTime date) {
-    return DateTime(date.year, date.month, date.day);
   }
 }
 

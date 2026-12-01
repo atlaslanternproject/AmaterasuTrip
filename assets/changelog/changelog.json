@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.95.0",
+      "date": "2026-12-01",
+      "it": ["Nuova Home: ti saluta con il tuo username, mette in evidenza il viaggio in corso o il prossimo (con «Parte tra N giorni»), poi gli altri viaggi, e ha i pulsanti «Nuovo viaggio» e «Tutti i miei viaggi». Non mostra più email né codici dell'account."],
+      "en": ["New Home: it greets you with your username, highlights the trip in progress or the next one (with «Starts in N days»), then the other trips, and has the «New trip» and «All my trips» buttons. It no longer shows the email or account codes."]
+    },
+    {
       "version": "1.94.0",
       "date": "2026-12-01",
       "it": ["Bucket list: link, «Apri in Google Maps» e foto usano gli stessi moduli delle altre sezioni (nuova scheda, «Copia link» se un link non si apre, foto con la stessa memoria di sessione). Nessun cambiamento nei dati."],

@@ -241,27 +241,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appName => 'Amaterasu Trip';
 
   @override
-  String get loginCompleted => 'Login completato!';
-
-  @override
-  String get name => 'Nome:';
-
-  @override
-  String get noName => 'Nessun nome';
-
-  @override
-  String get email => 'Email:';
-
-  @override
-  String get noEmail => 'Nessuna email';
-
-  @override
-  String get uid => 'UID:';
-
-  @override
-  String get logoutTest => 'Logout test';
-
-  @override
   String get settingsTitle => 'Impostazioni';
 
   @override
@@ -4747,6 +4726,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stripNext => 'Avanti';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Ciao, $name';
+  }
+
+  @override
+  String get homeGreetingNoName => 'Ciao!';
+
+  @override
+  String get homeSubtitle => 'Da qui riparti con i tuoi viaggi.';
+
+  @override
+  String get homeNowTrip => 'In viaggio adesso';
+
+  @override
+  String get homeNextTrip => 'Il prossimo viaggio';
+
+  @override
+  String homeCountdown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Parte tra $count giorni',
+      one: 'Parte domani',
+      zero: 'Parte oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOtherTrips => 'Altri viaggi';
+
+  @override
+  String get homeNoTrips => 'Non hai ancora viaggi in programma: creane uno per iniziare.';
+
+  @override
+  String get homeAllTrips => 'Tutti i miei viaggi';
+
+  @override
+  String get homeTripsError => 'Impossibile caricare i viaggi. Riprova più tardi.';
 
   @override
   String get bucketLinkOpenFailed => 'Impossibile aprire il link. Puoi copiarlo e aprirlo nel browser.';
