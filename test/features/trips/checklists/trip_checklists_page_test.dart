@@ -18,10 +18,13 @@ import '../sections/support/fake_section_store.dart';
 
 class FakeEntries implements TripChecklistEntries {
   final calls = <String>[];
+  final saved = <TripChecklistEntry>[];
 
   @override
-  Future<void> save(TripChecklist list, TripChecklistEntry entry) async =>
-      calls.add('save ${entry.text} ${entry.category} ${entry.quantity}');
+  Future<void> save(TripChecklist list, TripChecklistEntry entry) async {
+    saved.add(entry);
+    calls.add('save ${entry.text} ${entry.category} ${entry.quantity}');
+  }
 
   @override
   Future<void> remove(TripChecklist list, String entryId) async =>
@@ -142,7 +145,8 @@ void main() {
     );
     // Categories start reduced (1.88.0): open the one to use.
     await tapKey(tester, 'checklist-category-Vestiti');
-    expect(find.text('Bruno'), findsOneWidget);
+    // 1.111.0: the assignee is not shown (data kept).
+    expect(find.text('Bruno'), findsNothing);
     await tapKey(tester, 'checklist-check-b');
     await tester.enterText(
       find.byKey(const Key('checklist-add-Vestiti')),
@@ -196,5 +200,27 @@ void main() {
     tester.view.physicalSize = const Size(360, 2400);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  // 1.111.0 (decision 01/12): no assignee nor person filter in the
+  // interface; editing an entry keeps its saved assignee.
+  testWidgets('no assignee in the interface, data kept', (tester) async {
+    final (_, entries) = await open(
+      tester,
+      const TripChecklistDetailPage(tripId: 't1', listId: 'l1'),
+      lists: [sample],
+    );
+    await tapKey(tester, 'checklist-entries-filters');
+    expect(find.byKey(const Key('checklist-entries-person-all')), findsNothing);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'checklist-category-Vestiti');
+    await tapKey(tester, 'checklist-entry-b');
+    expect(
+      find.byKey(const Key('checklist-entry-assignee-bruno')),
+      findsNothing,
+    );
+    await tapKey(tester, 'checklist-entry-save');
+    expect(entries.saved.single.assigneeUid, 'bruno');
   });
 }

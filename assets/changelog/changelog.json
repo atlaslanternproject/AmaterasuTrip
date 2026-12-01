@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.111.0",
+      "date": "2026-12-01",
+      "it": ["Checklist: niente più assegnatario né filtro per persona (anche in stampa e CSV); le voci già assegnate restano salvate come prima."],
+      "en": ["Checklists: no assignee nor person filter anymore (also in print and CSV); entries already assigned stay saved as before."]
+    },
+    {
       "version": "1.110.1",
       "date": "2026-12-01",
       "it": ["Dettaglio spesa: \"Come si divide la spesa\" e \"Chi ha pagato il fornitore\" mostrano le quote nella stessa valuta del totale (stesso cambio), con l'importo originale in piccolo; la somma delle quote torna esattamente al totale.","Storico della spesa e metodi dichiarati: gli importi nella valuta della spesa sono indicati come \"Originale\"."],
