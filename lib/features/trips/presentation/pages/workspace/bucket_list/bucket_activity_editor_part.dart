@@ -351,24 +351,17 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                             Text(address!),
                           if (placeId != null)
                             TextButton.icon(
-                              onPressed: () async {
-                                // TODO(audit): stessa logica di lib/core/links (AmaterasuWebLink.googleMaps + AmaterasuLinkOpener.openMaps, che mostra anche l'errore).
-                                final url = Uri.https(
-                                  'www.google.com',
-                                  '/maps/search/',
-                                  {
-                                    'api': '1',
-                                    'query': name.text.isNotEmpty
-                                        ? name.text
-                                        : 'Place',
-                                    'query_place_id': placeId!,
-                                  },
-                                );
-                                await launchUrl(
-                                  url,
-                                  mode: LaunchMode.platformDefault,
-                                );
-                              },
+                              // Shared links module (COERENZA E4).
+                              onPressed: () => AmaterasuLinkOpener.openMaps(
+                                context,
+                                AmaterasuWebLink.googleMaps(
+                                  name: name.text.isNotEmpty
+                                      ? name.text
+                                      : 'Place',
+                                  placeId: placeId,
+                                )!,
+                                failedMessage: _l.bucketCouldNotOpenGoogle,
+                              ),
                               icon: const Icon(Icons.open_in_new),
                               label: Text(_l.bucketOpenMap),
                             ),

@@ -12,7 +12,7 @@ Cloud: GetPhotoMediaRequest 30 al giorno e 1 al minuto.
 | Places Autocomplete (Autocomplete Requests) | web/amaterasu_maps_bridge.js `amaterasuPlacesSearch` | campo luogo comune (pulsante Cerca/Invio), editor della bucket list (pulsante), pagina della destinazione (mentre si scrive, pausa 350 ms) | suggerimenti | token di sessione sì; minimo 2 caratteri |
 | Place Details (**Pro** per via di displayName) | maps_bridge `amaterasuPlaceDetails` | scelta finale di un suggerimento | id, displayName, formattedAddress, location, addressComponents | chiude la sessione (le richieste di Autocomplete della sessione non si pagano) |
 | Place Details Enterprise (contatti, orari, prezzo) | web/amaterasu_place_info.js `amaterasuPlaceInfoContacts` | scelta del luogo negli editor che compilano telefono e sito; "Contatta" e "Orari e prezzi" su richiesta | telefono, sito, orari, fascia di prezzo | cache di sessione per luogo |
-| Place Details solo foto (IDs only, senza costo) | amaterasu_place_info.js, amaterasu_bucket_photos.js | prima di ogni foto | photos | - |
+| Place Details solo foto (IDs only, senza costo) | amaterasu_place_info.js (dalla 1.94.0 anche per la bucket list, che prima aveva amaterasu_bucket_photos.js) | prima di ogni foto | photos | - |
 | **Place Photos** (GetPhotoMedia) | AmaterasuPlacePhotoCarousel (card di alloggi e sezioni), BucketPlacePhoto (card della bucket list) | **in automatico quando la card appare**; visore fino a 5 foto | 1 immagine per foto mostrata | URL in memoria per sessione; dopo un errore si riprovava alla riapertura |
 | Geocoding (reverse) | maps_bridge `amaterasuReverseGeocode` | tocco sulla mappa della destinazione | indirizzo | solo al tocco |
 
