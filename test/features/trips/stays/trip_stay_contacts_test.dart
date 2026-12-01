@@ -71,6 +71,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('stays-add')));
     await tester.pumpAndSettle();
+    await openStayDetails(tester);
     await tester.enterText(
       find.byKey(const Key('stay-property-url')),
       'https://mio.example',
@@ -120,6 +121,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('stays-add')));
     await tester.pumpAndSettle();
+    await openStayDetails(tester);
     Future<void> choosePlace() async {
       await tester.enterText(find.byKey(const Key('stay-search')), 'granvia');
       await tester.tap(find.byKey(const Key('stay-search-go')));

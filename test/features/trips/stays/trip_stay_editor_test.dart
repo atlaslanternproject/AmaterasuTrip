@@ -27,6 +27,7 @@ Future<void> openNew(WidgetTester tester, FakeTripStaysRepository repo) async {
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('stays-add')));
   await tester.pumpAndSettle();
+  await openStayDetails(tester);
 }
 
 Future<void> save(WidgetTester tester) async {

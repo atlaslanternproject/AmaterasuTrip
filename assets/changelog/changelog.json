@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.89.0",
+      "date": "2026-12-01",
+      "it": ["Alloggi: il nuovo alloggio parte dall'essenziale (luogo, tipo, date e stato); contatti, prenotazione, costo, servizi, arrivo, ospiti e note sono sotto «Aggiungi dettagli». In Modifica tutto resta come prima."],
+      "en": ["Stays: a new stay starts from the essentials (place, type, dates and status); contacts, booking, cost, services, arrival, guests and notes are under «Add details». When editing, everything stays as before."]
+    },
+    {
       "version": "1.88.0",
       "date": "2026-12-01",
       "it": ["Checklist: le categorie partono ridotte, con il riepilogo «3/8» in vista; tocca una categoria per aprirla."],

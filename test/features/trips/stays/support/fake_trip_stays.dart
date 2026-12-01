@@ -2,6 +2,7 @@
 // soggiorni di prova e l'app con i provider sostituiti.
 
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:amaterasutrip/features/trips/stays/data/trip_stays_repository.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
@@ -179,3 +180,13 @@ Widget staysTestApp(
     home: child,
   ),
 );
+
+/// New stay (1.89.0): open "Aggiungi dettagli", as a person would, so that
+/// every section of the editor can be reached.
+Future<void> openStayDetails(WidgetTester tester) async {
+  final details = find.byKey(const Key('stay-details'));
+  if (details.evaluate().isEmpty) return;
+  await tester.ensureVisible(details);
+  await tester.tap(find.text('Aggiungi dettagli'));
+  await tester.pumpAndSettle();
+}
