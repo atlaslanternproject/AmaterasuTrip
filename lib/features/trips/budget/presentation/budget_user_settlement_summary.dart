@@ -3,7 +3,6 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +12,7 @@ import 'budget_api.dart';
 import 'budget_display_amount.dart';
 import 'budget_people.dart';
 import '../calculations/budget_snapshot_debts.dart';
+import '../calculations/budget_user_balances.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -127,22 +127,16 @@ class _BudgetUserSettlementSummaryState
         final names = namesResult.data!;
         final uid = widget.api.currentUid;
 
-        final incoming = <String, Map<String, int>>{};
-        final outgoing = <String, Map<String, int>>{};
-        final incomingPending = <String, Map<String, int>>{};
-        final outgoingPending = <String, Map<String, int>>{};
+        final balances = BudgetUserBalances.compute(
+          expenses: _expenses,
+          refunds: _refunds,
+          uid: uid,
+        );
+        final incoming = balances.incoming;
+        final outgoing = balances.outgoing;
+        final incomingPending = balances.incomingPending;
+        final outgoingPending = balances.outgoingPending;
         final movements = <_Movement>[];
-
-        void add(
-          Map<String, Map<String, int>> target,
-          String currency,
-          String person,
-          int amount,
-        ) {
-          if (amount <= 0) return;
-          final map = target.putIfAbsent(currency, () => {});
-          map[person] = (map[person] ?? 0) + amount;
-        }
 
         for (final expense in _expenses.entries) {
           final data = expense.value;
@@ -173,34 +167,6 @@ class _BudgetUserSettlementSummaryState
               ),
             );
           }
-
-          for (final debt in _debts(snapshot)) {
-            final confirmed = BudgetSnapshotDebts.sumFor(
-              refunds,
-              debt.debtor,
-              debt.creditor,
-              BudgetSnapshotDebts.settledStatuses,
-            );
-            final pending = BudgetSnapshotDebts.sumFor(
-              refunds,
-              debt.debtor,
-              debt.creditor,
-              const {'pending'},
-            );
-
-            final remaining = math.max(0, debt.amount - confirmed);
-            final waiting = math.min(remaining, pending);
-
-            if (debt.creditor == uid) {
-              add(incoming, currency, debt.debtor, remaining);
-              add(incomingPending, currency, debt.debtor, waiting);
-            }
-
-            if (debt.debtor == uid) {
-              add(outgoing, currency, debt.creditor, remaining);
-              add(outgoingPending, currency, debt.creditor, waiting);
-            }
-          }
         }
 
         movements.sort((a, b) {
@@ -220,24 +186,7 @@ class _BudgetUserSettlementSummaryState
           required IconData icon,
           required bool incomingBalance,
         }) {
-          final rows = <({String currency, String person, int value})>[];
-
-          for (final entry in amounts.entries) {
-            for (final person in entry.value.entries) {
-              if (person.value > 0) {
-                rows.add((
-                  currency: entry.key,
-                  person: person.key,
-                  value: person.value,
-                ));
-              }
-            }
-          }
-
-          rows.sort((a, b) {
-            final currency = a.currency.compareTo(b.currency);
-            return currency != 0 ? currency : a.person.compareTo(b.person);
-          });
+          final rows = BudgetUserBalances.rows(amounts);
 
           final accent = incomingBalance
               ? AmaterasuColors.accentGold

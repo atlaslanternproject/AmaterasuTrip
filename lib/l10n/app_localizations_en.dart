@@ -4889,6 +4889,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tripHomeDebtsTitle => 'Open debts';
+
+  @override
+  String get tripHomeDebtsAfter => 'Bills to settle';
+
+  @override
+  String get tripHomeDebtsNone => 'Nothing left to settle.';
+
+  @override
+  String tripHomeYouOwe(String name) {
+    return 'You owe $name';
+  }
+
+  @override
+  String tripHomeOwesYou(String name) {
+    return '$name owes you';
+  }
+
+  @override
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
 
   @override

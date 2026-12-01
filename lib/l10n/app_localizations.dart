@@ -9167,6 +9167,36 @@ abstract class AppLocalizations {
   /// **'Today: {amount}'**
   String tripHomeSpentToday(String amount);
 
+  /// No description provided for @tripHomeDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open debts'**
+  String get tripHomeDebtsTitle;
+
+  /// No description provided for @tripHomeDebtsAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills to settle'**
+  String get tripHomeDebtsAfter;
+
+  /// No description provided for @tripHomeDebtsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to settle.'**
+  String get tripHomeDebtsNone;
+
+  /// No description provided for @tripHomeYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name}'**
+  String tripHomeYouOwe(String name);
+
+  /// No description provided for @tripHomeOwesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you'**
+  String tripHomeOwesYou(String name);
+
   /// No description provided for @bucketLinkOpenFailed.
   ///
   /// In en, this message translates to:
