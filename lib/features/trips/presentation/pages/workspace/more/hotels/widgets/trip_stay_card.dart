@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_cancellation_chip.dart';
 import 'trip_stay_card_dates.dart';
 import 'trip_stay_card_details.dart';
+import 'trip_stay_info.dart';
 import 'trip_stay_card_links.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_menu.dart';
 import 'trip_stay_labels.dart';
@@ -112,6 +113,15 @@ class TripStayCard extends StatelessWidget {
                           _Place(place),
                         ],
                       ],
+                    ),
+                  ),
+                  IconButton(
+                    key: Key('stay-info-button-${stay.id}'),
+                    tooltip: AppLocalizations.of(context)!.sectionsInfo,
+                    onPressed: () => showTripStayInfo(context, stay),
+                    icon: const Icon(
+                      Icons.info_outline_rounded,
+                      color: AmaterasuColors.textSecondary,
                     ),
                   ),
                   if (onEdit != null)

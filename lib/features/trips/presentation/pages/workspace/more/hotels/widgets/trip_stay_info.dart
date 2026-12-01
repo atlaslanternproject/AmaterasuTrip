@@ -1,0 +1,73 @@
+// "Info" di un alloggio (1.86.0, Giro 5): la stessa finestra comune delle
+// sezioni (showTripSectionInfo) con i dati importanti dell'alloggio: date
+// di check-in e check-out con le notti, indirizzo, stato, codice, note e
+// link. Sola lettura, nessun dato dell'alloggio cambiato.
+
+import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_stay_labels.dart';
+
+/// The Info card of [stay], built like the cards of the new sections.
+TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
+  final l10n = AppLocalizations.of(context)!;
+  String when(DateTime day, String? time) => [
+    AmaterasuDates.day(context, day),
+    if (time != null) AmaterasuDates.time(context, time),
+  ].join(' ');
+  return TripSectionEntry(
+    id: stay.id,
+    icon: TripStayLabels.typeIcon(stay.type),
+    title: stay.name,
+    subtitle: [
+      ?stay.address,
+      if (stay.address == null) ?stay.city,
+    ].join(', ').ifEmpty,
+    highlight:
+        '${l10n.staysCheckIn} ${when(stay.checkInDate, stay.checkInTime)} · '
+        '${l10n.staysCheckOut} ${when(stay.checkOutDate, stay.checkOutTime)} · '
+        '${l10n.staysNights(stay.nights)}',
+    chips: [
+      TripSectionChip(
+        label: TripStayLabels.status(stay.status, l10n),
+        color: TripStayLabels.statusColor(stay.status),
+      ),
+      if (stay.type != null)
+        TripSectionChip(
+          label: TripStayLabels.type(stay.type!, l10n),
+          color: AmaterasuColors.accentGold,
+        ),
+    ],
+    lines: [
+      if (stay.confirmationCode case final code?)
+        TripSectionLine(
+          Icons.confirmation_number_outlined,
+          l10n.staysConfirmationCode(code),
+        ),
+      if (stay.notes case final notes?)
+        TripSectionLine(Icons.notes_rounded, notes),
+    ],
+    links: [
+      if (stay.bookingUrl case final url?) (l10n.staysInfoBooking, url),
+      if (stay.propertyUrl case final url?) (stay.name, url),
+    ],
+    photoPlaceId: stay.googlePlaceId,
+  );
+}
+
+Future<void> showTripStayInfo(BuildContext context, TripStay stay) =>
+    showTripSectionInfo(
+      context,
+      keyPrefix: 'stay',
+      entry: tripStayInfoEntry(context, stay),
+    );
+
+extension on String {
+  String? get ifEmpty => isEmpty ? null : this;
+}
