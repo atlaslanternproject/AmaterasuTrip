@@ -34,6 +34,7 @@ Future<void> open(
   final key = stays.isEmpty ? 'stays-add' : 'stay-edit-${stays.first.id}';
   await tester.tap(find.byKey(Key(key)));
   await tester.pumpAndSettle();
+  await openStayDetails(tester);
 }
 
 Future<void> tapKey(WidgetTester tester, String key) async {

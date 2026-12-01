@@ -1965,3 +1965,11 @@ Prossimo: 5d passi guidati di alloggi e bucket list (moduli approvati), 5e categ
 Dall'elenco dei casi: l'unica che partiva aperta erano le categorie delle checklist (AmaterasuFoldSection); ora partono ridotte con il riepilogo "3/8". Gli altri casi (budget, Converti, storico della spesa) erano già chiusi; le Novità aprono solo l'ultima versione (resta). Test checklist aggiornati (aprono la categoria come una persona).
 Prova: Checklist > una lista: categorie chiuse con "3/8"; tocca per aprire.
 Prossimo: 5d passi guidati di alloggi e bucket list (moduli approvati).
+
+### 5d Passi guidati degli alloggi (1.89.0)
+Valutazione (regola 1): (a) l'editor degli alloggi (approvato) mostrava tutte le sezioni; i passi guidati servono solo per trasporti con più tratte (fatto con gli Scali a tendina, 1.75.0) e alloggi; la bucket list non è tra i casi richiesti e resta com'è; (b) nel nuovo alloggio luogo, tipo, date e stato in vista e il resto in una sola tendina "Aggiungi dettagli" (AmaterasuFoldSection, stessa del componente comune; aperta se c'è un errore); in Modifica stesso ordine di prima; (c) alloggi (modulo approvato), cosa cambia: solo come si presentano le sezioni del nuovo alloggio; nessun dato, campo, controllo o regola. Test: aiuto openStayDetails (apre la tendina come una persona), nuovo trip_stay_steps_test.
+Prova: Alloggi > Nuovo alloggio: luogo, tipo, date e stato; "Aggiungi dettagli" per il resto; Modifica di un alloggio: come prima.
+
+### Riepilogo Giro 5 (1.85.0 - 1.89.0)
+Fatto: Info sulle card delle sezioni nuove e dell'Itinerario (1.85.0), Info su alloggi e bucket list (1.86.0), "Aggiungi dettagli" negli editor del Nuovo (1.87.0), categorie delle checklist ridotte (1.88.0), passi guidati degli alloggi (1.89.0).
+Prossimo: Giro 6, Itinerario passi 2-5 (MAPPA-ITINERARIO sezione 7) con le decisioni dei giri 3-4.

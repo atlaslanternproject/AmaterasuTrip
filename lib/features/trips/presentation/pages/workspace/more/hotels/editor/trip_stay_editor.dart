@@ -4,6 +4,7 @@
 // ospiti e note; al salvataggio mostra i problemi trovati con messaggi chiari.
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -100,6 +101,52 @@ class _TripStayEditorState extends State<TripStayEditor> {
     }
   }
 
+  /// New stay (Giro 5, 1.89.0): place, type, dates and status first, the
+  /// rest under "Aggiungi dettagli"; editing: the same order as before.
+  List<Widget> _sections(BuildContext context) {
+    final place = TripStayPlaceSection(
+      draft: _draft,
+      places: widget.places,
+      placeInfo: widget.placeInfo,
+      onChanged: _changed,
+    );
+    final type = TripStayTypeSection(draft: _draft, onChanged: _changed);
+    final contacts = TripStayContactsSection(
+      draft: _draft,
+      onChanged: _changed,
+    );
+    final dates = TripStayDatesSection(draft: _draft, onChanged: _changed);
+    final status = TripStayStatusSection(draft: _draft, onChanged: _changed);
+    final rest = [
+      TripStayBookingSection(draft: _draft, onChanged: _changed),
+      TripStayCostSection(draft: _draft, onChanged: _changed),
+      TripStayServicesSection(draft: _draft, onChanged: _changed),
+      TripStayArrivalSection(draft: _draft, onChanged: _changed),
+      TripStayGuestsSection(
+        draft: _draft,
+        memberNames: widget.memberNames,
+        onChanged: _changed,
+      ),
+      TripStayNotesSection(draft: _draft),
+    ];
+    if (!_draft.isNew) return [place, type, contacts, dates, status, ...rest];
+    return [
+      place,
+      type,
+      dates,
+      status,
+      AmaterasuFoldSection(
+        key: const Key('stay-details'),
+        title: AppLocalizations.of(context)!.sectionsAddDetails,
+        icon: Icons.add_circle_outline_rounded,
+        initiallyOpen: false,
+        // A problem in a detail: open so that it can be seen.
+        forceOpen: _messages.isNotEmpty,
+        children: [contacts, ...rest],
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -121,30 +168,7 @@ class _TripStayEditorState extends State<TripStayEditor> {
         Flexible(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              children: [
-                TripStayPlaceSection(
-                  draft: _draft,
-                  places: widget.places,
-                  placeInfo: widget.placeInfo,
-                  onChanged: _changed,
-                ),
-                TripStayTypeSection(draft: _draft, onChanged: _changed),
-                TripStayContactsSection(draft: _draft, onChanged: _changed),
-                TripStayDatesSection(draft: _draft, onChanged: _changed),
-                TripStayStatusSection(draft: _draft, onChanged: _changed),
-                TripStayBookingSection(draft: _draft, onChanged: _changed),
-                TripStayCostSection(draft: _draft, onChanged: _changed),
-                TripStayServicesSection(draft: _draft, onChanged: _changed),
-                TripStayArrivalSection(draft: _draft, onChanged: _changed),
-                TripStayGuestsSection(
-                  draft: _draft,
-                  memberNames: widget.memberNames,
-                  onChanged: _changed,
-                ),
-                TripStayNotesSection(draft: _draft),
-              ],
-            ),
+            child: Column(children: _sections(context)),
           ),
         ),
         for (final message in _messages)

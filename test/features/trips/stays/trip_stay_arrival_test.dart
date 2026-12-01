@@ -110,6 +110,7 @@ void main() {
     final repo = FakeTripStaysRepository();
     await open(tester, repo);
     await tapKey(tester, 'stays-add');
+    await openStayDetails(tester);
     await tester.enterText(find.byKey(const Key('stay-name')), 'Ryokan');
     await tester.enterText(find.byKey(const Key('stay-door-code')), '4321');
     await tester.enterText(find.byKey(const Key('stay-wifi-name')), 'Casa');
