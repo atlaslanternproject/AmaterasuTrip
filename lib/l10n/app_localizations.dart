@@ -9137,6 +9137,36 @@ abstract class AppLocalizations {
   /// **'Add note'**
   String get tripHomeAddNote;
 
+  /// No description provided for @tripHomeWeatherToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s weather'**
+  String get tripHomeWeatherToday;
+
+  /// No description provided for @tripHomeWeatherStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather on departure ({day})'**
+  String tripHomeWeatherStart(String day);
+
+  /// No description provided for @tripHomeSpentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get tripHomeSpentTitle;
+
+  /// No description provided for @tripHomeSpentSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'So far: {amount}'**
+  String tripHomeSpentSoFar(String amount);
+
+  /// No description provided for @tripHomeSpentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {amount}'**
+  String tripHomeSpentToday(String amount);
+
   /// No description provided for @bucketLinkOpenFailed.
   ///
   /// In en, this message translates to:

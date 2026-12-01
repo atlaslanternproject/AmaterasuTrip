@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.99.0",
+      "date": "2026-12-01",
+      "it": ["Home del viaggio: meteo della partenza (prima del viaggio) o di oggi (durante), con un tocco per la pagina Meteo.","Spese finora e, durante il viaggio, spese di oggi: stessi totali delle Statistiche e del budget."],
+      "en": ["Trip home: weather on departure (before the trip) or today (during), tap for the Weather page.","Expenses so far and, during the trip, today's expenses: same totals as Statistics and the budget."]
+    },
+    {
       "version": "1.98.0",
       "date": "2026-12-01",
       "it": ["Home del viaggio, durante il viaggio: \"Oggi\" con gli impegni del giorno in ordine di orario (alloggi, trasporti, prenotazioni, ristoranti, voci libere dell'Itinerario) e il prossimo evento evidenziato.","\"Sul posto\": ora locale della destinazione e numeri di emergenza del paese.","Azioni rapide: Aggiungi spesa e Aggiungi nota direttamente dalla home."],
