@@ -1,5 +1,6 @@
 // Card del login: email o username, password, "ricordami",
-// recupero password e accesso con Google/Discord.
+// recupero password e accesso con Google (Discord nascosto finché non è
+// attivo, 1.115.1).
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -222,8 +223,10 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               }
             },
           ),
-          const SizedBox(height: 12),
-          const AmaterasuDiscordButton(),
+          if (amaterasuDiscordEnabled) ...[
+            const SizedBox(height: 12),
+            const AmaterasuDiscordButton(),
+          ],
           const SizedBox(height: 20),
           TextButton(
             onPressed: () {
