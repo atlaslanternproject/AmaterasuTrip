@@ -1,6 +1,7 @@
 import {randomUUID} from "crypto";
 import {FieldValue, getFirestore} from "firebase-admin/firestore";
-import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {noteAppCheck} from "../shared/app-check-monitor";
 
 // AMATERASU_BUCKET_DELETE_A3
 const db = getFirestore();
@@ -37,6 +38,7 @@ export const approveBucketActivityDeletion = onCall(
     timeoutSeconds: 300,
   },
   async (request) => {
+    noteAppCheck(request);
     const uid = request.auth?.uid;
 
     if (!uid) {

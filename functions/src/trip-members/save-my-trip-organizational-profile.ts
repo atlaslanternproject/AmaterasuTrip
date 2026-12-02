@@ -1,10 +1,12 @@
 import {getFirestore, FieldValue} from "firebase-admin/firestore";
+import {noteAppCheck} from "../shared/app-check-monitor";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 const db = getFirestore();
 
 export const saveMyTripOrganizationalProfile = onCall(
   async (request) => {
+    noteAppCheck(request);
     const uid = request.auth?.uid;
     if (!uid) {
       throw new HttpsError("unauthenticated", "Sign-in required.");

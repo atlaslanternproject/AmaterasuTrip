@@ -1,10 +1,12 @@
 import {getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {noteAppCheck} from "../shared/app-check-monitor";
 import {hashInviteToken} from "./trip-invite-helpers";
 
 const db = getFirestore();
 
 export const validateTripInvite = onCall(async (request) => {
+  noteAppCheck(request);
   const tripId = request.data?.tripId;
   const token = request.data?.token;
 

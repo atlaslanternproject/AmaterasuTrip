@@ -11,6 +11,7 @@ import {
 import {
   isTripMember,
 } from "../shared/trip-access";
+import {noteAppCheck} from "../shared/app-check-monitor";
 
 const db = getFirestore();
 
@@ -19,6 +20,7 @@ export const setTripStatus = onCall(
     region: "europe-west1",
   },
   async (request) => {
+    noteAppCheck(request);
     const uid = request.auth?.uid;
 
     if (uid == null) {

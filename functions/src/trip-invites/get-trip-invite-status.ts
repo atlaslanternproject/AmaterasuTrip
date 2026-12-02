@@ -1,10 +1,12 @@
 import {getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {noteAppCheck} from "../shared/app-check-monitor";
 import {canManageTripInvitations} from "./trip-invite-helpers";
 
 const db = getFirestore();
 
 export const getTripInviteStatus = onCall(async (request) => {
+  noteAppCheck(request);
   const uid = request.auth?.uid;
 
   if (uid == null) {

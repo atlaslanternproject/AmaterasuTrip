@@ -1,9 +1,11 @@
 import {getFirestore} from "firebase-admin/firestore";
+import {noteAppCheck} from "../shared/app-check-monitor";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 const db = getFirestore();
 
 export const listTripMembers = onCall(async (request) => {
+  noteAppCheck(request);
   const uid = request.auth?.uid;
 
   if (uid == null) {

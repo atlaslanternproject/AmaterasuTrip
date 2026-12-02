@@ -3,6 +3,7 @@ import {getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 import {planAccountDeletionTrips} from "./account-deletion-trip-inventory";
+import {noteAppCheck} from "../shared/app-check-monitor";
 
 /**
  * Read-only account deletion inventory.
@@ -13,6 +14,7 @@ import {planAccountDeletionTrips} from "./account-deletion-trip-inventory";
 export const inspectAccountDeletionTrips = onCall(
   {region: "europe-west1"},
   async (request) => {
+    noteAppCheck(request);
     const uid = request.auth?.uid;
 
     if (typeof uid !== "string" || uid.length === 0) {

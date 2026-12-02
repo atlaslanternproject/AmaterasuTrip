@@ -14,6 +14,7 @@ import {
   deleteTripStorage,
   planTripStorageDeletion,
 } from "./delete-trip-storage";
+import {noteAppCheck} from "../shared/app-check-monitor";
 
 
 const db = getFirestore();
@@ -24,6 +25,7 @@ export const deleteTrip = onCall(
     timeoutSeconds: 300,
   },
   async (request) => {
+    noteAppCheck(request);
     const uid = request.auth?.uid;
 
     if (uid == null) {
