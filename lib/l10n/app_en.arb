@@ -702,6 +702,8 @@
   "privacyExportBusy": "Preparing the file...",
   "privacyExportDone": "File downloaded: keep it as a copy of your data.",
   "privacyExportError": "The file could not be created. Please try again.",
+  "memoryPlace": "Place (optional)",
+  "memoryMap": "Map of memories",
   "budgetYourBalance": "Your finances",
   "budgetRevisionApprove": "Approve",
   "budgetRevisionApproved": "Approved",

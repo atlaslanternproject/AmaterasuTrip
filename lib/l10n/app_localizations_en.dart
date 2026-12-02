@@ -1838,6 +1838,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportError => 'The file could not be created. Please try again.';
 
   @override
+  String get memoryPlace => 'Place (optional)';
+
+  @override
+  String get memoryMap => 'Map of memories';
+
+  @override
   String get budgetYourBalance => 'Your finances';
 
   @override

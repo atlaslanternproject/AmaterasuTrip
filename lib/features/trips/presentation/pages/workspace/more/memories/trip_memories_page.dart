@@ -19,6 +19,9 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_memory_editor.dart';
 import 'widgets/trip_memory_entry.dart';
+import 'widgets/trip_memories_map.dart';
+import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 
 class TripMemoriesPage extends ConsumerStatefulWidget {
   const TripMemoriesPage({
@@ -60,6 +63,7 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
         authorUid: uid,
         initial: initial,
         today: widget.today,
+        places: ref.read(amaterasuPlaceSearchProvider),
         onSave: (item) =>
             initial == null ? store.create(item) : store.update(item),
       ),
@@ -117,7 +121,23 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
                 keyPrefix: 'memory',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  if (tripMemoryPoints(items).isNotEmpty)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: AmaterasuButton.secondary(
+                        key: const Key('memory-map'),
+                        icon: Icons.map_outlined,
+                        label: l10n.memoryMap,
+                        onPressed: () => showTripMemoriesMap(
+                          context,
+                          tripId: tripId,
+                          items: items,
+                        ),
+                      ),
+                    ),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (m) => tripMemoryEntry(context, m, nameOf),
                 onEdit: _edit,
                 canDelete: (m) =>

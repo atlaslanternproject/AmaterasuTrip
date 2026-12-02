@@ -1449,9 +1449,12 @@ service cloud.firestore {
       function validMemory(data) {
         return sectionBase(data, ['kind'], [
           'kind', 'date', 'text', 'rating', 'moment', 'title', 'url',
-          'usefulLinks'
+          'usefulLinks', 'placeName', 'placeAddress', 'placePlaceId',
+          'placeLatitude', 'placeLongitude'
         ])
           && sectionLinks(data)
+          // v1.115.0: optional place of a diary page (Mappa dei ricordi).
+          && sectionPlace(data, 'place')
           && data.kind in ['day', 'album']
           && sectionDay(data, 'date')
           && sectionText(data, 'text', 10000)

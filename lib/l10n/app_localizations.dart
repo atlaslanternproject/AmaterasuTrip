@@ -3653,6 +3653,18 @@ abstract class AppLocalizations {
   /// **'The file could not be created. Please try again.'**
   String get privacyExportError;
 
+  /// No description provided for @memoryPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get memoryPlace;
+
+  /// No description provided for @memoryMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of memories'**
+  String get memoryMap;
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:
