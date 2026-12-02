@@ -177,8 +177,10 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               );
             },
           ),
-          const SizedBox(height: 12),
-          AmaterasuDiscordButton(onPressed: () {}),
+          if (amaterasuDiscordEnabled) ...[
+            const SizedBox(height: 12),
+            AmaterasuDiscordButton(onPressed: () {}),
+          ],
           const SizedBox(height: AmaterasuSpacing.md),
           TextButton(
             onPressed: () {

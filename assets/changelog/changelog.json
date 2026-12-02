@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.115.1",
+      "date": "2026-12-02",
+      "it": ["Accesso e registrazione: il pulsante Discord è nascosto finché l'accesso con Discord non sarà attivo (nella registrazione sembrava attivo ma non faceva nulla)."],
+      "en": ["Sign-in and sign-up: the Discord button is hidden until Discord sign-in works (in sign-up it looked active but did nothing)."]
+    },
+    {
       "version": "1.115.0",
       "date": "2026-12-02",
       "it": ["Ricordi: ogni pagina di diario può avere un luogo (facoltativo, con la ricerca dei luoghi).","Nuova \"Mappa dei ricordi\" nella pagina Ricordi: un pin per ogni giorno con un luogo, nell'ordine dei giorni."],
