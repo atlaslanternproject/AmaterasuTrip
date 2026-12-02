@@ -2,6 +2,7 @@
 // controlli con i limiti di firestore.rules: il diario ha la data, l'album
 // ha nome e link.
 
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_links.dart';
@@ -18,7 +19,7 @@ class TripMemoryCodec implements TripSectionCodec<TripMemory> {
   String get collection => 'memories';
 
   @override
-  List<String> get optionalKeys => const [
+  List<String> get optionalKeys => [
     'date',
     'text',
     'rating',
@@ -26,6 +27,7 @@ class TripMemoryCodec implements TripSectionCodec<TripMemory> {
     'title',
     'url',
     'usefulLinks',
+    ...TripSectionPlace.keys('place'),
   ];
 
   @override
@@ -43,6 +45,7 @@ class TripMemoryCodec implements TripSectionCodec<TripMemory> {
       'title': ?text(item.title),
       'url': ?text(item.url),
       ...TripSectionLinks.toMap(item.usefulLinks),
+      ...item.place.toMap('place'),
     };
   }
 
@@ -72,6 +75,7 @@ class TripMemoryCodec implements TripSectionCodec<TripMemory> {
       title: text('title'),
       url: text('url'),
       usefulLinks: TripSectionLinks.read(data),
+      place: TripSectionPlace.fromMap(data, 'place'),
     );
   }
 

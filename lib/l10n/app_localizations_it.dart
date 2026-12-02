@@ -1838,6 +1838,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyExportError => 'Non è stato possibile creare il file. Riprova.';
 
   @override
+  String get memoryPlace => 'Luogo (facoltativo)';
+
+  @override
+  String get memoryMap => 'Mappa dei ricordi';
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override

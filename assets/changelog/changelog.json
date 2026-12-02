@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.115.0",
+      "date": "2026-12-02",
+      "it": ["Ricordi: ogni pagina di diario può avere un luogo (facoltativo, con la ricerca dei luoghi).","Nuova \"Mappa dei ricordi\" nella pagina Ricordi: un pin per ogni giorno con un luogo, nell'ordine dei giorni."],
+      "en": ["Memories: every diary page can have a place (optional, with the place search).","New \"Map of memories\" in the Memories page: a pin for every day with a place, in day order."]
+    },
+    {
       "version": "1.114.0",
       "date": "2026-12-01",
       "it": ["Impostazioni > Privacy > Esportazione dei dati: \"Scarica i miei dati\" crea un solo file con il tuo profilo, le tue segnalazioni e i dati dei tuoi viaggi (sezioni, note e checklist, spese, budget). Viene creato nel browser senza passare da un server: tienilo come backup."],

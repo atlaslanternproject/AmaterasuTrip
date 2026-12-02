@@ -19,6 +19,9 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_picker
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 
 class TripMemoryEditor extends StatefulWidget {
   const TripMemoryEditor({
@@ -28,6 +31,7 @@ class TripMemoryEditor extends StatefulWidget {
     required this.onSave,
     this.initial,
     this.today,
+    this.places,
   });
 
   final String tripId;
@@ -35,6 +39,9 @@ class TripMemoryEditor extends StatefulWidget {
   final Future<void> Function(TripMemory item) onSave;
   final TripMemory? initial;
   final DateTime? today;
+
+  /// Google place search (1.115.0); null: no place field.
+  final DestinationPlacesService? places;
 
   @override
   State<TripMemoryEditor> createState() => _TripMemoryEditorState();
@@ -51,6 +58,9 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
   late final _text = TextEditingController(text: _i?.text);
   late final _title = TextEditingController(text: _i?.title);
   late final _url = TextEditingController(text: _i?.url);
+  late final _place = TripSectionPlaceDraft(
+    widget.initial?.place ?? const TripSectionPlace(),
+  );
   late final _links = AmaterasuLinksDraft(
     widget.initial?.usefulLinks ?? const [],
   );
@@ -58,6 +68,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
   @override
   void dispose() {
     _links.dispose();
+    _place.dispose();
     for (final c in [_moment, _text, _title, _url]) {
       c.dispose();
     }
@@ -80,6 +91,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
       title: album ? clean(_title) : null,
       url: album ? clean(_url) : null,
       usefulLinks: _links.links,
+      place: album ? const TripSectionPlace() : _place.toPlace(),
     );
     return saveWith(
       problems: [
@@ -174,6 +186,14 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
                 onChanged: (r) => setState(() => _rating = r),
               ),
               _field('moment', _moment, l10n.memoryMoment, 300),
+              if (widget.places case final places?)
+                TripSectionPlaceField(
+                  keyPrefix: 'memory-place',
+                  label: l10n.memoryPlace,
+                  draft: _place,
+                  places: places,
+                  onChanged: () => setState(() {}),
+                ),
               _field('text', _text, l10n.memoryText, 10000, lines: 4),
             ],
           ),

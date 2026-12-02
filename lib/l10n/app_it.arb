@@ -702,6 +702,8 @@
   "privacyExportBusy": "Preparo il file...",
   "privacyExportDone": "File scaricato: tienilo come copia dei tuoi dati.",
   "privacyExportError": "Non è stato possibile creare il file. Riprova.",
+  "memoryPlace": "Luogo (facoltativo)",
+  "memoryMap": "Mappa dei ricordi",
   "budgetYourBalance": "La tua situazione",
   "budgetRevisionApprove": "Approva",
   "budgetRevisionApproved": "Ha approvato",

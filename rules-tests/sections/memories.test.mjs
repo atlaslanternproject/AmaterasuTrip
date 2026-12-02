@@ -45,3 +45,15 @@ test('memories: diary page and album link', async () => {
     ...base(MEMBER), kind: 'album', title: 'Foto',
   }));
 });
+
+test('memories: optional place of a diary page (v1.115.0)', async () => {
+  await assertSucceeds(setDoc(ref(MEMBER, 'with-place'), day(MEMBER, {
+    placeName: 'Nara Park', placeLatitude: 34.68, placeLongitude: 135.84,
+  })));
+  await assertFails(setDoc(ref(MEMBER, 'bad-place'), day(MEMBER, {
+    placeName: 'Nara', placeLatitude: 120, placeLongitude: 135.84,
+  })));
+  await assertFails(setDoc(ref(MEMBER, 'bad-name'), day(MEMBER, {
+    placeName: 'x'.repeat(201),
+  })));
+});

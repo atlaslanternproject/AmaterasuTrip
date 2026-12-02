@@ -1,8 +1,10 @@
 // Un ricordo del viaggio: pagina di diario di un giorno (testo, valutazione
 // del giorno da 1 a 5, "il momento del giorno", autore) oppure link a un
-// album esterno. Nessuna foto viene caricata su Firebase.
+// album esterno. Nessuna foto viene caricata su Firebase. Dalla 1.115.0 una
+// pagina di diario può avere un luogo (Mappa dei ricordi).
 
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 
 enum TripMemoryKind { day, album }
 
@@ -19,6 +21,7 @@ class TripMemory implements TripSectionItem {
     this.title,
     this.url,
     this.usefulLinks = const [],
+    this.place = const TripSectionPlace(),
   });
 
   @override
@@ -50,6 +53,9 @@ class TripMemory implements TripSectionItem {
 
   /// Useful links (TripSectionLinks), as in the bucket list.
   final List<String> usefulLinks;
+
+  /// Where the day happened (optional, diary only): its pin on the map.
+  final TripSectionPlace place;
 
   @override
   String get displayName => title ?? moment ?? text ?? '';
