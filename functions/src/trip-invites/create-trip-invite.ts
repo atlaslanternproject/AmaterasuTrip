@@ -2,11 +2,13 @@ import {randomBytes} from "crypto";
 
 import {getFirestore, FieldValue} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {noteAppCheck} from "../shared/app-check-monitor";
 import {hashInviteToken, canManageTripInvitations} from "./trip-invite-helpers";
 
 const db = getFirestore();
 
 export const createTripInvite = onCall(async (request) => {
+  noteAppCheck(request);
   const uid = request.auth?.uid;
 
   if (uid == null) {

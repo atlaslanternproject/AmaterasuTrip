@@ -21,6 +21,7 @@ import {
   cleanupFailedDuplicate,
   copyCollectionTree,
 } from "./duplicate-trip-copy";
+import {noteAppCheck} from "../shared/app-check-monitor";
 
 const db = getFirestore();
 
@@ -30,6 +31,7 @@ export const duplicateTrip = onCall(
     timeoutSeconds: 300,
   },
   async (request) => {
+    noteAppCheck(request);
     const uid = request.auth?.uid;
 
     if (uid == null) {

@@ -2166,3 +2166,9 @@ Decisione dell'utente: nascondere il pulsante Discord finché non è attivo.
 Valutazione (regola 1): (a) il pulsante compariva nell'accesso (disattivato) e nella registrazione (attivo ma senza azione); (b) costante amaterasuDiscordEnabled = false nel file del pulsante: accesso e registrazione lo mostrano solo quando sarà vera; il pulsante resta nel progetto per quando l'accesso con Discord sarà fatto; (c) accesso e registrazione: solo il pulsante, nessun altro cambio. Test: amaterasu_discord_hidden_test.
 Prova: pagine di accesso e di registrazione: solo il pulsante Google.
 Tutte le decisioni dell'audit del 01/12 sono state applicate (1.111.0-1.115.1).
+
+### Sicurezza (02/12/2026)
+#### 1) App Check sulle Cloud Functions, sola verifica (1.116.0)
+Valutazione (regola 1): (a) l'app manda già il gettone App Check (reCAPTCHA Enterprise sul web, lib/core/security/firebase_app_check_bootstrap.dart); le funzioni non lo controllavano (enforceAppCheck: 0); (b) nuovo functions/src/shared/app-check-monitor.ts (noteAppCheck): una chiamata senza gettone valido scrive nei log "appcheck-missing" (nome della funzione, utente collegato sì/no) e prosegue; chiamato da requireVerifiedUid (16 file) e all'inizio delle altre 15 funzioni chiamabili; tutte le 34 funzioni chiamabili ripubblicate; (c) nessun blocco, nessun dato o regola; test app-check-monitor.test.cjs in check_all.
+Come controllare i log: Google Cloud Console > Logging > Esplora log, progetto amaterasutrip, query: jsonPayload.message="appcheck-missing" (ultimi 7 giorni); oppure da terminale: firebase functions:log --project amaterasutrip | grep appcheck-missing. Zero righe dopo qualche giorno di uso normale (login, creazione viaggio, spese, Meteo, Drive) = si può attivare il blocco.
+Attivazione vera (DOPO l'ok dell'utente): enforceAppCheck: true sulle funzioni chiamabili, un rilascio a parte.
