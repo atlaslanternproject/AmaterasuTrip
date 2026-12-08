@@ -1844,6 +1844,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memoryMap => 'Mappa dei ricordi';
 
   @override
+  String get authPrivacyPolicy => 'Informativa privacy';
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override

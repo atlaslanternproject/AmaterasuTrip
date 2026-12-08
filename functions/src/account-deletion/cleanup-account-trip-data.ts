@@ -1,5 +1,10 @@
 /* eslint-disable require-jsdoc, valid-jsdoc */
-import {Firestore, getFirestore} from "firebase-admin/firestore";
+import {
+  FieldPath,
+  FieldValue,
+  Firestore,
+  getFirestore,
+} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 import {requireVerifiedUid} from "../shared/require-verified-uid";
@@ -31,9 +36,20 @@ export async function deleteOwnTripContent(
   const checklists = await trip.collection("checklists")
     .where("createdByUid", "==", uid)
     .where("visibility", "==", "private").get();
+  // Shared expenses stay (other accounts need them); the user's recorded
+  // name is removed, so the app shows "Ex viaggiatore" (1.118.0).
+  const shared = await trip.collection("budgetSharedExpenses")
+    .where("participantUids", "array-contains", uid).get();
   const writer = db.bulkWriter();
   for (const doc of [...notes.docs, ...checklists.docs]) {
     writer.delete(doc.ref);
+  }
+  for (const doc of shared.docs) {
+    writer.update(
+      doc.ref,
+      new FieldPath("participantNames", uid),
+      FieldValue.delete(),
+    );
   }
   await writer.close();
   await db.recursiveDelete(

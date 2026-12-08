@@ -16,6 +16,8 @@ import '../../../../core/widgets/inputs/amaterasu_password_field.dart';
 import '../../../../core/widgets/inputs/amaterasu_text_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'package:amaterasutrip/core/links/amaterasu_privacy_url.dart';
 
 class RegisterCard extends ConsumerStatefulWidget {
   const RegisterCard({super.key, this.returnTo});
@@ -187,6 +189,18 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               context.go(InviteAuthReturn.route('/', widget.returnTo));
             },
             child: Text(l10n.authAlreadyHaveAccountSignIn),
+          ),
+          // 1.118.0: the privacy policy, on the app's own domain.
+          TextButton(
+            key: const Key('register-privacy'),
+            onPressed: () => AmaterasuLinkOpener.openWebLink(
+              context,
+              amaterasuPrivacyPolicyUrl,
+              invalidMessage: l10n.commonLinkInvalid,
+              failedMessage: l10n.commonLinkOpenFailed,
+              copyLabel: l10n.commonLinkCopy,
+            ),
+            child: Text(l10n.authPrivacyPolicy),
           ),
         ],
       ),

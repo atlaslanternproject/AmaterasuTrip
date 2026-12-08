@@ -2,6 +2,7 @@
 // e informativa.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/links/amaterasu_privacy_url.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -28,9 +29,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _subtitleColor = AmaterasuColors.textMuted;
 
-  static final Uri _privacyPolicyUrl = Uri.parse(
-    'https://atlaslanternproject.github.io/AmaterasuTrip/privacy.html',
-  );
+  static final Uri _privacyPolicyUrl = Uri.parse(amaterasuPrivacyPolicyUrl);
 
   Future<void> _openPrivacyPolicy() async {
     await launchUrl(_privacyPolicyUrl, mode: LaunchMode.externalApplication);
