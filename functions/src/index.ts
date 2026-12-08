@@ -86,3 +86,6 @@ export {getTripWeather} from "./weather/get-trip-weather";
 
 // Audit Trail (v1.58.0): register written only by the server.
 export {recordTripAudit} from "./audit/record-trip-audit";
+
+// Violazioni della CSP in "Report-Only" (1.117.0), da Hosting /csp-report.
+export {cspReport} from "./security/csp-report";

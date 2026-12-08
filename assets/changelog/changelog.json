@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.117.0",
+      "date": "2026-12-08",
+      "it": ["Sicurezza del sito: intestazioni X-Content-Type-Options e Referrer-Policy attive; regole di sicurezza dei contenuti (CSP) in sola osservazione, per correggerle prima di attivarle."],
+      "en": ["Site security: X-Content-Type-Options and Referrer-Policy headers active; content security rules (CSP) in observe-only mode, to fix them before enabling them."]
+    },
+    {
       "version": "1.116.0",
       "date": "2026-12-02",
       "it": ["Sicurezza: le funzioni del server controllano il gettone App Check delle chiamate dell'app in sola verifica: registrano le chiamate senza gettone ma non bloccano nulla."],
