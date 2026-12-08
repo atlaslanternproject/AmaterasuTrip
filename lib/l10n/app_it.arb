@@ -705,6 +705,8 @@
   "memoryPlace": "Luogo (facoltativo)",
   "memoryMap": "Mappa dei ricordi",
   "authPrivacyPolicy": "Informativa privacy",
+  "tripHomeReadyWhich": "{label}: {element}",
+  "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
   "budgetYourBalance": "La tua situazione",
   "budgetRevisionApprove": "Approva",
   "budgetRevisionApproved": "Ha approvato",

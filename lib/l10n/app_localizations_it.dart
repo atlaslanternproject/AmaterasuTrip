@@ -1847,6 +1847,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authPrivacyPolicy => 'Informativa privacy';
 
   @override
+  String tripHomeReadyWhich(String label, String element) {
+    return '$label: $element';
+  }
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.118.1",
+      "date": "2026-12-08",
+      "it": ["Home del viaggio > Sei pronto?: andata e ritorno riconosciuti da date e luoghi (prima o dopo metà viaggio, o in partenza dalla destinazione), con il trasporto che ha contato; un tocco lo apre evidenziato."],
+      "en": ["Trip home > Are you ready?: outbound and return recognised by dates and places (before or after mid-trip, or leaving from the destination), with the transport that counted; a tap opens it highlighted."]
+    },
+    {
       "version": "1.118.0",
       "date": "2026-12-08",
       "it": ["L'informativa privacy è sullo stesso sito dell'app (amaterasutrip.web.app/privacy/), con titolare e contatti, cosa si cancella con l'account e cosa contiene l'esportazione dei dati; link anche nella registrazione.","Cancellazione dell'account: nelle spese condivise il nome viene tolto e compare \"Ex viaggiatore\"."],

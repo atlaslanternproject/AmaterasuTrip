@@ -3671,6 +3671,12 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get authPrivacyPolicy;
 
+  /// No description provided for @tripHomeReadyWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {element}'**
+  String tripHomeReadyWhich(String label, String element);
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:

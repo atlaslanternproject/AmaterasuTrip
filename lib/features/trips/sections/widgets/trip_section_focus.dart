@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class TripSectionFocus extends Notifier<String?> {
   @override
@@ -48,4 +49,20 @@ Future<bool> tripSectionReveal(
     await WidgetsBinding.instance.endOfFrame;
   }
   return false;
+}
+
+/// Every "Vai a ..." (1.119.0): marks [id] to be reached and highlighted,
+/// then opens [route] (the section list, stays, bucket list or expenses
+/// highlight it). The same for Cerca, Mappa, Itinerario, Info, spese and
+/// the links between sections.
+void tripSectionGoTo(
+  BuildContext context, {
+  required String route,
+  required String id,
+}) {
+  ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(tripSectionFocusProvider.notifier).set(id);
+  GoRouter.of(context).go(route);
 }

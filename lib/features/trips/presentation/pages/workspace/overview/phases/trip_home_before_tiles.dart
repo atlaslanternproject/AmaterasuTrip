@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_progress.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_before_data.dart';
@@ -28,10 +30,29 @@ class TripHomeBeforeTiles extends ConsumerWidget {
     if (data == null) return const SizedBox.shrink();
     void open(String page) => context.go('/trips/${trip.id}/more/$page');
     final nights = data.uncoveredNights(trip);
+    final outbound = data.outbound(trip);
+    final back = data.returnLeg(trip);
+    // Which element counted: route (or carrier) and day.
+    String leg(TripTransport t) => [
+      if (t.route.isNotEmpty) t.route else ?t.carrier,
+      AmaterasuDates.day(context, t.departureDate),
+    ].join(' · ');
     final (done, total) = data.packing;
-    Widget row(String key, bool ok, String text, String page) => InkWell(
+    Widget row(
+      String key,
+      bool ok,
+      String text,
+      String page, {
+      String? focusId,
+    }) => InkWell(
       key: Key('trip-home-ready-$key'),
-      onTap: () => open(page),
+      onTap: () => focusId == null
+          ? open(page)
+          : tripSectionGoTo(
+              context,
+              route: '/trips/${trip.id}/more/$page',
+              id: focusId,
+            ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
@@ -84,15 +105,27 @@ class TripHomeBeforeTiles extends ConsumerWidget {
             ),
             row(
               'outbound',
-              data.hasOutbound(trip),
-              l10n.tripHomeReadyOutbound,
+              outbound != null,
+              outbound == null
+                  ? l10n.tripHomeReadyOutbound
+                  : l10n.tripHomeReadyWhich(
+                      l10n.tripHomeReadyOutbound,
+                      leg(outbound),
+                    ),
               'transport',
+              focusId: outbound?.id,
             ),
             row(
               'return',
-              data.hasReturn(trip),
-              l10n.tripHomeReadyReturn,
+              back != null,
+              back == null
+                  ? l10n.tripHomeReadyReturn
+                  : l10n.tripHomeReadyWhich(
+                      l10n.tripHomeReadyReturn,
+                      leg(back),
+                    ),
               'transport',
+              focusId: back?.id,
             ),
             row(
               'packing',
