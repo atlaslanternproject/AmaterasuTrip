@@ -3665,6 +3665,12 @@ abstract class AppLocalizations {
   /// **'Map of memories'**
   String get memoryMap;
 
+  /// No description provided for @authPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get authPrivacyPolicy;
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:

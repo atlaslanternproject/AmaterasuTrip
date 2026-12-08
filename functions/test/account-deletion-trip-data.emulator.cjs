@@ -45,7 +45,10 @@ async function seed(id, ownerUid, memberUids) {
     {createdByUid: 'alice', visibility: 'private'});
   await add('checklists', 'c-shared',
     {createdByUid: 'alice', visibility: 'shared'});
-  await add('budgetSharedExpenses', 'e1', {participantUids: ['alice', 'bob']});
+  await add('budgetSharedExpenses', 'e1', {
+    participantUids: ['alice', 'bob'],
+    participantNames: {alice: 'Alice', bob: 'Bob'},
+  });
   await trip.collection('budgetPrivateOwners').doc('alice')
     .collection('expenses').doc('p1').set({title: 'Mia'});
   await trip.collection('budgetPrivateOwners').doc('alice')
@@ -71,6 +74,12 @@ test('a traveler: own content removed, shared data kept', async () => {
     await exists(trip.collection('checklists').doc('c-shared')), true);
   assert.equal(
     await exists(trip.collection('budgetSharedExpenses').doc('e1')), true);
+  // 1.118.0: the name goes, so the app shows "Ex viaggiatore".
+  assert.deepEqual(
+    (await trip.collection('budgetSharedExpenses').doc('e1').get())
+      .data().participantNames,
+    {bob: 'Bob'},
+  );
   assert.equal((await trip.collection('budgetPrivateOwners').doc('alice')
     .collection('expenses').get()).size, 0);
   assert.equal((await trip.collection('budgetPrivateOwners').doc('bob')

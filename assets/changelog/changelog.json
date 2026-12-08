@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.118.0",
+      "date": "2026-12-08",
+      "it": ["L'informativa privacy è sullo stesso sito dell'app (amaterasutrip.web.app/privacy/), con titolare e contatti, cosa si cancella con l'account e cosa contiene l'esportazione dei dati; link anche nella registrazione.","Cancellazione dell'account: nelle spese condivise il nome viene tolto e compare \"Ex viaggiatore\"."],
+      "en": ["The privacy policy is on the app's own site (amaterasutrip.web.app/privacy/), with controller and contacts, what account deletion removes and what the data export contains; also linked from sign-up.","Account deletion: in shared expenses the name is removed and \"Former traveller\" is shown."]
+    },
+    {
       "version": "1.117.0",
       "date": "2026-12-08",
       "it": ["Sicurezza del sito: intestazioni X-Content-Type-Options e Referrer-Policy attive; regole di sicurezza dei contenuti (CSP) in sola osservazione, per correggerle prima di attivarle."],

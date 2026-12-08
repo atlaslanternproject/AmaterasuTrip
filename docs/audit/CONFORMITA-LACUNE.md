@@ -8,7 +8,7 @@ segna come lacuna o "da verificare". Da far rivedere a un professionista
 - Firestore: database (default), regione eur3 (Unione Europea), letta con
   `firebase firestore:databases:get`.
 - Cloud Functions: europe-west1 (codice in functions/src).
-- Informativa privacy online: https://atlaslanternproject.github.io/AmaterasuTrip/privacy.html
+- Informativa privacy online: https://amaterasutrip.web.app/privacy/ (Firebase Hosting, dalla 1.118.0; la vecchia pagina su GitHub Pages rimanda qui)
 - Termini d'uso: NON esiste una pagina.
 - Browser: preferenze tecniche in SharedPreferences (localStorage):
   app_language, appearance.v1, whatsNew.lastSeenVersion, viste delle

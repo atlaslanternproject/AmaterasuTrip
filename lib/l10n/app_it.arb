@@ -704,6 +704,7 @@
   "privacyExportError": "Non è stato possibile creare il file. Riprova.",
   "memoryPlace": "Luogo (facoltativo)",
   "memoryMap": "Mappa dei ricordi",
+  "authPrivacyPolicy": "Informativa privacy",
   "budgetYourBalance": "La tua situazione",
   "budgetRevisionApprove": "Approva",
   "budgetRevisionApproved": "Ha approvato",
