@@ -705,6 +705,8 @@
   "memoryPlace": "Place (optional)",
   "memoryMap": "Map of memories",
   "authPrivacyPolicy": "Privacy policy",
+  "tripHomeReadyWhich": "{label}: {element}",
+  "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
   "budgetYourBalance": "Your finances",
   "budgetRevisionApprove": "Approve",
   "budgetRevisionApproved": "Approved",

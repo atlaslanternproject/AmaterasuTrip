@@ -52,23 +52,66 @@ class TripHomeBefore {
 
   Iterable<TripTransport> get _active => transports.where((t) => t.isActive);
 
-  /// A transport leaving around the start (the day before or the first day).
-  bool hasOutbound(Trip trip) => _active.any(
-    (t) =>
-        !_day(
-          t.departureDate,
-        ).isBefore(_day(trip.startDate).subtract(const Duration(days: 1))) &&
-        !_day(t.departureDate).isAfter(_day(trip.startDate)),
-  );
+  // 1.118.1: outbound and return by dates and places, not only on the
+  // first and last day. Departure moment = date + time (noon without one);
+  // the middle of the trip splits outbound from return.
+  static DateTime _at(TripTransport t) {
+    final hm = (t.departureTime ?? '12:00').split(':');
+    return _day(t.departureDate).add(
+      Duration(
+        hours: int.tryParse(hm.first) ?? 12,
+        minutes: hm.length > 1 ? int.tryParse(hm[1]) ?? 0 : 0,
+      ),
+    );
+  }
 
-  /// A transport leaving around the end (the last day or the day after).
-  bool hasReturn(Trip trip) => _active.any(
-    (t) =>
-        !_day(t.departureDate).isBefore(_day(trip.endDate)) &&
-        !_day(
-          t.departureDate,
-        ).isAfter(_day(trip.endDate).add(const Duration(days: 1))),
-  );
+  static DateTime _middle(Trip trip) {
+    final start = _day(trip.startDate);
+    final end = _day(trip.endDate).add(const Duration(days: 1));
+    return start.add(end.difference(start) ~/ 2);
+  }
+
+  /// The transport leaving from the trip destination (same city name).
+  static bool _fromDestination(TripTransport t, Trip trip) {
+    final city = (t.extras.departureCity ?? t.from.name ?? '').toLowerCase();
+    final dest = trip.destination.split(',').first.trim().toLowerCase();
+    return dest.isNotEmpty && city.contains(dest);
+  }
+
+  List<TripTransport> _sorted(Trip trip) {
+    final from = _day(trip.startDate).subtract(const Duration(days: 3));
+    final to = _day(trip.endDate).add(const Duration(days: 4));
+    return [
+      for (final t in _active)
+        if (!_at(t).isBefore(from) && _at(t).isBefore(to)) t,
+    ]..sort((a, b) => _at(a).compareTo(_at(b)));
+  }
+
+  /// The first transport leaving before the middle of the trip (from three
+  /// days before the start), not from the destination.
+  TripTransport? outbound(Trip trip) {
+    final mid = _middle(trip);
+    for (final t in _sorted(trip)) {
+      if (_at(t).isBefore(mid) && !_fromDestination(t, trip)) return t;
+    }
+    return null;
+  }
+
+  /// The last transport leaving after the middle of the trip (up to three
+  /// days after the end), or leaving from the destination.
+  TripTransport? returnLeg(Trip trip) {
+    final mid = _middle(trip);
+    final out = outbound(trip);
+    for (final t in _sorted(trip).reversed) {
+      if (identical(t, out)) continue;
+      if (!_at(t).isBefore(mid) || _fromDestination(t, trip)) return t;
+    }
+    return null;
+  }
+
+  bool hasOutbound(Trip trip) => outbound(trip) != null;
+
+  bool hasReturn(Trip trip) => returnLeg(trip) != null;
 
   /// (done, total) of the "Valigia" lists (template "packing").
   (int, int) get packing {
