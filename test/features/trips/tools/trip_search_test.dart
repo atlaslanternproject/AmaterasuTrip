@@ -203,8 +203,8 @@ void main() {
     await tester.tap(find.byKey(const Key('search-result-stays-s1')));
     await tester.pumpAndSettle();
     expect(find.text('page hotels'), findsOneWidget);
-    // Stays are an approved module: no highlight there.
-    expect(focusOf(tester, 'page hotels'), isNull);
+    // 1.119.0: stays highlight the element too.
+    expect(focusOf(tester, 'page hotels'), 's1');
   });
 
   testWidgets('a transport is marked for the highlight', (tester) async {
@@ -216,7 +216,7 @@ void main() {
     expect(focusOf(tester, 'page transport'), 't1');
   });
 
-  testWidgets('expense and bucket list open their pages, no highlight', (
+  testWidgets('expenses: no highlight; bucket list: highlighted (1.119.0)', (
     tester,
   ) async {
     await open(tester);
@@ -230,7 +230,7 @@ void main() {
     await tester.tap(find.byKey(const Key('search-result-bucketList-b1')));
     await tester.pumpAndSettle();
     expect(find.text('bucket list'), findsOneWidget);
-    expect(focusOf(tester, 'bucket list'), isNull);
+    expect(focusOf(tester, 'bucket list'), 'b1');
   });
 
   testWidgets('checklist opens its list; recent search is kept', (

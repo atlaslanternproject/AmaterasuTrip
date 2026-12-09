@@ -3,6 +3,7 @@
 // solo quando la spesa ha questi dati; non tocca importi né calcoli.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
@@ -60,8 +61,14 @@ class BudgetExpenseSourceLinks extends StatelessWidget {
                 avatar: const Icon(Icons.arrow_forward_rounded, size: 16),
                 label: Text(_label(section as String, l10n)),
                 onPressed: () {
+                  final id = raw['id'];
+                  final route = '/trips/$tripId/more/$page';
+                  if (id is String) {
+                    tripSectionGoTo(context, route: route, id: id);
+                  } else {
+                    context.go(route);
+                  }
                   Navigator.of(context).pop();
-                  context.go('/trips/$tripId/more/$page');
                 },
               ),
             if (hasLink) AmaterasuLinkChip(link: link),

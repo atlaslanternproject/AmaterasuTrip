@@ -3,7 +3,7 @@
 // porta alla sezione. Nessuna lettura in più: sono già nel catalogo.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
@@ -68,7 +68,11 @@ Future<void> showTripMapMissing(
                 ),
                 onTap: () {
                   Navigator.pop(sheet);
-                  context.go(r.section.route(tripId, r.refId));
+                  tripSectionGoTo(
+                    context,
+                    route: r.section.route(tripId, r.refId),
+                    id: r.refId,
+                  );
                 },
               ),
           ],
