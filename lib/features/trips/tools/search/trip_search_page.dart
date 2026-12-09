@@ -58,12 +58,16 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
 
   void _open(TripSearchDoc doc) {
     _remember(_field.text);
-    // Highlighted by the section list (not in stays, an approved module,
-    // nor in checklists, where the list itself opens).
+    // The shared "Vai a": scroll and highlight (a checklist opens).
     if (doc.section.highlights) {
-      ref.read(tripSectionFocusProvider.notifier).set(doc.id);
+      tripSectionGoTo(
+        context,
+        route: doc.section.route(widget.tripId, doc.id),
+        id: doc.id,
+      );
+    } else {
+      context.go(doc.section.route(widget.tripId, doc.id));
     }
-    context.go(doc.section.route(widget.tripId, doc.id));
   }
 
   @override

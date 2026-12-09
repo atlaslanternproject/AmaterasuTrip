@@ -6,8 +6,6 @@
 // piccolo aggancio (?focus=), gli alloggi aprono la loro pagina.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
@@ -17,7 +15,6 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
-import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_point.dart';
 
@@ -26,16 +23,8 @@ void tripMapGoTo(BuildContext context, String tripId, TripMapPoint p) {
   final section = p.section;
   final id = p.refId ?? '';
   if (section == null) return;
-  if (section == TripSearchSection.bucketList) {
-    context.go('/trips/$tripId/bucket-list?focus=${Uri.encodeComponent(id)}');
-    return;
-  }
-  // The section lists reach and highlight the element marked here.
-  ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).read(tripSectionFocusProvider.notifier).set(id);
-  context.go(section.route(tripId, id));
+  // The shared "Vai a": scroll and highlight in every section.
+  tripSectionGoTo(context, route: section.route(tripId, id), id: id);
 }
 
 Future<void> showTripMapInfo(

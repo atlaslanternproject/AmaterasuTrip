@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.119.0",
+      "date": "2026-12-09",
+      "it": ["\"Vai a...\" e \"Portami alla selezione\" scorrono fino all'elemento e lo evidenziano in tutte le sezioni (anche alloggi e bucket list): da Cerca, Mappa, Itinerario, finestra Info, elenco dei luoghi senza posizione e \"Vai a...\" del dettaglio di una spesa."],
+      "en": ["\"Go to...\" and \"Take me to the selection\" scroll to the item and highlight it in every section (stays and bucket list too): from Search, Map, Itinerary, the Info window, the list of places without position and \"Go to...\" in an expense's details."]
+    },
+    {
       "version": "1.118.1",
       "date": "2026-12-08",
       "it": ["Home del viaggio > Sei pronto?: andata e ritorno riconosciuti da date e luoghi (prima o dopo metà viaggio, o in partenza dalla destinazione), con il trasporto che ha contato; un tocco lo apre evidenziato."],

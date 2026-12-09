@@ -50,18 +50,15 @@ enum TripSearchSection {
   final String page;
   final IconData icon;
 
-  /// Whether the section list highlights the tapped item (not in the
-  /// approved modules: stays, expenses, bucket list; a checklist opens).
-  bool get highlights =>
-      this != stays &&
-      this != checklists &&
-      this != expenses &&
-      this != bucketList;
+  /// Whether the page highlights the tapped item (1.119.0: every section
+  /// list, stays and bucket list; a checklist opens its own page; the
+  /// expense list of the budget has no highlight yet).
+  bool get highlights => this != checklists && this != expenses;
 
   /// Where a tap on a result goes (a checklist opens its list).
   String route(String tripId, String id) => switch (this) {
     checklists => '/trips/$tripId/more/checklists/$id',
-    bucketList => '/trips/$tripId/bucket-list',
+    bucketList => '/trips/$tripId/bucket-list?focus=${Uri.encodeComponent(id)}',
     _ => '/trips/$tripId/more/$page',
   };
 
