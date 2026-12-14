@@ -116,22 +116,18 @@ class TripWorkspaceBottomBar extends StatelessWidget {
         }
         return;
 
+      // 1.125.1: pressing again the voice you are in brings back to its
+      // main page (e.g. from a section of "Altro" to the "Altro" list).
       case 1:
-        if (currentSection != TripWorkspaceSection.itinerary) {
-          context.go('/trips/$tripId/itinerary');
-        }
+        context.go('/trips/$tripId/itinerary');
         return;
 
       case 2:
-        if (currentSection != TripWorkspaceSection.bucketList) {
-          context.go('/trips/$tripId/bucket-list');
-        }
+        context.go('/trips/$tripId/bucket-list');
         return;
 
       case 3:
-        if (currentSection != TripWorkspaceSection.more) {
-          context.go('/trips/$tripId/more');
-        }
+        context.go('/trips/$tripId/more');
         return;
     }
   }

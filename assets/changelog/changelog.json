@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.1",
+      "date": "2026-12-14",
+      "it": ["Barra in basso del viaggio: toccando di nuovo la voce in cui sei torni alla sua pagina principale (per esempio da Hotel e alloggi alla lista di \"Altro\")."],
+      "en": ["Trip bottom bar: tapping again the item you are in takes you back to its main page (for example from Hotels to the \"More\" list)."]
+    },
+    {
       "version": "1.125.0",
       "date": "2026-12-14",
       "it": ["Preparato (ancora spento) \"Aggiungi a Shopping\" nelle voci delle checklist: crea l'articolo già compilato e la voce mostra \"In Shopping\" con \"Vai a…\"."],
