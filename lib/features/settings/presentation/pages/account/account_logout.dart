@@ -1,8 +1,11 @@
-// Sezione dell'account per uscire (logout) con conferma.
+// Sezione dell'account per uscire (logout) con conferma nel pannello comune
+// (confirmAmaterasuAction) e messaggio comune se l'uscita non riesce.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../../core/widgets/dialogs/amaterasu_confirm.dart';
+import '../../../../../core/widgets/dialogs/amaterasu_message.dart';
 import '../../../../auth/providers/auth_controller.dart';
 import '../../../../../l10n/app_localizations.dart';
 
@@ -18,51 +21,24 @@ class AccountLogoutPage extends ConsumerWidget {
       debugPrint('AMATERASU_LOGOUT_ERROR: $error');
 
       if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.accountLogoutFailed),
-        ),
+      showAmaterasuMessage(
+        context,
+        AppLocalizations.of(context)!.accountLogoutFailed,
       );
     }
   }
 
-  void _showLogoutDialog(BuildContext context, WidgetRef ref) {
+  Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          icon: Icon(Icons.logout, color: colorScheme.error, size: 36),
-          title: Text(l10n.accountLogoutTitle, textAlign: TextAlign.center),
-          content: Text(
-            l10n.accountLogoutDescription,
-            textAlign: TextAlign.center,
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-              },
-              child: Text(l10n.accountLogoutStay),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: colorScheme.error,
-                foregroundColor: colorScheme.onError,
-              ),
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-                _logout(context, ref);
-              },
-              child: Text(l10n.accountLogoutConfirm),
-            ),
-          ],
-        );
-      },
+    final confirmed = await confirmAmaterasuAction(
+      context,
+      title: l10n.accountLogoutTitle,
+      body: l10n.accountLogoutDescription,
+      confirmLabel: l10n.accountLogoutConfirm,
+      icon: Icons.logout,
+      keyPrefix: 'logout',
     );
+    if (confirmed && context.mounted) await _logout(context, ref);
   }
 
   @override
@@ -75,9 +51,7 @@ class AccountLogoutPage extends ConsumerWidget {
         l10n.accountLogout,
         style: TextStyle(color: colorScheme.error, fontWeight: FontWeight.w600),
       ),
-      onTap: () {
-        _showLogoutDialog(context, ref);
-      },
+      onTap: () => _confirmLogout(context, ref),
     );
   }
 }

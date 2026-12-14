@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.119.2",
+      "date": "2026-12-14",
+      "it": ["Uscita dall'account: la conferma usa ora il pannello comune dell'app.","Controlli automatici nuovi per tenere l'app uniforme (popup, testi, colori, pulsanti)."],
+      "en": ["Sign out: the confirmation now uses the app's common panel.","New automatic checks keep the app consistent (popups, texts, colours, buttons)."]
+    },
+    {
       "version": "1.119.1",
       "date": "2026-12-14",
       "it": ["Sicurezza: il sito manda di nuovo il controllo App Check alle funzioni del server (nessun cambiamento visibile)."],
