@@ -32,6 +32,9 @@ class AmaterasuColors {
   static const textMuted = Color(0xFF9E9287);
   static const textWarm = Color(0xFFB89B7A);
 
+  /// Icon of the info pills (AmaterasuPill), as in the bucket list card.
+  static const textPill = Color(0xFFC4B2A3);
+
   // Sfondi e superfici
   static const surfaceBlack = Color(0xFF080605);
   static const surfaceDeep = Color(0xFF100C0A);
@@ -45,6 +48,9 @@ class AmaterasuColors {
   static const surfaceRaisedAlt = Color(0xFF241B17);
   static const surfaceTooltip = Color(0xFF30231E);
   static const surfaceHigh = Color(0xFF332824);
+
+  /// Background of the info pills (AmaterasuPill).
+  static const surfacePill = Color(0xFF30241D);
 
   // Bordi e tracce
   static const borderWarm = Color(0xFF3A2A20);

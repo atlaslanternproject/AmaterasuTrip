@@ -1,7 +1,10 @@
 // Etichetta colorata delle sezioni (stato, tipo, categoria…), nello stile
-// delle etichette di stato degli alloggi: sfondo e bordo del colore scelto.
+// delle etichette di stato degli alloggi: oggi è la pillola di stato comune
+// AmaterasuStatusPill con il colore scelto (aspetto identico).
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
 
 class TripSectionChip extends StatelessWidget {
   const TripSectionChip({
@@ -16,32 +19,6 @@ class TripSectionChip extends StatelessWidget {
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: 0.14),
-      borderRadius: BorderRadius.circular(999),
-      border: Border.all(color: color.withValues(alpha: 0.55)),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (icon != null) ...[
-          Icon(icon, size: 14, color: color),
-          const SizedBox(width: 5),
-        ],
-        Flexible(
-          child: Text(
-            label,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) =>
+      AmaterasuStatusPill(label: label, color: color, icon: icon);
 }

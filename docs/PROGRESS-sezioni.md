@@ -226,3 +226,15 @@ test amaterasu_tokens_test. Non fatto: il ThemeData completo (testi,
 campi, pulsanti, popup...) perché cambierebbe l'aspetto di tutti i widget
 che oggi usano i valori predefiniti; e gli alias @Deprecated dei colori
 doppi, perché ogni uso darebbe un avviso nell'analisi.
+### Passo 2 - Componenti unici (ui/componenti-unici)
+Valutazione (regola 1): (a) esistevano AmaterasuCard, AmaterasuTextField,
+AmaterasuButton e AmaterasuPrimaryButton (due aranci diversi), le
+etichette TripSectionChip / TripStayStatusChip (identiche) e le pillole
+della bucket list scritte nel file; nessun avviso breve comune; (b) nuovi
+AmaterasuToast (al centro, 6 s, tocco anche fuori per chiudere),
+AmaterasuStatusPill (estratta da TripSectionChip, che ora la usa con lo
+stesso aspetto) e AmaterasuPill (come le pillole della bucket list, token
+surfacePill e textPill); (c) nessuna schermata cambia aspetto; test
+amaterasu_ui_new_components_test. Non fatto: unire i due pulsanti
+principali (cambierebbe il colore di uno dei due: decide il proprietario),
+"Avvisi più lunghi" (passo 6), migrazione di card e campi (passo 3).

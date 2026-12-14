@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.3",
+      "date": "2026-12-14",
+      "it": ["Preparati i componenti comuni per gli avvisi brevi al centro dello schermo e per le pillole informative e di stato: nessun cambio visibile."],
+      "en": ["Shared components for short notices in the middle of the screen and for info and status pills are ready: nothing changes on screen."]
+    },
+    {
       "version": "1.125.2",
       "date": "2026-12-14",
       "it": ["Preparati i token del tema (stili di testo, durate, misure di pagina, colori per ruolo): nessun cambio visibile."],

@@ -1,0 +1,128 @@
+// Avviso breve unico dell'app (successo, informazione, avviso): piccola
+// card al CENTRO dello schermo, mai in basso (decisione dell'11/12/2026).
+// Resta 6 secondi e si chiude prima con un tocco, anche fuori dalla card.
+// Gli errori non sono avvisi brevi: usano il popup di errore.
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../theme/amaterasu_colors.dart';
+import '../../theme/amaterasu_radius.dart';
+import '../../theme/amaterasu_spacing.dart';
+
+enum AmaterasuToastKind { success, info, warning }
+
+/// How long a toast stays.
+const Duration amaterasuToastDuration = Duration(seconds: 6);
+
+OverlayEntry? _current;
+
+/// Shows [message] in the middle of the screen; replaces the previous one.
+void showAmaterasuToast(
+  BuildContext context,
+  String message, {
+  AmaterasuToastKind kind = AmaterasuToastKind.info,
+  Duration duration = amaterasuToastDuration,
+}) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return;
+  hideAmaterasuToast();
+  Timer? timer;
+  late final OverlayEntry entry;
+  void close() {
+    timer?.cancel();
+    if (_current == entry) _current = null;
+    if (entry.mounted) entry.remove();
+  }
+
+  entry = OverlayEntry(
+    builder: (_) => _ToastLayer(message: message, kind: kind, onClose: close),
+  );
+  _current = entry;
+  overlay.insert(entry);
+  timer = Timer(duration, close);
+}
+
+/// Closes the toast on screen, if any.
+void hideAmaterasuToast() {
+  final entry = _current;
+  _current = null;
+  if (entry != null && entry.mounted) entry.remove();
+}
+
+class _ToastLayer extends StatelessWidget {
+  const _ToastLayer({
+    required this.message,
+    required this.kind,
+    required this.onClose,
+  });
+
+  final String message;
+  final AmaterasuToastKind kind;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final (icon, color) = switch (kind) {
+      AmaterasuToastKind.success => (
+        Icons.check_circle_rounded,
+        AmaterasuColors.success,
+      ),
+      AmaterasuToastKind.info => (
+        Icons.info_outline_rounded,
+        AmaterasuColors.accentGold,
+      ),
+      AmaterasuToastKind.warning => (
+        Icons.warning_amber_rounded,
+        AmaterasuColors.accentAmber,
+      ),
+    };
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: onClose,
+          ),
+        ),
+        Center(
+          child: Semantics(
+            liveRegion: true,
+            child: GestureDetector(
+              onTap: onClose,
+              child: Material(
+                key: const Key('amaterasu-toast'),
+                color: AmaterasuColors.surfaceCard,
+                borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
+                elevation: 8,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 360),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AmaterasuSpacing.md),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(icon, color: color),
+                        const SizedBox(width: AmaterasuSpacing.sm2),
+                        Flexible(
+                          child: Text(
+                            message,
+                            style: const TextStyle(
+                              color: AmaterasuColors.textPrimary,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
