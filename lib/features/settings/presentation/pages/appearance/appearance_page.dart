@@ -9,11 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'appearance_currency_row.dart';
+import 'appearance_hikari_tips.dart';
 
 part 'appearance_page_cards.dart';
 
@@ -121,6 +123,14 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
             ),
             _currencyRows(l10n, a),
           ),
+          if (amaterasuMascotEnabled)
+            _card(
+              'hikari',
+              Icons.tips_and_updates_outlined,
+              l10n.appearanceHikariTips,
+              l10n.appearanceHikariTipsSummary,
+              const [AppearanceHikariTips()],
+            ),
         ],
       ),
     );

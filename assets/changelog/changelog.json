@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.123.0",
+      "date": "2026-12-14",
+      "it": ["Preparati i suggerimenti di Hikari e la sua presenza nelle sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio: per ora restano spenti."],
+      "en": ["Hikari's tips and her place in empty sections, Search, What's new and the trip Home are ready: they stay off for now."]
+    },
+    {
       "version": "1.122.0",
       "date": "2026-12-14",
       "it": ["Preparata la mascotte Hikari per popup ed errori: per ora resta spenta."],

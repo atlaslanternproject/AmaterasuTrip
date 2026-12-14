@@ -6,7 +6,10 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -46,9 +49,7 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
     final l10n = AppLocalizations.of(context)!;
     final docs = ref.watch(tripSearchDocsProvider(widget.tripId));
     return docs.when(
-      loading: () => const Center(
-        child: AmaterasuLoader(),
-      ),
+      loading: () => const Center(child: AmaterasuLoader()),
       error: (_, _) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -106,6 +107,13 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
               ),
               const SizedBox(height: 8),
             ],
+            if (amaterasuMascotEnabled && shown.isEmpty)
+              const Center(
+                child: AmaterasuMascot(
+                  key: Key('search-empty-hikari'),
+                  mood: HikariMoods.emptySearch,
+                ),
+              ),
             Text(
               shown.isEmpty
                   ? l10n.searchEmpty(widget.query)

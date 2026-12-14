@@ -1,10 +1,14 @@
 // Stato vuoto di una sezione: icona grande, un breve testo e il pulsante
-// per aggiungere il primo elemento, centrati come negli alloggi.
+// per aggiungere il primo elemento, centrati come negli alloggi. Con la
+// mascotte accesa Hikari "indica" prende il posto dell'icona.
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class TripSectionEmpty extends StatelessWidget {
   const TripSectionEmpty({
@@ -32,15 +36,25 @@ class TripSectionEmpty extends StatelessWidget {
           key: Key('$keyPrefix-empty'),
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: AmaterasuColors.accentBudget.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(20),
+            if (amaterasuMascotEnabled)
+              AmaterasuMascot(
+                key: Key('$keyPrefix-empty-hikari'),
+                mood: HikariMoods.emptySection,
+              )
+            else
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: AmaterasuColors.accentBudget.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Icon(
+                  icon,
+                  size: 36,
+                  color: AmaterasuColors.accentBudget,
+                ),
               ),
-              child: Icon(icon, size: 36, color: AmaterasuColors.accentBudget),
-            ),
             const SizedBox(height: 16),
             Text(
               text,

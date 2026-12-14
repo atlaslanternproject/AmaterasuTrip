@@ -3677,6 +3677,36 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @mascotTipOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get mascotTipOk;
+
+  /// No description provided for @appearanceHikariTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Hikari\'s tips'**
+  String get appearanceHikariTips;
+
+  /// No description provided for @appearanceHikariTipsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Short tips, shown once'**
+  String get appearanceHikariTipsSummary;
+
+  /// No description provided for @appearanceHikariTipsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the tips'**
+  String get appearanceHikariTipsReset;
+
+  /// No description provided for @appearanceHikariTipsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips reset'**
+  String get appearanceHikariTipsResetDone;
+
   /// No description provided for @mascotLabel.
   ///
   /// In en, this message translates to:

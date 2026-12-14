@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../config/amaterasu_flags.dart';
 import 'amaterasu_changelog.dart';
 import 'amaterasu_whats_new.dart';
 import '../update/amaterasu_update_notice.dart';
@@ -43,9 +44,11 @@ class _AmaterasuWhatsNewGateState extends State<AmaterasuWhatsNewGate>
       final entry = await AmaterasuWhatsNew.pending(
         version,
         await AmaterasuChangelog.load(),
+        remember: !amaterasuMascotEnabled,
       );
       if (entry != null && mounted) {
         await AmaterasuWhatsNew.show(context, entry);
+        if (amaterasuMascotEnabled) await AmaterasuWhatsNew.markSeen(version);
       }
     } catch (_) {
       // The news are a bonus: never block the app.

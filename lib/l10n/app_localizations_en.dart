@@ -1852,6 +1852,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mascotTipOk => 'Got it';
+
+  @override
+  String get appearanceHikariTips => 'Hikari\'s tips';
+
+  @override
+  String get appearanceHikariTipsSummary => 'Short tips, shown once';
+
+  @override
+  String get appearanceHikariTipsReset => 'Reset the tips';
+
+  @override
+  String get appearanceHikariTipsResetDone => 'Tips reset';
+
+  @override
   String get mascotLabel => 'Hikari';
 
   @override

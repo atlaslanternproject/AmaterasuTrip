@@ -2,13 +2,18 @@
 // novità della versione installata, nella lingua dell'app. Alla prima
 // installazione non mostra nulla (ricorda solo la versione). Contiene
 // anche l'elenco di tutte le versioni, a tendina, per le Impostazioni.
+// Con la mascotte accesa le presenta Hikari "saluta" e la versione si
+// segna come vista solo quando si chiude il pannello.
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_changelog.dart';
 
@@ -16,15 +21,19 @@ abstract final class AmaterasuWhatsNew {
   static const seenKey = 'whatsNew.lastSeenVersion';
 
   /// The news to show for [version], or null (already seen, first run,
-  /// or no entry). Remembers [version] in any case.
+  /// or no entry). Remembers [version] now, or only when there is
+  /// nothing to show if [remember] is false (then call [markSeen]).
   static Future<AmaterasuVersionNews?> pending(
     String version,
-    List<AmaterasuVersionNews> all,
-  ) async {
+    List<AmaterasuVersionNews> all, {
+    bool remember = true,
+  }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final seen = prefs.getString(seenKey);
-      await prefs.setString(seenKey, version);
+      if (remember || seen == null || seen == version) {
+        await prefs.setString(seenKey, version);
+      }
       if (seen == null || seen == version) return null;
     } catch (_) {
       return null;
@@ -33,6 +42,14 @@ abstract final class AmaterasuWhatsNew {
       if (entry.version == version) return entry;
     }
     return null;
+  }
+
+  /// Remembers [version] as seen.
+  static Future<void> markSeen(String version) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(seenKey, version);
+    } catch (_) {}
   }
 
   static Future<void> show(BuildContext context, AmaterasuVersionNews entry) =>
@@ -47,6 +64,15 @@ abstract final class AmaterasuWhatsNew {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (amaterasuMascotEnabled)
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 8),
+                    child: AmaterasuMascot(
+                      key: Key('whats-new-hikari'),
+                      mood: HikariMoods.whatsNew,
+                      size: 56,
+                    ),
+                  ),
                 Text(
                   l10n.whatsNewTitle(entry.version),
                   style: const TextStyle(
