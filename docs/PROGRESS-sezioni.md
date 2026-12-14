@@ -213,3 +213,16 @@ Prova: un viaggio futuro con un volo di ritorno la sera del penultimo giorno: "T
 Dove non funzionava: Cerca escludeva di proposito alloggi e bucket list ("moduli approvati"), anche se gli alloggi avevano già l'evidenziazione; la bucket list da Cerca si apriva senza ?focus=; "Vai al trasporto / all'hotel ..." dal dettaglio di una spesa apriva la pagina senza indicare l'elemento; l'elenco "senza posizione" della Mappa idem. Funzionavano: Mappa e Itinerario (finestra Info, "Portami alla selezione"), elenchi delle sezioni nuove, scadenze e prontezza della Home (dalla 1.118.1).
 Soluzione: un solo aiuto comune tripSectionGoTo (trip_section_focus.dart: segna l'elemento e apre la pagina; l'elenco lo raggiunge scorrendo e lo evidenzia per qualche secondo, o dice che un filtro lo nasconde); usato da Cerca, Mappa (Info e senza posizione), Itinerario (Info), dettaglio spesa e Home; la bucket list riceve ?focus= dal percorso comune. Restano senza evidenziazione: le spese del budget (l'elenco delle spese è nel modulo approvato del budget; proposta a parte) e la checklist (si apre la lista stessa). Test: casi corretti in trip_search_test (alloggi e bucket list ora evidenziati); nuovo trip_section_goto_test.
 Prova: Cerca > un alloggio: si apre Hotel e alloggi con l'alloggio evidenziato; Cerca > un'attività della bucket list: idem; Mappa > Info > "Portami alla selezione" su un ristorante; dettaglio di una spesa creata da un trasporto > "Vai al trasporto".
+
+## Rifinitura UI (notte del 14/12/2026, passi 1-4 del prompt UI)
+### Passo 1 - Token e tema (ui/token-tema)
+Valutazione (regola 1): (a) esistevano AmaterasuColors (51 colori),
+AmaterasuSpacing e AmaterasuRadius; nessuno stile di testo, durata,
+misura di pagina o colore per ruolo; (b) aggiunti amaterasu_text.dart,
+amaterasu_motion.dart, amaterasu_layout.dart, amaterasu_palette.dart
+(ThemeExtension, context.amaterasu), sm2 = 12 negli spazi e 12/16/20/
+pillola nei raggi, senza togliere nulla; (c) nessuna schermata cambiata,
+test amaterasu_tokens_test. Non fatto: il ThemeData completo (testi,
+campi, pulsanti, popup...) perché cambierebbe l'aspetto di tutti i widget
+che oggi usano i valori predefiniti; e gli alias @Deprecated dei colori
+doppi, perché ogni uso darebbe un avviso nell'analisi.

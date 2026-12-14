@@ -1,9 +1,11 @@
-// Spaziature standard dell'app (token del tema): 4, 8, 16, 24, 32, 48.
+// Spaziature standard dell'app (token del tema): 4, 8, 12, 16, 24, 32, 48.
+// sm2 (12) è lo spazio più usato nelle schermate.
 
 class AmaterasuSpacing {
   AmaterasuSpacing._();
   static const xs = 4.0;
   static const sm = 8.0;
+  static const sm2 = 12.0;
   static const md = 16.0;
   static const lg = 24.0;
   static const xl = 32.0;

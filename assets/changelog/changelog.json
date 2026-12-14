@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.2",
+      "date": "2026-12-14",
+      "it": ["Preparati i token del tema (stili di testo, durate, misure di pagina, colori per ruolo): nessun cambio visibile."],
+      "en": ["Theme tokens are ready (text styles, durations, page sizes, colours by role): nothing changes on screen."]
+    },
+    {
       "version": "1.125.1",
       "date": "2026-12-14",
       "it": ["Barra in basso del viaggio: toccando di nuovo la voce in cui sei torni alla sua pagina principale (per esempio da Hotel e alloggi alla lista di \"Altro\")."],
