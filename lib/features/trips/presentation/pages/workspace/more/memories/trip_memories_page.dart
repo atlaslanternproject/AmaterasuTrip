@@ -2,6 +2,7 @@
 // giorno, testo, autore) e link agli album esterni; filtro diario/album,
 // ordine per giorno, tre viste ricordate, editor ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -69,7 +70,7 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 

@@ -8,8 +8,9 @@ part of 'trip_checklist_detail_page.dart';
 extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
   void _run(Future<void> action) => action.catchError((Object _) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.sectionsSaveError)),
+    showAmaterasuMessage(
+      context,
+      AppLocalizations.of(context)!.sectionsSaveError,
     );
   });
 
@@ -147,16 +148,12 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
                   ),
                 )
                 .then((_) {
-                  messenger.showSnackBar(
-                    SnackBar(content: Text(l10n.checklistDuplicated)),
-                  );
+                  showAmaterasuMessageOn(messenger, l10n.checklistDuplicated);
                 }),
           );
         case 'print':
           if (!amaterasuPrintHtml(TripChecklistTools.html(list, nameOf))) {
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.budgetExportError)),
-            );
+            showAmaterasuMessageOn(messenger, l10n.budgetExportError);
           }
         case 'csv':
           amaterasuDownloadText(

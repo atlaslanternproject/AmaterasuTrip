@@ -2,6 +2,7 @@
 // alto, checklist spuntabili nella card, filtro condivise/private, tre viste
 // ricordate, editor con modello "Info utili" ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,7 +57,7 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -68,7 +69,7 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
     try {
       await ref.read(tripNotesStoreProvider).update(note.withChecklist(items));
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaveError)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaveError);
     }
   }
 

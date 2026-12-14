@@ -3,6 +3,7 @@
 // sul dispositivo, editor, biglietto QR a schermo intero, spesa collegata
 // ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -81,7 +82,7 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 

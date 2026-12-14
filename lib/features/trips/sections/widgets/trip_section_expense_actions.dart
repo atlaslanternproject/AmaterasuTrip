@@ -3,6 +3,7 @@
 // data, costo previsto) e poi la collega; "Collega spesa esistente" sceglie
 // tra le spese condivise.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:flutter/material.dart';
 
@@ -63,14 +64,11 @@ Future<void> _link(
   final messenger = ScaffoldMessenger.of(context);
   try {
     await target.link(expenseId);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsExpenseLinked)));
+    showAmaterasuMessageOn(messenger, l10n.sectionsExpenseLinked);
   } catch (_) {
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          justCreated ? l10n.sectionsExpenseLinkError : l10n.sectionsSaveError,
-        ),
-      ),
+    showAmaterasuMessageOn(
+      messenger,
+      justCreated ? l10n.sectionsExpenseLinkError : l10n.sectionsSaveError,
     );
   }
 }
@@ -118,12 +116,9 @@ Future<void> createTripSectionExpense(
   // "Vai a ...") and is not linked to the shared item, which the other
   // travelers see.
   if (!shared) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          AppLocalizations.of(context)!.sectionsExpensePersonalCreated,
-        ),
-      ),
+    showAmaterasuMessage(
+      context,
+      AppLocalizations.of(context)!.sectionsExpensePersonalCreated,
     );
     return;
   }

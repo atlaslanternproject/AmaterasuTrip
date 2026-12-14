@@ -3,6 +3,7 @@
 // viaggiatori nella card, "Orari e prezzi" di Google su richiesta, editor,
 // spesa collegata ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.dart';
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
@@ -82,7 +83,7 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -166,8 +167,9 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
                             level: level,
                           )
                           .catchError(
-                            (_) => messenger.showSnackBar(
-                              SnackBar(content: Text(l10n.sectionsSaveError)),
+                            (_) => showAmaterasuMessageOn(
+                              messenger,
+                              l10n.sectionsSaveError,
                             ),
                           ),
                     ),

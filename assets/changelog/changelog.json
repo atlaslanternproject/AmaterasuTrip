@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.4",
+      "date": "2026-12-14",
+      "it": ["I messaggi brevi delle sezioni passano tutti da un unico componente: aspetto identico, più facile da cambiare insieme."],
+      "en": ["Short messages in the sections all go through one shared component: same look, easier to change together."]
+    },
+    {
       "version": "1.125.3",
       "date": "2026-12-14",
       "it": ["Preparati i componenti comuni per gli avvisi brevi al centro dello schermo e per le pillole informative e di stato: nessun cambio visibile."],

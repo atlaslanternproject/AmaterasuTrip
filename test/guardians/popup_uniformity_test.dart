@@ -45,7 +45,6 @@ void main() {
       'lib/features/trips/budget/presentation/budget_void_payment_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/personal_trip_budget_card_edit.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/itinerary/presentation/trip_itinerary_add_element.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_screen.dart', // da sistemare
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/google_drive_folder_browser_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/create_trip/create_trip_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
@@ -57,23 +56,14 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_method_vote.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_export_button.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/more/bookings/trip_bookings_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/more/bookings/widgets/trip_reservation_ticket.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/checklists/trip_checklists_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/more/checklists/trip_checklist_detail_actions.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_import.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_editor_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_delete.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_button.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_footer.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/more/memories/trip_memories_page.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/notes/trip_notes_page.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/restaurants/trip_restaurants_page.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/saved_places/trip_saved_places_page.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/shopping/trip_shopping_tab.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/transport/trip_transport_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_during_tiles.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/settings/management/trip_delete_confirmation_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
@@ -81,13 +71,10 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/sections/editor/trip_section_editor_frame.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_delete.dart', // da sistemare
       'lib/features/trips/sections/widgets/trip_section_expense_actions.dart', // da sistemare
       'lib/features/trips/sections/widgets/trip_section_expense_widgets.dart', // da sistemare
       'lib/features/trips/sections/widgets/trip_section_list.dart', // da sistemare
       'lib/features/trips/sections/widgets/trip_section_personal_expense.dart', // da sistemare
-      'lib/features/trips/tools/export/trip_export_page.dart', // da sistemare
-      'lib/features/trips/tools/export/trip_export_pdf_block.dart', // da sistemare
     ];
     final popup = RegExp(
       r'SnackBar\(|showSnackBar|AlertDialog\(|showDialog[<(]',

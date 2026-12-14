@@ -8,3 +8,8 @@ import 'package:flutter/material.dart';
 void showAmaterasuMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
+
+/// Same as [showAmaterasuMessage] with a messenger read before an await.
+void showAmaterasuMessageOn(ScaffoldMessengerState messenger, String message) {
+  messenger.showSnackBar(SnackBar(content: Text(message)));
+}

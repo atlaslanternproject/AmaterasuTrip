@@ -3,6 +3,7 @@
 // dati si leggono solo premendo i pulsanti, file e stampa dal browser
 // (lib/core/files). Nessun dato salvato, nessuna API.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -73,7 +74,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
           ...build.restaurants(data.restaurants),
       ];
       if (events.isEmpty) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.exportIcsEmpty)));
+        showAmaterasuMessageOn(messenger, l10n.exportIcsEmpty);
         return;
       }
       final text = TripIcsWriter.write(
@@ -87,15 +88,12 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
           .replaceAll(RegExp(r'^-+|-+$'), '');
       final file = 'amaterasu-${slug.isEmpty ? 'viaggio' : slug}.ics';
       final ok = widget.download(file, 'text/calendar;charset=utf-8', text);
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            ok ? l10n.exportIcsDone(events.length) : l10n.exportIcsFailed,
-          ),
-        ),
+      showAmaterasuMessageOn(
+        messenger,
+        ok ? l10n.exportIcsDone(events.length) : l10n.exportIcsFailed,
       );
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.exportIcsFailed)));
+      showAmaterasuMessageOn(messenger, l10n.exportIcsFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

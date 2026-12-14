@@ -3,6 +3,7 @@
 // Info paese, nessuna rete) e pulsanti rapidi (stesso dialogo "Crea spesa"
 // della pagina spese, stesso editor delle note).
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -64,7 +65,7 @@ class TripHomeDuringTiles extends ConsumerWidget {
       TripNoteEditor(tripId: tripId, authorUid: uid, onSave: store.create),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 

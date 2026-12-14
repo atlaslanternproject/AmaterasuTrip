@@ -2,6 +2,7 @@
 // (chiama, copia), email (scrivi, copia) e sito (apri, copia). Mostra solo i dati presenti; il
 // pulsante che lo apre compare solo se ce n'è almeno uno.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -30,7 +31,7 @@ Future<void> showAmaterasuContactDialog(
 
   void copy(String value) {
     Clipboard.setData(ClipboardData(text: value));
-    messenger.showSnackBar(SnackBar(content: Text(l10n.placesContactCopied)));
+    showAmaterasuMessageOn(messenger, l10n.placesContactCopied);
   }
 
   Future<void> launchApp(Uri uri) async {
@@ -41,9 +42,7 @@ Future<void> showAmaterasuContactDialog(
       opened = false;
     }
     if (!opened) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.placesContactOpenFailed)),
-      );
+      showAmaterasuMessageOn(messenger, l10n.placesContactOpenFailed);
     }
   }
 

@@ -2,6 +2,7 @@
 // recupero password e accesso con Google (Discord nascosto finché non è
 // attivo, 1.115.1).
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,12 +111,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                                   );
                               if (!context.mounted) return;
                               Navigator.pop(context);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    l10n.authPasswordResetEmailSent,
-                                  ),
-                                ),
+                              showAmaterasuMessage(
+                                context,
+                                l10n.authPasswordResetEmailSent,
                               );
                             } on FirebaseAuthException catch (e) {
                               debugPrint("RESET PASSWORD ERRORE: ${e.code}");
@@ -201,25 +199,20 @@ class _LoginCardState extends ConsumerState<LoginCard> {
 
                 if (!mounted) return;
 
-                ScaffoldMessenger.of(this.context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      AppLocalizations.of(this.context)!
-                          .authGoogleErrorCode(e.code),
-                    ),
-                  ),
+                showAmaterasuMessage(
+                  this.context,
+                  AppLocalizations.of(
+                    this.context,
+                  )!.authGoogleErrorCode(e.code),
                 );
               } catch (e) {
                 debugPrint('AMATERASU_GOOGLE_AUTH_ERROR: $e');
 
                 if (!mounted) return;
 
-                ScaffoldMessenger.of(this.context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      AppLocalizations.of(this.context)!.authGoogleFailed,
-                    ),
-                  ),
+                showAmaterasuMessage(
+                  this.context,
+                  AppLocalizations.of(this.context)!.authGoogleFailed,
                 );
               }
             },

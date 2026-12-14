@@ -3,6 +3,7 @@
 // stampare o salvare come PDF (lib/core/files); avviso se il browser blocca
 // la scheda. Date e ore nel formato scelto in Aspetto.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -59,10 +60,10 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
         now: DateTime.now(),
       );
       if (!widget.print(html)) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.exportPdfBlocked)));
+        showAmaterasuMessageOn(messenger, l10n.exportPdfBlocked);
       }
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.exportIcsFailed)));
+      showAmaterasuMessageOn(messenger, l10n.exportIcsFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

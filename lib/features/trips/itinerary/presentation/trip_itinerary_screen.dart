@@ -3,6 +3,7 @@
 // letto con la Mappa); viste ricordate (la prima volta secondo la fase del
 // viaggio), filtri, aggiungi, modifica; elimina solo autore o proprietario.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -74,7 +75,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
     try {
       await action();
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      showAmaterasuMessageOn(messenger, failed);
     }
   }
 

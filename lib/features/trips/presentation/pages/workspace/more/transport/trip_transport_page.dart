@@ -2,6 +2,7 @@
 // passati, ordine), viste Card/Elenco/Dettagli ricordate sul dispositivo,
 // avvisi di coincidenze strette, editor, spesa collegata ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -80,7 +81,7 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 

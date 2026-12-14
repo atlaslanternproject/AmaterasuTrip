@@ -3,6 +3,7 @@
 // condivisa "Valigia" con quantità, persona e spunte, poi toglie le vecchie
 // voci (quelle che l'utente può eliminare).
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -78,9 +79,9 @@ class TripChecklistImport extends ConsumerWidget {
           // Only the author or the owner may delete: the rest stays.
         }
       }
-      messenger.showSnackBar(SnackBar(content: Text(l10n.checklistImported)));
+      showAmaterasuMessageOn(messenger, l10n.checklistImported);
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaveError)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaveError);
     }
   }
 

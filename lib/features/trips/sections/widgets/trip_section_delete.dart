@@ -1,6 +1,7 @@
 // Eliminazione di un elemento di una sezione con doppia conferma nel
 // pannello condiviso (rosso, "vale per tutti") e messaggio con l'esito.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
@@ -26,8 +27,8 @@ Future<void> confirmTripSectionDelete(
   if (!confirmed) return;
   try {
     await delete();
-    messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsDeleted)));
+    showAmaterasuMessageOn(messenger, l10n.sectionsDeleted);
   } catch (_) {
-    messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsDeleteError)));
+    showAmaterasuMessageOn(messenger, l10n.sectionsDeleteError);
   }
 }

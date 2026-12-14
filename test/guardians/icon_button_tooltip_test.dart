@@ -10,7 +10,9 @@ import 'guardian_scan.dart';
 /// (first-level) arguments.
 bool _missingTooltip(GuardianFile file) {
   final src = file.source;
-  final call = RegExp(r'(?<![A-Za-z_])IconButton(\.(filled|filledTonal|outlined))?\(');
+  final call = RegExp(
+    r'(?<![A-Za-z_])IconButton(\.(filled|filledTonal|outlined))?\(',
+  );
   for (final match in call.allMatches(src)) {
     var depth = 0;
     final top = StringBuffer();

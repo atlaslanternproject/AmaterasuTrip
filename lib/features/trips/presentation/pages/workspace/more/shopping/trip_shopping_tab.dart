@@ -2,6 +2,7 @@
 // comprare / comprati, per chi), tre viste ricordate, "comprato" dalla card,
 // editor, spesa collegata (categoria shopping) ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -65,12 +66,13 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
-  void _saveFailed() => ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(AppLocalizations.of(context)!.sectionsSaveError)),
+  void _saveFailed() => showAmaterasuMessage(
+    context,
+    AppLocalizations.of(context)!.sectionsSaveError,
   );
 
   @override

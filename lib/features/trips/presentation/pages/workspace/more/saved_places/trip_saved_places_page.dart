@@ -3,6 +3,7 @@
 // ricordate, "Orari e prezzi" di Google su richiesta, editor ed
 // eliminazione (creatore o OWNER). Nessuna spesa.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.dart';
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +80,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 

@@ -4,6 +4,7 @@
 // vede solo chi l'ha creata. Selettore comune "Collega spesa esistente"
 // con spese di gruppo e personali, etichettate. Alloggi e sezioni.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -176,10 +177,8 @@ Future<void> linkTripSectionPersonalExpense(
   final messenger = ScaffoldMessenger.of(context);
   try {
     await api.setPrivateExpenseSource(expenseId, source);
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.sectionsExpensePersonalLinked)),
-    );
+    showAmaterasuMessageOn(messenger, l10n.sectionsExpensePersonalLinked);
   } catch (_) {
-    messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaveError)));
+    showAmaterasuMessageOn(messenger, l10n.sectionsSaveError);
   }
 }

@@ -238,3 +238,16 @@ surfacePill e textPill); (c) nessuna schermata cambia aspetto; test
 amaterasu_ui_new_components_test. Non fatto: unire i due pulsanti
 principali (cambierebbe il colore di uno dei due: decide il proprietario),
 "Avvisi più lunghi" (passo 6), migrazione di card e campi (passo 3).
+### Passo 3 - Migrazione (ui/migrazione), parziale
+Valutazione (regola 1): (a) 40 messaggi brevi (SnackBar di solo testo)
+fuori da spese e moduli approvati, scritti a mano in 21 file; (b) passano
+tutti dal componente comune showAmaterasuMessage /
+showAmaterasuMessageOn (stessa SnackBar, aspetto identico), così domani
+si cambiano in un solo punto (es. con AmaterasuToast al centro, che è un
+cambio visibile: passo 5/6); (c) nessun dato; 13 file tolti dalle
+eccezioni del guardiano dei popup; nuovi guardiani text_size_tokens_test
+(185 file in eccezione) e radius_tokens_test (105). Non fatto stanotte:
+fontSize, raggi, spazi e colori numero per numero, pulsanti, campi e card
+(centinaia di punti in quasi tutti i file, molti nei moduli approvati),
+date fuori formato, testi _t() e displayName: richiedono una prova a
+occhio schermata per schermata.
