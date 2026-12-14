@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.5",
+      "date": "2026-12-14",
+      "it": ["Accessibilità: i pulsanti a icona di Mappa, Cerca, Checklist, Altro e del campo password hanno ora un suggerimento letto anche dai lettori di schermo."],
+      "en": ["Accessibility: icon buttons in Map, Search, Checklists, More and the password field now have a tooltip that screen readers also read."]
+    },
+    {
       "version": "1.125.4",
       "date": "2026-12-14",
       "it": ["I messaggi brevi delle sezioni passano tutti da un unico componente: aspetto identico, più facile da cambiare insieme."],

@@ -93,6 +93,7 @@ class TripMapPanel extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 key: const Key('map-panel-close'),
                 onPressed: onClose,
                 icon: const Icon(

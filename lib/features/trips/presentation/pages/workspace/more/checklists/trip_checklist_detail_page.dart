@@ -76,6 +76,9 @@ class _TripChecklistDetailPageState
               child: Row(
                 children: [
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     onPressed: () =>
                         context.go('/trips/$tripId/more/checklists'),
                     icon: const Icon(

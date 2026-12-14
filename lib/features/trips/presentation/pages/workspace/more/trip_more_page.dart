@@ -147,6 +147,9 @@ class TripMorePage extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     onPressed: () => context.go('/trips/$tripId'),
                     icon: const Icon(
                       Icons.arrow_back_rounded,

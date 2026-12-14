@@ -37,6 +37,7 @@ class TripSectionHeader extends StatelessWidget {
     child: Row(
       children: [
         IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => context.go(backRoute ?? '/trips/$tripId/more'),
           icon: const Icon(
             Icons.arrow_back_rounded,

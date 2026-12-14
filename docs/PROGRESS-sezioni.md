@@ -251,3 +251,13 @@ fontSize, raggi, spazi e colori numero per numero, pulsanti, campi e card
 (centinaia di punti in quasi tutti i file, molti nei moduli approvati),
 date fuori formato, testi _t() e displayName: richiedono una prova a
 occhio schermata per schermata.
+### Passo 4 - Accessibilità (ui/accessibilita), parziale
+Valutazione (regola 1): (a) 24 file con IconButton senza tooltip, 8 fuori
+da moduli approvati e spese; nessun test con testo ingrandito; (b) tooltip
+aggiunti negli 8 file (indietro, chiudi, precedente/successivo dai testi
+di Material; mostra/nascondi password e cancella nei file di traduzione),
+tolti dalle eccezioni; nuovo test amaterasu_text_scale_test (componenti
+comuni al 130% e 200% su 360 px); (c) nessun dato. Non fatto: tooltip nei
+moduli approvati (16 file), Semantics su card e riquadri, test di intere
+schermate al 200%, focus visibile da tastiera (cambia l'aspetto) e
+guardiano delle misure di pagina.

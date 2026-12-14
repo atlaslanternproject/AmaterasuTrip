@@ -1852,6 +1852,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get uiShowPassword => 'Mostra la password';
+
+  @override
+  String get uiHidePassword => 'Nascondi la password';
+
+  @override
+  String get uiClear => 'Cancella';
+
+  @override
   String get bucketGroupTitle => 'Dalla bucket list';
 
   @override

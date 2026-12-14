@@ -3677,6 +3677,24 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @uiShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get uiShowPassword;
+
+  /// No description provided for @uiHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get uiHidePassword;
+
+  /// No description provided for @uiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get uiClear;
+
   /// No description provided for @bucketGroupTitle.
   ///
   /// In en, this message translates to:

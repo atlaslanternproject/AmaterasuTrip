@@ -1,6 +1,7 @@
 // Campo password nello stile dell'app, con il bottone per mostrare/nascondere.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 
@@ -32,6 +33,9 @@ class _AmaterasuPasswordFieldState extends State<AmaterasuPasswordField> {
           color: AmaterasuColors.white54,
         ),
         suffixIcon: IconButton(
+          tooltip: _obscure
+              ? AppLocalizations.of(context)!.uiShowPassword
+              : AppLocalizations.of(context)!.uiHidePassword,
           onPressed: () {
             setState(() {
               _obscure = !_obscure;

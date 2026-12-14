@@ -110,6 +110,7 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
                     suffixIcon: query.isEmpty
                         ? null
                         : IconButton(
+                            tooltip: AppLocalizations.of(context)!.uiClear,
                             key: const Key('search-clear'),
                             onPressed: () => setState(_field.clear),
                             icon: const Icon(Icons.close_rounded),

@@ -1852,6 +1852,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get uiShowPassword => 'Show password';
+
+  @override
+  String get uiHidePassword => 'Hide password';
+
+  @override
+  String get uiClear => 'Clear';
+
+  @override
   String get bucketGroupTitle => 'From the bucket list';
 
   @override

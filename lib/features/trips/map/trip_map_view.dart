@@ -193,6 +193,9 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
+                              tooltip: MaterialLocalizations.of(
+                                context,
+                              ).previousPageTooltip,
                               key: const Key('map-prev'),
                               icon: const Icon(Icons.chevron_left_rounded),
                               onPressed: _index == 0
@@ -201,6 +204,9 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                             ),
                             Text('${_index + 1}/${_group.length}'),
                             IconButton(
+                              tooltip: MaterialLocalizations.of(
+                                context,
+                              ).nextPageTooltip,
                               key: const Key('map-next'),
                               icon: const Icon(Icons.chevron_right_rounded),
                               onPressed: _index == _group.length - 1
