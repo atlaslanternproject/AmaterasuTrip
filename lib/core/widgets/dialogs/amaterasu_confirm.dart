@@ -1,13 +1,31 @@
 // Conferma nel pannello dell'app: icona, titolo, testo breve, pulsante
 // principale e secondario. Le azioni distruttive sono rosse e chiedono una
-// seconda conferma nello stesso pannello (niente popup sopra popup).
+// seconda conferma nello stesso pannello (niente popup sopra popup). Con la
+// mascotte accesa, nelle azioni distruttive Hikari "seria" prende il posto
+// dell'icona (o l'espressione scelta con [mascot]).
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_sheet.dart';
+
+/// Size of Hikari in the popups.
+const double amaterasuPopupMascotSize = 96;
+
+/// Hikari's expression in the popup, or null for the plain icon.
+HikariMood? amaterasuConfirmMood({
+  required bool enabled,
+  HikariMood? mascot,
+  required bool destructive,
+}) {
+  if (!enabled) return null;
+  return mascot ?? (destructive ? HikariMoods.confirmDelete : null);
+}
 
 /// True when the user confirmed (twice for destructive actions).
 Future<bool> confirmAmaterasuAction(
@@ -19,6 +37,7 @@ Future<bool> confirmAmaterasuAction(
   IconData? icon,
   String keyPrefix = 'confirm',
   String? cancelLabel,
+  HikariMood? mascot,
 }) async {
   final result = await showAmaterasuSheet<bool>(
     context,
@@ -30,6 +49,7 @@ Future<bool> confirmAmaterasuAction(
       icon: icon,
       keyPrefix: keyPrefix,
       cancelLabel: cancelLabel,
+      mascot: mascot,
     ),
   );
   return result ?? false;
@@ -44,6 +64,7 @@ class _ConfirmPanel extends StatefulWidget {
     required this.icon,
     required this.keyPrefix,
     this.cancelLabel,
+    this.mascot,
   });
 
   final String title;
@@ -56,6 +77,9 @@ class _ConfirmPanel extends StatefulWidget {
   /// Label of the secondary button; "Annulla" when null.
   final String? cancelLabel;
 
+  /// Hikari's expression; destructive actions get "seria" by themselves.
+  final HikariMood? mascot;
+
   @override
   State<_ConfirmPanel> createState() => _ConfirmPanelState();
 }
@@ -67,6 +91,11 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final icon = widget.icon;
+    final mood = amaterasuConfirmMood(
+      enabled: amaterasuMascotEnabled,
+      mascot: widget.mascot,
+      destructive: widget.destructive,
+    );
     void confirm() => widget.destructive && !_second
         ? setState(() => _second = true)
         : Navigator.pop(context, true);
@@ -76,7 +105,14 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (icon != null) ...[
+          if (mood != null) ...[
+            AmaterasuMascot(
+              key: Key('${widget.keyPrefix}-hikari'),
+              mood: mood,
+              size: amaterasuPopupMascotSize,
+            ),
+            const SizedBox(height: 12),
+          ] else if (icon != null) ...[
             Icon(
               icon,
               size: 28,

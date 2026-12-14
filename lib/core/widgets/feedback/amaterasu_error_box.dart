@@ -1,13 +1,21 @@
 // Riquadro di errore unico: icona, messaggio che dice perché è successo e
 // cosa fare (dai file di traduzione) e, se c'è, il codice tecnico piccolo
-// da comunicare all'assistenza. Letto subito dai lettori di schermo.
+// da comunicare all'assistenza. Letto subito dai lettori di schermo. Con
+// la mascotte accesa, negli errori di rete Hikari "preoccupata" prende il
+// posto dell'icona.
 
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../config/amaterasu_flags.dart';
 import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
+import '../mascot/amaterasu_mascot.dart';
+import '../mascot/hikari_mood.dart';
+
+/// Size of Hikari in the error box.
+const double amaterasuErrorMascotSize = 56;
 
 /// Technical codes that mean "connection problem".
 final RegExp amaterasuNetworkCode = RegExp(
@@ -50,10 +58,19 @@ class AmaterasuErrorBox extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              isNetwork ? Icons.wifi_off_rounded : Icons.warning_amber_rounded,
-              color: AmaterasuColors.error,
-            ),
+            if (amaterasuMascotEnabled && isNetwork)
+              const AmaterasuMascot(
+                key: Key('error-hikari'),
+                mood: HikariMoods.networkError,
+                size: amaterasuErrorMascotSize,
+              )
+            else
+              Icon(
+                isNetwork
+                    ? Icons.wifi_off_rounded
+                    : Icons.warning_amber_rounded,
+                color: AmaterasuColors.error,
+              ),
             const SizedBox(width: AmaterasuSpacing.sm),
             Expanded(
               child: Column(

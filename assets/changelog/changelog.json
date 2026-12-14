@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.122.0",
+      "date": "2026-12-14",
+      "it": ["Preparata la mascotte Hikari per popup ed errori: per ora resta spenta."],
+      "en": ["The Hikari mascot is ready for popups and errors: it stays off for now."]
+    },
+    {
       "version": "1.121.0",
       "date": "2026-12-14",
       "it": ["Preparati tre moduli comuni (ancora spenti o non visibili): pulizia del dispositivo quando esci dall'account, riquadro di errore unico e un solo file per le funzioni in attesa."],

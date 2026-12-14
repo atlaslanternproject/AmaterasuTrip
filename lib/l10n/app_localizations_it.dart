@@ -1852,6 +1852,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get mascotLabel => 'Hikari';
+
+  @override
+  String get mascotNext => 'Avanti';
+
+  @override
   String uiErrorCode(String code) {
     return 'Codice: $code';
   }

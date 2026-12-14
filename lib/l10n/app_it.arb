@@ -707,6 +707,8 @@
   "authPrivacyPolicy": "Informativa privacy",
   "tripHomeReadyWhich": "{label}: {element}",
   "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
+  "mascotLabel": "Hikari",
+  "mascotNext": "Avanti",
   "uiErrorCode": "Codice: {code}",
   "uiErrorRetry": "Riprova",
   "updateNoticeTitle": "Nuova versione disponibile",

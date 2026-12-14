@@ -1,7 +1,7 @@
 name: amaterasutrip
 description: "Amaterasu Trip - organizzazione e gestione dei viaggi"
 publish_to: 'none'
-version: 1.121.0+138
+version: 1.122.0+139
 environment:
   sdk: ^3.12.2
 dependencies:
@@ -45,6 +45,7 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
+    - assets/mascot/
     - assets/icons/amaterasu_logo.png
     - assets/icons/discord.png
     - assets/icons/google.png

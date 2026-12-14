@@ -116,6 +116,15 @@ Cose da sapere sullo stile:
   basso, finestra centrale su schermo largo), dialogo delle modifiche non
   salvate. Mai showDialog o SnackBar scritti a mano in una schermata nuova.
 
+## Errori, interruttori e mascotte
+- AmaterasuErrorBox (lib/core/widgets/feedback/): riquadro di errore unico
+  con perché, cosa fare, codice tecnico piccolo e "Riprova".
+- lib/core/config/amaterasu_flags.dart: interruttori delle funzioni in
+  attesa di ok (spenti).
+- AmaterasuMascot e AmaterasuSpeechBubble (lib/core/widgets/mascot/):
+  Hikari, solo con l'interruttore acceso; espressioni e abbinamenti solo
+  in hikari_mood.dart. Al massimo una Hikari per schermata.
+
 ## Test guardiani
 I test guardiani in test/ controllano che i file nuovi rispettino la
 guida: popup comuni, testi solo in lib/l10n, intestazione in italiano,

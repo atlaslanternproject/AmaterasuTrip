@@ -1,0 +1,108 @@
+// AmaterasuMascot: l'UNICO componente per mostrare Hikari. Si sceglie
+// l'espressione (HikariMood) e la misura. Respira piano (3 px in 4 s),
+// cambia espressione in dissolvenza (180 ms, dal punto d'appoggio in basso),
+// resta ferma con "Riduci animazioni". Immagine caricata già ridotta.
+
+import 'package:flutter/material.dart';
+
+import '../../../l10n/app_localizations.dart';
+import 'hikari_mood.dart';
+
+const double _breathPx = 3;
+const Duration _fade = Duration(milliseconds: 180);
+const Duration _breath = Duration(seconds: 4);
+
+/// false = Hikari ferma come con "Riduci animazioni" (solo per i test).
+bool amaterasuMascotAnimation = true;
+
+class AmaterasuMascot extends StatefulWidget {
+  const AmaterasuMascot({
+    super.key,
+    this.mood = HikariMood.neutra,
+    this.size = 96,
+  });
+
+  final HikariMood mood;
+  final double size;
+
+  @override
+  State<AmaterasuMascot> createState() => _AmaterasuMascotState();
+}
+
+class _AmaterasuMascotState extends State<AmaterasuMascot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _breathC = AnimationController(
+    vsync: this,
+    duration: _breath,
+  );
+  bool _still = false;
+
+  /// True when Hikari is not moving (for tests).
+  @visibleForTesting
+  bool get still => _still;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still =
+        MediaQuery.disableAnimationsOf(context) || !amaterasuMascotAnimation;
+    if (_still) {
+      _breathC.stop();
+    } else if (!_breathC.isAnimating) {
+      _breathC.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _breathC.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final px = (widget.size * MediaQuery.devicePixelRatioOf(context)).round();
+    final image = AnimatedSwitcher(
+      duration: _still ? Duration.zero : _fade,
+      transitionBuilder: (child, a) => FadeTransition(
+        opacity: a,
+        child: ScaleTransition(
+          scale: Tween(begin: 0.96, end: 1.0).animate(a),
+          alignment: Alignment.bottomCenter,
+          child: child,
+        ),
+      ),
+      child: Image.asset(
+        widget.mood.asset,
+        key: ValueKey(widget.mood),
+        cacheWidth: px,
+        gaplessPlayback: true,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+    );
+    return Semantics(
+      image: true,
+      label: AppLocalizations.of(context)!.mascotLabel,
+      child: ExcludeSemantics(
+        child: RepaintBoundary(
+          child: SizedBox.square(
+            dimension: widget.size,
+            child: AnimatedBuilder(
+              animation: _breathC,
+              builder: (context, child) {
+                final t = _breathC.value;
+                final b = Curves.easeInOut.transform(1 - (2 * t - 1).abs());
+                return Transform.translate(
+                  offset: Offset(0, -_breathPx * b),
+                  child: child,
+                );
+              },
+              child: image,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

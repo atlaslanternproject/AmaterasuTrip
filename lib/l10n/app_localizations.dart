@@ -3677,6 +3677,18 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @mascotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hikari'**
+  String get mascotLabel;
+
+  /// No description provided for @mascotNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get mascotNext;
+
   /// No description provided for @uiErrorCode.
   ///
   /// In en, this message translates to:

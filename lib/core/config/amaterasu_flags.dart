@@ -16,3 +16,8 @@ const bool amaterasuDiscordEnabled = false;
 /// accenderla: ok del proprietario (dopo l'uscita si azzerano le viste
 /// ricordate e le ricerche recenti sul dispositivo).
 const bool amaterasuDeviceWipeEnabled = false;
+
+/// Mascotte Hikari (ok del 10/12/2026) nei popup, negli errori, nelle
+/// sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio. Per
+/// accenderla: ok del proprietario dopo averla vista.
+const bool amaterasuMascotEnabled = false;
