@@ -1,0 +1,220 @@
+# Stato del progetto - Amaterasu Trip
+
+Cosa è fatto, cosa è in corso e cosa resta. Aggiornato al 14/12/2026
+(versione 1.119.x). Il riepilogo breve è in CLAUDE.md; il dettaglio dei
+passi è in docs/PROGRESS-sezioni.md e, per la storia più vecchia, in
+docs/archivio/.
+
+Ricostruito dalla cronologia dei commit (fino a novembre
+2026) e dal codice in lib/features.
+
+Finito:
+- Accesso e account: email e password, Google, verifica
+  email, logout, "ricordami" (auth).
+- Profilo utente (profile).
+- Impostazioni globali: account, dati e cancellazione
+  account, lingua, privacy, profilo, informazioni
+  (settings). Approvate.
+- Gestione del viaggio: creazione con destinazione (ricerca
+  su mappa), valuta, copertina e archivio Google Drive;
+  inviti, questionario e profili organizzativi dei
+  viaggiatori; impostazioni del viaggio (informazioni,
+  gestione, privacy, viaggiatori). Approvata.
+- Panoramica del viaggio (overview) e struttura del
+  workspace con barra di navigazione.
+- Bucket list: attività condivise, voti, filtri, ricerca
+  luoghi Google, controllo duplicati, richiesta di
+  cancellazione con approvazione. Approvata.
+- Hotel e alloggi (lib/features/trips/stays e
+  pages/workspace/more/hotels): elenco con filtri (stato,
+  tipo, prossimi/passati) e ordine per check-in; viste
+  Card, Elenco e Dettagli come la bucket list (scelta
+  ricordata nelle preferenze locali; Mappa, Spesa,
+  Contatta e Modifica in ogni vista); card nello
+  stile della bucket list con carosello di foto Google (max
+  5, chieste solo quando la card appare, cache in memoria
+  per la sessione, mai salvate), tipo di alloggio, stato,
+  riquadro check-in/notti/check-out, prenotazione, link,
+  Mappa, "Contatta" (telefono, email, sito) e ospiti;
+  avviso di date sovrapposte e avviso (solo informativo)
+  delle notti del viaggio senza alloggio; cancellazione
+  gratuita con data ben visibile (colore di avviso negli
+  ultimi 3 giorni), servizi inclusi (colazione, parcheggio,
+  Wi-Fi, cucina), "come arrivare" e costo previsto; aggiunte
+  facoltative v2 in "extras" (codice porta, Wi-Fi, istruzioni,
+  arrivo tardivo con reception, tassa di soggiorno a persona per
+  notte con totale); editor
+  a sezioni (luogo Google che compila anche telefono e sito,
+  tipo, contatti, date e orari, stato, prenotazione, costo e
+  cancellazione, servizi e come arrivare, ospiti, note);
+  eliminazione per creatore o OWNER, spesa condivisa
+  creata o collegata dalla card. Luogo, foto e contatti
+  vengono dal modulo condiviso lib/core/places. Dati in
+  trips/{tripId}/stays scritti dall'app con regole in
+  firestore.rules; esclusi dalla duplicazione del viaggio.
+  L'importo speso è quello della spesa collegata; il costo
+  previsto (facoltativo, importo e valuta) è solo una stima
+  e diventa il valore di partenza di "Crea spesa".
+- Trasporti (lib/features/trips/transports e
+  pages/workspace/more/transport): tipo (volo, treno, bus,
+  traghetto, noleggio auto, transfer, altro), da/a con luogo
+  Google, partenza e arrivo con data, ora e fuso orario,
+  compagnia, numero, codice, posti, passeggeri, prenotato su,
+  link, stato, note, costo previsto e spesa collegata
+  (categoria transport); filtri (stato, tipo, prossimi/
+  passati, ordine), tre viste ricordate; avviso solo
+  informativo per coincidenze sotto l'ora e arrivi dopo la
+  partenza successiva. Dati in trips/{tripId}/transports.
+- Le sezioni nuove (transports, reservations, restaurants,
+  savedPlaces, notes, shoppingItems, packingItems, memories)
+  sono escluse da duplicateTrip; deleteTrip le cancella come
+  sottoraccolte.
+- Prenotazioni (lib/features/trips/reservations e
+  pages/workspace/more/bookings): nome, categoria (biglietto,
+  ingresso, tour, escursione, altro), stato, data e ora,
+  luogo Google con foto, codice, link, partecipanti, regole
+  di cancellazione, scadenza "da prenotare entro il" (rossa
+  negli ultimi 3 giorni), intestatario, numero di biglietti,
+  biglietto a schermo intero come QR da un testo (qr_flutter,
+  nessun file), note, costo previsto e spesa collegata
+  (categoria activities); filtri, tre viste ricordate. Dati
+  in trips/{tripId}/reservations.
+- Ristoranti (lib/features/trips/restaurants e
+  pages/workspace/more/restaurants): luogo Google con foto
+  (compila anche telefono e sito), cucina, fascia di prezzo
+  (€-€€€€), stato (da provare, prenotato, provato),
+  prenotazione (data, ora, persone), voti dei viaggiatori
+  SS/S/A/B come nella bucket list ma senza toccarla (campo
+  votes: ognuno cambia solo il proprio, garantito dalle
+  regole), voto a stelle e nota quando è "provato", "Orari e
+  prezzi" su richiesta (orari e fascia di prezzo di Google nella
+  stessa richiesta dei contatti, mai salvati, avviso se il giorno
+  o l'ora prenotati risultano chiusi, prezzo convertito con il
+  cambio del budget), note, costo previsto e spesa collegata (categoria
+  food); filtri, ordine per voti/nome/prenotazione, tre viste.
+  Dati in trips/{tripId}/restaurants.
+- Luoghi salvati (lib/features/trips/saved_places e
+  pages/workspace/more/saved_places): luogo cercato su Google
+  (con foto) oppure link di Google Maps incollato (da cui si
+  ricavano nome e coordinate se presenti), categoria (da
+  vedere, mangiare, shopping, natura, vita notturna, altro),
+  note, "aggiunto da", priorità SS/S/A/B, visitato, giorno
+  previsto, zona, tempo di visita, prezzo d'ingresso (campi del
+  costo comune), link dei biglietti, "Orari e prezzi" su
+  richiesta; filtri per categoria e visitato, ordine per
+  priorità o nome, gruppi per zona o giorno, tre viste. Nessuna spesa. Dati in trips/{tripId}/savedPlaces.
+- Note (lib/features/trips/notes e pages/workspace/more/notes):
+  titolo, testo, condivise o private (le private le leggono,
+  modificano ed eliminano solo gli autori: regole e test; l'app
+  legge con due richieste, condivise + proprie private), fissate
+  in alto, checklist con voci spuntabili anche dalla card,
+  modelli "Info utili", "Frasi utili" e "Contatti", formattazione
+  di base (# titolo, - elenco, **grassetto**, modulo comune
+  tripSectionRichText), collegamento a un elemento del viaggio
+  (letto solo aprendo "Collega"); filtro
+  condivise/private, tre viste. Dati in trips/{tripId}/notes.
+- Shopping (lib/features/trips/shopping e
+  pages/workspace/more/shopping): Acquisti (cosa,
+  per chi: viaggiatore e/o destinatario scritto liberamente,
+  priorità SS/S/A/B (modulo comune TripSectionPriority),
+  "comprato da", dove, budget stimato, comprato, prezzo reale, note,
+  spesa collegata categoria shopping che parte dal prezzo reale o
+  dal budget); spunta dalla card, filtri, tre viste. Dati in
+  trips/{tripId}/shoppingItems. La vecchia Valigia (packingItems)
+  si importa nella Checklist.
+- Checklist (lib/features/trips/checklists e
+  pages/workspace/more/checklists): più liste per viaggio,
+  modelli pronti (Valigia, Documenti, Prima di partire, Prima di
+  uscire di casa, Farmaci e igiene, Elettronica, Vuota),
+  condivise o personali (solo l'autore: regole e test), categorie
+  a tendina con barra, voci in linea con quantità e assegnatario,
+  filtri da fare/fatte e persona, azzera, duplica, riordino,
+  stampa e CSV. Le voci stanno nella lista (campo items) e si
+  cambiano una alla volta. Dati in trips/{tripId}/checklists.
+- Ricordi (lib/features/trips/memories e
+  pages/workspace/more/memories): diario per giorno (data,
+  valutazione 1-5 stelle, il momento del giorno, testo, autore)
+  e link agli album esterni con il modulo link; nessuna foto su
+  Firebase; filtro diario/album, tre viste. Dati in
+  trips/{tripId}/memories.
+- Tolti di proposito: notifiche (ottobre 2026) e cifratura
+  E2EE dei dati sanitari, sostituita dai profili
+  organizzativi.
+
+In corso:
+- Budget e spese (lib/features/trips/budget e la pagina
+  spese del workspace). Già fatti: spese con più pagatori,
+  revisioni con approvazione, rimborsi, categorie e
+  dashboard, più valute con cambio, budget personale
+  privato (B7.1-B7.4), metodi di pagamento (B7.5, B8.3),
+  ordinamento e formato importi (B8.1), visualizzazione
+  unica delle valute (B8.2), storico spese e
+  raggruppamento per giorno (B8.4-B8.7). Rilasciato con la
+  versione 1.10.0+12. Poi "segna come pagato" dichiarato
+  dal creditore, con annullamento (novembre 2026). Resta da
+  stabilire cosa manca per considerarlo finito.
+
+Da sviluppare (oggi solo pagina segnaposto):
+- Viaggiatori (pagina del workspace). Itinerario e Mappa sono fatti
+  (vedi "Aggiunte dopo novembre 2026").
+
+Documentazione: README.md (avvio, struttura, test,
+pubblicazione); docs/ contiene privacy.html, la checklist
+delle prove manuali del budget e l'audit di manutenibilità
+(docs/audit/AUDIT.md con le voci risolte e aperte,
+docs/audit/PROGRESS.md con i passi fatti).
+
+
+## Aggiunte dopo novembre 2026
+- Home globale e Home del viaggio per fase (Prima, Durante, Dopo), con
+  prontezza voce per voce (andata e ritorno dai trasporti).
+- Itinerario (giorno per giorno, linea del tempo, mappa) e Mappa del
+  viaggio con i dati veri.
+- Cerca globale con "Vai a…" ed evidenziazione dell'elemento.
+- Statistiche, Meteo, Info paese, Converti, Esporta, Audit Trail.
+- Esportazione dei propri dati e cancellazione dell'account con pulizia
+  sul server.
+- Sicurezza: App Check in sola verifica sulle funzioni, CSP in sola
+  osservazione, nosniff e Referrer-Policy, informativa privacy su
+  Firebase Hosting (/privacy/).
+
+## Audit
+L'audit di manutenibilità dopo il budget è stato fatto sul
+branch chore/audit-manutenibilita (novembre 2026). Le voci
+non risolte (regole Storage, cancellazione account lato
+server, file con build lunghi, testi _t(...) della bucket
+list, aggiornamenti maggiori dei pacchetti) sono in
+docs/audit/AUDIT.md.
+
+## Roadmap e decisioni
+Decise (novembre 2026):
+- Piattaforma principale: il Web. Android è deprecato:
+  resta nel progetto, ma non lo proviamo né lo rilasciamo.
+- Niente inserimento offline.
+- Niente "sollecita" e nessuna notifica.
+- Niente gestione dei nuclei familiari.
+- Niente saldo semplificato dei debiti: i rimborsi restano
+  debito per debito.
+
+Da fare nel modulo spese:
+1. "Segna come pagato" dichiarato dal creditore. Fatto.
+2. Ricevute allegate: pulsante facoltativo "Allega" con
+   file, foto o link, salvati su Google Drive.
+
+A fine programmazione:
+- Audit finale di coerenza tra i moduli.
+- Spese collegate a ristoranti e prenotazioni (per gli
+  alloggi è già fatto).
+- Esportazione del riepilogo spese in PDF o CSV: fatta nella
+  1.23.0 (pulsante nella pagina spese, solo lettura).
+
+## Da fare con il proprietario
+- Pubblicare (hosting) e controllare nei log che "appcheck-missing"
+  sparisca; poi, con l'ok, il blocco App Check sulle funzioni.
+- CSP: dopo zero violazioni nei log, passare dalla sola osservazione
+  all'attivazione vera.
+- Accendere uno per uno gli interruttori di
+  lib/core/config/amaterasu_flags.dart dopo averli provati.
+- Sostituire le immagini di Hikari con immagini dai diritti chiari prima
+  della 2.0.0.
+- Backup di Firestore prima delle modifiche ai dati.

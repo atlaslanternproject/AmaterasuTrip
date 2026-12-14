@@ -36,8 +36,8 @@ scuro.
 
 ## Card
 - La foto del luogo in testa alla card RESTA com'è (carosello al tocco,
-  vedi tappa 1b punto 7). Nessun banner decorativo; illustrazioni solo
-  negli stati vuoti, piccole.
+  vedi tappa 1b punto 7). Mascotte Hikari nei punti elencati in
+  CLAUDE.md, sezione Mascotte; niente banner decorativi.
 - Icona diversa per ogni sezione, stesso colore di accento.
 
 ## Link
