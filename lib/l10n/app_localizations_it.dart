@@ -1852,6 +1852,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get updateNoticeTitle => 'Nuova versione disponibile';
+
+  @override
+  String get updateNoticeBody => 'È uscita una versione più nuova di Amaterasu Trip. Ricarica la pagina per usarla: quello che hai salvato resta com\'è.';
+
+  @override
+  String get updateNoticeReload => 'Ricarica';
+
+  @override
+  String get updateNoticeLater => 'Più tardi';
+
+  @override
   String get budgetYourBalance => 'La tua situazione';
 
   @override

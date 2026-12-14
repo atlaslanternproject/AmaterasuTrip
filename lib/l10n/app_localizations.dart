@@ -3677,6 +3677,30 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @updateNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get updateNoticeTitle;
+
+  /// No description provided for @updateNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of Amaterasu Trip is out. Reload the page to use it: everything you saved stays as it is.'**
+  String get updateNoticeBody;
+
+  /// No description provided for @updateNoticeReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get updateNoticeReload;
+
+  /// No description provided for @updateNoticeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateNoticeLater;
+
   /// No description provided for @budgetYourBalance.
   ///
   /// In en, this message translates to:

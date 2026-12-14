@@ -18,6 +18,7 @@ Future<bool> confirmAmaterasuAction(
   bool destructive = false,
   IconData? icon,
   String keyPrefix = 'confirm',
+  String? cancelLabel,
 }) async {
   final result = await showAmaterasuSheet<bool>(
     context,
@@ -28,6 +29,7 @@ Future<bool> confirmAmaterasuAction(
       destructive: destructive,
       icon: icon,
       keyPrefix: keyPrefix,
+      cancelLabel: cancelLabel,
     ),
   );
   return result ?? false;
@@ -41,6 +43,7 @@ class _ConfirmPanel extends StatefulWidget {
     required this.destructive,
     required this.icon,
     required this.keyPrefix,
+    this.cancelLabel,
   });
 
   final String title;
@@ -49,6 +52,9 @@ class _ConfirmPanel extends StatefulWidget {
   final bool destructive;
   final IconData? icon;
   final String keyPrefix;
+
+  /// Label of the secondary button; "Annulla" when null.
+  final String? cancelLabel;
 
   @override
   State<_ConfirmPanel> createState() => _ConfirmPanelState();
@@ -105,7 +111,7 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
             children: [
               AmaterasuButton.secondary(
                 key: Key('${widget.keyPrefix}-cancel'),
-                label: l10n.uiCancel,
+                label: widget.cancelLabel ?? l10n.uiCancel,
                 onPressed: () => Navigator.pop(context, false),
               ),
               AmaterasuButton(

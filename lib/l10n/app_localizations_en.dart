@@ -1852,6 +1852,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get updateNoticeTitle => 'New version available';
+
+  @override
+  String get updateNoticeBody => 'A newer version of Amaterasu Trip is out. Reload the page to use it: everything you saved stays as it is.';
+
+  @override
+  String get updateNoticeReload => 'Reload';
+
+  @override
+  String get updateNoticeLater => 'Later';
+
+  @override
   String get budgetYourBalance => 'Your finances';
 
   @override
