@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.119.1",
+      "date": "2026-12-14",
+      "it": ["Sicurezza: il sito manda di nuovo il controllo App Check alle funzioni del server (nessun cambiamento visibile)."],
+      "en": ["Security: the site sends the App Check token to the server functions again (no visible change)."]
+    },
+    {
       "version": "1.119.0",
       "date": "2026-12-09",
       "it": ["\"Vai a...\" e \"Portami alla selezione\" scorrono fino all'elemento e lo evidenziano in tutte le sezioni (anche alloggi e bucket list): da Cerca, Mappa, Itinerario, finestra Info, elenco dei luoghi senza posizione e \"Vai a...\" del dettaglio di una spesa."],
