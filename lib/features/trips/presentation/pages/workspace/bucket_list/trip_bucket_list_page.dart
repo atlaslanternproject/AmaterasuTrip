@@ -32,6 +32,7 @@ import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinera
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_status.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 

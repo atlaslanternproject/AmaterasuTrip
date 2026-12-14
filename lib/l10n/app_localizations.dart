@@ -3677,6 +3677,66 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @bucketGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From the bucket list'**
+  String get bucketGroupTitle;
+
+  /// No description provided for @bucketGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list activities that fit this section: turn them into items to add details. The activity stays as it is.'**
+  String get bucketGroupHint;
+
+  /// No description provided for @bucketTransform.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into...'**
+  String get bucketTransform;
+
+  /// No description provided for @bucketTransformRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into a restaurant'**
+  String get bucketTransformRestaurant;
+
+  /// No description provided for @bucketTransformPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into a place'**
+  String get bucketTransformPlace;
+
+  /// No description provided for @bucketInRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Restaurants'**
+  String get bucketInRestaurants;
+
+  /// No description provided for @bucketInPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Saved places'**
+  String get bucketInPlaces;
+
+  /// No description provided for @bucketGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to...'**
+  String get bucketGoTo;
+
+  /// No description provided for @checklistAddToShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Shopping'**
+  String get checklistAddToShopping;
+
+  /// No description provided for @checklistInShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'In Shopping'**
+  String get checklistInShopping;
+
   /// No description provided for @mascotTipOk.
   ///
   /// In en, this message translates to:

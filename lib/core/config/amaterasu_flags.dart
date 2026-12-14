@@ -21,3 +21,9 @@ const bool amaterasuDeviceWipeEnabled = false;
 /// sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio. Per
 /// accenderla: ok del proprietario dopo averla vista.
 const bool amaterasuMascotEnabled = false;
+
+/// Collegamenti tra sezioni (prompt del 14/12/2026): gruppo "Dalla bucket
+/// list" in Ristoranti e Luoghi salvati, "Già in…" / "Trasforma in…" sulla
+/// card della bucket list, "Aggiungi a Shopping" nelle checklist. Per
+/// accenderli: regole di Firestore pubblicate e ok del proprietario.
+const bool amaterasuSectionLinksEnabled = false;

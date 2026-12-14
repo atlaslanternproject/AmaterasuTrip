@@ -1852,6 +1852,36 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bucketGroupTitle => 'Dalla bucket list';
+
+  @override
+  String get bucketGroupHint => 'Attività della bucket list adatte a questa sezione: trasformale per aggiungere i dettagli. L\'attività resta com\'è.';
+
+  @override
+  String get bucketTransform => 'Trasforma in...';
+
+  @override
+  String get bucketTransformRestaurant => 'Trasforma in ristorante';
+
+  @override
+  String get bucketTransformPlace => 'Trasforma in luogo';
+
+  @override
+  String get bucketInRestaurants => 'Già in Ristoranti';
+
+  @override
+  String get bucketInPlaces => 'Già in Luoghi salvati';
+
+  @override
+  String get bucketGoTo => 'Vai a...';
+
+  @override
+  String get checklistAddToShopping => 'Aggiungi a Shopping';
+
+  @override
+  String get checklistInShopping => 'In Shopping';
+
+  @override
   String get mascotTipOk => 'Ho capito';
 
   @override

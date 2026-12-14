@@ -3,6 +3,8 @@
 // viaggiatori nella card, "Orari e prezzi" di Google su richiesta, editor,
 // spesa collegata ed eliminazione.
 
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -127,7 +129,13 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
                 keyPrefix: 'restaurant',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  TripBucketGroup(
+                    tripId: widget.tripId,
+                    target: TripBucketTarget.restaurants,
+                  ),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (r) => tripRestaurantEntry(context, r),
                 statusOf: (r) => (
                   TripRestaurantLabels.status(r.status, l10n),

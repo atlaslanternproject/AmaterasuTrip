@@ -1852,6 +1852,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bucketGroupTitle => 'From the bucket list';
+
+  @override
+  String get bucketGroupHint => 'Bucket list activities that fit this section: turn them into items to add details. The activity stays as it is.';
+
+  @override
+  String get bucketTransform => 'Turn into...';
+
+  @override
+  String get bucketTransformRestaurant => 'Turn into a restaurant';
+
+  @override
+  String get bucketTransformPlace => 'Turn into a place';
+
+  @override
+  String get bucketInRestaurants => 'Already in Restaurants';
+
+  @override
+  String get bucketInPlaces => 'Already in Saved places';
+
+  @override
+  String get bucketGoTo => 'Go to...';
+
+  @override
+  String get checklistAddToShopping => 'Add to Shopping';
+
+  @override
+  String get checklistInShopping => 'In Shopping';
+
+  @override
   String get mascotTipOk => 'Got it';
 
   @override

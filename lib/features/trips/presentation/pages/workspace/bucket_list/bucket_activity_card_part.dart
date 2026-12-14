@@ -178,6 +178,8 @@ extension _BucketActivityCard on _TripBucketListPageState {
               ),
             ],
           ),
+          // 1.124.0: "Già in Ristoranti / Luoghi" or "Trasforma in ...".
+          TripBucketStatus(item: item),
           const SizedBox(height: 12),
           Wrap(
             spacing: 7,

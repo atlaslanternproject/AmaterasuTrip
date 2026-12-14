@@ -3,6 +3,8 @@
 // ricordate, "Orari e prezzi" di Google su richiesta, editor ed
 // eliminazione (creatore o OWNER). Nessuna spesa.
 
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -124,7 +126,13 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
                 keyPrefix: 'saved-place',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  TripBucketGroup(
+                    tripId: widget.tripId,
+                    target: TripBucketTarget.savedPlaces,
+                  ),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (p) => tripSavedPlaceEntry(context, p, nameOf),
                 groupOf: _groupOf(context),
                 extraOf: (p) => p.place.placeId == null

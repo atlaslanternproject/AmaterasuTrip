@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.124.0",
+      "date": "2026-12-14",
+      "it": ["Preparato (ancora spento) il collegamento dalla bucket list a Ristoranti e Luoghi salvati: gruppo \"Dalla bucket list\", \"Trasforma in…\" e \"Già in…\" con \"Vai a…\"."],
+      "en": ["Ready (still off) the link from the bucket list to Restaurants and Saved places: a \"From the bucket list\" group, \"Turn into…\" and \"Already in…\" with \"Go to…\"."]
+    },
+    {
       "version": "1.123.0",
       "date": "2026-12-14",
       "it": ["Preparati i suggerimenti di Hikari e la sua presenza nelle sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio: per ora restano spenti."],

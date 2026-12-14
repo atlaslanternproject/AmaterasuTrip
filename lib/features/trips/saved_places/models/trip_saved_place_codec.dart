@@ -1,6 +1,7 @@
 // Conversione dei luoghi salvati da e verso Firestore
 // (trips/{tripId}/savedPlaces) e controlli con i limiti di firestore.rules.
 
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_origin.dart';
 import 'package:amaterasutrip/core/places/amaterasu_contact_validator.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
@@ -35,6 +36,8 @@ class TripSavedPlaceCodec implements TripSectionCodec<TripSavedPlace> {
     'estimatedCostMinorUnits',
     'estimatedCostCurrency',
     'usefulLinks',
+    'originSection',
+    'originId',
     'customCategories',
   ];
 
@@ -65,6 +68,7 @@ class TripSavedPlaceCodec implements TripSectionCodec<TripSavedPlace> {
     ),
     ...TripSectionCategories.toMap(item.customCategories),
     ...TripSectionLinks.toMap(item.usefulLinks),
+    ...?item.origin?.toMap(),
   };
 
   @override
@@ -103,6 +107,7 @@ class TripSavedPlaceCodec implements TripSectionCodec<TripSavedPlace> {
       entryPriceCurrency: currency,
       customCategories: TripSectionCategories.read(data),
       usefulLinks: TripSectionLinks.read(data),
+      origin: TripSectionOrigin.fromMap(data),
     );
   }
 

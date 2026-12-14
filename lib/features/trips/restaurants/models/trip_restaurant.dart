@@ -3,6 +3,7 @@
 // dei viaggiatori, allergeni da segnalare, diete, voto e nota di chi l'ha
 // provato, note, costo e spesa.
 
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_origin.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'trip_restaurant_status.dart';
@@ -36,6 +37,7 @@ class TripRestaurant implements TripSectionItem {
     this.zone,
     this.zoneCity,
     this.customCategories = const [],
+    this.origin,
   });
 
   @override
@@ -85,6 +87,9 @@ class TripRestaurant implements TripSectionItem {
 
   /// Custom categories of the trip (TripSectionCategories), up to 5.
   final List<String> customCategories;
+
+  /// Made from a bucket list activity (1.124.0): only the link.
+  final TripSectionOrigin? origin;
 
   /// Useful links (TripSectionLinks), as in the bucket list.
   final List<String> usefulLinks;

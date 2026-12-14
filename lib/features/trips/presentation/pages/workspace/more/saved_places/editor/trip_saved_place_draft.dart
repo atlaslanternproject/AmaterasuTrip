@@ -65,7 +65,8 @@ class TripSavedPlaceDraft {
   /// Useful links, as in the bucket list.
   late final links = AmaterasuLinksDraft(_initial?.usefulLinks ?? const []);
 
-  bool get isNew => _initial == null;
+  /// A filled item without id (e.g. from the bucket list) is new too.
+  bool get isNew => _initial == null || _initial.id.isEmpty;
 
   /// A pasted Google Maps link fills the empty name and the coordinates.
   void linkChanged(String text) {
@@ -88,6 +89,7 @@ class TripSavedPlaceDraft {
       id: initial?.id ?? '',
       tripId: tripId,
       createdByUid: initial?.createdByUid ?? authorUid,
+      origin: initial?.origin,
       name: place.name.text.trim(),
       category: category,
       place: place.toPlace(),

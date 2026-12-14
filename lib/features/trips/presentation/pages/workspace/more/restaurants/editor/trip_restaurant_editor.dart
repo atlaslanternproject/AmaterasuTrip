@@ -101,7 +101,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'restaurant',
       title: d.isNew
           ? l10n.restaurantEditorNewTitle
