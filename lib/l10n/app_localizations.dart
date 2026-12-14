@@ -3677,6 +3677,18 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @uiErrorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String uiErrorCode(String code);
+
+  /// No description provided for @uiErrorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get uiErrorRetry;
+
   /// No description provided for @updateNoticeTitle.
   ///
   /// In en, this message translates to:

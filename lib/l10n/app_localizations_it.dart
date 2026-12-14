@@ -1852,6 +1852,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String uiErrorCode(String code) {
+    return 'Codice: $code';
+  }
+
+  @override
+  String get uiErrorRetry => 'Riprova';
+
+  @override
   String get updateNoticeTitle => 'Nuova versione disponibile';
 
   @override

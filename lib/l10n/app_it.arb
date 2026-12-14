@@ -707,6 +707,8 @@
   "authPrivacyPolicy": "Informativa privacy",
   "tripHomeReadyWhich": "{label}: {element}",
   "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
+  "uiErrorCode": "Codice: {code}",
+  "uiErrorRetry": "Riprova",
   "updateNoticeTitle": "Nuova versione disponibile",
   "updateNoticeBody": "È uscita una versione più nuova di Amaterasu Trip. Ricarica la pagina per usarla: quello che hai salvato resta com'è.",
   "updateNoticeReload": "Ricarica",

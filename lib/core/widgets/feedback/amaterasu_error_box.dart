@@ -1,0 +1,95 @@
+// Riquadro di errore unico: icona, messaggio che dice perché è successo e
+// cosa fare (dai file di traduzione) e, se c'è, il codice tecnico piccolo
+// da comunicare all'assistenza. Letto subito dai lettori di schermo.
+
+import 'package:flutter/material.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../../theme/amaterasu_colors.dart';
+import '../../theme/amaterasu_radius.dart';
+import '../../theme/amaterasu_spacing.dart';
+
+/// Technical codes that mean "connection problem".
+final RegExp amaterasuNetworkCode = RegExp(
+  r'network|unavailable|deadline|timeout|offline',
+);
+
+class AmaterasuErrorBox extends StatelessWidget {
+  const AmaterasuErrorBox({
+    super.key,
+    required this.message,
+    this.code,
+    this.onRetry,
+  });
+
+  /// Why it happened and what to do, from lib/l10n.
+  final String message;
+
+  /// Technical code (e.g. permission-denied); null = none.
+  final String? code;
+
+  /// Shows "Riprova" when not null.
+  final VoidCallback? onRetry;
+
+  bool get isNetwork => code != null && amaterasuNetworkCode.hasMatch(code!);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(AmaterasuSpacing.md),
+        decoration: BoxDecoration(
+          color: AmaterasuColors.error.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.md),
+          border: Border.all(
+            color: AmaterasuColors.error.withValues(alpha: 0.40),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              isNetwork ? Icons.wifi_off_rounded : Icons.warning_amber_rounded,
+              color: AmaterasuColors.error,
+            ),
+            const SizedBox(width: AmaterasuSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    message,
+                    style: const TextStyle(
+                      color: AmaterasuColors.textPrimary,
+                      fontSize: 14,
+                    ),
+                  ),
+                  if (code != null) ...[
+                    const SizedBox(height: AmaterasuSpacing.xs),
+                    SelectableText(
+                      l10n.uiErrorCode(code!),
+                      style: const TextStyle(
+                        color: AmaterasuColors.textMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                  if (onRetry != null)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: onRetry,
+                        child: Text(l10n.uiErrorRetry),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

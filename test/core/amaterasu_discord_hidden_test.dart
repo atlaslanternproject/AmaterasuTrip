@@ -1,7 +1,7 @@
 // Test del pulsante Discord nascosto (1.115.1): finché l'accesso con
 // Discord non è attivo il pulsante non compare in accesso e registrazione.
 
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_discord_button.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.121.0",
+      "date": "2026-12-14",
+      "it": ["Preparati tre moduli comuni (ancora spenti o non visibili): pulizia del dispositivo quando esci dall'account, riquadro di errore unico e un solo file per le funzioni in attesa."],
+      "en": ["Three shared modules are ready (still off or not visible): device cleanup when you sign out, one common error box and a single file for features on hold."]
+    },
+    {
       "version": "1.120.0",
       "date": "2026-12-14",
       "it": ["Pronto (ancora spento) l'avviso \"Nuova versione disponibile\": quando torni sulla scheda del sito controlla se c'è una versione più nuova e ti propone di ricaricare."],

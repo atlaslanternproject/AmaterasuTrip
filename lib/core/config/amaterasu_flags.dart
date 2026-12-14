@@ -5,3 +5,14 @@
 /// Avviso "Nuova versione disponibile" sul sito (14/12/2026).
 /// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero.
 const bool amaterasuUpdateNoticeEnabled = false;
+
+/// Accesso con Discord (decisione del 01/12/2026): il pulsante resta
+/// nascosto in accesso e registrazione. Per accenderlo: serve un'app
+/// Discord nuova per Amaterasu Trip e l'accesso funzionante.
+const bool amaterasuDiscordEnabled = false;
+
+/// Pulizia del dispositivo all'uscita e all'eliminazione dell'account
+/// (14/12/2026, lib/core/storage/amaterasu_device_wipe.dart). Per
+/// accenderla: ok del proprietario (dopo l'uscita si azzerano le viste
+/// ricordate e le ricerche recenti sul dispositivo).
+const bool amaterasuDeviceWipeEnabled = false;

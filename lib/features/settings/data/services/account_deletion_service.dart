@@ -5,6 +5,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/storage/amaterasu_device_wipe.dart';
 import 'package:amaterasutrip/core/storage/remember_me_storage.dart';
 import 'package:amaterasutrip/features/profile/data/services/profile_photo_storage_service.dart';
 import 'package:amaterasutrip/features/settings/domain/account_deletion_profile_photo.dart';
@@ -353,6 +355,7 @@ class AccountDeletionService {
 
     try {
       await RememberMeStorage.clear();
+      if (amaterasuDeviceWipeEnabled) await wipeAmaterasuDevice();
 
       debugPrint('[6] Remember-me data cleared successfully.');
 
