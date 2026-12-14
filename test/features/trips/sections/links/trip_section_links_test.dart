@@ -1,10 +1,12 @@
 // Test dei collegamenti tra sezioni: criterio bucket list -> Ristoranti o
 // Luoghi salvati, schede precompilate con l'origine, origine salvata e
-// riletta dai codec.
+// riletta dai codec, voce di checklist -> articolo di Shopping.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_item_type.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_list_item.dart';
+import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_shopping_link.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_codec.dart';
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,6 +79,25 @@ void main() {
     );
     expect(p.area, 'Kyoto');
     expect(p.origin?.section, 'bucketList');
+  });
+
+  test('voce di checklist -> articolo di Shopping collegato', () {
+    const list = TripChecklist(
+      id: 'list1',
+      tripId: 'japan',
+      createdByUid: 'u1',
+      title: 'Da comprare',
+    );
+    const entry = TripChecklistEntry(
+      id: 'e1',
+      text: 'Adattatore',
+      category: 'x',
+      quantity: 2,
+    );
+    final s = tripShoppingFromEntry(list, entry, 'u1');
+    expect(s.name, 'Adattatore (x2)');
+    expect(s.origin?.isFrom('checklists', 'e1'), isTrue);
+    expect(s.origin?.parentId, 'list1');
   });
 
   test('collegamenti spenti finché non arriva l\'ok', () {

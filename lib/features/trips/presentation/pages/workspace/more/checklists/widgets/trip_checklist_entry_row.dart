@@ -19,6 +19,7 @@ class TripChecklistEntryRow extends StatefulWidget {
     required this.onToggle,
     required this.onQuantity,
     required this.onOpen,
+    this.trailing,
   });
 
   final TripChecklistEntry entry;
@@ -26,6 +27,9 @@ class TripChecklistEntryRow extends StatefulWidget {
   final VoidCallback onToggle;
   final ValueChanged<int?> onQuantity;
   final VoidCallback onOpen;
+
+  /// "Aggiungi a Shopping" / "In Shopping" (1.125.0).
+  final Widget? trailing;
 
   @override
   State<TripChecklistEntryRow> createState() => _TripChecklistEntryRowState();
@@ -138,6 +142,7 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
             ),
           ),
         ),
+        ?widget.trailing,
       ],
     );
   }

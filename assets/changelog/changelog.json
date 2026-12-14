@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.0",
+      "date": "2026-12-14",
+      "it": ["Preparato (ancora spento) \"Aggiungi a Shopping\" nelle voci delle checklist: crea l'articolo già compilato e la voce mostra \"In Shopping\" con \"Vai a…\"."],
+      "en": ["Ready (still off) \"Add to Shopping\" on checklist entries: it creates the item already filled in and the entry shows \"In Shopping\" with \"Go to…\"."]
+    },
+    {
       "version": "1.124.0",
       "date": "2026-12-14",
       "it": ["Preparato (ancora spento) il collegamento dalla bucket list a Ristoranti e Luoghi salvati: gruppo \"Dalla bucket list\", \"Trasforma in…\" e \"Già in…\" con \"Vai a…\"."],

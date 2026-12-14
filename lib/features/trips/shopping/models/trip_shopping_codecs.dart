@@ -2,6 +2,7 @@
 // (trips/{tripId}/shoppingItems) e della valigia (packingItems), con i
 // controlli dei limiti di firestore.rules.
 
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_origin.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_priority.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
@@ -27,7 +28,7 @@ class TripShoppingItemCodec implements TripSectionCodec<TripShoppingItem> {
   String get collection => 'shoppingItems';
 
   @override
-  List<String> get optionalKeys => const [
+  List<String> get optionalKeys => [
     'forUid',
     'forText',
     'priority',
@@ -40,6 +41,7 @@ class TripShoppingItemCodec implements TripSectionCodec<TripShoppingItem> {
     'notes',
     'expenseId',
     'usefulLinks',
+    ...TripSectionOrigin.keys,
     'customCategories',
   ];
 
@@ -72,6 +74,7 @@ class TripShoppingItemCodec implements TripSectionCodec<TripShoppingItem> {
       'expenseId': ?text(item.expenseId),
       ...TripSectionCategories.toMap(item.customCategories),
       ...TripSectionLinks.toMap(item.usefulLinks),
+      ...?item.origin?.toMap(),
     };
   }
 
@@ -108,6 +111,7 @@ class TripShoppingItemCodec implements TripSectionCodec<TripShoppingItem> {
       expenseId: text('expenseId'),
       customCategories: TripSectionCategories.read(data),
       usefulLinks: TripSectionLinks.read(data),
+      origin: TripSectionOrigin.fromMap(data),
     );
   }
 

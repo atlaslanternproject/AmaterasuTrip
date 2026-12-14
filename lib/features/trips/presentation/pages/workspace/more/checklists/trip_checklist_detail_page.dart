@@ -3,6 +3,7 @@
 // tendina con voci in linea e azioni (azzera spunte, duplica, stampa,
 // esporta, nuova categoria). Le azioni stanno nel file part.
 
+import 'widgets/trip_checklist_shopping_link.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -143,6 +144,8 @@ class _TripChecklistDetailPageState
             ),
             for (final category in categories)
               TripChecklistCategory(
+                trailingOf: (e) =>
+                    TripChecklistShoppingLink(list: list, entry: e),
                 name: category,
                 all: list.entriesOf(category),
                 shown: list.entriesOf(category).where(_matches).toList(),

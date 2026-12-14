@@ -23,6 +23,7 @@ class TripChecklistCategory extends StatefulWidget {
     required this.onOpen,
     required this.onAdd,
     required this.onReorder,
+    this.trailingOf,
   });
 
   final String name;
@@ -34,6 +35,9 @@ class TripChecklistCategory extends StatefulWidget {
   final void Function(TripChecklistEntry entry) onToggle;
   final void Function(TripChecklistEntry entry, int? quantity) onQuantity;
   final void Function(TripChecklistEntry entry) onOpen;
+
+  /// Extra widget after an entry (the Shopping link, 1.125.0).
+  final Widget Function(TripChecklistEntry entry)? trailingOf;
   final void Function(String text) onAdd;
 
   /// Entry ids in the new order (only without filters).
@@ -66,6 +70,7 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
     onToggle: () => widget.onToggle(e),
     onQuantity: (q) => widget.onQuantity(e, q),
     onOpen: () => widget.onOpen(e),
+    trailing: widget.trailingOf?.call(e),
   );
 
   @override

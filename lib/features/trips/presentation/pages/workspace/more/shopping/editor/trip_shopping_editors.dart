@@ -74,7 +74,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
     final d = _d;
     void changed() => setState(() {});
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'shopping',
       title: d.isNew
           ? l10n.shoppingEditorNewTitle

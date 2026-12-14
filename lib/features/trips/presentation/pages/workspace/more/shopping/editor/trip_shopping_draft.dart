@@ -52,7 +52,8 @@ class TripShoppingDraft {
   /// Useful links, as in the bucket list.
   late final links = AmaterasuLinksDraft(_initial?.usefulLinks ?? const []);
 
-  bool get isNew => _initial == null;
+  /// A filled item without id (e.g. from a checklist entry) is new too.
+  bool get isNew => _initial == null || _initial.id.isEmpty;
 
   TripShoppingItem toItem({required String tripId, required String authorUid}) {
     final initial = _initial;
@@ -64,6 +65,7 @@ class TripShoppingDraft {
       id: initial?.id ?? '',
       tripId: tripId,
       createdByUid: initial?.createdByUid ?? authorUid,
+      origin: initial?.origin,
       name: name.text.trim(),
       forUid: forUid,
       forText: TripSectionFields.clean(forText.text),
