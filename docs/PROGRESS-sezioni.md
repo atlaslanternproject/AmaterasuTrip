@@ -70,6 +70,14 @@ Passo 1 (spese-v2/base): budget_min_transfers.dart / budget-min-transfers.ts e
 expense_revision_auto_apply_policy.dart / budget-revision-auto-apply.ts. La
 regola dei 3 giorni è solo calcolo: applicarla sul server alla lettura vuol dire
 cambiare una funzione e fare il deploy (da decidere).
+Passo 2 (spese-v2/nuova-spesa, 1.129.0): lib/features/trips/budget/v2/
+(spese_v2_create = un solo punto che sceglie il dialogo di oggi o il popup a
+passi; spese_v2_expense_form + _steps; spese_v2_split). Fatti 2a, 2c, 2d; 2e
+parziale (Comprato apre la spesa già compilata e collegata; manca la riga "In
+Spese · pagato da" e il prezzo reale letto dalla spesa); 2b non fatto (il
+dettaglio resta quello di oggi; la modifica in attesa con i 3 giorni chiede una
+funzione nuova e il deploy). Limiti: valuta = quella di partenza, chi ha pagato
+= solo chi crea (il server non accetta altri), niente "circa X €".
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)

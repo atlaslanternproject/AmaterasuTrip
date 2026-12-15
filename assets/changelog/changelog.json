@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.129.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): nuova spesa a passi, spesa veloce dal tasto Al volo e spesa già compilata quando segni un acquisto come comprato."],
+      "en": ["Expenses (in preparation, not visible yet): new expense in steps, quick expense from the Al volo button and an expense already filled in when you mark a purchase as bought."]
+    },
+    {
       "version": "1.128.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): calcolo dei \"conti più corti\", il minor numero di rimborsi per chiudere tutto, uguale nell'app e sul server."],
