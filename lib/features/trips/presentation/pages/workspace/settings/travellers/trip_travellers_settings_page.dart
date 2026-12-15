@@ -14,6 +14,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_access.dart';
 import 'package:amaterasutrip/features/trips/models/trip_member.dart';
+import 'package:amaterasutrip/features/trips/models/trip_member_name.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_member_provider.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -346,8 +347,7 @@ class _TripTravellersSettingsPageState
             isCurrentUser
                 ? l10n.tripTravellersLeaveBody
                 : l10n.tripTravellersRemoveBody(
-                    member.displayName ??
-                        member.username ??
+                    tripMemberShownName(member) ??
                         l10n.tripTravellersTravelerRole,
                   ),
           ),
@@ -804,10 +804,10 @@ class _MemberCard extends StatelessWidget {
         : l10n.tripTravellersTravelerRole;
 
     final displayName =
-        member.displayName ??
+        tripMemberShownName(member) ??
         (isCurrentUser
             ? l10n.tripTravellersYou
-            : member.username ?? l10n.tripTravellersTravelerRole);
+            : l10n.tripTravellersTravelerRole);
 
     return Material(
       color: _TripTravellersSettingsPageState._surfaceRaisedColor,
@@ -862,7 +862,7 @@ class _MemberCard extends StatelessWidget {
                       ],
                     ),
                     if (member.username != null &&
-                        member.displayName != member.username) ...[
+                        tripMemberShownName(member) != member.username) ...[
                       const SizedBox(height: AmaterasuSpacing.legacy2),
                       Text(
                         '@${member.username}',
@@ -1005,8 +1005,7 @@ class _MemberDetailsSheet extends StatelessWidget {
         : l10n.tripTravellersTravelerRole;
 
     final name =
-        member.displayName ??
-        member.username ??
+        tripMemberShownName(member) ??
         l10n.tripTravellersTravelerRole;
 
     final joinedAt = member.joinedAt == null
