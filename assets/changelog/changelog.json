@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.134.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): nel budget la media al giorno, del gruppo e tua."],
+      "en": ["Expenses (in preparation, not visible yet): the budget shows the daily average, for the group and for you."]
+    },
+    {
       "version": "1.133.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): una modifica a una spesa di gruppo senza rifiuti vale da sola dopo 3 giorni; prima decide l'organizzatore."],
