@@ -2027,6 +2027,42 @@ abstract class AppLocalizations {
   /// **'Invitation link copied'**
   String get tripCreatedLinkCopied;
 
+  /// No description provided for @tripCreatedDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{You leave today.} =1{1 day to go.} other{{days} days to go.}}'**
+  String tripCreatedDaysLeft(int days);
+
+  /// No description provided for @tripCreatedImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we start with the important things?'**
+  String get tripCreatedImportant;
+
+  /// No description provided for @tripCreatedInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A link to send to the group'**
+  String get tripCreatedInviteHint;
+
+  /// No description provided for @tripCreatedFirstStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first stay'**
+  String get tripCreatedFirstStay;
+
+  /// No description provided for @tripCreatedFirstStayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It counts towards readiness'**
+  String get tripCreatedFirstStayHint;
+
+  /// No description provided for @tripCreatedGoToTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the trip'**
+  String get tripCreatedGoToTrip;
+
   /// No description provided for @tripsUpcomingStatus.
   ///
   /// In en, this message translates to:

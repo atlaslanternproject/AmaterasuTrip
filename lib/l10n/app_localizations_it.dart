@@ -1008,6 +1008,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripCreatedLinkCopied => 'Link di invito copiato';
 
   @override
+  String tripCreatedDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mancano $days giorni.',
+      one: 'Manca 1 giorno.',
+      zero: 'Si parte oggi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripCreatedImportant => 'Cominciamo dalle cose importanti?';
+
+  @override
+  String get tripCreatedInviteHint => 'Link da mandare al gruppo';
+
+  @override
+  String get tripCreatedFirstStay => 'Aggiungi il primo alloggio';
+
+  @override
+  String get tripCreatedFirstStayHint => 'Serve per la prontezza';
+
+  @override
+  String get tripCreatedGoToTrip => 'Vai al viaggio';
+
+  @override
   String get tripsUpcomingStatus => 'Viaggio in programma';
 
   @override

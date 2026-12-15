@@ -1,4 +1,5 @@
 // Pagina di conferma dopo la creazione del viaggio, con invito e apertura.
+// Con amaterasuNewTripStepsEnabled è come la tavola (trip_created_v2.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/foundation.dart';
@@ -18,6 +19,13 @@ import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:go_router/go_router.dart';
+
+part 'trip_created_v2.dart';
 
 class TripCreatedPage extends ConsumerStatefulWidget {
   const TripCreatedPage({
@@ -25,11 +33,15 @@ class TripCreatedPage extends ConsumerStatefulWidget {
     required this.tripId,
     required this.tripName,
     required this.onEnterTrip,
+    this.startDate,
   });
 
   final String tripId;
   final String tripName;
   final VoidCallback onEnterTrip;
+
+  /// Partenza, per i giorni mancanti della pagina come la tavola.
+  final DateTime? startDate;
 
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
   static const Color _borderColor = AmaterasuColors.surfaceHigh;
@@ -155,6 +167,7 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuNewTripStepsEnabled) return _v2(l10n);
 
     return Scaffold(
       backgroundColor: _backgroundColor,

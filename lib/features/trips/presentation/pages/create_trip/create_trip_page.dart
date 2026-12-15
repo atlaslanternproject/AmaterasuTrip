@@ -565,6 +565,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
         builder: (context) => TripCreatedPage(
           tripId: tripId,
           tripName: tripName,
+          startDate: departureDate,
           onEnterTrip: () {
             context.go('/trips/$tripId');
           },
