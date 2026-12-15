@@ -2,6 +2,7 @@
 // dashboard della fase (Prima, Durante, Dopo) con i riquadri in phases/.
 // Dalla 1.96.0 niente riquadri che ripetono la barra inferiore.
 
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

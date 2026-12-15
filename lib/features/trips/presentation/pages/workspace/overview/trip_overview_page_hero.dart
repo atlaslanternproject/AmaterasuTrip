@@ -88,7 +88,7 @@ class _TripHero extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontFamily: 'serif',
+                    fontFamily: AmaterasuFonts.cover,
                     fontSize: AmaterasuTextSize.legacy38,
                     height: 1.02,
                     fontWeight: FontWeight.w600,

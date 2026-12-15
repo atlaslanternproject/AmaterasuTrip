@@ -54,6 +54,13 @@ flutter:
     - assets/changelog/
     - assets/compliance/
     - assets/country_info/
+  # Titoli serif (passo 6a, interruttore amaterasuSerifTitlesEnabled): Noto
+  # Serif Bold, licenza SIL OFL 1.1 (assets/fonts/OFL-NotoSerif.txt).
+  fonts:
+    - family: NotoSerif
+      fonts:
+        - asset: assets/fonts/NotoSerif-Bold.ttf
+          weight: 700
 flutter_launcher_icons:
   android: true
   ios: true

@@ -1,0 +1,70 @@
+// Interruttori dei cambi visibili della 2.0.0 (passo 6, giro del
+// 15/12/2026): uno per punto, così se ne spegne uno senza buttare il resto.
+// Tutti spenti di serie e accesi insieme dall'anteprima (amaterasuPreview).
+// Importare sempre amaterasu_flags.dart, che riesporta questo file.
+
+import 'amaterasu_flags.dart' show amaterasuPreview;
+
+/// 6a: titoli di pagina e nomi nelle card col font serif incluso (Noto
+/// Serif, OFL, in assets/fonts).
+const bool amaterasuSerifTitlesEnabled = amaterasuPreview;
+
+/// 6b: testo scuro sui pulsanti pieni arancio (contrasto almeno 4,5:1).
+const bool amaterasuReadableButtonsEnabled = amaterasuPreview;
+
+/// 6c: icone nella versione "rounded" (quella piena solo per la voce
+/// attiva della navigazione).
+const bool amaterasuRoundedIconsEnabled = amaterasuPreview;
+
+/// 6d: pannello "Aggiungi" a strade (Cerca su Google Maps / Inserisci a
+/// mano) nelle sezioni che cercano luoghi.
+const bool amaterasuAddChoicesEnabled = amaterasuPreview;
+
+/// 6e: editor con etichetta sopra il campo e "Salva" a tutta larghezza.
+const bool amaterasuEditorLayoutEnabled = amaterasuPreview;
+
+/// 6f e 6n: pillole informative e di stato nelle card (sezioni e bucket
+/// list).
+const bool amaterasuCardPillsEnabled = amaterasuPreview;
+
+/// 6g: interruttore Card / Elenco nell'intestazione.
+const bool amaterasuHeaderViewSwitchEnabled = amaterasuPreview;
+
+/// 6h e 6k: "Altro" a griglia con i tre gruppi (approvato; si accende
+/// insieme al resto).
+const bool amaterasuMoreGridEnabled = amaterasuPreview;
+
+/// 6i: piccola fiamma sopra la voce attiva della barra in basso.
+const bool amaterasuNavFlameEnabled = amaterasuPreview;
+
+/// 6j e 6t: barra del viaggio per fase (Prima / Durante / Dopo).
+const bool amaterasuPhaseNavigationEnabled = amaterasuPreview;
+
+/// 6l e 6x: "Nuovo" a passi (card al centro con avanzamento).
+const bool amaterasuStepperEditorsEnabled = amaterasuPreview;
+
+/// 6m: prezzi in parole o importi, mai "€€".
+const bool amaterasuPriceWordsEnabled = amaterasuPreview;
+
+/// 6o: errori e conferme con Hikari sopra la card che respira.
+const bool amaterasuHikariPopupsEnabled = amaterasuPreview;
+
+/// 6q: avvisi brevi con Hikari e barra che si svuota.
+const bool amaterasuHikariToastEnabled = amaterasuPreview;
+
+/// 6r e 6z: barra laterale del viaggio con parte alta ferma, gruppi che
+/// scorrono e username in fondo.
+const bool amaterasuTripSideBarEnabled = amaterasuPreview;
+
+/// 6s e 6v: intestazione e "Aggiungi" unici in ogni pagina.
+const bool amaterasuPageHeaderEnabled = amaterasuPreview;
+
+/// 6u: ritaglia e zoom prima di caricare un'immagine.
+const bool amaterasuImageCropEnabled = amaterasuPreview;
+
+/// 6w: computer, pannello "info" a destra al tocco di una card.
+const bool amaterasuInfoPanelEnabled = amaterasuPreview;
+
+/// 6y: Impostazioni riordinate (niente profilo nel viaggio, gruppo
+/// "Sul dispositivo").
+const bool amaterasuSettingsTidyEnabled = amaterasuPreview;

@@ -4,6 +4,7 @@
 // della grafica 2.0.0 stanno in amaterasu_flags_ui.dart (riesportato qui).
 
 export 'amaterasu_flags_ui.dart';
+export 'amaterasu_flags_visible.dart';
 
 /// Anteprima della 2.0.0 (15/12/2026): spenta di serie. Con
 /// `flutter run -d chrome --dart-define=AMATERASU_ANTEPRIMA=true` si

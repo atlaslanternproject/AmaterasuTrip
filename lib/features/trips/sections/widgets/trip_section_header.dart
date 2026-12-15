@@ -3,6 +3,7 @@
 // destra (il "+" delle sezioni; Aggiorna, Filtri e "+" in Itinerario).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -57,6 +58,7 @@ class TripSectionHeader extends StatelessWidget {
                 style: const TextStyle(
                   color: AmaterasuColors.textPrimary,
                   fontSize: AmaterasuTextSize.display,
+                  fontFamily: AmaterasuFonts.title,
                   fontWeight: FontWeight.w700,
                 ),
               ),

@@ -3,6 +3,7 @@
 // sottotitolo, date evidenziate, etichette, dettagli, link e azioni.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -53,7 +54,8 @@ class TripSectionCard extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
+          final wide =
+              constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -136,6 +138,7 @@ class _Titles extends StatelessWidget {
                 ? AmaterasuColors.textMuted
                 : AmaterasuColors.textCream,
             fontSize: wide ? 20 : 18,
+            fontFamily: AmaterasuFonts.title,
             fontWeight: FontWeight.w700,
             height: 1.15,
             decoration: muted ? TextDecoration.lineThrough : null,

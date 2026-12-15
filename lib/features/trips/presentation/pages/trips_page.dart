@@ -1,6 +1,7 @@
 // Pagina Viaggi: elenco dei viaggi dell'utente e creazione di un nuovo viaggio.
 
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_card_grid_sliver.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -249,6 +250,7 @@ class TripsPage extends ConsumerWidget {
             style: const TextStyle(
               color: _titleColor,
               fontSize: AmaterasuTextSize.legacy32,
+              fontFamily: AmaterasuFonts.title,
               height: 1.05,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.9,

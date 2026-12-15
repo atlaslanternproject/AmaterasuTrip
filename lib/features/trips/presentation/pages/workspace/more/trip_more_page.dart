@@ -3,6 +3,7 @@
 // di prima).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -167,6 +168,7 @@ class TripMorePage extends StatelessWidget {
                           style: const TextStyle(
                             color: _titleColor,
                             fontSize: AmaterasuTextSize.display,
+                            fontFamily: AmaterasuFonts.title,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

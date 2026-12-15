@@ -1,6 +1,7 @@
 // Card di un viaggio nell'elenco: copertina, nome, date e stato.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -221,6 +222,7 @@ class TripCard extends StatelessWidget {
             style: TextStyle(
               color: _titleColor.withValues(alpha: _isCompleted ? 0.84 : 1),
               fontSize: AmaterasuTextSize.legacy25,
+              fontFamily: AmaterasuFonts.title,
               height: 1.04,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.65,
