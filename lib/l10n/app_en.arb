@@ -1996,6 +1996,8 @@
   "sectionsSummaryStays": "{count, plural, =1{1 stay} other{{count} stays}} · {other, plural, =1{1 night covered} other{{other} nights covered}}",
   "@sectionsSummaryStays": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}},
   "sectionsStaysAllCovered": "All {count} nights have a place to stay",
+  "sectionsSummaryBucket": "{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}} · {toVote} to vote",
+  "@sectionsSummaryBucket": {"placeholders":{"count":{"type":"int"},"members":{"type":"int"},"toVote":{"type":"int"}}},
   "@sectionsStaysAllCovered": {"placeholders":{"count":{"type":"int"}}},
   "stripPrevious": "Back",
   "stripNext": "Forward",

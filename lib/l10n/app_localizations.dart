@@ -10589,6 +10589,12 @@ abstract class AppLocalizations {
   /// **'All {count} nights have a place to stay'**
   String sectionsStaysAllCovered(int count);
 
+  /// No description provided for @sectionsSummaryBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}} · {toVote} to vote'**
+  String sectionsSummaryBucket(int count, int members, int toVote);
+
   /// No description provided for @stripPrevious.
   ///
   /// In en, this message translates to:

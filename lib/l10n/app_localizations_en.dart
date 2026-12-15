@@ -5751,6 +5751,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sectionsSummaryBucket(int count, int members, int toVote) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0 · $_temp1 · $toVote to vote';
+  }
+
+  @override
   String get stripPrevious => 'Back';
 
   @override

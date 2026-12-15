@@ -415,14 +415,13 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                       ),
                       const SizedBox(width: AmaterasuSpacing.xs),
                       Expanded(
-                        child: Text(
-                          'Bucket List',
-                          style: const TextStyle(
-                            color: cream,
-                            fontSize: AmaterasuTextSize.display,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+                        child: amaterasuSectionsV2Enabled
+                            ? Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [_bucketTitle(cream), _summaryLine()],
+                              )
+                            : _bucketTitle(cream),
                       ),
                       IconButton(
                         tooltip: _l.bucketRefresh,

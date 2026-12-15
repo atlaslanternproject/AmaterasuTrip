@@ -60,6 +60,7 @@ part 'bucket_method_register_category.dart';
 part 'bucket_method_priority.dart';
 part 'bucket_method_average.dart';
 part 'bucket_method_visible_items.dart';
+part 'bucket_summary_line.dart';
 part 'bucket_method_save_activity.dart';
 part 'bucket_method_vote.dart';
 part 'bucket_method_page_view.dart';

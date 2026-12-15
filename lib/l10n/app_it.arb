@@ -1897,6 +1897,8 @@
   "sectionsSummaryStays": "{count, plural, =1{1 alloggio} other{{count} alloggi}} · {other, plural, =1{1 notte coperta} other{{other} notti coperte}}",
   "@sectionsSummaryStays": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}},
   "sectionsStaysAllCovered": "Tutte le {count} notti hanno un alloggio",
+  "sectionsSummaryBucket": "{count, plural, =1{1 idea} other{{count} idee}} · {members, plural, =1{1 viaggiatore} other{{members} viaggiatori}} · {toVote} da votare",
+  "@sectionsSummaryBucket": {"placeholders":{"count":{"type":"int"},"members":{"type":"int"},"toVote":{"type":"int"}}},
   "@sectionsStaysAllCovered": {"placeholders":{"count":{"type":"int"}}},
   "stripPrevious": "Indietro",
   "stripNext": "Avanti",
