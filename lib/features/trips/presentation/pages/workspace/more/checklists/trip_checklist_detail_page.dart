@@ -28,7 +28,10 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
+import 'widgets/trip_checklist_return.dart';
+
 part 'trip_checklist_detail_actions.dart';
+part 'trip_checklist_detail_header.dart';
 
 class TripChecklistDetailPage extends ConsumerStatefulWidget {
   const TripChecklistDetailPage({
@@ -75,40 +78,7 @@ class _TripChecklistDetailPageState
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.sm,
-                AmaterasuSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
-                    onPressed: () =>
-                        context.go('/trips/$tripId/more/checklists'),
-                    icon: const Icon(
-                      Icons.arrow_back_rounded,
-                      color: AmaterasuColors.textPrimary,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      list?.title ?? l10n.checklistTitle,
-                      style: const TextStyle(
-                        color: AmaterasuColors.textPrimary,
-                        fontSize: AmaterasuTextSize.number,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  if (list != null) _menu(list, l10n, nameOf),
-                ],
-              ),
-            ),
+            _header(list, l10n, nameOf),
             Expanded(
               child: list == null
                   ? Center(
@@ -146,6 +116,7 @@ class _TripChecklistDetailPageState
             AmaterasuSpacing.xl,
           ),
           children: [
+            if (_return(list)) const TripChecklistReturnHint(),
             TripChecklistProgress(
               done: list.doneCount,
               total: list.entries.length,
@@ -164,8 +135,9 @@ class _TripChecklistDetailPageState
             ),
             for (final category in categories)
               TripChecklistCategory(
-                trailingOf: (e) =>
-                    TripChecklistShoppingLink(list: list, entry: e),
+                trailingOf: (e) => _return(list)
+                    ? TripChecklistBeforeCount(tripId: widget.tripId, entry: e)
+                    : TripChecklistShoppingLink(list: list, entry: e),
                 name: category,
                 all: list.entriesOf(category),
                 shown: list.entriesOf(category).where(_matches).toList(),
@@ -206,6 +178,8 @@ class _TripChecklistDetailPageState
                 label: Text(l10n.checklistAddCategory),
               ),
             ),
+            if (_return(list))
+              TripChecklistBoughtSection(tripId: widget.tripId),
           ],
         ),
       ),

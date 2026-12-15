@@ -3,6 +3,7 @@
 // assegnatario (username).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
 import 'package:flutter/services.dart';
@@ -139,6 +140,8 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
               decoration: InputDecoration(
                 isDense: true,
                 hintText: l10n.checklistQuantityHint,
+                // Blocco D (tavola ChecklistDettaglio): "×2".
+                prefixText: amaterasuSectionsV2Enabled ? '×' : null,
                 border: const OutlineInputBorder(),
               ),
             ),

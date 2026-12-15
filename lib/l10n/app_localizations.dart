@@ -14183,6 +14183,66 @@ abstract class AppLocalizations {
   /// **'Phone charger|Power bank|Plug adapter|Headphones|Cables|Camera'**
   String get checklistItemsElectronics;
 
+  /// No description provided for @checklistTplAfterTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'After the trip'**
+  String get checklistTplAfterTrip;
+
+  /// No description provided for @checklistItemsAfterTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the photos to the trip folder|Settle the accounts|Wash the clothes|Write the memories|Give back what was lent'**
+  String get checklistItemsAfterTrip;
+
+  /// No description provided for @checklistTplReturnPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Return suitcase'**
+  String get checklistTplReturnPacking;
+
+  /// No description provided for @checklistPhaseBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get checklistPhaseBefore;
+
+  /// No description provided for @checklistPhaseAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get checklistPhaseAfter;
+
+  /// No description provided for @checklistBeforeColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get checklistBeforeColumn;
+
+  /// No description provided for @checklistReturnColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get checklistReturnColumn;
+
+  /// No description provided for @checklistMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missing} other{{count} missing}}'**
+  String checklistMissing(int count);
+
+  /// No description provided for @checklistBoughtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought on the trip · from Shopping'**
+  String get checklistBoughtTitle;
+
+  /// No description provided for @checklistReturnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way back I show you what you had packed (Before column) and add what you bought on the trip.'**
+  String get checklistReturnHint;
+
   /// No description provided for @checklistEditTitle.
   ///
   /// In en, this message translates to:

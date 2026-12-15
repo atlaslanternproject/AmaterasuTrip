@@ -7761,6 +7761,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checklistItemsElectronics => 'Phone charger|Power bank|Plug adapter|Headphones|Cables|Camera';
 
   @override
+  String get checklistTplAfterTrip => 'After the trip';
+
+  @override
+  String get checklistItemsAfterTrip => 'Download the photos to the trip folder|Settle the accounts|Wash the clothes|Write the memories|Give back what was lent';
+
+  @override
+  String get checklistTplReturnPacking => 'Return suitcase';
+
+  @override
+  String get checklistPhaseBefore => 'Before';
+
+  @override
+  String get checklistPhaseAfter => 'After';
+
+  @override
+  String get checklistBeforeColumn => 'Before';
+
+  @override
+  String get checklistReturnColumn => 'Return';
+
+  @override
+  String checklistMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing',
+      one: '1 missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checklistBoughtTitle => 'Bought on the trip · from Shopping';
+
+  @override
+  String get checklistReturnHint => 'On the way back I show you what you had packed (Before column) and add what you bought on the trip.';
+
+  @override
   String get checklistEditTitle => 'Edit checklist';
 
   @override
