@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_export_data.dart';
+import 'trip_export_expenses_block.dart';
 import 'trip_export_pdf_block.dart';
 import 'trip_ics_events.dart';
 import 'trip_ics_writer.dart';
@@ -182,6 +183,8 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                         tripId: widget.tripId,
                         print: widget.print,
                       ),
+                      if (amaterasuSpeseV2Enabled)
+                        TripExportExpensesBlock(tripId: widget.tripId),
                     ],
                   ),
                 ),

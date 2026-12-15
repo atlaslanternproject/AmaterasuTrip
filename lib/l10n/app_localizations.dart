@@ -3677,6 +3677,18 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @exportExpensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses report'**
+  String get exportExpensesTitle;
+
+  /// No description provided for @exportExpensesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.'**
+  String get exportExpensesBody;
+
   /// No description provided for @speseSituationTitle.
   ///
   /// In en, this message translates to:

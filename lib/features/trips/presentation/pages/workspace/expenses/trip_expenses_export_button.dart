@@ -1,9 +1,11 @@
 // Pulsante "Esporta spese" della pagina spese: sceglie CSV (per Excel) o
 // PDF (pagina da stampare o salvare come PDF), legge i dati una volta e
-// scarica il file. Solo lettura: nessun dato del budget cambia.
+// scarica il file. Solo lettura: nessun dato del budget cambia. Con
+// amaterasuSpeseV2Enabled restano solo Aggiorna e il report va in Esporta.
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/files/amaterasu_files.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/export/budget_export_loader.dart';
@@ -91,16 +93,19 @@ class TripExpensesExportButton extends StatelessWidget {
             value: null,
             child: Text(refreshLabel ?? ''),
           ),
-        PopupMenuItem(
-          key: const Key('expenses-export-csv'),
-          value: false,
-          child: Text(l10n.budgetExportCsv),
-        ),
-        PopupMenuItem(
-          key: const Key('expenses-export-pdf'),
-          value: true,
-          child: Text(l10n.budgetExportPdf),
-        ),
+        // Spese v2 (passo 4c): il report sta solo in Esporta del viaggio.
+        if (!amaterasuSpeseV2Enabled) ...[
+          PopupMenuItem(
+            key: const Key('expenses-export-csv'),
+            value: false,
+            child: Text(l10n.budgetExportCsv),
+          ),
+          PopupMenuItem(
+            key: const Key('expenses-export-pdf'),
+            value: true,
+            child: Text(l10n.budgetExportPdf),
+          ),
+        ],
       ],
     );
   }

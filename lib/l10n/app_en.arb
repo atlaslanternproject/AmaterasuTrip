@@ -707,6 +707,8 @@
   "authPrivacyPolicy": "Privacy policy",
   "tripHomeReadyWhich": "{label}: {element}",
   "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
+  "exportExpensesTitle": "Expenses report",
+  "exportExpensesBody": "All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.",
   "speseSituationTitle": "Your situation",
   "speseOweYou": "You are owed {amount}",
   "@speseOweYou": {"placeholders":{"amount":{"type":"String"}}},

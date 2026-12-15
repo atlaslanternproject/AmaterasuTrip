@@ -1852,6 +1852,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get exportExpensesTitle => 'Report spese';
+
+  @override
+  String get exportExpensesBody => 'Tutte le spese del viaggio con rimborsi e totali: CSV per Excel o PDF da stampare. Solo lettura.';
+
+  @override
   String get speseSituationTitle => 'La tua situazione';
 
   @override

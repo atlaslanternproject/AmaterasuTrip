@@ -1852,6 +1852,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get exportExpensesTitle => 'Expenses report';
+
+  @override
+  String get exportExpensesBody => 'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.';
+
+  @override
   String get speseSituationTitle => 'Your situation';
 
   @override
