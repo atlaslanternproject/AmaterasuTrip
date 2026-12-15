@@ -10613,6 +10613,30 @@ abstract class AppLocalizations {
   /// **'Are you ready?'**
   String get tripHomeReadyTitle;
 
+  /// No description provided for @tripHomeDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get tripHomeDirections;
+
+  /// No description provided for @tripHomeAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At home {time}'**
+  String tripHomeAtHome(String time);
+
+  /// No description provided for @tripHomeConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get tripHomeConvert;
+
+  /// No description provided for @tripHomeEmergencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergencies'**
+  String get tripHomeEmergencies;
+
   /// No description provided for @tripHomeReadiness.
   ///
   /// In en, this message translates to:

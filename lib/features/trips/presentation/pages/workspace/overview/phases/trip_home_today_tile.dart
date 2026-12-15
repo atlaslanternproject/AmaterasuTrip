@@ -1,6 +1,7 @@
 // Riquadro "Oggi" della fase "Durante" (1.98.0): gli impegni di oggi in
 // ordine di orario, con il prossimo evento evidenziato; un tocco apre la
-// sezione (le voci libere aprono l'Itinerario).
+// sezione (le voci libere aprono l'Itinerario). Con amaterasuPhasesV2Enabled
+// il prossimo evento ha "Indicazioni" (Google Maps, tavola TripDurante).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'trip_home_during_data.dart';
 import 'trip_home_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -81,6 +84,20 @@ class TripHomeTodayTile extends StatelessWidget {
               style: const TextStyle(
                 color: AmaterasuColors.accentGold,
                 fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        if (next != null && amaterasuPhasesV2Enabled)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('trip-home-directions'),
+              icon: const Icon(Icons.directions_rounded),
+              label: Text(l10n.tripHomeDirections),
+              onPressed: () => AmaterasuLinkOpener.openMaps(
+                context,
+                AmaterasuWebLink.directionsTo(next.name),
+                failedMessage: l10n.commonLinkOpenFailed,
               ),
             ),
           ),

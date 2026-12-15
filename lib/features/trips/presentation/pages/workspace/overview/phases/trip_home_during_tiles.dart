@@ -1,7 +1,8 @@
 // Riquadri della fase "Durante" della Home del viaggio (1.98.0): "Oggi",
 // "Sul posto" (ora locale della destinazione e numeri di emergenza dal file
 // Info paese, nessuna rete) e pulsanti rapidi (stesso dialogo "Crea spesa"
-// della pagina spese, stesso editor delle note).
+// della pagina spese, stesso editor delle note). Con amaterasuPhasesV2Enabled
+// anche l'ora di casa, Converti ed Emergenze (tavola TripDurante).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
@@ -21,6 +22,7 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_
 import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_info_data.dart';
 import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_info_entries.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'trip_home_during_data.dart';
 import 'trip_home_tile.dart';
 import 'trip_home_today_tile.dart';
@@ -105,6 +107,18 @@ class TripHomeDuringTiles extends ConsumerWidget {
                   key: const Key('trip-home-local-time'),
                   style: style,
                 ),
+              if (time != null && amaterasuPhasesV2Enabled)
+                Text(
+                  l10n.tripHomeAtHome(
+                    AmaterasuDates.time(
+                      context,
+                      '${now.hour.toString().padLeft(2, '0')}:'
+                      '${now.minute.toString().padLeft(2, '0')}',
+                    ),
+                  ),
+                  key: const Key('trip-home-home-time'),
+                  style: const TextStyle(color: AmaterasuColors.textSecondary),
+                ),
               if (country != null && country.emergency.isNotEmpty) ...[
                 const SizedBox(height: AmaterasuSpacing.legacy6),
                 Text(
@@ -146,6 +160,21 @@ class TripHomeDuringTiles extends ConsumerWidget {
                   label: l10n.tripHomeAddNote,
                   onPressed: () => _addNote(context, ref),
                 ),
+                if (amaterasuPhasesV2Enabled) ...[
+                  AmaterasuButton.secondary(
+                    key: const Key('trip-home-convert'),
+                    icon: Icons.currency_exchange_rounded,
+                    label: l10n.tripHomeConvert,
+                    onPressed: () => context.go('/trips/$tripId/more/convert'),
+                  ),
+                  AmaterasuButton.secondary(
+                    key: const Key('trip-home-emergencies'),
+                    icon: Icons.emergency_rounded,
+                    label: l10n.tripHomeEmergencies,
+                    onPressed: () =>
+                        context.go('/trips/$tripId/more/country-info'),
+                  ),
+                ],
               ],
             ),
           ],

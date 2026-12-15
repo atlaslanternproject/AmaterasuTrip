@@ -5709,6 +5709,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripHomeReadyTitle => 'Sei pronto?';
 
   @override
+  String get tripHomeDirections => 'Indicazioni';
+
+  @override
+  String tripHomeAtHome(String time) {
+    return 'A casa $time';
+  }
+
+  @override
+  String get tripHomeConvert => 'Converti';
+
+  @override
+  String get tripHomeEmergencies => 'Emergenze';
+
+  @override
   String get tripHomeReadiness => 'Prontezza';
 
   @override
