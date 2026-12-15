@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'appearance_currency_row.dart';
 import 'appearance_hikari_tips.dart';
+import 'appearance_preview.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
@@ -32,7 +33,15 @@ class AppearancePage extends ConsumerStatefulWidget {
 class _AppearancePageState extends ConsumerState<AppearancePage> {
   final _open = <String>{};
 
+  /// Blocco G: scelte in prova, salvate solo con Conferma.
+  AmaterasuAppearance? _draft;
+
   Future<void> _set(AmaterasuAppearance value) async {
+    if (amaterasuSettingsV2Enabled) return setState(() => _draft = value);
+    await _save(value);
+  }
+
+  Future<void> _save(AmaterasuAppearance value) async {
     final messenger = ScaffoldMessenger.of(context);
     final failed = AppLocalizations.of(context)!.appearanceSaveFailed;
     final ok = await ref
@@ -64,7 +73,8 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final a = ref.watch(amaterasuAppearanceProvider);
+    final saved = ref.watch(amaterasuAppearanceProvider);
+    final a = _draft ?? saved;
     return Scaffold(
       backgroundColor: AmaterasuColors.surfaceDeep,
       appBar: AppBar(
@@ -140,6 +150,16 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
               l10n.appearanceHikariTips,
               l10n.appearanceHikariTipsSummary,
               const [AppearanceHikariTips()],
+            ),
+          if (amaterasuSettingsV2Enabled)
+            AppearancePreview(
+              draft: a,
+              changed: _draft != null,
+              onCancel: () => setState(() => _draft = null),
+              onConfirm: () async {
+                await _save(a);
+                if (mounted) setState(() => _draft = null);
+              },
             ),
         ],
       ),

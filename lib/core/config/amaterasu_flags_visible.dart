@@ -115,3 +115,7 @@ const bool amaterasuItineraryV2Enabled = amaterasuPreview;
 /// Blocco F: Strumenti come le tavole (Converti, Statistiche, Meteo, Info
 /// paese, Ricerca, Audit Trail, Aggiungi al calendario, Esporta).
 const bool amaterasuToolsV2Enabled = amaterasuPreview;
+
+/// Blocco G: Impostazioni come le tavole (Impostazioni, Aspetto con
+/// anteprima e Annulla/Conferma, Accessibilità, Lingua, Informazioni).
+const bool amaterasuSettingsV2Enabled = amaterasuPreview;

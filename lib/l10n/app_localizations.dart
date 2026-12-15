@@ -9587,6 +9587,36 @@ abstract class AppLocalizations {
   /// **'Choice saved on this device, but not in the profile. Try again later.'**
   String get appearanceSaveFailed;
 
+  /// No description provided for @appearancePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get appearancePreview;
+
+  /// No description provided for @appearancePreviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time} · {distance} on foot'**
+  String appearancePreviewLine(String date, String time, String distance);
+
+  /// No description provided for @appearanceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get appearanceCancel;
+
+  /// No description provided for @appearanceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get appearanceConfirm;
+
+  /// No description provided for @appearancePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices apply after Confirm.'**
+  String get appearancePending;
+
   /// No description provided for @sectionsCategories.
   ///
   /// In en, this message translates to:

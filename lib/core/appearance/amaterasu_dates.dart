@@ -60,8 +60,12 @@ abstract final class AmaterasuDates {
   }
 
   /// A saved "HH:mm" time; "2:05 PM" with the 12-hour format.
-  static String time(BuildContext context, String hhmm) {
-    if (_appearance(context).timeFormat != '12') return hhmm;
+  static String time(BuildContext context, String hhmm) =>
+      timeWith(_appearance(context).timeFormat, hhmm);
+
+  /// [hhmm] written with a time format of Appearance (also its preview).
+  static String timeWith(String format, String hhmm) {
+    if (format != '12') return hhmm;
     final parts = hhmm.split(':');
     final h = parts.length == 2 ? int.tryParse(parts[0]) : null;
     if (h == null) return hhmm;

@@ -5147,6 +5147,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceSaveFailed => 'Choice saved on this device, but not in the profile. Try again later.';
 
   @override
+  String get appearancePreview => 'Preview';
+
+  @override
+  String appearancePreviewLine(String date, String time, String distance) {
+    return '$date · $time · $distance on foot';
+  }
+
+  @override
+  String get appearanceCancel => 'Cancel';
+
+  @override
+  String get appearanceConfirm => 'Confirm';
+
+  @override
+  String get appearancePending => 'Choices apply after Confirm.';
+
+  @override
   String get sectionsCategories => 'Custom categories';
 
   @override
