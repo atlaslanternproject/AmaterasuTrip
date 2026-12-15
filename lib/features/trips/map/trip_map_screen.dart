@@ -1,7 +1,8 @@
 // Pagina Mappa (solo lettura): TUTTI gli elementi con posizione di ogni
 // sezione del viaggio, letti una volta all'apertura ("Aggiorna" rilegge);
 // filtri condivisi (sezione, giorno, stato, persona): con un giorno scelto
-// gli elementi senza giorno restano visibili ma attenuati.
+// gli elementi senza giorno restano visibili ma attenuati. Con
+// amaterasuPhasesV2Enabled anche "Vicino a me" (trip_map_near_sheet.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_heade
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_sources.dart';
+import 'trip_map_near_sheet.dart';
 import 'trip_map_view.dart';
 
 class TripMapScreen extends ConsumerStatefulWidget {
@@ -58,6 +60,19 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
               tripId: widget.tripId,
               title: l10n.tripMapTitle,
               actions: [
+                if (amaterasuPhasesV2Enabled)
+                  IconButton(
+                    key: const Key('map-near-me'),
+                    tooltip: l10n.mapNearMe,
+                    icon: const Icon(
+                      Icons.near_me_rounded,
+                      color: AmaterasuColors.textPrimary,
+                    ),
+                    onPressed: () => showTripMapNear(
+                      context,
+                      data.asData?.value.points ?? const [],
+                    ),
+                  ),
                 IconButton(
                   key: const Key('map-refresh'),
                   tooltip: l10n.searchRefresh,

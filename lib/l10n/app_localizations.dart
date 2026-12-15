@@ -8933,6 +8933,48 @@ abstract class AppLocalizations {
   /// **'Map not available now.'**
   String get mapError;
 
+  /// No description provided for @mapNearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Near me'**
+  String get mapNearMe;
+
+  /// No description provided for @mapNearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get mapNearYou;
+
+  /// No description provided for @mapNearFromBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'From the bucket list'**
+  String get mapNearFromBucket;
+
+  /// No description provided for @mapNearWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min on foot'**
+  String mapNearWalk(int minutes);
+
+  /// No description provided for @mapNearGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get mapNearGo;
+
+  /// No description provided for @mapNearNoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position not available: check the browser permission.'**
+  String get mapNearNoPosition;
+
+  /// No description provided for @mapNearEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No place with a position in the trip.'**
+  String get mapNearEmpty;
+
   /// No description provided for @mapRetry.
   ///
   /// In en, this message translates to:

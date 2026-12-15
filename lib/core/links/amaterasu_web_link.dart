@@ -61,4 +61,12 @@ abstract final class AmaterasuWebLink {
     '/maps/dir/',
     {'api': '1', 'destination': place},
   );
+
+  /// Google Maps walking directions to a position.
+  static Uri directionsToPosition(double latitude, double longitude) =>
+      Uri.https('www.google.com', '/maps/dir/', {
+        'api': '1',
+        'destination': '$latitude,$longitude',
+        'travelmode': 'walking',
+      });
 }

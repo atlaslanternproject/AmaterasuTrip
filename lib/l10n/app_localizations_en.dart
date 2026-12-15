@@ -4757,6 +4757,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapError => 'Map not available now.';
 
   @override
+  String get mapNearMe => 'Near me';
+
+  @override
+  String get mapNearYou => 'Near you';
+
+  @override
+  String get mapNearFromBucket => 'From the bucket list';
+
+  @override
+  String mapNearWalk(int minutes) {
+    return '$minutes min on foot';
+  }
+
+  @override
+  String get mapNearGo => 'Go';
+
+  @override
+  String get mapNearNoPosition => 'Position not available: check the browser permission.';
+
+  @override
+  String get mapNearEmpty => 'No place with a position in the trip.';
+
+  @override
   String get mapRetry => 'Try again';
 
   @override
