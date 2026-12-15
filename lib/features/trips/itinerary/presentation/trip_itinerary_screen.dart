@@ -7,6 +7,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import '../models/trip_itinerary_walk.dart';
+import 'trip_itinerary_tabs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
@@ -216,6 +217,12 @@ class _State extends ConsumerState<TripItineraryScreen> {
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.tripNavItinerary,
+              subtitle: tripItinerarySubtitle(
+                l10n,
+                view,
+                tripName: trip?.name,
+                days: days.length,
+              ),
               backRoute: '/trips/${widget.tripId}',
               actions: [
                 IconButton(
@@ -263,13 +270,13 @@ class _State extends ConsumerState<TripItineraryScreen> {
               ),
               child: TripSectionSegments<TripItineraryView>(
                 keyPrefix: 'itinerary',
-                values: TripItineraryView.values,
+                values: tripItineraryTabs,
                 codeOf: (v) => v.name,
-                labelOf: (v) => v.label(l10n),
+                labelOf: (v) => tripItineraryTabLabel(l10n, v),
                 iconOf: (v) => v.icon,
                 selected: view,
                 onChanged: _setView,
-                compact: true,
+                compact: !amaterasuItineraryV2Enabled,
               ),
             ),
             Expanded(
@@ -284,6 +291,10 @@ class _State extends ConsumerState<TripItineraryScreen> {
                 filtered: f.count > 0,
                 onAdd: add,
                 onReorder: (items) => _run(() => repo.reorder(items)),
+                onOpenDay: (d) {
+                  TripItineraryDayMemory.remember(widget.tripId, d);
+                  _setView(TripItineraryView.day);
+                },
               ),
             ),
           ],

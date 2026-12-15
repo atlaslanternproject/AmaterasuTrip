@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
@@ -15,6 +16,7 @@ import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_day_view.dart';
+import 'trip_itinerary_line.dart';
 import 'trip_itinerary_timeline.dart';
 import 'trip_itinerary_view.dart';
 
@@ -31,6 +33,7 @@ class TripItineraryBody extends StatelessWidget {
     required this.filtered,
     required this.onAdd,
     required this.onReorder,
+    this.onOpenDay,
   });
 
   final String tripId;
@@ -44,6 +47,9 @@ class TripItineraryBody extends StatelessWidget {
   final bool filtered;
   final VoidCallback onAdd;
   final ValueChanged<List<TripItineraryItem>> onReorder;
+
+  /// Blocco E: la vista Linea compatta apre il giorno toccato.
+  final ValueChanged<DateTime>? onOpenDay;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +94,14 @@ class TripItineraryBody extends StatelessWidget {
           maxWidth: view == TripItineraryView.map ? double.infinity : 820,
         ),
         child: switch (view) {
+          TripItineraryView.timeline
+              when amaterasuItineraryV2Enabled && onOpenDay != null =>
+            TripItineraryLine(
+              all: all,
+              days: days,
+              sleepOf: actions.sleepOf ?? (_) => null,
+              onOpenDay: onOpenDay!,
+            ),
           TripItineraryView.timeline => TripItineraryTimeline(
             all: all,
             shown: shown,
