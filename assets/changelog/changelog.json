@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.126.0",
+      "date": "2026-12-15",
+      "it": ["Pulizia interna: una sola barra di navigazione in basso per l'app e per il viaggio; l'aspetto resta lo stesso.","In preparazione (non ancora visibile): barra laterale su tablet e computer, card affiancate su schermi larghi, editor a pannello, scorciatoie Ctrl+K e N."],
+      "en": ["Internal clean-up: one bottom navigation bar for the app and for the trip; the look stays the same.","In preparation (not visible yet): side bar on tablet and computer, side-by-side cards on wide screens, panel editors, Ctrl+K and N shortcuts."]
+    },
+    {
       "version": "1.125.7",
       "date": "2026-12-15",
       "it": ["Impostazioni del viaggio > Viaggiatori: si vede sempre lo username, mai il nome completo.","Novità, Conformità, invito e card dei viaggi usano il formato della data scelto in Aspetto.","Testo grande (130% e 200%): accesso e card dei viaggi non escono più dallo spazio.","Pulizia interna della grafica (colori, misure e messaggi da un solo posto): l'aspetto resta lo stesso."],

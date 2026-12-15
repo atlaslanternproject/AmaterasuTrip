@@ -29,6 +29,24 @@ Non fatto qui (motivo): 52 showDialog con contenuto proprio e i pulsanti/campi
 con stile proprio: spostarli cambia l'aspetto, vanno con B2-f e B3 (dietro
 interruttore). I 5 menu "tre puntini" hanno tutti più voci: nessuno diventa cestino.
 
+### B2 - Telefono e computer (ui/telefono-computer, 1.126.0)
+Valutazione (regola 1): (a) esistevano già AmaterasuLayout (formati e soglie),
+due barre in basso identiche tranne le voci, showAmaterasuSheet, i filtri comuni
+AmaterasuFilter*, showTripSectionEditor; (b) si unisce (una sola barra in basso con
+le voci in amaterasu_nav_destinations.dart) e si estende il comune (AmaterasuNavigation,
+AmaterasuFixedHeaderPage, AmaterasuCardGridSliver, showAmaterasuEditorPanel,
+AmaterasuHover, AmaterasuShortcuts); (c) tocca le due shell, TripSectionScaffold,
+TripSectionList, I miei viaggi, editor e popup comuni; test a 400/800/1280 per
+ogni punto, golden identici da spenti.
+Fatto (ognuno dietro il suo interruttore spento in amaterasu_flags_ui.dart):
+5a navigazione adattiva; 5b cornice con intestazione allineata; 5c card in righe
+da 1/2/3; 5d filtri: già il componente comune, nessun cambio; 5e editor a tutto
+schermo / pannello a destra; 5f popup al centro; 5g mouse (bordo e mano) e
+tastiera (Ctrl/Cmd+K Cerca, N aggiunge); 5h "+" rotondo sul telefono, pulsante
+con la parola sul computer; 5i test a 400/800/1280.
+Non fatto qui (motivo): l'editor degli alloggi (showTripStayEditor, modulo
+approvato) resta con la sua finestra; trips_page.dart era già oltre 200 righe.
+
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)
 - D1: l'elenco degli alloggi usa il segno comune tripSectionFocusProvider (Cerca e "Portami alla selezione" della Mappa): scorre fino all'alloggio e lo evidenzia 3 secondi.
