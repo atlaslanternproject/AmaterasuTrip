@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.127.0",
+      "date": "2026-12-15",
+      "it": ["In preparazione (non ancora visibile): titoli con un font serif, pulsanti più leggibili, icone arrotondate, \"Altro\" a gruppi, barra del viaggio per fase, \"Nuovo\" a passi, Hikari nei popup e negli avvisi, ritaglio delle foto prima del caricamento.","Pulizia interna: intestazione e pulsante \"Aggiungi\" diventano componenti unici; l'aspetto resta lo stesso."],
+      "en": ["In preparation (not visible yet): serif titles, more readable buttons, rounded icons, grouped \"More\", trip bar by phase, step-by-step \"New\", Hikari in popups and short messages, photo cropping before upload.","Internal clean-up: header and \"Add\" button become single shared components; the look stays the same."]
+    },
+    {
       "version": "1.126.0",
       "date": "2026-12-15",
       "it": ["Pulizia interna: una sola barra di navigazione in basso per l'app e per il viaggio; l'aspetto resta lo stesso.","In preparazione (non ancora visibile): barra laterale su tablet e computer, card affiancate su schermi larghi, editor a pannello, scorciatoie Ctrl+K e N."],

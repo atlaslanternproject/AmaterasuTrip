@@ -47,6 +47,17 @@ con la parola sul computer; 5i test a 400/800/1280.
 Non fatto qui (motivo): l'editor degli alloggi (showTripStayEditor, modulo
 approvato) resta con la sua finestra; trips_page.dart era già oltre 200 righe.
 
+### B3 - Rifinitura visibile (ui/rifinitura-visibile, 1.127.0)
+Valutazione (regola 1): (a) esistevano già AmaterasuPill, AmaterasuStatusPill,
+TripSectionHeader, TripSectionEditorFrame, AmaterasuToast, AmaterasuMascot,
+showWebMediaConsentDialog; (b) si riusano identici (pillole, mascotte) e si
+promuovono a comuni (AmaterasuPageHeader, AmaterasuAddButton); nuovi solo
+AmaterasuHikariHead, AmaterasuImageCrop, TripSectionEditorSteps, TripSideBar;
+(c) tocca sezioni, bucket list, Altro, shell del viaggio, popup, avvisi,
+impostazioni dati; ogni punto dietro il suo interruttore (amaterasu_flags_visible.dart),
+golden identici da spenti. Dettaglio e parziali: docs/REPORT-UI-2026-12-10.md,
+sezione "Giro del 15/12/2026".
+
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)
 - D1: l'elenco degli alloggi usa il segno comune tripSectionFocusProvider (Cerca e "Portami alla selezione" della Mappa): scorre fino all'alloggio e lo evidenzia 3 secondi.
