@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'trip_section_entry.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSectionCompactCard extends StatelessWidget {
@@ -26,13 +27,15 @@ class TripSectionCompactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final muted = entry.inactive;
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('$keyPrefix-compact-${entry.id}'),
       padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-      decoration: BoxDecoration(
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
+        radius: AmaterasuRadius.legacy17,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +109,7 @@ class TripSectionDetailsRow extends StatelessWidget {
   final (String, Color)? status;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => AmaterasuCardSurface(
     key: Key('$keyPrefix-row-${entry.id}'),
     padding: const EdgeInsets.fromLTRB(
       AmaterasuSpacing.sm2,
@@ -114,10 +117,11 @@ class TripSectionDetailsRow extends StatelessWidget {
       AmaterasuSpacing.xs,
       AmaterasuSpacing.legacy6,
     ),
-    decoration: BoxDecoration(
+    inner: true,
+    today: const AmaterasuCardLook(
       color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-      border: Border.all(color: AmaterasuColors.borderWarm),
+      radius: AmaterasuRadius.md,
+      border: AmaterasuColors.borderWarm,
     ),
     child: Row(
       children: [

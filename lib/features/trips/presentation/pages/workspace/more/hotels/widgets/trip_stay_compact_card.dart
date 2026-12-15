@@ -4,6 +4,7 @@
 // con le notti; sotto, le azioni rapide.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -33,13 +34,15 @@ class TripStayCompactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cancelled = !stay.isActive;
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('stay-compact-${stay.id}'),
       padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-      decoration: BoxDecoration(
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
+        radius: AmaterasuRadius.legacy17,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

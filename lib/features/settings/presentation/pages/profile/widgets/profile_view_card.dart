@@ -2,6 +2,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -48,11 +49,11 @@ class ProfileViewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Container(
-      decoration: BoxDecoration(
+    return AmaterasuCardSurface(
+      today: const AmaterasuCardLook(
         color: _cardColor,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-        border: Border.all(color: _borderColor),
+        radius: AmaterasuRadius.legacy18,
+        border: _borderColor,
       ),
       child: Column(
         children: [

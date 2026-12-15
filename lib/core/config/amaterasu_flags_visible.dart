@@ -75,3 +75,7 @@ const bool amaterasuPageColumnEnabled = amaterasuPreview;
 
 /// Decisione 2: logo trasparente dentro l'app (mai il quadrato nero).
 const bool amaterasuTransparentLogoEnabled = amaterasuPreview;
+
+/// Decisione 7: card comuni (AmaterasuCardSurface) con lo stile delle
+/// tavole: stessi bordi, raggi, spazi e ombre ovunque.
+const bool amaterasuCommonCardsEnabled = amaterasuPreview;

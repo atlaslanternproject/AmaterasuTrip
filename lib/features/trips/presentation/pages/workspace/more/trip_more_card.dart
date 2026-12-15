@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -18,68 +20,51 @@ class TripMoreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AmaterasuColors.surfaceWarm,
-      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-        child: Container(
-          padding: const EdgeInsets.all(AmaterasuSpacing.md),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-            border: Border.all(
-              color: AmaterasuColors.borderAccent.withValues(alpha: 0.6),
+    return AmaterasuCardSurface(
+      onTap: onTap,
+      padding: const EdgeInsets.all(AmaterasuSpacing.md),
+      today: AmaterasuCardLook(
+        color: AmaterasuColors.surfaceWarm,
+        radius: AmaterasuRadius.legacy18,
+        border: AmaterasuColors.borderAccent.withValues(alpha: 0.6),
+      ),
+      child: Row(
+        children: [
+          AmaterasuIconBadge(
+            icon: item.icon,
+            color: AmaterasuColors.accentBudget,
+          ),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.title,
+                  style: const TextStyle(
+                    color: AmaterasuColors.textPrimary,
+                    fontSize: AmaterasuTextSize.legacy16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: AmaterasuSpacing.legacy3),
+                Text(
+                  item.subtitle,
+                  style: const TextStyle(
+                    color: AmaterasuColors.textSecondary,
+                    fontSize: AmaterasuTextSize.bodySmall,
+                    height: 1.3,
+                  ),
+                ),
+              ],
             ),
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: AmaterasuColors.accentBudget.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-                ),
-                child: Icon(
-                  item.icon,
-                  color: AmaterasuColors.accentBudget,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: AmaterasuSpacing.legacy14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.title,
-                      style: const TextStyle(
-                        color: AmaterasuColors.textPrimary,
-                        fontSize: AmaterasuTextSize.legacy16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: AmaterasuSpacing.legacy3),
-                    Text(
-                      item.subtitle,
-                      style: const TextStyle(
-                        color: AmaterasuColors.textSecondary,
-                        fontSize: AmaterasuTextSize.bodySmall,
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AmaterasuSpacing.legacy10),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AmaterasuColors.textSecondary,
-              ),
-            ],
+          const SizedBox(width: AmaterasuSpacing.legacy10),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: AmaterasuColors.textSecondary,
           ),
-        ),
+        ],
       ),
     );
   }

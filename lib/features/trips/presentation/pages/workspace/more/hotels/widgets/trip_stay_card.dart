@@ -6,6 +6,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
@@ -59,14 +60,16 @@ class TripStayCard extends StatelessWidget {
       stay.country,
     ].whereType<String>().where((part) => part.trim().isNotEmpty).join(', ');
 
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('stay-card-${stay.id}'),
       padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-      decoration: BoxDecoration(
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
-        boxShadow: const [
+        radius: AmaterasuRadius.lg2,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
+        shadows: [
           BoxShadow(
             color: AmaterasuLegacyVeils.c26000000,
             blurRadius: 14,

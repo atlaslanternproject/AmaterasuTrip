@@ -40,25 +40,16 @@ void main() {
     // un componente comune toglile da qui (il test lo segnala).
     const exceptions = <String>[
       'lib/core/widgets/auth/amaterasu_email_verification_card.dart',
-      'lib/core/widgets/settings/amaterasu_settings_card.dart',
       'lib/features/auth/presentation/widgets/login_card.dart',
       'lib/features/auth/presentation/widgets/register_card.dart',
       'lib/features/settings/presentation/pages/language/language_page.dart',
-      'lib/features/settings/presentation/pages/profile/widgets/profile_edit_card.dart',
-      'lib/features/settings/presentation/pages/profile/widgets/profile_view_card.dart',
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart',
       'lib/features/trips/presentation/pages/create_trip/destination/widgets/destination_result_card.dart',
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_card.dart',
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_compact_card.dart',
-      'lib/features/trips/presentation/pages/workspace/more/trip_more_card.dart',
       'lib/features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart',
       'lib/features/trips/presentation/pages/workspace/settings/privacy/trip_privacy_settings_page.dart',
       'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart',
       'lib/features/trips/presentation/pages/workspace/settings/trip_settings_page.dart',
-      'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_card.dart',
       'lib/features/trips/presentation/widgets/trip_card.dart',
-      'lib/features/trips/sections/widgets/trip_section_card.dart',
-      'lib/features/trips/sections/widgets/trip_section_compact.dart',
     ];
     final result = guardianCheck(
       (file) =>

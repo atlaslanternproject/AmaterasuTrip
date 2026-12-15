@@ -2,6 +2,8 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -63,17 +65,22 @@ class AmaterasuSettingsCard extends StatelessWidget {
 
     final showExpandedContent = enabled && isExpanded && children.isNotEmpty;
 
+    // Card comune (decisione 7) quando è attiva; spenta resta com'è oggi.
+    final look = AmaterasuCardSurface.lookOf(
+      today: AmaterasuCardLook(
+        color: effectiveCardColor,
+        radius: AmaterasuRadius.md,
+        border: effectiveBorderColor,
+      ),
+      common: enabled && amaterasuCommonCardsEnabled,
+    );
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
+        borderRadius: BorderRadius.circular(look.radius),
         child: Ink(
-          decoration: BoxDecoration(
-            color: effectiveCardColor,
-            borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-            border: Border.all(color: effectiveBorderColor, width: 1),
-          ),
+          decoration: look.decoration,
           child: AnimatedSize(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeInOut,
@@ -90,11 +97,12 @@ class AmaterasuSettingsCard extends StatelessWidget {
                       Container(
                         width: 44,
                         height: 44,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: effectiveIconColor.withValues(
-                              alpha: enabled ? 0.75 : 0.45,
+                        decoration: ShapeDecoration(
+                          shape: CircleBorder(
+                            side: BorderSide(
+                              color: effectiveIconColor.withValues(
+                                alpha: enabled ? 0.75 : 0.45,
+                              ),
                             ),
                           ),
                         ),

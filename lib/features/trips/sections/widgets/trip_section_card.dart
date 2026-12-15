@@ -17,6 +17,7 @@ import 'trip_section_entry.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripSectionCard extends StatelessWidget {
@@ -46,13 +47,15 @@ class TripSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final muted = entry.inactive;
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('$keyPrefix-card-${entry.id}'),
       padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-      decoration: BoxDecoration(
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
+        radius: AmaterasuRadius.lg2,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
