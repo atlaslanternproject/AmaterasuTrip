@@ -302,6 +302,18 @@
     "tripsInProgress":  "In progress",
     "tripsUpcoming":  "Upcoming",
     "tripsCompleted":  "Completed",
+  "tripsGroupNow": "Ongoing and upcoming",
+  "tripsGroupArchive": "Archive",
+  "tripsSummary": "{count, plural, =1{1 trip} other{{count} trips}} · {planned} planned",
+  "@tripsSummary": {"placeholders":{"count":{"type":"int"},"planned":{"type":"int"}}},
+  "tripsInDays": "{days, plural, =0{leaving today} =1{in 1 day} other{in {days} days}}",
+  "@tripsInDays": {"placeholders":{"days":{"type":"int"}}},
+  "tripsTravellers": "{count, plural, =1{1 traveller} other{{count} travellers}}",
+  "@tripsTravellers": {"placeholders":{"count":{"type":"int"}}},
+  "tripsDone": "Finished",
+  "tripsArchived": "Archived",
+  "tripsFilterShow": "Show",
+  "tripsFilterAll": "All",
     "tripsDayProgress":  "Day {currentDay} of {totalDays}",
     "@tripsDayProgress":  {
                               "placeholders":  {

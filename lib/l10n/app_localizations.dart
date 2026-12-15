@@ -1805,6 +1805,60 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get tripsCompleted;
 
+  /// No description provided for @tripsGroupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing and upcoming'**
+  String get tripsGroupNow;
+
+  /// No description provided for @tripsGroupArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get tripsGroupArchive;
+
+  /// No description provided for @tripsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip} other{{count} trips}} · {planned} planned'**
+  String tripsSummary(int count, int planned);
+
+  /// No description provided for @tripsInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{leaving today} =1{in 1 day} other{in {days} days}}'**
+  String tripsInDays(int days);
+
+  /// No description provided for @tripsTravellers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 traveller} other{{count} travellers}}'**
+  String tripsTravellers(int count);
+
+  /// No description provided for @tripsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get tripsDone;
+
+  /// No description provided for @tripsArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get tripsArchived;
+
+  /// No description provided for @tripsFilterShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get tripsFilterShow;
+
+  /// No description provided for @tripsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tripsFilterAll;
+
   /// No description provided for @tripsDayProgress.
   ///
   /// In en, this message translates to:

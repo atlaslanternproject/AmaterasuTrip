@@ -880,6 +880,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripsCompleted => 'Completed';
 
   @override
+  String get tripsGroupNow => 'Ongoing and upcoming';
+
+  @override
+  String get tripsGroupArchive => 'Archive';
+
+  @override
+  String tripsSummary(int count, int planned) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0 · $planned planned';
+  }
+
+  @override
+  String tripsInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+      zero: 'leaving today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripsTravellers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsDone => 'Finished';
+
+  @override
+  String get tripsArchived => 'Archived';
+
+  @override
+  String get tripsFilterShow => 'Show';
+
+  @override
+  String get tripsFilterAll => 'All';
+
+  @override
   String tripsDayProgress(int currentDay, int totalDays) {
     return 'Day $currentDay of $totalDays';
   }

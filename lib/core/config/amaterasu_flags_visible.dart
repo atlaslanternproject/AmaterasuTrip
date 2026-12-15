@@ -87,3 +87,7 @@ const bool amaterasuAuthV2Enabled = amaterasuPreview;
 /// Decisione 3: nuovo viaggio a 4 passi (NuovoViaggio1-4) con
 /// AmaterasuStepper, copertine pronte e città in più.
 const bool amaterasuNewTripStepsEnabled = amaterasuPreview;
+
+/// Blocco B: "I miei viaggi" come la tavola Viaggi (gruppi In corso e
+/// prossimi / Conclusi / Archivio, Card / Elenco, Filtri standard).
+const bool amaterasuTripsListV2Enabled = amaterasuPreview;

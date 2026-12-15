@@ -33,12 +33,15 @@ class TripSectionTitle extends StatelessWidget {
           child: Icon(icon, size: 19, color: accentColor),
         ),
         const SizedBox(width: 11),
-        Text(
-          title,
-          style: const TextStyle(
-            color: _titleColor,
-            fontSize: AmaterasuTextSize.legacy18,
-            fontWeight: FontWeight.w700,
+        // Flexible: a long title wraps instead of overflowing.
+        Flexible(
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: _titleColor,
+              fontSize: AmaterasuTextSize.legacy18,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],

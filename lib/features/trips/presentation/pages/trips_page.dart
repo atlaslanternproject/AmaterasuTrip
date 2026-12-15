@@ -1,4 +1,8 @@
 // Pagina Viaggi: elenco dei viaggi dell'utente e creazione di un nuovo viaggio.
+// Con amaterasuTripsListV2Enabled è come la tavola (trips_v2/).
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'trips_v2/trips_v2_view.dart';
 
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_card_grid_sliver.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
@@ -35,6 +39,12 @@ class TripsPage extends ConsumerWidget {
 
     return tripsAsync.when(
       data: (trips) {
+        if (amaterasuTripsListV2Enabled) {
+          return Scaffold(
+            backgroundColor: AmaterasuColors.background,
+            body: SafeArea(bottom: false, child: TripsV2View(trips: trips)),
+          );
+        }
         final now = DateTime.now();
         final today = DateTime(now.year, now.month, now.day);
 
