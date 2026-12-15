@@ -88,7 +88,9 @@ class _SituationState extends State<SpeseV2Situation> {
           onChanged: (v) => setState(() => _shortest = v),
           title: Text(l10n.speseShortest, style: _title),
           subtitle: Text(
-            count == 0 ? l10n.speseShortestNone : l10n.speseShortestCount(count),
+            count == 0
+                ? l10n.speseShortestNone
+                : l10n.speseShortestCount(count),
             style: const TextStyle(color: AmaterasuColors.textSecondary),
           ),
         ),

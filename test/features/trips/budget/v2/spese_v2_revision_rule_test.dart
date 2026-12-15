@@ -41,7 +41,10 @@ void main() {
   testWidgets('before 3 days only the organiser decides', (tester) async {
     await pump(tester, hoursAgo: 30, owner: false);
     expect(find.textContaining('tra 2 giorni'), findsOneWidget);
-    expect(find.byKey(const Key('spese-v2-revision-owner-apply')), findsNothing);
+    expect(
+      find.byKey(const Key('spese-v2-revision-owner-apply')),
+      findsNothing,
+    );
     final calls = await pump(tester, hoursAgo: 30, owner: true);
     await tester.tap(find.byKey(const Key('spese-v2-revision-owner-reject')));
     await tester.tap(find.byKey(const Key('spese-v2-revision-owner-apply')));

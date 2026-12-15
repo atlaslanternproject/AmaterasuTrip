@@ -19,12 +19,17 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_user_set
 import 'package:amaterasutrip/features/trips/budget/presentation/personal_trip_budget_card.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_expense_table.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 
 import 'trip_expenses_export_button.dart';
 
 part 'trip_expenses_page_actions.dart';
 part 'trip_expenses_page_widgets.dart';
+part 'trip_expenses_page_wide.dart';
 
 class TripExpensesPage extends StatefulWidget {
   const TripExpensesPage({super.key, required this.tripId, this.api});
@@ -44,6 +49,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
   int _refreshTick = 0;
 
   bool _showPersonal = false;
+  bool _table = false;
   BudgetExpenseFilters _filters = const BudgetExpenseFilters();
   String? _displayCurrency;
 
@@ -134,6 +140,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
           }
 
           final currency = result.data!;
+          if (_wide(context)) return _wideBody(it, currency);
 
           return Align(
             alignment: Alignment.topCenter,
@@ -175,31 +182,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
 
                   const SizedBox(height: 26),
 
-                  Container(
-                    padding: const EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      color: AmaterasuColors.surfaceRaised,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      children: [
-                        _tab(
-                          label: budgetL10n(it).btPageShared,
-                          icon: (amaterasuRoundedIconsEnabled
-                              ? Icons.groups_rounded
-                              : Icons.groups_outlined),
-                          selected: !_showPersonal,
-                          onTap: () => setState(() => _showPersonal = false),
-                        ),
-                        _tab(
-                          label: budgetL10n(it).btPagePersonal,
-                          icon: Icons.lock_outline_rounded,
-                          selected: _showPersonal,
-                          onTap: () => setState(() => _showPersonal = true),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _kindTabs(it),
 
                   const SizedBox(height: 14),
 

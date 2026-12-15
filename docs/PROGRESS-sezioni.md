@@ -115,6 +115,11 @@ trip_export_pdf_block; test v2, golden, budget, export.
 4a (1.134.0): media al giorno (spese_v2_daily_average.dart) nel riepilogo:
 Del gruppo = media del gruppo e la tua, Il mio = una media; giorni dal primo
 all'ultimo con spese. Solo lettura, nessun calcolo dei debiti.
+4b (1.135.0): sul computer (Spese v2 accese e schermo da 1100 px) la pagina
+Spese va su due colonne: a sinistra budget personale, conti, schede
+Gruppo/Personali e spese (a schede o in tabella, spese_v2_expense_table.dart,
+solo lettura); a destra il pannello con riepilogo e grafici. Le schede
+Gruppo/Personali sono in un metodo comune (_kindTabs), identico sul telefono.
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)

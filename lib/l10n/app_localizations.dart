@@ -3785,6 +3785,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{over 1 day} other{over {count} days}}'**
   String speseDailyDays(int count);
 
+  /// No description provided for @speseTableDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get speseTableDate;
+
+  /// No description provided for @speseTableStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get speseTableStatus;
+
+  /// No description provided for @speseViewTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get speseViewTable;
+
+  /// No description provided for @speseViewCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Card view'**
+  String get speseViewCards;
+
   /// No description provided for @speseNewTitle.
   ///
   /// In en, this message translates to:

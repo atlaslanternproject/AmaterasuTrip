@@ -1938,6 +1938,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get speseTableDate => 'Data';
+
+  @override
+  String get speseTableStatus => 'Stato';
+
+  @override
+  String get speseViewTable => 'Vista tabella';
+
+  @override
+  String get speseViewCards => 'Vista a schede';
+
+  @override
   String get speseNewTitle => 'Nuova spesa';
 
   @override

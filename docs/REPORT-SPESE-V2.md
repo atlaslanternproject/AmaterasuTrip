@@ -63,6 +63,11 @@ storage.rules, nessun deploy, nessun dato riscritto.
 - Fatto (1.134.0): media al giorno nel riepilogo del budget (Del gruppo:
   media del gruppo e la tua; Il mio: una media), giorni dal primo
   all'ultimo giorno con spese.
+- Fatto (1.135.0): sul computer due colonne (spese a sinistra, budget e
+  grafici a destra) e la vista a tabella delle spese (solo lettura: modifiche
+  e rimborsi restano nelle schede). Parziale: la tabella non si ordina
+  toccando le colonne (usa l'ordine dei filtri) e non mostra la valuta
+  di visualizzazione.
 
 ### 5 Pulizia
 - Guardiano `test/guardians/spese_v2_components_test.dart`: in

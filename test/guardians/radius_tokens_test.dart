@@ -23,7 +23,6 @@ void main() {
       'lib/features/trips/budget/presentation/budget_traveler_tile.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_widgets.dart', // da sistemare (modulo approvato o spese)
     ];
     final pattern = RegExp(r'BorderRadius\.circular\(\s*\d');
