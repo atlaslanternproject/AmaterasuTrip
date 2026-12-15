@@ -89,6 +89,12 @@ ha pagato restano il pannello rimborsi di oggi (spesa per spesa: un rimborso
 cambiare il server); la Home Spese con filtri Gruppo/Personali e "Chiudi il
 viaggio" con i conti come passo 1 non sono fatti; Hikari nei Conti no (al
 massimo una per schermata). 3c: la voce "Conti" nella fase Dopo c'è dal 6j.
+Passo 4 (spese-v2/budget-computer-report, 1.131.0): fatto 4c (blocco "Report
+spese" in Esporta, trip_export_expenses_block.dart, riusa budget/export; nel menu
+della pagina Spese resta solo Aggiorna). Parziali: il report è a sé (CSV o PDF),
+non ancora "insieme al resto" in un unico PDF; 4a (budget Il mio / Del gruppo
+con media al giorno e Hikari) e 4b (tabella e grafici sul computer) non fatti:
+il budget per categoria di oggi resta com'è.
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)
