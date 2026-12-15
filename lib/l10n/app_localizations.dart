@@ -10613,6 +10613,48 @@ abstract class AppLocalizations {
   /// **'Are you ready?'**
   String get tripHomeReadyTitle;
 
+  /// No description provided for @tripHomeReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness'**
+  String get tripHomeReadiness;
+
+  /// No description provided for @tripHomeReadyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String tripHomeReadyOf(int done, int total);
+
+  /// No description provided for @tripHomePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting ready'**
+  String get tripHomePreparing;
+
+  /// No description provided for @tripHomePhaseByDates.
+  ///
+  /// In en, this message translates to:
+  /// **'the phase changes by itself with the dates'**
+  String get tripHomePhaseByDates;
+
+  /// No description provided for @tripHomeDaysLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day left} other{days left}}'**
+  String tripHomeDaysLeftLabel(int count);
+
+  /// No description provided for @tripHomeBucketIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'bucket ideas'**
+  String get tripHomeBucketIdeas;
+
+  /// No description provided for @tripHomeReadyPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'readiness'**
+  String get tripHomeReadyPercent;
+
   /// No description provided for @tripHomeReadyStays.
   ///
   /// In en, this message translates to:

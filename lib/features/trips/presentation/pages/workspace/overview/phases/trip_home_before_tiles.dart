@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport.da
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_progress.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_before_data.dart';
+import 'trip_home_before_ready.dart';
 import 'trip_home_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -97,7 +98,12 @@ class TripHomeBeforeTiles extends ConsumerWidget {
           icon: (amaterasuRoundedIconsEnabled
               ? Icons.fact_check_rounded
               : Icons.fact_check_outlined),
-          title: l10n.tripHomeReadyTitle,
+          title: amaterasuPhasesV2Enabled
+              ? l10n.tripHomeReadiness
+              : l10n.tripHomeReadyTitle,
+          trailing: amaterasuPhasesV2Enabled
+              ? l10n.tripHomeReadyOf(data.readyCount(trip), tripHomeReadyTotal)
+              : null,
           children: [
             row(
               'stays',

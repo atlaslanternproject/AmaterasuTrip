@@ -16,7 +16,11 @@ class TripHomeTile extends StatelessWidget {
     required this.title,
     required this.children,
     this.onTap,
+    this.trailing,
   });
+
+  /// Short value on the right of the title ("3 di 5").
+  final String? trailing;
 
   final IconData icon;
   final String title;
@@ -56,6 +60,15 @@ class TripHomeTile extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (trailing case final value?)
+                    Text(
+                      value,
+                      style: const TextStyle(
+                        color: AmaterasuColors.accentAmber,
+                        fontSize: AmaterasuTextSize.bodySmall,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   if (onTap != null)
                     const Icon(
                       Icons.chevron_right_rounded,

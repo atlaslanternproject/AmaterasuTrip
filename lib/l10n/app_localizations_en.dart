@@ -5709,6 +5709,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripHomeReadyTitle => 'Are you ready?';
 
   @override
+  String get tripHomeReadiness => 'Readiness';
+
+  @override
+  String tripHomeReadyOf(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get tripHomePreparing => 'Getting ready';
+
+  @override
+  String get tripHomePhaseByDates => 'the phase changes by itself with the dates';
+
+  @override
+  String tripHomeDaysLeftLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days left',
+      one: 'day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripHomeBucketIdeas => 'bucket ideas';
+
+  @override
+  String get tripHomeReadyPercent => 'readiness';
+
+  @override
   String get tripHomeReadyStays => 'A stay for every night';
 
   @override

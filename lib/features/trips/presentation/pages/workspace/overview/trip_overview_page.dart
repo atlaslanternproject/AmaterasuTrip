@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'phases/trip_home_after_tiles.dart';
+import 'phases/trip_home_before_numbers.dart';
 import 'phases/trip_home_before_tiles.dart';
 import 'phases/trip_home_countdown.dart';
 import 'phases/trip_home_debts_tile.dart';
@@ -126,7 +127,10 @@ class _TripOverviewContent extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AmaterasuSpacing.md),
-                TripHomeCountdown(trip: trip, phase: phase, now: now),
+                if (amaterasuPhasesV2Enabled && phase == TripHomePhase.before)
+                  TripHomeBeforeNumbers(trip: trip, now: now)
+                else
+                  TripHomeCountdown(trip: trip, phase: phase, now: now),
                 if (phase == TripHomePhase.before)
                   TripHomeBeforeTiles(trip: trip, now: now),
                 if (phase == TripHomePhase.during)

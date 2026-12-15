@@ -5709,6 +5709,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripHomeReadyTitle => 'Sei pronto?';
 
   @override
+  String get tripHomeReadiness => 'Prontezza';
+
+  @override
+  String tripHomeReadyOf(int done, int total) {
+    return '$done di $total';
+  }
+
+  @override
+  String get tripHomePreparing => 'In preparazione';
+
+  @override
+  String get tripHomePhaseByDates => 'la fase cambia da sola con le date';
+
+  @override
+  String tripHomeDaysLeftLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni mancanti',
+      one: 'giorno mancante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripHomeBucketIdeas => 'idee in bucket';
+
+  @override
+  String get tripHomeReadyPercent => 'prontezza';
+
+  @override
   String get tripHomeReadyStays => 'Un alloggio per ogni notte';
 
   @override
