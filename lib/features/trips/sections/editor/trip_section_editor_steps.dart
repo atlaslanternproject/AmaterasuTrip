@@ -7,7 +7,10 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_stepper.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_section_block.dart';
 
 /// Involucro del componente comune [AmaterasuStepper], con gli stessi
 /// argomenti di prima.
@@ -37,7 +40,17 @@ class TripSectionEditorSteps extends StatelessWidget {
     messages: messages,
     saving: saving,
     onSave: onSave,
+    // Blocco D (tavola NuovoFasi): "Passo N di M · nome del blocco".
+    stepLabels: amaterasuSectionsV2Enabled ? _labels(context) : null,
   );
+
+  List<String> _labels(BuildContext context) {
+    final details = AppLocalizations.of(context)!.sectionsAddDetails;
+    return [
+      for (final s in steps)
+        s is TripSectionBlock ? s.title : (s is Column ? details : ''),
+    ];
+  }
 }
 
 /// The steps of a new item: each essential block, then the details.

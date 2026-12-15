@@ -76,7 +76,7 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
     final total = widget.steps.length;
     final saving = widget.saving;
     final labels = widget.stepLabels;
-    final stepText = labels == null
+    final stepText = labels == null || labels[_step].isEmpty
         ? l10n.sectionsStepOf(_step + 1, total)
         : '${l10n.sectionsStepOf(_step + 1, total)} · ${labels[_step]}';
     return CallbackShortcuts(
