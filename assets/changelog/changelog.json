@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.140.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): sezioni come le nuove tavole. Riga di riepilogo sotto ogni titolo (es. \"4 alloggi · 14 notti coperte\"), pannello Aggiungi con \"Incolla un link\", modifica a tendina con riepiloghi, \"Incolla una conferma\" che legge codici, voli e date dalla mail senza AI, vista Linea dei Trasporti, Note con \"Nota vuota / Da modello\", Ricordi Diario/Foto con il ricordo della sera, Checklist Prima/Dopo con la Valigia del ritorno e Luoghi salvati come raccoglitore di tutti i luoghi del viaggio."],
+      "en": ["2.0.0 look (in preparation, not visible yet): sections like the new boards. Summary line under every title (e.g. \"4 stays · 14 nights covered\"), Add panel with \"Paste a link\", folded editing with summaries, \"Paste a confirmation\" that reads codes, flights and dates from the email with no AI, Line view of Transport, Notes with \"Empty note / From a template\", Memories Diary/Photos with the evening memory, Checklists Before/After with the Return suitcase and Saved places as a collector of all the places of the trip."]
+    },
+    {
       "version": "1.139.0",
       "date": "2026-12-15",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Home del viaggio per fase come le nuove tavole (tre numeri e prontezza \"3 di 5\" prima della partenza, ora di casa, Indicazioni, Converti ed Emergenze durante, \"Chiudi il viaggio\" in quattro passi dopo), \"Al volo\" con cinque scelte e \"Vicino a me\" nella Mappa."],
