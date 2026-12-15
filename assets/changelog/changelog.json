@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.135.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): sul computer spese e grafici affiancati e la vista a tabella."],
+      "en": ["Expenses (in preparation, not visible yet): on a computer expenses and charts side by side, plus a table view."]
+    },
+    {
       "version": "1.134.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): nel budget la media al giorno, del gruppo e tua."],
