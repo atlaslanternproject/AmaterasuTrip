@@ -18,9 +18,12 @@ import 'trip_stats.dart';
 import 'trip_stats_data.dart';
 import 'trip_stats_expenses.dart';
 import 'trip_stats_planned_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
-const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
+const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
 
 class TripStatsPage extends ConsumerWidget {
   const TripStatsPage({super.key, required this.tripId});
@@ -30,10 +33,10 @@ class TripStatsPage extends ConsumerWidget {
   Widget _number(String key, String value, String label) => Container(
     key: Key('stats-$key'),
     width: 150,
-    padding: const EdgeInsets.all(14),
+    padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
     decoration: BoxDecoration(
       color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
       border: Border.all(color: AmaterasuColors.borderWarm),
     ),
     child: Column(
@@ -43,7 +46,7 @@ class TripStatsPage extends ConsumerWidget {
           value,
           style: const TextStyle(
             color: AmaterasuColors.accentGold,
-            fontSize: 22,
+            fontSize: AmaterasuTextSize.number,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -60,7 +63,7 @@ class TripStatsPage extends ConsumerWidget {
         values.isEmpty ? l10n.statsNone : (values.toList()..sort()).join(', ');
     return ListView(
       key: const Key('stats-page'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
       children: [
         Wrap(
           spacing: 10,
@@ -77,7 +80,7 @@ class TripStatsPage extends ConsumerWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         TripStatsExpenseBlocks(expenses: e),
         TripStatsPlannedBlock(data: data),
         TripSectionBlock(
@@ -111,7 +114,7 @@ class TripStatsPage extends ConsumerWidget {
                     size: 18,
                     color: AmaterasuColors.accentGold,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AmaterasuSpacing.sm),
                   Expanded(
                     child: Text(
                       TripTransportLabels.type(t.key, l10n),

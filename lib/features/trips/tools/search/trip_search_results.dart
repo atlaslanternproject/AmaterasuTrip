@@ -16,6 +16,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_search_parts.dart';
 import 'trip_search_sources.dart';
 import 'trip_search_text.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSearchResults extends ConsumerStatefulWidget {
   const TripSearchResults({
@@ -85,7 +86,7 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
         ];
         return ListView(
           key: const Key('search-results'),
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
           children: [
             if (counts.length > 1) ...[
               TripSectionChoices<TripSearchSection>(
@@ -105,7 +106,7 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
                   _shown = _page;
                 }),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AmaterasuSpacing.sm),
             ],
             if (amaterasuMascotEnabled && shown.isEmpty)
               const Center(
@@ -121,7 +122,7 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
               key: const Key('search-count'),
               style: const TextStyle(color: AmaterasuColors.textMuted),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             for (final (d, snippet) in shown.take(_shown))
               TripSearchResultTile(
                 doc: d,

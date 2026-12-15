@@ -12,6 +12,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_expense_actions.dart';
 import 'trip_section_personal_expense.dart';
 import 'trip_section_quick_button.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 void _view(
   BuildContext context,
@@ -70,7 +72,7 @@ class TripSectionExpenseFooter extends StatelessWidget {
         section: target.section,
         id: id,
         personal: (context, pid, data) => Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
           child: Wrap(
             key: Key('$p-expense-personal-$id'),
             spacing: 8,
@@ -97,7 +99,7 @@ class TripSectionExpenseFooter extends StatelessWidget {
           ),
         ),
         none: Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
           child: Wrap(
             spacing: 8,
             children: [
@@ -125,19 +127,19 @@ class TripSectionExpenseFooter extends StatelessWidget {
       if (data == null) {
         if (!loaded) return const SizedBox.shrink();
         return Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
           child: Text(
             l10n.sectionsExpenseNotVisible,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
             ),
           ),
         );
       }
       final amount = tripSectionExpenseAmount(data);
       return Padding(
-        padding: const EdgeInsets.only(top: 10),
+        padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
         child: Wrap(
           spacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -249,7 +251,7 @@ class _ExpenseLine extends StatelessWidget {
 
   static const _style = TextStyle(
     color: AmaterasuColors.textPrimary,
-    fontSize: 13,
+    fontSize: AmaterasuTextSize.bodySmall,
   );
 
   @override

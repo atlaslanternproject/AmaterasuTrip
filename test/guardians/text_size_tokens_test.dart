@@ -39,20 +39,6 @@ void main() {
       'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/budget_user_settlement_summary_data.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/itinerary/presentation/trip_itinerary_actual_pick.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_add.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_add_search.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_day_view.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_leg.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_outside.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_reorder.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_tile.dart', // da sistemare
-      'lib/features/trips/itinerary/presentation/trip_itinerary_timeline.dart', // da sistemare
-      'lib/features/trips/map/trip_map_info.dart', // da sistemare
-      'lib/features/trips/map/trip_map_legend.dart', // da sistemare
-      'lib/features/trips/map/trip_map_missing.dart', // da sistemare
-      'lib/features/trips/map/trip_map_panel.dart', // da sistemare
-      'lib/features/trips/map/trip_map_view.dart', // da sistemare
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/google_drive_folder_browser_page.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/trips_page.dart', // da sistemare
@@ -61,31 +47,6 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_deletion_review_part.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_method_page_view.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_widgets.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/bookings/widgets/trip_reservation_ticket.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/checklists/trip_checklist_detail_page.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_entry_row.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_progress.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_dates_section.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_editor.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_guests_notes_sections.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_place_section.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_cancellation_chip.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_card_dates.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_card_details.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_compact_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_details_row.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_footer.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_status_chip.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_type_chip.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stays_empty.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stays_gaps_banner.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stays_overlap_banner.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/more/notes/widgets/trip_note_entry.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/restaurants/widgets/trip_restaurant_votes_bar.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/shopping/widgets/trip_shopping_entries.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/more/trip_more_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_after_tiles.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_countdown.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_debts_tile.dart', // da sistemare
@@ -99,33 +60,6 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_header.dart', // da sistemare
       'lib/features/trips/presentation/widgets/trip_card.dart', // da sistemare
       'lib/features/trips/presentation/widgets/trip_section_title.dart', // da sistemare
-      'lib/features/trips/sections/bucket/trip_bucket_group.dart', // da sistemare
-      'lib/features/trips/sections/editor/trip_section_categories_block.dart', // da sistemare
-      'lib/features/trips/sections/editor/trip_section_editor_frame.dart', // da sistemare
-      'lib/features/trips/sections/editor/trip_section_place_field.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_card.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_card_parts.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_compact.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_empty.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_expense_widgets.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_header.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_hours_sheet.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_info.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_list.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_notice.dart', // da sistemare
-      'lib/features/trips/sections/widgets/trip_section_personal_expense.dart', // da sistemare
-      'lib/features/trips/tools/audit/trip_audit_expenses.dart', // da sistemare
-      'lib/features/trips/tools/audit/trip_audit_tile.dart', // da sistemare
-      'lib/features/trips/tools/convert/trip_convert_currency_block.dart', // da sistemare
-      'lib/features/trips/tools/convert/trip_convert_units_block.dart', // da sistemare
-      'lib/features/trips/tools/country_info/trip_country_info_entries.dart', // da sistemare
-      'lib/features/trips/tools/search/trip_search_parts.dart', // da sistemare
-      'lib/features/trips/tools/stats/trip_stats_expenses.dart', // da sistemare
-      'lib/features/trips/tools/stats/trip_stats_page.dart', // da sistemare
-      'lib/features/trips/tools/stats/trip_stats_planned_block.dart', // da sistemare
-      'lib/features/trips/tools/weather/trip_weather_body.dart', // da sistemare
-      'lib/features/trips/tools/weather/trip_weather_info_blocks.dart', // da sistemare
-      'lib/features/trips/tools/weather/trip_weather_tiles.dart', // da sistemare
     ];
     final pattern = RegExp(r'fontSize:\s*\d');
     final result = guardianCheck(

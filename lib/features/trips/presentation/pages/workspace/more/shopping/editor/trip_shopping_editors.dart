@@ -19,6 +19,7 @@ import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_codec
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_shopping_draft.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripShoppingEditor extends StatefulWidget {
   const TripShoppingEditor({
@@ -94,7 +95,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
               decoration: InputDecoration(labelText: l10n.shoppingName),
             ),
             Text(l10n.shoppingFor),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             // Traveler choice: tap again to remove it.
             TripSectionChoices<String>(
               keyPrefix: 'shopping-for',
@@ -115,7 +116,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
               ),
             ),
             Text(l10n.shoppingPriority),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             TripSectionChoices<String>(
               keyPrefix: 'shopping-priority',
               values: TripSectionPriority.levels,
@@ -154,7 +155,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
               onChanged: changed,
               label: l10n.shoppingBudget,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             TripSectionCostField(
               keyPrefix: 'shopping-price',
               draft: d.price,

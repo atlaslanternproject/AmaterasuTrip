@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay_extras.dart'
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayExtrasDraft {
   TripStayExtrasDraft(TripStayExtras? initial, String currency)
@@ -95,7 +96,7 @@ class TripStayArrivalSection extends StatelessWidget {
             onChanged();
           },
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         _text(
           'reception',
           e.reception,
@@ -119,7 +120,7 @@ class TripStayArrivalSection extends StatelessWidget {
           label: l10n.staysCityTax,
           onChanged: onChanged,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: const Key('stay-tax-persons'),
           controller: e.persons,

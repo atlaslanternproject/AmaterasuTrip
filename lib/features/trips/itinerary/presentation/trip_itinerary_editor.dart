@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.da
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_ref.dart';
 import 'trip_itinerary_actual_pick.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<TripItineraryItem?> editTripItineraryItem(
   BuildContext context, {
@@ -120,7 +121,7 @@ class _EditorState extends State<_Editor> {
     final l10n = AppLocalizations.of(context)!;
     final freeDay = widget.item.kind == TripItineraryKind.freeDay;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -211,7 +212,7 @@ class _EditorState extends State<_Editor> {
                     labelText: l10n.itineraryFieldActual,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AmaterasuSpacing.sm),
                 if (_actualIds.$2 != null)
                   Align(
                     alignment: Alignment.centerLeft,
@@ -246,7 +247,7 @@ class _EditorState extends State<_Editor> {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             Wrap(
               alignment: WrapAlignment.end,
               spacing: 8,

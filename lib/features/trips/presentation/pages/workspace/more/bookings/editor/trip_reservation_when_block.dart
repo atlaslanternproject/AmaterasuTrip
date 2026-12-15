@@ -11,6 +11,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_picker
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_reservation_draft.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripReservationWhenBlock extends StatelessWidget {
   const TripReservationWhenBlock({
@@ -56,7 +57,7 @@ class TripReservationWhenBlock extends StatelessWidget {
           value: d.zone,
           onChanged: (v) => set(() => d.zone = v),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TripSectionPlaceField(
           keyPrefix: 'reservation-place',
           label: l10n.reservationPlace,

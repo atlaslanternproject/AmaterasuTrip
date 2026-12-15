@@ -17,6 +17,8 @@ import 'trip_itinerary_reorder.dart';
 import 'trip_itinerary_outside.dart';
 import 'trip_itinerary_share.dart';
 import 'trip_itinerary_timeline.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Today when inside the trip, otherwise the first day.
 DateTime tripItineraryStartDay(List<DateTime> days, DateTime now) {
@@ -84,7 +86,7 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
           children: [
             for (final (n, d) in widget.days.indexed)
               Padding(
-                padding: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsets.only(right: AmaterasuSpacing.sm),
                 child: ChoiceChip(
                   key: Key('itinerary-strip-${n + 1}'),
                   label: Text(AmaterasuDates.day(context, d)),
@@ -116,7 +118,7 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xs),
           child: Wrap(
             spacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -127,7 +129,7 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
                     : tripItineraryDayTitle(context, widget.days, _day),
                 style: const TextStyle(
                   color: AmaterasuColors.accentGold,
-                  fontSize: 16,
+                  fontSize: AmaterasuTextSize.legacy16,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -159,7 +161,7 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
             l10n.itineraryReorderFilters,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
         Expanded(
@@ -167,7 +169,7 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
               ? TripItineraryReorderList(items: items, onDone: widget.onReorder)
               : ListView(
                   key: const Key('itinerary-day-list'),
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
                   children: [
                     TripItineraryEmptyDays(all: widget.all, days: widget.days),
                     if (showOutside)

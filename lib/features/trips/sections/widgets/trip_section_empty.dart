@@ -9,6 +9,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSectionEmpty extends StatelessWidget {
   const TripSectionEmpty({
@@ -29,7 +32,7 @@ class TripSectionEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AmaterasuSpacing.lg),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
         child: Column(
@@ -47,7 +50,7 @@ class TripSectionEmpty extends StatelessWidget {
                 height: 72,
                 decoration: BoxDecoration(
                   color: AmaterasuColors.accentBudget.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
                 ),
                 child: Icon(
                   icon,
@@ -55,16 +58,16 @@ class TripSectionEmpty extends StatelessWidget {
                   color: AmaterasuColors.accentBudget,
                 ),
               ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AmaterasuSpacing.md),
             Text(
               text,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: AmaterasuColors.textSecondary,
-                fontSize: 14,
+                fontSize: AmaterasuTextSize.body,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AmaterasuSpacing.md),
             AmaterasuButton.primary(
               onPressed: onAdd,
               icon: Icons.add,

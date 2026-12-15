@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 IconData tripItineraryIcon(TripItineraryItem i) =>
     i.section?.icon ??
@@ -33,7 +34,7 @@ class TripItineraryThumb extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(
       color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
       border: Border.all(color: AmaterasuColors.borderWarm),
     ),
     child: Icon(icon, color: AmaterasuColors.accentBudget),

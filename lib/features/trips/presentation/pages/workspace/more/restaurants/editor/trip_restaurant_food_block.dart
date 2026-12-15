@@ -9,6 +9,7 @@ import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_restaurant_food_labels.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripRestaurantFoodBlock extends StatelessWidget
     implements TripSectionDetailBlock {
@@ -61,7 +62,7 @@ class TripRestaurantFoodBlock extends StatelessWidget
       ].join(', '),
       children: [
         Text(l10n.restaurantAllergensHint),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         _chips(
           'restaurant-allergen',
           TripRestaurantFood.allergens,
@@ -75,7 +76,7 @@ class TripRestaurantFoodBlock extends StatelessWidget
           decoration: InputDecoration(labelText: l10n.restaurantAllergenNotes),
         ),
         Text(l10n.restaurantDiets),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         _chips(
           'restaurant-diet',
           TripRestaurantFood.diets,

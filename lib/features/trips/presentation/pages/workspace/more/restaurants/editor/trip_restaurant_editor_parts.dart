@@ -37,9 +37,9 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
             onChanged: (s) => setState(() => d.status = s ?? d.status),
           ),
           if (d.status == TripRestaurantStatus.tried) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             Text(l10n.restaurantTriedRating),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             TripSectionChoices<int>(
               keyPrefix: 'restaurant-rating',
               values: const [1, 2, 3, 4, 5],
@@ -49,7 +49,7 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
               allowNone: true,
               onChanged: (r) => setState(() => d.triedRating = r),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             _text(
               'tried-note',
               d.triedNote,
@@ -58,7 +58,7 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
               lines: 2,
             ),
           ],
-          const SizedBox(height: 8),
+          const SizedBox(height: AmaterasuSpacing.sm),
           _text('cuisine', d.cuisine, l10n.restaurantCuisine),
           TripSectionChoices<int>(
             keyPrefix: 'restaurant-price',

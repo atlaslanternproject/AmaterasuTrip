@@ -11,6 +11,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_currency
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayCostSection extends StatelessWidget {
   const TripStayCostSection({
@@ -59,7 +60,7 @@ class TripStayCostSection extends StatelessWidget {
             onChanged();
           },
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         TextField(
           key: const Key('stay-cost'),
           controller: draft.cost,
@@ -72,7 +73,7 @@ class TripStayCostSection extends StatelessWidget {
             helperMaxLines: 2,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         Wrap(
           spacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,

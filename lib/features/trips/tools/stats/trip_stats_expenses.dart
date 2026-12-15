@@ -12,8 +12,10 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_charts.d
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stats_data.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
-const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
+const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
 
 class TripStatsExpenseBlocks extends StatelessWidget {
@@ -23,12 +25,12 @@ class TripStatsExpenseBlocks extends StatelessWidget {
 
   Widget _row(String label, String value, {Color? dot, Key? key}) => Padding(
     key: key,
-    padding: const EdgeInsets.only(bottom: 6),
+    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy6),
     child: Row(
       children: [
         if (dot != null) ...[
           Icon(Icons.circle, size: 10, color: dot),
-          const SizedBox(width: 8),
+          const SizedBox(width: AmaterasuSpacing.sm),
         ],
         Expanded(child: Text(label, style: _text)),
         Text(value, style: _text),
@@ -71,7 +73,7 @@ class TripStatsExpenseBlocks extends StatelessWidget {
                 labels: [for (final c in ordered) category(c.key)],
                 currency: e.currency,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               for (final (i, c) in ordered.indexed)
                 _row(
                   category(c.key),
@@ -82,7 +84,7 @@ class TripStatsExpenseBlocks extends StatelessWidget {
             ],
             if (r.excludedCount > 0)
               Text(l10n.statsPartial(r.excludedCount), style: _muted),
-            const SizedBox(height: 4),
+            const SizedBox(height: AmaterasuSpacing.xs),
             Text(l10n.statsExpensesNote, style: _muted),
           ],
         ),

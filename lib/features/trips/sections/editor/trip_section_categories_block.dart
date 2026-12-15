@@ -11,6 +11,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../data/trip_section_categories_store.dart';
 import '../models/trip_section_categories.dart';
 import 'trip_section_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSectionCategoriesDraft {
   TripSectionCategoriesDraft(List<String> initial) : labels = [...initial];
@@ -95,7 +97,7 @@ class _TripSectionCategoriesBlockState
                 ),
             ],
           ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: Key('$p-category-text'),
           controller: widget.draft.text,
@@ -129,10 +131,10 @@ class _TripSectionCategoriesBlockState
                   l10n.sectionsCategoriesUsed,
                   style: const TextStyle(
                     color: AmaterasuColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AmaterasuSpacing.legacy6),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,

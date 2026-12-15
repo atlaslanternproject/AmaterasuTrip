@@ -24,6 +24,8 @@ import 'widgets/trip_stay_expense_footer.dart';
 import 'widgets/trip_stays_empty.dart';
 import 'widgets/trip_stays_filtered_view.dart';
 import 'widgets/trip_stays_list.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHotelsPage extends ConsumerWidget {
   const TripHotelsPage({
@@ -81,7 +83,7 @@ class TripHotelsPage extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
               child: Row(
                 children: [
                   IconButton(
@@ -91,13 +93,13 @@ class TripHotelsPage extends ConsumerWidget {
                       color: AmaterasuColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AmaterasuSpacing.xs),
                   Expanded(
                     child: Text(
                       l10n.tripHotelsTitle,
                       style: const TextStyle(
                         color: AmaterasuColors.textPrimary,
-                        fontSize: 24,
+                        fontSize: AmaterasuTextSize.display,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

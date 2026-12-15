@@ -18,6 +18,7 @@ import 'trip_export_data.dart';
 import 'trip_export_pdf_block.dart';
 import 'trip_ics_events.dart';
 import 'trip_ics_writer.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 typedef TripExportDownload =
     bool Function(String name, String mime, String text);
@@ -115,7 +116,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                   constraints: const BoxConstraints(maxWidth: 820),
                   child: ListView(
                     key: const Key('export-page'),
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
                     children: [
                       TripSectionBlock(
                         title: l10n.exportIcs,
@@ -127,7 +128,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                               color: AmaterasuColors.textSecondary,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           Text(
                             l10n.exportIcsPick,
                             style: const TextStyle(
@@ -135,7 +136,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: AmaterasuSpacing.legacy6),
                           Wrap(
                             spacing: 8,
                             runSpacing: 6,
@@ -154,7 +155,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: AmaterasuSpacing.md),
                           AmaterasuButton.large(
                             key: const Key('export-ics-download'),
                             label: l10n.exportIcsDownload,

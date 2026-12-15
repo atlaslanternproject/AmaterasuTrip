@@ -8,6 +8,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'trip_stay_editor.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Opens the editor; returns true when the stay was saved.
 Future<bool> showTripStayEditor(
@@ -27,7 +28,7 @@ Future<bool> showTripStayEditor(
     barrierDismissible: false,
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(narrow ? 8 : 24),
+      insetPadding: EdgeInsets.all(narrow ? 8 : AmaterasuSpacing.lg),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 640),
         child: TripStayEditor(

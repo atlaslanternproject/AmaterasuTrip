@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_extras_lines.dart';
 import 'trip_stay_labels.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class TripStayCardDetails extends StatelessWidget {
   const TripStayCardDetails({
@@ -26,7 +27,7 @@ class TripStayCardDetails extends StatelessWidget {
 
   static const _style = TextStyle(
     color: AmaterasuColors.textSecondary,
-    fontSize: 13,
+    fontSize: AmaterasuTextSize.bodySmall,
   );
 
   @override
@@ -87,7 +88,7 @@ class TripStayCardDetails extends StatelessWidget {
     (int, String, String Function(String))? money,
   }) => Padding(
     key: key,
-    padding: const EdgeInsets.only(top: 10),
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

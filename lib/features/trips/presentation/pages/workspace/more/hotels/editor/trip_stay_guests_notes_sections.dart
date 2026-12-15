@@ -7,6 +7,8 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay_validator.da
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayGuestsSection extends StatelessWidget {
   const TripStayGuestsSection({
@@ -33,8 +35,8 @@ class TripStayGuestsSection extends StatelessWidget {
       title: l10n.staysSectionGuests,
       icon: Icons.people_outline,
       children: [
-        Text(l10n.staysGuestsHint, style: const TextStyle(fontSize: 13)),
-        const SizedBox(height: 6),
+        Text(l10n.staysGuestsHint, style: const TextStyle(fontSize: AmaterasuTextSize.bodySmall)),
+        const SizedBox(height: AmaterasuSpacing.legacy6),
         Wrap(
           spacing: 8,
           runSpacing: 6,

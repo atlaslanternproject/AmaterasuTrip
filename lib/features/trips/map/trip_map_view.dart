@@ -15,6 +15,9 @@ import 'trip_map_legend.dart';
 import 'trip_map_missing.dart';
 import 'trip_map_panel.dart';
 import 'trip_map_point.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 int _minutes(String? t) => t == null || t.length < 5
     ? 24 * 60
@@ -112,9 +115,9 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
               Flexible(
                 child: Material(
                   color: AmaterasuColors.surfaceCard,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                     onTap: missing.isEmpty
                         ? null
                         : () => showTripMapMissing(
@@ -124,8 +127,8 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                           ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
+                        horizontal: AmaterasuSpacing.legacy10,
+                        vertical: AmaterasuSpacing.xs,
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -140,7 +143,7 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                               key: const Key('map-count'),
                               style: const TextStyle(
                                 color: AmaterasuColors.textPrimary,
-                                fontSize: 12,
+                                fontSize: AmaterasuTextSize.label,
                               ),
                             ),
                           ),
@@ -156,7 +159,7 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AmaterasuSpacing.legacy6),
               IconButton.filledTonal(
                 key: const Key('map-legend'),
                 tooltip: l10n.mapLegend,
@@ -188,7 +191,7 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                       Material(
                         key: const Key('map-same-place'),
                         color: AmaterasuColors.surfaceCard,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

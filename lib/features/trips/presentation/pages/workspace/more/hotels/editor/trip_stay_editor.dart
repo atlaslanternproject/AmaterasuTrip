@@ -27,6 +27,8 @@ import 'trip_stay_problem_text.dart';
 import 'trip_stay_services_section.dart';
 import 'trip_stay_status_section.dart';
 import 'trip_stay_type_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayEditor extends StatefulWidget {
   const TripStayEditor({
@@ -157,37 +159,37 @@ class _TripStayEditorState extends State<TripStayEditor> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
           child: Text(
             _draft.isNew ? l10n.staysEditorNewTitle : l10n.staysEditorEditTitle,
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 20,
+              fontSize: AmaterasuTextSize.title,
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
             child: Column(children: _sections(context)),
           ),
         ),
         for (final message in _messages)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, 0),
             child: Text(
               message,
               key: const Key('stay-editor-error'),
               style: const TextStyle(
                 color: AmaterasuColors.accentErrorSoft,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
           ),
         if (_saving) const AmaterasuLoader(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm2, AmaterasuSpacing.sm2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -195,7 +197,7 @@ class _TripStayEditorState extends State<TripStayEditor> {
                 label: l10n.staysCancel,
                 onPressed: _saving ? null : () => Navigator.pop(context, false),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AmaterasuSpacing.sm),
               AmaterasuButton.primary(
                 key: const Key('stay-save'),
                 label: l10n.staysSave,

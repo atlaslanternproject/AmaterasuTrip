@@ -9,6 +9,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<void> showTripReservationTicket(
   BuildContext context,
@@ -25,7 +27,7 @@ Future<void> showTripReservationTicket(
       child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AmaterasuSpacing.lg),
             child: Column(
               key: Key('reservation-ticket-view-${item.id}'),
               mainAxisSize: MainAxisSize.min,
@@ -35,7 +37,7 @@ Future<void> showTripReservationTicket(
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: AmaterasuColors.textCream,
-                    fontSize: 22,
+                    fontSize: AmaterasuTextSize.number,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -44,23 +46,23 @@ Future<void> showTripReservationTicket(
                     when,
                     style: const TextStyle(color: AmaterasuColors.accentGold),
                   ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AmaterasuSpacing.legacy20),
                 // White background so that any scanner reads the code.
                 Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(16),
+                  color: AmaterasuColors.white,
+                  padding: const EdgeInsets.all(AmaterasuSpacing.md),
                   child: QrImageView(data: code, size: 260),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 SelectableText(
                   code,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: AmaterasuColors.textPrimary,
-                    fontSize: 16,
+                    fontSize: AmaterasuTextSize.legacy16,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AmaterasuSpacing.lg),
                 AmaterasuButton.secondary(
                   key: const Key('reservation-ticket-close'),
                   label: l10n.placesContactClose,

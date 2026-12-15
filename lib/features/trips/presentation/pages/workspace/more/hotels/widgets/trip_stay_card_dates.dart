@@ -9,6 +9,9 @@ import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayCardDates extends StatelessWidget {
   const TripStayCardDates({super.key, required this.stay});
@@ -21,10 +24,10 @@ class TripStayCardDates extends StatelessWidget {
     String format(DateTime d) => AmaterasuDates.day(context, d);
     return Container(
       key: Key('stay-dates-${stay.id}'),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
@@ -38,12 +41,12 @@ class TripStayCardDates extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.legacy6),
               decoration: BoxDecoration(
                 color: AmaterasuColors.accentBudget.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -53,12 +56,12 @@ class TripStayCardDates extends StatelessWidget {
                     size: 14,
                     color: AmaterasuColors.accentGold,
                   ),
-                  const SizedBox(width: 5),
+                  const SizedBox(width: AmaterasuSpacing.legacy5),
                   Text(
                     l10n.staysNights(stay.nights),
                     style: const TextStyle(
                       color: AmaterasuColors.accentGold,
-                      fontSize: 12,
+                      fontSize: AmaterasuTextSize.label,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -104,7 +107,7 @@ class _End extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 13, color: AmaterasuColors.textMuted),
-          const SizedBox(width: 4),
+          const SizedBox(width: AmaterasuSpacing.xs),
           Flexible(
             child: Text(
               label,
@@ -112,19 +115,19 @@ class _End extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: AmaterasuColors.textMuted,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
               ),
             ),
           ),
         ],
       ),
-      const SizedBox(height: 3),
+      const SizedBox(height: AmaterasuSpacing.legacy3),
       Text(
         day,
         textAlign: end ? TextAlign.end : TextAlign.start,
         style: const TextStyle(
           color: AmaterasuColors.textPrimary,
-          fontSize: 15,
+          fontSize: AmaterasuTextSize.legacy15,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -133,7 +136,7 @@ class _End extends StatelessWidget {
           time!,
           style: const TextStyle(
             color: AmaterasuColors.accentGold,
-            fontSize: 13,
+            fontSize: AmaterasuTextSize.bodySmall,
             fontWeight: FontWeight.w600,
           ),
         ),

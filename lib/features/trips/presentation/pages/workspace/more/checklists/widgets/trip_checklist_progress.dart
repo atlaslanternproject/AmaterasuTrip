@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripChecklistProgress extends StatelessWidget {
   const TripChecklistProgress({
@@ -24,7 +27,7 @@ class TripChecklistProgress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.legacy6),
           child: LinearProgressIndicator(
             value: value,
             minHeight: 6,
@@ -32,12 +35,12 @@ class TripChecklistProgress extends StatelessWidget {
             backgroundColor: AmaterasuColors.borderWarm,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AmaterasuSpacing.xs),
         Text(
           l10n.checklistProgress(done, total, (value * 100).round()),
           style: const TextStyle(
             color: AmaterasuColors.textSecondary,
-            fontSize: 12,
+            fontSize: AmaterasuTextSize.label,
           ),
         ),
       ],

@@ -10,6 +10,7 @@ import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_co
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_checklist_entry_row.dart';
 import 'trip_checklist_progress.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripChecklistCategory extends StatefulWidget {
   const TripChecklistCategory({
@@ -87,7 +88,7 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
       initiallyOpen: false,
       children: [
         TripChecklistProgress(done: done, total: widget.all.length),
-        const SizedBox(height: 4),
+        const SizedBox(height: AmaterasuSpacing.xs),
         if (reorder == null)
           for (final e in widget.shown) _row(e)
         else

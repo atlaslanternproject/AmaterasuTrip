@@ -13,6 +13,8 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_expense_actions.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_personal_expense.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayExpenseFooter extends StatelessWidget {
   const TripStayExpenseFooter({
@@ -38,7 +40,7 @@ class TripStayExpenseFooter extends StatelessWidget {
         section: 'stays',
         id: stay.id,
         personal: (context, pid, data) => Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
           child: Wrap(
             key: Key('stay-expense-personal-${stay.id}'),
             spacing: 8,
@@ -73,7 +75,7 @@ class TripStayExpenseFooter extends StatelessWidget {
           ),
         ),
         none: Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
           child: Wrap(
             spacing: 8,
             children: [
@@ -107,12 +109,12 @@ class TripStayExpenseFooter extends StatelessWidget {
         final doc = matches.isEmpty ? null : matches.first;
         if (snapshot.hasData && doc == null) {
           return Padding(
-            padding: const EdgeInsets.only(top: 10),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
             child: Text(
               l10n.staysExpenseNotVisible,
               style: const TextStyle(
                 color: AmaterasuColors.textMuted,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
           );
@@ -121,7 +123,7 @@ class TripStayExpenseFooter extends StatelessWidget {
         final data = doc.data();
         final amount = tripStayExpenseAmount(data);
         return Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
           child: Wrap(
             spacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -160,7 +162,7 @@ class TripStayExpenseFooter extends StatelessWidget {
 /// The linked expense, its amount in the display currency with the rate of
 /// the expense, as in the budget (Extra E7).
 Widget _linkedLine(String title, Map<String, dynamic> expense, String amount) {
-  const style = TextStyle(color: AmaterasuColors.textPrimary, fontSize: 13);
+  const style = TextStyle(color: AmaterasuColors.textPrimary, fontSize: AmaterasuTextSize.bodySmall);
   final snapshot = expense['snapshot'];
   final total = snapshot is Map ? snapshot['total'] : null;
   final minor = total is Map ? total['minorUnits'] : null;

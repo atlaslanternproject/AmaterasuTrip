@@ -18,6 +18,8 @@ import '../models/trip_itinerary_ref.dart';
 import 'trip_itinerary_add_search.dart';
 import 'trip_itinerary_editor.dart';
 import 'trip_itinerary_new_element.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Singular name of a section in the "+" choice.
 String tripItinerarySectionName(AppLocalizations l10n, TripSearchSection s) =>
@@ -53,7 +55,7 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
   Widget choice(String key, IconData icon, String label, Object value) =>
       Builder(
         builder: (sheet) => Padding(
-          padding: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
           child: AmaterasuButton.secondary(
             key: Key('itinerary-add-$key'),
             icon: icon,
@@ -65,7 +67,7 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
   final picked = await showAmaterasuSheet<Object>(
     context,
     builder: (sheet) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -75,11 +77,11 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
               l10n.itineraryAdd,
               style: const TextStyle(
                 color: AmaterasuColors.textPrimary,
-                fontSize: 18,
+                fontSize: AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             choice(
               'free',
               Icons.edit_note_rounded,
@@ -93,7 +95,7 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
               TripItineraryKind.freeDay,
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 8),
+              padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm),
               child: Text(
                 l10n.itineraryAddExisting,
                 style: const TextStyle(color: AmaterasuColors.textSecondary),

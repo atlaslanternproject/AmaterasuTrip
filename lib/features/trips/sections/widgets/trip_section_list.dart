@@ -24,6 +24,9 @@ import 'trip_section_expense_widgets.dart';
 import 'trip_section_focus.dart';
 import 'trip_section_menu.dart';
 import 'trip_section_quick_actions.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'trip_section_list_item.dart';
 
@@ -125,7 +128,7 @@ class _TripSectionListState<T extends TripSectionItem>
           key: _focusKey,
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             border: Border.all(color: AmaterasuColors.primary, width: 2),
           ),
           child: child,
@@ -164,7 +167,7 @@ class _TripSectionListState<T extends TripSectionItem>
       child: ListView.separated(
         key: Key('$keyPrefix-list'),
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
         itemCount: items.length + 1,
         separatorBuilder: (_, index) => SizedBox(
           height: index == 0 ? 0 : (view == TripSectionView.details ? 8 : 12),
@@ -193,13 +196,13 @@ class _TripSectionListState<T extends TripSectionItem>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 8),
+                padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm),
                 child: Text(
                   group,
                   key: Key('$keyPrefix-group-$group'),
                   style: const TextStyle(
                     color: AmaterasuColors.accentGold,
-                    fontSize: 16,
+                    fontSize: AmaterasuTextSize.legacy16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

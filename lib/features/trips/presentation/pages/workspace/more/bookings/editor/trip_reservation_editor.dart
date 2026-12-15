@@ -23,6 +23,7 @@ import '../widgets/trip_reservation_entry.dart';
 import 'trip_reservation_draft.dart';
 import 'trip_reservation_tickets_block.dart';
 import 'trip_reservation_when_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripReservationEditor extends StatefulWidget {
   const TripReservationEditor({
@@ -115,7 +116,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
               selected: d.category,
               onChanged: (c) => setState(() => d.category = c ?? d.category),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TripSectionChoices<TripBookingStatus>(
               keyPrefix: 'reservation-status',
               values: TripBookingStatus.values,
@@ -139,14 +140,14 @@ class _TripReservationEditorState extends State<TripReservationEditor>
             _text('code', d.bookingCode, l10n.sectionsBookingCode, 100),
             _text('url', d.bookingUrl, l10n.reservationLink, 2048),
             Text(l10n.reservationParticipants),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             TripSectionMembers(
               keyPrefix: 'reservation-participant',
               memberNames: widget.memberNames,
               selected: d.participants,
               onChanged: _changed,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             _text('policy', d.policy, l10n.reservationPolicy, 2000, lines: 2),
           ],
         ),

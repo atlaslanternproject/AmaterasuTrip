@@ -11,6 +11,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Walking route on Google Maps between two places (no route API).
 Uri tripItineraryWalkUri(TripItineraryPlace a, TripItineraryPlace b) =>
@@ -38,7 +40,7 @@ class TripItineraryLeg extends StatelessWidget {
     final km = TripItineraryLogic.distanceKm(from.place, to.place)!;
     return Padding(
       key: Key('itinerary-leg-${from.id}'),
-      padding: const EdgeInsets.fromLTRB(20, 0, 0, 8),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, 0, 0, AmaterasuSpacing.sm),
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 6,
@@ -55,7 +57,7 @@ class TripItineraryLeg extends StatelessWidget {
             ),
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
           AmaterasuButton.tertiary(

@@ -11,6 +11,8 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 abstract final class TripNoteLabels {
   static String section(String code, AppLocalizations l10n) => switch (code) {
@@ -99,7 +101,7 @@ class TripNoteChecklist extends StatelessWidget {
   Widget build(BuildContext context) {
     if (note.checklist.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
       // Transparent Material so the tiles paint their ink inside the card.
       child: Material(
         type: MaterialType.transparency,
@@ -120,7 +122,7 @@ class TripNoteChecklist extends StatelessWidget {
                     color: item.done
                         ? AmaterasuColors.textMuted
                         : AmaterasuColors.textPrimary,
-                    fontSize: 14,
+                    fontSize: AmaterasuTextSize.body,
                     decoration: item.done ? TextDecoration.lineThrough : null,
                   ),
                 ),

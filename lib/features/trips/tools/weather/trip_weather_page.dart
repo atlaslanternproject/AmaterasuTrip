@@ -12,6 +12,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_weather_body.dart';
 import 'trip_weather_provider.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripWeatherPage extends ConsumerWidget {
   const TripWeatherPage({super.key, required this.tripId});
@@ -66,7 +67,7 @@ class _TripWeatherError extends StatelessWidget {
     final noPlace = error == TripWeatherError.noDestination;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -75,7 +76,7 @@ class _TripWeatherError extends StatelessWidget {
               color: AmaterasuColors.textMuted,
               size: 40,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             Text(
               noPlace ? l10n.weatherNoDestination : l10n.weatherUnavailable,
               key: const Key('weather-error'),
@@ -83,7 +84,7 @@ class _TripWeatherError extends StatelessWidget {
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
             if (!noPlace) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               AmaterasuButton.secondary(
                 key: const Key('weather-retry'),
                 onPressed: onRetry,

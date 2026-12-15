@@ -15,6 +15,7 @@ import 'trip_search_parts.dart';
 import 'trip_search_recent.dart';
 import 'trip_search_results.dart';
 import 'trip_search_sources.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSearchPage extends ConsumerStatefulWidget {
   const TripSearchPage({super.key, required this.tripId});
@@ -94,7 +95,7 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 820),
                 child: TextField(

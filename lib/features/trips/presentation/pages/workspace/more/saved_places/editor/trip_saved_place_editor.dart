@@ -26,6 +26,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_saved_place_entry.dart';
 import 'trip_saved_place_draft.dart';
 import 'trip_saved_place_visit_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSavedPlaceEditor extends StatefulWidget {
   const TripSavedPlaceEditor({
@@ -162,7 +163,7 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
               selected: d.category,
               onChanged: (c) => setState(() => d.category = c ?? d.category),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               key: const Key('saved-place-notes'),
               controller: d.notes,

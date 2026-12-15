@@ -19,7 +19,7 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
         selected: _draft.type,
         onChanged: (t) => setState(() => _draft.type = t ?? _draft.type),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: AmaterasuSpacing.sm2),
       TripSectionChoices<TripBookingStatus>(
         keyPrefix: 'transport-status',
         values: TripBookingStatus.values,
@@ -42,7 +42,7 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
         places: widget.places,
         onChanged: _changed,
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: AmaterasuSpacing.sm),
       TripSectionPlaceField(
         keyPrefix: 'transport-to',
         label: l10n.transportTo,
@@ -61,7 +61,7 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
     String? oldOffset,
     ValueChanged<AmaterasuZoneValue?> onChanged,
   ) => Padding(
-    padding: const EdgeInsets.only(top: 4),
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.xs),
     child: AmaterasuZoneField(
       keyPrefix: key,
       label: AppLocalizations.of(context)!.zoneLabel,
@@ -95,7 +95,7 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
         _draft.departureOffset,
         (v) => _draft.departureZone = v,
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: AmaterasuSpacing.sm2),
       TripSectionDayButton(
         fieldKey: 'transport-arrival-day',
         label: l10n.transportArrivalDay,
@@ -135,7 +135,7 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
       _field('transport-carrier', _draft.carrier, l10n.transportCarrier, 120),
       _field('transport-number', _draft.number, l10n.transportNumber, 120),
       Text(l10n.transportPassengers),
-      const SizedBox(height: 6),
+      const SizedBox(height: AmaterasuSpacing.legacy6),
       TripSectionMembers(
         keyPrefix: 'transport-passenger',
         memberNames: widget.memberNames,

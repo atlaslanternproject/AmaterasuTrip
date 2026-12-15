@@ -12,6 +12,9 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_bucket_transform.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripBucketGroup extends ConsumerWidget {
   const TripBucketGroup({
@@ -39,11 +42,11 @@ class TripBucketGroup extends ConsumerWidget {
     final restaurants = target == TripBucketTarget.restaurants;
     return Container(
       key: Key('bucket-group-${target.name}'),
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceWarm,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Column(
@@ -56,7 +59,7 @@ class TripBucketGroup extends ConsumerWidget {
                 size: 18,
                 color: AmaterasuColors.accentBudget,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AmaterasuSpacing.sm),
               Text(
                 l10n.bucketGroupTitle,
                 style: const TextStyle(
@@ -70,12 +73,12 @@ class TripBucketGroup extends ConsumerWidget {
             l10n.bucketGroupHint,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
           for (final i in shown)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
               child: Row(
                 children: [
                   Expanded(

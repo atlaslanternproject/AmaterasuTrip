@@ -14,6 +14,9 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_label
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import 'trip_itinerary_thumb.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 export 'trip_itinerary_thumb.dart';
 
@@ -86,11 +89,11 @@ class TripItineraryTile extends StatelessWidget {
     final title = tripItineraryTitle(l10n, i);
     return Container(
       key: Key('itinerary-item-${i.id}'),
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(10, 10, 2, 10),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy2, AmaterasuSpacing.legacy10),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceWarm,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
@@ -106,16 +109,16 @@ class TripItineraryTile extends StatelessWidget {
                   top: -6,
                   child: Container(
                     key: Key('itinerary-number-${i.id}'),
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy6),
                     decoration: BoxDecoration(
                       color: AmaterasuColors.accentBudget,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy10),
                     ),
                     child: Text(
                       '$number',
                       style: const TextStyle(
                         color: AmaterasuColors.textPrimary,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -123,7 +126,7 @@ class TripItineraryTile extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AmaterasuSpacing.sm2),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,12 +151,12 @@ class TripItineraryTile extends StatelessWidget {
                   meta,
                   style: const TextStyle(
                     color: AmaterasuColors.textMuted,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
                 if (i.status != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.only(top: AmaterasuSpacing.xs),
                     child: TripSectionChip(
                       label: TripSectionLabels.status(i.status!, l10n),
                       color: TripSectionLabels.statusColor(i.status!),

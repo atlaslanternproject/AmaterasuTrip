@@ -9,6 +9,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_convert_math.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripConvertTipBlock extends StatefulWidget {
   const TripConvertTipBlock({super.key, required this.currency});
@@ -53,7 +54,7 @@ class _TripConvertTipBlockState extends State<TripConvertTipBlock> {
             suffixText: widget.currency,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TripSectionChoices<int>(
           keyPrefix: 'convert-tip-percent',
           values: const [0, 5, 10, 15, 20],
@@ -62,7 +63,7 @@ class _TripConvertTipBlockState extends State<TripConvertTipBlock> {
           selected: _percent,
           onChanged: (p) => setState(() => _percent = p ?? _percent),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: const Key('convert-tip-people'),
           controller: _people,
@@ -70,7 +71,7 @@ class _TripConvertTipBlockState extends State<TripConvertTipBlock> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.convertTipPeople),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         if (r != null)
           Text(
             l10n.convertTipResult(money(r.tip), money(r.total), money(r.each)),

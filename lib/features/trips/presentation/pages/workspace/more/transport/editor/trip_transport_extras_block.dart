@@ -10,6 +10,7 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_extras.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Editable copy of [TripTransportExtras].
 class TripTransportExtrasDraft {
@@ -134,7 +135,7 @@ class TripTransportExtrasBlock extends StatelessWidget
                   l10n.transportSeatLetter,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AmaterasuSpacing.sm2),
               Expanded(
                 child: _field(
                   'seat-number-$uid',
@@ -144,7 +145,7 @@ class TripTransportExtrasBlock extends StatelessWidget
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AmaterasuSpacing.sm),
         ],
         _field(
           'checkin-hours',

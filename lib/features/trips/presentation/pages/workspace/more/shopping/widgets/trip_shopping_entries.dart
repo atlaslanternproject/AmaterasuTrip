@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_label
 import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 TripSectionEntry tripShoppingEntry(
   BuildContext context,
@@ -145,7 +146,7 @@ class TripSectionDoneBox extends StatelessWidget {
         label,
         style: const TextStyle(
           color: AmaterasuColors.textPrimary,
-          fontSize: 14,
+          fontSize: AmaterasuTextSize.body,
         ),
       ),
     ),

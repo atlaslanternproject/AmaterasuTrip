@@ -23,6 +23,8 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'widgets/trip_checklist_category.dart';
 import 'widgets/trip_checklist_entry_sheet.dart';
 import 'widgets/trip_checklist_progress.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'trip_checklist_detail_actions.dart';
 
@@ -72,7 +74,7 @@ class _TripChecklistDetailPageState
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 8, 8),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm),
               child: Row(
                 children: [
                   IconButton(
@@ -91,7 +93,7 @@ class _TripChecklistDetailPageState
                       list?.title ?? l10n.checklistTitle,
                       style: const TextStyle(
                         color: AmaterasuColors.textPrimary,
-                        fontSize: 22,
+                        fontSize: AmaterasuTextSize.number,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -128,13 +130,13 @@ class _TripChecklistDetailPageState
         constraints: const BoxConstraints(maxWidth: 820),
         child: ListView(
           key: const Key('checklist-detail'),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.xl),
           children: [
             TripChecklistProgress(
               done: list.doneCount,
               total: list.entries.length,
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: AmaterasuSpacing.legacy10),
             AmaterasuFilterBar(
               keyPrefix: 'checklist-entries',
               activeCount:
@@ -144,7 +146,7 @@ class _TripChecklistDetailPageState
                 _state = 'all';
                 _person = 'all';
               }),
-              padding: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
             ),
             for (final category in categories)
               TripChecklistCategory(

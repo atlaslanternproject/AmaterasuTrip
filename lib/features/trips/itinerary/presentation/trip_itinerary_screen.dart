@@ -30,6 +30,7 @@ import 'trip_itinerary_editor.dart';
 import 'trip_itinerary_filters.dart';
 import 'trip_itinerary_new_element.dart';
 import 'trip_itinerary_view.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripItineraryScreen extends ConsumerStatefulWidget {
   const TripItineraryScreen({super.key, required this.tripId});
@@ -247,7 +248,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
               child: TripSectionSegments<TripItineraryView>(
                 keyPrefix: 'itinerary',
                 values: TripItineraryView.values,

@@ -8,6 +8,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_votes.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripRestaurantVotesBar extends StatelessWidget {
   const TripRestaurantVotesBar({
@@ -27,7 +29,7 @@ class TripRestaurantVotesBar extends StatelessWidget {
     final mine = item.votes[uid];
     final counts = TripRestaurantVotes.counts(item.votes);
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -35,10 +37,10 @@ class TripRestaurantVotesBar extends StatelessWidget {
             l10n.restaurantVotesTitle(item.votes.length),
             style: const TextStyle(
               color: AmaterasuColors.textSecondary,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AmaterasuSpacing.legacy6),
           Wrap(
             spacing: 6,
             runSpacing: 6,

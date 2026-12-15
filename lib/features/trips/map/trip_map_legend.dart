@@ -10,6 +10,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_thumb.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_point.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<void> showTripMapLegend(
   BuildContext context,
@@ -22,7 +24,7 @@ Future<void> showTripMapLegend(
   return showAmaterasuSheet<void>(
     context,
     builder: (_) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
       child: SingleChildScrollView(
         child: Column(
           key: const Key('map-legend-sheet'),
@@ -33,7 +35,7 @@ Future<void> showTripMapLegend(
               l10n.mapLegend,
               style: const TextStyle(
                 color: AmaterasuColors.textPrimary,
-                fontSize: 18,
+                fontSize: AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -41,10 +43,10 @@ Future<void> showTripMapLegend(
               l10n.mapLegendHint,
               style: const TextStyle(
                 color: AmaterasuColors.textSecondary,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             if (withRoutes)
               ListTile(
                 key: const Key('map-legend-routes'),

@@ -12,6 +12,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import '../models/trip_section_fields.dart';
 import '../models/trip_section_place.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Editable place: name text plus the Google data of the chosen result.
 class TripSectionPlaceDraft {
@@ -103,11 +105,11 @@ class TripSectionPlaceField extends StatelessWidget {
                 size: 16,
                 color: AmaterasuColors.success,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AmaterasuSpacing.legacy6),
               Expanded(
                 child: Text(
                   draft.address ?? l10n.placesLinked,
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: AmaterasuTextSize.bodySmall),
                 ),
               ),
               AmaterasuButton.tertiary(

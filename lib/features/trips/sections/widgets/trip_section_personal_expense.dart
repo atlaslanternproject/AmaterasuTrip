@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 typedef TripExpenseDoc = QueryDocumentSnapshot<Map<String, dynamic>>;
 
@@ -108,7 +109,7 @@ Future<(String, bool)?> pickTripSectionExpense(
           ),
           label: Text(
             personal ? l10n.budgetKindPersonal : l10n.budgetKindGroup,
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: AmaterasuTextSize.label),
           ),
         ),
         onTap: () => Navigator.pop(dialog, (doc.id, personal)),

@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
 import 'package:amaterasutrip/features/trips/notes/providers/trip_note_link_targets.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_note_entry.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripNoteLinkField extends StatelessWidget {
   const TripNoteLinkField({
@@ -53,7 +54,7 @@ class TripNoteLinkField extends StatelessWidget {
                       size: 18,
                       color: AmaterasuColors.accentGold,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AmaterasuSpacing.sm),
                     Expanded(child: Text(current.name)),
                   ],
                 ),

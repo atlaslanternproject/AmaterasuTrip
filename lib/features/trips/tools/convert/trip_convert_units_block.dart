@@ -9,6 +9,8 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_convert_math.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 typedef _Unit = (String code, String from, String to, double Function(double));
 
@@ -59,7 +61,7 @@ class _TripConvertUnitsBlockState extends State<TripConvertUnitsBlock> {
           selected: _unit,
           onChanged: (u) => setState(() => _unit = u ?? _unit),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: const Key('convert-unit-value'),
           controller: _value,
@@ -70,13 +72,13 @@ class _TripConvertUnitsBlockState extends State<TripConvertUnitsBlock> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.convertValue),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         Text(
           result,
           key: const Key('convert-unit-result'),
           style: const TextStyle(
             color: AmaterasuColors.accentGold,
-            fontSize: 18,
+            fontSize: AmaterasuTextSize.legacy18,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -96,7 +98,7 @@ class TripConvertSizesBlock extends StatelessWidget {
       children: [
         for (final c in cells)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
             child: Text(
               c,
               style: TextStyle(
@@ -127,12 +129,12 @@ class TripConvertSizesBlock extends StatelessWidget {
               row([n(s.eu), n(s.uk), n(s.usMen), n(s.usWomen)]),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AmaterasuSpacing.legacy6),
         Text(
           l10n.convertSizesNote,
           style: const TextStyle(
             color: AmaterasuColors.textMuted,
-            fontSize: 12,
+            fontSize: AmaterasuTextSize.label,
           ),
         ),
       ],

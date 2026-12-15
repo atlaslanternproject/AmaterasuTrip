@@ -11,6 +11,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_hours_sheet.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Only informative: the booking is never blocked.
 List<Widget> tripSectionClosedWarning(
@@ -35,17 +37,17 @@ List<Widget> tripSectionClosedWarning(
   return [
     Container(
       key: Key('${target.keyPrefix}-closed-${target.id}'),
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.error.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: AmaterasuColors.error.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [
           const Icon(Icons.warning_amber_rounded, color: AmaterasuColors.error),
-          const SizedBox(width: 8),
+          const SizedBox(width: AmaterasuSpacing.sm),
           Expanded(child: Text(text)),
         ],
       ),

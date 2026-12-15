@@ -8,6 +8,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stays_gaps.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripStaysGapsBanner extends StatelessWidget {
   const TripStaysGapsBanner({super.key, required this.nights});
@@ -30,10 +32,10 @@ class TripStaysGapsBanner extends StatelessWidget {
     return Container(
       key: const Key('stays-gaps'),
       margin: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
@@ -44,7 +46,7 @@ class TripStaysGapsBanner extends StatelessWidget {
             color: AmaterasuColors.accentGold,
             size: 20,
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,15 +55,15 @@ class TripStaysGapsBanner extends StatelessWidget {
                   l10n.staysGapsWarning(nights.length, periods),
                   style: const TextStyle(
                     color: AmaterasuColors.textPrimary,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AmaterasuSpacing.legacy2),
                 Text(
                   l10n.staysGapsHint,
                   style: const TextStyle(
                     color: AmaterasuColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
               ],

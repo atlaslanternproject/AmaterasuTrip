@@ -11,6 +11,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_picker
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Editable copy of one [TripTransportStop].
 class TripTransportStopDraft {
@@ -126,7 +127,7 @@ class TripTransportStopsBlock extends StatelessWidget {
             value: s.departureTime,
             onChanged: (t) => _set(() => s.departureTime = t),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
         ],
         if (stops.length < TripTransportStop.max)
           AmaterasuButton.tertiary(

@@ -24,6 +24,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_checklist_editor.dart';
 import 'widgets/trip_checklist_import.dart';
 import 'widgets/trip_checklist_progress.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripChecklistsPage extends ConsumerStatefulWidget {
   const TripChecklistsPage({super.key, required this.tripId});
@@ -143,7 +144,7 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
                 header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
                 entryOf: (l) => _entry(l, l10n),
                 extraOf: (l) => Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
                   child: TripChecklistProgress(
                     done: l.doneCount,
                     total: l.entries.length,

@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_export_data.dart';
 import 'trip_pdf_summary.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripExportPdfBlock extends ConsumerStatefulWidget {
   const TripExportPdfBlock({
@@ -81,7 +82,7 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
           l10n.exportPdfBody,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AmaterasuSpacing.md),
         AmaterasuButton.large(
           key: const Key('export-pdf-open'),
           label: l10n.exportPdfButton,

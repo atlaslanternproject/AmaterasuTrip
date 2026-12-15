@@ -11,6 +11,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripItineraryOutside extends StatelessWidget {
   const TripItineraryOutside({
@@ -31,23 +33,23 @@ class TripItineraryOutside extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 8, bottom: 4),
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.xs),
           child: Text(
             l10n.itineraryOutsideDates,
             style: const TextStyle(
               color: AmaterasuColors.accentGold,
-              fontSize: 17,
+              fontSize: AmaterasuTextSize.section,
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
           child: Text(
             l10n.itineraryOutsideDatesHint,
             style: const TextStyle(
               color: AmaterasuColors.textSecondary,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
             ),
           ),
         ),
@@ -56,7 +58,7 @@ class TripItineraryOutside extends StatelessWidget {
             AmaterasuDates.day(context, i.day),
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
           TripItineraryTile(

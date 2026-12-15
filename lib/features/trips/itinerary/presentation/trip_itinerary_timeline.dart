@@ -12,6 +12,8 @@ import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_outside.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 String tripItineraryDayTitle(
   BuildContext context,
@@ -44,7 +46,7 @@ class TripItineraryEmptyDays extends StatelessWidget {
     if (empty.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
       child: Text(
         l10n.itineraryEmptyDays(
           empty.map((d) => AmaterasuDates.day(context, d)).join(', '),
@@ -79,7 +81,7 @@ class TripItineraryTimeline extends StatelessWidget {
     final outside = TripItineraryLogic.outside(shown, days);
     return ListView(
       key: const Key('itinerary-timeline'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
       children: [
         TripItineraryEmptyDays(all: all, days: days),
         if (withItems.isEmpty && outside.isEmpty)
@@ -89,13 +91,13 @@ class TripItineraryTimeline extends StatelessWidget {
           ),
         for (final d in withItems) ...[
           Padding(
-            padding: const EdgeInsets.only(top: 8, bottom: 8),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm),
             child: Text(
               tripItineraryDayTitle(context, days, d),
               key: Key('itinerary-day-${days.indexOf(d) + 1}'),
               style: const TextStyle(
                 color: AmaterasuColors.accentGold,
-                fontSize: 17,
+                fontSize: AmaterasuTextSize.section,
                 fontWeight: FontWeight.w700,
               ),
             ),

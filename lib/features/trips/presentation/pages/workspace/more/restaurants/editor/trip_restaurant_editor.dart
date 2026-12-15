@@ -28,6 +28,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_restaurant_entry.dart';
 import 'trip_restaurant_draft.dart';
 import 'trip_restaurant_food_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'trip_restaurant_editor_parts.dart';
 

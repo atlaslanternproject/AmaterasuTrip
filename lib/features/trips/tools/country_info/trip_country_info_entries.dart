@@ -10,6 +10,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_country_info_data.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Viaggiare Sicuri country page: the site opens "Codice-3" (ISO alpha-3).
 String tripCountryViaggiareSicuri(String iso3) =>
@@ -133,7 +135,7 @@ class TripCountryInfoEntries extends StatelessWidget {
               l10n.countryInfoOfficialBody,
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -178,12 +180,12 @@ class _Entry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, color: AmaterasuColors.accentGold, size: 20),
-        const SizedBox(width: 10),
+        const SizedBox(width: AmaterasuSpacing.legacy10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,14 +194,14 @@ class _Entry extends StatelessWidget {
                 title,
                 style: const TextStyle(
                   color: AmaterasuColors.textSecondary,
-                  fontSize: 13,
+                  fontSize: AmaterasuTextSize.bodySmall,
                 ),
               ),
               Text(
                 value,
                 style: const TextStyle(
                   color: AmaterasuColors.textPrimary,
-                  fontSize: 15,
+                  fontSize: AmaterasuTextSize.legacy15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -207,7 +209,7 @@ class _Entry extends StatelessWidget {
                 source,
                 style: const TextStyle(
                   color: AmaterasuColors.textMuted,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                 ),
               ),
             ],

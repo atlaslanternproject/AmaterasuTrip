@@ -10,6 +10,8 @@ import 'package:flutter/services.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripChecklistEntryRow extends StatefulWidget {
   const TripChecklistEntryRow({
@@ -81,7 +83,7 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
             key: Key('checklist-entry-$id'),
             onTap: widget.onOpen,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -91,7 +93,7 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
                       color: entry.done
                           ? AmaterasuColors.textMuted
                           : AmaterasuColors.textPrimary,
-                      fontSize: 14,
+                      fontSize: AmaterasuTextSize.body,
                       decoration: entry.done
                           ? TextDecoration.lineThrough
                           : null,
@@ -102,7 +104,7 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
                       name,
                       style: const TextStyle(
                         color: AmaterasuColors.accentGold,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                       ),
                     ),
                   if (entry.usefulLinks.isNotEmpty)

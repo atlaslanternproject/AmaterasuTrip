@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSectionHeader extends StatelessWidget {
   const TripSectionHeader({
@@ -33,7 +35,7 @@ class TripSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
     child: Row(
       children: [
         IconButton(
@@ -44,7 +46,7 @@ class TripSectionHeader extends StatelessWidget {
             color: AmaterasuColors.textPrimary,
           ),
         ),
-        const SizedBox(width: 4),
+        const SizedBox(width: AmaterasuSpacing.xs),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +56,7 @@ class TripSectionHeader extends StatelessWidget {
                 title,
                 style: const TextStyle(
                   color: AmaterasuColors.textPrimary,
-                  fontSize: 24,
+                  fontSize: AmaterasuTextSize.display,
                   fontWeight: FontWeight.w700,
                 ),
               ),

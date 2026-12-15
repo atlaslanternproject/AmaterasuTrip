@@ -20,6 +20,10 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_menu.
 import 'trip_stay_labels.dart';
 import 'trip_stay_status_chip.dart';
 import 'trip_stay_type_chip.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 class TripStayCard extends StatelessWidget {
   const TripStayCard({
@@ -55,14 +59,14 @@ class TripStayCard extends StatelessWidget {
 
     return Container(
       key: Key('stay-card-${stay.id}'),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x26000000),
+            color: AmaterasuLegacyVeils.c26000000,
             blurRadius: 14,
             offset: Offset(0, 6),
           ),
@@ -75,7 +79,7 @@ class TripStayCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                 child: Opacity(
                   opacity: cancelled ? 0.5 : 1,
                   child: AmaterasuPlacePhotoCarousel(
@@ -86,7 +90,7 @@ class TripStayCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AmaterasuSpacing.legacy14),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -109,7 +113,7 @@ class TripStayCard extends StatelessWidget {
                           ),
                         ),
                         if (place.isNotEmpty) ...[
-                          const SizedBox(height: 5),
+                          const SizedBox(height: AmaterasuSpacing.legacy5),
                           _Place(place),
                         ],
                       ],
@@ -141,7 +145,7 @@ class TripStayCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: AmaterasuSpacing.legacy10),
               Wrap(
                 spacing: 7,
                 runSpacing: 7,
@@ -152,7 +156,7 @@ class TripStayCard extends StatelessWidget {
                     TripStayCancellationChip(stay: stay, today: today),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               TripStayCardDates(stay: stay),
               TripStayCardDetails(stay: stay, guestNames: guestNames),
               TripStayCardLinks(stay: stay, launch: launch),
@@ -178,13 +182,13 @@ class _Place extends StatelessWidget {
         size: 16,
         color: AmaterasuColors.textSecondary,
       ),
-      const SizedBox(width: 4),
+      const SizedBox(width: AmaterasuSpacing.xs),
       Expanded(
         child: Text(
           text,
           style: const TextStyle(
             color: AmaterasuColors.textSecondary,
-            fontSize: 13,
+            fontSize: AmaterasuTextSize.bodySmall,
           ),
         ),
       ),

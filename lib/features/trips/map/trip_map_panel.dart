@@ -15,6 +15,9 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'trip_map_info.dart';
 import 'trip_map_point.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripMapPanel extends StatelessWidget {
   const TripMapPanel({
@@ -42,11 +45,11 @@ class TripMapPanel extends StatelessWidget {
     ];
     return Container(
       key: const Key('map-panel'),
-      margin: const EdgeInsets.all(12),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.all(AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceCard,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         border: Border.all(color: AmaterasuColors.borderAccent),
       ),
       child: Column(
@@ -55,9 +58,9 @@ class TripMapPanel extends StatelessWidget {
         children: [
           if (p.placeId != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 child: AmaterasuPlacePhotoCarousel(
                   placeId: p.placeId,
                   placeholderIcon: p.icon,
@@ -70,7 +73,7 @@ class TripMapPanel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TripItineraryThumb(icon: p.icon),
-              const SizedBox(width: 12),
+              const SizedBox(width: AmaterasuSpacing.sm2),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,7 +89,7 @@ class TripMapPanel extends StatelessWidget {
                       details.join(' · '),
                       style: const TextStyle(
                         color: AmaterasuColors.textMuted,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                       ),
                     ),
                   ],

@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripItineraryNotice extends StatelessWidget {
   const TripItineraryNotice({super.key, required this.text});
@@ -12,7 +13,7 @@ class TripItineraryNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -21,7 +22,7 @@ class TripItineraryNotice extends StatelessWidget {
           size: 18,
           color: AmaterasuColors.accentGold,
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: AmaterasuSpacing.sm),
         Expanded(
           child: Text(
             text,

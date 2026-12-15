@@ -26,6 +26,7 @@ import '../widgets/trip_transport_labels.dart';
 import 'trip_transport_draft.dart';
 import 'trip_transport_extras_block.dart';
 import 'trip_transport_stops_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'trip_transport_editor_blocks.dart';
 

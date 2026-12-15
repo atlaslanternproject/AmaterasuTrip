@@ -10,6 +10,8 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Opens [editor] in a dialog; true when it was saved (it pops with true).
 Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
@@ -19,7 +21,7 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
     barrierDismissible: false,
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(narrow ? 8 : 24),
+      insetPadding: EdgeInsets.all(narrow ? 8 : AmaterasuSpacing.lg),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 640),
         child: editor,
@@ -81,37 +83,37 @@ class TripSectionEditorFrame extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
           child: Text(
             title,
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 20,
+              fontSize: AmaterasuTextSize.title,
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
             child: Column(children: _blocks(context)),
           ),
         ),
         for (final message in messages)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, 0),
             child: Text(
               message,
               key: Key('$keyPrefix-editor-error'),
               style: const TextStyle(
                 color: AmaterasuColors.accentErrorSoft,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
           ),
         if (saving) const AmaterasuLoader(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm2, AmaterasuSpacing.sm2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -119,7 +121,7 @@ class TripSectionEditorFrame extends StatelessWidget {
                 label: l10n.sectionsCancel,
                 onPressed: saving ? null : () => Navigator.pop(context, false),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AmaterasuSpacing.sm),
               AmaterasuButton.primary(
                 key: Key('$keyPrefix-save'),
                 label: l10n.sectionsSave,

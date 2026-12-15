@@ -12,6 +12,9 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_cancellation.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_labels.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayDetailsRow extends StatelessWidget {
   const TripStayDetailsRow({
@@ -32,10 +35,10 @@ class TripStayDetailsRow extends StatelessWidget {
     final now = today ?? DateTime.now();
     return Container(
       key: Key('stay-row-${stay.id}'),
-      padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.legacy6, AmaterasuSpacing.xs, AmaterasuSpacing.legacy6),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
@@ -45,7 +48,7 @@ class TripStayDetailsRow extends StatelessWidget {
             size: 20,
             color: AmaterasuColors.accentBudget,
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,12 +61,12 @@ class TripStayDetailsRow extends StatelessWidget {
                     color: cancelled
                         ? AmaterasuColors.textMuted
                         : AmaterasuColors.textPrimary,
-                    fontSize: 14,
+                    fontSize: AmaterasuTextSize.body,
                     fontWeight: FontWeight.w700,
                     decoration: cancelled ? TextDecoration.lineThrough : null,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AmaterasuSpacing.legacy2),
                 Text.rich(
                   TextSpan(
                     children: [
@@ -83,7 +86,7 @@ class TripStayDetailsRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AmaterasuColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
               ],

@@ -38,7 +38,7 @@ class TripStayCardLinks extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
       child: Wrap(
         spacing: AmaterasuSpacing.sm,
         runSpacing: 6,

@@ -10,6 +10,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_thumb.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<void> showTripMapMissing(
   BuildContext context, {
@@ -25,7 +27,7 @@ Future<void> showTripMapMissing(
   return showAmaterasuSheet<void>(
     context,
     builder: (sheet) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
       child: SingleChildScrollView(
         child: Column(
           key: const Key('map-missing'),
@@ -36,19 +38,19 @@ Future<void> showTripMapMissing(
               l10n.mapMissingTitle,
               style: const TextStyle(
                 color: AmaterasuColors.textPrimary,
-                fontSize: 18,
+                fontSize: AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AmaterasuSpacing.xs),
             Text(
               l10n.mapMissingHint,
               style: const TextStyle(
                 color: AmaterasuColors.textSecondary,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             for (final r in sorted)
               ListTile(
                 key: Key('map-missing-${r.section.name}-${r.refId}'),

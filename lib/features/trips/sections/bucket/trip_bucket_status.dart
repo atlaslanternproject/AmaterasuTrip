@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dar
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_bucket_transform.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripBucketStatus extends ConsumerWidget {
   const TripBucketStatus({super.key, required this.item});
@@ -88,7 +89,7 @@ class TripBucketStatus extends ConsumerWidget {
           ),
       ],
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy6),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -97,7 +98,7 @@ class TripBucketStatus extends ConsumerWidget {
               size: 16,
               color: AmaterasuColors.accentGold,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: AmaterasuSpacing.legacy6),
             Text(
               l10n.bucketTransform,
               style: const TextStyle(color: AmaterasuColors.accentGold),

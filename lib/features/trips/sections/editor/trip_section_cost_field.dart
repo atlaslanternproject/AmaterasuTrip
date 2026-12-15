@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_currency_choice.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Text and currency of an expected cost while editing.
 class TripSectionCostDraft {
@@ -79,7 +80,7 @@ class TripSectionCostField extends StatelessWidget {
             onChanged();
           },
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         TextField(
           key: Key('$keyPrefix-cost'),
           controller: draft.text,

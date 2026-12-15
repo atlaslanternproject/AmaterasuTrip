@@ -22,6 +22,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripMemoryEditor extends StatefulWidget {
   const TripMemoryEditor({
@@ -174,7 +175,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
                 value: _date,
                 onChanged: (d) => setState(() => _date = d),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AmaterasuSpacing.sm),
               Text(l10n.memoryRating),
               TripSectionChoices<int>(
                 keyPrefix: 'memory-rating',

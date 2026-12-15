@@ -13,6 +13,8 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_display_
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripConvertCurrencyBlock extends StatefulWidget {
   const TripConvertCurrencyBlock({
@@ -96,7 +98,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.convertAmount),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -127,7 +129,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         FutureBuilder(
           future: _quote,
           builder: (context, snap) {
@@ -143,7 +145,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
                   key: const Key('convert-result'),
                   style: const TextStyle(
                     color: AmaterasuColors.accentGold,
-                    fontSize: 22,
+                    fontSize: AmaterasuTextSize.number,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -152,7 +154,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
                     l10n.convertRateSource(quote.source, quote.observedIso),
                     style: const TextStyle(
                       color: AmaterasuColors.textMuted,
-                      fontSize: 12,
+                      fontSize: AmaterasuTextSize.label,
                     ),
                   ),
               ],

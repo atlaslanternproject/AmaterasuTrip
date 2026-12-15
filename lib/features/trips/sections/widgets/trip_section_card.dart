@@ -11,6 +11,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_edit_button.dart';
 import 'trip_section_card_parts.dart';
 import 'trip_section_entry.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSectionCard extends StatelessWidget {
   const TripSectionCard({
@@ -41,10 +44,10 @@ class TripSectionCard extends StatelessWidget {
     final muted = entry.inactive;
     return Container(
       key: Key('$keyPrefix-card-${entry.id}'),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
       ),
       child: LayoutBuilder(
@@ -55,7 +58,7 @@ class TripSectionCard extends StatelessWidget {
             children: [
               if (entry.photoPlaceId != null) ...[
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                   child: Opacity(
                     opacity: muted ? 0.5 : 1,
                     child: AmaterasuPlacePhotoCarousel(
@@ -66,13 +69,13 @@ class TripSectionCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: AmaterasuSpacing.legacy14),
               ],
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   TripSectionCardBadge(icon: entry.icon),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AmaterasuSpacing.legacy10),
                   Expanded(
                     child: _Titles(entry: entry, wide: wide),
                   ),
@@ -84,12 +87,12 @@ class TripSectionCard extends StatelessWidget {
                 ],
               ),
               if (entry.chips.isNotEmpty) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: AmaterasuSpacing.legacy10),
                 Wrap(spacing: 7, runSpacing: 7, children: entry.chips),
               ],
               for (final line in entry.lines) TripSectionCardLine(line),
               if (entry.links.isNotEmpty) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: AmaterasuSpacing.legacy10),
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
@@ -138,22 +141,22 @@ class _Titles extends StatelessWidget {
           ),
         ),
         if (entry.subtitle case final subtitle?) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             subtitle,
             style: const TextStyle(
               color: AmaterasuColors.textSecondary,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
             ),
           ),
         ],
         if (entry.highlight case final highlight?) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             highlight,
             style: const TextStyle(
               color: AmaterasuColors.accentGold,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
               fontWeight: FontWeight.w600,
             ),
           ),

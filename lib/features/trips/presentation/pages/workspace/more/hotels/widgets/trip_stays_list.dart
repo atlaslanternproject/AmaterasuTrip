@@ -23,6 +23,8 @@ import 'trip_stay_details_row.dart';
 import 'trip_stay_quick_actions.dart';
 import 'trip_stays_gaps_banner.dart';
 import 'trip_stays_overlap_banner.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStaysList extends ConsumerStatefulWidget {
   const TripStaysList({
@@ -90,7 +92,7 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
           key: _focusKey,
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             border: Border.all(color: AmaterasuColors.primary, width: 2),
           ),
           child: child,
@@ -127,7 +129,7 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
         child: ListView.separated(
           key: const Key('stays-list'),
           controller: _scroll,
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
           itemCount: stays.length + 1,
           separatorBuilder: (_, index) => SizedBox(
             height: index == 0 ? 0 : (view == TripStaysView.details ? 8 : 12),

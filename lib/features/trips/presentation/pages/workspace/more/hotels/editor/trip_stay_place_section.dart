@@ -15,6 +15,8 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay_validator.da
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayPlaceSection extends StatefulWidget {
   const TripStayPlaceSection({
@@ -93,11 +95,11 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
                 size: 16,
                 color: AmaterasuColors.success,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AmaterasuSpacing.legacy6),
               Expanded(
                 child: Text(
                   l10n.placesLinked,
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: AmaterasuTextSize.bodySmall),
                 ),
               ),
               TextButton(onPressed: _unlink, child: Text(l10n.placesUnlink)),

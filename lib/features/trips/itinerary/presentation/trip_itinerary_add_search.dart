@@ -15,6 +15,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_ref.dart';
 import 'trip_itinerary_add.dart';
 import 'trip_itinerary_thumb.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Elements of [section] matching [query]: not yet linked first, then by
 /// name.
@@ -87,7 +89,7 @@ class _SearchState extends State<_Search> {
       widget.linked,
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -97,11 +99,11 @@ class _SearchState extends State<_Search> {
               tripItinerarySectionName(l10n, widget.section),
               style: const TextStyle(
                 color: AmaterasuColors.textPrimary,
-                fontSize: 18,
+                fontSize: AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             if (widget.canCreate) ...[
               AmaterasuButton.secondary(
                 key: const Key('itinerary-add-new'),
@@ -110,7 +112,7 @@ class _SearchState extends State<_Search> {
                 onPressed: () =>
                     Navigator.pop(context, (ref: null, createNew: true)),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AmaterasuSpacing.sm),
             ],
             AmaterasuTextField(
               key: const Key('itinerary-search'),
@@ -118,7 +120,7 @@ class _SearchState extends State<_Search> {
               prefixIcon: Icons.search_rounded,
               onChanged: (v) => setState(() => _query = v),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             if (found.isEmpty)
               Text(
                 l10n.itinerarySearchNone,

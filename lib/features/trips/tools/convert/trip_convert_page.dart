@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_convert_currency_block.dart';
 import 'trip_convert_tip_block.dart';
 import 'trip_convert_units_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripConvertPage extends ConsumerWidget {
   const TripConvertPage({super.key, required this.tripId, this.loader});
@@ -43,7 +44,7 @@ class TripConvertPage extends ConsumerWidget {
                   constraints: const BoxConstraints(maxWidth: 820),
                   child: ListView(
                     key: const Key('convert-page'),
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
                     children: [
                       TripConvertCurrencyBlock(
                         from: trip,

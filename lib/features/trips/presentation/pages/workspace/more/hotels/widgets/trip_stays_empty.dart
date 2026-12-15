@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripStaysEmpty extends StatelessWidget {
   const TripStaysEmpty({
@@ -47,10 +49,10 @@ class TripStaysEmpty extends StatelessWidget {
           key: boxKey,
           width: double.infinity,
           constraints: const BoxConstraints(maxWidth: 520),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg, vertical: AmaterasuSpacing.legacy36),
           decoration: BoxDecoration(
             color: AmaterasuColors.surfaceWarm,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
             border: Border.all(
               color: AmaterasuColors.borderAccent.withValues(alpha: 0.7),
             ),
@@ -74,13 +76,13 @@ class TripStaysEmpty extends StatelessWidget {
                   size: 32,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AmaterasuSpacing.legacy20),
               Text(
                 title ?? l10n.staysEmptyTitle,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: AmaterasuColors.textPrimary,
-                  fontSize: 22,
+                  fontSize: AmaterasuTextSize.number,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -90,11 +92,11 @@ class TripStaysEmpty extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: AmaterasuColors.textSecondary,
-                  fontSize: 14,
+                  fontSize: AmaterasuTextSize.body,
                 ),
               ),
               if (action != null) ...[
-                const SizedBox(height: 20),
+                const SizedBox(height: AmaterasuSpacing.legacy20),
                 FilledButton.icon(
                   key: actionKey,
                   style: FilledButton.styleFrom(

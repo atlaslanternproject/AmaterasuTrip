@@ -18,6 +18,7 @@ import 'trip_audit_expenses.dart';
 import 'trip_audit_filters.dart';
 import 'trip_audit_names.dart';
 import 'trip_audit_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripAuditPage extends ConsumerStatefulWidget {
   const TripAuditPage({super.key, required this.tripId});
@@ -102,10 +103,10 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                   constraints: const BoxConstraints(maxWidth: 820),
                   child: ListView(
                     key: const Key('audit-page'),
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
                     children: [
                       Text(l10n.auditIntro, style: muted),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AmaterasuSpacing.sm),
                       ValueListenableBuilder(
                         valueListenable: _filters,
                         builder: (context, f, _) => AmaterasuFilterBar(
@@ -118,7 +119,7 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                             onChanged: _apply,
                           ),
                           onClear: () => _apply(const TripAuditFilters()),
-                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
                         ),
                       ),
                       if (_expenses)
@@ -136,7 +137,7 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                           ),
                         if (_loading)
                           const Padding(
-                            padding: EdgeInsets.all(16),
+                            padding: EdgeInsets.all(AmaterasuSpacing.md),
                             child: Center(child: AmaterasuLoader()),
                           )
                         else if (_failed)
