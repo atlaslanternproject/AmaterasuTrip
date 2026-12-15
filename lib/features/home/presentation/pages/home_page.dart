@@ -18,6 +18,8 @@ import 'package:amaterasutrip/features/trips/presentation/widgets/trip_card_for.
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key, this.today});
@@ -28,12 +30,12 @@ class HomePage extends ConsumerWidget {
   static const _muted = TextStyle(color: AmaterasuColors.textSecondary);
 
   Widget _title(String text) => Padding(
-    padding: const EdgeInsets.only(top: 20, bottom: 10),
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy20, bottom: AmaterasuSpacing.legacy10),
     child: Text(
       text,
       style: const TextStyle(
         color: AmaterasuColors.accentGold,
-        fontSize: 17,
+        fontSize: AmaterasuTextSize.section,
         fontWeight: FontWeight.w700,
       ),
     ),
@@ -56,7 +58,7 @@ class HomePage extends ConsumerWidget {
             constraints: const BoxConstraints(maxWidth: 820),
             child: ListView(
               key: const Key('home-page'),
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 32),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy22, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
               children: [
                 Row(
                   children: [
@@ -67,7 +69,7 @@ class HomePage extends ConsumerWidget {
                             : l10n.homeGreeting(username),
                         style: const TextStyle(
                           color: AmaterasuColors.textPrimary,
-                          fontSize: 28,
+                          fontSize: AmaterasuTextSize.legacy28,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -87,26 +89,26 @@ class HomePage extends ConsumerWidget {
                 ...trips.when(
                   loading: () => [
                     const Padding(
-                      padding: EdgeInsets.all(32),
+                      padding: EdgeInsets.all(AmaterasuSpacing.xl),
                       child: Center(child: AmaterasuLoader()),
                     ),
                   ],
                   error: (_, _) => [
                     Padding(
-                      padding: const EdgeInsets.only(top: 20),
+                      padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy20),
                       child: Text(l10n.homeTripsError, style: _muted),
                     ),
                   ],
                   data: (all) => _trips(context, l10n, all, day, create),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AmaterasuSpacing.legacy20),
                 AmaterasuButton.primary(
                   key: const Key('home-new'),
                   icon: Icons.add_rounded,
                   label: l10n.tripsNewTrip,
                   onPressed: create,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AmaterasuSpacing.legacy10),
                 AmaterasuButton.secondary(
                   key: const Key('home-all'),
                   icon: Icons.luggage_outlined,
@@ -135,7 +137,7 @@ class HomePage extends ConsumerWidget {
     ]..sort((a, b) => a.startDate.compareTo(b.startDate));
     if (open.isEmpty) {
       return [
-        const SizedBox(height: 20),
+        const SizedBox(height: AmaterasuSpacing.legacy20),
         TripSectionEmpty(
           keyPrefix: 'home',
           icon: Icons.flight_takeoff_rounded,
@@ -160,13 +162,13 @@ class HomePage extends ConsumerWidget {
       ),
       if (status == TripCardStatus.upcoming)
         Padding(
-          padding: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
           child: Text(
             l10n.homeCountdown(start.difference(day).inDays),
             key: const Key('home-countdown'),
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 15,
+              fontSize: AmaterasuTextSize.legacy15,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -181,7 +183,7 @@ class HomePage extends ConsumerWidget {
             status: tripCardStatusOf(t, day),
             today: day,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
         ],
       ],
     ];
