@@ -1,11 +1,15 @@
 // Cornice comune degli editor delle sezioni: dialogo largo al massimo 640
 // punti (margini ridotti su telefono), titolo, blocchi scorrevoli, messaggi
-// dei problemi trovati e pulsanti Annulla / Salva.
+// dei problemi trovati e pulsanti Annulla / Salva. Con
+// amaterasuSidePanelEditorsEnabled: a tutto schermo sul telefono e pannello
+// a destra sul computer (passo 5e).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_editor_panel.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
@@ -16,6 +20,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// Opens [editor] in a dialog; true when it was saved (it pops with true).
 Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
+  if (amaterasuSidePanelEditorsEnabled && amaterasuEditorPanelFits(context)) {
+    return await showAmaterasuEditorPanel<bool>(context, editor) ?? false;
+  }
   final narrow = MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
   final saved = await showDialog<bool>(
     context: context,
