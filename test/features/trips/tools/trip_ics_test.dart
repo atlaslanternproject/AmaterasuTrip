@@ -5,7 +5,7 @@
 
 import 'dart:convert';
 
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation_category.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant.dart';
@@ -194,7 +194,7 @@ void main() {
     }
     expect(
       tester
-          .widget<AmaterasuPrimaryButton>(
+          .widget<AmaterasuButton>(
             find.byKey(const Key('export-ics-download')),
           )
           .onPressed,

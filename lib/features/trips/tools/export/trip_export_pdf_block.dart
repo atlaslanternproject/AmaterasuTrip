@@ -10,7 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/files/amaterasu_files.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -82,10 +82,10 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
         const SizedBox(height: 16),
-        AmaterasuPrimaryButton(
+        AmaterasuButton.large(
           key: const Key('export-pdf-open'),
-          text: l10n.exportPdfButton,
-          icon: const Icon(Icons.print_outlined),
+          label: l10n.exportPdfButton,
+          leading: const Icon(Icons.print_outlined),
           loading: _busy,
           onPressed: !ready || _busy ? null : _open,
         ),

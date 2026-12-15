@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/features/settings/providers/language_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
@@ -78,8 +78,8 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-            child: AmaterasuPrimaryButton(
-              text: l10n.confirm,
+            child: AmaterasuButton.large(
+              label: l10n.confirm,
               onPressed: _selectedLocale == currentLocale
                   ? null
                   : () {

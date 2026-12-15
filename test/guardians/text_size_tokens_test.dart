@@ -17,7 +17,7 @@ void main() {
       'lib/core/places/widgets/amaterasu_place_photo_marks.dart', // da sistemare
       'lib/core/places/widgets/amaterasu_place_photo_parts.dart', // da sistemare
       'lib/core/time_zones/amaterasu_zone_field.dart', // da sistemare
-      'lib/core/widgets/buttons/amaterasu_primary_button.dart', // da sistemare
+      'lib/core/widgets/buttons/amaterasu_button_large.dart', // da sistemare
       'lib/core/widgets/common/amaterasu_pill.dart', // da sistemare
       'lib/core/widgets/common/amaterasu_status_pill.dart', // da sistemare
       'lib/core/widgets/dialogs/amaterasu_confirm.dart', // da sistemare

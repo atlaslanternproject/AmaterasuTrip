@@ -9,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/files/amaterasu_files.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
@@ -155,10 +155,10 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                             ],
                           ),
                           const SizedBox(height: 16),
-                          AmaterasuPrimaryButton(
+                          AmaterasuButton.large(
                             key: const Key('export-ics-download'),
-                            text: l10n.exportIcsDownload,
-                            icon: const Icon(Icons.download_rounded),
+                            label: l10n.exportIcsDownload,
+                            leading: const Icon(Icons.download_rounded),
                             loading: _busy,
                             onPressed: _chosen.isEmpty || _busy
                                 ? null

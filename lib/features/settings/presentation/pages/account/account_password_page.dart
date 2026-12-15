@@ -5,7 +5,7 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_field.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -152,7 +152,10 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.account_circle_outlined, color: AmaterasuColors.accentSettings),
+            const Icon(
+              Icons.account_circle_outlined,
+              color: AmaterasuColors.accentSettings,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -342,8 +345,8 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
               hintText: l10n.accountPasswordConfirmNew,
             ),
             const SizedBox(height: 20),
-            AmaterasuPrimaryButton(
-              text: _loading
+            AmaterasuButton.large(
+              label: _loading
                   ? l10n.accountPasswordChanging
                   : l10n.accountPasswordConfirmChange,
               onPressed: _loading ? null : _submit,

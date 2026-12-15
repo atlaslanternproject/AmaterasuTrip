@@ -41,7 +41,7 @@ Forme: angoli arrotondati da 12 a 20 (i più usati 12, 14,
 
 Componenti riutilizzabili:
 - lib/core/widgets/: AmaterasuBackground (sfondo sfumato),
-  AmaterasuCard, AmaterasuPrimaryButton, AmaterasuTextField,
+  AmaterasuCard, AmaterasuButton (anche .large), AmaterasuTextField,
   AmaterasuPasswordField, AmaterasuDivider,
   AmaterasuSettingsCard (card espandibile per impostazioni),
   dialogo modifiche non salvate, AmaterasuBottomBar,

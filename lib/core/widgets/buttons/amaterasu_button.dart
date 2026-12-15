@@ -1,11 +1,16 @@
 // I quattro tipi di pulsante dell'app (docs/design/DIRETTIVE-UI.md):
 // principale pieno arancio, secondario a contorno, terziario solo testo e
-// distruttivo rosso (solo per eliminare). Per il grande pulsante da 56 a
-// tutta larghezza resta AmaterasuPrimaryButton.
+// distruttivo rosso (solo per eliminare), più la variante grande (alta 56,
+// tutta larghezza, con caricamento) in amaterasu_button_large.dart.
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+
+part 'amaterasu_button_large.dart';
 
 enum AmaterasuButtonKind { primary, secondary, tertiary, destructive }
 
@@ -16,43 +21,75 @@ class AmaterasuButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
-  });
+  }) : large = false,
+       loading = false,
+       leading = null;
+
+  /// Grande pulsante principale (ex AmaterasuPrimaryButton): alto 56, tutta
+  /// larghezza, testo su 2 righe al massimo, rotella mentre [loading].
+  const AmaterasuButton.large({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.loading = false,
+    this.leading,
+  }) : kind = AmaterasuButtonKind.primary,
+       large = true,
+       icon = null;
 
   const AmaterasuButton.primary({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
-  }) : kind = AmaterasuButtonKind.primary;
+  }) : kind = AmaterasuButtonKind.primary,
+       large = false,
+       loading = false,
+       leading = null;
 
   const AmaterasuButton.secondary({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
-  }) : kind = AmaterasuButtonKind.secondary;
+  }) : kind = AmaterasuButtonKind.secondary,
+       large = false,
+       loading = false,
+       leading = null;
 
   const AmaterasuButton.tertiary({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
-  }) : kind = AmaterasuButtonKind.tertiary;
+  }) : kind = AmaterasuButtonKind.tertiary,
+       large = false,
+       loading = false,
+       leading = null;
 
   const AmaterasuButton.destructive({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
-  }) : kind = AmaterasuButtonKind.destructive;
+  }) : kind = AmaterasuButtonKind.destructive,
+       large = false,
+       loading = false,
+       leading = null;
 
   final AmaterasuButtonKind kind;
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool large;
+  final bool loading;
+
+  /// Icona o immagine prima del testo nella variante grande.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
+    if (large) return _buildLarge();
     final text = Text(label);
     final iconWidget = icon == null ? null : Icon(icon, size: 18);
     switch (kind) {

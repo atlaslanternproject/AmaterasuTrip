@@ -10,7 +10,7 @@ import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import '../../../../core/config/amaterasu_flags.dart';
 import '../../../../core/widgets/buttons/amaterasu_discord_button.dart';
 import '../../../../core/widgets/buttons/amaterasu_google_button.dart';
-import '../../../../core/widgets/buttons/amaterasu_primary_button.dart';
+import '../../../../core/widgets/buttons/amaterasu_button.dart';
 import '../../../../core/widgets/cards/amaterasu_card.dart';
 import '../../../../core/widgets/common/amaterasu_divider.dart';
 import '../../../../core/widgets/inputs/amaterasu_password_field.dart';
@@ -121,8 +121,8 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             ),
             const SizedBox(height: AmaterasuSpacing.md),
           ],
-          AmaterasuPrimaryButton(
-            text: l10n.authRegister,
+          AmaterasuButton.large(
+            label: l10n.authRegister,
             onPressed: () async {
               setState(() {
                 registerError = null;

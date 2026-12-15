@@ -3,7 +3,7 @@
 
 import 'package:flutter/material.dart';
 
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuEmailVerificationCard extends StatelessWidget {
@@ -83,7 +83,7 @@ class AmaterasuEmailVerificationCard extends StatelessWidget {
             ),
             const SizedBox(height: AmaterasuSpacing.md),
           ],
-          AmaterasuPrimaryButton(text: confirmedText, onPressed: onConfirmed),
+          AmaterasuButton.large(label: confirmedText, onPressed: onConfirmed),
           SizedBox(height: compact ? 8 : 12),
           TextButton(onPressed: onResend, child: Text(resendText)),
         ],

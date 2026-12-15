@@ -15,7 +15,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../../../../core/config/amaterasu_flags.dart';
 import '../../../../core/widgets/buttons/amaterasu_discord_button.dart';
 import '../../../../core/widgets/buttons/amaterasu_google_button.dart';
-import '../../../../core/widgets/buttons/amaterasu_primary_button.dart';
+import '../../../../core/widgets/buttons/amaterasu_button.dart';
 import '../../../../core/widgets/cards/amaterasu_card.dart';
 import '../../../../core/widgets/common/amaterasu_divider.dart';
 import '../../../../core/widgets/inputs/amaterasu_password_field.dart';
@@ -159,8 +159,8 @@ class _LoginCardState extends ConsumerState<LoginCard> {
               ),
             ),
           const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuPrimaryButton(
-            text: loading ? l10n.authSigningIn : l10n.authSignIn,
+          AmaterasuButton.large(
+            label: loading ? l10n.authSigningIn : l10n.authSignIn,
             onPressed: loading ? null : login,
           ),
           const SizedBox(height: 20),
