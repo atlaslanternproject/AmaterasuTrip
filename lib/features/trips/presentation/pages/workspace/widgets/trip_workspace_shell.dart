@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overvi
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'trip_phase_destinations.dart';
 import 'trip_quick_add.dart';
+import 'trip_side_bar.dart';
 
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart';
 
@@ -57,6 +58,11 @@ class TripWorkspaceShell extends ConsumerWidget {
       destinations: amaterasuTripDestinations(AppLocalizations.of(context)!),
       selectedIndex: section.index,
       onSelected: (i) => tripWorkspaceNavigate(context, tripId, section, i),
+      wideSideBar: _sideBar(
+        amaterasuTripDestinations(AppLocalizations.of(context)!),
+        section.index,
+        (i) => tripWorkspaceNavigate(context, tripId, section, i),
+      ),
       bottomBar: TripWorkspaceBottomBar(
         tripId: tripId,
         currentSection: section,
@@ -98,6 +104,7 @@ class TripWorkspaceShell extends ConsumerWidget {
       destinations: destinations,
       selectedIndex: selected,
       onSelected: open,
+      wideSideBar: _sideBar(destinations, selected, open),
       bottomBar: AmaterasuBottomBar(
         destinations: destinations,
         selectedIndex: selected,
@@ -109,6 +116,21 @@ class TripWorkspaceShell extends ConsumerWidget {
       ),
     );
   }
+
+  /// Step 6r: the trip side bar on the computer (behind a switch).
+  Widget? _sideBar(
+    List<AmaterasuNavDestination> destinations,
+    int selected,
+    ValueChanged<int> onSelected,
+  ) => amaterasuTripSideBarEnabled
+      ? TripSideBar(
+          tripId: tripId,
+          location: location,
+          destinations: destinations,
+          selectedIndex: selected,
+          onSelected: onSelected,
+        )
+      : null;
 
   TripWorkspaceSection get _currentSection {
     if (location == '/trips/$tripId') {
