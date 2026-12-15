@@ -6808,6 +6808,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteSave => 'Check and save';
 
   @override
+  String get noteAutoBadge => 'Automatic';
+
+  @override
+  String get noteAutoTaxiTitle => 'Addresses for the taxi';
+
+  @override
+  String get noteAutoTaxiSource => 'Updates by itself · from Stays';
+
+  @override
+  String get noteAutoEmergencyTitle => 'Emergency numbers';
+
+  @override
+  String get noteAutoEmergencySource => 'Updates by itself · from the trip country';
+
+  @override
+  String get noteAddEmpty => 'Empty note';
+
+  @override
+  String get noteAddEmptyHint => 'Write the title and text yourself';
+
+  @override
+  String get noteAddTemplate => 'From a template';
+
+  @override
+  String get noteAddTemplateHint => 'Useful info, phrases, contacts, to do';
+
+  @override
   String get sectionsViewLine => 'Line';
 
   @override

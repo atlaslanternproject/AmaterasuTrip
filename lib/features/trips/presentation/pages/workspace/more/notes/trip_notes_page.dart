@@ -4,6 +4,9 @@
 
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'widgets/trip_note_add_choice.dart';
+import 'widgets/trip_note_auto_cards.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
@@ -41,7 +44,13 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
   @override
   String? get viewUid => ref.read(tripNotesStoreProvider).currentUid;
 
-  Future<void> _edit([TripNote? initial]) async {
+  Future<void> _add() async {
+    if (!amaterasuSectionsV2Enabled) return _edit();
+    final template = await askTripNoteKind(context);
+    if (template != null) await _edit(null, template);
+  }
+
+  Future<void> _edit([TripNote? initial, bool templates = true]) async {
     final store = ref.read(tripNotesStoreProvider);
     final uid = store.currentUid;
     if (uid == null) return;
@@ -53,6 +62,7 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
         tripId: widget.tripId,
         authorUid: uid,
         initial: initial,
+        templates: templates,
         onSave: (note) =>
             initial == null ? store.create(note) : store.update(note),
       ),
@@ -87,7 +97,7 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
       keyPrefix: 'note',
       title: l10n.tripNotesTitle,
       addLabel: l10n.noteAdd,
-      onAdd: _edit,
+      onAdd: _add,
       items: ref.watch(tripNotesProvider(tripId)),
       summary: (l) => TripSectionSummaries.notes(l10n, l),
       emptyIcon: Icons.sticky_note_2_rounded,
@@ -134,7 +144,11 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
                 keyPrefix: 'note',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  if (amaterasuToApproveEnabled)
+                    TripNoteAutoCards(tripId: tripId),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (n) => tripNoteEntry(context, n),
                 extraOf: (n) => TripNoteChecklist(
                   note: n,

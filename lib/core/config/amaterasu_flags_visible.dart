@@ -103,3 +103,7 @@ const bool amaterasuPhasesV2Enabled = amaterasuPreview;
 /// Blocco D: sezioni come le tavole (Sezione, PopAggiungi, Alloggi,
 /// Trasporti, Prenotazioni, Note, Ricordi, Checklist, Shopping...).
 const bool amaterasuSectionsV2Enabled = amaterasuPreview;
+
+/// Decisione 18 "Da approvare" (interruttore separato): inviti leggibili,
+/// ospiti, Info paese ampliata, note automatiche.
+const bool amaterasuToApproveEnabled = amaterasuPreview;

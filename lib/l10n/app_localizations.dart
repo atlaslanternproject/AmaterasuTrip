@@ -12425,6 +12425,60 @@ abstract class AppLocalizations {
   /// **'Check and save'**
   String get pasteSave;
 
+  /// No description provided for @noteAutoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get noteAutoBadge;
+
+  /// No description provided for @noteAutoTaxiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses for the taxi'**
+  String get noteAutoTaxiTitle;
+
+  /// No description provided for @noteAutoTaxiSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates by itself · from Stays'**
+  String get noteAutoTaxiSource;
+
+  /// No description provided for @noteAutoEmergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency numbers'**
+  String get noteAutoEmergencyTitle;
+
+  /// No description provided for @noteAutoEmergencySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates by itself · from the trip country'**
+  String get noteAutoEmergencySource;
+
+  /// No description provided for @noteAddEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty note'**
+  String get noteAddEmpty;
+
+  /// No description provided for @noteAddEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the title and text yourself'**
+  String get noteAddEmptyHint;
+
+  /// No description provided for @noteAddTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'From a template'**
+  String get noteAddTemplate;
+
+  /// No description provided for @noteAddTemplateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful info, phrases, contacts, to do'**
+  String get noteAddTemplateHint;
+
   /// No description provided for @sectionsViewLine.
   ///
   /// In en, this message translates to:

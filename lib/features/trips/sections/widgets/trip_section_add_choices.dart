@@ -47,14 +47,14 @@ Future<void> tripSectionAddWithChoices(
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
           const SizedBox(height: AmaterasuSpacing.sm2),
-          _Choice(
+          TripSectionAddChoice(
             key: const Key('add-choice-search'),
             icon: Icons.travel_explore_rounded,
             title: l10n.sectionsAddSearchMaps,
             subtitle: l10n.sectionsAddSearchMapsHint,
             onTap: () => Navigator.pop(sheet, 'search'),
           ),
-          _Choice(
+          TripSectionAddChoice(
             key: const Key('add-choice-manual'),
             icon: Icons.edit_note_rounded,
             title: l10n.sectionsAddManual,
@@ -62,7 +62,7 @@ Future<void> tripSectionAddWithChoices(
             onTap: () => Navigator.pop(sheet, 'manual'),
           ),
           if (v2) ...[
-            _Choice(
+            TripSectionAddChoice(
               key: const Key('add-choice-link'),
               icon: Icons.link_rounded,
               title: l10n.sectionsAddPasteLink,
@@ -94,8 +94,9 @@ Future<void> tripSectionAddWithChoices(
   onAdd();
 }
 
-class _Choice extends StatelessWidget {
-  const _Choice({
+/// Una strada del pannello Aggiungi (usata anche dalle Note).
+class TripSectionAddChoice extends StatelessWidget {
+  const TripSectionAddChoice({
     super.key,
     required this.icon,
     required this.title,

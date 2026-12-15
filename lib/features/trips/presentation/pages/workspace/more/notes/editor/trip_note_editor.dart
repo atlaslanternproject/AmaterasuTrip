@@ -7,7 +7,6 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
-
 import 'package:amaterasutrip/core/links/amaterasu_links_field.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
@@ -31,7 +30,11 @@ class TripNoteEditor extends StatefulWidget {
     required this.authorUid,
     required this.onSave,
     this.initial,
+    this.templates = true,
   });
+
+  /// "Nota vuota" (blocco D) apre l'editor senza i modelli.
+  final bool templates;
 
   final String tripId;
   final String authorUid;
@@ -127,7 +130,8 @@ class _TripNoteEditorState extends State<TripNoteEditor>
               ? Icons.sticky_note_2_rounded
               : Icons.sticky_note_2_outlined),
           children: [
-            if (widget.initial == null) TripNoteTemplates(onPick: _useTemplate),
+            if (widget.initial == null && widget.templates)
+              TripNoteTemplates(onPick: _useTemplate),
             TextField(
               key: const Key('note-title'),
               controller: _title,
