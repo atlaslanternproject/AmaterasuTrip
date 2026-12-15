@@ -317,6 +317,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsInformationSubtitle => 'App status, credits and licenses';
 
   @override
+  String get settingsAccessibility => 'Accessibility';
+
+  @override
+  String get settingsAccessibilitySubtitle => 'Text, font, animations';
+
+  @override
+  String get settingsGroupApp => 'App';
+
+  @override
+  String get settingsGroupPrivacy => 'Privacy and help';
+
+  @override
+  String get settingsProfileAndAccount => 'Profile';
+
+  @override
+  String get settingsAppearanceShort => 'Theme, text, dates and currencies';
+
+  @override
+  String get settingsDataOffline => 'Data and offline';
+
+  @override
+  String get settingsDataOfflineSub => 'Trip data and sync';
+
+  @override
+  String settingsInfoVersion(String version) {
+    return 'Version $version · what is new';
+  }
+
+  @override
+  String get accessReading => 'Reading';
+
+  @override
+  String get accessDyslexia => 'Dyslexia-friendly font';
+
+  @override
+  String get accessDyslexiaSub => 'Atkinson Hyperlegible';
+
+  @override
+  String get accessSpacing => 'More space between lines and letters';
+
+  @override
+  String get accessBold => 'Bold text';
+
+  @override
+  String get accessMotion => 'Motion';
+
+  @override
+  String get accessReduceMotion => 'Reduce animations';
+
+  @override
+  String get accessReduceMotionSub => 'Hikari still, no animations';
+
+  @override
+  String get accessLongToasts => 'Longer notices';
+
+  @override
+  String get accessLongToastsSub => '10 seconds instead of 6';
+
+  @override
+  String get accessNote => 'These choices apply only on this device.';
+
+  @override
   String get confirm => 'Confirm';
 
   @override

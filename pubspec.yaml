@@ -63,6 +63,13 @@ flutter:
       fonts:
         - asset: assets/fonts/NotoSerif-Bold.ttf
           weight: 700
+    # Font per la dislessia (Accessibilità, blocco G): Atkinson Hyperlegible,
+    # licenza SIL OFL 1.1 (assets/fonts/OFL-AtkinsonHyperlegible.txt).
+    - family: AtkinsonHyperlegible
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegible-Regular.ttf
+        - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
+          weight: 700
 flutter_launcher_icons:
   android: true
   ios: true

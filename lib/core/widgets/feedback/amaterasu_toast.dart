@@ -4,6 +4,7 @@
 // Gli errori non sono avvisi brevi: usano il popup di errore.
 
 import 'dart:async';
+import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
 
 import 'package:flutter/material.dart';
 
@@ -32,6 +33,10 @@ void showAmaterasuToast(
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
   hideAmaterasuToast();
+  // Blocco G: "Avvisi più lunghi" (10 s) per la durata normale.
+  if (amaterasuSettingsV2Enabled && duration == amaterasuToastDuration) {
+    duration = AmaterasuAccessibility.toastDuration(duration);
+  }
   Timer? timer;
   late final OverlayEntry entry;
   void close() {

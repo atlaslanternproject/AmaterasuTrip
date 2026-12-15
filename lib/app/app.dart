@@ -2,6 +2,8 @@
 // Gestisce anche il ritorno all'invito dopo l'accesso.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -97,18 +99,25 @@ class _AmaterasuTripAppState extends ConsumerState<AmaterasuTripApp>
       amaterasuAppearanceProvider.select((a) => a.textScale),
     );
 
+    // Blocco G: Accessibilità (font, spazio, grassetto, animazioni).
+    final access = amaterasuSettingsV2Enabled
+        ? ref.watch(amaterasuAccessibilityProvider)
+        : const AmaterasuAccessibility();
+
     return MaterialApp.router(
       title: 'Amaterasu Trip',
-      theme: appTheme,
+      theme: access.themeOf(appTheme),
       routerConfig: amaterasuRouter,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       // Text size chosen in Settings > Appearance (100-130 %, Extra E3).
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale / 100)),
+        data: access.mediaOf(
+          MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale / 100)),
+        ),
         child: child ?? const SizedBox.shrink(),
       ),
     );

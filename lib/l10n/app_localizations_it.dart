@@ -317,6 +317,68 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsInformationSubtitle => 'Stato dell\'app, crediti e licenze';
 
   @override
+  String get settingsAccessibility => 'Accessibilità';
+
+  @override
+  String get settingsAccessibilitySubtitle => 'Testo, font, animazioni';
+
+  @override
+  String get settingsGroupApp => 'App';
+
+  @override
+  String get settingsGroupPrivacy => 'Privacy e aiuto';
+
+  @override
+  String get settingsProfileAndAccount => 'Profilo';
+
+  @override
+  String get settingsAppearanceShort => 'Tema, testo, date e valute';
+
+  @override
+  String get settingsDataOffline => 'Dati e offline';
+
+  @override
+  String get settingsDataOfflineSub => 'Dati del viaggio e sincronizzazione';
+
+  @override
+  String settingsInfoVersion(String version) {
+    return 'Versione $version · novità';
+  }
+
+  @override
+  String get accessReading => 'Lettura';
+
+  @override
+  String get accessDyslexia => 'Font per la dislessia';
+
+  @override
+  String get accessDyslexiaSub => 'Atkinson Hyperlegible';
+
+  @override
+  String get accessSpacing => 'Più spazio tra righe e lettere';
+
+  @override
+  String get accessBold => 'Testo in grassetto';
+
+  @override
+  String get accessMotion => 'Movimento';
+
+  @override
+  String get accessReduceMotion => 'Riduci animazioni';
+
+  @override
+  String get accessReduceMotionSub => 'Hikari ferma, niente animazioni';
+
+  @override
+  String get accessLongToasts => 'Avvisi più lunghi';
+
+  @override
+  String get accessLongToastsSub => '10 secondi invece di 6';
+
+  @override
+  String get accessNote => 'Queste scelte valgono solo su questo dispositivo.';
+
+  @override
   String get confirm => 'Conferma';
 
   @override

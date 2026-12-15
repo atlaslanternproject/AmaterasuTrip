@@ -683,6 +683,126 @@ abstract class AppLocalizations {
   /// **'App status, credits and licenses'**
   String get settingsInformationSubtitle;
 
+  /// No description provided for @settingsAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get settingsAccessibility;
+
+  /// No description provided for @settingsAccessibilitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text, font, animations'**
+  String get settingsAccessibilitySubtitle;
+
+  /// No description provided for @settingsGroupApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get settingsGroupApp;
+
+  /// No description provided for @settingsGroupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and help'**
+  String get settingsGroupPrivacy;
+
+  /// No description provided for @settingsProfileAndAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfileAndAccount;
+
+  /// No description provided for @settingsAppearanceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, text, dates and currencies'**
+  String get settingsAppearanceShort;
+
+  /// No description provided for @settingsDataOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and offline'**
+  String get settingsDataOffline;
+
+  /// No description provided for @settingsDataOfflineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip data and sync'**
+  String get settingsDataOfflineSub;
+
+  /// No description provided for @settingsInfoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · what is new'**
+  String settingsInfoVersion(String version);
+
+  /// No description provided for @accessReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get accessReading;
+
+  /// No description provided for @accessDyslexia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dyslexia-friendly font'**
+  String get accessDyslexia;
+
+  /// No description provided for @accessDyslexiaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Atkinson Hyperlegible'**
+  String get accessDyslexiaSub;
+
+  /// No description provided for @accessSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'More space between lines and letters'**
+  String get accessSpacing;
+
+  /// No description provided for @accessBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold text'**
+  String get accessBold;
+
+  /// No description provided for @accessMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get accessMotion;
+
+  /// No description provided for @accessReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce animations'**
+  String get accessReduceMotion;
+
+  /// No description provided for @accessReduceMotionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hikari still, no animations'**
+  String get accessReduceMotionSub;
+
+  /// No description provided for @accessLongToasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer notices'**
+  String get accessLongToasts;
+
+  /// No description provided for @accessLongToastsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'10 seconds instead of 6'**
+  String get accessLongToastsSub;
+
+  /// No description provided for @accessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These choices apply only on this device.'**
+  String get accessNote;
+
   /// No description provided for @confirm.
   ///
   /// In en, this message translates to:

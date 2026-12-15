@@ -51,6 +51,7 @@ import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/settings/presentation/pages/profile/profile_page.dart';
 import '../features/settings/presentation/pages/language/language_page.dart';
 import '../features/settings/presentation/pages/appearance/appearance_page.dart';
+import '../features/settings/presentation/pages/accessibility/accessibility_page.dart';
 import '../features/support/presentation/compliance_page.dart';
 import '../features/support/presentation/support_page.dart';
 import '../features/trips/tools/convert/trip_convert_page.dart';
@@ -235,6 +236,11 @@ final amaterasuRouter = GoRouter(
                   builder: (context, state) {
                     return const AppearancePage();
                   },
+                ),
+                // Blocco G: Accessibilità (decisione 8).
+                GoRoute(
+                  path: 'accessibility',
+                  builder: (context, state) => const AccessibilityPage(),
                 ),
                 GoRoute(
                   path: 'support',
