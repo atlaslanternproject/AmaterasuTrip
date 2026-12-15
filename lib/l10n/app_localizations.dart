@@ -3719,6 +3719,12 @@ abstract class AppLocalizations {
   /// **'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.'**
   String get exportExpensesBody;
 
+  /// No description provided for @exportPdfWithExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the expenses report'**
+  String get exportPdfWithExpenses;
+
   /// No description provided for @speseSituationTitle.
   ///
   /// In en, this message translates to:

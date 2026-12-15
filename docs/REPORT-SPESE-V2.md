@@ -17,10 +17,10 @@ storage.rules, nessun deploy, nessun dato riscritto.
 | 1 Base | spese-v2/base | 1.128.0+152 | Fatto |
 | 2 Nuova spesa | spese-v2/nuova-spesa | 1.129.0+153 | Parziale |
 | 3 Home e Conti | spese-v2/home-e-conti | 1.130.0+154 | Parziale |
-| 4 Budget, computer, report | spese-v2/budget-computer-report | 1.131.0+155 | Parziale |
+| 4 Budget, computer, report | spese-v2/budget-computer-report | 1.131.0+155 | Completato dopo |
 | 5 Pulizia | spese-v2/pulizia | 1.132.0+156 | Fatto |
 | Regola dei 3 giorni | spese-v2/regola-3-giorni | 1.133.0+157 | Fatto, da pubblicare |
-| 4 completato | spese-v2/budget-computer | dalla 1.134.0+158 | vedi sotto |
+| 4 completato | spese-v2/budget-computer | 1.134.0+158 - 1.136.0+160 | Fatto (tabella parziale) |
 
 ### 1 Base
 - Conti più corti: `budget_min_transfers.dart` (app) e
@@ -68,6 +68,9 @@ storage.rules, nessun deploy, nessun dato riscritto.
   e rimborsi restano nelle schede). Parziale: la tabella non si ordina
   toccando le colonne (usa l'ordine dei filtri) e non mostra la valuta
   di visualizzazione.
+- Fatto (1.136.0): report spese dentro il PDF del viaggio (spunta "Aggiungi
+  il report spese" nel blocco PDF di Esporta). Il PDF separato e il CSV
+  restano nel blocco "Report spese".
 
 ### 5 Pulizia
 - Guardiano `test/guardians/spese_v2_components_test.dart`: in
@@ -99,9 +102,9 @@ anche altrove), tutti i calcoli e BudgetApi.
    fai tu dopo il backup (ordine nelle note private).
 2. Più persone in "Chi ha pagato": NO per ora. Idea 2.x: pagatori multipli
    (cambio della funzione di creazione e del popup, passo 2).
-3. Parti mancanti del passo 4 (budget Il mio / Del gruppo con media al
-   giorno, tabella e grafici sul computer, report nel PDF unico): branch
-   dopo la pulizia, dietro lo stesso interruttore.
+3. Parti mancanti del passo 4: fatte su spese-v2/budget-computer (media al
+   giorno, due colonne e tabella sul computer, report nel PDF unico), dietro
+   lo stesso interruttore.
 
 ## Da decidere
 - Quando accendere le Spese v2 e poi togliere i file vecchi.

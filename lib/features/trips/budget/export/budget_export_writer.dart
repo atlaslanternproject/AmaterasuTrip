@@ -131,6 +131,13 @@ class BudgetExportWriter {
     return '﻿${lines.join('\r\n')}';
   }
 
+  /// The same tables as a section of another printable page (Spese v2: the
+  /// single trip PDF), under the heading [title] (default: the report title).
+  String section({String? title}) => [
+    '<h2>${amaterasuPrintEscape(title ?? texts.title)}</h2>',
+    for (final (_, header, rows) in tables) amaterasuPrintTable(header, rows),
+  ].join();
+
   /// Printable page with the shared print module (COERENZA G4).
   String html() => amaterasuPrintPage(
     title: texts.title,

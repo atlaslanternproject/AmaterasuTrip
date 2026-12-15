@@ -120,6 +120,13 @@ Spese va su due colonne: a sinistra budget personale, conti, schede
 Gruppo/Personali e spese (a schede o in tabella, spese_v2_expense_table.dart,
 solo lettura); a destra il pannello con riepilogo e grafici. Le schede
 Gruppo/Personali sono in un metodo comune (_kindTabs), identico sul telefono.
+4c (1.136.0): PDF unico. Nel blocco "PDF del viaggio" di Esporta, con le
+Spese v2, una spunta "Aggiungi il report spese": le stesse tabelle di
+BudgetExportWriter (nuovo metodo section) in coda al riepilogo del viaggio
+(TripPdfSummary.html con extra, vuoto di default = PDF identico).
+Nota: con AMATERASU_ANTEPRIMA il vecchio test "warns when blocked" di
+trip_pdf_test non trova l'avviso (diventa un toast): difetto del test già
+presente prima, da sistemare quando si accendono i toast.
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)

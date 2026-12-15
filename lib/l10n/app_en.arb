@@ -715,6 +715,7 @@
   "speseRevisionReject": "Reject",
   "exportExpensesTitle": "Expenses report",
   "exportExpensesBody": "All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.",
+  "exportPdfWithExpenses": "Add the expenses report",
   "speseSituationTitle": "Your situation",
   "speseOweYou": "You are owed {amount}",
   "@speseOweYou": {"placeholders":{"amount":{"type":"String"}}},

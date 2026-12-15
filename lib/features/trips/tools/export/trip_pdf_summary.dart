@@ -44,6 +44,7 @@ abstract final class TripPdfSummary {
     required String Function(DateTime day) dayOf,
     required String Function(String hhmm) timeOf,
     required DateTime now,
+    String extra = '',
   }) {
     String when(DateTime? day, String? time) => day == null
         ? ''
@@ -161,6 +162,8 @@ abstract final class TripPdfSummary {
       }
       out.write('</ul>');
     }
+    // Spese v2: il report spese in coda (HTML già protetto da chi lo scrive).
+    out.write(extra);
     return amaterasuPrintPage(
       title: trip.name,
       subtitle:

@@ -715,6 +715,7 @@
   "speseRevisionReject": "Rifiuta",
   "exportExpensesTitle": "Report spese",
   "exportExpensesBody": "Tutte le spese del viaggio con rimborsi e totali: CSV per Excel o PDF da stampare. Solo lettura.",
+  "exportPdfWithExpenses": "Aggiungi il report spese",
   "speseSituationTitle": "La tua situazione",
   "speseOweYou": "Ti devono {amount}",
   "@speseOweYou": {"placeholders":{"amount":{"type":"String"}}},

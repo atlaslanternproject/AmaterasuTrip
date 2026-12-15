@@ -1,7 +1,8 @@
 // Blocco "PDF del viaggio" della pagina Esporta (tappa 3c): legge i dati
 // solo premendo il pulsante e apre il riepilogo in una nuova scheda da
 // stampare o salvare come PDF (lib/core/files); avviso se il browser blocca
-// la scheda. Date e ore nel formato scelto in Aspetto.
+// la scheda. Date e ore nel formato scelto in Aspetto. Con le Spese v2 una
+// spunta aggiunge il report spese in coda (un solo PDF).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
@@ -15,6 +16,12 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/budget/export/budget_export_loader.dart';
+import 'package:amaterasutrip/features/trips/budget/export/budget_export_model.dart';
+import 'package:amaterasutrip/features/trips/budget/export/budget_export_writer.dart';
+import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/expenses/trip_expenses_export_button.dart';
+import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'trip_export_data.dart';
 import 'trip_pdf_summary.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -24,6 +31,8 @@ class TripExportPdfBlock extends ConsumerStatefulWidget {
     super.key,
     required this.tripId,
     this.print = amaterasuPrintHtml,
+    this.expensesOption = amaterasuSpeseV2Enabled,
+    this.loadExpenses = loadBudgetExport,
   });
 
   final String tripId;
@@ -31,12 +40,19 @@ class TripExportPdfBlock extends ConsumerStatefulWidget {
   /// Opens the page to print; replaced in tests.
   final bool Function(String html) print;
 
+  /// Shows the "add the expenses report" tick (Spese v2).
+  final bool expensesOption;
+
+  /// Reads the expenses report; replaced in tests.
+  final Future<BudgetExport> Function(BudgetApi api) loadExpenses;
+
   @override
   ConsumerState<TripExportPdfBlock> createState() => _TripExportPdfBlockState();
 }
 
 class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
   bool _busy = false;
+  bool _withExpenses = false;
 
   Future<void> _open() async {
     final l10n = AppLocalizations.of(context)!;
@@ -46,6 +62,17 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
     setState(() => _busy = true);
     try {
       final data = await ref.read(tripExportLoaderProvider)(widget.tripId);
+      var extra = '';
+      if (widget.expensesOption && _withExpenses) {
+        final api = ref.read(tripStaysBudgetApiProvider(widget.tripId));
+        final export = await widget.loadExpenses(api);
+        if (!mounted) return;
+        final it = Localizations.localeOf(context).languageCode == 'it';
+        extra = BudgetExportWriter(
+          export,
+          TripExpensesExportButton.texts(l10n, it),
+        ).section(title: l10n.exportExpensesTitle);
+      }
       if (!mounted) return;
       final html = TripPdfSummary.html(
         trip: TripPdfTrip(
@@ -60,6 +87,7 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
         dayOf: (d) => AmaterasuDates.day(context, d),
         timeOf: (t) => AmaterasuDates.time(context, t),
         now: DateTime.now(),
+        extra: extra,
       );
       if (!widget.print(html)) {
         showAmaterasuMessageOn(messenger, l10n.exportPdfBlocked);
@@ -85,6 +113,22 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
           l10n.exportPdfBody,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
+        if (widget.expensesOption)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.exportPdfWithExpenses,
+                  style: const TextStyle(color: AmaterasuColors.textPrimary),
+                ),
+              ),
+              Switch(
+                key: const Key('export-pdf-expenses'),
+                value: _withExpenses,
+                onChanged: (v) => setState(() => _withExpenses = v),
+              ),
+            ],
+          ),
         const SizedBox(height: AmaterasuSpacing.md),
         AmaterasuButton.large(
           key: const Key('export-pdf-open'),
