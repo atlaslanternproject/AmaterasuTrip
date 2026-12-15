@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuFilterBar extends StatelessWidget {
   const AmaterasuFilterBar({
@@ -17,7 +20,7 @@ class AmaterasuFilterBar extends StatelessWidget {
     required this.onOpen,
     required this.onClear,
     this.sortLabel,
-    this.padding = const EdgeInsets.fromLTRB(16, 0, 16, 10),
+    this.padding = const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.legacy10),
   });
 
   final String keyPrefix;
@@ -59,7 +62,7 @@ class AmaterasuFilterBar extends StatelessWidget {
                     : AmaterasuColors.borderStrong,
               ),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.md),
               ),
             ),
             icon: const Icon(Icons.tune_rounded, size: 18),
@@ -72,7 +75,7 @@ class AmaterasuFilterBar extends StatelessWidget {
               sort,
               style: const TextStyle(
                 color: AmaterasuColors.textMuted,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
               ),
             ),
           if (active) ...[
@@ -82,7 +85,7 @@ class AmaterasuFilterBar extends StatelessWidget {
                 key: Key('$keyPrefix-filters-count'),
                 style: const TextStyle(
                   color: AmaterasuColors.textSecondary,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                 ),
               ),
             TextButton(

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class AmaterasuFoldSection extends StatefulWidget {
   const AmaterasuFoldSection({
@@ -41,20 +43,20 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
     final summary = widget.summary;
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
             onTap: () => setState(() => _open = !_shown),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy14, AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm2),
               child: Row(
                 children: [
                   Icon(
@@ -71,7 +73,7 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
                           widget.title,
                           style: const TextStyle(
                             color: AmaterasuColors.textPrimary,
-                            fontSize: 16,
+                            fontSize: AmaterasuTextSize.legacy16,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -82,7 +84,7 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               color: AmaterasuColors.textSecondary,
-                              fontSize: 13,
+                              fontSize: AmaterasuTextSize.bodySmall,
                             ),
                           ),
                       ],
@@ -98,7 +100,7 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
           ),
           if (_shown)
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy14, 0, AmaterasuSpacing.legacy14, AmaterasuSpacing.legacy14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: widget.children,

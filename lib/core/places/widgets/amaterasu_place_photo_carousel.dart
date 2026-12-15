@@ -17,6 +17,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_place_photo_marks.dart';
 import 'amaterasu_place_photo_parts.dart';
 import 'amaterasu_place_photo_viewer.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuPlacePhotoCarousel extends ConsumerStatefulWidget {
   const AmaterasuPlacePhotoCarousel({
@@ -108,7 +109,7 @@ class _CarouselState extends ConsumerState<AmaterasuPlacePhotoCarousel> {
                   Align(
                     alignment: Alignment.bottomRight,
                     child: Padding(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(AmaterasuSpacing.sm),
                       child: TextButton.icon(
                         key: Key('$prefix-photo-load'),
                         style: TextButton.styleFrom(

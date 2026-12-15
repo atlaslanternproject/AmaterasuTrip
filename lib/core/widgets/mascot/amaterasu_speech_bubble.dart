@@ -9,6 +9,7 @@ import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
 import 'hikari_lines.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class AmaterasuSpeechBubble extends StatefulWidget {
   const AmaterasuSpeechBubble({
@@ -56,7 +57,7 @@ class _AmaterasuSpeechBubbleState extends State<AmaterasuSpeechBubble> {
             l10n.mascotLabel,
             style: const TextStyle(
               color: AmaterasuColors.primary,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -66,7 +67,7 @@ class _AmaterasuSpeechBubbleState extends State<AmaterasuSpeechBubble> {
             key: const Key('hikari-line'),
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.sm),

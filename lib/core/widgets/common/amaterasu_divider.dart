@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../../theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuDivider extends StatelessWidget {
   final String? text;
@@ -14,7 +15,7 @@ class AmaterasuDivider extends StatelessWidget {
       children: [
         const Expanded(child: Divider(color: AmaterasuColors.border)),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm2),
           child: Text(
             text ?? l10n.commonOr,
             style: const TextStyle(color: AmaterasuColors.white54),

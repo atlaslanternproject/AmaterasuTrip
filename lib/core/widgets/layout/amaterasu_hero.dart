@@ -3,6 +3,7 @@
 // L'immagine panoramica di prima (banner_login.png) resta nel progetto.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Height of the logo on the sign-in pages.
 const double amaterasuHeroLogoHeight = 220;
@@ -13,7 +14,7 @@ class AmaterasuHero extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         Semantics(
           image: true,
           label: 'Amaterasu Trip',
@@ -24,7 +25,7 @@ class AmaterasuHero extends StatelessWidget {
             fit: BoxFit.contain,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AmaterasuSpacing.legacy20),
       ],
     );
   }

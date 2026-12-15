@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 
 import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 enum AmaterasuStatusTone { success, warning, error, neutral }
 
@@ -39,7 +41,7 @@ class AmaterasuStatusPill extends StatelessWidget {
     label: label,
     excludeSemantics: true,
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
@@ -50,7 +52,7 @@ class AmaterasuStatusPill extends StatelessWidget {
         children: [
           if (icon != null) ...[
             Icon(icon, size: 14, color: color),
-            const SizedBox(width: 5),
+            const SizedBox(width: AmaterasuSpacing.legacy5),
           ],
           Flexible(
             child: Text(
@@ -58,7 +60,7 @@ class AmaterasuStatusPill extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: color,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
                 fontWeight: FontWeight.w700,
               ),
             ),

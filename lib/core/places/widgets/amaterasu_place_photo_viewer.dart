@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_place_photo_parts.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<void> showAmaterasuPhotoViewer(
   BuildContext context, {
@@ -19,7 +20,7 @@ Future<void> showAmaterasuPhotoViewer(
   context: context,
   builder: (_) => Dialog(
     backgroundColor: AmaterasuColors.surfaceDeep,
-    insetPadding: const EdgeInsets.all(12),
+    insetPadding: const EdgeInsets.all(AmaterasuSpacing.sm2),
     clipBehavior: Clip.antiAlias,
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 820, maxHeight: 560),

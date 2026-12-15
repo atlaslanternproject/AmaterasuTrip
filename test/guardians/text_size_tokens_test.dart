@@ -11,24 +11,6 @@ void main() {
     // Eccezioni: file che oggi non rispettano la regola. Ognuno è
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
-      'lib/core/changelog/amaterasu_whats_new.dart', // da sistemare
-      'lib/core/places/widgets/amaterasu_contact_dialog.dart', // da sistemare
-      'lib/core/places/widgets/amaterasu_contact_row.dart', // da sistemare
-      'lib/core/places/widgets/amaterasu_place_photo_marks.dart', // da sistemare
-      'lib/core/places/widgets/amaterasu_place_photo_parts.dart', // da sistemare
-      'lib/core/time_zones/amaterasu_zone_field.dart', // da sistemare
-      'lib/core/widgets/buttons/amaterasu_button_large.dart', // da sistemare
-      'lib/core/widgets/common/amaterasu_pill.dart', // da sistemare
-      'lib/core/widgets/common/amaterasu_status_pill.dart', // da sistemare
-      'lib/core/widgets/dialogs/amaterasu_confirm.dart', // da sistemare
-      'lib/core/widgets/feedback/amaterasu_error_box.dart', // da sistemare
-      'lib/core/widgets/feedback/amaterasu_toast.dart', // da sistemare
-      'lib/core/widgets/filters/amaterasu_filter_bar.dart', // da sistemare
-      'lib/core/widgets/filters/amaterasu_filter_sheet.dart', // da sistemare
-      'lib/core/widgets/inputs/amaterasu_fold_section.dart', // da sistemare
-      'lib/core/widgets/mascot/amaterasu_speech_bubble.dart', // da sistemare
-      'lib/core/widgets/navigation/amaterasu_bottom_bar.dart', // da sistemare
-      'lib/core/widgets/settings/amaterasu_settings_card.dart', // da sistemare (modulo approvato o spese)
       'lib/features/auth/presentation/pages/create_username_page.dart', // da sistemare
       'lib/features/auth/presentation/pages/google_auth.dart', // da sistemare
       'lib/features/auth/presentation/widgets/login_card.dart', // da sistemare

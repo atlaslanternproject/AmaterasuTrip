@@ -13,6 +13,8 @@ import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_sheet.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Size of Hikari in the popups.
 const double amaterasuPopupMascotSize = 96;
@@ -100,7 +102,7 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
         ? setState(() => _second = true)
         : Navigator.pop(context, true);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.lg, AmaterasuSpacing.sm, AmaterasuSpacing.lg, AmaterasuSpacing.lg),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +113,7 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
               mood: mood,
               size: amaterasuPopupMascotSize,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
           ] else if (icon != null) ...[
             Icon(
               icon,
@@ -120,26 +122,26 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
                   ? AmaterasuColors.error
                   : AmaterasuColors.accentBudget,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
           ],
           Text(
             widget.title,
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 18,
+              fontSize: AmaterasuTextSize.legacy18,
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AmaterasuSpacing.sm),
           Text(
             _second ? l10n.uiConfirmAgain : widget.body,
             key: Key('${widget.keyPrefix}-body'),
             style: const TextStyle(
               color: AmaterasuColors.textSecondary,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           Wrap(
             alignment: WrapAlignment.end,
             spacing: 8,

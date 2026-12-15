@@ -13,6 +13,7 @@ import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
 import '../mascot/amaterasu_mascot.dart';
 import '../mascot/hikari_mood.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 /// Size of Hikari in the error box.
 const double amaterasuErrorMascotSize = 56;
@@ -80,7 +81,7 @@ class AmaterasuErrorBox extends StatelessWidget {
                     message,
                     style: const TextStyle(
                       color: AmaterasuColors.textPrimary,
-                      fontSize: 14,
+                      fontSize: AmaterasuTextSize.body,
                     ),
                   ),
                   if (code != null) ...[
@@ -89,7 +90,7 @@ class AmaterasuErrorBox extends StatelessWidget {
                       l10n.uiErrorCode(code!),
                       style: const TextStyle(
                         color: AmaterasuColors.textMuted,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                       ),
                     ),
                   ],

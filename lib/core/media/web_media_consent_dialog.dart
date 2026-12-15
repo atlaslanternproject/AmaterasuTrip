@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<XFile?> showWebMediaConsentDialog({
   required BuildContext context,
@@ -37,7 +38,7 @@ Future<XFile?> showWebMediaConsentDialog({
                       : l10n.webMediaGalleryBody,
                 ),
                 if (hasError) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AmaterasuSpacing.sm2),
                   Text(
                     errorMessage,
                     style: TextStyle(

@@ -3,6 +3,9 @@
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class AmaterasuBottomBar extends StatelessWidget {
   final int selectedIndex;
@@ -19,7 +22,7 @@ class AmaterasuBottomBar extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: AmaterasuColors.surfaceBlack,
-        border: Border(top: BorderSide(color: Color(0xFF3A211B), width: 1)),
+        border: Border(top: BorderSide(color: AmaterasuLegacySurfaces.cFF3A211B, width: 1)),
       ),
       child: NavigationBarTheme(
         data: NavigationBarThemeData(
@@ -34,11 +37,11 @@ class AmaterasuBottomBar extends StatelessWidget {
             final selected = states.contains(WidgetState.selected);
 
             return TextStyle(
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
               fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               color: selected
-                  ? const Color(0xFFFFB06A)
-                  : const Color(0xFFE8D8C8),
+                  ? AmaterasuLegacyTones.cFFFFB06A
+                  : AmaterasuLegacyTones.cFFE8D8C8,
               letterSpacing: 0.2,
             );
           }),
@@ -86,7 +89,7 @@ class _AmaterasuNavIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconColor = selected
         ? AmaterasuColors.accentOrangeLight
-        : const Color(0xFFD9784A);
+        : AmaterasuLegacyTones.cFFD9784A;
     if (!selected) {
       return Icon(icon, size: 27, color: iconColor);
     }
@@ -94,7 +97,7 @@ class _AmaterasuNavIcon extends StatelessWidget {
       icon,
       size: 28,
       color: AmaterasuColors.accentOrangeLight,
-      shadows: const [Shadow(color: Color(0xFFFF6B32), blurRadius: 4)],
+      shadows: const [Shadow(color: AmaterasuLegacyTones.cFFFF6B32, blurRadius: 4)],
     );
   }
 }

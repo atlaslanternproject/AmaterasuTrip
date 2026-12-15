@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuHorizontalStrip extends StatefulWidget {
   const AmaterasuHorizontalStrip({
@@ -18,7 +19,7 @@ class AmaterasuHorizontalStrip extends StatefulWidget {
     this.selected,
     this.previousLabel,
     this.nextLabel,
-    this.padding = const EdgeInsets.symmetric(horizontal: 4),
+    this.padding = const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.xs),
   });
 
   /// Keys: `prefix-strip`, `prefix-strip-prev`, `prefix-strip-next`.

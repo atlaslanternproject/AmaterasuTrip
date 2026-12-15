@@ -16,6 +16,8 @@ import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_changelog.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 abstract final class AmaterasuWhatsNew {
   static const seenKey = 'whatsNew.lastSeenVersion';
@@ -60,13 +62,13 @@ abstract final class AmaterasuWhatsNew {
           final lang = Localizations.localeOf(sheetContext).languageCode;
           return SingleChildScrollView(
             key: const Key('whats-new'),
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.lg, AmaterasuSpacing.sm, AmaterasuSpacing.lg, AmaterasuSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (amaterasuMascotEnabled)
                   const Padding(
-                    padding: EdgeInsets.only(bottom: 8),
+                    padding: EdgeInsets.only(bottom: AmaterasuSpacing.sm),
                     child: AmaterasuMascot(
                       key: Key('whats-new-hikari'),
                       mood: HikariMoods.whatsNew,
@@ -77,13 +79,13 @@ abstract final class AmaterasuWhatsNew {
                   l10n.whatsNewTitle(entry.version),
                   style: const TextStyle(
                     color: AmaterasuColors.textCream,
-                    fontSize: 20,
+                    fontSize: AmaterasuTextSize.title,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 ..._lines(entry.linesFor(lang)),
-                const SizedBox(height: 20),
+                const SizedBox(height: AmaterasuSpacing.legacy20),
                 Align(
                   alignment: Alignment.centerRight,
                   child: AmaterasuButton.primary(
@@ -101,7 +103,7 @@ abstract final class AmaterasuWhatsNew {
   static List<Widget> _lines(List<String> lines) => [
     for (final line in lines)
       Padding(
-        padding: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
         child: Text(
           '• $line',
           style: const TextStyle(color: AmaterasuColors.textPrimary),
@@ -128,13 +130,13 @@ abstract final class AmaterasuWhatsNew {
             child: ListView(
               key: const Key('versions-list'),
               shrinkWrap: true,
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.lg),
               children: [
                 Text(
                   l10n.versionsTitle,
                   style: const TextStyle(
                     color: AmaterasuColors.textCream,
-                    fontSize: 18,
+                    fontSize: AmaterasuTextSize.legacy18,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -146,7 +148,7 @@ abstract final class AmaterasuWhatsNew {
                     subtitle: entry.date == null
                         ? null
                         : Text(dates.formatMediumDate(entry.date!)),
-                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    childrenPadding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
                     expandedCrossAxisAlignment: CrossAxisAlignment.start,
                     children: _lines(entry.linesFor(lang)),
                   ),

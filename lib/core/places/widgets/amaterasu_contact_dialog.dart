@@ -11,6 +11,8 @@ import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_contact_row.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 /// True when there is at least a phone, an email or a website.
 bool amaterasuHasContacts({String? phone, String? email, String? website}) =>
@@ -53,12 +55,12 @@ Future<void> showAmaterasuContactDialog(
     builder: (dialogContext) => AlertDialog(
       key: Key('$keyPrefix-dialog'),
       backgroundColor: AmaterasuColors.surfaceCard,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18)),
       title: Text(
         title,
         style: const TextStyle(
           color: AmaterasuColors.textPrimary,
-          fontSize: 18,
+          fontSize: AmaterasuTextSize.legacy18,
           fontWeight: FontWeight.w700,
         ),
       ),

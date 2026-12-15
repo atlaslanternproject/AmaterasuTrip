@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuContactRow extends StatelessWidget {
   const AmaterasuContactRow({
@@ -33,11 +36,11 @@ class AmaterasuContactRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(bottom: 10),
-    padding: const EdgeInsets.fromLTRB(12, 10, 8, 8),
+    margin: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
+    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.legacy10, AmaterasuSpacing.sm, AmaterasuSpacing.sm),
     decoration: BoxDecoration(
       color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.md),
       border: Border.all(color: AmaterasuColors.borderWarm),
     ),
     child: Column(
@@ -46,22 +49,22 @@ class AmaterasuContactRow extends StatelessWidget {
         Row(
           children: [
             Icon(icon, size: 18, color: AmaterasuColors.accentBudget),
-            const SizedBox(width: 8),
+            const SizedBox(width: AmaterasuSpacing.sm),
             Text(
               label,
               style: const TextStyle(
                 color: AmaterasuColors.textMuted,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AmaterasuSpacing.xs),
         SelectableText(
           value,
           style: const TextStyle(
             color: AmaterasuColors.textPrimary,
-            fontSize: 15,
+            fontSize: AmaterasuTextSize.legacy15,
             fontWeight: FontWeight.w600,
           ),
         ),

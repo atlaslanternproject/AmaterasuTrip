@@ -7,8 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
-const _veil = Color(0xA6000000);
+const _veil = AmaterasuLegacyVeils.cA6000000;
 
 class AmaterasuPhotoCount extends StatelessWidget {
   const AmaterasuPhotoCount({
@@ -27,7 +30,7 @@ class AmaterasuPhotoCount extends StatelessWidget {
     child: Tooltip(
       message: tooltip,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm, vertical: AmaterasuSpacing.legacy3),
         decoration: BoxDecoration(
           color: _veil,
           borderRadius: BorderRadius.circular(AmaterasuRadius.sm),
@@ -40,12 +43,12 @@ class AmaterasuPhotoCount extends StatelessWidget {
               size: 14,
               color: AmaterasuColors.textCream,
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: AmaterasuSpacing.xs),
             Text(
               '$count',
               style: const TextStyle(
                 color: AmaterasuColors.textCream,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
               ),
             ),
           ],
@@ -63,14 +66,14 @@ class AmaterasuGoogleMark extends StatelessWidget {
     left: 6,
     bottom: 6,
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy5, vertical: 1),
       decoration: BoxDecoration(
         color: _veil,
         borderRadius: BorderRadius.circular(AmaterasuRadius.sm),
       ),
       child: Text(
         AppLocalizations.of(context)!.placesGoogleMark,
-        style: const TextStyle(color: AmaterasuColors.textCream, fontSize: 9),
+        style: const TextStyle(color: AmaterasuColors.textCream, fontSize: AmaterasuTextSize.legacy9),
       ),
     ),
   );

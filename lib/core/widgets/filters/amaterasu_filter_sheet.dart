@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AmaterasuFilterOption {
   const AmaterasuFilterOption({
@@ -65,7 +67,7 @@ Future<void> showAmaterasuFilterSheet<F>(
 
           return SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -76,7 +78,7 @@ Future<void> showAmaterasuFilterSheet<F>(
                           l10n.filtersTitle,
                           style: const TextStyle(
                             color: AmaterasuColors.textPrimary,
-                            fontSize: 20,
+                            fontSize: AmaterasuTextSize.title,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -115,7 +117,7 @@ Future<void> showAmaterasuFilterSheet<F>(
                       ],
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AmaterasuSpacing.md),
                   Align(
                     alignment: Alignment.centerRight,
                     child: FilledButton(
@@ -162,12 +164,12 @@ class _Title extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 16, bottom: 8),
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.md, bottom: AmaterasuSpacing.sm),
     child: Text(
       text,
       style: const TextStyle(
         color: AmaterasuColors.textSecondary,
-        fontSize: 13,
+        fontSize: AmaterasuTextSize.bodySmall,
         fontWeight: FontWeight.w600,
       ),
     ),

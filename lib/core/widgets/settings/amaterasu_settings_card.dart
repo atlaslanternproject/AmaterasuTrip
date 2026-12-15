@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class AmaterasuSettingsCard extends StatelessWidget {
   const AmaterasuSettingsCard({
@@ -32,12 +35,12 @@ class AmaterasuSettingsCard extends StatelessWidget {
   static const Color _subtitleColor = AmaterasuColors.textMuted;
   static const Color _chevronColor = AmaterasuColors.textWarm;
 
-  static const Color _disabledCardColor = Color(0xFF171412);
-  static const Color _disabledBorderColor = Color(0xFF2B2724);
-  static const Color _disabledIconColor = Color(0xFF6D6761);
-  static const Color _disabledTitleColor = Color(0xFF77716B);
-  static const Color _disabledSubtitleColor = Color(0xFF5F5A55);
-  static const Color _disabledChevronColor = Color(0xFF5F5A55);
+  static const Color _disabledCardColor = AmaterasuLegacySurfaces.cFF171412;
+  static const Color _disabledBorderColor = AmaterasuLegacySurfaces.cFF2B2724;
+  static const Color _disabledIconColor = AmaterasuLegacyTones.cFF6D6761;
+  static const Color _disabledTitleColor = AmaterasuLegacyTones.cFF77716B;
+  static const Color _disabledSubtitleColor = AmaterasuLegacyTones.cFF5F5A55;
+  static const Color _disabledChevronColor = AmaterasuLegacyTones.cFF5F5A55;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +81,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
+                    horizontal: AmaterasuSpacing.md,
                     vertical: 15,
                   ),
                   child: Row(
@@ -96,7 +99,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
                         ),
                         child: Icon(icon, color: effectiveIconColor, size: 23),
                       ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: AmaterasuSpacing.legacy14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +108,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
                               title,
                               style: TextStyle(
                                 color: effectiveTitleColor,
-                                fontSize: 16,
+                                fontSize: AmaterasuTextSize.legacy16,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -116,14 +119,14 @@ class AmaterasuSettingsCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: effectiveSubtitleColor,
-                                fontSize: 12,
+                                fontSize: AmaterasuTextSize.label,
                                 height: 1.25,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: AmaterasuSpacing.legacy10),
                       Icon(
                         enabled && isExpanded
                             ? Icons.keyboard_arrow_down
@@ -136,7 +139,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
                 ),
                 if (showExpandedContent)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.md),
                     child: Column(children: _withSpacing(children)),
                   ),
               ],

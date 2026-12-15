@@ -11,12 +11,6 @@ void main() {
     // Eccezioni: file che oggi non rispettano la regola. Ognuno è
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
-      'lib/core/places/widgets/amaterasu_contact_dialog.dart', // da sistemare
-      'lib/core/places/widgets/amaterasu_contact_row.dart', // da sistemare
-      'lib/core/places/widgets/amaterasu_place_photo_parts.dart', // da sistemare
-      'lib/core/widgets/auth/amaterasu_email_verification_card.dart', // da sistemare
-      'lib/core/widgets/filters/amaterasu_filter_bar.dart', // da sistemare
-      'lib/core/widgets/inputs/amaterasu_fold_section.dart', // da sistemare
       'lib/features/auth/presentation/widgets/login_card.dart', // da sistemare
       'lib/features/auth/presentation/widgets/register_card.dart', // da sistemare
       'lib/features/settings/presentation/pages/account/account_delete_dialog.dart', // da sistemare (modulo approvato o spese)

@@ -26,7 +26,7 @@ extension _AmaterasuButtonLarge on AmaterasuButton {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (leading != null) ...[leading!, const SizedBox(width: 12)],
+                  if (leading != null) ...[leading!, const SizedBox(width: AmaterasuSpacing.sm2)],
                   // Flexible: a long label (or large text) wraps instead of
                   // overflowing; when it fits nothing changes.
                   Flexible(
@@ -36,7 +36,7 @@ extension _AmaterasuButtonLarge on AmaterasuButton {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 18,
+                        fontSize: AmaterasuTextSize.legacy18,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

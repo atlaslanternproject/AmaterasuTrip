@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
 class AmaterasuEmailVerificationCard extends StatelessWidget {
   final String title;
@@ -31,10 +34,10 @@ class AmaterasuEmailVerificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(compact ? 16 : 24),
+      padding: EdgeInsets.all(compact ? 16 : AmaterasuSpacing.lg),
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1E26),
-        borderRadius: BorderRadius.circular(20),
+        color: AmaterasuLegacySurfaces.cFF1C1E26,
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -50,7 +53,7 @@ class AmaterasuEmailVerificationCard extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white,
+              color: AmaterasuColors.white,
               fontSize: compact ? 20 : 26,
               fontWeight: FontWeight.bold,
             ),
@@ -68,17 +71,17 @@ class AmaterasuEmailVerificationCard extends StatelessWidget {
           SizedBox(height: compact ? 14 : 20),
           if (message != null) ...[
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
               decoration: BoxDecoration(
                 color: Colors.red.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 border: Border.all(
                   color: Colors.redAccent.withValues(alpha: 0.40),
                 ),
               ),
               child: Text(
                 message!,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: AmaterasuColors.white),
               ),
             ),
             const SizedBox(height: AmaterasuSpacing.md),

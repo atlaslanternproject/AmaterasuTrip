@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 enum AmaterasuToastKind { success, info, warning }
 
@@ -110,7 +111,7 @@ class _ToastLayer extends StatelessWidget {
                             message,
                             style: const TextStyle(
                               color: AmaterasuColors.textPrimary,
-                              fontSize: 14,
+                              fontSize: AmaterasuTextSize.body,
                             ),
                           ),
                         ),
