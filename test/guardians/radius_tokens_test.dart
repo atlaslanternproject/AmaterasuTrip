@@ -11,8 +11,6 @@ void main() {
     // Eccezioni: file che oggi non rispettano la regola. Ognuno è
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
-      'lib/features/auth/presentation/widgets/login_card.dart', // da sistemare
-      'lib/features/auth/presentation/widgets/register_card.dart', // da sistemare
       'lib/features/settings/presentation/pages/account/account_delete_dialog.dart', // da sistemare (modulo approvato o spese)
       'lib/features/settings/presentation/pages/account/account_delete_page.dart', // da sistemare (modulo approvato o spese)
       'lib/features/settings/presentation/pages/account/account_email_widgets.dart', // da sistemare (modulo approvato o spese)

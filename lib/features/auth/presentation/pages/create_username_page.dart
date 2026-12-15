@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class CreateUsernamePage extends ConsumerStatefulWidget {
   const CreateUsernamePage({super.key, this.returnTo});
@@ -41,7 +42,7 @@ class _CreateUsernamePageState extends ConsumerState<CreateUsernamePage> {
           children: [
             Text(
               l10n.createUsernameSubtitle,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: AmaterasuTextSize.number, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: AmaterasuSpacing.lg),
             TextField(

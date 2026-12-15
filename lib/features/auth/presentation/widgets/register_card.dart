@@ -19,6 +19,9 @@ import '../../../../l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/links/amaterasu_privacy_url.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
 class RegisterCard extends ConsumerStatefulWidget {
   const RegisterCard({super.key, this.returnTo});
@@ -53,9 +56,9 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           Text(
             l10n.authCreateAccount,
             style: const TextStyle(
-              fontSize: 26,
+              fontSize: AmaterasuTextSize.legacy26,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AmaterasuColors.white,
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.lg),
@@ -94,10 +97,10 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           const SizedBox(height: AmaterasuSpacing.sm),
           if (registerError != null) ...[
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
               decoration: BoxDecoration(
                 color: Colors.red.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 border: Border.all(
                   color: Colors.redAccent.withValues(alpha: 0.40),
                 ),
@@ -109,11 +112,11 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
                     Icons.warning_amber_rounded,
                     color: Colors.redAccent,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AmaterasuSpacing.legacy10),
                   Expanded(
                     child: Text(
                       registerError!,
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: AmaterasuColors.white),
                     ),
                   ),
                 ],
@@ -170,9 +173,9 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
               }
             },
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           const AmaterasuDivider(),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           AmaterasuGoogleButton(
             onPressed: () {
               context.go(
@@ -181,7 +184,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             },
           ),
           if (amaterasuDiscordEnabled) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             AmaterasuDiscordButton(onPressed: () {}),
           ],
           const SizedBox(height: AmaterasuSpacing.md),

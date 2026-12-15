@@ -10,6 +10,7 @@ import 'package:amaterasutrip/core/navigation/invite_auth_return.dart';
 import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class GoogleAuth extends ConsumerStatefulWidget {
   const GoogleAuth({super.key, this.returnTo});
@@ -88,7 +89,7 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
                   const SizedBox(height: AmaterasuSpacing.lg),
                   Text(
                     l10n.authGoogleSigningIn,
-                    style: const TextStyle(fontSize: 18),
+                    style: const TextStyle(fontSize: AmaterasuTextSize.legacy18),
                   ),
                 ],
               )

@@ -22,6 +22,9 @@ import '../../../../core/widgets/inputs/amaterasu_password_field.dart';
 import '../../../../core/widgets/inputs/amaterasu_text_field.dart';
 import '../../../../core/storage/remember_me_storage.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
 part 'login_card_login.dart';
 
@@ -58,9 +61,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           Text(
             l10n.authWelcomeBack,
             style: const TextStyle(
-              fontSize: 26,
+              fontSize: AmaterasuTextSize.legacy26,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AmaterasuColors.white,
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.lg),
@@ -147,15 +150,15 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           ),
           if (loginError != null)
             Container(
-              margin: const EdgeInsets.only(top: 8),
-              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(top: AmaterasuSpacing.sm),
+              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
               decoration: BoxDecoration(
                 color: Colors.red.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
               ),
               child: Text(
                 getLoginErrorMessage(l10n, loginError!),
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: AmaterasuColors.white),
               ),
             ),
           const SizedBox(height: AmaterasuSpacing.md),
@@ -163,9 +166,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             label: loading ? l10n.authSigningIn : l10n.authSignIn,
             onPressed: loading ? null : login,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           const AmaterasuDivider(),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           AmaterasuGoogleButton(
             onPressed: () async {
               try {
@@ -218,10 +221,10 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             },
           ),
           if (amaterasuDiscordEnabled) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             const AmaterasuDiscordButton(),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           TextButton(
             onPressed: () {
               context.go(InviteAuthReturn.route('/register', widget.returnTo));

@@ -65,7 +65,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                 const AmaterasuHero(),
                 const SizedBox(height: AmaterasuSpacing.lg),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg),
                   child: AmaterasuEmailVerificationCard(
                     title: l10n.authVerifyEmailTitle,
                     description: l10n.authVerifyEmailDescription,
@@ -77,7 +77,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                     compact: true,
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: AmaterasuSpacing.legacy40),
               ],
             ),
           ),

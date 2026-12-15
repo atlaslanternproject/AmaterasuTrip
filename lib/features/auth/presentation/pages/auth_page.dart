@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/widgets/layout/amaterasu_background.dart';
 import '../../../../core/widgets/layout/amaterasu_hero.dart';
 import '../widgets/login_card.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AuthPage extends StatelessWidget {
   const AuthPage({super.key, this.returnTo});
@@ -24,9 +25,9 @@ class AuthPage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const AmaterasuHero(),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AmaterasuSpacing.sm2),
                         LoginCard(returnTo: returnTo),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: AmaterasuSpacing.legacy40),
                       ],
                     ),
                   ),
