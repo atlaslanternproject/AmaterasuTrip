@@ -1852,6 +1852,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get cropTitle => 'Crop the photo';
+
+  @override
+  String get cropCover => 'Cover 16:9';
+
+  @override
+  String get cropSquare => 'Square';
+
+  @override
+  String get cropFree => 'Free';
+
+  @override
+  String get cropRotate => 'Rotate';
+
+  @override
+  String get cropUse => 'Use';
+
+  @override
+  String get cropHint => 'Drag to move, pinch or use the wheel to zoom';
+
+  @override
+  String get cropError => 'The photo could not be cropped.';
+
+  @override
   String get restaurantPriceCheap => 'Cheap';
 
   @override

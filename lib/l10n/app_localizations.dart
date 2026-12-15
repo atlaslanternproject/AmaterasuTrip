@@ -3677,6 +3677,54 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @cropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop the photo'**
+  String get cropTitle;
+
+  /// No description provided for @cropCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover 16:9'**
+  String get cropCover;
+
+  /// No description provided for @cropSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get cropSquare;
+
+  /// No description provided for @cropFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get cropFree;
+
+  /// No description provided for @cropRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get cropRotate;
+
+  /// No description provided for @cropUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get cropUse;
+
+  /// No description provided for @cropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move, pinch or use the wheel to zoom'**
+  String get cropHint;
+
+  /// No description provided for @cropError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be cropped.'**
+  String get cropError;
+
   /// No description provided for @restaurantPriceCheap.
   ///
   /// In en, this message translates to:

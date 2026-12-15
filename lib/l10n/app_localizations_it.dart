@@ -1852,6 +1852,30 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get cropTitle => 'Ritaglia la foto';
+
+  @override
+  String get cropCover => 'Copertina 16:9';
+
+  @override
+  String get cropSquare => 'Quadrato';
+
+  @override
+  String get cropFree => 'Libero';
+
+  @override
+  String get cropRotate => 'Ruota';
+
+  @override
+  String get cropUse => 'Usa';
+
+  @override
+  String get cropHint => 'Trascina per spostare, pizzica o usa la rotellina per lo zoom';
+
+  @override
+  String get cropError => 'Non è stato possibile ritagliare la foto.';
+
+  @override
   String get restaurantPriceCheap => 'Economico';
 
   @override
