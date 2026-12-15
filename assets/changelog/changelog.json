@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.133.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): una modifica a una spesa di gruppo senza rifiuti vale da sola dopo 3 giorni; prima decide l'organizzatore."],
+      "en": ["Expenses (in preparation, not visible yet): a change to a group expense with no rejections applies by itself after 3 days; before that the organiser decides."]
+    },
+    {
       "version": "1.132.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): controlli automatici e prove manuali delle nuove spese."],

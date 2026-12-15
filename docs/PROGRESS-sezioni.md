@@ -100,6 +100,12 @@ prove manuali (sezione 9 della checklist del budget), docs/REPORT-SPESE-V2.md
 con i file vecchi da togliere dopo il tuo ok (NON tolti). Migrazione: non serve
 (stessi documenti di oggi). Decisioni del 15/12: regola dei 3 giorni SÌ (senza
 deploy), pagatori multipli NO (idea 2.x).
+Regola dei 3 giorni (spese-v2/regola-3-giorni, 1.133.0): funzione
+settleBudgetRevision (budget-settle-revision.ts) e blocco comune
+budget-revision-apply.ts usato anche da approveBudgetRevision (stesso
+comportamento, test con emulatori emu_settle_revision); nell'app
+spese_v2_revision_rule.dart nel pannello delle modifiche. NON pubblicata: il
+deploy lo fa Yato dopo il backup (ordine nelle note private).
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)

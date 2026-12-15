@@ -19,6 +19,7 @@ storage.rules, nessun deploy, nessun dato riscritto.
 | 3 Home e Conti | spese-v2/home-e-conti | 1.130.0+154 | Parziale |
 | 4 Budget, computer, report | spese-v2/budget-computer-report | 1.131.0+155 | Parziale |
 | 5 Pulizia | spese-v2/pulizia | 1.132.0+156 | Fatto |
+| Regola dei 3 giorni | spese-v2/regola-3-giorni | 1.133.0+157 | Fatto, da pubblicare |
 
 ### 1 Base
 - Conti più corti: `budget_min_transfers.dart` (app) e
@@ -86,9 +87,9 @@ Restano: budget_dialog_chrome.dart e budget_currency_choice.dart (usati
 anche altrove), tutti i calcoli e BudgetApi.
 
 ## Decisioni del 15/12/2026
-1. Regola dei 3 giorni sul server: SÌ. La funzione si scrive con i suoi test
-   (branch dopo la pulizia); il deploy lo fai tu dopo il backup
-   (docs/v2.0.0/BACKUP.md, privato).
+1. Regola dei 3 giorni sul server: SÌ. Fatta: settleBudgetRevision con test
+   con emulatori; approveBudgetRevision usa lo stesso blocco. Il deploy lo
+   fai tu dopo il backup (ordine nelle note private).
 2. Più persone in "Chi ha pagato": NO per ora. Idea 2.x: pagatori multipli
    (cambio della funzione di creazione e del popup, passo 2).
 3. Parti mancanti del passo 4 (budget Il mio / Del gruppo con media al
