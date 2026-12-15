@@ -9,7 +9,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'amaterasu_nav_destinations.dart';
+import 'amaterasu_nav_flame.dart';
 
 class AmaterasuBottomBar extends StatelessWidget {
   final int selectedIndex;
@@ -89,13 +91,19 @@ class _AmaterasuNavIcon extends StatelessWidget {
     if (!selected) {
       return Icon(icon, size: 27, color: iconColor);
     }
-    return Icon(
+    final active = Icon(
       icon,
       size: 28,
       color: AmaterasuColors.accentOrangeLight,
       shadows: const [
         Shadow(color: AmaterasuLegacyTones.cFFFF6B32, blurRadius: 4),
       ],
+    );
+    if (!amaterasuNavFlameEnabled) return active;
+    // Step 6i: a small flame above the active voice.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [const AmaterasuNavFlame(), active],
     );
   }
 }
