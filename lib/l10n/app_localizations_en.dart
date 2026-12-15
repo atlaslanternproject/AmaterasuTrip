@@ -6808,6 +6808,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteSave => 'Check and save';
 
   @override
+  String get sectionsViewLine => 'Line';
+
+  @override
+  String transportLineStops(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop in $place',
+      zero: 'direct',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String transportLineCode(String code) {
+    return 'Code $code';
+  }
+
+  @override
   String get pasteHintShort => 'From the email: dates, times and codes, no AI';
 
   @override

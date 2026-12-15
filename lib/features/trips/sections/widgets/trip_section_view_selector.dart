@@ -1,6 +1,7 @@
 // Selettore della vista di una sezione: il controllo segmentato comune
 // (TripSectionSegments, stesso SegmentedButton della bucket list e degli
-// alloggi) con Card, Elenco e Dettagli, scorrevole su schermo stretto.
+// alloggi) con Card, Elenco e Dettagli, scorrevole su schermo stretto. Con
+// amaterasuSectionsV2Enabled solo Card ed Elenco (o il nome dato, es. Linea).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,11 @@ class TripSectionViewSelector extends StatelessWidget {
     required this.keyPrefix,
     required this.view,
     required this.onChanged,
+    this.listLabel,
   });
+
+  /// Nome della seconda vista al posto di "Elenco" (Trasporti: Linea).
+  final String? listLabel;
 
   final String keyPrefix;
   final TripSectionView view;
@@ -26,11 +31,16 @@ class TripSectionViewSelector extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionSegments<TripSectionView>(
       keyPrefix: keyPrefix,
-      values: TripSectionView.values,
+      values: amaterasuSectionsV2Enabled
+          ? const [TripSectionView.cards, TripSectionView.list]
+          : TripSectionView.values,
       codeOf: (v) => v.code,
       labelOf: (v) => switch (v) {
         TripSectionView.cards => l10n.sectionsViewCards,
-        TripSectionView.list => l10n.sectionsViewList,
+        TripSectionView.list =>
+          amaterasuSectionsV2Enabled && listLabel != null
+              ? listLabel!
+              : l10n.sectionsViewList,
         TripSectionView.details => l10n.sectionsViewDetails,
       },
       iconOf: (v) => switch (v) {

@@ -4,6 +4,9 @@
 
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
+import 'widgets/trip_transport_line_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
@@ -124,52 +127,59 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
               ),
               view: view,
               onView: changeView,
+              listLabel: l10n.sectionsViewLine,
             ),
             Expanded(
-              child: TripSectionList<TripTransport>(
-                itinerarySection: TripSearchSection.transports,
-                keyPrefix: 'transport',
-                items: shown,
-                view: view,
-                header: [
-                  TripTransportWarnings(items: items),
-                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
-                ],
-                entryOf: (item) => tripTransportEntry(
-                  context,
-                  item,
-                  nameOf,
-                  now: widget.today,
-                  layover: layovers[item.id],
-                ),
-                statusOf: (item) => (
-                  TripSectionLabels.status(item.status, l10n),
-                  TripSectionLabels.statusColor(item.status),
-                ),
-                onEdit: _edit,
-                canDelete: (item) =>
-                    uid != null &&
-                    (uid == item.createdByUid || uid == ownerUid),
-                onDelete: (item) => confirmTripSectionDelete(
-                  context,
-                  keyPrefix: 'transport',
-                  name: TripTransportLabels.title(item, l10n),
-                  delete: () => store.delete(item),
-                ),
-                api: api,
-                expenseOf: (item) => TripSectionExpenseTarget(
-                  keyPrefix: 'transport',
-                  id: item.id,
-                  title: TripTransportLabels.title(item, l10n),
-                  category: 'transport',
-                  date: item.departureDate,
-                  minorUnits: item.estimatedCostMinorUnits,
-                  currency: item.estimatedCostCurrency,
-                  expenseId: item.expenseId,
-                  link: (expenseId) => store.linkExpense(item, expenseId),
-                ),
-                launch: widget.launch,
-              ),
+              child: amaterasuSectionsV2Enabled && view == TripSectionView.list
+                  ? TripTransportLineView(
+                      items: shown,
+                      onOpen: _edit,
+                      header: [TripTransportWarnings(items: items)],
+                    )
+                  : TripSectionList<TripTransport>(
+                      itinerarySection: TripSearchSection.transports,
+                      keyPrefix: 'transport',
+                      items: shown,
+                      view: view,
+                      header: [
+                        TripTransportWarnings(items: items),
+                        if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                      ],
+                      entryOf: (item) => tripTransportEntry(
+                        context,
+                        item,
+                        nameOf,
+                        now: widget.today,
+                        layover: layovers[item.id],
+                      ),
+                      statusOf: (item) => (
+                        TripSectionLabels.status(item.status, l10n),
+                        TripSectionLabels.statusColor(item.status),
+                      ),
+                      onEdit: _edit,
+                      canDelete: (item) =>
+                          uid != null &&
+                          (uid == item.createdByUid || uid == ownerUid),
+                      onDelete: (item) => confirmTripSectionDelete(
+                        context,
+                        keyPrefix: 'transport',
+                        name: TripTransportLabels.title(item, l10n),
+                        delete: () => store.delete(item),
+                      ),
+                      api: api,
+                      expenseOf: (item) => TripSectionExpenseTarget(
+                        keyPrefix: 'transport',
+                        id: item.id,
+                        title: TripTransportLabels.title(item, l10n),
+                        category: 'transport',
+                        date: item.departureDate,
+                        minorUnits: item.estimatedCostMinorUnits,
+                        currency: item.estimatedCostCurrency,
+                        expenseId: item.expenseId,
+                        link: (expenseId) => store.linkExpense(item, expenseId),
+                      ),
+                      launch: widget.launch,
+                    ),
             ),
           ],
         );

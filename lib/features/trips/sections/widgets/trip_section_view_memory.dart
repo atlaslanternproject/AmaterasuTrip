@@ -1,7 +1,10 @@
 // Vista scelta (Card, Elenco, Dettagli) di una sezione, ricordata per
 // utente e viaggio. Spostata senza cambiamenti da trip_section_toolbar.dart.
+// Con amaterasuSectionsV2Enabled Dettagli diventa Elenco (tavola Sezione).
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import '../data/trip_section_view_preferences.dart';
 import '../models/trip_section_view.dart';
@@ -20,7 +23,13 @@ mixin TripSectionViewMemory<W extends StatefulWidget> on State<W> {
     final uid = viewUid;
     if (uid == null) return;
     TripSectionViewPreferences.load(viewSection, uid, viewTripId).then((saved) {
-      if (saved != null && mounted) setState(() => view = saved);
+      if (saved == null || !mounted) return;
+      setState(
+        () => view =
+            amaterasuSectionsV2Enabled && saved == TripSectionView.details
+            ? TripSectionView.list
+            : saved,
+      );
     });
   }
 

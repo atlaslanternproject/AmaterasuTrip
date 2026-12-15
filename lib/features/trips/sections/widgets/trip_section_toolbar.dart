@@ -48,7 +48,11 @@ class TripSectionToolbar extends StatefulWidget {
     required this.onClear,
     this.shown,
     this.total,
+    this.listLabel,
   });
+
+  /// Nome della vista Elenco (vedi TripSectionViewSelector.listLabel).
+  final String? listLabel;
 
   final String keyPrefix;
   final List<TripSectionFilterGroup> groups;
@@ -155,6 +159,7 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
                 keyPrefix: widget.keyPrefix,
                 view: widget.view,
                 onChanged: widget.onView,
+                listLabel: widget.listLabel,
               ),
             ],
           ),

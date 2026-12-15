@@ -12425,6 +12425,24 @@ abstract class AppLocalizations {
   /// **'Check and save'**
   String get pasteSave;
 
+  /// No description provided for @sectionsViewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get sectionsViewLine;
+
+  /// No description provided for @transportLineStops.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{direct} =1{1 stop in {place}} other{{count} stops}}'**
+  String transportLineStops(int count, String place);
+
+  /// No description provided for @transportLineCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String transportLineCode(String code);
+
   /// No description provided for @pasteHintShort.
   ///
   /// In en, this message translates to:
