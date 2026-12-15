@@ -1039,7 +1039,7 @@ class _InformationRow extends StatelessWidget {
         if (showDivider)
           const Padding(
             padding: EdgeInsets.only(left: 54),
-            child: Divider(height: 1, color: AmaterasuColors.borderWarmAlt),
+            child: Divider(height: 1, color: AmaterasuColors.borderWarm),
           ),
       ],
     );

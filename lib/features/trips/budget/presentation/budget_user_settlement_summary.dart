@@ -299,7 +299,7 @@ class _BudgetUserSettlementSummaryState
                     ),
                   ),
                   const Divider(
-                    color: AmaterasuColors.borderStrongAlt,
+                    color: AmaterasuColors.borderStrong,
                     height: 1,
                   ),
                 ],
@@ -403,7 +403,7 @@ class _BudgetUserSettlementSummaryState
                     },
                   ),
                 const Divider(
-                  color: AmaterasuColors.borderStrongAlt,
+                  color: AmaterasuColors.borderStrong,
                   height: 30,
                 ),
                 InkWell(
@@ -481,7 +481,7 @@ class _BudgetUserSettlementSummaryState
                       ],
                     ),
                     const Divider(
-                      color: AmaterasuColors.borderStrongAlt,
+                      color: AmaterasuColors.borderStrong,
                       height: 22,
                     ),
                   ],

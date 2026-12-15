@@ -50,7 +50,7 @@ class TripCurrencySelector extends StatelessWidget {
                 height: 38,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AmaterasuColors.surfaceRaisedAlt,
+                  color: AmaterasuColors.surfaceRaised,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: hasCurrency && hasSymbol

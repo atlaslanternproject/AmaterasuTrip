@@ -29,7 +29,7 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
   static const Color _backgroundColor = AmaterasuColors.surface;
   static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _titleColor = AmaterasuColors.textPrimary;
-  static const Color _subtitleColor = AmaterasuColors.textSecondaryAlt;
+  static const Color _subtitleColor = AmaterasuColors.textSecondary;
   static const Color _dangerColor = Color(0xFFD35C4A);
 
   Future<void> _deleteAccount() async {

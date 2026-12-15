@@ -31,7 +31,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = AmaterasuColors.accentFlame;
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
-  static const Color _borderColor = AmaterasuColors.borderWarmAlt;
+  static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _disabledColor = Color(0xFF3A302B);
 
   final TextEditingController _searchController = TextEditingController();

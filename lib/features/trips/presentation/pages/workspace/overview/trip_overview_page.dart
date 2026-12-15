@@ -69,7 +69,7 @@ class _TripOverviewContent extends StatelessWidget {
   final Trip trip;
   final DateTime now;
 
-  static const Color _titleColor = AmaterasuColors.textCreamSoft;
+  static const Color _titleColor = AmaterasuColors.textCream;
 
   @override
   Widget build(BuildContext context) {

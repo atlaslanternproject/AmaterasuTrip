@@ -31,7 +31,7 @@ class PrivacyExportPage extends StatefulWidget {
 
 class _PrivacyExportPageState extends State<PrivacyExportPage> {
   static const Color _titleColor = AmaterasuColors.textPrimary;
-  static const Color _textColor = AmaterasuColors.textSecondaryAlt;
+  static const Color _textColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = AmaterasuColors.accentGoldDark;
 
   bool _busy = false;

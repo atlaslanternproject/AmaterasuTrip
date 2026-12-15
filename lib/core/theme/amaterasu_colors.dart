@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../config/amaterasu_flags.dart';
+
 class AmaterasuColors {
   AmaterasuColors._();
   static const background = Color(0xFF1A0B08);
@@ -26,9 +28,7 @@ class AmaterasuColors {
   // Testi
   static const textPrimary = Color(0xFFF2E7D5);
   static const textCream = Color(0xFFF5E9DA);
-  static const textCreamSoft = Color(0xFFF4E9DA);
   static const textSecondary = Color(0xFFB7A99B);
-  static const textSecondaryAlt = Color(0xFFB8AAA0);
   static const textMuted = Color(0xFF9E9287);
   static const textWarm = Color(0xFFB89B7A);
 
@@ -45,7 +45,6 @@ class AmaterasuColors {
   static const surfaceSheet = Color(0xFF211914);
   static const surfaceCard = Color(0xFF231915);
   static const surfaceRaised = Color(0xFF241A16);
-  static const surfaceRaisedAlt = Color(0xFF241B17);
   static const surfaceTooltip = Color(0xFF30231E);
   static const surfaceHigh = Color(0xFF332824);
 
@@ -54,25 +53,30 @@ class AmaterasuColors {
 
   // Bordi e tracce
   static const borderWarm = Color(0xFF3A2A20);
-  static const borderWarmAlt = Color(0xFF3A2A24);
   static const borderTrack = Color(0xFF49312B);
-  static const borderStrongAlt = Color(0xFF49342B);
   static const borderStrong = Color(0xFF49352A);
   static const borderAccent = Color(0xFF5A3023);
   static const borderOrange = Color(0xFF68402B);
 
-  // Accenti
+  // Accenti. Con il tema nuovo (amaterasuNewThemeEnabled) gli arancioni
+  // quasi uguali diventano uno solo (accentOrange); i loro nomi si tolgono
+  // dopo l'ok sull'anteprima, perché spenti devono restare identici.
   static const accentBudget = Color(0xFFD96C32);
-  static const accentSettings = Color(0xFFE28A32);
+  static const accentSettings =
+      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFE28A32);
   static const accentGold = Color(0xFFE3A66C);
   static const accentGoldLight = Color(0xFFE8A552);
   static const accentGoldDark = Color(0xFFD49A52);
   static const accentAmber = Color(0xFFF2B45C);
-  static const accentFlame = Color(0xFFE86A3A);
+  static const accentFlame =
+      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFE86A3A);
   static const accentOrange = Color(0xFFE17A43);
-  static const accentOrangeSoft = Color(0xFFE9783D);
-  static const accentOrangeBright = Color(0xFFFF7A3D);
-  static const accentOrangeLight = Color(0xFFFF8A4C);
+  static const accentOrangeSoft =
+      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFE9783D);
+  static const accentOrangeBright =
+      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFFF7A3D);
+  static const accentOrangeLight =
+      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFFF8A4C);
   static const accentVermilion = Color(0xFFE35B28);
   static const accentRose = Color(0xFFD66A5E);
   static const accentSalmon = Color(0xFFFF9B80);

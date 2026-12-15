@@ -26,7 +26,7 @@ class _GoogleDriveFolderBrowserPageState
     extends ConsumerState<GoogleDriveFolderBrowserPage> {
   static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
-  static const Color _surfaceStrongColor = AmaterasuColors.surfaceRaisedAlt;
+  static const Color _surfaceStrongColor = AmaterasuColors.surfaceRaised;
   static const Color _borderColor = AmaterasuColors.surfaceHigh;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;

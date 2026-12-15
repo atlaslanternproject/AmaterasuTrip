@@ -28,8 +28,8 @@ class TripCurrencyPickerSheet extends StatefulWidget {
 }
 
 class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
-  static const Color _fieldColor = AmaterasuColors.surfaceRaisedAlt;
-  static const Color _borderColor = AmaterasuColors.borderWarmAlt;
+  static const Color _fieldColor = AmaterasuColors.surfaceRaised;
+  static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = AmaterasuColors.accentFlame;

@@ -1,6 +1,17 @@
 // Interruttori delle funzioni pronte ma in attesa dell'ok del proprietario:
 // una riga per funzione, con la data e cosa serve per accenderla. Finché
-// sono spenti gli utenti non vedono nulla di diverso.
+// sono spenti gli utenti non vedono nulla di diverso. Gli interruttori
+// della grafica 2.0.0 stanno in amaterasu_flags_ui.dart (riesportato qui).
+
+export 'amaterasu_flags_ui.dart';
+
+/// Anteprima della 2.0.0 (15/12/2026): spenta di serie. Con
+/// `flutter run -d chrome --dart-define=AMATERASU_ANTEPRIMA=true` si
+/// accendono insieme tutti gli interruttori nuovi della 2.0.0 (grafica,
+/// Hikari, Spese v2). Non accende i Collegamenti (servono le regole
+/// pubblicate), Discord, la pulizia del dispositivo né l'avviso di versione.
+/// Elenco completo in docs/v2.0.0/ANTEPRIMA.md (file locale).
+const bool amaterasuPreview = bool.fromEnvironment('AMATERASU_ANTEPRIMA');
 
 /// Avviso "Nuova versione disponibile" sul sito (14/12/2026).
 /// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero.
@@ -19,11 +30,16 @@ const bool amaterasuDeviceWipeEnabled = false;
 
 /// Mascotte Hikari (ok del 10/12/2026) nei popup, negli errori, nelle
 /// sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio. Per
-/// accenderla: ok del proprietario dopo averla vista.
-const bool amaterasuMascotEnabled = false;
+/// accenderla: ok del proprietario dopo averla vista (accesa in anteprima).
+const bool amaterasuMascotEnabled = amaterasuPreview;
 
 /// Collegamenti tra sezioni (prompt del 14/12/2026): gruppo "Dalla bucket
 /// list" in Ristoranti e Luoghi salvati, "Già in…" / "Trasforma in…" sulla
 /// card della bucket list, "Aggiungi a Shopping" nelle checklist. Per
 /// accenderli: regole di Firestore pubblicate e ok del proprietario.
 const bool amaterasuSectionLinksEnabled = false;
+
+/// Spese v2 (prompt del 11/12/2026): nuova sezione Spese costruita accanto
+/// a quella attuale. Per accenderla: ok del proprietario (accesa in
+/// anteprima).
+const bool amaterasuSpeseV2Enabled = amaterasuPreview;

@@ -74,7 +74,7 @@ class TripCloudSelector extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: hasProvider
                           ? _accentColor.withValues(alpha: 0.16)
-                          : AmaterasuColors.surfaceRaisedAlt,
+                          : AmaterasuColors.surfaceRaised,
                       borderRadius: BorderRadius.circular(13),
                     ),
                     child: Icon(

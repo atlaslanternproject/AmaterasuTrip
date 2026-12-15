@@ -70,7 +70,7 @@ class _HeroButton extends StatelessWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon, color: AmaterasuColors.textCreamSoft, size: 23),
+          child: Icon(icon, color: AmaterasuColors.textCream, size: 23),
         ),
       ),
     );

@@ -16,7 +16,7 @@ class DestinationSearchField extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
-  static const Color _borderColor = AmaterasuColors.borderWarmAlt;
+  static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _creamColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = Color(0xFFD95C32);

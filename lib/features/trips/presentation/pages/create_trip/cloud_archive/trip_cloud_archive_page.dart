@@ -321,7 +321,7 @@ class _LocationOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AmaterasuColors.surfaceRaisedAlt,
+      color: AmaterasuColors.surfaceRaised,
       borderRadius: BorderRadius.circular(15),
       child: InkWell(
         onTap: onTap,
@@ -429,7 +429,7 @@ class _ProviderCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? _accentColor.withValues(alpha: 0.12)
-                        : AmaterasuColors.surfaceRaisedAlt,
+                        : AmaterasuColors.surfaceRaised,
                     borderRadius: BorderRadius.circular(13),
                   ),
                   child: isLoading
