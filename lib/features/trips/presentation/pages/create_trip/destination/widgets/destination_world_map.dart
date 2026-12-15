@@ -10,6 +10,9 @@ import 'package:amaterasutrip/core/maps/amaterasu_map_style.dart';
 import 'package:amaterasutrip/core/maps/amaterasu_two_finger_gesture.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 class DestinationWorldMap extends StatefulWidget {
   const DestinationWorldMap({
@@ -119,7 +122,7 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(23),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy23),
         border: Border.all(
           color: _navigationEnabled
               ? _accentColor.withValues(alpha: 0.85)
@@ -137,7 +140,7 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
             : const [],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
         child: SizedBox(
           height: 310,
           child: Stack(
@@ -183,12 +186,12 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
+                      horizontal: AmaterasuSpacing.sm2,
+                      vertical: AmaterasuSpacing.legacy7,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xDD100C0A),
-                      borderRadius: BorderRadius.circular(999),
+                      color: AmaterasuLegacyVeils.cDD100C0A,
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
                       border: Border.all(
                         color: _navigationEnabled
                             ? _accentColor.withValues(alpha: 0.85)
@@ -211,7 +214,7 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                             size: 13,
                             color: _accentColor,
                           ),
-                          const SizedBox(width: 7),
+                          const SizedBox(width: AmaterasuSpacing.legacy7),
                         ],
                         Text(
                           widget.isResolvingLocation
@@ -219,7 +222,7 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                               : widget.label,
                           style: const TextStyle(
                             color: _creamColor,
-                            fontSize: 11,
+                            fontSize: AmaterasuTextSize.legacy11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.1,
                           ),
@@ -240,11 +243,11 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 13,
-                          vertical: 8,
+                          vertical: AmaterasuSpacing.sm,
                         ),
                         decoration: BoxDecoration(
                           color: AmaterasuColors.surfaceDeepOverlay,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
                           border: Border.all(
                             color: _accentColor.withValues(alpha: 0.35),
                           ),
@@ -257,12 +260,12 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                               color: _accentColor,
                               size: 16,
                             ),
-                            const SizedBox(width: 7),
+                            const SizedBox(width: AmaterasuSpacing.legacy7),
                             Text(
                               l10n.destinationMapTapToExplore,
                               style: const TextStyle(
                                 color: _creamColor,
-                                fontSize: 11,
+                                fontSize: AmaterasuTextSize.legacy11,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -280,12 +283,12 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                   child: IgnorePointer(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
+                        horizontal: AmaterasuSpacing.sm2,
+                        vertical: AmaterasuSpacing.sm,
                       ),
                       decoration: BoxDecoration(
                         color: AmaterasuColors.surfaceDeepOverlay,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
                         border: Border.all(
                           color: _accentColor.withValues(alpha: 0.45),
                         ),
@@ -298,12 +301,12 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                             color: _accentColor,
                             size: 16,
                           ),
-                          const SizedBox(width: 7),
+                          const SizedBox(width: AmaterasuSpacing.legacy7),
                           Text(
                             l10n.destinationMapTwoFingers,
                             style: const TextStyle(
                               color: _creamColor,
-                              fontSize: 11,
+                              fontSize: AmaterasuTextSize.legacy11,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -364,10 +367,10 @@ class _MapButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AmaterasuColors.surfaceDeepOverlay,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         child: SizedBox(
           width: 42,
           height: 42,

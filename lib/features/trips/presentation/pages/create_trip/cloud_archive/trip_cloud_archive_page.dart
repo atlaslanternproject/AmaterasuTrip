@@ -11,6 +11,8 @@ import 'package:amaterasutrip/features/trips/providers/trip_cloud_archive_provid
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripCloudArchivePage extends ConsumerStatefulWidget {
   const TripCloudArchivePage({super.key, this.currentArchive});
@@ -44,7 +46,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
       builder: (context) {
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
+            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.xs, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +55,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
                   l10n.tripCloudGoogleDriveLocationTitle,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontSize: 20,
+                    fontSize: AmaterasuTextSize.title,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -62,11 +64,11 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
                   l10n.tripCloudGoogleDriveLocationDescription,
                   style: const TextStyle(
                     color: _secondaryTextColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     height: 1.4,
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: AmaterasuSpacing.legacy18),
                 _LocationOptionTile(
                   icon: Icons.cloud_outlined,
                   title: l10n.tripCloudGoogleDriveRoot,
@@ -75,7 +77,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
                     Navigator.of(context).pop(_GoogleDriveLocationOption.root);
                   },
                 ),
-                if (!kIsWeb) const SizedBox(height: 10),
+                if (!kIsWeb) const SizedBox(height: AmaterasuSpacing.legacy10),
                 if (!kIsWeb)
                   _LocationOptionTile(
                     icon: Icons.folder_open_rounded,
@@ -215,13 +217,13 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
       body: SafeArea(
         top: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 32),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy18, AmaterasuSpacing.xl),
           children: [
             Text(
               l10n.tripCloudHeading,
               style: const TextStyle(
                 color: _titleColor,
-                fontSize: 24,
+                fontSize: AmaterasuTextSize.display,
                 fontWeight: FontWeight.w700,
                 height: 1.15,
               ),
@@ -231,7 +233,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
               l10n.tripCloudDescription,
               style: const TextStyle(
                 color: _secondaryTextColor,
-                fontSize: 14,
+                fontSize: AmaterasuTextSize.body,
                 height: 1.45,
               ),
             ),
@@ -246,7 +248,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
               isLoading: _authorizingGoogleDrive,
               onTap: _openGoogleDriveOptions,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             _ProviderCard(
               icon: Icons.cloud_outlined,
               title: l10n.tripCloudOneDrive,
@@ -256,7 +258,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
               enabled: false,
               onTap: () {},
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             _ProviderCard(
               icon: Icons.inventory_2_outlined,
               title: l10n.tripCloudDropbox,
@@ -271,7 +273,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
               padding: const EdgeInsets.all(AmaterasuSpacing.md),
               decoration: BoxDecoration(
                 color: _accentColor.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                 border: Border.all(color: _accentColor.withValues(alpha: 0.24)),
               ),
               child: Row(
@@ -282,13 +284,13 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
                     color: _accentColor,
                     size: 21,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AmaterasuSpacing.sm2),
                   Expanded(
                     child: Text(
                       l10n.tripCloudPrivacyNote,
                       style: const TextStyle(
                         color: _secondaryTextColor,
-                        fontSize: 12.5,
+                        fontSize: AmaterasuTextSize.legacy12_5,
                         height: 1.45,
                       ),
                     ),
@@ -322,21 +324,21 @@ class _LocationOptionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy15),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy15),
         child: Padding(
           padding: const EdgeInsets.all(15),
           child: Row(
             children: [
-              const SizedBox(width: 2),
+              const SizedBox(width: AmaterasuSpacing.legacy2),
               Icon(
                 icon,
                 color: _TripCloudArchivePageState._accentColor,
                 size: 24,
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,12 +351,12 @@ class _LocationOptionTile extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: AmaterasuSpacing.legacy3),
                     Text(
                       subtitle,
                       style: const TextStyle(
                         color: _TripCloudArchivePageState._secondaryTextColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         height: 1.35,
                       ),
                     ),
@@ -408,12 +410,12 @@ class _ProviderCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: interactive ? onTap : null,
-          borderRadius: BorderRadius.circular(17),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
           child: Ink(
             padding: const EdgeInsets.all(AmaterasuSpacing.md),
             decoration: BoxDecoration(
               color: _surfaceColor,
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
               border: Border.all(
                 color: isSelected
                     ? _accentColor.withValues(alpha: 0.65)
@@ -430,7 +432,7 @@ class _ProviderCard extends StatelessWidget {
                     color: isSelected
                         ? _accentColor.withValues(alpha: 0.12)
                         : AmaterasuColors.surfaceRaised,
-                    borderRadius: BorderRadius.circular(13),
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
                   ),
                   child: isLoading
                       ? const SizedBox(
@@ -444,7 +446,7 @@ class _ProviderCard extends StatelessWidget {
                           size: 24,
                         ),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: AmaterasuSpacing.legacy14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -453,7 +455,7 @@ class _ProviderCard extends StatelessWidget {
                         title,
                         style: const TextStyle(
                           color: _titleColor,
-                          fontSize: 15,
+                          fontSize: AmaterasuTextSize.legacy15,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -462,14 +464,14 @@ class _ProviderCard extends StatelessWidget {
                         subtitle,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 12,
+                          fontSize: AmaterasuTextSize.label,
                           height: 1.35,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AmaterasuSpacing.legacy10),
                 if (!isLoading)
                   Icon(
                     isSelected

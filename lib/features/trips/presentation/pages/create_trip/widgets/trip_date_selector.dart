@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/presentation/utils/trip_date_formatter.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripDateSelector extends StatelessWidget {
   const TripDateSelector({
@@ -41,7 +43,7 @@ class TripDateSelector extends StatelessWidget {
           ),
         ),
         const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10),
+          padding: EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10),
           child: Icon(
             Icons.arrow_forward_rounded,
             color: _accentColor,
@@ -81,13 +83,13 @@ class _DateBox extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
           height: 76,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 11),
           decoration: BoxDecoration(
             color: TripDateSelector._surfaceColor,
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
             border: Border.all(color: TripDateSelector._borderColor),
           ),
           child: Row(
@@ -97,7 +99,7 @@ class _DateBox extends StatelessWidget {
                 color: TripDateSelector._creamColor,
                 size: 22,
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -109,7 +111,7 @@ class _DateBox extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: TripDateSelector._secondaryTextColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -120,7 +122,7 @@ class _DateBox extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: TripDateSelector._creamColor,
-                        fontSize: 14,
+                        fontSize: AmaterasuTextSize.body,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

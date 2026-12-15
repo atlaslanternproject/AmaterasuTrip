@@ -29,23 +29,6 @@ void main() {
       'lib/features/trips/map/trip_map_info.dart', // da sistemare
       'lib/features/trips/map/trip_map_panel.dart', // da sistemare
       'lib/features/trips/map/trip_map_view.dart', // da sistemare
-      'lib/features/trips/presentation/pages/create_trip/cloud_archive/google_drive_folder_browser_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/create_trip_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/currency/trip_currency_picker_sheet.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/destination/trip_destination_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/destination/widgets/destination_result_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/destination/widgets/destination_search_field.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/destination/widgets/destination_world_map.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/trip_created_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/create_trip_button.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/trip_cloud_selector.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/trip_cover_picker.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/trip_currency_selector.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/trip_date_selector.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/trip_destination_field.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/widgets/trip_name_field.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/trips_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_card_part.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_delete_request_part.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_editor_part.dart', // da sistemare (modulo approvato o spese)

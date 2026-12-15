@@ -30,6 +30,8 @@ import 'widgets/trip_destination_field.dart';
 import 'widgets/trip_name_field.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class CreateTripPage extends ConsumerStatefulWidget {
   const CreateTripPage({super.key});
@@ -233,7 +235,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
           return AlertDialog(
             backgroundColor: _surfaceColor,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
               side: BorderSide(
                 color: AmaterasuColors.accentBudget.withValues(alpha: 0.45),
               ),
@@ -245,13 +247,13 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                   color: AmaterasuColors.accentBudget,
                   size: 24,
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AmaterasuSpacing.legacy10),
                 Expanded(
                   child: Text(
                     l10n.createTripStorageRequirementsTitle,
                     style: const TextStyle(
                       color: _titleColor,
-                      fontSize: 18,
+                      fontSize: AmaterasuTextSize.legacy18,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -266,32 +268,32 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                   l10n.createTripStorageRequirementsMessage,
                   style: const TextStyle(
                     color: _secondaryTextColor,
-                    fontSize: 14,
+                    fontSize: AmaterasuTextSize.body,
                     height: 1.4,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: AmaterasuSpacing.legacy14),
                 ...missingFields.map(
                   (field) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Padding(
-                          padding: EdgeInsets.only(top: 6),
+                          padding: EdgeInsets.only(top: AmaterasuSpacing.legacy6),
                           child: Icon(
                             Icons.circle,
                             color: AmaterasuColors.accentBudget,
                             size: 7,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: AmaterasuSpacing.legacy10),
                         Expanded(
                           child: Text(
                             field,
                             style: const TextStyle(
                               color: _titleColor,
-                              fontSize: 14,
+                              fontSize: AmaterasuTextSize.body,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -569,7 +571,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.sm, AmaterasuSpacing.legacy18, AmaterasuSpacing.xl),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -578,13 +580,13 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                 localImage: _selectedCover,
                 onTap: _changeCover,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AmaterasuSpacing.legacy20),
               TripNameField(
                 controller: _nameController,
                 label: l10n.createTripName,
                 hint: l10n.createTripNameHint,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               TripDestinationField(
                 label: l10n.createTripDestination,
                 hint: l10n.createTripDestinationHint,
@@ -593,12 +595,12 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
               ),
               const SizedBox(height: AmaterasuSpacing.lg),
               Padding(
-                padding: const EdgeInsets.only(left: 4, bottom: 9),
+                padding: const EdgeInsets.only(left: AmaterasuSpacing.xs, bottom: 9),
                 child: Text(
                   l10n.createTripDates,
                   style: const TextStyle(
                     color: _secondaryTextColor,
-                    fontSize: 11,
+                    fontSize: AmaterasuTextSize.legacy11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.2,
                   ),
@@ -612,7 +614,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                 onDepartureTap: _selectDepartureDate,
                 onReturnTap: _selectReturnDate,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AmaterasuSpacing.legacy20),
               TripCurrencySelector(
                 label: l10n.createTripCurrency,
                 hint: l10n.createTripCurrencyHint,
@@ -634,7 +636,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                 },
                 onTap: _selectCloudProvider,
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: AmaterasuSpacing.legacy28),
               CreateTripButton(
                 label: l10n.createTripCreate,
                 isEnabled: _canCreateTrip,

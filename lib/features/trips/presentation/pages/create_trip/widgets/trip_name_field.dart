@@ -2,6 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripNameField extends StatelessWidget {
   const TripNameField({
@@ -26,21 +29,21 @@ class TripNameField extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: _surfaceColor,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         border: Border.all(color: _borderColor),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.legacy10, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy10),
       child: Row(
         children: [
           const Icon(Icons.luggage_outlined, color: _creamColor, size: 24),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: TextField(
               controller: controller,
               cursorColor: _accentColor,
               style: const TextStyle(
                 color: _creamColor,
-                fontSize: 16,
+                fontSize: AmaterasuTextSize.legacy16,
                 fontWeight: FontWeight.w500,
               ),
               decoration: InputDecoration(
@@ -49,7 +52,7 @@ class TripNameField extends StatelessWidget {
                 labelText: label,
                 labelStyle: const TextStyle(
                   color: _secondaryTextColor,
-                  fontSize: 14,
+                  fontSize: AmaterasuTextSize.body,
                 ),
                 hintText: hint,
                 hintStyle: TextStyle(

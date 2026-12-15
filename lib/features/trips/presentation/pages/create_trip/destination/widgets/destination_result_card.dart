@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 class DestinationResultCard extends StatelessWidget {
   const DestinationResultCard({
@@ -22,12 +26,12 @@ class DestinationResultCard extends StatelessWidget {
   final VoidCallback onTap;
 
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
-  static const Color _selectedSurfaceColor = Color(0xFF211611);
+  static const Color _selectedSurfaceColor = AmaterasuLegacySurfaces.cFF211611;
   static const Color _borderColor = AmaterasuColors.surfaceHigh;
-  static const Color _selectedBorderColor = Color(0xFF9E452C);
+  static const Color _selectedBorderColor = AmaterasuLegacyTones.cFF9E452C;
   static const Color _creamColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
-  static const Color _accentColor = Color(0xFFF07845);
+  static const Color _accentColor = AmaterasuLegacyTones.cFFF07845;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +39,14 @@ class DestinationResultCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: 15),
           decoration: BoxDecoration(
             color: isSelected ? _selectedSurfaceColor : _surfaceColor,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             border: Border.all(
               color: isSelected ? _selectedBorderColor : _borderColor,
               width: isSelected ? 1.2 : 1,
@@ -50,7 +54,7 @@ class DestinationResultCard extends StatelessWidget {
             boxShadow: isSelected
                 ? const [
                     BoxShadow(
-                      color: Color(0x262F0B00),
+                      color: AmaterasuLegacyVeils.c262F0B00,
                       blurRadius: 18,
                       spreadRadius: 1,
                     ),
@@ -64,15 +68,15 @@ class DestinationResultCard extends StatelessWidget {
                 height: 48,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF120E0C),
+                  color: AmaterasuLegacySurfaces.cFF120E0C,
                   borderRadius: BorderRadius.circular(AmaterasuRadius.md),
                   border: Border.all(
-                    color: isSelected ? const Color(0xFF653322) : _borderColor,
+                    color: isSelected ? AmaterasuLegacyTones.cFF653322 : _borderColor,
                   ),
                 ),
-                child: Text(flag, style: const TextStyle(fontSize: 25)),
+                child: Text(flag, style: const TextStyle(fontSize: AmaterasuTextSize.legacy25)),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +87,7 @@ class DestinationResultCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _creamColor,
-                        fontSize: 16,
+                        fontSize: AmaterasuTextSize.legacy16,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -94,14 +98,14 @@ class DestinationResultCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _secondaryTextColor,
-                        fontSize: 12.5,
+                        fontSize: AmaterasuTextSize.legacy12_5,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AmaterasuSpacing.sm2),
               AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 width: 26,
@@ -118,7 +122,7 @@ class DestinationResultCard extends StatelessWidget {
                 child: isSelected
                     ? const Icon(
                         Icons.check_rounded,
-                        color: Color(0xFF160C08),
+                        color: AmaterasuLegacySurfaces.cFF160C08,
                         size: 17,
                         weight: 700,
                       )

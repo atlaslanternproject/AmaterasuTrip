@@ -10,6 +10,8 @@ import 'package:amaterasutrip/features/trips/providers/trip_cloud_archive_provid
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 // TODO(audit): C1 pagina non raggiungibile (nessuna rotta la apre): decidere se eliminarla o collegarla. Contiene anche testi solo in italiano (L6).
 class GoogleDriveFolderBrowserPage extends ConsumerStatefulWidget {
@@ -172,7 +174,7 @@ class _GoogleDriveFolderBrowserPageState
             FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: _accentColor,
-                foregroundColor: Colors.white,
+                foregroundColor: AmaterasuColors.white,
               ),
               onPressed: () {
                 final trimmed = controller.text.trim();
@@ -312,11 +314,11 @@ class _GoogleDriveFolderBrowserPageState
   Widget _buildLocationHeader() {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(18, 10, 18, 8),
+      margin: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy18, AmaterasuSpacing.sm),
       padding: const EdgeInsets.all(AmaterasuSpacing.md),
       decoration: BoxDecoration(
         color: _surfaceColor,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         border: Border.all(color: _borderColor),
       ),
       child: Row(
@@ -327,7 +329,7 @@ class _GoogleDriveFolderBrowserPageState
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: _accentColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
             ),
             child: const Icon(
               Icons.add_to_drive_outlined,
@@ -344,18 +346,18 @@ class _GoogleDriveFolderBrowserPageState
                   'Google Drive',
                   style: TextStyle(
                     color: _titleColor,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: AmaterasuSpacing.legacy3),
                 Text(
                   _currentFolderName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: _secondaryTextColor,
-                    fontSize: 12.5,
+                    fontSize: AmaterasuTextSize.legacy12_5,
                   ),
                 ),
               ],
@@ -370,7 +372,7 @@ class _GoogleDriveFolderBrowserPageState
     return SizedBox(
       height: 48,
       child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy18),
         scrollDirection: Axis.horizontal,
         itemCount: _path.length,
         separatorBuilder: (context, index) => const Icon(
@@ -385,14 +387,14 @@ class _GoogleDriveFolderBrowserPageState
           return TextButton(
             onPressed: current ? null : () => _goToPathIndex(index),
             style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
+              padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy5),
               foregroundColor: current ? _titleColor : _accentColor,
               disabledForegroundColor: _titleColor,
             ),
             child: Text(
               item.name,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
                 fontWeight: current ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
@@ -421,23 +423,23 @@ class _GoogleDriveFolderBrowserPageState
                 color: _secondaryTextColor,
                 size: 44,
               ),
-              SizedBox(height: 14),
+              SizedBox(height: AmaterasuSpacing.legacy14),
               Text(
                 _l10n.driveBrowserEmpty,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: _titleColor,
-                  fontSize: 15,
+                  fontSize: AmaterasuTextSize.legacy15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              SizedBox(height: 5),
+              SizedBox(height: AmaterasuSpacing.legacy5),
               Text(
                 _l10n.driveBrowserEmptyHint,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: _secondaryTextColor,
-                  fontSize: 12.5,
+                  fontSize: AmaterasuTextSize.legacy12_5,
                   height: 1.4,
                 ),
               ),
@@ -448,7 +450,7 @@ class _GoogleDriveFolderBrowserPageState
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.sm, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18),
       itemCount: _folders.length,
       separatorBuilder: (context, index) =>
           const SizedBox(height: AmaterasuSpacing.sm),
@@ -459,12 +461,12 @@ class _GoogleDriveFolderBrowserPageState
           color: Colors.transparent,
           child: InkWell(
             onTap: () => _openFolder(folder),
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy15),
             child: Ink(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
               decoration: BoxDecoration(
                 color: _surfaceColor,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.legacy15),
                 border: Border.all(color: _borderColor),
               ),
               child: Row(
@@ -482,7 +484,7 @@ class _GoogleDriveFolderBrowserPageState
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 14,
+                        fontSize: AmaterasuTextSize.body,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -503,7 +505,7 @@ class _GoogleDriveFolderBrowserPageState
 
   Widget _buildBottomArea() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18),
       decoration: const BoxDecoration(
         color: _backgroundColor,
         border: Border(top: BorderSide(color: _borderColor)),
@@ -518,7 +520,7 @@ class _GoogleDriveFolderBrowserPageState
             style: OutlinedButton.styleFrom(
               foregroundColor: _titleColor,
               side: const BorderSide(color: _borderColor),
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy14),
             ),
             icon: _creatingFolder
                 ? const SizedBox(
@@ -529,12 +531,12 @@ class _GoogleDriveFolderBrowserPageState
                 : const Icon(Icons.create_new_folder_outlined),
             label: Text(_l10n.driveBrowserNewFolder),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
             decoration: BoxDecoration(
               color: _surfaceStrongColor,
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -550,21 +552,21 @@ class _GoogleDriveFolderBrowserPageState
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           FilledButton.icon(
             onPressed: _creatingTripFolder || _creatingFolder
                 ? null
                 : _createTripFolderHere,
             style: FilledButton.styleFrom(
               backgroundColor: _accentColor,
-              foregroundColor: Colors.white,
+              foregroundColor: AmaterasuColors.white,
               disabledBackgroundColor: _accentColor.withValues(alpha: 0.35),
               padding: const EdgeInsets.symmetric(vertical: 15),
             ),

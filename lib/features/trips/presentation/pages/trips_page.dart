@@ -14,14 +14,17 @@ import '../widgets/trip_card_for.dart';
 import '../widgets/trip_section_title.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class TripsPage extends ConsumerWidget {
   const TripsPage({super.key});
 
   static const Color _backgroundColor = AmaterasuColors.surfaceBlack;
   static const Color _accentColor = AmaterasuColors.accentOrangeSoft;
-  static const Color _titleColor = Color(0xFFF4E9D8);
-  static const Color _secondaryTextColor = Color(0xFFB9AA9C);
+  static const Color _titleColor = AmaterasuLegacyTones.cFFF4E9D8;
+  static const Color _secondaryTextColor = AmaterasuLegacyTones.cFFB9AA9C;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -104,12 +107,12 @@ class TripsPage extends ConsumerWidget {
             physics: const ClampingScrollPhysics(),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 8),
+                padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy22, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
                 sliver: SliverToBoxAdapter(child: _buildHeader(context, l10n)),
               ),
               if (inProgressTrips.isNotEmpty) ...[
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.lg, AmaterasuSpacing.legacy20, 0),
                   sliver: SliverToBoxAdapter(
                     child: TripSectionTitle(
                       title: l10n.tripsInProgress,
@@ -129,16 +132,16 @@ class TripsPage extends ConsumerWidget {
               if (upcomingTrips.isNotEmpty) ...[
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(
-                    20,
-                    inProgressTrips.isNotEmpty ? 32 : 24,
-                    20,
+                    AmaterasuSpacing.legacy20,
+                    inProgressTrips.isNotEmpty ? 32 : AmaterasuSpacing.lg,
+                    AmaterasuSpacing.legacy20,
                     0,
                   ),
                   sliver: SliverToBoxAdapter(
                     child: TripSectionTitle(
                       title: l10n.tripsUpcoming,
                       icon: Icons.schedule_rounded,
-                      accentColor: const Color(0xFFD7A05C),
+                      accentColor: AmaterasuLegacyTones.cFFD7A05C,
                     ),
                   ),
                 ),
@@ -153,11 +156,11 @@ class TripsPage extends ConsumerWidget {
               if (completedTrips.isNotEmpty) ...[
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(
-                    20,
+                    AmaterasuSpacing.legacy20,
                     inProgressTrips.isNotEmpty || upcomingTrips.isNotEmpty
                         ? 32
-                        : 24,
-                    20,
+                        : AmaterasuSpacing.lg,
+                    AmaterasuSpacing.legacy20,
                     0,
                   ),
                   sliver: SliverToBoxAdapter(
@@ -196,7 +199,7 @@ class TripsPage extends ConsumerWidget {
     required DateTime today,
   }) {
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, 0),
       sliver: SliverList.separated(
         itemCount: trips.length,
         separatorBuilder: (context, index) =>
@@ -234,26 +237,26 @@ class TripsPage extends ConsumerWidget {
         const SizedBox(width: AmaterasuSpacing.sm),
         Material(
           color: _accentColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
           child: InkWell(
             onTap: () => context.push('/trips/create'),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: AmaterasuSpacing.sm2),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(
                     Icons.add_rounded,
-                    color: Color(0xFFFFF4E8),
+                    color: AmaterasuLegacyTones.cFFFFF4E8,
                     size: 21,
                   ),
-                  const SizedBox(width: 7),
+                  const SizedBox(width: AmaterasuSpacing.legacy7),
                   Text(
                     l10n.tripsNewTrip,
                     style: const TextStyle(
-                      color: Color(0xFFFFF4E8),
-                      fontSize: 14,
+                      color: AmaterasuLegacyTones.cFFFFF4E8,
+                      fontSize: AmaterasuTextSize.body,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

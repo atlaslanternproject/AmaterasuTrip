@@ -10,6 +10,12 @@ import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repos
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 class TripCreatedPage extends ConsumerStatefulWidget {
   const TripCreatedPage({
@@ -154,41 +160,41 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
       backgroundColor: _backgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 34, 22, 32),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy22, 34, AmaterasuSpacing.legacy22, AmaterasuSpacing.xl),
           child: Column(
             children: [
               const _SuccessHero(),
-              const SizedBox(height: 30),
+              const SizedBox(height: AmaterasuSpacing.legacy30),
 
               Text(
                 l10n.tripCreatedTitle(widget.tripName),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: _creamColor,
-                  fontSize: 28,
+                  fontSize: AmaterasuTextSize.legacy28,
                   height: 1.15,
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
 
               Text(
                 l10n.tripCreatedSubtitle,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: _secondaryTextColor,
-                  fontSize: 14,
+                  fontSize: AmaterasuTextSize.body,
                   height: 1.55,
                 ),
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: AmaterasuSpacing.legacy30),
 
               _PrimaryButton(
                 label: l10n.tripCreatedInviteTravellers,
                 icon: Icons.group_add_outlined,
                 onTap: _shareInvitation,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
 
               Row(
                 children: [
@@ -199,7 +205,7 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
                       onTap: _copyInvitation,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AmaterasuSpacing.sm2),
                   Expanded(
                     child: _SecondaryButton(
                       label: l10n.tripCreatedShare,
@@ -209,14 +215,14 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
 
               _SecondaryButton(
                 label: l10n.tripCreatedEnterTrip,
                 icon: Icons.arrow_forward_rounded,
                 onTap: widget.onEnterTrip,
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: AmaterasuSpacing.legacy30),
 
               const _BottomDecoration(),
             ],
@@ -251,7 +257,7 @@ class _SuccessHero extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF7A2E1D), Color(0xFF351711), Color(0xFF160D0A)],
+            colors: [AmaterasuLegacyTones.cFF7A2E1D, AmaterasuLegacySurfaces.cFF351711, AmaterasuLegacySurfaces.cFF160D0A],
           ),
         ),
         child: Stack(
@@ -261,7 +267,7 @@ class _SuccessHero extends StatelessWidget {
               top: 35,
               child: Icon(
                 Icons.wb_sunny_outlined,
-                color: Color(0x55F4A261),
+                color: AmaterasuLegacyVeils.c55F4A261,
                 size: 76,
               ),
             ),
@@ -280,7 +286,7 @@ class _SuccessHero extends StatelessWidget {
                 angle: 0.45,
                 child: const Icon(
                   Icons.local_florist_outlined,
-                  color: Color(0x99F2B5A7),
+                  color: AmaterasuLegacyVeils.c99F2B5A7,
                   size: 22,
                 ),
               ),
@@ -292,7 +298,7 @@ class _SuccessHero extends StatelessWidget {
                 angle: -0.4,
                 child: const Icon(
                   Icons.local_florist_outlined,
-                  color: Color(0x77F2B5A7),
+                  color: AmaterasuLegacyVeils.c77F2B5A7,
                   size: 17,
                 ),
               ),
@@ -321,17 +327,17 @@ class _PrimaryButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
           width: double.infinity,
           height: 58,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
             gradient: const LinearGradient(
               colors: [
-                Color(0xFFB93622),
+                AmaterasuLegacyTones.cFFB93622,
                 AmaterasuColors.accentVermilion,
-                Color(0xFFF08A38),
+                AmaterasuLegacyTones.cFFF08A38,
               ],
             ),
             boxShadow: [
@@ -346,12 +352,12 @@ class _PrimaryButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, color: TripCreatedPage._creamColor, size: 21),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               Text(
                 label,
                 style: const TextStyle(
                   color: TripCreatedPage._creamColor,
-                  fontSize: 14,
+                  fontSize: AmaterasuTextSize.body,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -380,13 +386,13 @@ class _SecondaryButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
           width: double.infinity,
           height: 56,
           decoration: BoxDecoration(
             color: TripCreatedPage._surfaceColor,
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
             border: Border.all(color: TripCreatedPage._borderColor),
           ),
           child: Row(
@@ -401,7 +407,7 @@ class _SecondaryButton extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: TripCreatedPage._creamColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -423,14 +429,14 @@ class _BottomDecoration extends StatelessWidget {
       height: 90,
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         border: Border.all(color: TripCreatedPage._borderColor),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF2A1711),
-            Color(0xFF18100D),
+            AmaterasuLegacySurfaces.cFF2A1711,
+            AmaterasuLegacySurfaces.cFF18100D,
             AmaterasuColors.surfaceDeep,
           ],
         ),
@@ -442,7 +448,7 @@ class _BottomDecoration extends StatelessWidget {
             bottom: 10,
             child: Icon(
               Icons.landscape_outlined,
-              color: Color(0x33F2E7D5),
+              color: AmaterasuLegacyVeils.c33F2E7D5,
               size: 70,
             ),
           ),
@@ -451,7 +457,7 @@ class _BottomDecoration extends StatelessWidget {
             bottom: 12,
             child: Icon(
               Icons.flight_takeoff_rounded,
-              color: Color(0x55E35B28),
+              color: AmaterasuLegacyVeils.c55E35B28,
               size: 34,
             ),
           ),

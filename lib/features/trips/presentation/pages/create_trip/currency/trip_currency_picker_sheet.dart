@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripCurrencyPickerSheet extends StatefulWidget {
   const TripCurrencyPickerSheet({
@@ -66,35 +68,35 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
       heightFactor: 0.78,
       child: Column(
         children: [
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           Container(
             width: 42,
             height: 4,
             decoration: BoxDecoration(
               color: _secondaryTextColor.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: AmaterasuSpacing.legacy18),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy20),
             child: Text(
               widget.title,
               style: const TextStyle(
                 color: _titleColor,
-                fontSize: 20,
+                fontSize: AmaterasuTextSize.title,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.md),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
             child: TextField(
               controller: _searchController,
               autofocus: false,
               textInputAction: TextInputAction.search,
-              style: const TextStyle(color: _titleColor, fontSize: 15),
+              style: const TextStyle(color: _titleColor, fontSize: AmaterasuTextSize.legacy15),
               cursorColor: _accentColor,
               onChanged: (value) {
                 setState(() {
@@ -128,21 +130,21 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                 filled: true,
                 fillColor: _fieldColor,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
+                  horizontal: AmaterasuSpacing.md,
                   vertical: 15,
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                   borderSide: const BorderSide(color: _borderColor),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                   borderSide: const BorderSide(color: _accentColor, width: 1.2),
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AmaterasuSpacing.legacy14),
           Expanded(
             child: currencies.isEmpty
                 ? Center(
@@ -153,7 +155,7 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                         ),
                       ),
                     ),
@@ -161,7 +163,7 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                 : ListView.separated(
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.lg),
                     itemCount: currencies.length,
                     separatorBuilder: (_, _) => Divider(
                       height: 1,
@@ -181,8 +183,8 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                       return ListTile(
                         onTap: () => Navigator.of(context).pop(currency),
                         contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 3,
+                          horizontal: AmaterasuSpacing.legacy10,
+                          vertical: AmaterasuSpacing.legacy3,
                         ),
                         leading: Container(
                           width: 42,
@@ -194,7 +196,7 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                                     0xFFD96C32,
                                   ).withValues(alpha: 0.12)
                                 : _fieldColor,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                             border: Border.all(
                               color: isSelected
                                   ? const Color(
@@ -206,12 +208,12 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Padding(
-                              padding: const EdgeInsets.all(6),
+                              padding: const EdgeInsets.all(AmaterasuSpacing.legacy6),
                               child: Text(
                                 currency.symbol,
                                 style: const TextStyle(
                                   color: _accentColor,
-                                  fontSize: 18,
+                                  fontSize: AmaterasuTextSize.legacy18,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),

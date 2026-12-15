@@ -181,7 +181,7 @@ class _InviteContent extends StatelessWidget {
               const SizedBox(height: AmaterasuSpacing.xl),
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(AmaterasuSpacing.legacy20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -191,7 +191,7 @@ class _InviteContent extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       Row(
                         children: [
                           const Icon(Icons.location_on_outlined),
@@ -200,7 +200,7 @@ class _InviteContent extends StatelessWidget {
                         ],
                       ),
                       if (dateLabel != null) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AmaterasuSpacing.sm2),
                         Row(
                           children: [
                             const Icon(Icons.calendar_month_outlined),
@@ -260,7 +260,7 @@ class _InviteError extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               Text(l10n.tripInviteUnavailableBody, textAlign: TextAlign.center),
               if (onRetry != null) ...[
                 const SizedBox(height: AmaterasuSpacing.lg),
