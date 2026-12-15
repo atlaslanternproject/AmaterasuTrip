@@ -13427,6 +13427,72 @@ abstract class AppLocalizations {
   /// **'Album'**
   String get memoryAlbum;
 
+  /// No description provided for @memoryViewDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get memoryViewDiary;
+
+  /// No description provided for @memoryViewPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get memoryViewPhotos;
+
+  /// No description provided for @memoryOpenDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Drive folder'**
+  String get memoryOpenDrive;
+
+  /// No description provided for @memoryEveningKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'During the trip · every evening'**
+  String get memoryEveningKicker;
+
+  /// No description provided for @memoryEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s memory'**
+  String get memoryEveningTitle;
+
+  /// No description provided for @memoryEveningDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · {date}'**
+  String memoryEveningDay(int day, String date);
+
+  /// No description provided for @memoryEveningQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How did today go?'**
+  String get memoryEveningQuestion;
+
+  /// No description provided for @memoryEveningCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} characters'**
+  String memoryEveningCount(int count, int max);
+
+  /// No description provided for @memoryEveningRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating of the day'**
+  String get memoryEveningRating;
+
+  /// No description provided for @memoryEveningPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos (they go in Drive)'**
+  String get memoryEveningPhotos;
+
+  /// No description provided for @memoryEveningSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the memory'**
+  String get memoryEveningSave;
+
   /// No description provided for @memoryDay.
   ///
   /// In en, this message translates to:

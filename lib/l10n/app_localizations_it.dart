@@ -7363,6 +7363,43 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memoryAlbum => 'Album';
 
   @override
+  String get memoryViewDiary => 'Diario';
+
+  @override
+  String get memoryViewPhotos => 'Foto';
+
+  @override
+  String get memoryOpenDrive => 'Apri la cartella Drive';
+
+  @override
+  String get memoryEveningKicker => 'Durante il viaggio · ogni sera';
+
+  @override
+  String get memoryEveningTitle => 'Ricordo di oggi';
+
+  @override
+  String memoryEveningDay(int day, String date) {
+    return 'Giorno $day · $date';
+  }
+
+  @override
+  String get memoryEveningQuestion => 'Com\'è andata oggi?';
+
+  @override
+  String memoryEveningCount(int count, int max) {
+    return '$count di $max caratteri';
+  }
+
+  @override
+  String get memoryEveningRating => 'Voto della giornata';
+
+  @override
+  String get memoryEveningPhotos => 'Aggiungi foto (vanno nel Drive)';
+
+  @override
+  String get memoryEveningSave => 'Salva il ricordo';
+
+  @override
   String get memoryDay => 'Giorno';
 
   @override

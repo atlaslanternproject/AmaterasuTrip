@@ -49,7 +49,12 @@ class TripSectionToolbar extends StatefulWidget {
     this.shown,
     this.total,
     this.listLabel,
+    this.views,
   });
+
+  /// Al posto di Card / Elenco (blocco D: Ricordi Diario / Foto, Checklist
+  /// Prima / Dopo).
+  final Widget? views;
 
   /// Nome della vista Elenco (vedi TripSectionViewSelector.listLabel).
   final String? listLabel;
@@ -155,12 +160,13 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
                     : _filterBar(sortLabel)
               else if (amaterasuHeaderViewSwitchEnabled)
                 const Spacer(),
-              TripSectionViewSelector(
-                keyPrefix: widget.keyPrefix,
-                view: widget.view,
-                onChanged: widget.onView,
-                listLabel: widget.listLabel,
-              ),
+              widget.views ??
+                  TripSectionViewSelector(
+                    keyPrefix: widget.keyPrefix,
+                    view: widget.view,
+                    onChanged: widget.onView,
+                    listLabel: widget.listLabel,
+                  ),
             ],
           ),
         ),

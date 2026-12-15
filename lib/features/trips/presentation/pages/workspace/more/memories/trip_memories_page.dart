@@ -5,6 +5,8 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
+import 'widgets/trip_memories_v2.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -45,6 +47,9 @@ class TripMemoriesPage extends ConsumerStatefulWidget {
 class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
     with TripSectionViewMemory {
   var _filter = const TripSectionFilter();
+
+  /// Vista Foto (true) o Diario (blocco D).
+  var _photos = false;
 
   @override
   String get viewSection => 'memories';
@@ -97,8 +102,9 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
       emptyIcon: Icons.auto_stories_rounded,
       emptyText: l10n.memoryEmpty,
       body: (items) {
+        final v2 = amaterasuSectionsV2Enabled;
         final shown = _filter.apply(
-          items,
+          v2 ? tripMemoriesOfView(items, _photos) : items,
           today: widget.today ?? DateTime.now(),
           dayOf: (m) => m.date,
           kindOf: (m) => m.kind.name,
@@ -119,14 +125,30 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
               ),
               view: view,
               onView: changeView,
+              views: v2
+                  ? TripMemoriesViews(
+                      photos: _photos,
+                      onChanged: (p) => setState(() => _photos = p),
+                    )
+                  : null,
             ),
             Expanded(
               child: TripSectionList<TripMemory>(
                 keyPrefix: 'memory',
                 items: shown,
-                view: view,
+                view: v2 ? TripSectionView.cards : view,
                 header: [
-                  if (tripMemoryPoints(items).isNotEmpty)
+                  if (v2 && !_photos)
+                    TripEveningMemoryButton(
+                      tripId: tripId,
+                      today: widget.today,
+                    ),
+                  if (v2 && _photos)
+                    TripMemoriesDriveButton(
+                      tripId: tripId,
+                      launch: widget.launch,
+                    ),
+                  if (!v2 && tripMemoryPoints(items).isNotEmpty)
                     Align(
                       alignment: Alignment.centerLeft,
                       child: AmaterasuButton.secondary(

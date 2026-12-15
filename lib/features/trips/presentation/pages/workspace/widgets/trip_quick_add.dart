@@ -5,6 +5,7 @@
 // DuranteAggiungi (trip_quick_add_v2.dart).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/memories/widgets/trip_evening_memory_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -104,6 +105,11 @@ Future<void> showTripQuickAdd(BuildContext context, String tripId) async {
       failedMessage: l10n.commonLinkOpenFailed,
       copyLabel: l10n.commonLinkCopy,
     );
+    return;
+  }
+  // Blocco D: "Nota del giorno" apre il ricordo della sera.
+  if (amaterasuSectionsV2Enabled && route.endsWith('/more/memories')) {
+    await showTripEveningMemory(context, tripId);
     return;
   }
   if (amaterasuSpeseV2Enabled && route.endsWith('/more/expenses')) {
