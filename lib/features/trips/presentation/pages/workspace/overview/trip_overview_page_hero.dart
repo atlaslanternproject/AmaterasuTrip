@@ -153,6 +153,8 @@ class _TripHero extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (amaterasuPhasesV2Enabled)
+                  TripHomeTravellersLine(tripId: trip.id),
               ],
             ),
           ),

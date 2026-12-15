@@ -17,6 +17,7 @@ import 'phases/trip_home_debts_tile.dart';
 import 'phases/trip_home_during_tiles.dart';
 import 'phases/trip_home_money_tiles.dart';
 import 'phases/trip_home_phase.dart';
+import 'phases/trip_home_travellers_line.dart';
 
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
