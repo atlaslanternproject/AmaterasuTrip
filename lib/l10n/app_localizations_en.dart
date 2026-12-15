@@ -4376,6 +4376,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auditFieldCost => 'Expected cost';
 
   @override
+  String get auditSubtitle => 'Who did what in the trip';
+
+  @override
+  String get auditViewAll => 'All';
+
+  @override
+  String get auditViewExpenses => 'Expenses';
+
+  @override
+  String get auditToday => 'Today';
+
+  @override
+  String get auditYesterday => 'Yesterday';
+
+  @override
   String authGoogleErrorCode(String code) {
     return 'Google error: $code';
   }

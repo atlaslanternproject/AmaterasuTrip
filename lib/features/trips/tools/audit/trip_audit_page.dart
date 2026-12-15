@@ -6,6 +6,7 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -18,6 +19,7 @@ import 'trip_audit_expenses.dart';
 import 'trip_audit_filters.dart';
 import 'trip_audit_names.dart';
 import 'trip_audit_tile.dart';
+import 'trip_audit_v2.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
@@ -96,7 +98,13 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
       body: SafeArea(
         child: Column(
           children: [
-            TripSectionHeader(tripId: widget.tripId, title: l10n.auditTitle),
+            TripSectionHeader(
+              tripId: widget.tripId,
+              title: l10n.auditTitle,
+              subtitle: amaterasuToolsV2Enabled
+                  ? Text(l10n.auditSubtitle, style: muted)
+                  : null,
+            ),
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,
@@ -107,6 +115,10 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                     padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
                     children: [
                       Text(l10n.auditIntro, style: muted),
+                      if (amaterasuToolsV2Enabled) ...[
+                        const SizedBox(height: AmaterasuSpacing.sm),
+                        TripAuditViews(filters: _filters.value, onChanged: _apply),
+                      ],
                       const SizedBox(height: AmaterasuSpacing.sm),
                       ValueListenableBuilder(
                         valueListenable: _filters,
@@ -131,11 +143,15 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                               tripAuditActiveCount(_filters.value) > 1,
                         )
                       else ...[
-                        for (final e in _entries)
+                        for (final (n, e) in _entries.indexed) ...[
+                          if (amaterasuToolsV2Enabled &&
+                              tripAuditNewDay(_entries, n))
+                            TripAuditDayHeader(at: e.at),
                           TripAuditTile(
                             entry: e,
                             who: tripAuditName(l10n, members, e.actorUid),
                           ),
+                        ],
                         if (_loading)
                           const Padding(
                             padding: EdgeInsets.all(AmaterasuSpacing.md),

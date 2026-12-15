@@ -8255,6 +8255,36 @@ abstract class AppLocalizations {
   /// **'Expected cost'**
   String get auditFieldCost;
 
+  /// No description provided for @auditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who did what in the trip'**
+  String get auditSubtitle;
+
+  /// No description provided for @auditViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get auditViewAll;
+
+  /// No description provided for @auditViewExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get auditViewExpenses;
+
+  /// No description provided for @auditToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get auditToday;
+
+  /// No description provided for @auditYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get auditYesterday;
+
   /// No description provided for @authGoogleErrorCode.
   ///
   /// In en, this message translates to:
