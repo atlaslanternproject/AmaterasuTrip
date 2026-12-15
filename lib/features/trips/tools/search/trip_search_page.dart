@@ -4,6 +4,7 @@
 // e mette in risalto l'elemento (2b).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -84,6 +85,14 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.searchTitle,
+              subtitle: amaterasuToolsV2Enabled
+                  ? Text(
+                      l10n.searchSubtitle,
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
               action: IconButton(
                 key: const Key('search-refresh'),
                 tooltip: l10n.searchRefresh,

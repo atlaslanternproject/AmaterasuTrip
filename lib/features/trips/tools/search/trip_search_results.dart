@@ -84,9 +84,16 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
           for (final r in found)
             if (section == null || r.$1.section == section) r,
         ];
+        // Blocco F (tavola Ricerca): risultati raggruppati per sezione.
+        if (amaterasuToolsV2Enabled) tripSearchByGroup(shown);
         return ListView(
           key: const Key('search-results'),
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xs,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xl,
+          ),
           children: [
             if (counts.length > 1) ...[
               TripSectionChoices<TripSearchSection>(
@@ -123,12 +130,29 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
               style: const TextStyle(color: AmaterasuColors.textMuted),
             ),
             const SizedBox(height: AmaterasuSpacing.sm),
-            for (final (d, snippet) in shown.take(_shown))
+            for (final (n, (d, snippet)) in shown.take(_shown).indexed) ...[
+              if (amaterasuToolsV2Enabled &&
+                  (n == 0 || shown[n - 1].$1.section != d.section))
+                Padding(
+                  key: Key('search-group-${d.section.name}'),
+                  padding: const EdgeInsets.only(
+                    top: AmaterasuSpacing.sm,
+                    bottom: AmaterasuSpacing.xs,
+                  ),
+                  child: Text(
+                    d.section.label(l10n),
+                    style: const TextStyle(
+                      color: AmaterasuColors.accentGold,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               TripSearchResultTile(
                 doc: d,
                 snippet: snippet,
                 onTap: () => widget.onOpen(d),
               ),
+            ],
             if (shown.length > _shown)
               AmaterasuButton.tertiary(
                 key: const Key('search-more'),
@@ -140,4 +164,13 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
       },
     );
   }
+}
+
+/// Blocco F: i risultati in ordine di sezione (stabile dentro la sezione).
+void tripSearchByGroup(List<(TripSearchDoc, String)> results) {
+  final order = {for (final (n, r) in results.indexed) r: n};
+  results.sort((a, b) {
+    final s = a.$1.section.index.compareTo(b.$1.section.index);
+    return s != 0 ? s : order[a]!.compareTo(order[b]!);
+  });
 }

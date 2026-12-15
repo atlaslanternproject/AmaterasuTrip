@@ -1369,6 +1369,7 @@
   "tripSideBarSearch": "Cerca nel viaggio",
   "tripSideBarSearchKey": "Ctrl K",
   "searchTitle": "Cerca",
+  "searchSubtitle": "In tutto il viaggio",
   "searchHint": "Cerca in alloggi, trasporti, note…",
   "searchStart": "Scrivi una o più parole: cerco nei nomi, nei testi, nelle note, negli indirizzi e nei codici di prenotazione delle sezioni del viaggio. Le note e le checklist private degli altri non compaiono mai.",
   "searchRecent": "Ricerche recenti",

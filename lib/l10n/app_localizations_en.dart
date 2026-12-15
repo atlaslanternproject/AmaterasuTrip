@@ -3969,6 +3969,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTitle => 'Search';
 
   @override
+  String get searchSubtitle => 'In the whole trip';
+
+  @override
   String get searchHint => 'Search stays, transport, notes…';
 
   @override

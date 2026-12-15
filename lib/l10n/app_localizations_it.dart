@@ -3969,6 +3969,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchTitle => 'Cerca';
 
   @override
+  String get searchSubtitle => 'In tutto il viaggio';
+
+  @override
   String get searchHint => 'Cerca in alloggi, trasporti, note…';
 
   @override

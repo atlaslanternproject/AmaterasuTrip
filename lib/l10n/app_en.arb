@@ -1415,6 +1415,7 @@
   "tripSideBarSearch": "Search the trip",
   "tripSideBarSearchKey": "Ctrl K",
   "searchTitle": "Search",
+  "searchSubtitle": "In the whole trip",
   "searchHint": "Search stays, transport, notes…",
   "searchStart": "Write one or more words: I search names, texts, notes, addresses and booking codes in the trip sections. Other people's private notes and checklists never appear.",
   "searchRecent": "Recent searches",

@@ -7541,6 +7541,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get searchTitle;
 
+  /// No description provided for @searchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In the whole trip'**
+  String get searchSubtitle;
+
   /// No description provided for @searchHint.
   ///
   /// In en, this message translates to:
