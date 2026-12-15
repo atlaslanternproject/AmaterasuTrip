@@ -4523,6 +4523,78 @@ abstract class AppLocalizations {
   /// **'Opens the trip notes'**
   String get tripQuickNoteHint;
 
+  /// No description provided for @tripQuickSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you need on the go, with one tap.'**
+  String get tripQuickSubtitle;
+
+  /// No description provided for @tripQuickFastExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick expense'**
+  String get tripQuickFastExpense;
+
+  /// No description provided for @tripQuickFastExpenseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount and who paid, the rest later'**
+  String get tripQuickFastExpenseHint;
+
+  /// No description provided for @tripQuickDayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note of the day'**
+  String get tripQuickDayNote;
+
+  /// No description provided for @tripQuickDayNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Two lines in the diary'**
+  String get tripQuickDayNoteHint;
+
+  /// No description provided for @tripQuickPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place found now'**
+  String get tripQuickPlace;
+
+  /// No description provided for @tripQuickPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it in Saved places'**
+  String get tripQuickPlaceHint;
+
+  /// No description provided for @tripQuickDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get tripQuickDone;
+
+  /// No description provided for @tripQuickDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the current stop'**
+  String get tripQuickDoneHint;
+
+  /// No description provided for @tripQuickPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos in Memories'**
+  String get tripQuickPhoto;
+
+  /// No description provided for @tripQuickPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the shared folder'**
+  String get tripQuickPhotoHint;
+
+  /// No description provided for @tripQuickClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tripQuickClose;
+
   /// No description provided for @tripMoreGroupOrganize.
   ///
   /// In en, this message translates to:

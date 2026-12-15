@@ -95,3 +95,7 @@ const bool amaterasuTripsListV2Enabled = amaterasuPreview;
 /// Blocco B: Home globale come la tavola Main (saluto per ora del giorno,
 /// card "Prossimo viaggio" con i giorni alla partenza, "Gli altri viaggi").
 const bool amaterasuHomeV2Enabled = amaterasuPreview;
+
+/// Blocco C: viaggio per fasi come le tavole (TripHome, TripDurante,
+/// TripDopo, DuranteAggiungi, DopoChiusura, Altro).
+const bool amaterasuPhasesV2Enabled = amaterasuPreview;

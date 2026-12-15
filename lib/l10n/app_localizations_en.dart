@@ -2364,6 +2364,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripQuickNoteHint => 'Opens the trip notes';
 
   @override
+  String get tripQuickSubtitle => 'Only what you need on the go, with one tap.';
+
+  @override
+  String get tripQuickFastExpense => 'Quick expense';
+
+  @override
+  String get tripQuickFastExpenseHint => 'Amount and who paid, the rest later';
+
+  @override
+  String get tripQuickDayNote => 'Note of the day';
+
+  @override
+  String get tripQuickDayNoteHint => 'Two lines in the diary';
+
+  @override
+  String get tripQuickPlace => 'Place found now';
+
+  @override
+  String get tripQuickPlaceHint => 'Save it in Saved places';
+
+  @override
+  String get tripQuickDone => 'Mark done';
+
+  @override
+  String get tripQuickDoneHint => 'Tick the current stop';
+
+  @override
+  String get tripQuickPhoto => 'Photos in Memories';
+
+  @override
+  String get tripQuickPhotoHint => 'Opens the shared folder';
+
+  @override
+  String get tripQuickClose => 'Close';
+
+  @override
   String get tripMoreGroupOrganize => 'Organise';
 
   @override
