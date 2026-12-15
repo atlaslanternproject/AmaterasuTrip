@@ -2,7 +2,8 @@
 // corso o il prossimo (con il conto alla rovescia) in evidenza, poi gli
 // altri viaggi non conclusi, "Nuovo viaggio", "Tutti i miei viaggi" e le
 // Impostazioni. Nessuna email né identificativo a schermo. Le card sono le
-// stesse di "I miei viaggi" (tripCardFor).
+// stesse di "I miei viaggi" (tripCardFor). Con amaterasuHomeV2Enabled è
+// come la tavola Main (home_v2_view.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import '../widgets/home_v2_view.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key, this.today});
@@ -71,69 +73,76 @@ class HomePage extends ConsumerWidget {
                 AmaterasuSpacing.legacy20,
                 AmaterasuSpacing.xl,
               ),
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        username == null || username.isEmpty
-                            ? l10n.homeGreetingNoName
-                            : l10n.homeGreeting(username),
-                        style: const TextStyle(
-                          color: AmaterasuColors.textPrimary,
-                          fontSize: AmaterasuTextSize.legacy28,
-                          fontWeight: FontWeight.w700,
-                        ),
+              children: amaterasuHomeV2Enabled
+                  ? homeV2Children(
+                      context,
+                      username: username,
+                      trips: trips.value,
+                      now: now,
+                    )
+                  : [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              username == null || username.isEmpty
+                                  ? l10n.homeGreetingNoName
+                                  : l10n.homeGreeting(username),
+                              style: const TextStyle(
+                                color: AmaterasuColors.textPrimary,
+                                fontSize: AmaterasuTextSize.legacy28,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            key: const Key('home-settings'),
+                            tooltip: l10n.bottomBarSettings,
+                            onPressed: () => context.go('/settings'),
+                            icon: const Icon(
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.settings_rounded
+                                  : Icons.settings_outlined),
+                              color: AmaterasuColors.textPrimary,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    IconButton(
-                      key: const Key('home-settings'),
-                      tooltip: l10n.bottomBarSettings,
-                      onPressed: () => context.go('/settings'),
-                      icon: const Icon(
-                        (amaterasuRoundedIconsEnabled
-                            ? Icons.settings_rounded
-                            : Icons.settings_outlined),
-                        color: AmaterasuColors.textPrimary,
+                      Text(l10n.homeSubtitle, style: _muted),
+                      ...trips.when(
+                        loading: () => [
+                          const Padding(
+                            padding: EdgeInsets.all(AmaterasuSpacing.xl),
+                            child: Center(child: AmaterasuLoader()),
+                          ),
+                        ],
+                        error: (_, _) => [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              top: AmaterasuSpacing.legacy20,
+                            ),
+                            child: Text(l10n.homeTripsError, style: _muted),
+                          ),
+                        ],
+                        data: (all) => _trips(context, l10n, all, day, create),
                       ),
-                    ),
-                  ],
-                ),
-                Text(l10n.homeSubtitle, style: _muted),
-                ...trips.when(
-                  loading: () => [
-                    const Padding(
-                      padding: EdgeInsets.all(AmaterasuSpacing.xl),
-                      child: Center(child: AmaterasuLoader()),
-                    ),
-                  ],
-                  error: (_, _) => [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: AmaterasuSpacing.legacy20,
+                      const SizedBox(height: AmaterasuSpacing.legacy20),
+                      AmaterasuButton.primary(
+                        key: const Key('home-new'),
+                        icon: Icons.add_rounded,
+                        label: l10n.tripsNewTrip,
+                        onPressed: create,
                       ),
-                      child: Text(l10n.homeTripsError, style: _muted),
-                    ),
-                  ],
-                  data: (all) => _trips(context, l10n, all, day, create),
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy20),
-                AmaterasuButton.primary(
-                  key: const Key('home-new'),
-                  icon: Icons.add_rounded,
-                  label: l10n.tripsNewTrip,
-                  onPressed: create,
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy10),
-                AmaterasuButton.secondary(
-                  key: const Key('home-all'),
-                  icon: (amaterasuRoundedIconsEnabled
-                      ? Icons.luggage_rounded
-                      : Icons.luggage_outlined),
-                  label: l10n.homeAllTrips,
-                  onPressed: () => context.go('/trips'),
-                ),
-              ],
+                      const SizedBox(height: AmaterasuSpacing.legacy10),
+                      AmaterasuButton.secondary(
+                        key: const Key('home-all'),
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.luggage_rounded
+                            : Icons.luggage_outlined),
+                        label: l10n.homeAllTrips,
+                        onPressed: () => context.go('/trips'),
+                      ),
+                    ],
             ),
           ),
         ),

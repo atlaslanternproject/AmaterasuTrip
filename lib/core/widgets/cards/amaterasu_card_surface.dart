@@ -97,6 +97,8 @@ class AmaterasuCardSurface extends StatelessWidget {
         margin: margin,
         padding: padding,
         decoration: l.decoration,
+        // Photo cards: the picture follows the rounded corners.
+        clipBehavior: photo && common ? Clip.antiAlias : Clip.none,
         child: child,
       );
     }
@@ -104,18 +106,26 @@ class AmaterasuCardSurface extends StatelessWidget {
     final card = Material(
       color: l.color ?? Colors.transparent,
       borderRadius: radius,
+      clipBehavior: photo && common ? Clip.antiAlias : Clip.none,
       child: InkWell(
         onTap: tap,
         borderRadius: radius,
-        child: Container(
-          width: width,
-          padding: padding,
-          decoration: AmaterasuCardLook(
-            radius: l.radius,
-            border: l.border,
-            borderWidth: l.borderWidth,
-          ).decoration,
-          child: child,
+        child: Builder(
+          builder: (context) {
+            final edge = AmaterasuCardLook(
+              radius: l.radius,
+              border: l.border,
+              borderWidth: l.borderWidth,
+            ).decoration;
+            // Photo cards: the border is drawn over the picture.
+            return Container(
+              width: width,
+              padding: padding,
+              decoration: photo && common ? null : edge,
+              foregroundDecoration: photo && common ? edge : null,
+              child: child,
+            );
+          },
         ),
       ),
     );

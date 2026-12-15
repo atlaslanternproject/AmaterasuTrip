@@ -10415,6 +10415,48 @@ abstract class AppLocalizations {
   /// **'All my trips'**
   String get homeAllTrips;
 
+  /// No description provided for @homeGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGoodMorning;
+
+  /// No description provided for @homeGoodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGoodAfternoon;
+
+  /// No description provided for @homeGoodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGoodEvening;
+
+  /// No description provided for @homeNextTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next trip'**
+  String get homeNextTripTitle;
+
+  /// No description provided for @homeBeforeDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Before departure'**
+  String get homeBeforeDeparture;
+
+  /// No description provided for @homeDaysToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day to departure} other{days to departure}}'**
+  String homeDaysToGo(int count);
+
+  /// No description provided for @homeOtherTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other trips'**
+  String get homeOtherTripsTitle;
+
   /// No description provided for @homeTripsError.
   ///
   /// In en, this message translates to:

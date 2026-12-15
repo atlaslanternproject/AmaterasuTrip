@@ -5591,6 +5591,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAllTrips => 'All my trips';
 
   @override
+  String get homeGoodMorning => 'Good morning';
+
+  @override
+  String get homeGoodAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGoodEvening => 'Good evening';
+
+  @override
+  String get homeNextTripTitle => 'Next trip';
+
+  @override
+  String get homeBeforeDeparture => 'Before departure';
+
+  @override
+  String homeDaysToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days to departure',
+      one: 'day to departure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOtherTripsTitle => 'Other trips';
+
+  @override
   String get homeTripsError => 'Could not load the trips. Try again later.';
 
   @override

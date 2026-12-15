@@ -5591,6 +5591,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeAllTrips => 'Tutti i miei viaggi';
 
   @override
+  String get homeGoodMorning => 'Buongiorno';
+
+  @override
+  String get homeGoodAfternoon => 'Buon pomeriggio';
+
+  @override
+  String get homeGoodEvening => 'Buonasera';
+
+  @override
+  String get homeNextTripTitle => 'Prossimo viaggio';
+
+  @override
+  String get homeBeforeDeparture => 'Prima della partenza';
+
+  @override
+  String homeDaysToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni alla partenza',
+      one: 'giorno alla partenza',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOtherTripsTitle => 'Gli altri viaggi';
+
+  @override
   String get homeTripsError => 'Impossibile caricare i viaggi. Riprova più tardi.';
 
   @override

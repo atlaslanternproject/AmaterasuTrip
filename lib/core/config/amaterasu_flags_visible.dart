@@ -91,3 +91,7 @@ const bool amaterasuNewTripStepsEnabled = amaterasuPreview;
 /// Blocco B: "I miei viaggi" come la tavola Viaggi (gruppi In corso e
 /// prossimi / Conclusi / Archivio, Card / Elenco, Filtri standard).
 const bool amaterasuTripsListV2Enabled = amaterasuPreview;
+
+/// Blocco B: Home globale come la tavola Main (saluto per ora del giorno,
+/// card "Prossimo viaggio" con i giorni alla partenza, "Gli altri viaggi").
+const bool amaterasuHomeV2Enabled = amaterasuPreview;
