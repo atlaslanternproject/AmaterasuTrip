@@ -3,6 +3,7 @@
 // scarpe e mancia. Solo calcoli: nessun dato salvato.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
@@ -37,7 +38,18 @@ class TripConvertPage extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            TripSectionHeader(tripId: tripId, title: l10n.convertTitle),
+            TripSectionHeader(
+              tripId: tripId,
+              title: l10n.convertTitle,
+              subtitle: amaterasuToolsV2Enabled
+                  ? Text(
+                      l10n.convertSubtitle,
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
+            ),
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,

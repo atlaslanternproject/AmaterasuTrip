@@ -1303,6 +1303,8 @@
   "convertTipBill": "Bill",
   "convertTipPeople": "People",
   "convertTipResult": "Tip {tip} · total {total} · {each} each",
+  "convertSubtitle": "Currencies of the trip",
+  "convertQuick": "Quick",
   "@convertTipResult": {"placeholders":{"tip":{"type":"String"},"total":{"type":"String"},"each":{"type":"String"}}},
   "zoneSource": "City data: Open-Meteo.com (CC BY 4.0)",
   "weatherTitle": "Weather",

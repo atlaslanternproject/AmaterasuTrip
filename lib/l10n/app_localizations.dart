@@ -6947,6 +6947,18 @@ abstract class AppLocalizations {
   /// **'Tip {tip} · total {total} · {each} each'**
   String convertTipResult(String tip, String total, String each);
 
+  /// No description provided for @convertSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currencies of the trip'**
+  String get convertSubtitle;
+
+  /// No description provided for @convertQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get convertQuick;
+
   /// No description provided for @zoneSource.
   ///
   /// In en, this message translates to:

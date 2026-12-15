@@ -3648,6 +3648,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get convertSubtitle => 'Valute del viaggio';
+
+  @override
+  String get convertQuick => 'Al volo';
+
+  @override
   String get zoneSource => 'Dati delle città: Open-Meteo.com (CC BY 4.0)';
 
   @override

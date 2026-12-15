@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
@@ -13,6 +14,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_display_
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_convert_quick.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -156,6 +158,10 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
                       color: AmaterasuColors.textMuted,
                       fontSize: AmaterasuTextSize.label,
                     ),
+                  ),
+                if (amaterasuToolsV2Enabled && !waiting)
+                  TripConvertQuick(
+                    rows: tripConvertQuickRows(_from, _to, quote),
                   ),
               ],
             );

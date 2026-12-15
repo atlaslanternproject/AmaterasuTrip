@@ -3648,6 +3648,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get convertSubtitle => 'Currencies of the trip';
+
+  @override
+  String get convertQuick => 'Quick';
+
+  @override
   String get zoneSource => 'City data: Open-Meteo.com (CC BY 4.0)';
 
   @override

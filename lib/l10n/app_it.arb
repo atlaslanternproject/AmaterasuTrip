@@ -1269,6 +1269,8 @@
   "convertTipBill": "Conto",
   "convertTipPeople": "Persone",
   "convertTipResult": "Mancia {tip} · totale {total} · {each} a testa",
+  "convertSubtitle": "Valute del viaggio",
+  "convertQuick": "Al volo",
   "zoneSource": "Dati delle città: Open-Meteo.com (CC BY 4.0)",
   "weatherTitle": "Meteo",
   "weatherForecast": "Previsioni",

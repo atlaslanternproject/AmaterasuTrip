@@ -111,3 +111,7 @@ const bool amaterasuToApproveEnabled = amaterasuPreview;
 /// Blocco E: Itinerario e Mappa come le tavole (ItinGiorni, ItinLinea,
 /// ItinMappa, ItinComputer, MappaSezione).
 const bool amaterasuItineraryV2Enabled = amaterasuPreview;
+
+/// Blocco F: Strumenti come le tavole (Converti, Statistiche, Meteo, Info
+/// paese, Ricerca, Audit Trail, Aggiungi al calendario, Esporta).
+const bool amaterasuToolsV2Enabled = amaterasuPreview;
