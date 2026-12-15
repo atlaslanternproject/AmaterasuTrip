@@ -3095,6 +3095,30 @@ abstract class AppLocalizations {
   /// **'You\'ve been invited to a trip'**
   String get tripInviteHeading;
 
+  /// No description provided for @tripInviteInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'You are invited'**
+  String get tripInviteInvited;
+
+  /// No description provided for @tripInviteHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Come in and you will find the group’s itinerary, stays and bucket list.'**
+  String get tripInviteHikari;
+
+  /// No description provided for @tripInviteJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the trip'**
+  String get tripInviteJoin;
+
+  /// No description provided for @tripInviteOnlyUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'The others will only see your username.'**
+  String get tripInviteOnlyUsername;
+
   /// No description provided for @tripInviteUnavailableTitle.
   ///
   /// In en, this message translates to:

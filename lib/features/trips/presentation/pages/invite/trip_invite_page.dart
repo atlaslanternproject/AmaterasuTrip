@@ -1,4 +1,5 @@
 // Pagina di un invito ricevuto: controlla il link e permette di unirsi.
+// Con amaterasuAuthV2Enabled il contenuto è come la tavola (trip_invite_v2).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
@@ -16,6 +17,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'trip_invite_v2.dart';
 
 class TripInvitePage extends ConsumerStatefulWidget {
   const TripInvitePage({super.key, required this.tripId, required this.token});
@@ -74,7 +76,14 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
               return const _InviteError();
             }
 
-            return _InviteContent(
+            final Widget Function({
+              required ValidatedTripInvite invite,
+              required VoidCallback onContinue,
+            })
+            content = amaterasuAuthV2Enabled
+                ? TripInviteV2Content.new
+                : _InviteContent.new;
+            return content(
               invite: invite,
               onContinue: () async {
                 final returnTo = Uri(

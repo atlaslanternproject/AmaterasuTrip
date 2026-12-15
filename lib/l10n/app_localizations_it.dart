@@ -1580,6 +1580,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripInviteHeading => 'Sei stato invitato a un viaggio';
 
   @override
+  String get tripInviteInvited => 'Sei stato invitato';
+
+  @override
+  String get tripInviteHikari => 'Entra e trovi già itinerario, alloggi e bucket list del gruppo.';
+
+  @override
+  String get tripInviteJoin => 'Unisciti al viaggio';
+
+  @override
+  String get tripInviteOnlyUsername => 'Gli altri vedranno solo il tuo username.';
+
+  @override
   String get tripInviteUnavailableTitle => 'Invito non disponibile';
 
   @override
