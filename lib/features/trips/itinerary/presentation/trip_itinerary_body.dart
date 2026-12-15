@@ -12,18 +12,15 @@ import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import '../models/trip_itinerary_day_memory.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_day_map.dart';
 import 'trip_itinerary_day_view.dart';
 import 'trip_itinerary_line.dart';
+import 'trip_itinerary_wide.dart';
 import 'trip_itinerary_timeline.dart';
 import 'trip_itinerary_view.dart';
-
-/// Larghezza da cui il giorno ha accanto l'elenco dei giorni.
-const double tripItineraryWideMin = 1100;
 
 class TripItineraryBody extends StatelessWidget {
   const TripItineraryBody({
@@ -106,7 +103,7 @@ class TripItineraryBody extends StatelessWidget {
           maxWidth: view == TripItineraryView.map
               ? double.infinity
               : wide
-              ? 1200
+              ? 1600
               : 820,
         ),
         child: switch (view) {
@@ -124,33 +121,16 @@ class TripItineraryBody extends StatelessWidget {
             days: days,
             actions: actions,
           ),
-          TripItineraryView.day when wide => Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 340,
-                child: TripItineraryLine(
-                  all: all,
-                  days: days,
-                  sleepOf: actions.sleepOf ?? (_) => null,
-                  onOpenDay: onOpenDay!,
-                ),
-              ),
-              Expanded(
-                child: TripItineraryDayView(
-                  key: ValueKey(
-                    TripItineraryDayMemory.pick(tripId, days, DateTime.now()),
-                  ),
-                  tripId: tripId,
-                  all: all,
-                  shown: shown,
-                  days: days,
-                  actions: actions,
-                  filtered: filtered,
-                  onReorder: onReorder,
-                ),
-              ),
-            ],
+          TripItineraryView.day when wide => TripItineraryWide(
+            tripId: tripId,
+            all: all,
+            shown: shown,
+            days: days,
+            points: points,
+            actions: actions,
+            filtered: filtered,
+            onReorder: onReorder,
+            onOpenDay: onOpenDay!,
           ),
           TripItineraryView.day => TripItineraryDayView(
             tripId: tripId,

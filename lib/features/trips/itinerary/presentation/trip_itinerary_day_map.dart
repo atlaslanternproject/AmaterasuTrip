@@ -26,6 +26,15 @@ double tripItineraryRouteKm(List<TripMapPoint> points) {
   return km;
 }
 
+/// The pins of one day.
+List<TripMapPoint> tripItineraryPointsOfDay(
+  List<TripMapPoint> points,
+  DateTime day,
+) => [
+  for (final p in points)
+    if (p.day != null && TripItineraryLogic.dateOnly(p.day!) == day) p,
+];
+
 class TripItineraryDayMap extends StatefulWidget {
   const TripItineraryDayMap({
     super.key,
@@ -60,11 +69,7 @@ class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
         : widget.days[_day];
     final points = day == null
         ? widget.points
-        : [
-            for (final p in widget.points)
-              if (p.day != null && TripItineraryLogic.dateOnly(p.day!) == day)
-                p,
-          ];
+        : tripItineraryPointsOfDay(widget.points, day);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
