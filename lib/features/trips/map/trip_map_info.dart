@@ -8,6 +8,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -42,11 +45,19 @@ Future<void> showTripMapInfo(
     if (p.day != null) AmaterasuDates.day(context, p.day!),
     if (p.time != null) AmaterasuDates.time(context, p.time!),
   ].join(' · ');
-  const muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.bodySmall);
+  const muted = TextStyle(
+    color: AmaterasuColors.textMuted,
+    fontSize: AmaterasuTextSize.bodySmall,
+  );
   return showAmaterasuSheet<void>(
     context,
     builder: (sheet) => Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           key: const Key('map-info'),
@@ -103,6 +114,25 @@ Future<void> showTripMapInfo(
                   tripMapGoTo(context, tripId, p);
                 },
               ),
+            // Blocco E (MappaSezione): "Indicazioni" apre Google Maps.
+            if (amaterasuItineraryV2Enabled) ...[
+              const SizedBox(height: AmaterasuSpacing.sm),
+              AmaterasuButton.secondary(
+                key: const Key('map-directions'),
+                icon: Icons.directions_rounded,
+                label: l10n.mapDirections,
+                onPressed: () => AmaterasuLinkOpener.openMaps(
+                  sheet,
+                  p.place.latitude != null && p.place.longitude != null
+                      ? AmaterasuWebLink.directionsToPosition(
+                          p.place.latitude!,
+                          p.place.longitude!,
+                        )
+                      : AmaterasuWebLink.directionsTo(p.place.name),
+                  failedMessage: l10n.commonLinkOpenFailed,
+                ),
+              ),
+            ],
           ],
         ),
       ),

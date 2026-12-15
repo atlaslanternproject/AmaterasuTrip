@@ -4846,6 +4846,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapNearGo => 'Vai';
 
   @override
+  String get mapSubtitle => 'Tutto il viaggio su una mappa';
+
+  @override
+  String get mapSearchHint => 'Cerca un posto del viaggio';
+
+  @override
+  String get mapDirections => 'Indicazioni';
+
+  @override
   String get mapNearNoPosition => 'Posizione non disponibile: controlla il permesso del browser.';
 
   @override

@@ -9047,6 +9047,24 @@ abstract class AppLocalizations {
   /// **'Go'**
   String get mapNearGo;
 
+  /// No description provided for @mapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole trip on one map'**
+  String get mapSubtitle;
+
+  /// No description provided for @mapSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a place of the trip'**
+  String get mapSearchHint;
+
+  /// No description provided for @mapDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get mapDirections;
+
   /// No description provided for @mapNearNoPosition.
   ///
   /// In en, this message translates to:

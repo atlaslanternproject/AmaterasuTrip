@@ -19,6 +19,9 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/inputs/amaterasu_text_field.dart';
+import 'trip_map_point.dart';
 import 'trip_map_sources.dart';
 import 'trip_map_near_sheet.dart';
 import 'trip_map_view.dart';
@@ -34,6 +37,9 @@ class TripMapScreen extends ConsumerStatefulWidget {
 
 class _TripMapScreenState extends ConsumerState<TripMapScreen> {
   final _filters = ValueNotifier(const TripItineraryFilters());
+
+  /// Blocco E: ricerca locale tra i posti già letti (nessuna chiamata).
+  String _query = '';
 
   @override
   void dispose() {
@@ -59,6 +65,14 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.tripMapTitle,
+              subtitle: amaterasuItineraryV2Enabled
+                  ? Text(
+                      l10n.mapSubtitle,
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
               actions: [
                 if (amaterasuPhasesV2Enabled)
                   IconButton(
@@ -99,6 +113,19 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                 ),
               ],
             ),
+            if (amaterasuItineraryV2Enabled)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AmaterasuSpacing.md,
+                  vertical: AmaterasuSpacing.xs,
+                ),
+                child: AmaterasuTextField(
+                  key: const Key('map-search'),
+                  hintText: l10n.mapSearchHint,
+                  prefixIcon: Icons.search_rounded,
+                  onChanged: (v) => setState(() => _query = v),
+                ),
+              ),
             Expanded(
               child: data.when(
                 loading: () => const Center(child: AmaterasuLoader()),
@@ -129,7 +156,8 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                         };
                   final shown = [
                     for (final p in d.points)
-                      if (f.matchesPoint(p)) p,
+                      if (f.matchesPoint(p) && tripMapPointMatches(p, _query))
+                        p,
                   ];
                   return TripMapView(
                     tripId: widget.tripId,
