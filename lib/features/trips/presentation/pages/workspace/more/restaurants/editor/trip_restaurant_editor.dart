@@ -141,43 +141,10 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
           notes: d.allergenNotes,
           onChanged: _changed,
         ),
-        TripSectionBlock(
-          title: l10n.restaurantBlockReservation,
-          detail: true,
-          icon: (amaterasuRoundedIconsEnabled
-              ? Icons.event_seat_rounded
-              : Icons.event_seat_outlined),
-          children: [
-            TripSectionDayButton(
-              fieldKey: 'restaurant-day',
-              label: l10n.reservationDay,
-              value: d.reservationDate,
-              onChanged: (v) => setState(() => d.reservationDate = v),
-              onClear: () => setState(() => d.reservationDate = null),
-            ),
-            TripSectionTimeButton(
-              fieldKey: 'restaurant-time',
-              label: l10n.reservationTime,
-              value: d.reservationTime,
-              onChanged: (v) => setState(() => d.reservationTime = v),
-            ),
-            AmaterasuZoneField(
-              keyPrefix: 'restaurant',
-              label: l10n.zoneLabel,
-              value: d.zone,
-              onChanged: (v) => setState(() => d.zone = v),
-            ),
-            _text(
-              'party',
-              d.partySize,
-              l10n.restaurantParty,
-              max: 3,
-              type: TextInputType.number,
-            ),
-          ],
-        ),
+        _reservationBlock(l10n, d),
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
+          summary: _costSummary(d),
           detail: true,
           icon: (amaterasuRoundedIconsEnabled
               ? Icons.payments_rounded
@@ -192,6 +159,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
+          summary: _notesSummary(d),
           detail: true,
           icon: (amaterasuRoundedIconsEnabled
               ? Icons.notes_rounded

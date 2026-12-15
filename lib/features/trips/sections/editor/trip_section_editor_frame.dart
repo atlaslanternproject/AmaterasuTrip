@@ -106,10 +106,13 @@ class TripSectionEditorFrame extends StatelessWidget {
         onSave: onSave,
       );
     }
+    final column = amaterasuSectionsV2Enabled && !isNew
+        ? TripSectionFoldedBlocks(child: _column(context, l10n))
+        : _column(context, l10n);
     if (amaterasuEditorLayoutEnabled) {
-      return tripSectionLabelsAbove(context, _column(context, l10n));
+      return tripSectionLabelsAbove(context, column);
     }
-    return _column(context, l10n);
+    return column;
   }
 
   Widget _column(BuildContext context, AppLocalizations l10n) {
