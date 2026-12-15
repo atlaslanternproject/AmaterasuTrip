@@ -54,7 +54,7 @@ extension _AppearanceCards on _AppearancePageState {
       );
 
   Widget _label(String text) => Padding(
-    padding: const EdgeInsets.only(top: 4, bottom: 6),
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.xs, bottom: AmaterasuSpacing.legacy6),
     child: Text(
       text,
       style: const TextStyle(color: AmaterasuColors.textSecondary),
@@ -71,7 +71,7 @@ extension _AppearanceCards on _AppearancePageState {
           a.dateFormat,
           (v) => a.copyWith(dateFormat: v),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         _label(l10n.appearanceTimeFormat),
         _choices<String>(
           'time',
@@ -94,7 +94,7 @@ extension _AppearanceCards on _AppearancePageState {
             : a.copyWith(defaultCurrency: c),
       ),
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: AmaterasuSpacing.legacy10),
     AppearanceCurrencyRow(
       keyPrefix: 'appearance-display-currency',
       label: l10n.appearanceDisplayCurrency,
@@ -108,10 +108,10 @@ extension _AppearanceCards on _AppearancePageState {
             : a.copyWith(displayCurrency: c),
       ),
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: AmaterasuSpacing.legacy10),
     Text(
       l10n.appearanceOriginalsUnchanged,
-      style: const TextStyle(color: AmaterasuColors.textMuted, fontSize: 13),
+      style: const TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.bodySmall),
     ),
   ];
 }

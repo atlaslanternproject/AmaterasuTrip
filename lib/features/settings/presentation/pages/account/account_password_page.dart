@@ -10,6 +10,10 @@ import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_field.dart'
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class AccountPasswordPage extends StatefulWidget {
   const AccountPasswordPage({super.key});
@@ -143,10 +147,10 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
     if (!_hasPasswordProvider) {
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
         decoration: BoxDecoration(
-          color: const Color(0xFF211A16),
-          borderRadius: BorderRadius.circular(12),
+          color: AmaterasuLegacySurfaces.cFF211A16,
+          borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
           border: Border.all(color: AmaterasuColors.borderWarm),
         ),
         child: Row(
@@ -156,13 +160,13 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
               Icons.account_circle_outlined,
               color: AmaterasuColors.accentSettings,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AmaterasuSpacing.sm2),
             Expanded(
               child: Text(
                 l10n.accountPasswordManagedByProvider,
                 style: const TextStyle(
-                  color: Color(0xFFD6C8B8),
-                  fontSize: 13,
+                  color: AmaterasuLegacyTones.cFFD6C8B8,
+                  fontSize: AmaterasuTextSize.bodySmall,
                   height: 1.4,
                 ),
               ),
@@ -189,7 +193,7 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
         ),
         if (_loading)
           const Padding(
-            padding: EdgeInsets.only(top: 8),
+            padding: EdgeInsets.only(top: AmaterasuSpacing.sm),
             child: AmaterasuLoader(),
           ),
       ],
@@ -334,17 +338,17 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
               controller: _currentPasswordController,
               hintText: l10n.accountPasswordCurrent,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             AmaterasuPasswordField(
               controller: _newPasswordController,
               hintText: l10n.accountPasswordNew,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             AmaterasuPasswordField(
               controller: _confirmPasswordController,
               hintText: l10n.accountPasswordConfirmNew,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AmaterasuSpacing.legacy20),
             AmaterasuButton.large(
               label: _loading
                   ? l10n.accountPasswordChanging
@@ -419,14 +423,14 @@ class _PasswordSubItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         child: Ink(
           decoration: BoxDecoration(
             color: _sectionColor,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
           child: Row(
             children: [
               Container(
@@ -440,7 +444,7 @@ class _PasswordSubItem extends StatelessWidget {
                 ),
                 child: Icon(icon, color: _accentColor, size: 20),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -449,7 +453,7 @@ class _PasswordSubItem extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 15,
+                        fontSize: AmaterasuTextSize.legacy15,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -460,14 +464,14 @@ class _PasswordSubItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _subtitleColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         height: 1.25,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
             ],
           ),

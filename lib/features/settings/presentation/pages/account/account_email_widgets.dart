@@ -25,14 +25,14 @@ class _AccountSubItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         child: Ink(
           decoration: BoxDecoration(
             color: _sectionColor,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
           child: Row(
             children: [
               Container(
@@ -46,7 +46,7 @@ class _AccountSubItem extends StatelessWidget {
                 ),
                 child: Icon(icon, color: _accentColor, size: 20),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,7 +55,7 @@ class _AccountSubItem extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 15,
+                        fontSize: AmaterasuTextSize.legacy15,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -66,14 +66,14 @@ class _AccountSubItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _subtitleColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         height: 1.25,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
             ],
           ),

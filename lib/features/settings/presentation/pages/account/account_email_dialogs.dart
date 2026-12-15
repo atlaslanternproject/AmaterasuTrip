@@ -46,7 +46,7 @@ class _ChangeEmailVerificationDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg),
       child: AmaterasuEmailVerificationCard(
         title: l10n.authVerifyEmailTitle,
         description: l10n.authVerifyEmailDescription,
@@ -129,7 +129,7 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           TextField(
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,

@@ -7,6 +7,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class LanguagePage extends ConsumerStatefulWidget {
   const LanguagePage({super.key});
@@ -43,7 +45,7 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
           l10n.settingsLanguage,
           style: const TextStyle(
             color: LanguagePage._titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -52,7 +54,7 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
         children: [
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.md),
               itemCount: supportedLocales.length,
               itemBuilder: (context, index) {
                 final locale = supportedLocales[index];
@@ -60,7 +62,7 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
 
                 return Padding(
                   padding: EdgeInsets.only(
-                    bottom: index == supportedLocales.length - 1 ? 0 : 10,
+                    bottom: index == supportedLocales.length - 1 ? 0 : AmaterasuSpacing.legacy10,
                   ),
                   child: _LanguageCard(
                     title: l10n.settingsLanguageName(locale.languageCode),
@@ -77,7 +79,7 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, 0, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
             child: AmaterasuButton.large(
               label: l10n.confirm,
               onPressed: _selectedLocale == currentLocale
@@ -129,7 +131,7 @@ class _LanguageCard extends StatelessWidget {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: 15),
             child: Row(
               children: [
                 Container(
@@ -146,21 +148,21 @@ class _LanguageCard extends StatelessWidget {
                   ),
                   child: Text(
                     _languageFlags[locale.languageCode] ?? '🌐',
-                    style: const TextStyle(fontSize: 22),
+                    style: const TextStyle(fontSize: AmaterasuTextSize.number),
                   ),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: AmaterasuSpacing.legacy14),
                 Expanded(
                   child: Text(
                     title,
                     style: const TextStyle(
                       color: LanguagePage._titleColor,
-                      fontSize: 16,
+                      fontSize: AmaterasuTextSize.legacy16,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AmaterasuSpacing.legacy10),
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   width: 28,

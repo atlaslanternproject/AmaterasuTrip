@@ -12,6 +12,8 @@ import 'package:amaterasutrip/features/settings/presentation/pages/privacy/priva
 import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_permissions_page.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class PrivacyPage extends StatefulWidget {
   const PrivacyPage({super.key});
@@ -48,30 +50,30 @@ class _PrivacyPageState extends State<PrivacyPage> {
           l10n.privacyTitle,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           Text(
             l10n.privacyIntro,
             style: const TextStyle(
               color: _subtitleColor,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
               height: 1.5,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           AmaterasuSettingsCard(
             icon: Icons.policy_outlined,
             title: l10n.privacyDataTitle,
             subtitle: l10n.privacyDataSubtitle,
             onTap: _openPrivacyPolicy,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.admin_panel_settings_outlined,
             title: l10n.privacyPermissionsTitle,
@@ -84,7 +86,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
             },
             children: const [PrivacyPermissionsPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.fact_check_outlined,
             title: l10n.privacyConsentTitle,
@@ -97,7 +99,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
             },
             children: const [PrivacyConsentPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.download_outlined,
             title: l10n.privacyExportTitle,
@@ -110,7 +112,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
             },
             children: const [PrivacyExportPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('privacy-compliance'),
             icon: Icons.gavel_rounded,

@@ -9,6 +9,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
 import 'package:amaterasutrip/features/support/data/amaterasu_support_email.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class SupportPage extends StatelessWidget {
   const SupportPage({super.key});
@@ -25,14 +27,14 @@ class SupportPage extends StatelessWidget {
           l10n.supportTitle,
           style: const TextStyle(
             color: AmaterasuColors.textPrimary,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
         key: const Key('support-page'),
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           AmaterasuSettingsCard(
             key: const Key('support-bug'),
@@ -42,7 +44,7 @@ class SupportPage extends StatelessWidget {
             onTap: () =>
                 AmaterasuSupportEmail.report(context, AmaterasuSupportKind.bug),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('support-idea'),
             icon: Icons.lightbulb_outline_rounded,
@@ -53,7 +55,7 @@ class SupportPage extends StatelessWidget {
               AmaterasuSupportKind.idea,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('support-contacts'),
             icon: Icons.mail_outline_rounded,
@@ -61,12 +63,12 @@ class SupportPage extends StatelessWidget {
             subtitle: l10n.supportContactsSubtitle,
             onTap: AmaterasuSupportEmail.contact,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           Text(
             l10n.supportNoTracking,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
             ),
           ),
         ],

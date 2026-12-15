@@ -10,6 +10,8 @@ import 'data_sync_settings_page.dart';
 import 'data_storage_page.dart';
 import 'data_connection_page.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class DataSyncPage extends StatefulWidget {
   const DataSyncPage({super.key});
@@ -39,13 +41,13 @@ class _DataSyncPageState extends State<DataSyncPage> {
           l10n.settingsDataSync,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           AmaterasuSettingsCard(
             icon: Icons.sync_outlined,
@@ -59,7 +61,7 @@ class _DataSyncPageState extends State<DataSyncPage> {
             },
             children: const [DataSyncSettingsPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.storage_outlined,
             title: l10n.dataStorageSection,
@@ -72,7 +74,7 @@ class _DataSyncPageState extends State<DataSyncPage> {
             },
             children: const [DataStoragePage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.wifi_outlined,
             title: l10n.dataConnectionSection,

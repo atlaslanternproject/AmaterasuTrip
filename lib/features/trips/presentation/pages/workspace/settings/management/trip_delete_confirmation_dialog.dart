@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripDeleteConfirmationDialog extends StatefulWidget {
   const TripDeleteConfirmationDialog({super.key, required this.tripName});
@@ -83,10 +84,10 @@ class _TripDeleteConfirmationDialogState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
               decoration: BoxDecoration(
                 color: Colors.red.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 border: Border.all(color: Colors.red.withValues(alpha: 0.35)),
               ),
               child: Text(
@@ -103,7 +104,7 @@ class _TripDeleteConfirmationDialogState
               l10n.tripManagementFinalDeleteConfirmInstruction(widget.tripName),
               style: const TextStyle(color: _secondaryTextColor, height: 1.4),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               controller: _controller,
               autocorrect: false,
@@ -122,7 +123,7 @@ class _TripDeleteConfirmationDialogState
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: Colors.red.shade700,
-            foregroundColor: Colors.white,
+            foregroundColor: AmaterasuColors.white,
           ),
           onPressed: _matchesTripName ? _confirm : null,
           child: Text(l10n.tripManagementDeleteConfirm),

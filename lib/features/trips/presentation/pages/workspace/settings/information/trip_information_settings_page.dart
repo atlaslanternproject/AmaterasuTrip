@@ -23,6 +23,10 @@ import 'package:amaterasutrip/features/trips/presentation/widgets/trip_cover_sou
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 
 class TripInformationSettingsPage extends ConsumerStatefulWidget {
   const TripInformationSettingsPage({super.key, required this.tripId});
@@ -91,10 +95,10 @@ class _TripInformationSettingsPageState
                 Expanded(
                   child: ListView(
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
                     children: [
                       _buildInformationSection(context, l10n, trip),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: AmaterasuSpacing.legacy20),
                       _buildCoverSection(context, l10n, trip),
                     ],
                   ),
@@ -109,7 +113,7 @@ class _TripInformationSettingsPageState
 
   Widget _buildHeader(BuildContext context, AppLocalizations l10n) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
       child: Row(
         children: [
           IconButton(
@@ -122,7 +126,7 @@ class _TripInformationSettingsPageState
               l10n.tripSettingsInformation,
               style: const TextStyle(
                 color: _titleColor,
-                fontSize: 24,
+                fontSize: AmaterasuTextSize.display,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -152,19 +156,19 @@ class _TripInformationSettingsPageState
     return Container(
       decoration: BoxDecoration(
         color: _surfaceColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         border: Border.all(color: _borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
+            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18, AmaterasuSpacing.sm2),
             child: Text(
               l10n.tripInformationSectionTitle,
               style: const TextStyle(
                 color: _titleColor,
-                fontSize: 18,
+                fontSize: AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -652,7 +656,7 @@ class _TripInformationSettingsPageState
     return Container(
       decoration: BoxDecoration(
         color: _surfaceColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         border: Border.all(color: _borderColor),
       ),
       child: Column(
@@ -679,13 +683,13 @@ class _TripInformationSettingsPageState
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x00000000), Color(0x99000000)],
+                        colors: [AmaterasuLegacyVeils.c00000000, AmaterasuLegacyVeils.c99000000],
                       ),
                     ),
                   ),
                   if (_isUpdatingCover)
                     const ColoredBox(
-                      color: Color(0x99000000),
+                      color: AmaterasuLegacyVeils.c99000000,
                       child: Center(
                         child: AmaterasuLoader(),
                       ),
@@ -695,7 +699,7 @@ class _TripInformationSettingsPageState
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -703,16 +707,16 @@ class _TripInformationSettingsPageState
                   l10n.tripCoverTitle,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontSize: 18,
+                    fontSize: AmaterasuTextSize.legacy18,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: AmaterasuSpacing.legacy5),
                 Text(
                   l10n.tripCoverSubtitle,
                   style: const TextStyle(
                     color: _secondaryTextColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     height: 1.4,
                   ),
                 ),
@@ -725,8 +729,8 @@ class _TripInformationSettingsPageState
                         : () => _showCoverSourceSheet(context, trip),
                     style: FilledButton.styleFrom(
                       backgroundColor: _accentColor,
-                      foregroundColor: const Color(0xFF160B07),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      foregroundColor: AmaterasuLegacySurfaces.cFF160B07,
+                      padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy14),
                     ),
                     icon: const Icon(Icons.image_outlined),
                     label: Text(
@@ -983,7 +987,7 @@ class _InformationRow extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy18, vertical: AmaterasuSpacing.legacy14),
             child: Row(
               children: [
                 Icon(
@@ -991,7 +995,7 @@ class _InformationRow extends StatelessWidget {
                   color: _TripInformationSettingsPageState._secondaryTextColor,
                   size: 22,
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: AmaterasuSpacing.legacy14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1001,7 +1005,7 @@ class _InformationRow extends StatelessWidget {
                         style: const TextStyle(
                           color: _TripInformationSettingsPageState
                               ._secondaryTextColor,
-                          fontSize: 12,
+                          fontSize: AmaterasuTextSize.label,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -1018,7 +1022,7 @@ class _InformationRow extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _TripInformationSettingsPageState._titleColor,
-                          fontSize: 15,
+                          fontSize: AmaterasuTextSize.legacy15,
                           fontWeight: FontWeight.w600,
                           height: 1.3,
                         ),
@@ -1056,14 +1060,14 @@ class _CoverFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF35160F), Color(0xFF1C100D), Color(0xFF0D0908)],
+          colors: [AmaterasuLegacySurfaces.cFF35160F, AmaterasuLegacySurfaces.cFF1C100D, AmaterasuLegacySurfaces.cFF0D0908],
         ),
       ),
       child: Center(
         child: Icon(
           Icons.landscape_outlined,
           size: 64,
-          color: Color(0x66FF8A4C),
+          color: AmaterasuLegacyVeils.c66FF8A4C,
         ),
       ),
     );

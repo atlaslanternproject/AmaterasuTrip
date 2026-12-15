@@ -12,6 +12,8 @@ import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart
 
 import 'package:amaterasutrip/features/settings/presentation/pages/account/account_logout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -33,13 +35,13 @@ class SettingsPage extends StatelessWidget {
           l10n.settingsTitle,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           AmaterasuSettingsCard(
             key: const Key('settings-account'),
@@ -50,7 +52,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/account');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-profile'),
             icon: Icons.person_outline,
@@ -60,7 +62,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/profile');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-language'),
             icon: Icons.language,
@@ -70,7 +72,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/language');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-appearance'),
             icon: Icons.text_fields_rounded,
@@ -80,7 +82,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/appearance');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-data'),
             icon: Icons.cloud_outlined,
@@ -90,7 +92,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/data');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-privacy'),
             icon: Icons.shield_outlined,
@@ -100,7 +102,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/privacy');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-support'),
             icon: Icons.support_agent_rounded,
@@ -110,7 +112,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/support');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-information'),
             icon: Icons.info_outline,
@@ -120,7 +122,7 @@ class SettingsPage extends StatelessWidget {
               context.push('/settings/information');
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           const AccountLogoutPage(),
         ],
       ),

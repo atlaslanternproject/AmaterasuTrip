@@ -8,6 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class DataSyncSettingsPage extends StatefulWidget {
   const DataSyncSettingsPage({super.key});
@@ -24,7 +27,7 @@ class _DataSyncSettingsPageState extends State<DataSyncSettingsPage> {
   static const Color _accentColor = AmaterasuColors.accentSettings;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _subtitleColor = AmaterasuColors.textMuted;
-  static const Color _disabledColor = Color(0xFF6F665F);
+  static const Color _disabledColor = AmaterasuLegacyTones.cFF6F665F;
 
   bool _syncEnabled = true;
   bool _loading = true;
@@ -63,7 +66,7 @@ class _DataSyncSettingsPageState extends State<DataSyncSettingsPage> {
 
     if (_loading) {
       return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
+        padding: EdgeInsets.symmetric(vertical: AmaterasuSpacing.md),
         child: Center(child: AmaterasuLoader()),
       );
     }
@@ -123,14 +126,14 @@ class _SwitchItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: _DataSyncSettingsPageState._sectionColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: _DataSyncSettingsPageState._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 11),
       child: Row(
         children: [
           _SettingsIcon(icon: icon),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,7 +142,7 @@ class _SwitchItem extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: _DataSyncSettingsPageState._titleColor,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -148,14 +151,14 @@ class _SwitchItem extends StatelessWidget {
                   subtitle,
                   style: const TextStyle(
                     color: _DataSyncSettingsPageState._subtitleColor,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                     height: 1.25,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Switch(
             value: value,
             activeThumbColor: _DataSyncSettingsPageState._accentColor,
@@ -194,14 +197,14 @@ class _InfoItem extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: _DataSyncSettingsPageState._sectionColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: _DataSyncSettingsPageState._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
       child: Row(
         children: [
           _SettingsIcon(icon: icon, enabled: enabled),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,7 +213,7 @@ class _InfoItem extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: titleColor,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -219,7 +222,7 @@ class _InfoItem extends StatelessWidget {
                   subtitle,
                   style: TextStyle(
                     color: subtitleColor,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                     height: 1.25,
                   ),
                 ),

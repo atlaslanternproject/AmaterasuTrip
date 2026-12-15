@@ -11,6 +11,8 @@ import 'package:amaterasutrip/features/settings/presentation/pages/account/accou
 import 'package:amaterasutrip/features/settings/presentation/pages/account/account_password_page.dart';
 import 'package:amaterasutrip/features/settings/providers/account_provider_access.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AccountPage extends StatefulWidget {
   const AccountPage({super.key});
@@ -47,13 +49,13 @@ class _AccountPageState extends State<AccountPage> {
           l10n.settingsAccount,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           AmaterasuSettingsCard(
             icon: Icons.email_outlined,
@@ -72,7 +74,7 @@ class _AccountPageState extends State<AccountPage> {
             },
             children: const [AccountEmailPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.password_outlined,
             title: l10n.accountPassword,
@@ -90,14 +92,14 @@ class _AccountPageState extends State<AccountPage> {
             },
             children: const [AccountPasswordPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.link_outlined,
             title: l10n.accountLinkedAccounts,
             subtitle: l10n.accountLinkedAccountsSubtitle,
             onTap: () {},
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.devices_outlined,
             title: l10n.accountSession,
@@ -105,7 +107,7 @@ class _AccountPageState extends State<AccountPage> {
             onTap: () {},
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             icon: Icons.manage_accounts_outlined,
             title: l10n.accountDelete,

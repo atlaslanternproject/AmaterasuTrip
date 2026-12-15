@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class PrivacyConsentPage extends StatelessWidget {
   const PrivacyConsentPage({super.key});
@@ -21,7 +22,7 @@ class PrivacyConsentPage extends StatelessWidget {
       children: [
         Text(
           l10n.privacyConsentIntro,
-          style: const TextStyle(color: _textColor, fontSize: 14, height: 1.55),
+          style: const TextStyle(color: _textColor, fontSize: AmaterasuTextSize.body, height: 1.55),
         ),
         const SizedBox(height: AmaterasuSpacing.lg),
         _ConsentSection(
@@ -50,7 +51,7 @@ class _ConsentSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -58,7 +59,7 @@ class _ConsentSection extends StatelessWidget {
             title,
             style: const TextStyle(
               color: PrivacyConsentPage._accentColor,
-              fontSize: 16,
+              fontSize: AmaterasuTextSize.legacy16,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -67,7 +68,7 @@ class _ConsentSection extends StatelessWidget {
             body,
             style: const TextStyle(
               color: PrivacyConsentPage._textColor,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
               height: 1.5,
             ),
           ),

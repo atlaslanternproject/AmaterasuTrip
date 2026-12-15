@@ -578,7 +578,7 @@ class _ProfileContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.legacy20, AmaterasuSpacing.md, AmaterasuSpacing.xl),
       children: [
         ProfileHeader(profile: profile, onChangePhoto: onChangePhoto),
         const SizedBox(height: AmaterasuSpacing.lg),

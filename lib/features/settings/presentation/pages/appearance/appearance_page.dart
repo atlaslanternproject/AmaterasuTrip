@@ -16,6 +16,8 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'appearance_currency_row.dart';
 import 'appearance_hikari_tips.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'appearance_page_cards.dart';
 
@@ -45,7 +47,7 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     String subtitle,
     List<Widget> children,
   ) => Padding(
-    padding: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
     child: AmaterasuSettingsCard(
       key: Key('appearance-card-$id'),
       icon: icon,
@@ -71,24 +73,24 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
           l10n.settingsAppearance,
           style: const TextStyle(
             color: AmaterasuColors.textPrimary,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
         key: const Key('appearance-page'),
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           Text(
             l10n.appearanceIntro,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
               height: 1.5,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           _card(
             'text',
             Icons.format_size_rounded,

@@ -10,6 +10,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class TripSettingsPage extends ConsumerWidget {
   const TripSettingsPage({super.key, required this.tripId});
@@ -65,7 +66,7 @@ class TripSettingsPage extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
               child: Row(
                 children: [
                   IconButton(
@@ -84,16 +85,16 @@ class TripSettingsPage extends ConsumerWidget {
                           l10n.tripSettingsTitle,
                           style: const TextStyle(
                             color: _titleColor,
-                            fontSize: 24,
+                            fontSize: AmaterasuTextSize.display,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: AmaterasuSpacing.legacy2),
                         Text(
                           l10n.tripSettingsSubtitle,
                           style: const TextStyle(
                             color: _secondaryTextColor,
-                            fontSize: 13,
+                            fontSize: AmaterasuTextSize.bodySmall,
                           ),
                         ),
                       ],
@@ -104,10 +105,10 @@ class TripSettingsPage extends ConsumerWidget {
             ),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.lg),
                 itemCount: items.length,
                 separatorBuilder: (context, index) =>
-                    const SizedBox(height: 10),
+                    const SizedBox(height: AmaterasuSpacing.legacy10),
                 itemBuilder: (context, index) {
                   final item = items[index];
                   final enabled = access?.can(item.permission) ?? false;
@@ -144,14 +145,14 @@ class _SettingsCard extends StatelessWidget {
       opacity: enabled ? 1 : 0.45,
       child: Material(
         color: TripSettingsPage._surfaceColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         child: InkWell(
           onTap: enabled ? onTap : null,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
           child: Container(
             padding: const EdgeInsets.all(AmaterasuSpacing.md),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
               border: Border.all(
                 color: TripSettingsPage._borderColor.withValues(alpha: 0.6),
               ),
@@ -173,7 +174,7 @@ class _SettingsCard extends StatelessWidget {
                     size: 24,
                   ),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: AmaterasuSpacing.legacy14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,23 +183,23 @@ class _SettingsCard extends StatelessWidget {
                         item.title,
                         style: const TextStyle(
                           color: TripSettingsPage._titleColor,
-                          fontSize: 16,
+                          fontSize: AmaterasuTextSize.legacy16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: AmaterasuSpacing.legacy3),
                       Text(
                         item.subtitle,
                         style: const TextStyle(
                           color: TripSettingsPage._secondaryTextColor,
-                          fontSize: 13,
+                          fontSize: AmaterasuTextSize.bodySmall,
                           height: 1.3,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AmaterasuSpacing.legacy10),
                 const Icon(
                   Icons.chevron_right_rounded,
                   color: TripSettingsPage._secondaryTextColor,

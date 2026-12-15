@@ -12,33 +12,6 @@ void main() {
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
       'lib/features/home/presentation/pages/home_page.dart', // da sistemare
-      'lib/features/settings/presentation/pages/account/account_delete_dialog.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/account/account_delete_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/account/account_email_widgets.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/account/account_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/account/account_password_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/account/account_security_recovery_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/appearance/appearance_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/appearance/appearance_page_cards.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/data/data_connection_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/data/data_storage_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/data/data_sync_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/data/data_sync_settings_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/information/information_credits_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/information/information_licenses_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/information/information_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/information/information_sub_item.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/language/language_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/privacy/privacy_consent_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/privacy/privacy_export_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/privacy/privacy_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/privacy/privacy_permissions_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/profile/widgets/profile_edit_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/profile/widgets/profile_header.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/profile/widgets/profile_info_row.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/settings/presentation/pages/settings_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/support/presentation/compliance_page.dart', // da sistemare
-      'lib/features/support/presentation/support_page.dart', // da sistemare
       'lib/features/trips/bucket_list/presentation/widgets/bucket_place_photo.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/budget_category_dashboard.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/budget_category_dashboard_summary.dart', // da sistemare (modulo approvato o spese)
@@ -135,12 +108,6 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_widgets.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/settings/privacy/trip_privacy_settings_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/settings/trip_settings_page.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/widgets/trip_placeholder_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_bottom_bar.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_card.dart', // da sistemare

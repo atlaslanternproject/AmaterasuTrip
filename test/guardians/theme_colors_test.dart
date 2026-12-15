@@ -11,14 +11,6 @@ void main() {
     // Eccezioni: file che oggi non rispettano la regola. Ognuno è
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
-      'lib/features/settings/presentation/pages/account/account_delete_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/account/account_delete_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/account/account_password_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/account/account_security_recovery_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/data/data_storage_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/data/data_sync_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/profile/profile_username_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/settings/presentation/pages/profile/widgets/profile_edit_card.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/bucket_list/presentation/widgets/bucket_place_photo.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_create_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_create_section.dart', // da sistemare (modulo approvato: dopo il tuo ok)
@@ -44,9 +36,6 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero_parts.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_widgets.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_bottom_bar.dart', // da sistemare
       'lib/features/trips/presentation/widgets/trip_card.dart', // da sistemare
     ];

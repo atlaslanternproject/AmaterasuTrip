@@ -12,6 +12,8 @@ import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 part 'account_email_actions.dart';
 part 'account_email_dialogs.dart';
@@ -64,7 +66,7 @@ class _AccountEmailPageState extends ConsumerState<AccountEmailPage>
         ),
         if (_loading)
           const Padding(
-            padding: EdgeInsets.only(top: 8),
+            padding: EdgeInsets.only(top: AmaterasuSpacing.sm),
             child: AmaterasuLoader(),
           ),
       ],

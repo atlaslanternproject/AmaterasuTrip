@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class DataStoragePage extends StatelessWidget {
   const DataStoragePage({super.key});
@@ -12,7 +15,7 @@ class DataStoragePage extends StatelessWidget {
   static const Color _sectionColor = AmaterasuColors.surface;
   static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _accentColor = AmaterasuColors.accentSettings;
-  static const Color _disabledColor = Color(0xFF6F665F);
+  static const Color _disabledColor = AmaterasuLegacyTones.cFF6F665F;
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +78,10 @@ class _StorageItem extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: DataStoragePage._sectionColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: DataStoragePage._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
       child: Row(
         children: [
           Container(
@@ -90,7 +93,7 @@ class _StorageItem extends StatelessWidget {
             ),
             child: Icon(icon, color: color, size: 20),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,14 +102,14 @@ class _StorageItem extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: color,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: AmaterasuSpacing.xs),
                 Text(
                   subtitle,
-                  style: TextStyle(color: color, fontSize: 12, height: 1.25),
+                  style: TextStyle(color: color, fontSize: AmaterasuTextSize.label, height: 1.25),
                 ),
               ],
             ),

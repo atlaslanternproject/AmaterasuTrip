@@ -11,6 +11,8 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/settings/data/services/personal_data_export.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class PrivacyExportPage extends StatefulWidget {
   const PrivacyExportPage({
@@ -74,21 +76,21 @@ class _PrivacyExportPageState extends State<PrivacyExportPage> {
           color: _accentColor,
           size: 40,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AmaterasuSpacing.legacy20),
         Text(
           l10n.privacyExportHeading,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 20,
+            fontSize: AmaterasuTextSize.title,
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         Text(
           l10n.privacyExportBody,
-          style: const TextStyle(color: _textColor, fontSize: 14, height: 1.55),
+          style: const TextStyle(color: _textColor, fontSize: AmaterasuTextSize.body, height: 1.55),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AmaterasuSpacing.md),
         AmaterasuButton.primary(
           key: const Key('privacy-export-download'),
           icon: Icons.download_rounded,

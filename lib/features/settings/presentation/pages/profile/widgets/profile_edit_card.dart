@@ -7,6 +7,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 
 class ProfileEditCard extends StatelessWidget {
   const ProfileEditCard({
@@ -20,7 +22,7 @@ class ProfileEditCard extends StatelessWidget {
   });
 
   static const Color _cardColor = AmaterasuColors.surface;
-  static const Color _fieldColor = Color(0xFF14100E);
+  static const Color _fieldColor = AmaterasuLegacySurfaces.cFF14100E;
   static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _accentColor = AmaterasuColors.accentSettings;
   static const Color _titleColor = AmaterasuColors.textPrimary;
@@ -65,7 +67,7 @@ class ProfileEditCard extends StatelessWidget {
       padding: const EdgeInsets.all(AmaterasuSpacing.md),
       decoration: BoxDecoration(
         color: _cardColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         border: Border.all(color: _borderColor),
       ),
       child: Column(
@@ -73,9 +75,9 @@ class ProfileEditCard extends StatelessWidget {
         children: [
           Text(
             l10n.profileUsername,
-            style: const TextStyle(color: _subtitleColor, fontSize: 12),
+            style: const TextStyle(color: _subtitleColor, fontSize: AmaterasuTextSize.label),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AmaterasuSpacing.legacy6),
           Row(
             children: [
               Expanded(
@@ -83,7 +85,7 @@ class ProfileEditCard extends StatelessWidget {
                   profile.username,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontSize: 16,
+                    fontSize: AmaterasuTextSize.legacy16,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -105,7 +107,7 @@ class ProfileEditCard extends StatelessWidget {
             style: const TextStyle(color: _titleColor),
             decoration: _decoration(label: l10n.profileFirstName),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AmaterasuSpacing.legacy14),
           TextField(
             controller: lastNameController,
             enabled: !isSaving,
@@ -114,7 +116,7 @@ class ProfileEditCard extends StatelessWidget {
             style: const TextStyle(color: _titleColor),
             decoration: _decoration(label: l10n.profileLastName),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AmaterasuSpacing.legacy14),
           TextField(
             controller: TextEditingController(text: profile.email ?? ''),
             enabled: false,
@@ -128,12 +130,12 @@ class ProfileEditCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AmaterasuSpacing.legacy6),
           Text(
             l10n.profileEmailReadOnly,
-            style: const TextStyle(color: _subtitleColor, fontSize: 12),
+            style: const TextStyle(color: _subtitleColor, fontSize: AmaterasuTextSize.label),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AmaterasuSpacing.legacy14),
           TextField(
             controller: bioController,
             enabled: !isSaving,

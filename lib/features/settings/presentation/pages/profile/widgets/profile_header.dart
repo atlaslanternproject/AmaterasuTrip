@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
@@ -99,13 +100,13 @@ class ProfileHeader extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AmaterasuSpacing.legacy14),
         Text(
           profile.username,
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 22,
+            fontSize: AmaterasuTextSize.number,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -114,7 +115,7 @@ class ProfileHeader extends StatelessWidget {
           Text(
             _fullName,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: _subtitleColor, fontSize: 14),
+            style: const TextStyle(color: _subtitleColor, fontSize: AmaterasuTextSize.body),
           ),
         ],
       ],

@@ -8,6 +8,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'profile_divider.dart';
 import 'profile_info_row.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class ProfileViewCard extends StatelessWidget {
   const ProfileViewCard({super.key, required this.profile});
@@ -49,7 +50,7 @@ class ProfileViewCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: _cardColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         border: Border.all(color: _borderColor),
       ),
       child: Column(

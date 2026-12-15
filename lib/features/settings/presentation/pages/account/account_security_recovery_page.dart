@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 
 class AccountSecurityRecoveryPage extends StatelessWidget {
   const AccountSecurityRecoveryPage({super.key});
@@ -22,7 +25,7 @@ class AccountSecurityRecoveryPage extends StatelessWidget {
         title: Text(l10n.accountRecoveryTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: const [AccountSecurityRecoveryContent()],
       ),
     );
@@ -34,7 +37,7 @@ class AccountSecurityRecoveryPage extends StatelessWidget {
 class AccountSecurityRecoveryContent extends StatelessWidget {
   const AccountSecurityRecoveryContent({super.key});
 
-  static const _surface = Color(0xFF211A16);
+  static const _surface = AmaterasuLegacySurfaces.cFF211A16;
   static const _border = AmaterasuColors.borderWarm;
   static const _accent = AmaterasuColors.accentSettings;
   static const _title = AmaterasuColors.textPrimary;
@@ -48,31 +51,31 @@ class AccountSecurityRecoveryContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
           decoration: BoxDecoration(
             color: _surface,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Icon(Icons.shield_outlined, color: _accent, size: 28),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               Text(
                 l10n.accountRecoveryStatus,
                 style: const TextStyle(
                   color: _accent,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 7),
+              const SizedBox(height: AmaterasuSpacing.legacy7),
               Text(
                 l10n.accountRecoveryStatusTitle,
                 style: const TextStyle(
                   color: _title,
-                  fontSize: 16,
+                  fontSize: AmaterasuTextSize.legacy16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -81,23 +84,23 @@ class AccountSecurityRecoveryContent extends StatelessWidget {
                 l10n.accountRecoveryStatusDescription,
                 style: const TextStyle(
                   color: _muted,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                   height: 1.5,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: AmaterasuSpacing.legacy18),
         Text(
           l10n.accountRecoverySectionTitle,
           style: const TextStyle(
             color: _title,
-            fontSize: 15,
+            fontSize: AmaterasuTextSize.legacy15,
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         _RecoveryInfoItem(
           icon: Icons.key_outlined,
           title: l10n.accountRecoveryCodeTitle,
@@ -115,18 +118,18 @@ class AccountSecurityRecoveryContent extends StatelessWidget {
           title: l10n.accountRecoveryDeviceTitle,
           description: l10n.accountRecoveryDeviceDescription,
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AmaterasuSpacing.legacy14),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Icon(Icons.info_outline, color: _accent, size: 17),
-            const SizedBox(width: 10),
+            const SizedBox(width: AmaterasuSpacing.legacy10),
             Expanded(
               child: Text(
                 l10n.accountRecoveryNotice,
                 style: const TextStyle(
                   color: _muted,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                   height: 1.5,
                 ),
               ),
@@ -155,14 +158,14 @@ class _RecoveryInfoItem extends StatelessWidget {
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: AccountSecurityRecoveryContent._surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: AccountSecurityRecoveryContent._border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: AccountSecurityRecoveryContent._accent, size: 22),
-          const SizedBox(width: 12),
+          const SizedBox(width: AmaterasuSpacing.sm2),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,16 +174,16 @@ class _RecoveryInfoItem extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: AccountSecurityRecoveryContent._title,
-                    fontSize: 14,
+                    fontSize: AmaterasuTextSize.body,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: AmaterasuSpacing.legacy5),
                 Text(
                   description,
                   style: const TextStyle(
                     color: AccountSecurityRecoveryContent._muted,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                     height: 1.45,
                   ),
                 ),

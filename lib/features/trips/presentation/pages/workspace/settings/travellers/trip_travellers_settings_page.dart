@@ -20,6 +20,9 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class TripTravellersSettingsPage extends ConsumerStatefulWidget {
   const TripTravellersSettingsPage({super.key, required this.tripId});
@@ -37,12 +40,12 @@ class _TripTravellersSettingsPageState
     extends ConsumerState<TripTravellersSettingsPage> {
   static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
   static const Color _surfaceColor = AmaterasuColors.surfaceWarm;
-  static const Color _surfaceRaisedColor = Color(0xFF221915);
+  static const Color _surfaceRaisedColor = AmaterasuLegacySurfaces.cFF221915;
   static const Color _borderColor = AmaterasuColors.borderAccent;
   static const Color _accentColor = AmaterasuColors.accentBudget;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
-  static const Color _dangerColor = Color(0xFFE05A54);
+  static const Color _dangerColor = AmaterasuLegacyTones.cFFE05A54;
 
   TripInviteCredentials? _activeInvite;
   Future<TripInviteCredentials>? _inviteRequest;
@@ -447,7 +450,7 @@ class _TripTravellersSettingsPageState
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
                   children: [
                     _InviteCard(
                       enabled: canInvite && trip != null,
@@ -464,7 +467,7 @@ class _TripTravellersSettingsPageState
                               tripName: trip.name,
                             ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AmaterasuSpacing.legacy14),
                     _PrivacyNotice(
                       text: Localizations.localeOf(context).languageCode == 'it'
                           ? 'Le risposte organizzative sono visibili ai membri del viaggio. Non inserire informazioni sanitarie.'
@@ -475,14 +478,14 @@ class _TripTravellersSettingsPageState
                       l10n.tripTravellersParticipants,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 15,
+                        fontSize: AmaterasuTextSize.legacy15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: AmaterasuSpacing.legacy10),
                     membersAsync.when(
                       loading: () => const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 32),
+                        padding: EdgeInsets.symmetric(vertical: AmaterasuSpacing.xl),
                         child: Center(child: AmaterasuLoader()),
                       ),
                       error: (error, stackTrace) => _MessageCard(
@@ -515,7 +518,7 @@ class _TripTravellersSettingsPageState
                                     _openMember(members[index], access),
                               ),
                               if (index != members.length - 1)
-                                const SizedBox(height: 10),
+                                const SizedBox(height: AmaterasuSpacing.legacy10),
                             ],
                           ],
                         );
@@ -547,7 +550,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
       child: Row(
         children: [
           IconButton(
@@ -566,16 +569,16 @@ class _Header extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: _TripTravellersSettingsPageState._titleColor,
-                    fontSize: 24,
+                    fontSize: AmaterasuTextSize.display,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AmaterasuSpacing.legacy2),
                 Text(
                   subtitle,
                   style: const TextStyle(
                     color: _TripTravellersSettingsPageState._secondaryTextColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     height: 1.3,
                   ),
                 ),
@@ -614,7 +617,7 @@ class _InviteCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: _TripTravellersSettingsPageState._surfaceColor,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
           border: Border.all(
             color: _TripTravellersSettingsPageState._borderColor.withValues(
               alpha: 0.6,
@@ -626,7 +629,7 @@ class _InviteCard extends StatelessWidget {
             Expanded(
               child: InkWell(
                 onTap: enabled && !busy ? onTap : null,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
                 child: Padding(
                   padding: const EdgeInsets.all(AmaterasuSpacing.md),
                   child: Row(
@@ -643,7 +646,7 @@ class _InviteCard extends StatelessWidget {
                         ),
                         child: busy
                             ? const Padding(
-                                padding: EdgeInsets.all(12),
+                                padding: EdgeInsets.all(AmaterasuSpacing.sm2),
                                 child: AmaterasuLoader(),
                               )
                             : const Icon(
@@ -652,7 +655,7 @@ class _InviteCard extends StatelessWidget {
                                     ._accentColor,
                               ),
                       ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: AmaterasuSpacing.legacy14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -662,17 +665,17 @@ class _InviteCard extends StatelessWidget {
                               style: const TextStyle(
                                 color: _TripTravellersSettingsPageState
                                     ._titleColor,
-                                fontSize: 16,
+                                fontSize: AmaterasuTextSize.legacy16,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: AmaterasuSpacing.legacy3),
                             Text(
                               subtitle,
                               style: const TextStyle(
                                 color: _TripTravellersSettingsPageState
                                     ._secondaryTextColor,
-                                fontSize: 13,
+                                fontSize: AmaterasuTextSize.bodySmall,
                                 height: 1.3,
                               ),
                             ),
@@ -726,12 +729,12 @@ class _PrivacyNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
       decoration: BoxDecoration(
         color: _TripTravellersSettingsPageState._accentColor.withValues(
           alpha: 0.07,
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         border: Border.all(
           color: _TripTravellersSettingsPageState._accentColor.withValues(
             alpha: 0.25,
@@ -746,13 +749,13 @@ class _PrivacyNotice extends StatelessWidget {
             color: _TripTravellersSettingsPageState._accentColor,
             size: 20,
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Expanded(
             child: Text(
               text,
               style: const TextStyle(
                 color: _TripTravellersSettingsPageState._secondaryTextColor,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
                 height: 1.4,
               ),
             ),
@@ -794,14 +797,14 @@ class _MemberCard extends StatelessWidget {
 
     return Material(
       color: _TripTravellersSettingsPageState._surfaceRaisedColor,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
       child: InkWell(
         onTap: busy ? null : onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         child: Container(
           padding: const EdgeInsets.all(AmaterasuSpacing.md),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             border: Border.all(
               color: _TripTravellersSettingsPageState._borderColor.withValues(
                 alpha: 0.55,
@@ -811,7 +814,7 @@ class _MemberCard extends StatelessWidget {
           child: Row(
             children: [
               _MemberAvatar(photoUrl: member.photoUrl, size: 48),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -826,19 +829,19 @@ class _MemberCard extends StatelessWidget {
                             style: const TextStyle(
                               color:
                                   _TripTravellersSettingsPageState._titleColor,
-                              fontSize: 15,
+                              fontSize: AmaterasuTextSize.legacy15,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
                         if (isCurrentUser) ...[
-                          const SizedBox(width: 6),
+                          const SizedBox(width: AmaterasuSpacing.legacy6),
                           Text(
                             '· ${l10n.tripTravellersYou}',
                             style: const TextStyle(
                               color: _TripTravellersSettingsPageState
                                   ._secondaryTextColor,
-                              fontSize: 12,
+                              fontSize: AmaterasuTextSize.label,
                             ),
                           ),
                         ],
@@ -846,17 +849,17 @@ class _MemberCard extends StatelessWidget {
                     ),
                     if (member.username != null &&
                         member.displayName != member.username) ...[
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AmaterasuSpacing.legacy2),
                       Text(
                         '@${member.username}',
                         style: const TextStyle(
                           color: _TripTravellersSettingsPageState
                               ._secondaryTextColor,
-                          fontSize: 12,
+                          fontSize: AmaterasuTextSize.label,
                         ),
                       ),
                     ],
-                    const SizedBox(height: 5),
+                    const SizedBox(height: AmaterasuSpacing.legacy5),
                     Wrap(
                       spacing: 8,
                       runSpacing: 4,
@@ -938,18 +941,18 @@ class _TinyBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm, vertical: AmaterasuSpacing.legacy3),
       decoration: BoxDecoration(
         color: _TripTravellersSettingsPageState._accentColor.withValues(
           alpha: 0.12,
         ),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy99),
       ),
       child: Text(
         text,
         style: const TextStyle(
           color: _TripTravellersSettingsPageState._accentColor,
-          fontSize: 10,
+          fontSize: AmaterasuTextSize.legacy10,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1003,33 +1006,33 @@ class _MemberDetailsSheet extends StatelessWidget {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Center(child: _MemberAvatar(photoUrl: member.photoUrl, size: 82)),
-            const SizedBox(height: 14),
+            const SizedBox(height: AmaterasuSpacing.legacy14),
             Text(
               name,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: _TripTravellersSettingsPageState._titleColor,
-                fontSize: 21,
+                fontSize: AmaterasuTextSize.legacy21,
                 fontWeight: FontWeight.w700,
               ),
             ),
             if (member.username != null) ...[
-              const SizedBox(height: 3),
+              const SizedBox(height: AmaterasuSpacing.legacy3),
               Text(
                 '@${member.username}',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: _TripTravellersSettingsPageState._secondaryTextColor,
-                  fontSize: 13,
+                  fontSize: AmaterasuTextSize.bodySmall,
                 ),
               ),
             ],
-            const SizedBox(height: 18),
+            const SizedBox(height: AmaterasuSpacing.legacy18),
             _InfoSection(
               title: l10n.tripTravellersMembership,
               rows: [
@@ -1040,7 +1043,7 @@ class _MemberDetailsSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             _InfoSection(
               title: l10n.tripTravellersOrganisation,
               rows: [
@@ -1058,7 +1061,7 @@ class _MemberDetailsSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: AmaterasuSpacing.legacy18),
             if (onEdit != null)
               FilledButton.icon(
                 onPressed: busy ? null : onEdit,
@@ -1066,7 +1069,7 @@ class _MemberDetailsSheet extends StatelessWidget {
                 label: Text(l10n.tripTravellersEditMyProfile),
               ),
             if (onRemove != null) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: AmaterasuSpacing.legacy10),
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   foregroundColor:
@@ -1086,13 +1089,13 @@ class _MemberDetailsSheet extends StatelessWidget {
               ),
             ],
             if (member.isAdmin) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               Text(
                 l10n.tripTravellersOwnerProtected,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: _TripTravellersSettingsPageState._secondaryTextColor,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                   height: 1.35,
                 ),
               ),
@@ -1116,7 +1119,7 @@ class _InfoSection extends StatelessWidget {
       padding: const EdgeInsets.all(AmaterasuSpacing.md),
       decoration: BoxDecoration(
         color: _TripTravellersSettingsPageState._surfaceRaisedColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         border: Border.all(
           color: _TripTravellersSettingsPageState._borderColor.withValues(
             alpha: 0.55,
@@ -1130,11 +1133,11 @@ class _InfoSection extends StatelessWidget {
             title,
             style: const TextStyle(
               color: _TripTravellersSettingsPageState._titleColor,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           for (var index = 0; index < rows.length; index++) ...[
             _InfoRow(data: rows[index]),
             if (index != rows.length - 1) const Divider(height: 20),
@@ -1168,11 +1171,11 @@ class _InfoRow extends StatelessWidget {
             data.label,
             style: const TextStyle(
               color: _TripTravellersSettingsPageState._secondaryTextColor,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AmaterasuSpacing.sm2),
         Expanded(
           flex: 5,
           child: Text(
@@ -1180,7 +1183,7 @@ class _InfoRow extends StatelessWidget {
             textAlign: TextAlign.right,
             style: const TextStyle(
               color: _TripTravellersSettingsPageState._titleColor,
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
               height: 1.3,
             ),
           ),
@@ -1199,10 +1202,10 @@ class _MessageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy20),
       decoration: BoxDecoration(
         color: _TripTravellersSettingsPageState._surfaceColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         border: Border.all(
           color: _TripTravellersSettingsPageState._borderColor.withValues(
             alpha: 0.5,
@@ -1215,13 +1218,13 @@ class _MessageCard extends StatelessWidget {
             icon,
             color: _TripTravellersSettingsPageState._secondaryTextColor,
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AmaterasuSpacing.sm2),
           Expanded(
             child: Text(
               message,
               style: const TextStyle(
                 color: _TripTravellersSettingsPageState._secondaryTextColor,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
                 height: 1.35,
               ),
             ),

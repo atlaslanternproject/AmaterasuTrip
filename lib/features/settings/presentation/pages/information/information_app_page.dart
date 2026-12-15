@@ -7,6 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:amaterasutrip/core/changelog/amaterasu_whats_new.dart';
 import 'information_sub_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class InformationAppPage extends StatefulWidget {
   const InformationAppPage({super.key});
@@ -48,7 +49,7 @@ class _InformationAppPageState extends State<InformationAppPage> {
           subtitle: 'Amaterasu Trip',
           onTap: () {},
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         InformationSubItem(
           icon: Icons.new_releases_outlined,
           title: l10n.informationVersion,
@@ -56,7 +57,7 @@ class _InformationAppPageState extends State<InformationAppPage> {
           // Opens every past version with its news (Extra A).
           onTap: () => AmaterasuWhatsNew.showAll(context),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         InformationSubItem(
           icon: Icons.tag_outlined,
           title: l10n.informationBuild,

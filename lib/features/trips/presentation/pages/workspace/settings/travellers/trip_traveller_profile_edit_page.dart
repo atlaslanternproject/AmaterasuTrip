@@ -11,6 +11,9 @@ import 'package:amaterasutrip/features/trips/models/trip_organizational_profile.
 import 'package:amaterasutrip/features/trips/providers/trip_member_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
   const TripTravellerProfileEditPage({super.key, required this.tripId});
@@ -24,12 +27,12 @@ class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
 
 class _TripTravellerProfileEditPageState
     extends ConsumerState<TripTravellerProfileEditPage> {
-  static const _background = Color(0xFF120E0B);
-  static const _surface = Color(0xFF211812);
-  static const _cream = Color(0xFFF4E7D3);
-  static const _muted = Color(0xFFCDBDA8);
-  static const _gold = Color(0xFFD6A34A);
-  static const _vermilion = Color(0xFFB9432F);
+  static const _background = AmaterasuLegacySurfaces.cFF120E0B;
+  static const _surface = AmaterasuLegacySurfaces.cFF211812;
+  static const _cream = AmaterasuLegacyTones.cFFF4E7D3;
+  static const _muted = AmaterasuLegacyTones.cFFCDBDA8;
+  static const _gold = AmaterasuLegacyTones.cFFD6A34A;
+  static const _vermilion = AmaterasuLegacyTones.cFFB9432F;
 
   bool? _internet;
   bool? _checked;
@@ -175,10 +178,10 @@ class _TripTravellerProfileEditPageState
     required ValueChanged<bool> onChanged,
   }) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy20),
       decoration: BoxDecoration(
         color: _surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         border: Border.all(color: _gold.withValues(alpha: 0.22)),
       ),
       child: Column(
@@ -188,7 +191,7 @@ class _TripTravellerProfileEditPageState
             title,
             style: const TextStyle(
               color: _cream,
-              fontSize: 16,
+              fontSize: AmaterasuTextSize.legacy16,
               fontWeight: FontWeight.w600,
               height: 1.4,
             ),
@@ -214,7 +217,7 @@ class _TripTravellerProfileEditPageState
               backgroundColor: WidgetStateProperty.resolveWith((states) {
                 return states.contains(WidgetState.selected)
                     ? _vermilion
-                    : const Color(0xFF30231B);
+                    : AmaterasuLegacySurfaces.cFF30231B;
               }),
               foregroundColor: const WidgetStatePropertyAll(_cream),
             ),
@@ -299,7 +302,7 @@ class _TripTravellerProfileEditPageState
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 660),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.md, AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy40),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -310,7 +313,7 @@ class _TripTravellerProfileEditPageState
                               AmaterasuRadius.lg,
                             ),
                             gradient: const LinearGradient(
-                              colors: [Color(0xFF70261D), Color(0xFF302018)],
+                              colors: [AmaterasuLegacyTones.cFF70261D, AmaterasuLegacySurfaces.cFF302018],
                             ),
                             border: Border.all(
                               color: _gold.withValues(alpha: 0.5),
@@ -332,11 +335,11 @@ class _TripTravellerProfileEditPageState
                                 ),
                                 style: const TextStyle(
                                   color: _cream,
-                                  fontSize: 26,
+                                  fontSize: AmaterasuTextSize.legacy26,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              const SizedBox(height: 10),
+                              const SizedBox(height: AmaterasuSpacing.legacy10),
                               Text(
                                 _t(
                                   'Tre semplici domande per organizzarti '
@@ -346,7 +349,7 @@ class _TripTravellerProfileEditPageState
                                 ),
                                 style: const TextStyle(
                                   color: _muted,
-                                  fontSize: 14,
+                                  fontSize: AmaterasuTextSize.body,
                                   height: 1.5,
                                 ),
                               ),
@@ -362,7 +365,7 @@ class _TripTravellerProfileEditPageState
                           value: _internet,
                           onChanged: _changeInternet,
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         _question(
                           title: _t(
                             'Porterai un bagaglio da stiva?',
@@ -371,7 +374,7 @@ class _TripTravellerProfileEditPageState
                           value: _checked,
                           onChanged: _changeChecked,
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         _question(
                           title: _t(
                             'Porterai un bagaglio a mano da 10 kg?',

@@ -21,6 +21,8 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripManagementSettingsPage extends ConsumerStatefulWidget {
   const TripManagementSettingsPage({super.key, required this.tripId});
@@ -647,7 +649,7 @@ class _TripManagementSettingsPageState
 
                   return ListView(
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
                     children: [
                       _SectionTitle(l10n.tripManagementArchiveSection),
                       const SizedBox(height: AmaterasuSpacing.sm),
@@ -661,7 +663,7 @@ class _TripManagementSettingsPageState
                       ),
 
                       if (hasArchive) ...[
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                         _InfoCard(
                           icon: Icons.folder_outlined,
                           title: l10n.tripManagementArchiveFolder,
@@ -671,7 +673,7 @@ class _TripManagementSettingsPageState
                         ),
                       ],
 
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AmaterasuSpacing.legacy10),
 
                       if (!hasArchive)
                         AmaterasuSettingsCard(
@@ -692,7 +694,7 @@ class _TripManagementSettingsPageState
                               _verifyArchive(archive, showSuccess: true),
                           enabled: !_working && canManageArchive,
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                         AmaterasuSettingsCard(
                           icon: Icons.open_in_new_rounded,
                           title: l10n.tripManagementArchiveOpen,
@@ -700,7 +702,7 @@ class _TripManagementSettingsPageState
                           onTap: () => _openArchive(archive),
                           enabled: !_working && canManageArchive,
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                         AmaterasuSettingsCard(
                           icon: Icons.sync_rounded,
                           title: l10n.tripManagementArchiveReconnect,
@@ -708,7 +710,7 @@ class _TripManagementSettingsPageState
                           onTap: () => _reconnectArchive(archive),
                           enabled: !_working && canManageArchive,
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                       ],
 
                       if (hasArchive && !googleDriveArchive) ...[
@@ -718,7 +720,7 @@ class _TripManagementSettingsPageState
                           body: l10n
                               .tripManagementFinalArchiveProviderUnsupported,
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                       ],
 
                       if (hasArchive)
@@ -730,7 +732,7 @@ class _TripManagementSettingsPageState
                           enabled: !_working && canManageArchive,
                         ),
 
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AmaterasuSpacing.legacy10),
 
                       _InfoCard(
                         icon: Icons.shield_outlined,
@@ -756,7 +758,7 @@ class _TripManagementSettingsPageState
                                   '${l10n.tripManagementFinalStatusClosedBody}',
                       ),
 
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AmaterasuSpacing.legacy10),
 
                       AmaterasuSettingsCard(
                         icon: trip.status == TripStatus.active
@@ -826,7 +828,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
       child: Row(
         children: [
           IconButton(
@@ -845,16 +847,16 @@ class _Header extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: TripManagementSettingsPage._titleColor,
-                    fontSize: 24,
+                    fontSize: AmaterasuTextSize.display,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AmaterasuSpacing.legacy2),
                 Text(
                   subtitle,
                   style: const TextStyle(
                     color: TripManagementSettingsPage._secondaryTextColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     height: 1.3,
                   ),
                 ),
@@ -902,7 +904,7 @@ class _InfoCard extends StatelessWidget {
       padding: const EdgeInsets.all(AmaterasuSpacing.md),
       decoration: BoxDecoration(
         color: TripManagementSettingsPage._surfaceColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         border: Border.all(color: TripManagementSettingsPage._borderColor),
       ),
       child: Row(
@@ -916,7 +918,7 @@ class _InfoCard extends StatelessWidget {
               color: TripManagementSettingsPage._accentColor.withValues(
                 alpha: 0.10,
               ),
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
             ),
             child: Icon(
               icon,
@@ -924,7 +926,7 @@ class _InfoCard extends StatelessWidget {
               size: 22,
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -933,16 +935,16 @@ class _InfoCard extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: TripManagementSettingsPage._titleColor,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: AmaterasuSpacing.legacy5),
                 Text(
                   body,
                   style: const TextStyle(
                     color: TripManagementSettingsPage._secondaryTextColor,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     height: 1.45,
                   ),
                 ),
@@ -970,7 +972,7 @@ class _CenteredMessage extends StatelessWidget {
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: TripManagementSettingsPage._secondaryTextColor,
-            fontSize: 14,
+            fontSize: AmaterasuTextSize.body,
             height: 1.4,
           ),
         ),

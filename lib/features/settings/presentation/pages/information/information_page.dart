@@ -12,6 +12,8 @@ import 'information_credits_page.dart';
 import 'information_licenses_page.dart';
 import 'information_sub_item.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class InformationPage extends StatefulWidget {
   const InformationPage({super.key});
@@ -40,13 +42,13 @@ class _InformationPageState extends State<InformationPage> {
           l10n.settingsInformation,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
         children: [
           AmaterasuSettingsCard(
             key: const Key('information-app'),
@@ -61,7 +63,7 @@ class _InformationPageState extends State<InformationPage> {
             },
             children: const [InformationAppPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('information-credits'),
             icon: Icons.favorite_border,
@@ -75,7 +77,7 @@ class _InformationPageState extends State<InformationPage> {
             },
             children: [
               const InformationCreditsPage(),
-              const SizedBox(height: 10),
+              const SizedBox(height: AmaterasuSpacing.legacy10),
               InformationSubItem(
                 key: const Key('information-licenses'),
                 icon: Icons.description_outlined,

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 enum ProfilePhotoSourceAction { camera, gallery, remove }
 
@@ -21,7 +22,7 @@ Future<ProfilePhotoSourceAction?> showProfilePhotoSourceSheet({
     builder: (sheetContext) {
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.legacy20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
