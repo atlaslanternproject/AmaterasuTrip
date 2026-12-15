@@ -58,6 +58,19 @@ impostazioni dati; ogni punto dietro il suo interruttore (amaterasu_flags_visibl
 golden identici da spenti. Dettaglio e parziali: docs/REPORT-UI-2026-12-10.md,
 sezione "Giro del 15/12/2026".
 
+### C - Spese v2 (spese-v2/*, dalla 1.128.0, interruttore amaterasuSpeseV2Enabled)
+Valutazione (regola 1): (a) esistono già modelli e calcoli (budget/models,
+budget/calculations, BudgetUserBalances), le funzioni del server (functions/src/
+budget) e BudgetApi; (b) si riusano identici: i nuovi calcoli sono solo in
+lettura (Conti più corti, regola dei 3 giorni) con la stessa regola sul server e
+un test di parità; le schermate nuove stanno ACCANTO alle vecchie; (c) nessun
+dato salvato cambia, nessuna regola Firestore; test: budget_v2_parity (app) e
+budget-v2-parity.test.cjs (server) sugli stessi casi.
+Passo 1 (spese-v2/base): budget_min_transfers.dart / budget-min-transfers.ts e
+expense_revision_auto_apply_policy.dart / budget-revision-auto-apply.ts. La
+regola dei 3 giorni è solo calcolo: applicarla sul server alla lettura vuol dire
+cambiare una funzione e fare il deploy (da decidere).
+
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)
 - D1: l'elenco degli alloggi usa il segno comune tripSectionFocusProvider (Cerca e "Portami alla selezione" della Mappa): scorre fino all'alloggio e lo evidenzia 3 secondi.

@@ -47,6 +47,7 @@ functions_build() { npm --prefix functions run build; }
 node_tests() {
   local lib="$ROOT/functions/lib/account-deletion"
   node --test functions/test/budget-calc-parity.test.cjs \
+    functions/test/budget-v2-parity.test.cjs \
     functions/test/budget-history.test.cjs \
     functions/test/delete-trip-storage.test.cjs \
     functions/test/trip-duplication-policy.test.cjs \
