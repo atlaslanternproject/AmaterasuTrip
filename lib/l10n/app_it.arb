@@ -707,6 +707,7 @@
   "authPrivacyPolicy": "Informativa privacy",
   "tripHomeReadyWhich": "{label}: {element}",
   "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
+  "sectionsInfoPanelEmpty": "Tocca una card: i dettagli compaiono qui.",
   "cropTitle": "Ritaglia la foto",
   "cropCover": "Copertina 16:9",
   "cropSquare": "Quadrato",

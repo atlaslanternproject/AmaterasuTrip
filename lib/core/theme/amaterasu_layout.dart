@@ -49,6 +49,9 @@ abstract final class AmaterasuLayout {
   /// Two-column grids of small cards ("Altro", step 6h) from this width.
   static const twoColumnsFrom = 480.0;
 
+  /// Info panel beside the list on the computer (step 6w).
+  static const infoPanelWidth = 380.0;
+
   /// Card grids put 3 cards in a row from this width (2 from tabletFrom).
   static const gridThreeFrom = 960.0;
 

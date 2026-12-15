@@ -1852,6 +1852,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sectionsInfoPanelEmpty => 'Tap a card: its details appear here.';
+
+  @override
   String get cropTitle => 'Crop the photo';
 
   @override

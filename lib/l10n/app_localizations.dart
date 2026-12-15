@@ -3677,6 +3677,12 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @sectionsInfoPanelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card: its details appear here.'**
+  String get sectionsInfoPanelEmpty;
+
   /// No description provided for @cropTitle.
   ///
   /// In en, this message translates to:

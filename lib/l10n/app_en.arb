@@ -707,6 +707,7 @@
   "authPrivacyPolicy": "Privacy policy",
   "tripHomeReadyWhich": "{label}: {element}",
   "@tripHomeReadyWhich": {"placeholders":{"label":{"type":"String"},"element":{"type":"String"}}},
+  "sectionsInfoPanelEmpty": "Tap a card: its details appear here.",
   "cropTitle": "Crop the photo",
   "cropCover": "Cover 16:9",
   "cropSquare": "Square",

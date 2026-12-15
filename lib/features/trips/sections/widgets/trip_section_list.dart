@@ -37,6 +37,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_hover.dart';
 
 part 'trip_section_list_body.dart';
+part 'trip_section_list_info.dart';
 part 'trip_section_list_item.dart';
 
 class TripSectionList<T extends TripSectionItem>
@@ -107,6 +108,11 @@ class _TripSectionListState<T extends TripSectionItem>
   final _focusKey = GlobalKey();
   String? _lit;
 
+  /// The item shown in the info panel on the computer (step 6w).
+  String? _selected;
+
+  void _select(String id) => setState(() => _selected = id);
+
   @override
   void dispose() {
     _scroll.dispose();
@@ -157,6 +163,9 @@ class _TripSectionListState<T extends TripSectionItem>
     final header = widget.header;
     final onOpen = widget.onOpen;
     final groupOf = widget.groupOf;
+    if (amaterasuInfoPanelEnabled && onOpen == null) {
+      return _withInfoPanel(keyPrefix, items, view, header, groupOf);
+    }
     return _body(keyPrefix, items, view, header, onOpen, groupOf);
   }
 }
