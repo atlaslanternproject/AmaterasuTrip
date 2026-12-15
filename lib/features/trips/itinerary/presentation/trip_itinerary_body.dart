@@ -15,6 +15,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
+import 'trip_itinerary_day_map.dart';
 import 'trip_itinerary_day_view.dart';
 import 'trip_itinerary_line.dart';
 import 'trip_itinerary_timeline.dart';
@@ -117,6 +118,14 @@ class TripItineraryBody extends StatelessWidget {
             filtered: filtered,
             onReorder: onReorder,
           ),
+          TripItineraryView.map when amaterasuItineraryV2Enabled =>
+            TripItineraryDayMap(
+              tripId: tripId,
+              points: points,
+              all: all,
+              days: days,
+              units: actions.units,
+            ),
           TripItineraryView.map => TripMapView(
             tripId: tripId,
             points: points,

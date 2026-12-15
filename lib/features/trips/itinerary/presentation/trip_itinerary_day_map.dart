@@ -1,0 +1,118 @@
+// Mappa dell'Itinerario per giorno (tavola ItinMappa, blocco E): chip
+// "Tutti / Giorno 1 / Giorno 2…" sopra la mappa e, scelto un giorno, il
+// riepilogo "Giorno N · zone · N tappe · km" con le sole sue tappe.
+
+import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
+import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+import '../models/trip_itinerary_item.dart';
+import '../models/trip_itinerary_logic.dart';
+import 'trip_itinerary_line.dart';
+import 'trip_itinerary_timeline.dart';
+
+/// Kilometres along the pins of one day, in their order.
+double tripItineraryRouteKm(List<TripMapPoint> points) {
+  var km = 0.0;
+  for (var i = 1; i < points.length; i++) {
+    km +=
+        TripItineraryLogic.distanceKm(points[i - 1].place, points[i].place) ??
+        0;
+  }
+  return km;
+}
+
+class TripItineraryDayMap extends StatefulWidget {
+  const TripItineraryDayMap({
+    super.key,
+    required this.tripId,
+    required this.points,
+    required this.all,
+    required this.days,
+    required this.units,
+  });
+
+  final String tripId;
+  final List<TripMapPoint> points;
+  final List<TripItineraryItem> all;
+  final List<DateTime> days;
+  final String units;
+
+  @override
+  State<TripItineraryDayMap> createState() => _TripItineraryDayMapState();
+}
+
+class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
+  /// -1: every day.
+  late int _day = widget.days.indexOf(
+    TripItineraryLogic.dateOnly(DateTime.now()),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final day = _day < 0 || _day >= widget.days.length
+        ? null
+        : widget.days[_day];
+    final points = day == null
+        ? widget.points
+        : [
+            for (final p in widget.points)
+              if (p.day != null && TripItineraryLogic.dateOnly(p.day!) == day)
+                p,
+          ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: AmaterasuSpacing.xs,
+          ),
+          child: TripSectionChoices<int>(
+            keyPrefix: 'itinerary-map-day',
+            values: [-1, for (var i = 0; i < widget.days.length; i++) i],
+            codeOf: (i) => '$i',
+            labelOf: (i) => i < 0 ? l10n.itineraryMapAll : '${i + 1}',
+            selected: day == null ? -1 : _day,
+            onChanged: (i) => setState(() => _day = i ?? -1),
+          ),
+        ),
+        if (day != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+              vertical: AmaterasuSpacing.xs,
+            ),
+            child: Text(
+              [
+                tripItineraryDayTitle(context, widget.days, day),
+                ...tripItineraryDayZones(widget.all, day),
+                l10n.itineraryMapDaySummary(
+                  points.length,
+                  TripItineraryLogic.distanceLabel(
+                    tripItineraryRouteKm(points),
+                    widget.units,
+                  ),
+                ),
+              ].join(' · '),
+              key: const Key('itinerary-map-day-summary'),
+              style: const TextStyle(color: AmaterasuColors.textSecondary),
+            ),
+          ),
+        Expanded(
+          child: TripMapView(
+            tripId: widget.tripId,
+            points: points,
+            routes: tripMapRoutes(points),
+          ),
+        ),
+      ],
+    );
+  }
+}
