@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 class TripInvitePage extends ConsumerStatefulWidget {
   const TripInvitePage({super.key, required this.tripId, required this.token});
@@ -136,15 +137,14 @@ class _InviteContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final materialLocalizations = MaterialLocalizations.of(context);
 
     final startDate = invite.startDate == null
         ? null
-        : materialLocalizations.formatMediumDate(invite.startDate!);
+        : AmaterasuDates.day(context, invite.startDate!);
 
     final endDate = invite.endDate == null
         ? null
-        : materialLocalizations.formatMediumDate(invite.endDate!);
+        : AmaterasuDates.day(context, invite.endDate!);
 
     final dateLabel = switch ((startDate, endDate)) {
       (final String start, final String end) => '$start - $end',

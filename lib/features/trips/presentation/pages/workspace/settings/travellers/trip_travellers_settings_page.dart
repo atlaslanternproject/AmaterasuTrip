@@ -24,6 +24,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 class TripTravellersSettingsPage extends ConsumerStatefulWidget {
   const TripTravellersSettingsPage({super.key, required this.tripId});
@@ -1010,7 +1011,7 @@ class _MemberDetailsSheet extends StatelessWidget {
 
     final joinedAt = member.joinedAt == null
         ? l10n.tripTravellersUnknown
-        : MaterialLocalizations.of(context).formatMediumDate(member.joinedAt!);
+        : AmaterasuDates.day(context, member.joinedAt!);
 
     String yesNo(bool? value) {
       if (value == null) {

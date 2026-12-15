@@ -18,6 +18,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_changelog.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 abstract final class AmaterasuWhatsNew {
   static const seenKey = 'whatsNew.lastSeenVersion';
@@ -120,7 +121,6 @@ abstract final class AmaterasuWhatsNew {
       builder: (sheetContext) {
         final l10n = AppLocalizations.of(sheetContext)!;
         final lang = Localizations.localeOf(sheetContext).languageCode;
-        final dates = MaterialLocalizations.of(sheetContext);
         return ConstrainedBox(
           constraints: BoxConstraints(
             maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.8,
@@ -147,7 +147,7 @@ abstract final class AmaterasuWhatsNew {
                     title: Text(entry.version),
                     subtitle: entry.date == null
                         ? null
-                        : Text(dates.formatMediumDate(entry.date!)),
+                        : Text(AmaterasuDates.day(sheetContext, entry.date!)),
                     childrenPadding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
                     expandedCrossAxisAlignment: CrossAxisAlignment.start,
                     children: _lines(entry.linesFor(lang)),

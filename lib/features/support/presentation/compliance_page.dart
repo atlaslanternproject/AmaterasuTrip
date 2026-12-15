@@ -15,6 +15,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 class CompliancePage extends StatelessWidget {
   const CompliancePage({super.key});
@@ -67,9 +68,7 @@ class CompliancePage extends StatelessWidget {
                 l10n.supportComplianceDisclaimer(
                   checked == null
                       ? '—'
-                      : MaterialLocalizations.of(
-                          context,
-                        ).formatMediumDate(checked),
+                      : AmaterasuDates.day(context, checked),
                 ),
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
