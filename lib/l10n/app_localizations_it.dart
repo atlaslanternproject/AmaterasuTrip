@@ -896,6 +896,95 @@ class AppLocalizationsIt extends AppLocalizations {
   String get createTripCreate => 'CREA VIAGGIO';
 
   @override
+  String get createTripStepNameDates => 'Nome e date';
+
+  @override
+  String get createTripStepDestination => 'Destinazione';
+
+  @override
+  String get createTripStepCover => 'Copertina';
+
+  @override
+  String get createTripStepFolder => 'Cartella dei ricordi';
+
+  @override
+  String createTripStepsDuration(int days, int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights notti',
+      one: '1 notte',
+      zero: 'nessuna notte',
+    );
+    return '$_temp0, $_temp1. Le date decidono le fasi: Prima, Durante, Dopo.';
+  }
+
+  @override
+  String get createTripStepsWhere => 'Dove andate?';
+
+  @override
+  String get createTripAddCity => 'Aggiungi un’altra città';
+
+  @override
+  String get createTripRemoveCity => 'Togli la città';
+
+  @override
+  String get createTripCitiesHint => 'Puoi scegliere più città.';
+
+  @override
+  String createTripLocalCurrency(String currency) {
+    return 'Valuta del posto: $currency.';
+  }
+
+  @override
+  String get createTripCoverHint => 'Copertine pronte dell’app (colori del tema) oppure una tua foto.';
+
+  @override
+  String get createTripCoverOwn => 'Carica una tua foto';
+
+  @override
+  String get createTripCoverDawn => 'Alba';
+
+  @override
+  String get createTripCoverSunset => 'Tramonto';
+
+  @override
+  String get createTripCoverSea => 'Mare';
+
+  @override
+  String get createTripCoverMountain => 'Montagna';
+
+  @override
+  String get createTripCoverCity => 'Città';
+
+  @override
+  String get createTripCoverNight => 'Notte';
+
+  @override
+  String get createTripCoverSakura => 'Sakura';
+
+  @override
+  String get createTripCoverSand => 'Sabbia';
+
+  @override
+  String get createTripFolderHikari => 'Foto dei ricordi, ricevute, prenotazioni, biglietti e PDF vanno nella cartella Google Drive del viaggio. L’app salva solo il link.';
+
+  @override
+  String get createTripFolderChoose => 'Scegli o crea la cartella';
+
+  @override
+  String get createTripFolderOptional => 'Facoltativo: puoi farlo anche dopo.';
+
+  @override
+  String get createTripCreateSteps => 'Crea il viaggio';
+
+  @override
   String tripCreatedTitle(String tripName) {
     return '$tripName è pronto!';
   }

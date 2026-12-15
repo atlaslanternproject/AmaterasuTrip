@@ -1,5 +1,6 @@
 // Pagina di creazione del viaggio: nome, destinazione, date, valuta,
-// copertina e archivio.
+// copertina e archivio. Con amaterasuNewTripStepsEnabled diventa il
+// nuovo viaggio a 4 passi (create_trip_steps*.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -34,6 +35,19 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_cover_presets.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_stepper.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+import 'steps/trip_cover_preset_grid.dart';
+import 'steps/trip_cover_preset_image.dart';
+
+part 'create_trip_steps.dart';
+part 'create_trip_steps_more.dart';
 
 class CreateTripPage extends ConsumerStatefulWidget {
   const CreateTripPage({super.key});
@@ -70,6 +84,13 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
   }
 
   XFile? _selectedCover;
+
+  // Nuovo viaggio a passi: città in più, copertina pronta, salvataggio.
+  final List<TripDestination> _otherPlaces = [];
+  AmaterasuCoverPreset? _coverPreset;
+  bool _creating = false;
+
+  void _set(VoidCallback change) => setState(change);
   @override
   void initState() {
     super.initState();
@@ -488,6 +509,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
             endDate: returnDate,
             currency: _currency!,
             cloudArchive: cloudArchive,
+            otherPlaces: [for (final place in _otherPlaces) place.label],
           );
     } catch (_) {
       if (mounted) {
@@ -556,6 +578,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuNewTripStepsEnabled) return _stepsPage(l10n);
 
     return Scaffold(
       backgroundColor: _backgroundColor,

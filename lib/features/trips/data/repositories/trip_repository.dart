@@ -85,6 +85,7 @@ class TripRepository {
     required DateTime endDate,
     required String currency,
     TripCloudArchive? cloudArchive,
+    List<String> otherPlaces = const [],
   }) async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -110,6 +111,8 @@ class TripRepository {
         'countryCode': ?destinationCountryCode,
         'administrativeArea': ?destinationAdministrativeArea,
         'locality': ?destinationLocality,
+        // Nuovo viaggio a passi: le città in più (solo aggiunta).
+        if (otherPlaces.isNotEmpty) 'otherPlaces': otherPlaces,
       },
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),
@@ -164,6 +167,11 @@ class TripRepository {
       throw ArgumentError('Trip end date cannot be before the start date.');
     }
 
+    // Le città in più del nuovo viaggio a passi restano dopo una modifica.
+    final keptPlaces =
+        ((await tripRef.get()).data()?['destinationData']
+            as Map?)?['otherPlaces'];
+
     await tripRef.update({
       'name': trimmedName,
       'destination': destination,
@@ -177,6 +185,7 @@ class TripRepository {
         'countryCode': ?destinationCountryCode,
         'administrativeArea': ?destinationAdministrativeArea,
         'locality': ?destinationLocality,
+        if (keptPlaces is List) 'otherPlaces': keptPlaces,
       },
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),

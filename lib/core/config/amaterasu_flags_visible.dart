@@ -83,3 +83,7 @@ const bool amaterasuCommonCardsEnabled = amaterasuPreview;
 /// Blocco B: Accedi e Registrati come le tavole (Google sopra, "oppure",
 /// card stretta centrata, logo trasparente).
 const bool amaterasuAuthV2Enabled = amaterasuPreview;
+
+/// Decisione 3: nuovo viaggio a 4 passi (NuovoViaggio1-4) con
+/// AmaterasuStepper, copertine pronte e città in più.
+const bool amaterasuNewTripStepsEnabled = amaterasuPreview;

@@ -896,6 +896,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripCreate => 'CREATE TRIP';
 
   @override
+  String get createTripStepNameDates => 'Name and dates';
+
+  @override
+  String get createTripStepDestination => 'Destination';
+
+  @override
+  String get createTripStepCover => 'Cover';
+
+  @override
+  String get createTripStepFolder => 'Memories folder';
+
+  @override
+  String createTripStepsDuration(int days, int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights nights',
+      one: '1 night',
+      zero: 'no nights',
+    );
+    return '$_temp0, $_temp1. The dates set the phases: Before, During, After.';
+  }
+
+  @override
+  String get createTripStepsWhere => 'Where are you going?';
+
+  @override
+  String get createTripAddCity => 'Add another city';
+
+  @override
+  String get createTripRemoveCity => 'Remove the city';
+
+  @override
+  String get createTripCitiesHint => 'You can choose more than one city.';
+
+  @override
+  String createTripLocalCurrency(String currency) {
+    return 'Local currency: $currency.';
+  }
+
+  @override
+  String get createTripCoverHint => 'Ready-made covers (theme colours) or your own photo.';
+
+  @override
+  String get createTripCoverOwn => 'Upload your own photo';
+
+  @override
+  String get createTripCoverDawn => 'Dawn';
+
+  @override
+  String get createTripCoverSunset => 'Sunset';
+
+  @override
+  String get createTripCoverSea => 'Sea';
+
+  @override
+  String get createTripCoverMountain => 'Mountains';
+
+  @override
+  String get createTripCoverCity => 'City';
+
+  @override
+  String get createTripCoverNight => 'Night';
+
+  @override
+  String get createTripCoverSakura => 'Sakura';
+
+  @override
+  String get createTripCoverSand => 'Sand';
+
+  @override
+  String get createTripFolderHikari => 'Memory photos, receipts, bookings, tickets and PDFs go in the trip’s Google Drive folder. The app only saves the link.';
+
+  @override
+  String get createTripFolderChoose => 'Choose or create the folder';
+
+  @override
+  String get createTripFolderOptional => 'Optional: you can do it later too.';
+
+  @override
+  String get createTripCreateSteps => 'Create the trip';
+
+  @override
   String tripCreatedTitle(String tripName) {
     return '$tripName is ready!';
   }

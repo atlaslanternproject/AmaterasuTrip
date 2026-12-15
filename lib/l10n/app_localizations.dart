@@ -1841,6 +1841,150 @@ abstract class AppLocalizations {
   /// **'CREATE TRIP'**
   String get createTripCreate;
 
+  /// No description provided for @createTripStepNameDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and dates'**
+  String get createTripStepNameDates;
+
+  /// No description provided for @createTripStepDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get createTripStepDestination;
+
+  /// No description provided for @createTripStepCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get createTripStepCover;
+
+  /// No description provided for @createTripStepFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories folder'**
+  String get createTripStepFolder;
+
+  /// No description provided for @createTripStepsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}, {nights, plural, =0{no nights} =1{1 night} other{{nights} nights}}. The dates set the phases: Before, During, After.'**
+  String createTripStepsDuration(int days, int nights);
+
+  /// No description provided for @createTripStepsWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going?'**
+  String get createTripStepsWhere;
+
+  /// No description provided for @createTripAddCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another city'**
+  String get createTripAddCity;
+
+  /// No description provided for @createTripRemoveCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the city'**
+  String get createTripRemoveCity;
+
+  /// No description provided for @createTripCitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose more than one city.'**
+  String get createTripCitiesHint;
+
+  /// No description provided for @createTripLocalCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Local currency: {currency}.'**
+  String createTripLocalCurrency(String currency);
+
+  /// No description provided for @createTripCoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made covers (theme colours) or your own photo.'**
+  String get createTripCoverHint;
+
+  /// No description provided for @createTripCoverOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload your own photo'**
+  String get createTripCoverOwn;
+
+  /// No description provided for @createTripCoverDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get createTripCoverDawn;
+
+  /// No description provided for @createTripCoverSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get createTripCoverSunset;
+
+  /// No description provided for @createTripCoverSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get createTripCoverSea;
+
+  /// No description provided for @createTripCoverMountain.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountains'**
+  String get createTripCoverMountain;
+
+  /// No description provided for @createTripCoverCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get createTripCoverCity;
+
+  /// No description provided for @createTripCoverNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get createTripCoverNight;
+
+  /// No description provided for @createTripCoverSakura.
+  ///
+  /// In en, this message translates to:
+  /// **'Sakura'**
+  String get createTripCoverSakura;
+
+  /// No description provided for @createTripCoverSand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sand'**
+  String get createTripCoverSand;
+
+  /// No description provided for @createTripFolderHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory photos, receipts, bookings, tickets and PDFs go in the trip’s Google Drive folder. The app only saves the link.'**
+  String get createTripFolderHikari;
+
+  /// No description provided for @createTripFolderChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or create the folder'**
+  String get createTripFolderChoose;
+
+  /// No description provided for @createTripFolderOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: you can do it later too.'**
+  String get createTripFolderOptional;
+
+  /// No description provided for @createTripCreateSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the trip'**
+  String get createTripCreateSteps;
+
   /// No description provided for @tripCreatedTitle.
   ///
   /// In en, this message translates to:
