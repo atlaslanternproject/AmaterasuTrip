@@ -99,3 +99,7 @@ const bool amaterasuHomeV2Enabled = amaterasuPreview;
 /// Blocco C: viaggio per fasi come le tavole (TripHome, TripDurante,
 /// TripDopo, DuranteAggiungi, DopoChiusura, Altro).
 const bool amaterasuPhasesV2Enabled = amaterasuPreview;
+
+/// Blocco D: sezioni come le tavole (Sezione, PopAggiungi, Alloggi,
+/// Trasporti, Prenotazioni, Note, Ricordi, Checklist, Shopping...).
+const bool amaterasuSectionsV2Enabled = amaterasuPreview;

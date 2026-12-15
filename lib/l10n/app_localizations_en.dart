@@ -5618,6 +5618,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsAddManualHint => 'Write the name, address and details yourself';
 
   @override
+  String sectionsSummaryRestaurants(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count restaurants',
+      one: '1 restaurant',
+    );
+    return '$_temp0 · $other booked';
+  }
+
+  @override
+  String sectionsSummaryTransport(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count legs',
+      one: '1 leg',
+    );
+    return '$_temp0 · $other booked';
+  }
+
+  @override
+  String sectionsSummaryBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sectionsSummaryExpiring(int count) {
+    return '$count due soon';
+  }
+
+  @override
+  String sectionsSummaryPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved places',
+      one: '1 saved place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sectionsSummaryChecklists(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lists',
+      one: '1 list',
+    );
+    return '$_temp0 · before and after the trip';
+  }
+
+  @override
+  String sectionsSummaryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count group notes',
+      one: '1 group note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sectionsSummaryMemories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days written',
+      one: '1 day written',
+    );
+    return 'Group diary · $_temp0';
+  }
+
+  @override
+  String sectionsSummaryShopping(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things',
+      one: '1 thing',
+    );
+    return '$_temp0 · $other bought';
+  }
+
+  @override
+  String sectionsSummaryStays(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stays',
+      one: '1 stay',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      other,
+      locale: localeName,
+      other: '$other nights covered',
+      one: '1 night covered',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String sectionsStaysAllCovered(int count) {
+    return 'All $count nights have a place to stay';
+  }
+
+  @override
   String get stripPrevious => 'Back';
 
   @override

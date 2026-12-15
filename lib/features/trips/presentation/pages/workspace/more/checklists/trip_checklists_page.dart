@@ -18,6 +18,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -103,6 +104,7 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
       onAdd: _edit,
       top: TripChecklistImport(tripId: tripId),
       items: ref.watch(tripChecklistsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.checklists(l10n, l),
       emptyIcon: Icons.checklist_rounded,
       emptyText: l10n.checklistEmpty,
       body: (items) {

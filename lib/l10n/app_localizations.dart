@@ -10487,6 +10487,72 @@ abstract class AppLocalizations {
   /// **'Write the name, address and details yourself'**
   String get sectionsAddManualHint;
 
+  /// No description provided for @sectionsSummaryRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 restaurant} other{{count} restaurants}} · {other} booked'**
+  String sectionsSummaryRestaurants(int count, int other);
+
+  /// No description provided for @sectionsSummaryTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 leg} other{{count} legs}} · {other} booked'**
+  String sectionsSummaryTransport(int count, int other);
+
+  /// No description provided for @sectionsSummaryBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 booking} other{{count} bookings}}'**
+  String sectionsSummaryBookings(int count);
+
+  /// No description provided for @sectionsSummaryExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} due soon'**
+  String sectionsSummaryExpiring(int count);
+
+  /// No description provided for @sectionsSummaryPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 saved place} other{{count} saved places}}'**
+  String sectionsSummaryPlaces(int count);
+
+  /// No description provided for @sectionsSummaryChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 list} other{{count} lists}} · before and after the trip'**
+  String sectionsSummaryChecklists(int count);
+
+  /// No description provided for @sectionsSummaryNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group note} other{{count} group notes}}'**
+  String sectionsSummaryNotes(int count);
+
+  /// No description provided for @sectionsSummaryMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Group diary · {count, plural, =1{1 day written} other{{count} days written}}'**
+  String sectionsSummaryMemories(int count);
+
+  /// No description provided for @sectionsSummaryShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}} · {other} bought'**
+  String sectionsSummaryShopping(int count, int other);
+
+  /// No description provided for @sectionsSummaryStays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stay} other{{count} stays}} · {other, plural, =1{1 night covered} other{{other} nights covered}}'**
+  String sectionsSummaryStays(int count, int other);
+
+  /// No description provided for @sectionsStaysAllCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} nights have a place to stay'**
+  String sectionsStaysAllCovered(int count);
+
   /// No description provided for @stripPrevious.
   ///
   /// In en, this message translates to:

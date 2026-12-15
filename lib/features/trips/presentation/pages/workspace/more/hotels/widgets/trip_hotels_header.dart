@@ -1,0 +1,84 @@
+// Intestazione della pagina Alloggi: indietro verso Altro, titolo grande e
+// "+". Con amaterasuSectionsV2Enabled sotto il titolo c'è la riga di
+// riepilogo "4 alloggi · 14 notti coperte" (tavola Alloggi).
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+
+class TripHotelsHeader extends StatelessWidget {
+  const TripHotelsHeader({
+    super.key,
+    required this.tripId,
+    required this.onAdd,
+    this.summary,
+  });
+
+  final String tripId;
+  final VoidCallback onAdd;
+  final String? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final title = Text(
+      l10n.tripHotelsTitle,
+      style: const TextStyle(
+        color: AmaterasuColors.textPrimary,
+        fontSize: AmaterasuTextSize.display,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    final line = summary;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm2,
+      ),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => context.go('/trips/$tripId/more'),
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              color: AmaterasuColors.textPrimary,
+            ),
+          ),
+          const SizedBox(width: AmaterasuSpacing.xs),
+          Expanded(
+            child: line == null
+                ? title
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      title,
+                      Text(
+                        line,
+                        key: const Key('stays-summary'),
+                        style: const TextStyle(
+                          color: AmaterasuColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+          ?amaterasuHeaderAdd(
+            context,
+            keyPrefix: 'stays',
+            label: l10n.staysAdd,
+            onAdd: onAdd,
+            adaptive: false,
+          ),
+        ],
+      ),
+    );
+  }
+}

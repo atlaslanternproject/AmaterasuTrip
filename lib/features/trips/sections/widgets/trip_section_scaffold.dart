@@ -35,6 +35,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     required this.body,
     this.top,
     this.searchesPlaces = false,
+    this.summary,
   });
 
   final String tripId;
@@ -53,6 +54,22 @@ class TripSectionScaffold<T> extends ConsumerWidget {
   /// The section searches places: "+" asks how to add (step 6d).
   final bool searchesPlaces;
 
+  /// Riga sotto il titolo con i conteggi (blocco D, tavola Sezione).
+  final String Function(List<T> items)? summary;
+
+  Widget? _summaryOf() {
+    final list = items.value;
+    if (!amaterasuSectionsV2Enabled || summary == null || list == null) {
+      return null;
+    }
+    if (list.isEmpty) return null;
+    return Text(
+      summary!(list),
+      key: Key('$keyPrefix-summary'),
+      style: const TextStyle(color: AmaterasuColors.textSecondary),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -64,6 +81,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     final header = TripSectionHeader(
       tripId: tripId,
       title: title,
+      subtitle: _summaryOf(),
       action: amaterasuHeaderAdd(
         context,
         keyPrefix: keyPrefix,

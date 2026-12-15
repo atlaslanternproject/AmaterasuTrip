@@ -24,6 +24,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filte
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_hours_sheet.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -107,6 +108,7 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
       onAdd: _edit,
       searchesPlaces: true,
       items: ref.watch(tripRestaurantsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.restaurants(l10n, l),
       emptyIcon: Icons.restaurant_rounded,
       emptyText: l10n.restaurantEmpty,
       body: (items) {

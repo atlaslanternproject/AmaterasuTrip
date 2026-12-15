@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_delet
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -92,6 +93,7 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
       addLabel: l10n.memoryAdd,
       onAdd: _edit,
       items: ref.watch(tripMemoriesProvider(tripId)),
+      summary: (l) => TripSectionSummaries.memories(l10n, l),
       emptyIcon: Icons.auto_stories_rounded,
       emptyText: l10n.memoryEmpty,
       body: (items) {

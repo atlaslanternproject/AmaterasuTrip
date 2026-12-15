@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_delet
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
@@ -92,6 +93,7 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
       addLabel: l10n.shoppingAdd,
       onAdd: _edit,
       items: ref.watch(tripShoppingProvider(tripId)),
+      summary: (l) => TripSectionSummaries.shopping(l10n, l),
       emptyIcon: Icons.shopping_bag_rounded,
       emptyText: l10n.shoppingEmpty,
       body: (items) {

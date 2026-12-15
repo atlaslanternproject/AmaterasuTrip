@@ -13,15 +13,47 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripStaysGapsBanner extends StatelessWidget {
-  const TripStaysGapsBanner({super.key, required this.nights});
+  const TripStaysGapsBanner({
+    super.key,
+    required this.nights,
+    this.totalNights = 0,
+  });
+
+  /// Notti del viaggio: con amaterasuSectionsV2Enabled e nessun buco si
+  /// mostra la riga "Tutte le N notti hanno un alloggio" (tavola Alloggi).
+  final int totalNights;
 
   /// Uncovered nights (see TripStaysGaps.uncoveredNights).
   final List<DateTime> nights;
 
   @override
   Widget build(BuildContext context) {
-    if (nights.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
+    if (nights.isEmpty) {
+      if (!amaterasuSectionsV2Enabled || totalNights <= 0) {
+        return const SizedBox.shrink();
+      }
+      return Padding(
+        key: const Key('stays-all-covered'),
+        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.check_circle_rounded,
+              color: AmaterasuColors.accentBudget,
+              size: 20,
+            ),
+            const SizedBox(width: AmaterasuSpacing.sm),
+            Expanded(
+              child: Text(
+                l10n.sectionsStaysAllCovered(totalNights),
+                style: const TextStyle(color: AmaterasuColors.textPrimary),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     final day = MaterialLocalizations.of(context).formatShortMonthDay;
     final periods = TripStaysGaps.ranges(nights)
         .map(

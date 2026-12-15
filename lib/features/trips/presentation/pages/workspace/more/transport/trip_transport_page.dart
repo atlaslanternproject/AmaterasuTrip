@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_expen
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
@@ -103,6 +104,7 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
       addLabel: l10n.transportAdd,
       onAdd: _edit,
       items: ref.watch(tripTransportsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.transport(l10n, l),
       emptyIcon: Icons.train_rounded,
       emptyText: l10n.transportEmpty,
       body: (items) {

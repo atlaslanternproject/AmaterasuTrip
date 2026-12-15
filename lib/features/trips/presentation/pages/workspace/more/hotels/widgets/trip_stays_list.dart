@@ -1,10 +1,7 @@
-// Elenco dei soggiorni (già filtrati e ordinati), centrato e largo al
-// massimo 820 punti (comodo su schermo largo e stretto), con gli avvisi
-// delle notti senza alloggio e delle sovrapposizioni in cima. Ogni alloggio appare come card grande,
-// card compatta o riga, secondo la modalità scelta (Card, Elenco, Dettagli). Le card si costruiscono solo quando
-// stanno per apparire (ListView), così le foto si chiedono al bisogno.
-// Aperta da Cerca o dalla Mappa raggiunge l'alloggio segnato e lo evidenzia
-// 3 secondi (stesso segno comune delle sezioni, COERENZA D1).
+// Elenco dei soggiorni (già filtrati e ordinati), centrato, con gli avvisi
+// delle notti e delle sovrapposizioni in cima; card grande, compatta o riga
+// secondo la vista. Aperta da Cerca o dalla Mappa evidenzia l'alloggio
+// segnato per 3 secondi (segno comune delle sezioni, COERENZA D1).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,6 +38,7 @@ class TripStaysList extends ConsumerStatefulWidget {
     this.view = TripStaysView.cards,
     this.today,
     this.uncoveredNights = const [],
+    this.totalNights = 0,
   });
 
   final List<TripStay> stays;
@@ -60,6 +58,7 @@ class TripStaysList extends ConsumerStatefulWidget {
 
   /// Trip nights without an active stay (all stays, not only the shown).
   final List<DateTime> uncoveredNights;
+  final int totalNights;
 
   @override
   ConsumerState<TripStaysList> createState() => _TripStaysListState();
@@ -126,11 +125,18 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
         child: ListView.separated(
           key: const Key('stays-list'),
           controller: _scroll,
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xs,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xl,
+          ),
           itemCount: stays.length + 1,
           separatorBuilder: (_, index) => SizedBox(
             height: index == 0 ? 0 : (view == TripStaysView.details ? 8 : 12),
@@ -142,7 +148,10 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
                 if (index == 0) {
                   return Column(
                     children: [
-                      TripStaysGapsBanner(nights: uncoveredNights),
+                      TripStaysGapsBanner(
+                        nights: uncoveredNights,
+                        totalNights: w.totalNights,
+                      ),
                       TripStaysOverlapBanner(pairs: overlaps),
                     ],
                   );

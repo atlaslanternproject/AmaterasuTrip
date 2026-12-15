@@ -22,6 +22,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filte
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -103,6 +104,7 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
       addLabel: l10n.reservationAdd,
       onAdd: _edit,
       items: ref.watch(tripReservationsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.bookings(l10n, l, DateTime.now()),
       emptyIcon: Icons.confirmation_number_rounded,
       emptyText: l10n.reservationEmpty,
       body: (items) {
