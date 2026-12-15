@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import '../../../l10n/app_localizations.dart';
 import 'hikari_mood.dart';
 
@@ -93,6 +94,16 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
               builder: (context, child) {
                 final t = _breathC.value;
                 final b = Curves.easeInOut.transform(1 - (2 * t - 1).abs());
+                // Step 6o: a light swelling from the bottom (about 2%)
+                // instead of moving up and down.
+                if (amaterasuHikariPopupsEnabled) {
+                  return Transform.scale(
+                    scaleX: 1,
+                    scaleY: 1 + 0.02 * b,
+                    alignment: Alignment.bottomCenter,
+                    child: child,
+                  );
+                }
                 return Transform.translate(
                   offset: Offset(0, -_breathPx * b),
                   child: child,

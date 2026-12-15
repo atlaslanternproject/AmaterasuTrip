@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_head.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -102,12 +103,23 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
         ? setState(() => _second = true)
         : Navigator.pop(context, true);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.lg, AmaterasuSpacing.sm, AmaterasuSpacing.lg, AmaterasuSpacing.lg),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.lg,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.lg,
+        AmaterasuSpacing.lg,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (mood != null) ...[
+          if (mood != null && amaterasuHikariPopupsEnabled)
+            // Step 6o: Hikari leans out of the top edge with her name.
+            AmaterasuHikariHead(
+              key: Key('${widget.keyPrefix}-hikari'),
+              mood: mood,
+            )
+          else if (mood != null) ...[
             AmaterasuMascot(
               key: Key('${widget.keyPrefix}-hikari'),
               mood: mood,
