@@ -1,5 +1,6 @@
 // Pagina Viaggi: elenco dei viaggi dell'utente e creazione di un nuovo viaggio.
 
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_card_grid_sliver.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -107,12 +108,22 @@ class TripsPage extends ConsumerWidget {
             physics: const ClampingScrollPhysics(),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy22, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.legacy22,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.sm,
+                ),
                 sliver: SliverToBoxAdapter(child: _buildHeader(context, l10n)),
               ),
               if (inProgressTrips.isNotEmpty) ...[
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.lg, AmaterasuSpacing.legacy20, 0),
+                  padding: const EdgeInsets.fromLTRB(
+                    AmaterasuSpacing.legacy20,
+                    AmaterasuSpacing.lg,
+                    AmaterasuSpacing.legacy20,
+                    0,
+                  ),
                   sliver: SliverToBoxAdapter(
                     child: TripSectionTitle(
                       title: l10n.tripsInProgress,
@@ -199,20 +210,31 @@ class TripsPage extends ConsumerWidget {
     required DateTime today,
   }) {
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, 0),
-      sliver: SliverList.separated(
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy20,
+        0,
+      ),
+      // 2 or 3 cards in a row on wider screens (step 5c, behind a switch).
+      sliver: AmaterasuCardGridSliver(
         itemCount: trips.length,
-        separatorBuilder: (context, index) =>
-            const SizedBox(height: AmaterasuSpacing.md),
-        itemBuilder: (context, index) {
-          // Shared card (also on the global Home), unchanged.
-          return tripCardFor(
-            context,
-            trips[index],
-            status: status,
-            today: today,
-          );
-        },
+        itemBuilder: (context, index) =>
+            tripCardFor(context, trips[index], status: status, today: today),
+        list: SliverList.separated(
+          itemCount: trips.length,
+          separatorBuilder: (context, index) =>
+              const SizedBox(height: AmaterasuSpacing.md),
+          itemBuilder: (context, index) {
+            // Shared card (also on the global Home), unchanged.
+            return tripCardFor(
+              context,
+              trips[index],
+              status: status,
+              today: today,
+            );
+          },
+        ),
       ),
     );
   }
@@ -242,7 +264,10 @@ class TripsPage extends ConsumerWidget {
             onTap: () => context.push('/trips/create'),
             borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: AmaterasuSpacing.sm2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [

@@ -46,6 +46,16 @@ abstract final class AmaterasuLayout {
   /// Wide pages such as the trip home (1050 today).
   static const wideMaxWidth = 1050.0;
 
+  /// Card grids put 3 cards in a row from this width (2 from tabletFrom).
+  static const gridThreeFrom = 960.0;
+
+  /// Cards in a row for the available [width] (1, 2 or 3; step 5c).
+  static int cardColumns(double width) => width >= gridThreeFrom
+      ? 3
+      : width >= tabletFrom
+      ? 2
+      : 1;
+
   static AmaterasuFormat formatOf(double width) => width >= desktopFrom
       ? AmaterasuFormat.desktop
       : width >= tabletFrom

@@ -3,7 +3,11 @@
 // gruppo facoltativi (es. zona o giorno). Ogni elemento appare come card,
 // card compatta o riga secondo la vista scelta; le card si costruiscono
 // solo quando stanno per apparire. L'elemento segnato da "Cerca" viene
-// raggiunto e messo in risalto per qualche secondo (tappa 2b).
+// raggiunto e messo in risalto per qualche secondo (tappa 2b). Con
+// amaterasuCardGridEnabled le card senza gruppi vanno in righe da 1, 2 o 3
+// (passo 5c, trip_section_list_body.dart).
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
@@ -29,7 +33,10 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/interaction/amaterasu_hover.dart';
 
+part 'trip_section_list_body.dart';
 part 'trip_section_list_item.dart';
 
 class TripSectionList<T extends TripSectionItem>
@@ -150,80 +157,6 @@ class _TripSectionListState<T extends TripSectionItem>
     final header = widget.header;
     final onOpen = widget.onOpen;
     final groupOf = widget.groupOf;
-    return _list(keyPrefix, items, view, header, onOpen, groupOf);
+    return _body(keyPrefix, items, view, header, onOpen, groupOf);
   }
-
-  Widget _list(
-    String keyPrefix,
-    List<T> items,
-    TripSectionView view,
-    List<Widget> header,
-    void Function(T item)? onOpen,
-    String Function(T item)? groupOf,
-  ) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
-      child: ListView.separated(
-        key: Key('$keyPrefix-list'),
-        controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(
-          AmaterasuSpacing.md,
-          AmaterasuSpacing.xs,
-          AmaterasuSpacing.md,
-          AmaterasuSpacing.xl,
-        ),
-        itemCount: items.length + 1,
-        separatorBuilder: (_, index) => SizedBox(
-          height: index == 0 ? 0 : (view == TripSectionView.details ? 8 : 12),
-        ),
-        itemBuilder: (context, index) {
-          if (index == 0) return Column(children: header);
-          final item = items[index - 1];
-          final open = onOpen;
-          final child = _marked(
-            item,
-            open == null
-                ? _item(item)
-                // Read as a button by screen readers (step 4a).
-                : Semantics(
-                    button: true,
-                    child: GestureDetector(
-                      key: Key('$keyPrefix-open-${item.id}'),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => open(item),
-                      child: _item(item),
-                    ),
-                  ),
-          );
-          final group = groupOf?.call(item);
-          if (group == null ||
-              (index > 1 && groupOf!(items[index - 2]) == group)) {
-            return child;
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: AmaterasuSpacing.sm,
-                  bottom: AmaterasuSpacing.sm,
-                ),
-                child: Text(
-                  group,
-                  key: Key('$keyPrefix-group-$group'),
-                  style: const TextStyle(
-                    color: AmaterasuColors.accentGold,
-                    fontSize: AmaterasuTextSize.legacy16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              child,
-            ],
-          );
-        },
-      ),
-    ),
-  );
 }
