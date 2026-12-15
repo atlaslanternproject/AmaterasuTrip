@@ -11,6 +11,7 @@ import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 enum AmaterasuToastKind { success, info, warning }
 
@@ -98,7 +99,7 @@ class _ToastLayer extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                 elevation: 8,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 360),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.toastMaxWidth),
                   child: Padding(
                     padding: const EdgeInsets.all(AmaterasuSpacing.md),
                     child: Row(

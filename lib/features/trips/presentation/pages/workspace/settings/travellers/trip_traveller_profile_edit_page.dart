@@ -16,6 +16,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
   const TripTravellerProfileEditPage({super.key, required this.tripId});
@@ -283,7 +284,7 @@ class _TripTravellerProfileEditPageState
             return SafeArea(
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 660),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.questionnaireMaxWidth),
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(
                       AmaterasuSpacing.legacy20,

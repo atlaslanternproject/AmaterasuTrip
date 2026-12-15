@@ -25,6 +25,7 @@ import 'widgets/trip_checklist_entry_sheet.dart';
 import 'widgets/trip_checklist_progress.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 part 'trip_checklist_detail_actions.dart';
 
@@ -127,7 +128,7 @@ class _TripChecklistDetailPageState
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
         child: ListView(
           key: const Key('checklist-detail'),
           padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.xl),

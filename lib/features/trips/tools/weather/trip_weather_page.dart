@@ -13,6 +13,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_weather_body.dart';
 import 'trip_weather_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripWeatherPage extends ConsumerWidget {
   const TripWeatherPage({super.key, required this.tripId});
@@ -33,7 +34,7 @@ class TripWeatherPage extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
                   child: weather.when(
                     data: (w) => TripWeatherBody(weather: w),
                     loading: () => const Center(

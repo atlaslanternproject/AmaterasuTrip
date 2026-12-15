@@ -10,6 +10,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripStaysEmpty extends StatelessWidget {
   const TripStaysEmpty({
@@ -48,7 +49,7 @@ class TripStaysEmpty extends StatelessWidget {
         child: Container(
           key: boxKey,
           width: double.infinity,
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
           padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg, vertical: AmaterasuSpacing.legacy36),
           decoration: BoxDecoration(
             color: AmaterasuColors.surfaceWarm,

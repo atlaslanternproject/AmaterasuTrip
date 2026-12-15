@@ -13,6 +13,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_country_info_data.dart';
 import 'trip_country_info_entries.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripCountryInfoPage extends ConsumerStatefulWidget {
   const TripCountryInfoPage({super.key, required this.tripId});
@@ -49,7 +50,7 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
                   child: book == null
                       ? const Center(child: AmaterasuLoader())
                       : ListView(

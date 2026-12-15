@@ -21,6 +21,7 @@ import 'trip_stats_planned_block.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
 const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
@@ -157,7 +158,7 @@ class TripStatsPage extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
                   child: stats.when(
                     data: (data) => _body(context, data),
                     loading: () => const Center(child: AmaterasuLoader()),

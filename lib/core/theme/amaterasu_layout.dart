@@ -1,6 +1,7 @@
 // Misure di pagina dell'app in un solo posto: formato (telefono, tablet,
 // computer con soglie 600 e 1100), margini, larghezze massime e area di
-// tocco. Solo calcoli; le schermate verranno migrate qui piano piano.
+// tocco. Solo calcoli; nessuna soglia o larghezza va scritta nei file
+// (guardiano test/guardians/layout_tokens_test.dart).
 
 /// Screen format from the available width.
 enum AmaterasuFormat { phone, tablet, desktop }
@@ -26,6 +27,18 @@ abstract final class AmaterasuLayout {
 
   /// Forms and editors (640 today).
   static const formMaxWidth = 640.0;
+
+  /// Toasts (360 today).
+  static const toastMaxWidth = 360.0;
+
+  /// Narrow pages: invite, empty stays, placeholders (520 today).
+  static const narrowMaxWidth = 520.0;
+
+  /// Traveller questionnaire (660 today).
+  static const questionnaireMaxWidth = 660.0;
+
+  /// Cards put their photo beside the text from this width (620 today).
+  static const cardSideBySideFrom = 620.0;
 
   /// Lists of cards (820 today).
   static const listMaxWidth = 820.0;

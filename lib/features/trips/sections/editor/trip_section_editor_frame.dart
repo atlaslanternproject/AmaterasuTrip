@@ -12,10 +12,11 @@ import 'trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// Opens [editor] in a dialog; true when it was saved (it pops with true).
 Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
-  final narrow = MediaQuery.sizeOf(context).width < 600;
+  final narrow = MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
   final saved = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
@@ -23,7 +24,7 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
       backgroundColor: AmaterasuColors.surfaceCard,
       insetPadding: EdgeInsets.all(narrow ? 8 : AmaterasuSpacing.lg),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.formMaxWidth),
         child: editor,
       ),
     ),

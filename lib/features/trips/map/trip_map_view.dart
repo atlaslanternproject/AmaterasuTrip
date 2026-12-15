@@ -18,6 +18,7 @@ import 'trip_map_point.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 int _minutes(String? t) => t == null || t.length < 5
     ? 24 * 60
@@ -183,7 +184,7 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
             bottom: 0,
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
+                constraints: const BoxConstraints(maxWidth: AmaterasuLayout.popupMaxWidth),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

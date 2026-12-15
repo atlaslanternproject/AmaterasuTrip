@@ -20,6 +20,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key, this.today});
@@ -55,7 +56,7 @@ class HomePage extends ConsumerWidget {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 820),
+            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
             child: ListView(
               key: const Key('home-page'),
               padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy22, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),

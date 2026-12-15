@@ -12,6 +12,7 @@ import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripSectionEmpty extends StatelessWidget {
   const TripSectionEmpty({
@@ -34,7 +35,7 @@ class TripSectionEmpty extends StatelessWidget {
     child: SingleChildScrollView(
       padding: const EdgeInsets.all(AmaterasuSpacing.lg),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.messageMaxWidth),
         child: Column(
           key: Key('$keyPrefix-empty'),
           mainAxisSize: MainAxisSize.min,

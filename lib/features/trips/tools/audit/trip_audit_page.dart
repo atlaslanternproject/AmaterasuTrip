@@ -19,6 +19,7 @@ import 'trip_audit_filters.dart';
 import 'trip_audit_names.dart';
 import 'trip_audit_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripAuditPage extends ConsumerStatefulWidget {
   const TripAuditPage({super.key, required this.tripId});
@@ -100,7 +101,7 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
                   child: ListView(
                     key: const Key('audit-page'),
                     padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),

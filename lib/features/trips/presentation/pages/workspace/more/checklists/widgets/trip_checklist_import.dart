@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.d
 import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// The imported list, one category for everyone and one per person.
 TripChecklist tripChecklistFromPacking({
@@ -94,7 +95,7 @@ class TripChecklistImport extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [

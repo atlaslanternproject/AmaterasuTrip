@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripInvitePage extends ConsumerStatefulWidget {
   const TripInvitePage({super.key, required this.tripId, required this.token});
@@ -157,7 +158,7 @@ class _InviteContent extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -240,7 +241,7 @@ class _InviteError extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
           child: Column(
             children: [
               Icon(

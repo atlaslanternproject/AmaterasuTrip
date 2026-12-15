@@ -5,12 +5,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 Future<T?> showAmaterasuSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
 }) {
-  if (MediaQuery.sizeOf(context).width < 600) {
+  if (MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom) {
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
@@ -30,7 +31,7 @@ Future<T?> showAmaterasuSheet<T>(
     builder: (dialogContext) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.popupMaxWidth),
         child: builder(dialogContext),
       ),
     ),

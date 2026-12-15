@@ -10,6 +10,7 @@ import '../data/trip_section_view_preferences.dart';
 import '../models/trip_section_view.dart';
 import 'trip_section_view_selector.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// One group of choices; [selected] is the code of the chosen option and
 /// the first option is the default ("all" or the default order).
@@ -122,7 +123,7 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.legacy10),
           child: Column(

@@ -15,6 +15,7 @@ import 'trip_stays_filter_bar.dart';
 import 'trip_stays_filter_sheet.dart';
 import 'trip_stays_view_selector.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripStaysFilteredView extends StatefulWidget {
   const TripStaysFilteredView({
@@ -82,7 +83,7 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
         Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 820),
+            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
             child: Align(
               alignment: Alignment.centerLeft,
               child: TripStaysFilterBar(
@@ -102,7 +103,7 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
         Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 820),
+            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.legacy10),
               child: Align(

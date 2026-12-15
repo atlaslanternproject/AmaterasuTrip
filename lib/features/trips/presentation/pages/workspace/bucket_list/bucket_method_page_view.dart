@@ -375,7 +375,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1050),
+            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.wideMaxWidth),
             child: Column(
               children: [
                 Padding(

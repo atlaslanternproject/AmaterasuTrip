@@ -19,6 +19,7 @@ import 'trip_export_pdf_block.dart';
 import 'trip_ics_events.dart';
 import 'trip_ics_writer.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 typedef TripExportDownload =
     bool Function(String name, String mime, String text);
@@ -113,7 +114,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
                   child: ListView(
                     key: const Key('export-page'),
                     padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),

@@ -14,6 +14,7 @@ import 'trip_section_entry.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripSectionCard extends StatelessWidget {
   const TripSectionCard({
@@ -52,7 +53,7 @@ class TripSectionCard extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 620;
+          final wide = constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

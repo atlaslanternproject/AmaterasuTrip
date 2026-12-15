@@ -24,6 +24,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripStayCard extends StatelessWidget {
   const TripStayCard({
@@ -74,7 +75,7 @@ class TripStayCard extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 620;
+          final wide = constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

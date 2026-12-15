@@ -25,6 +25,7 @@ import 'trip_stays_gaps_banner.dart';
 import 'trip_stays_overlap_banner.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripStaysList extends ConsumerStatefulWidget {
   const TripStaysList({
@@ -125,7 +126,7 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820),
+        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
         child: ListView.separated(
           key: const Key('stays-list'),
           controller: _scroll,

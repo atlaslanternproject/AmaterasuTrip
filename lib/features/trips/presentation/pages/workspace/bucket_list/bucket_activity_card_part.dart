@@ -349,7 +349,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
         padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final horizontal = constraints.maxWidth >= 620;
+            final horizontal = constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
 
             if (horizontal) {
               return Row(
