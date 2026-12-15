@@ -4277,6 +4277,42 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get exportSubtitle => 'Scegli cosa mettere nel report';
+
+  @override
+  String get exportPackAll => 'Tutto il viaggio';
+
+  @override
+  String get exportPackExpenses => 'Solo spese';
+
+  @override
+  String get exportPackDeparture => 'Per la partenza';
+
+  @override
+  String get exportPartStays => 'Indirizzi, date, check-in';
+
+  @override
+  String get exportPartTransports => 'Tratte e orari';
+
+  @override
+  String get exportPartReservations => 'Attività e biglietti';
+
+  @override
+  String get exportPartRestaurants => 'Prenotati, in ordine di data';
+
+  @override
+  String get exportPartMemories => 'Cartella del viaggio e album';
+
+  @override
+  String get exportPartExpenses => 'Totali, categorie, chi deve a chi';
+
+  @override
+  String get exportCodes => 'Codici di prenotazione';
+
+  @override
+  String get exportCodesNote => 'Spenti di serie: il PDF si può inoltrare.';
+
+  @override
   String get tripMoreAudit => 'Audit Trail';
 
   @override

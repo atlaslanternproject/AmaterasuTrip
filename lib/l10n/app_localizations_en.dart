@@ -4277,6 +4277,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get exportSubtitle => 'Choose what goes in the report';
+
+  @override
+  String get exportPackAll => 'Whole trip';
+
+  @override
+  String get exportPackExpenses => 'Expenses only';
+
+  @override
+  String get exportPackDeparture => 'For the departure';
+
+  @override
+  String get exportPartStays => 'Addresses, dates, check-in';
+
+  @override
+  String get exportPartTransports => 'Routes and times';
+
+  @override
+  String get exportPartReservations => 'Activities and tickets';
+
+  @override
+  String get exportPartRestaurants => 'Booked, by date';
+
+  @override
+  String get exportPartMemories => 'Trip folder and albums';
+
+  @override
+  String get exportPartExpenses => 'Totals, categories, who owes whom';
+
+  @override
+  String get exportCodes => 'Booking codes';
+
+  @override
+  String get exportCodesNote => 'Off by default: the PDF can be forwarded.';
+
+  @override
   String get tripMoreAudit => 'Audit Trail';
 
   @override

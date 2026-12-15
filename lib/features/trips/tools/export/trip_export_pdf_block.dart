@@ -23,6 +23,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/expenses/trip_expenses_export_button.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'trip_export_data.dart';
+import 'trip_pdf_parts.dart';
 import 'trip_pdf_summary.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -53,6 +54,10 @@ class TripExportPdfBlock extends ConsumerStatefulWidget {
 class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
   bool _busy = false;
   bool _withExpenses = false;
+
+  /// Blocco F: parti scelte e codici (spenti di serie).
+  Set<TripPdfPart> _parts = {...TripPdfPart.values};
+  bool _codes = false;
 
   Future<void> _open() async {
     final l10n = AppLocalizations.of(context)!;
@@ -88,6 +93,8 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
         timeOf: (t) => AmaterasuDates.time(context, t),
         now: DateTime.now(),
         extra: extra,
+        parts: amaterasuToolsV2Enabled ? _parts : null,
+        codes: !amaterasuToolsV2Enabled || _codes,
       );
       if (!widget.print(html)) {
         showAmaterasuMessageOn(messenger, l10n.exportPdfBlocked);
@@ -113,7 +120,18 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
           l10n.exportPdfBody,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
-        if (widget.expensesOption)
+        if (amaterasuToolsV2Enabled)
+          TripPdfChoices(
+            parts: _parts,
+            codes: _codes,
+            withExpenses: widget.expensesOption ? _withExpenses : null,
+            onChanged: (p, c, e) => setState(() {
+              _parts = p;
+              _codes = c;
+              _withExpenses = e;
+            }),
+          )
+        else if (widget.expensesOption)
           Row(
             children: [
               Expanded(

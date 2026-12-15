@@ -100,7 +100,18 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
       body: SafeArea(
         child: Column(
           children: [
-            TripSectionHeader(tripId: widget.tripId, title: l10n.exportTitle),
+            TripSectionHeader(
+              tripId: widget.tripId,
+              title: l10n.exportTitle,
+              subtitle: amaterasuToolsV2Enabled
+                  ? Text(
+                      l10n.exportSubtitle,
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
+            ),
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,

@@ -8051,6 +8051,78 @@ abstract class AppLocalizations {
   /// **'Created on {date} with Amaterasu Trip'**
   String exportPdfGenerated(String date);
 
+  /// No description provided for @exportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what goes in the report'**
+  String get exportSubtitle;
+
+  /// No description provided for @exportPackAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole trip'**
+  String get exportPackAll;
+
+  /// No description provided for @exportPackExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses only'**
+  String get exportPackExpenses;
+
+  /// No description provided for @exportPackDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'For the departure'**
+  String get exportPackDeparture;
+
+  /// No description provided for @exportPartStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses, dates, check-in'**
+  String get exportPartStays;
+
+  /// No description provided for @exportPartTransports.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes and times'**
+  String get exportPartTransports;
+
+  /// No description provided for @exportPartReservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities and tickets'**
+  String get exportPartReservations;
+
+  /// No description provided for @exportPartRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked, by date'**
+  String get exportPartRestaurants;
+
+  /// No description provided for @exportPartMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip folder and albums'**
+  String get exportPartMemories;
+
+  /// No description provided for @exportPartExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals, categories, who owes whom'**
+  String get exportPartExpenses;
+
+  /// No description provided for @exportCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking codes'**
+  String get exportCodes;
+
+  /// No description provided for @exportCodesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default: the PDF can be forwarded.'**
+  String get exportCodesNote;
+
   /// No description provided for @tripMoreAudit.
   ///
   /// In en, this message translates to:
