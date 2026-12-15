@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.139.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Home del viaggio per fase come le nuove tavole (tre numeri e prontezza \"3 di 5\" prima della partenza, ora di casa, Indicazioni, Converti ed Emergenze durante, \"Chiudi il viaggio\" in quattro passi dopo), \"Al volo\" con cinque scelte e \"Vicino a me\" nella Mappa."],
+      "en": ["2.0.0 look (in preparation, not visible yet): trip Home by phase like the new boards (three numbers and \"3 of 5\" readiness before leaving, home time, Directions, Convert and Emergencies during, \"Close the trip\" in four steps after), \"Al volo\" with five choices and \"Near me\" in the Map."]
+    },
+    {
       "version": "1.138.0",
       "date": "2026-12-15",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): accesso, verifica email e scelta dello username come le nuove tavole, nuovo viaggio in 4 passi con copertine pronte e più città, pagina \"Viaggio creato\" con i primi passi, Home e \"I miei viaggi\" con gruppi, Card/Elenco e Filtri, invito rinnovato."],
