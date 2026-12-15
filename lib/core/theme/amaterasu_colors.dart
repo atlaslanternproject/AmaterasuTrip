@@ -62,21 +62,26 @@ class AmaterasuColors {
   // quasi uguali diventano uno solo (accentOrange); i loro nomi si tolgono
   // dopo l'ok sull'anteprima, perché spenti devono restare identici.
   static const accentBudget = Color(0xFFD96C32);
-  static const accentSettings =
-      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFE28A32);
+  static const accentSettings = amaterasuNewThemeEnabled
+      ? accentOrange
+      : Color(0xFFE28A32);
   static const accentGold = Color(0xFFE3A66C);
   static const accentGoldLight = Color(0xFFE8A552);
   static const accentGoldDark = Color(0xFFD49A52);
   static const accentAmber = Color(0xFFF2B45C);
-  static const accentFlame =
-      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFE86A3A);
+  static const accentFlame = amaterasuNewThemeEnabled
+      ? accentOrange
+      : Color(0xFFE86A3A);
   static const accentOrange = Color(0xFFE17A43);
-  static const accentOrangeSoft =
-      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFE9783D);
-  static const accentOrangeBright =
-      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFFF7A3D);
-  static const accentOrangeLight =
-      amaterasuNewThemeEnabled ? accentOrange : Color(0xFFFF8A4C);
+  static const accentOrangeSoft = amaterasuNewThemeEnabled
+      ? accentOrange
+      : Color(0xFFE9783D);
+  static const accentOrangeBright = amaterasuNewThemeEnabled
+      ? accentOrange
+      : Color(0xFFFF7A3D);
+  static const accentOrangeLight = amaterasuNewThemeEnabled
+      ? accentOrange
+      : Color(0xFFFF8A4C);
   static const accentVermilion = Color(0xFFE35B28);
   static const accentRose = Color(0xFFD66A5E);
   static const accentSalmon = Color(0xFFFF9B80);

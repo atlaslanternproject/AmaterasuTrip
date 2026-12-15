@@ -1,11 +1,19 @@
 // Tema Material 3 scuro dell'app, costruito dal colore primario, con i
-// colori per ruolo (AmaterasuPalette, letti con context.amaterasu).
+// colori per ruolo (AmaterasuPalette, letti con context.amaterasu). Con
+// amaterasuNewThemeEnabled si aggiunge il tema completo (components/).
 
 import 'package:flutter/material.dart';
+
+import '../config/amaterasu_flags.dart';
 import 'amaterasu_colors.dart';
 import 'amaterasu_palette.dart';
+import 'components/amaterasu_button_themes.dart';
+import 'components/amaterasu_input_theme.dart';
+import 'components/amaterasu_misc_themes.dart';
+import 'components/amaterasu_overlay_themes.dart';
+import 'components/amaterasu_text_theme.dart';
 
-final ThemeData appTheme = ThemeData(
+final ThemeData _baseTheme = ThemeData(
   useMaterial3: true,
   scaffoldBackgroundColor: AmaterasuColors.background,
   colorScheme: ColorScheme.fromSeed(
@@ -13,4 +21,33 @@ final ThemeData appTheme = ThemeData(
     brightness: Brightness.dark,
   ),
   extensions: const [AmaterasuPalette.dark],
+);
+
+/// The app theme: today's one, plus the full one when the switch is on.
+final ThemeData appTheme = amaterasuNewThemeEnabled
+    ? amaterasuFullTheme(_baseTheme)
+    : _baseTheme;
+
+/// Full theme (step 1e): every component takes its look from the tokens.
+ThemeData amaterasuFullTheme(ThemeData base) => base.copyWith(
+  textTheme: amaterasuTextTheme(base.textTheme),
+  inputDecorationTheme: amaterasuInputThemeWithBorders(),
+  filledButtonTheme: amaterasuFilledButtonTheme(),
+  elevatedButtonTheme: amaterasuElevatedButtonTheme(),
+  outlinedButtonTheme: amaterasuOutlinedButtonTheme(),
+  textButtonTheme: amaterasuTextButtonTheme(),
+  iconButtonTheme: amaterasuIconButtonTheme(),
+  dialogTheme: amaterasuDialogTheme(),
+  bottomSheetTheme: amaterasuBottomSheetTheme(),
+  snackBarTheme: amaterasuSnackBarTheme(),
+  tooltipTheme: amaterasuTooltipTheme(),
+  popupMenuTheme: amaterasuPopupMenuTheme(),
+  chipTheme: amaterasuChipTheme(),
+  dividerTheme: amaterasuDividerTheme,
+  navigationBarTheme: amaterasuNavigationBarTheme(),
+  progressIndicatorTheme: amaterasuProgressTheme,
+  segmentedButtonTheme: amaterasuSegmentedTheme(),
+  datePickerTheme: amaterasuDatePickerTheme(),
+  timePickerTheme: amaterasuTimePickerTheme(),
+  focusColor: AmaterasuColors.accentAmber.withValues(alpha: 0.24),
 );
