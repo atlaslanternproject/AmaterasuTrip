@@ -11,7 +11,6 @@ void main() {
     // Eccezioni: file che oggi non rispettano la regola. Ognuno è
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
-      'lib/features/trips/bucket_list/presentation/widgets/bucket_place_photo.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_create_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_create_section.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_dialog_chrome.dart', // da sistemare (modulo approvato: dopo il tuo ok)
@@ -20,10 +19,6 @@ void main() {
       'lib/features/trips/budget/presentation/budget_traveler_tile.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_card_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_editor_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_deletion_review_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_method_page_view.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero_parts.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_widgets.dart', // da sistemare

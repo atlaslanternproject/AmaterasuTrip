@@ -56,12 +56,12 @@ extension _BucketDeletionReview on _TripBucketListPageState {
         }
 
         return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
           child: Material(
-            color: const Color(0xFF281D17),
-            borderRadius: BorderRadius.circular(18),
+            color: AmaterasuLegacySurfaces.cFF281D17,
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             child: InkWell(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
               onTap: () => _openDeletionReview(groups),
               child: Padding(
                 padding: const EdgeInsets.all(AmaterasuSpacing.md),
@@ -71,7 +71,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                       Icons.assignment_outlined,
                       color: AmaterasuColors.accentGoldLight,
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AmaterasuSpacing.sm2),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,14 +118,14 @@ extension _BucketDeletionReview on _TripBucketListPageState {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
                       _l.bucketDeletionRequests,
                       style: const TextStyle(
-                        fontSize: 20,
+                        fontSize: AmaterasuTextSize.title,
                         fontWeight: FontWeight.bold,
                         color: AmaterasuColors.textPrimary,
                       ),
@@ -142,15 +142,15 @@ extension _BucketDeletionReview on _TripBucketListPageState {
               child: ListView.separated(
                 padding: const EdgeInsets.all(AmaterasuSpacing.md),
                 itemCount: groups.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 18),
+                separatorBuilder: (_, _) => const SizedBox(height: AmaterasuSpacing.legacy18),
                 itemBuilder: (context, index) {
                   final group = groups[index];
 
                   return Container(
                     padding: const EdgeInsets.all(AmaterasuSpacing.md),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF30231C),
-                      borderRadius: BorderRadius.circular(16),
+                      color: AmaterasuLegacySurfaces.cFF30231C,
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,10 +169,10 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                             color: AmaterasuColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AmaterasuSpacing.sm2),
                         for (final request in group.requests)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
                             child: Text(
                               '${request.requestedByUid}: '
                               '${request.reason.isEmpty ? _l.bucketNoReasonProvided : request.reason}',
@@ -192,7 +192,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                                 child: Text(_l.bucketReject),
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: AmaterasuSpacing.legacy10),
                             Expanded(
                               child: FilledButton(
                                 onPressed: () {

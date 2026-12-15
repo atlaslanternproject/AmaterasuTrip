@@ -12,6 +12,11 @@ import 'package:amaterasutrip/core/places/amaterasu_photo_budget.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 class BucketPhotoAuthor {
   const BucketPhotoAuthor({required this.name, this.uri});
@@ -106,14 +111,14 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
 
   Widget _fallback() {
     return ColoredBox(
-      color: const Color(0xFF38271E),
+      color: AmaterasuLegacySurfaces.cFF38271E,
       child: SizedBox(
         height: widget.height,
         child: const Center(
           child: Icon(
             Icons.landscape_outlined,
             size: 56,
-            color: Color(0xFF8A6250),
+            color: AmaterasuLegacyTones.cFF8A6250,
           ),
         ),
       ),
@@ -123,7 +128,7 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
       child: SizedBox(
         height: widget.height,
         width: double.infinity,
@@ -138,7 +143,7 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
                     Align(
                       alignment: Alignment.bottomRight,
                       child: Padding(
-                        padding: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(AmaterasuSpacing.sm),
                         child: TextButton.icon(
                           key: const Key('bucket-photo-load'),
                           style: TextButton.styleFrom(
@@ -192,11 +197,11 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
                             alignment: Alignment.bottomLeft,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 5,
-                                vertical: 2,
+                                horizontal: AmaterasuSpacing.legacy5,
+                                vertical: AmaterasuSpacing.legacy2,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xE81F1714),
+                                color: AmaterasuLegacyVeils.cE81F1714,
                                 borderRadius: BorderRadius.circular(
                                   AmaterasuRadius.sm,
                                 ),
@@ -219,7 +224,7 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           color: AmaterasuColors.textCream,
-                                          fontSize: 10,
+                                          fontSize: AmaterasuTextSize.legacy10,
                                           decoration: TextDecoration.underline,
                                         ),
                                       ),

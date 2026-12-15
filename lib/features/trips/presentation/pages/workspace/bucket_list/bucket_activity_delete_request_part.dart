@@ -12,7 +12,7 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
       context: dialogContext,
       builder: (context) => AlertDialog(
         backgroundColor: AmaterasuColors.surfaceSheet,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AmaterasuRadius.lg2)),
         title: Text(_l.bucketRequestDeletion),
         content: Text(_l.bucketDeleteRequestBody),
         actions: [
@@ -39,7 +39,7 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
               builder: (context, refresh) => AlertDialog(
                 backgroundColor: AmaterasuColors.surfaceSheet,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
                 ),
                 title: Text(_l.bucketConfirmTheRequest),
                 content: Column(

@@ -35,6 +35,11 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_status.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 part 'bucket_activity_editor_part.dart';
 part 'bucket_activity_delete_request_part.dart';

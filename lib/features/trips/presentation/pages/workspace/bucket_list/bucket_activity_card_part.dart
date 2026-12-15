@@ -34,29 +34,29 @@ extension _BucketActivityCard on _TripBucketListPageState {
     final allVoted = _members.isNotEmpty && count == _members.length;
 
     const background = AmaterasuColors.surfaceSheet;
-    const border = Color(0xFF503629);
+    const border = AmaterasuLegacyTones.cFF503629;
     const cream = AmaterasuColors.textCream;
-    const muted = Color(0xFFC4B2A3);
+    const muted = AmaterasuColors.textPill;
     const amber = AmaterasuColors.accentAmber;
-    const vermilion = Color(0xFFD66A42);
+    const vermilion = AmaterasuLegacyTones.cFFD66A42;
 
     Widget infoPill(IconData icon, String label, {Color? foreground}) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.legacy7),
         decoration: BoxDecoration(
-          color: const Color(0xFF30241D),
-          borderRadius: BorderRadius.circular(20),
+          color: AmaterasuColors.surfacePill,
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 15, color: foreground ?? muted),
-            const SizedBox(width: 6),
+            const SizedBox(width: AmaterasuSpacing.legacy6),
             Text(
               label,
               style: TextStyle(
                 color: foreground ?? cream,
-                fontSize: 12,
+                fontSize: AmaterasuTextSize.label,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -68,7 +68,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
     Widget photoArea({required bool compact}) {
       final placeId = item.googlePlaceId?.trim();
       return InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         onTap: placeId == null || placeId.isEmpty
             ? null
             // Shared links module (COERENZA E4): same link, same error.
@@ -97,7 +97,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   item.name,
                   style: const TextStyle(
                     color: cream,
-                    fontSize: 21,
+                    fontSize: AmaterasuTextSize.legacy21,
                     fontWeight: FontWeight.w700,
                     height: 1.15,
                   ),
@@ -165,7 +165,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
               ),
             ],
           ),
-          const SizedBox(height: 5),
+          const SizedBox(height: AmaterasuSpacing.legacy5),
           Row(
             children: [
               const Icon(Icons.location_on_outlined, size: 16, color: muted),
@@ -173,14 +173,14 @@ extension _BucketActivityCard on _TripBucketListPageState {
               Expanded(
                 child: Text(
                   '${item.city} · ${item.country}',
-                  style: const TextStyle(color: muted, fontSize: 13),
+                  style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.bodySmall),
                 ),
               ),
             ],
           ),
           // 1.124.0: "Già in Ristoranti / Luoghi" or "Trasforma in ...".
           TripBucketStatus(item: item),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           Wrap(
             spacing: 7,
             runSpacing: 7,
@@ -232,12 +232,12 @@ extension _BucketActivityCard on _TripBucketListPageState {
             ),
           ],
           if (item.notes.trim().isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             Text(
               item.notes.trim(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: muted, fontSize: 13),
+              style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.bodySmall),
             ),
           ],
           const SizedBox(height: 15),
@@ -248,7 +248,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   _l.bucketYourPriority,
                   style: const TextStyle(
                     color: cream,
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -259,7 +259,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                     : '${_l.bucketAverage} ${average.toStringAsFixed(1)}/10',
                 style: const TextStyle(
                   color: amber,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -271,22 +271,22 @@ extension _BucketActivityCard on _TripBucketListPageState {
               final selected = priority == myVote;
               return Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(right: 5),
+                  padding: const EdgeInsets.only(right: AmaterasuSpacing.legacy5),
                   child: Material(
-                    color: selected ? vermilion : const Color(0xFF352820),
-                    borderRadius: BorderRadius.circular(11),
+                    color: selected ? vermilion : AmaterasuLegacySurfaces.cFF352820,
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.legacy11),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(11),
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy11),
                       onTap: () => _vote(item, priority),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy10),
                         child: Text(
                           priority.name.toUpperCase(),
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: selected ? Colors.white : muted,
+                            color: selected ? AmaterasuColors.white : muted,
                             fontWeight: FontWeight.w700,
-                            fontSize: 13,
+                            fontSize: AmaterasuTextSize.bodySmall,
                           ),
                         ),
                       ),
@@ -296,7 +296,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
               );
             }).toList(),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           Row(
             children: [
               Icon(
@@ -304,7 +304,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                 size: 16,
                 color: allVoted ? amber : muted,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AmaterasuSpacing.legacy6),
               Expanded(
                 child: Text(
                   allVoted
@@ -312,7 +312,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                       : _l.bucketWaitingForOtherTravelers,
                   style: TextStyle(
                     color: allVoted ? amber : muted,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
               ),
@@ -332,21 +332,21 @@ extension _BucketActivityCard on _TripBucketListPageState {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy14),
       child: Container(
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
           border: Border.all(color: border, width: 1.6),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x26000000),
+              color: AmaterasuLegacyVeils.c26000000,
               blurRadius: 14,
               offset: Offset(0, 6),
             ),
           ],
         ),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
         child: LayoutBuilder(
           builder: (context, constraints) {
             final horizontal = constraints.maxWidth >= 620;
@@ -359,7 +359,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                     width: constraints.maxWidth * 0.35,
                     child: photoArea(compact: false),
                   ),
-                  const SizedBox(width: 18),
+                  const SizedBox(width: AmaterasuSpacing.legacy18),
                   Expanded(child: details()),
                 ],
               );
@@ -369,7 +369,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 photoArea(compact: true),
-                const SizedBox(height: 14),
+                const SizedBox(height: AmaterasuSpacing.legacy14),
                 details(),
               ],
             );

@@ -175,19 +175,19 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               backgroundColor: AmaterasuColors.surfaceSheet,
               elevation: 16,
               insetPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 20,
+                horizontal: AmaterasuSpacing.sm2,
+                vertical: AmaterasuSpacing.legacy20,
               ),
               shape: RoundedRectangleBorder(
                 side: const BorderSide(
                   color: AmaterasuColors.borderOrange,
                   width: 1.4,
                 ),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
               ),
-              titlePadding: const EdgeInsets.fromLTRB(20, 22, 20, 8),
-              contentPadding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-              actionsPadding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+              titlePadding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy22, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
+              contentPadding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+              actionsPadding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy10, 0, AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy10),
               scrollable: false,
               title: Row(
                 children: [
@@ -195,7 +195,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                     Icons.auto_awesome_outlined,
                     color: AmaterasuColors.accentAmber,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AmaterasuSpacing.sm2),
                   Expanded(
                     child: Text(
                       existing == null
@@ -203,7 +203,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           : _l.bucketEditActivity,
                       style: const TextStyle(
                         color: AmaterasuColors.textCream,
-                        fontSize: 21,
+                        fontSize: AmaterasuTextSize.legacy21,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -227,11 +227,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                       children: [
                         Text(
                           _l.bucketFindPlaceHint,
-                          style: const TextStyle(color: Color(0xFFC4B2A3)),
+                          style: const TextStyle(color: AmaterasuColors.textPill),
                         ),
                         const SizedBox(height: AmaterasuSpacing.md),
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 12),
+                          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm2),
                           child: Row(
                             children: [
                               Icon(
@@ -244,7 +244,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 _l.bucketFindAPlace,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
-                                  fontSize: 15,
+                                  fontSize: AmaterasuTextSize.legacy15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -308,14 +308,14 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           ),
                         if (selecting) const AmaterasuLoader(),
                         if (placeId != null) ...[
-                          const SizedBox(height: 10),
+                          const SizedBox(height: AmaterasuSpacing.legacy10),
                           BucketPlacePhoto(
                             key: ValueKey<String>(placeId!),
                             placeId: placeId,
                             height: 136,
                             languageCode: language,
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           Row(
                             children: [
                               const Icon(
@@ -366,9 +366,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               label: Text(_l.bucketOpenMap),
                             ),
                         ],
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 12),
+                          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm2),
                           child: Row(
                             children: [
                               Icon(
@@ -381,7 +381,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 _l.bucketActivityDetails,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
-                                  fontSize: 15,
+                                  fontSize: AmaterasuTextSize.legacy15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -436,7 +436,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                   }
                                 },
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         if (type == BucketItemType.other)
                           TextField(
                             controller: customCategory,
@@ -460,7 +460,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 ),
                             ],
                           ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         TextField(
                           controller: duration,
                           keyboardType: TextInputType.number,
@@ -469,7 +469,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                             Icons.schedule_outlined,
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         Text(
                           _l.bucketUsefulLinks,
                           style: const TextStyle(
@@ -531,9 +531,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           icon: const Icon(Icons.add_link),
                           label: Text(_l.bucketAddALink),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 12),
+                          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm2),
                           child: Row(
                             children: [
                               Icon(
@@ -546,7 +546,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 _l.bucketNotesAndInformation,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
-                                  fontSize: 15,
+                                  fontSize: AmaterasuTextSize.legacy15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -742,21 +742,21 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                             ),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(22),
+                                                  BorderRadius.circular(AmaterasuRadius.legacy22),
                                             ),
                                             title: Row(
                                               children: [
                                                 const Icon(
                                                   Icons.warning_amber_rounded,
-                                                  color: Color(0xFFEAB676),
+                                                  color: AmaterasuLegacyTones.cFFEAB676,
                                                 ),
-                                                const SizedBox(width: 10),
+                                                const SizedBox(width: AmaterasuSpacing.legacy10),
                                                 Expanded(
                                                   child: Text(
                                                     _l.bucketActivityAlreadyExists,
                                                     style: const TextStyle(
-                                                      color: Color(0xFFF9EDE4),
-                                                      fontSize: 19,
+                                                      color: AmaterasuLegacyTones.cFFF9EDE4,
+                                                      fontSize: AmaterasuTextSize.legacy19,
                                                       fontWeight:
                                                           FontWeight.w700,
                                                     ),
@@ -772,15 +772,15 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                                 Text(
                                                   _bucketErrorText(error),
                                                   style: const TextStyle(
-                                                    color: Color(0xFFEAB676),
+                                                    color: AmaterasuLegacyTones.cFFEAB676,
                                                     fontWeight: FontWeight.w600,
                                                   ),
                                                 ),
-                                                const SizedBox(height: 12),
+                                                const SizedBox(height: AmaterasuSpacing.sm2),
                                                 Text(
                                                   _l.bucketNoDuplicateCreated,
                                                   style: const TextStyle(
-                                                    color: Color(0xFFDECBC0),
+                                                    color: AmaterasuLegacyTones.cFFDECBC0,
                                                     height: 1.4,
                                                   ),
                                                 ),
