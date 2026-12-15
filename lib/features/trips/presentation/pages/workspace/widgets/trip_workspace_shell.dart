@@ -3,6 +3,9 @@
 
 import 'package:amaterasutrip/core/web/amaterasu_app_ready.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart';
 
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_nav_destinations.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_navigation.dart';
@@ -45,7 +48,11 @@ class TripWorkspaceShell extends StatelessWidget {
         tripId: tripId,
         currentSection: section,
       ),
-      child: child,
+      // Ctrl/Cmd+K opens Cerca (step 5g, amaterasuDesktopPointerEnabled).
+      child: AmaterasuShortcuts(
+        onSearch: () => context.go('/trips/$tripId/more/search'),
+        child: child,
+      ),
     );
   }
 
