@@ -3677,6 +3677,54 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @speseSituationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your situation'**
+  String get speseSituationTitle;
+
+  /// No description provided for @speseOweYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You are owed {amount}'**
+  String speseOweYou(String amount);
+
+  /// No description provided for @speseYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String speseYouOwe(String amount);
+
+  /// No description provided for @speseEven.
+  ///
+  /// In en, this message translates to:
+  /// **'You are even'**
+  String get speseEven;
+
+  /// No description provided for @speseShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest settle-up'**
+  String get speseShortest;
+
+  /// No description provided for @speseShortestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reimbursement closes everything} other{{count} reimbursements close everything}}'**
+  String speseShortestCount(int count);
+
+  /// No description provided for @speseShortestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reimbursements needed'**
+  String get speseShortestNone;
+
+  /// No description provided for @speseShortestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".'**
+  String get speseShortestNote;
+
   /// No description provided for @speseNewTitle.
   ///
   /// In en, this message translates to:

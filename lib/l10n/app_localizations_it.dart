@@ -1852,6 +1852,42 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get speseSituationTitle => 'La tua situazione';
+
+  @override
+  String speseOweYou(String amount) {
+    return 'Ti devono $amount';
+  }
+
+  @override
+  String speseYouOwe(String amount) {
+    return 'Devi restituire $amount';
+  }
+
+  @override
+  String get speseEven => 'Sei in pari';
+
+  @override
+  String get speseShortest => 'Conti più corti';
+
+  @override
+  String speseShortestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bastano $count rimborsi per chiudere tutto',
+      one: 'Basta 1 rimborso per chiudere tutto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseShortestNone => 'Nessun rimborso da fare';
+
+  @override
+  String get speseShortestNote => 'È una proposta: ogni rimborso si segna poi qui sotto con \"Ho pagato\" e \"Confermo\".';
+
+  @override
   String get speseNewTitle => 'Nuova spesa';
 
   @override
