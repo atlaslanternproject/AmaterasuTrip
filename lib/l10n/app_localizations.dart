@@ -7055,6 +7055,18 @@ abstract class AppLocalizations {
   /// **'Find an item in all the sections of the trip'**
   String get tripMoreSearchSubtitle;
 
+  /// No description provided for @tripSideBarSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the trip'**
+  String get tripSideBarSearch;
+
+  /// No description provided for @tripSideBarSearchKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl K'**
+  String get tripSideBarSearchKey;
+
   /// No description provided for @searchTitle.
   ///
   /// In en, this message translates to:

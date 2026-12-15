@@ -1279,6 +1279,8 @@
   "tripMoreCountryInfo": "Info paese",
   "tripMoreCountryInfoSubtitle": "Emergenze, prese, guida, fusi e schede ufficiali",
   "tripMoreSearchSubtitle": "Trova un elemento in tutte le sezioni del viaggio",
+  "tripSideBarSearch": "Cerca nel viaggio",
+  "tripSideBarSearchKey": "Ctrl K",
   "searchTitle": "Cerca",
   "searchHint": "Cerca in alloggi, trasporti, note…",
   "searchStart": "Scrivi una o più parole: cerco nei nomi, nei testi, nelle note, negli indirizzi e nei codici di prenotazione delle sezioni del viaggio. Le note e le checklist private degli altri non compaiono mai.",

@@ -3669,6 +3669,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripMoreSearchSubtitle => 'Trova un elemento in tutte le sezioni del viaggio';
 
   @override
+  String get tripSideBarSearch => 'Cerca nel viaggio';
+
+  @override
+  String get tripSideBarSearchKey => 'Ctrl K';
+
+  @override
   String get searchTitle => 'Cerca';
 
   @override

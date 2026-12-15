@@ -5,6 +5,9 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_logo.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
@@ -51,12 +54,14 @@ class AmaterasuSideBar extends StatelessWidget {
                 AmaterasuSpacing.md,
                 AmaterasuSpacing.lg,
               ),
-              child: Image.asset(
-                'assets/branding/amaterasu_logo_completo.png',
-                height: 56,
-                alignment: AlignmentDirectional.centerStart,
-                semanticLabel: AppLocalizations.of(context)!.appName,
-              ),
+              child: amaterasuTransparentLogoEnabled
+                  ? const AmaterasuLogo.mark()
+                  : Image.asset(
+                      'assets/branding/amaterasu_logo_completo.png',
+                      height: 56,
+                      alignment: AlignmentDirectional.centerStart,
+                      semanticLabel: AppLocalizations.of(context)!.appName,
+                    ),
             ),
           for (final (i, d) in destinations.indexed)
             _Item(

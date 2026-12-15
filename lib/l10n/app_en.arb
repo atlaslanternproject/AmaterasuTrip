@@ -1325,6 +1325,8 @@
   "tripMoreCountryInfo": "Country info",
   "tripMoreCountryInfoSubtitle": "Emergencies, plugs, driving, time zones and official pages",
   "tripMoreSearchSubtitle": "Find an item in all the sections of the trip",
+  "tripSideBarSearch": "Search the trip",
+  "tripSideBarSearchKey": "Ctrl K",
   "searchTitle": "Search",
   "searchHint": "Search stays, transport, notes…",
   "searchStart": "Write one or more words: I search names, texts, notes, addresses and booking codes in the trip sections. Other people's private notes and checklists never appear.",

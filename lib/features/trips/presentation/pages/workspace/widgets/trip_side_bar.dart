@@ -1,6 +1,7 @@
 // Barra laterale del viaggio sul computer (passi 6r e 6z,
 // amaterasuTripSideBarEnabled). Parte alta ferma: nome dell'app, viaggio
-// aperto (tocco = I miei viaggi), "Cerca nel viaggio" (Ctrl K), le voci
+// aperto con le date (tocco = I miei viaggi), "Cerca nel viaggio" (Ctrl K),
+// le voci
 // principali e "Impostazioni viaggio"; sotto una linea con ombra leggera e
 // i gruppi di "Altro" che scorrono; in fondo, fermo, lo username.
 
@@ -8,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_logo.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
@@ -19,6 +22,7 @@ import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_items.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_side_bar_header.dart';
 import 'trip_side_bar_tile.dart';
 
 class TripSideBar extends ConsumerWidget {
@@ -53,26 +57,22 @@ class TripSideBar extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.all(AmaterasuSpacing.md),
-              child: Text(
-                l10n.appName,
-                style: const TextStyle(
-                  color: AmaterasuColors.accentAmber,
-                  fontSize: AmaterasuTextSize.section,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              child: amaterasuTransparentLogoEnabled
+                  ? const AmaterasuLogo.mark()
+                  : Text(
+                      l10n.appName,
+                      style: const TextStyle(
+                        color: AmaterasuColors.accentAmber,
+                        fontSize: AmaterasuTextSize.section,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
             ),
-            TripSideBarTile(
-              key: const Key('trip-side-bar-trip'),
-              icon: Icons.luggage_rounded,
-              label: trip?.name ?? '',
+            TripSideBarTripPicker(
+              trip: trip,
               onTap: () => context.go('/trips'),
             ),
-            TripSideBarTile(
-              key: const Key('trip-side-bar-search'),
-              icon: Icons.search_rounded,
-              label: l10n.tripMoreSearchSubtitle,
-              trailing: 'Ctrl K',
+            TripSideBarSearch(
               onTap: () => context.go('/trips/$tripId/more/search'),
             ),
             for (final (i, d) in destinations.indexed)
