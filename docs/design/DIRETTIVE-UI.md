@@ -16,8 +16,13 @@ scuro.
 - Un errore apre la sezione che lo contiene e la porta in vista.
 
 ## Popup
-- Telefono: pannello dal basso con barra di trascinamento. Schermo
-  largo: finestra centrale.
+- Oggi: telefono = pannello dal basso con barra di trascinamento;
+  schermo largo = finestra centrale (showAmaterasuSheet).
+- 2.0.0 (interruttore amaterasuCentredPopupsEnabled, giro del 15/12/2026):
+  popup comuni sempre al centro, anche sul telefono.
+- Editor delle sezioni (interruttore amaterasuSidePanelEditorsEnabled):
+  telefono a tutto schermo, tablet finestra centrale, computer pannello
+  che entra da destra (showAmaterasuEditorPanel).
 - Struttura: icona facoltativa, titolo, testo breve, un pulsante
   principale e uno secondario.
 - Azioni distruttive in rosso e con DOPPIA conferma.
