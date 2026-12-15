@@ -1,0 +1,66 @@
+// Voci della navigazione scritte UNA volta (passo 5a): le usano la barra in
+// basso, la barra laterale stretta (tablet) e quella larga (computer), sia
+// nella shell globale (Home, Viaggi, Impostazioni) sia in quella del viaggio.
+
+import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+
+class AmaterasuNavDestination {
+  const AmaterasuNavDestination({
+    required this.icon,
+    required this.selectedIcon,
+    required this.label,
+  });
+
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+}
+
+/// Home, Viaggi, Impostazioni.
+List<AmaterasuNavDestination> amaterasuGlobalDestinations(
+  AppLocalizations l10n,
+) => [
+  AmaterasuNavDestination(
+    icon: Icons.home_outlined,
+    selectedIcon: Icons.home,
+    label: l10n.bottomBarHome,
+  ),
+  AmaterasuNavDestination(
+    icon: Icons.alt_route_outlined,
+    selectedIcon: Icons.alt_route,
+    label: l10n.bottomBarTrips,
+  ),
+  AmaterasuNavDestination(
+    icon: Icons.settings_outlined,
+    selectedIcon: Icons.settings,
+    label: l10n.bottomBarSettings,
+  ),
+];
+
+/// Viaggio, Itinerario, Bucket list, Altro.
+List<AmaterasuNavDestination> amaterasuTripDestinations(
+  AppLocalizations l10n,
+) => [
+  AmaterasuNavDestination(
+    icon: Icons.luggage_outlined,
+    selectedIcon: Icons.luggage_rounded,
+    label: l10n.tripNavTrips,
+  ),
+  AmaterasuNavDestination(
+    icon: Icons.map_outlined,
+    selectedIcon: Icons.map_rounded,
+    label: l10n.tripNavItinerary,
+  ),
+  AmaterasuNavDestination(
+    icon: Icons.favorite_border_rounded,
+    selectedIcon: Icons.favorite_rounded,
+    label: l10n.tripNavBucketList,
+  ),
+  AmaterasuNavDestination(
+    icon: Icons.more_horiz_rounded,
+    selectedIcon: Icons.more_horiz_rounded,
+    label: l10n.tripNavMore,
+  ),
+];

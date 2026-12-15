@@ -1,4 +1,7 @@
-// Barra di navigazione in basso dell'app (Home, Viaggi, Impostazioni).
+// Barra di navigazione in basso dell'app: la stessa per la shell globale
+// (Home, Viaggi, Impostazioni) e per quella del viaggio (Viaggio,
+// Itinerario, Bucket list, Altro). Le voci arrivano da
+// amaterasu_nav_destinations.dart (passo 5a del 15/12/2026).
 
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
@@ -6,23 +9,31 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'amaterasu_nav_destinations.dart';
 
 class AmaterasuBottomBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
+
+  /// The voices; the global ones (Home, Viaggi, Impostazioni) when null.
+  final List<AmaterasuNavDestination>? destinations;
   const AmaterasuBottomBar({
     super.key,
     required this.selectedIndex,
     required this.onDestinationSelected,
+    this.destinations,
   });
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final voices = destinations ?? amaterasuGlobalDestinations(l10n);
 
     return Container(
       decoration: const BoxDecoration(
         color: AmaterasuColors.surfaceBlack,
-        border: Border(top: BorderSide(color: AmaterasuLegacySurfaces.cFF3A211B, width: 1)),
+        border: Border(
+          top: BorderSide(color: AmaterasuLegacySurfaces.cFF3A211B, width: 1),
+        ),
       ),
       child: NavigationBarTheme(
         data: NavigationBarThemeData(
@@ -50,30 +61,15 @@ class AmaterasuBottomBar extends StatelessWidget {
           selectedIndex: selectedIndex,
           onDestinationSelected: onDestinationSelected,
           destinations: [
-            NavigationDestination(
-              icon: const _AmaterasuNavIcon(icon: Icons.home_outlined),
-              selectedIcon: const _AmaterasuNavIcon(
-                icon: Icons.home,
-                selected: true,
+            for (final d in voices)
+              NavigationDestination(
+                icon: _AmaterasuNavIcon(icon: d.icon),
+                selectedIcon: _AmaterasuNavIcon(
+                  icon: d.selectedIcon,
+                  selected: true,
+                ),
+                label: d.label,
               ),
-              label: l10n.bottomBarHome,
-            ),
-            NavigationDestination(
-              icon: const _AmaterasuNavIcon(icon: Icons.alt_route_outlined),
-              selectedIcon: const _AmaterasuNavIcon(
-                icon: Icons.alt_route,
-                selected: true,
-              ),
-              label: l10n.bottomBarTrips,
-            ),
-            NavigationDestination(
-              icon: const _AmaterasuNavIcon(icon: Icons.settings_outlined),
-              selectedIcon: const _AmaterasuNavIcon(
-                icon: Icons.settings,
-                selected: true,
-              ),
-              label: l10n.bottomBarSettings,
-            ),
           ],
         ),
       ),
@@ -97,7 +93,9 @@ class _AmaterasuNavIcon extends StatelessWidget {
       icon,
       size: 28,
       color: AmaterasuColors.accentOrangeLight,
-      shadows: const [Shadow(color: AmaterasuLegacyTones.cFFFF6B32, blurRadius: 4)],
+      shadows: const [
+        Shadow(color: AmaterasuLegacyTones.cFFFF6B32, blurRadius: 4),
+      ],
     );
   }
 }

@@ -17,3 +17,29 @@ const bool amaterasuToastMessagesEnabled = amaterasuPreview;
 /// Focus da tastiera visibile (contorno arancio) e ordine di tabulazione
 /// (passo 4).
 const bool amaterasuKeyboardFocusEnabled = amaterasuPreview;
+
+/// Telefono e computer (passo 5a): barra laterale stretta sul tablet e
+/// larga sul computer al posto della barra in basso.
+const bool amaterasuAdaptiveNavigationEnabled = amaterasuPreview;
+
+/// Cornice comune delle pagine (passo 5b): intestazione fissa e contenuto
+/// centrato con la larghezza massima del formato.
+const bool amaterasuPageFrameEnabled = amaterasuPreview;
+
+/// Card in griglia da 1, 2 o 3 colonne secondo lo schermo (passo 5c).
+const bool amaterasuCardGridEnabled = amaterasuPreview;
+
+/// Editor delle sezioni: a tutto schermo sul telefono, pannello a destra
+/// sul computer (passo 5e).
+const bool amaterasuSidePanelEditorsEnabled = amaterasuPreview;
+
+/// Popup comuni sempre al centro, anche sul telefono (passo 5f).
+const bool amaterasuCentredPopupsEnabled = amaterasuPreview;
+
+/// Mouse e tastiera sul computer (passo 5g): evidenza al passaggio del
+/// mouse e scorciatoie (Ctrl/Cmd+K cerca, N aggiunge).
+const bool amaterasuDesktopPointerEnabled = amaterasuPreview;
+
+/// Pulsante "Aggiungi" (passo 5h): "+" rotondo sul telefono, pulsante con
+/// la parola nell'intestazione sul computer.
+const bool amaterasuAdaptiveAddButtonEnabled = amaterasuPreview;

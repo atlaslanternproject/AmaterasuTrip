@@ -4,6 +4,9 @@
 import 'package:amaterasutrip/core/web/amaterasu_app_ready.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/widgets/navigation/amaterasu_nav_destinations.dart';
+import 'package:amaterasutrip/core/widgets/navigation/amaterasu_navigation.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_workspace_bottom_bar.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
@@ -30,13 +33,19 @@ class TripWorkspaceShell extends StatelessWidget {
   Widget build(BuildContext context) {
     // A trip opened from a link is also a first real page (Extra G).
     WidgetsBinding.instance.addPostFrameCallback((_) => amaterasuAppReady());
-    return Scaffold(
+    final section = _currentSection;
+    // Phone: the bottom bar of today; tablet and computer: the side bar
+    // (only with amaterasuAdaptiveNavigationEnabled).
+    return AmaterasuNavigation(
       backgroundColor: _backgroundColor,
-      body: child,
-      bottomNavigationBar: TripWorkspaceBottomBar(
+      destinations: amaterasuTripDestinations(AppLocalizations.of(context)!),
+      selectedIndex: section.index,
+      onSelected: (i) => tripWorkspaceNavigate(context, tripId, section, i),
+      bottomBar: TripWorkspaceBottomBar(
         tripId: tripId,
-        currentSection: _currentSection,
+        currentSection: section,
       ),
+      child: child,
     );
   }
 
