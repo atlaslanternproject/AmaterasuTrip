@@ -4364,7 +4364,7 @@ abstract class AppLocalizations {
   /// No description provided for @cropTitle.
   ///
   /// In en, this message translates to:
-  /// **'Crop the photo'**
+  /// **'Adjust the photo'**
   String get cropTitle;
 
   /// No description provided for @cropCover.
@@ -4400,7 +4400,7 @@ abstract class AppLocalizations {
   /// No description provided for @cropHint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to move, pinch or use the wheel to zoom'**
+  /// **'Drag to move · pinch or use the wheel to zoom'**
   String get cropHint;
 
   /// No description provided for @cropError.

@@ -2283,7 +2283,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsInfoPanelEmpty => 'Tap a card: its details appear here.';
 
   @override
-  String get cropTitle => 'Crop the photo';
+  String get cropTitle => 'Adjust the photo';
 
   @override
   String get cropCover => 'Cover 16:9';
@@ -2301,7 +2301,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cropUse => 'Use';
 
   @override
-  String get cropHint => 'Drag to move, pinch or use the wheel to zoom';
+  String get cropHint => 'Drag to move · pinch or use the wheel to zoom';
 
   @override
   String get cropError => 'The photo could not be cropped.';

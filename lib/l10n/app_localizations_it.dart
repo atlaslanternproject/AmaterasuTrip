@@ -2283,7 +2283,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsInfoPanelEmpty => 'Tocca una card: i dettagli compaiono qui.';
 
   @override
-  String get cropTitle => 'Ritaglia la foto';
+  String get cropTitle => 'Sistema la foto';
 
   @override
   String get cropCover => 'Copertina 16:9';
@@ -2301,7 +2301,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cropUse => 'Usa';
 
   @override
-  String get cropHint => 'Trascina per spostare, pizzica o usa la rotellina per lo zoom';
+  String get cropHint => 'Trascina per spostare · pizzica o usa la rotellina per lo zoom';
 
   @override
   String get cropError => 'Non è stato possibile ritagliare la foto.';
