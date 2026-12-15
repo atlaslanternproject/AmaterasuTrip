@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.6",
+      "date": "2026-12-15",
+      "it": ["Nuovo logo di Amaterasu Trip: icona del sito, icona dell'app installata e logo nelle pagine di accesso."],
+      "en": ["New Amaterasu Trip logo: site icon, installed app icon and logo on the sign-in pages."]
+    },
+    {
       "version": "1.125.5",
       "date": "2026-12-14",
       "it": ["Accessibilità: i pulsanti a icona di Mappa, Cerca, Checklist, Altro e del campo password hanno ora un suggerimento letto anche dai lettori di schermo."],

@@ -1,6 +1,11 @@
-// Intestazione con logo e titolo delle schermate di accesso e registrazione.
+// Intestazione delle schermate di accesso, registrazione e verifica email:
+// il logo finale (logo A del 15/12/2026, sole con torii e scritta).
+// L'immagine panoramica di prima (banner_login.png) resta nel progetto.
 
 import 'package:flutter/material.dart';
+
+/// Height of the logo on the sign-in pages.
+const double amaterasuHeroLogoHeight = 220;
 
 class AmaterasuHero extends StatelessWidget {
   const AmaterasuHero({super.key});
@@ -8,11 +13,16 @@ class AmaterasuHero extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const SizedBox(height: 2),
-        Image.asset(
-          'assets/branding/banner_login.png',
-          width: MediaQuery.of(context).size.width * 1.5,
-          fit: BoxFit.contain,
+        const SizedBox(height: 12),
+        Semantics(
+          image: true,
+          label: 'Amaterasu Trip',
+          child: Image.asset(
+            'assets/branding/amaterasu_logo_completo.png',
+            key: const Key('amaterasu-hero-logo'),
+            height: amaterasuHeroLogoHeight,
+            fit: BoxFit.contain,
+          ),
         ),
         const SizedBox(height: 20),
       ],
