@@ -16,7 +16,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../features/trips/stays/support/fake_places.dart';
-import '../../features/trips/stays/support/fake_trip_stays.dart' show FakePlaceInfo;
+import '../../features/trips/stays/support/fake_trip_stays.dart'
+    show FakePlaceInfo;
 
 Widget app(Widget child) => ProviderScope(
   overrides: [amaterasuPlaceInfoProvider.overrideWithValue(FakePlaceInfo())],
@@ -45,10 +46,14 @@ void main() {
 
   testWidgets('search picks a place with default keys', (tester) async {
     TripDestination? picked;
-    await tester.pumpWidget(app(AmaterasuPlaceSearchField(
-      places: FakePlaces(),
-      onPicked: (place) async => picked = place,
-    )));
+    await tester.pumpWidget(
+      app(
+        AmaterasuPlaceSearchField(
+          places: FakePlaces(),
+          onPicked: (place) async => picked = place,
+        ),
+      ),
+    );
     await tester.enterText(find.byKey(const Key('place-search')), 'granvia');
     await tester.tap(find.byKey(const Key('place-search-go')));
     await tester.pumpAndSettle();
@@ -59,13 +64,20 @@ void main() {
   });
 
   testWidgets('contact dialog with default keys', (tester) async {
-    await tester.pumpWidget(app(Builder(
-      builder: (context) => TextButton(
-        onPressed: () => showAmaterasuContactDialog(context,
-            title: 'Contatta Trattoria', phone: '+39 06 1'),
-        child: const Text('open'),
+    await tester.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showAmaterasuContactDialog(
+              context,
+              title: 'Contatta Trattoria',
+              phone: '+39 06 1',
+            ),
+            child: const Text('open'),
+          ),
+        ),
       ),
-    )));
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('place-contact-dialog')), findsOneWidget);
@@ -74,11 +86,15 @@ void main() {
   });
 
   testWidgets('photo placeholder with the chosen icon', (tester) async {
-    await tester.pumpWidget(app(const AmaterasuPlacePhotoCarousel(
-      placeId: null,
-      height: 120,
-      placeholderIcon: Icons.restaurant,
-    )));
+    await tester.pumpWidget(
+      app(
+        const AmaterasuPlacePhotoCarousel(
+          placeId: null,
+          height: 120,
+          placeholderIcon: Icons.restaurant,
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('place-photo-placeholder')), findsOneWidget);
     expect(find.byIcon(Icons.restaurant), findsOneWidget);
