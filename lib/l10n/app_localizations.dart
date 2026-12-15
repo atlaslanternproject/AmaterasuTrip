@@ -7481,6 +7481,30 @@ abstract class AppLocalizations {
   /// **'Page on Wikidata'**
   String get countryInfoWikidata;
 
+  /// No description provided for @countryInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · useful things to know'**
+  String countryInfoSubtitle(String name);
+
+  /// No description provided for @countryInfoBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before leaving'**
+  String get countryInfoBefore;
+
+  /// No description provided for @countryInfoOnSite.
+  ///
+  /// In en, this message translates to:
+  /// **'On site'**
+  String get countryInfoOnSite;
+
+  /// No description provided for @countryInfoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If you need help'**
+  String get countryInfoHelp;
+
   /// No description provided for @tripMoreCountryInfo.
   ///
   /// In en, this message translates to:

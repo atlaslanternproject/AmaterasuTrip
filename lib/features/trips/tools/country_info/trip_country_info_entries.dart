@@ -11,7 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_country_info_data.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'trip_country_info_groups.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Viaggiare Sicuri country page: the site opens "Codice-3" (ISO alpha-3).
@@ -125,7 +125,9 @@ class TripCountryInfoEntries extends StatelessWidget {
     ];
     return Column(
       children: [
-        if (entries.isNotEmpty)
+        if (amaterasuToolsV2Enabled)
+          ...tripCountryInfoGroups(l10n, entries, source)
+        else if (entries.isNotEmpty)
           TripSectionBlock(
             title: l10n.countryInfoPractical,
             icon: (amaterasuRoundedIconsEnabled
@@ -133,7 +135,7 @@ class TripCountryInfoEntries extends StatelessWidget {
                 : Icons.info_outline),
             children: [
               for (final (id, icon, title, value) in entries)
-                _Entry(
+                TripCountryInfoEntry(
                   key: Key('country-info-$id'),
                   icon: icon,
                   title: title,
@@ -181,58 +183,4 @@ class TripCountryInfoEntries extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.value,
-    required this.source,
-  });
-
-  final IconData icon;
-  final String title, value, source;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: AmaterasuColors.accentGold, size: 20),
-        const SizedBox(width: AmaterasuSpacing.legacy10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: AmaterasuColors.textSecondary,
-                  fontSize: AmaterasuTextSize.bodySmall,
-                ),
-              ),
-              Text(
-                value,
-                style: const TextStyle(
-                  color: AmaterasuColors.textPrimary,
-                  fontSize: AmaterasuTextSize.legacy15,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Text(
-                source,
-                style: const TextStyle(
-                  color: AmaterasuColors.textMuted,
-                  fontSize: AmaterasuTextSize.label,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
 }

@@ -5,6 +5,7 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -45,6 +46,14 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.countryInfoTitle,
+              subtitle: amaterasuToolsV2Enabled && country != null
+                  ? Text(
+                      l10n.countryInfoSubtitle(country.name(lang)),
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
             ),
             Expanded(
               child: Align(

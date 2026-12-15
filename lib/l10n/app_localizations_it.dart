@@ -3937,6 +3937,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get countryInfoWikidata => 'Scheda su Wikidata';
 
   @override
+  String countryInfoSubtitle(String name) {
+    return '$name · cose utili da sapere';
+  }
+
+  @override
+  String get countryInfoBefore => 'Prima di partire';
+
+  @override
+  String get countryInfoOnSite => 'Sul posto';
+
+  @override
+  String get countryInfoHelp => 'Se serve aiuto';
+
+  @override
   String get tripMoreCountryInfo => 'Info paese';
 
   @override
