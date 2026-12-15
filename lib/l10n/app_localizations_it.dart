@@ -1852,6 +1852,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get restaurantPriceCheap => 'Economico';
+
+  @override
+  String get restaurantPriceMedium => 'Medio';
+
+  @override
+  String get restaurantPriceMediumHigh => 'Medio-alto';
+
+  @override
+  String get restaurantPriceHigh => 'Alto';
+
+  @override
   String get tripNavToday => 'Oggi';
 
   @override

@@ -3677,6 +3677,30 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @restaurantPriceCheap.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheap'**
+  String get restaurantPriceCheap;
+
+  /// No description provided for @restaurantPriceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get restaurantPriceMedium;
+
+  /// No description provided for @restaurantPriceMediumHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium-high'**
+  String get restaurantPriceMediumHigh;
+
+  /// No description provided for @restaurantPriceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get restaurantPriceHigh;
+
   /// No description provided for @tripNavToday.
   ///
   /// In en, this message translates to:

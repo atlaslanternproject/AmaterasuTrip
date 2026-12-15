@@ -33,6 +33,18 @@ abstract final class TripRestaurantLabels {
 
   /// "€€" for level 2.
   static String price(int level) => '€' * level;
+
+  /// The price band shown: in words with amaterasuPriceWordsEnabled
+  /// (step 6m: Economico / Medio / Medio-alto / Alto), "€€" otherwise.
+  static String priceLabel(int level, AppLocalizations l10n) =>
+      !amaterasuPriceWordsEnabled
+      ? price(level)
+      : switch (level) {
+          <= 1 => l10n.restaurantPriceCheap,
+          2 => l10n.restaurantPriceMedium,
+          3 => l10n.restaurantPriceMediumHigh,
+          _ => l10n.restaurantPriceHigh,
+        };
 }
 
 TripSectionEntry tripRestaurantEntry(
@@ -78,7 +90,7 @@ TripSectionEntry tripRestaurantEntry(
         ),
       if (item.priceLevel case final level?)
         TripSectionChip(
-          label: TripRestaurantLabels.price(level),
+          label: TripRestaurantLabels.priceLabel(level, l10n),
           color: AmaterasuColors.accentGold,
         ),
       if (item.triedRating case final stars?)
