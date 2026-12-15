@@ -55,6 +55,9 @@ class TripCard extends StatelessWidget {
 
   bool get _hasCover => coverUrl != null && coverUrl!.trim().isNotEmpty;
 
+  static double _textGrowth(BuildContext context) =>
+      (MediaQuery.textScalerOf(context).scale(100) / 100 - 1).clamp(0.0, 1.0);
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -63,7 +66,8 @@ class TripCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
         child: Ink(
-          height: 250,
+          // 250 as always; taller only with enlarged text (130%, 200%).
+          height: 250 + 60 * _textGrowth(context),
           decoration: BoxDecoration(
             color: _surfaceColor,
             borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
@@ -161,19 +165,28 @@ class TripCard extends StatelessWidget {
 
   Widget _buildContent() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.md, AmaterasuSpacing.md, AmaterasuSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy18,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _StatusChip(
-                label: statusLabel,
-                color: _statusColor,
-                muted: _isCompleted,
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _StatusChip(
+                    label: statusLabel,
+                    color: _statusColor,
+                    muted: _isCompleted,
+                  ),
+                ),
               ),
-              const Spacer(),
               Container(
                 width: 38,
                 height: 38,
@@ -310,9 +323,14 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: AmaterasuSpacing.legacy7),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 11,
+        vertical: AmaterasuSpacing.legacy7,
+      ),
       decoration: BoxDecoration(
-        color: AmaterasuLegacySurfaces.cFF0C0807.withValues(alpha: muted ? 0.68 : 0.78),
+        color: AmaterasuLegacySurfaces.cFF0C0807.withValues(
+          alpha: muted ? 0.68 : 0.78,
+        ),
         borderRadius: BorderRadius.circular(AmaterasuRadius.legacy99),
         border: Border.all(color: color.withValues(alpha: muted ? 0.55 : 0.90)),
         boxShadow: [
@@ -334,14 +352,18 @@ class _StatusChip extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AmaterasuSpacing.legacy7),
-          Text(
-            label.toUpperCase(),
-            style: TextStyle(
-              color: color,
-              fontSize: AmaterasuTextSize.legacy10,
-              height: 1,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.65,
+          Flexible(
+            child: Text(
+              label.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: AmaterasuTextSize.legacy10,
+                height: 1,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.65,
+              ),
             ),
           ),
         ],
@@ -361,7 +383,11 @@ class _TripCoverFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AmaterasuLegacySurfaces.cFF3A1A12, AmaterasuLegacySurfaces.cFF1D100C, AmaterasuLegacySurfaces.cFF090605],
+          colors: [
+            AmaterasuLegacySurfaces.cFF3A1A12,
+            AmaterasuLegacySurfaces.cFF1D100C,
+            AmaterasuLegacySurfaces.cFF090605,
+          ],
         ),
       ),
       child: Stack(

@@ -142,9 +142,11 @@ class _LoginCardState extends ConsumerState<LoginCard> {
                   });
                 },
               ),
-              Text(
-                l10n.authStaySignedIn,
-                style: const TextStyle(color: Colors.white70),
+              Flexible(
+                child: Text(
+                  l10n.authStaySignedIn,
+                  style: const TextStyle(color: Colors.white70),
+                ),
               ),
             ],
           ),
