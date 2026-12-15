@@ -12365,6 +12365,72 @@ abstract class AppLocalizations {
   /// **'Add booking'**
   String get reservationAdd;
 
+  /// No description provided for @pasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a confirmation'**
+  String get pasteTitle;
+
+  /// No description provided for @pasteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a confirmation (text)'**
+  String get pasteButton;
+
+  /// No description provided for @pasteIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the text of the confirmation email. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.'**
+  String get pasteIntro;
+
+  /// No description provided for @pasteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation text'**
+  String get pasteField;
+
+  /// No description provided for @pasteFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found:'**
+  String get pasteFound;
+
+  /// No description provided for @pasteFlights.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 flight} other{{count} flights}}'**
+  String pasteFlights(int count);
+
+  /// No description provided for @pasteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'code {code}'**
+  String pasteCode(String code);
+
+  /// No description provided for @pasteGoesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes in {section}.'**
+  String pasteGoesTo(String section);
+
+  /// No description provided for @pasteNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t find dates, times or codes: you can fill it in by hand.'**
+  String get pasteNothing;
+
+  /// No description provided for @pasteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get pasteSave;
+
+  /// No description provided for @pasteHintShort.
+  ///
+  /// In en, this message translates to:
+  /// **'From the email: dates, times and codes, no AI'**
+  String get pasteHintShort;
+
   /// No description provided for @reservationEmpty.
   ///
   /// In en, this message translates to:

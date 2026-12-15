@@ -70,6 +70,18 @@ extension _TripCreatedV2 on _TripCreatedPageState {
                     onTap: () =>
                         context.go('/trips/${widget.tripId}/more/hotels'),
                   ),
+                  if (amaterasuSectionsV2Enabled)
+                    _firstStep(
+                      key: 'trip-created-paste',
+                      icon: Icons.content_paste_rounded,
+                      title: l10n.pasteTitle,
+                      subtitle: l10n.pasteHintShort,
+                      onTap: () => tripPasteConfirmationFlow(
+                        context,
+                        ref,
+                        widget.tripId,
+                      ),
+                    ),
                   const SizedBox(height: AmaterasuSpacing.lg),
                   AmaterasuButton.primary(
                     key: const Key('trip-created-go'),

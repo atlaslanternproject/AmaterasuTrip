@@ -6766,6 +6766,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reservationAdd => 'Add booking';
 
   @override
+  String get pasteTitle => 'Paste a confirmation';
+
+  @override
+  String get pasteButton => 'Paste a confirmation (text)';
+
+  @override
+  String get pasteIntro => 'Paste the text of the confirmation email. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
+
+  @override
+  String get pasteField => 'Confirmation text';
+
+  @override
+  String get pasteFound => 'Found:';
+
+  @override
+  String pasteFlights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flights',
+      one: '1 flight',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pasteCode(String code) {
+    return 'code $code';
+  }
+
+  @override
+  String pasteGoesTo(String section) {
+    return 'It goes in $section.';
+  }
+
+  @override
+  String get pasteNothing => 'I can\'t find dates, times or codes: you can fill it in by hand.';
+
+  @override
+  String get pasteSave => 'Check and save';
+
+  @override
+  String get pasteHintShort => 'From the email: dates, times and codes, no AI';
+
+  @override
   String get reservationEmpty => 'No bookings yet: add tickets, entries, tours and excursions.';
 
   @override

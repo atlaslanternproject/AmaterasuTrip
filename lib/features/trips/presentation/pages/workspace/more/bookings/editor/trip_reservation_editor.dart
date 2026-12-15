@@ -94,7 +94,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'reservation',
       title: d.isNew
           ? l10n.reservationEditorNewTitle

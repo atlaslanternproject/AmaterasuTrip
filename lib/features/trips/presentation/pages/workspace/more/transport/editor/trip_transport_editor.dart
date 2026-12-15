@@ -105,7 +105,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'transport',
       title: _draft.isNew
           ? l10n.transportEditorNewTitle

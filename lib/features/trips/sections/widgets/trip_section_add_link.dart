@@ -32,7 +32,7 @@ Future<String?> tripSectionAskLink(BuildContext context) {
           AmaterasuSpacing.md,
           AmaterasuSpacing.md,
           AmaterasuSpacing.md,
-          AmaterasuSpacing.md + MediaQuery.viewInsetsOf(sheet).bottom,
+          AmaterasuSpacing.md,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

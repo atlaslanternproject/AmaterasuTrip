@@ -6766,6 +6766,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reservationAdd => 'Aggiungi prenotazione';
 
   @override
+  String get pasteTitle => 'Incolla una conferma';
+
+  @override
+  String get pasteButton => 'Incolla una conferma (testo)';
+
+  @override
+  String get pasteIntro => 'Incolla il testo della mail di conferma. Leggiamo date, orari e codici: tu controlli e salvi. Niente AI, niente invii esterni.';
+
+  @override
+  String get pasteField => 'Testo della conferma';
+
+  @override
+  String get pasteFound => 'Trovato:';
+
+  @override
+  String pasteFlights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voli',
+      one: '1 volo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pasteCode(String code) {
+    return 'codice $code';
+  }
+
+  @override
+  String pasteGoesTo(String section) {
+    return 'Va in $section.';
+  }
+
+  @override
+  String get pasteNothing => 'Non trovo date, orari o codici: puoi compilare a mano.';
+
+  @override
+  String get pasteSave => 'Controlla e salva';
+
+  @override
+  String get pasteHintShort => 'Dalla mail: date, orari e codici, senza AI';
+
+  @override
   String get reservationEmpty => 'Nessuna prenotazione ancora: aggiungi biglietti, ingressi, tour ed escursioni.';
 
   @override

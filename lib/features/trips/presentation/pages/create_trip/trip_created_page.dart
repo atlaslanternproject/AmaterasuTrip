@@ -24,6 +24,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:go_router/go_router.dart';
+import 'package:amaterasutrip/features/trips/tools/paste/trip_paste_confirmation_flow.dart';
 
 part 'trip_created_v2.dart';
 

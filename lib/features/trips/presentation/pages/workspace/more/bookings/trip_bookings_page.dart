@@ -5,6 +5,8 @@
 
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/tools/paste/trip_paste_confirmation_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
@@ -150,7 +152,11 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
                 keyPrefix: 'reservation',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  if (amaterasuSectionsV2Enabled)
+                    TripPasteConfirmationButton(tripId: tripId),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (r) => tripReservationEntry(
                   context,
                   r,
