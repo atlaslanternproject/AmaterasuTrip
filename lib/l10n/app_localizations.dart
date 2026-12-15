@@ -3677,6 +3677,30 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @dataOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get dataOnDevice;
+
+  /// No description provided for @dataClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get dataClearCache;
+
+  /// No description provided for @dataClearCacheSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and maps saved on this device. Your data stays on the server.'**
+  String get dataClearCacheSubtitle;
+
+  /// No description provided for @dataCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared.'**
+  String get dataCacheCleared;
+
   /// No description provided for @sectionsInfoPanelEmpty.
   ///
   /// In en, this message translates to:

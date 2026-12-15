@@ -1852,6 +1852,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dataOnDevice => 'On this device';
+
+  @override
+  String get dataClearCache => 'Clear cache';
+
+  @override
+  String get dataClearCacheSubtitle => 'Photos and maps saved on this device. Your data stays on the server.';
+
+  @override
+  String get dataCacheCleared => 'Cache cleared.';
+
+  @override
   String get sectionsInfoPanelEmpty => 'Tap a card: its details appear here.';
 
   @override

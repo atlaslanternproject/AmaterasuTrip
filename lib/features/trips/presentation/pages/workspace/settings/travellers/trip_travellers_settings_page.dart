@@ -297,7 +297,9 @@ class _TripTravellersSettingsPageState
           isCurrentUser: isCurrentUser,
           canManage: canManage,
           busy: _busyMemberUid == member.uid,
-          onEdit: isCurrentUser
+          // Step 6y: no profile inside the trip (the page is only hidden,
+          // its data stays).
+          onEdit: isCurrentUser && !amaterasuSettingsTidyEnabled
               ? () {
                   Navigator.of(context).pop();
                   _editMyProfile(member);

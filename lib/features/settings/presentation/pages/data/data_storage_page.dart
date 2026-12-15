@@ -1,6 +1,9 @@
-// Spazio occupato e dati disponibili offline (gestione e pulizia).
+// Spazio occupato e dati disponibili offline (gestione e pulizia). Con
+// amaterasuSettingsTidyEnabled (passo 6y) un gruppo "Sul dispositivo" con
+// "Elimina cache": foto e mappe in memoria; i dati restano sul server.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -21,6 +24,7 @@ class DataStoragePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuSettingsTidyEnabled) return _onDevice(context, l10n);
 
     return Column(
       children: [
@@ -62,10 +66,42 @@ class DataStoragePage extends StatelessWidget {
       ],
     );
   }
+
+  Widget _onDevice(BuildContext context, AppLocalizations l10n) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+        child: Text(
+          l10n.dataOnDevice,
+          style: const TextStyle(
+            color: AmaterasuColors.accentGold,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      _StorageItem(
+        key: const Key('data-clear-cache'),
+        icon: Icons.cleaning_services_rounded,
+        title: l10n.dataClearCache,
+        subtitle: l10n.dataClearCacheSubtitle,
+        enabled: true,
+        onTap: () {
+          // Images and map tiles kept in memory; nothing on the server.
+          PaintingBinding.instance.imageCache
+            ..clear()
+            ..clearLiveImages();
+          showAmaterasuMessage(context, l10n.dataCacheCleared);
+        },
+      ),
+    ],
+  );
 }
 
 class _StorageItem extends StatelessWidget {
   const _StorageItem({
+    super.key,
+    this.onTap,
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -76,6 +112,7 @@ class _StorageItem extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool enabled;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -83,54 +120,58 @@ class _StorageItem extends StatelessWidget {
         ? DataStoragePage._accentColor
         : DataStoragePage._disabledColor;
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: DataStoragePage._sectionColor,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
-        border: Border.all(color: DataStoragePage._borderColor),
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AmaterasuSpacing.legacy14,
-        vertical: 13,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: color.withValues(alpha: 0.65)),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: DataStoragePage._sectionColor,
+          borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
+          border: Border.all(color: DataStoragePage._borderColor),
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AmaterasuSpacing.legacy14,
+          vertical: 13,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: color.withValues(alpha: 0.65)),
+              ),
+              child: Icon(icon, color: color, size: 20),
             ),
-            child: Icon(icon, color: color, size: 20),
-          ),
-          const SizedBox(width: AmaterasuSpacing.legacy14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: AmaterasuTextSize.legacy15,
-                    fontWeight: FontWeight.w500,
+            const SizedBox(width: AmaterasuSpacing.legacy14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: AmaterasuTextSize.legacy15,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.xs),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: AmaterasuTextSize.label,
-                    height: 1.25,
+                  const SizedBox(height: AmaterasuSpacing.xs),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: AmaterasuTextSize.label,
+                      height: 1.25,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
