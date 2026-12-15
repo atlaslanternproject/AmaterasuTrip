@@ -346,6 +346,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get languageSystem => 'Come il sistema';
+
+  @override
+  String get languageNote => 'Cambia solo la lingua dei testi. Formato delle date e valuta di visualizzazione si scelgono in Aspetto.';
+
+  @override
   String get accessReading => 'Lettura';
 
   @override

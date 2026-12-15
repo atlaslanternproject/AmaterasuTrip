@@ -117,6 +117,8 @@
   "settingsDataOffline": "Data and offline",
   "settingsDataOfflineSub": "Trip data and sync",
   "settingsInfoVersion": "Version {version} · what is new",
+  "languageSystem": "Same as the system",
+  "languageNote": "Only the language of the texts changes. Date format and display currency are chosen in Appearance.",
   "@settingsInfoVersion": {"placeholders":{"version":{"type":"String"}}},
   "accessReading": "Reading",
   "accessDyslexia": "Dyslexia-friendly font",

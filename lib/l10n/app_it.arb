@@ -117,6 +117,8 @@
   "settingsDataOffline": "Dati e offline",
   "settingsDataOfflineSub": "Dati del viaggio e sincronizzazione",
   "settingsInfoVersion": "Versione {version} · novità",
+  "languageSystem": "Come il sistema",
+  "languageNote": "Cambia solo la lingua dei testi. Formato delle date e valuta di visualizzazione si scelgono in Aspetto.",
   "@settingsInfoVersion": {"placeholders":{"version":{"type":"String"}}},
   "accessReading": "Lettura",
   "accessDyslexia": "Font per la dislessia",

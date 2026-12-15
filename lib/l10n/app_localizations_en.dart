@@ -346,6 +346,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get languageSystem => 'Same as the system';
+
+  @override
+  String get languageNote => 'Only the language of the texts changes. Date format and display currency are chosen in Appearance.';
+
+  @override
   String get accessReading => 'Reading';
 
   @override

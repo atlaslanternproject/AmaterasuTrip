@@ -737,6 +737,18 @@ abstract class AppLocalizations {
   /// **'Version {version} · what is new'**
   String settingsInfoVersion(String version);
 
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the system'**
+  String get languageSystem;
+
+  /// No description provided for @languageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the language of the texts changes. Date format and display currency are chosen in Appearance.'**
+  String get languageNote;
+
   /// No description provided for @accessReading.
   ///
   /// In en, this message translates to:

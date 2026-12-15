@@ -11,6 +11,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
+part 'language_page_card.dart';
+
 class LanguagePage extends ConsumerStatefulWidget {
   const LanguagePage({super.key});
   static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
@@ -25,11 +27,41 @@ class LanguagePage extends ConsumerStatefulWidget {
 
 class _LanguagePageState extends ConsumerState<LanguagePage> {
   late Locale _selectedLocale;
+
+  /// Blocco G: "Come il sistema" scelto.
+  late bool _system = ref.read(languageProvider.notifier).followsSystem;
   @override
   void initState() {
     super.initState();
     _selectedLocale = ref.read(languageProvider);
   }
+
+  bool _changed(Locale current) {
+    final follows = ref.read(languageProvider.notifier).followsSystem;
+    if (_system) return !follows;
+    return follows || _selectedLocale != current;
+  }
+
+  Widget _systemCard(AppLocalizations l10n) => Padding(
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _LanguageCard(
+          key: const Key('language-system'),
+          title: l10n.languageSystem,
+          locale: const Locale('und'),
+          isSelected: _system,
+          onTap: () => setState(() => _system = true),
+        ),
+        const SizedBox(height: AmaterasuSpacing.md),
+        Text(
+          l10n.languageNote,
+          style: const TextStyle(color: LanguagePage._subtitleColor),
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -61,10 +93,15 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
                 AmaterasuSpacing.legacy20,
                 AmaterasuSpacing.md,
               ),
-              itemCount: supportedLocales.length,
+              itemCount:
+                  supportedLocales.length +
+                  (amaterasuSettingsV2Enabled ? 1 : 0),
               itemBuilder: (context, index) {
+                if (index == supportedLocales.length) {
+                  return _systemCard(l10n);
+                }
                 final locale = supportedLocales[index];
-                final isSelected = locale == _selectedLocale;
+                final isSelected = !_system && locale == _selectedLocale;
 
                 return Padding(
                   padding: EdgeInsets.only(
@@ -79,6 +116,7 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
                     onTap: () {
                       setState(() {
                         _selectedLocale = locale;
+                        _system = false;
                       });
                     },
                   ),
@@ -95,119 +133,16 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
             ),
             child: AmaterasuButton.large(
               label: l10n.confirm,
-              onPressed: _selectedLocale == currentLocale
+              onPressed: !_changed(currentLocale)
                   ? null
                   : () {
-                      ref
-                          .read(languageProvider.notifier)
-                          .setLanguage(_selectedLocale);
+                      final n = ref.read(languageProvider.notifier);
+                      _system ? n.setSystem() : n.setLanguage(_selectedLocale);
+                      setState(() {});
                     },
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _LanguageCard extends StatelessWidget {
-  const _LanguageCard({
-    required this.title,
-    required this.locale,
-    required this.isSelected,
-    required this.onTap,
-  });
-  final String title;
-  final Locale locale;
-  final bool isSelected;
-  final VoidCallback onTap;
-  static const Map<String, String> _languageFlags = {
-    'it': '🇮🇹',
-    'en': '🇬🇧',
-  };
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-        child: Ink(
-          decoration: BoxDecoration(
-            color: LanguagePage._cardColor,
-            borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-            border: Border.all(
-              color: isSelected
-                  ? LanguagePage._accentColor.withValues(alpha: 0.75)
-                  : LanguagePage._borderColor,
-              width: 1,
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AmaterasuSpacing.md,
-              vertical: 15,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: isSelected
-                          ? LanguagePage._accentColor.withValues(alpha: 0.75)
-                          : LanguagePage._borderColor,
-                    ),
-                  ),
-                  child: Text(
-                    _languageFlags[locale.languageCode] ?? '🌐',
-                    style: const TextStyle(fontSize: AmaterasuTextSize.number),
-                  ),
-                ),
-                const SizedBox(width: AmaterasuSpacing.legacy14),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      color: LanguagePage._titleColor,
-                      fontSize: AmaterasuTextSize.legacy16,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AmaterasuSpacing.legacy10),
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isSelected
-                        ? LanguagePage._accentColor
-                        : Colors.transparent,
-                    border: Border.all(
-                      color: isSelected
-                          ? LanguagePage._accentColor
-                          : LanguagePage._subtitleColor,
-                    ),
-                  ),
-                  child: isSelected
-                      ? const Icon(
-                          (amaterasuRoundedIconsEnabled
-                              ? Icons.check_rounded
-                              : Icons.check),
-                          color: LanguagePage._backgroundColor,
-                          size: 18,
-                        )
-                      : null,
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
