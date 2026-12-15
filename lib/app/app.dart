@@ -2,6 +2,7 @@
 // Gestisce anche il ritorno all'invito dopo l'accesso.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_offline_card.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
 import 'package:flutter/services.dart';
@@ -118,7 +119,15 @@ class _AmaterasuTripAppState extends ConsumerState<AmaterasuTripApp>
             context,
           ).copyWith(textScaler: TextScaler.linear(textScale / 100)),
         ),
-        child: child ?? const SizedBox.shrink(),
+        child: amaterasuSettingsV2Enabled
+            ? Stack(
+                children: [
+                  child ?? const SizedBox.shrink(),
+                  // Decisione 11: card fissa "Senza rete".
+                  const AmaterasuOfflineCard(),
+                ],
+              )
+            : child ?? const SizedBox.shrink(),
       ),
     );
   }

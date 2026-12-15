@@ -358,6 +358,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licensesNone => 'No library with this name.';
 
   @override
+  String get offlineTitle => 'No connection.';
+
+  @override
+  String get offlineBody => 'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.';
+
+  @override
   String get accessReading => 'Reading';
 
   @override

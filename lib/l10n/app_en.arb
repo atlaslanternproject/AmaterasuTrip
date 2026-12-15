@@ -121,6 +121,8 @@
   "languageNote": "Only the language of the texts changes. Date format and display currency are chosen in Appearance.",
   "licensesSearch": "Search a library",
   "licensesNone": "No library with this name.",
+  "offlineTitle": "No connection.",
+  "offlineBody": "What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.",
   "@settingsInfoVersion": {"placeholders":{"version":{"type":"String"}}},
   "accessReading": "Reading",
   "accessDyslexia": "Dyslexia-friendly font",

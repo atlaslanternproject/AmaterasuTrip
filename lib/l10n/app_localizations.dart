@@ -761,6 +761,18 @@ abstract class AppLocalizations {
   /// **'No library with this name.'**
   String get licensesNone;
 
+  /// No description provided for @offlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection.'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.'**
+  String get offlineBody;
+
   /// No description provided for @accessReading.
   ///
   /// In en, this message translates to:

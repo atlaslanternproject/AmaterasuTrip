@@ -358,6 +358,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get licensesNone => 'Nessuna libreria con questo nome.';
 
   @override
+  String get offlineTitle => 'Senza rete.';
+
+  @override
+  String get offlineBody => 'Quello che hai già aperto resta consultabile. Le modifiche partono quando torna la rete; le spese invece hanno bisogno della rete.';
+
+  @override
   String get accessReading => 'Lettura';
 
   @override

@@ -16,15 +16,23 @@ const Duration _breath = Duration(seconds: 4);
 /// false = Hikari ferma come con "Riduci animazioni" (solo per i test).
 bool amaterasuMascotAnimation = true;
 
+/// Decisione 11: true mentre c'è la card "Senza rete" con la sua Hikari;
+/// le altre Hikari si nascondono (al massimo una per schermata).
+final amaterasuOfflineCardShown = ValueNotifier<bool>(false);
+
 class AmaterasuMascot extends StatefulWidget {
   const AmaterasuMascot({
     super.key,
     this.mood = HikariMood.neutra,
     this.size = 96,
+    this.keepOffline = false,
   });
 
   final HikariMood mood;
   final double size;
+
+  /// The Hikari of the "Senza rete" card (stays when the others hide).
+  final bool keepOffline;
 
   @override
   State<AmaterasuMascot> createState() => _AmaterasuMascotState();
@@ -82,7 +90,7 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
         errorBuilder: (_, _, _) => const SizedBox.shrink(),
       ),
     );
-    return Semantics(
+    final hikari = Semantics(
       image: true,
       label: AppLocalizations.of(context)!.mascotLabel,
       child: ExcludeSemantics(
@@ -114,6 +122,12 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
           ),
         ),
       ),
+    );
+    return ValueListenableBuilder<bool>(
+      valueListenable: amaterasuOfflineCardShown,
+      builder: (_, hidden, child) =>
+          hidden && !widget.keepOffline ? const SizedBox.shrink() : child!,
+      child: hikari,
     );
   }
 }
