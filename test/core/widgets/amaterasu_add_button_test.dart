@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
-import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_add_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 
 Future<void> _pump(WidgetTester tester, double width, bool adaptive) async {
   tester.view.physicalSize = Size(width, 900);
@@ -18,7 +18,7 @@ Future<void> _pump(WidgetTester tester, double width, bool adaptive) async {
         builder: (context) => Scaffold(
           appBar: AppBar(
             actions: [
-              ?tripSectionHeaderAdd(
+              ?amaterasuHeaderAdd(
                 context,
                 keyPrefix: 'x',
                 label: 'Aggiungi',
@@ -27,7 +27,7 @@ Future<void> _pump(WidgetTester tester, double width, bool adaptive) async {
               ),
             ],
           ),
-          floatingActionButton: tripSectionFloatingAdd(
+          floatingActionButton: amaterasuFloatingAdd(
             context,
             keyPrefix: 'x',
             label: 'Aggiungi',

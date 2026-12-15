@@ -1,14 +1,12 @@
 // Intestazione comune delle pagine di "Altro": freccia indietro verso
 // Altro, titolo grande con una riga piccola facoltativa sotto, e azioni a
 // destra (il "+" delle sezioni; Aggiorna, Filtri e "+" in Itinerario).
+// Usa la barra in alto unica AmaterasuPageHeader (passo 6s).
 
 import 'package:flutter/material.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 
 class TripSectionHeader extends StatelessWidget {
   const TripSectionHeader({
@@ -35,45 +33,10 @@ class TripSectionHeader extends StatelessWidget {
   final String? backRoute;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      AmaterasuSpacing.sm2,
-      AmaterasuSpacing.sm2,
-      AmaterasuSpacing.legacy20,
-      AmaterasuSpacing.sm2,
-    ),
-    child: Row(
-      children: [
-        IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.go(backRoute ?? '/trips/$tripId/more'),
-          icon: const Icon(
-            Icons.arrow_back_rounded,
-            color: AmaterasuColors.textPrimary,
-          ),
-        ),
-        const SizedBox(width: AmaterasuSpacing.xs),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: AmaterasuColors.textPrimary,
-                  fontSize: AmaterasuTextSize.display,
-                  fontFamily: AmaterasuFonts.title,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              ?subtitle,
-            ],
-          ),
-        ),
-        ?action,
-        ...actions,
-      ],
-    ),
+  Widget build(BuildContext context) => AmaterasuPageHeader(
+    title: title,
+    subtitle: subtitle,
+    onBack: () => context.go(backRoute ?? '/trips/$tripId/more'),
+    actions: [?action, ...actions],
   );
 }

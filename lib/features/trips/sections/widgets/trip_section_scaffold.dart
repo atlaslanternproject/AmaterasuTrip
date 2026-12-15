@@ -16,7 +16,7 @@ import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart'
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_fixed_header_page.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'trip_section_add_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 import 'trip_section_add_choices.dart';
 import 'trip_section_empty.dart';
 import 'trip_section_header.dart';
@@ -64,7 +64,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     final header = TripSectionHeader(
       tripId: tripId,
       title: title,
-      action: tripSectionHeaderAdd(
+      action: amaterasuHeaderAdd(
         context,
         keyPrefix: keyPrefix,
         label: addLabel,
@@ -91,7 +91,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     );
     return Scaffold(
       backgroundColor: AmaterasuColors.surfaceDeep,
-      floatingActionButton: tripSectionFloatingAdd(
+      floatingActionButton: amaterasuFloatingAdd(
         context,
         keyPrefix: keyPrefix,
         label: addLabel,
