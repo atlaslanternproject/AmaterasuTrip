@@ -3677,6 +3677,186 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @speseNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get speseNewTitle;
+
+  /// No description provided for @speseQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick expense'**
+  String get speseQuickTitle;
+
+  /// No description provided for @speseStepWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'How much and what'**
+  String get speseStepWhat;
+
+  /// No description provided for @speseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get speseAmount;
+
+  /// No description provided for @speseName.
+  ///
+  /// In en, this message translates to:
+  /// **'What you paid for'**
+  String get speseName;
+
+  /// No description provided for @speseCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get speseCurrency;
+
+  /// No description provided for @speseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get speseCategory;
+
+  /// No description provided for @speseGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get speseGroup;
+
+  /// No description provided for @speseMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only mine'**
+  String get speseMine;
+
+  /// No description provided for @speseWhoPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid'**
+  String get speseWhoPaid;
+
+  /// No description provided for @speseYouPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid. If someone else paid, they will record it.'**
+  String get speseYouPaid;
+
+  /// No description provided for @speseAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get speseAlreadyPaid;
+
+  /// No description provided for @speseToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get speseToPay;
+
+  /// No description provided for @speseForeseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get speseForeseen;
+
+  /// No description provided for @speseHowSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is split'**
+  String get speseHowSplit;
+
+  /// No description provided for @speseSplitEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get speseSplitEqual;
+
+  /// No description provided for @speseSplitAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get speseSplitAmounts;
+
+  /// No description provided for @speseSplitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'%'**
+  String get speseSplitPercent;
+
+  /// No description provided for @speseSplitParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts'**
+  String get speseSplitParts;
+
+  /// No description provided for @speseWhoTakesPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Who takes part'**
+  String get speseWhoTakesPart;
+
+  /// No description provided for @speseShareOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share: {amount}'**
+  String speseShareOf(String amount);
+
+  /// No description provided for @speseCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get speseCheck;
+
+  /// No description provided for @speseReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach receipt (link to the trip Drive folder, optional)'**
+  String get speseReceipt;
+
+  /// No description provided for @speseQuickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Split equally among everyone; complete the rest later.'**
+  String get speseQuickHint;
+
+  /// No description provided for @speseErrorAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a valid amount.'**
+  String get speseErrorAmount;
+
+  /// No description provided for @speseErrorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you paid for.'**
+  String get speseErrorName;
+
+  /// No description provided for @speseErrorPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person.'**
+  String get speseErrorPeople;
+
+  /// No description provided for @speseErrorSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'The shares do not add up to the total.'**
+  String get speseErrorSplit;
+
+  /// No description provided for @speseSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The expense could not be saved. Try again.'**
+  String get speseSaveError;
+
+  /// No description provided for @speseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense saved!'**
+  String get speseSaved;
+
   /// No description provided for @dataOnDevice.
   ///
   /// In en, this message translates to:

@@ -13,7 +13,7 @@ import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_clock.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_create.dart';
 import 'package:amaterasutrip/features/trips/notes/providers/trip_notes_provider.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/notes/editor/trip_note_editor.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
@@ -51,7 +51,7 @@ class TripHomeDuringTiles extends ConsumerWidget {
             brightness: Brightness.dark,
           ),
         ),
-        child: BudgetCreateDialog(api: api, currency: currency),
+        child: speseV2CreateDialog(api: api, currency: currency),
       ),
     );
   }

@@ -13,7 +13,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_dashboard.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_filters.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expenses_toolbar.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_create.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_list.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_user_settlement_summary.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/personal_trip_budget_card.dart';

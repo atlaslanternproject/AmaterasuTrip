@@ -227,6 +227,7 @@ class FakeBudgetApi extends BudgetApi {
       'currency': currency,
       'minorUnits': minorUnits,
       'participants': participants,
+      'status': status,
     });
     return 'exp-${createdExpenses.length}';
   }

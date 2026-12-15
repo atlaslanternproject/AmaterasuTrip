@@ -1852,6 +1852,98 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get speseNewTitle => 'Nuova spesa';
+
+  @override
+  String get speseQuickTitle => 'Spesa veloce';
+
+  @override
+  String get speseStepWhat => 'Quanto e cosa';
+
+  @override
+  String get speseAmount => 'Importo';
+
+  @override
+  String get speseName => 'Cosa hai pagato';
+
+  @override
+  String get speseCurrency => 'Valuta';
+
+  @override
+  String get speseCategory => 'Categoria';
+
+  @override
+  String get speseGroup => 'Di gruppo';
+
+  @override
+  String get speseMine => 'Solo mia';
+
+  @override
+  String get speseWhoPaid => 'Chi ha pagato';
+
+  @override
+  String get speseYouPaid => 'Hai pagato tu. Se ha pagato un\'altra persona, sarà lei a segnarlo.';
+
+  @override
+  String get speseAlreadyPaid => 'Già pagata';
+
+  @override
+  String get speseToPay => 'Da pagare';
+
+  @override
+  String get speseForeseen => 'Prevista';
+
+  @override
+  String get speseHowSplit => 'Come si divide';
+
+  @override
+  String get speseSplitEqual => 'Uguale';
+
+  @override
+  String get speseSplitAmounts => 'Importi';
+
+  @override
+  String get speseSplitPercent => '%';
+
+  @override
+  String get speseSplitParts => 'Parti';
+
+  @override
+  String get speseWhoTakesPart => 'Chi partecipa';
+
+  @override
+  String speseShareOf(String amount) {
+    return 'Parte: $amount';
+  }
+
+  @override
+  String get speseCheck => 'Controlla e salva';
+
+  @override
+  String get speseReceipt => 'Allega ricevuta (link alla cartella Drive del viaggio, facoltativo)';
+
+  @override
+  String get speseQuickHint => 'Divisa in parti uguali tra tutti; il resto lo completi dopo.';
+
+  @override
+  String get speseErrorAmount => 'Scrivi un importo valido.';
+
+  @override
+  String get speseErrorName => 'Scrivi cosa hai pagato.';
+
+  @override
+  String get speseErrorPeople => 'Scegli almeno una persona.';
+
+  @override
+  String get speseErrorSplit => 'Le parti non tornano con il totale.';
+
+  @override
+  String get speseSaveError => 'Non è stato possibile salvare la spesa. Riprova.';
+
+  @override
+  String get speseSaved => 'Spesa salvata!';
+
+  @override
   String get dataOnDevice => 'Sul dispositivo';
 
   @override

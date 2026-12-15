@@ -10,7 +10,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_perso
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_create.dart';
 import 'package:amaterasutrip/features/trips/stays/data/trip_stays_repository.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -67,7 +67,7 @@ Future<void> createExpenseForStay(
           brightness: Brightness.dark,
         ),
       ),
-      child: BudgetCreateDialog(
+      child: speseV2CreateDialog(
         api: api,
         currency: currency,
         initialTitle: stay.name,

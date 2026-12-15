@@ -1852,6 +1852,98 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get speseNewTitle => 'New expense';
+
+  @override
+  String get speseQuickTitle => 'Quick expense';
+
+  @override
+  String get speseStepWhat => 'How much and what';
+
+  @override
+  String get speseAmount => 'Amount';
+
+  @override
+  String get speseName => 'What you paid for';
+
+  @override
+  String get speseCurrency => 'Currency';
+
+  @override
+  String get speseCategory => 'Category';
+
+  @override
+  String get speseGroup => 'Group';
+
+  @override
+  String get speseMine => 'Only mine';
+
+  @override
+  String get speseWhoPaid => 'Who paid';
+
+  @override
+  String get speseYouPaid => 'You paid. If someone else paid, they will record it.';
+
+  @override
+  String get speseAlreadyPaid => 'Already paid';
+
+  @override
+  String get speseToPay => 'To pay';
+
+  @override
+  String get speseForeseen => 'Planned';
+
+  @override
+  String get speseHowSplit => 'How it is split';
+
+  @override
+  String get speseSplitEqual => 'Equal';
+
+  @override
+  String get speseSplitAmounts => 'Amounts';
+
+  @override
+  String get speseSplitPercent => '%';
+
+  @override
+  String get speseSplitParts => 'Parts';
+
+  @override
+  String get speseWhoTakesPart => 'Who takes part';
+
+  @override
+  String speseShareOf(String amount) {
+    return 'Share: $amount';
+  }
+
+  @override
+  String get speseCheck => 'Check and save';
+
+  @override
+  String get speseReceipt => 'Attach receipt (link to the trip Drive folder, optional)';
+
+  @override
+  String get speseQuickHint => 'Split equally among everyone; complete the rest later.';
+
+  @override
+  String get speseErrorAmount => 'Write a valid amount.';
+
+  @override
+  String get speseErrorName => 'Write what you paid for.';
+
+  @override
+  String get speseErrorPeople => 'Choose at least one person.';
+
+  @override
+  String get speseErrorSplit => 'The shares do not add up to the total.';
+
+  @override
+  String get speseSaveError => 'The expense could not be saved. Try again.';
+
+  @override
+  String get speseSaved => 'Expense saved!';
+
+  @override
   String get dataOnDevice => 'On this device';
 
   @override

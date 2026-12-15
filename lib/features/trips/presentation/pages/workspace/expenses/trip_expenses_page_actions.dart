@@ -76,7 +76,7 @@ extension _TripExpensesPageStateActions on _TripExpensesPageState {
           ),
         ),
         // Starting currency: the one of Settings > Appearance, if chosen.
-        child: BudgetCreateDialog(
+        child: speseV2CreateDialog(
           api: _api,
           currency: amaterasuDefaultEntryCurrency(context) ?? currency,
         ),

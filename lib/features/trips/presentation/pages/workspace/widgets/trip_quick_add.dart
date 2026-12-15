@@ -1,13 +1,20 @@
 // "Al volo" della barra Durante (passo 6j, decisione 4 del 15/12/2026):
-// popup con Spesa e Nota, che aprono la loro pagina del viaggio.
+// popup con Spesa e Nota, che aprono la loro pagina del viaggio. Con
+// amaterasuSpeseV2Enabled, Spesa apre la Spesa veloce (Spese v2, passo 2c).
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_create.dart';
+import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 Future<void> showTripQuickAdd(BuildContext context, String tripId) async {
@@ -68,5 +75,18 @@ Future<void> showTripQuickAdd(BuildContext context, String tripId) async {
       );
     },
   );
-  if (route != null && context.mounted) context.go(route);
+  if (route == null || !context.mounted) return;
+  if (amaterasuSpeseV2Enabled && route.endsWith('/more/expenses')) {
+    final api = ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(tripStaysBudgetApiProvider(tripId));
+    final currency =
+        amaterasuDefaultEntryCurrency(context) ?? await api.tripCurrency();
+    if (context.mounted) {
+      await showSpeseV2Quick(context, api: api, currency: currency);
+    }
+    return;
+  }
+  context.go(route);
 }
