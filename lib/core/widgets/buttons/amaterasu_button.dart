@@ -101,6 +101,12 @@ class AmaterasuButton extends StatelessWidget {
           backgroundColor: kind == AmaterasuButtonKind.primary
               ? AmaterasuColors.accentBudget
               : AmaterasuColors.error,
+          // Dark text on the orange (step 6b); the default of today when off.
+          foregroundColor:
+              amaterasuReadableButtonsEnabled &&
+                  kind == AmaterasuButtonKind.primary
+              ? AmaterasuColors.onAccent
+              : null,
         );
         return iconWidget == null
             ? FilledButton(style: style, onPressed: onPressed, child: text)

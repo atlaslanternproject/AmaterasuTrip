@@ -26,7 +26,7 @@ WidgetStateProperty<BorderSide?> amaterasuFocusSide([BorderSide? normal]) =>
 FilledButtonThemeData amaterasuFilledButtonTheme() => FilledButtonThemeData(
   style: FilledButton.styleFrom(
     backgroundColor: AmaterasuColors.accentBudget,
-    foregroundColor: AmaterasuColors.white,
+    foregroundColor: AmaterasuColors.onAccent,
     shape: _shape,
   ).copyWith(side: amaterasuFocusSide()),
 );
@@ -36,7 +36,7 @@ ElevatedButtonThemeData amaterasuElevatedButtonTheme() =>
     ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: AmaterasuColors.accentBudget,
-        foregroundColor: AmaterasuColors.white,
+        foregroundColor: AmaterasuColors.onAccent,
         shape: _shape,
       ).copyWith(side: amaterasuFocusSide()),
     );

@@ -15,7 +15,10 @@ extension _AmaterasuButtonLarge on AmaterasuButton {
           backgroundColor: amaterasuNewThemeEnabled
               ? AmaterasuColors.accentBudget
               : AmaterasuColors.primary,
-          foregroundColor: AmaterasuColors.white,
+          foregroundColor:
+              amaterasuNewThemeEnabled || amaterasuReadableButtonsEnabled
+              ? AmaterasuColors.onAccent
+              : AmaterasuColors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AmaterasuRadius.md),
           ),
@@ -26,7 +29,10 @@ extension _AmaterasuButtonLarge on AmaterasuButton {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (leading != null) ...[leading!, const SizedBox(width: AmaterasuSpacing.sm2)],
+                  if (leading != null) ...[
+                    leading!,
+                    const SizedBox(width: AmaterasuSpacing.sm2),
+                  ],
                   // Flexible: a long label (or large text) wraps instead of
                   // overflowing; when it fits nothing changes.
                   Flexible(

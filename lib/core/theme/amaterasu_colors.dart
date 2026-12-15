@@ -62,6 +62,12 @@ class AmaterasuColors {
   // quasi uguali diventano uno solo (accentOrange); i loro nomi si tolgono
   // dopo l'ok sull'anteprima, perché spenti devono restare identici.
   static const accentBudget = Color(0xFFD96C32);
+
+  /// Text on the filled orange buttons (step 6b): dark 1A0B08 (5.6:1) with
+  /// amaterasuReadableButtonsEnabled, white as today otherwise.
+  static const onAccent = amaterasuReadableButtonsEnabled
+      ? Color(0xFF1A0B08)
+      : Color(0xFFFFFFFF);
   static const accentSettings = amaterasuNewThemeEnabled
       ? accentOrange
       : Color(0xFFE28A32);

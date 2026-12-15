@@ -39,7 +39,12 @@ Widget? tripSectionHeaderAdd(
   return IconButton.filled(
     key: Key('$keyPrefix-add'),
     tooltip: label,
-    style: IconButton.styleFrom(backgroundColor: AmaterasuColors.accentBudget),
+    style: IconButton.styleFrom(
+      backgroundColor: AmaterasuColors.accentBudget,
+      foregroundColor: amaterasuReadableButtonsEnabled
+          ? AmaterasuColors.onAccent
+          : null,
+    ),
     onPressed: onAdd,
     icon: const Icon(Icons.add),
   );
@@ -58,7 +63,7 @@ Widget? tripSectionFloatingAdd(
     key: Key('$keyPrefix-add'),
     tooltip: label,
     backgroundColor: AmaterasuColors.accentBudget,
-    foregroundColor: AmaterasuColors.textPrimary,
+    foregroundColor: AmaterasuColors.onAccent,
     onPressed: onAdd,
     child: const Icon(Icons.add),
   );
