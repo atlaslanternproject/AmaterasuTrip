@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.138.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): accesso, verifica email e scelta dello username come le nuove tavole, nuovo viaggio in 4 passi con copertine pronte e più città, pagina \"Viaggio creato\" con i primi passi, Home e \"I miei viaggi\" con gruppi, Card/Elenco e Filtri, invito rinnovato."],
+      "en": ["2.0.0 look (in preparation, not visible yet): sign-in, email check and username choice like the new boards, new trip in 4 steps with ready covers and more cities, \"Trip created\" page with first steps, Home and \"My trips\" with groups, Card/List and Filters, refreshed invite."]
+    },
+    {
       "version": "1.137.0",
       "date": "2026-12-15",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): pagine in una colonna centrata sul computer, logo senza sfondo, barre laterali uguali, card con lo stesso stile ovunque, titoli in Noto Serif."],
