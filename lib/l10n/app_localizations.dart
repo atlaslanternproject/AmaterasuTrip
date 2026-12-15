@@ -3677,6 +3677,72 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @tripNavToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tripNavToday;
+
+  /// No description provided for @tripNavMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get tripNavMap;
+
+  /// No description provided for @tripNavQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get tripNavQuick;
+
+  /// No description provided for @tripNavSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get tripNavSummary;
+
+  /// No description provided for @tripNavMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories'**
+  String get tripNavMemories;
+
+  /// No description provided for @tripNavAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get tripNavAccounts;
+
+  /// No description provided for @tripQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get tripQuickTitle;
+
+  /// No description provided for @tripQuickExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get tripQuickExpense;
+
+  /// No description provided for @tripQuickExpenseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the trip expenses'**
+  String get tripQuickExpenseHint;
+
+  /// No description provided for @tripQuickNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get tripQuickNote;
+
+  /// No description provided for @tripQuickNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the trip notes'**
+  String get tripQuickNoteHint;
+
   /// No description provided for @tripMoreGroupOrganize.
   ///
   /// In en, this message translates to:

@@ -1852,6 +1852,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tripNavToday => 'Today';
+
+  @override
+  String get tripNavMap => 'Map';
+
+  @override
+  String get tripNavQuick => 'Quick add';
+
+  @override
+  String get tripNavSummary => 'Summary';
+
+  @override
+  String get tripNavMemories => 'Memories';
+
+  @override
+  String get tripNavAccounts => 'Balances';
+
+  @override
+  String get tripQuickTitle => 'Quick add';
+
+  @override
+  String get tripQuickExpense => 'Expense';
+
+  @override
+  String get tripQuickExpenseHint => 'Opens the trip expenses';
+
+  @override
+  String get tripQuickNote => 'Note';
+
+  @override
+  String get tripQuickNoteHint => 'Opens the trip notes';
+
+  @override
   String get tripMoreGroupOrganize => 'Organise';
 
   @override

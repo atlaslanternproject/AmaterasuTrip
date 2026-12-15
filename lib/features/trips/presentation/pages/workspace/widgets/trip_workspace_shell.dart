@@ -1,9 +1,18 @@
 // Contenitore fisso di tutte le pagine di un viaggio:
-// contenuto più barra di navigazione del workspace.
+// contenuto più barra di navigazione del workspace. Con
+// amaterasuPhaseNavigationEnabled la barra segue la fase (passo 6j).
 
 import 'package:amaterasutrip/core/web/amaterasu_app_ready.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/navigation/amaterasu_bottom_bar.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_phase.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
+import 'trip_phase_destinations.dart';
+import 'trip_quick_add.dart';
 
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart';
 
@@ -18,7 +27,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 /// La bottom bar del workspace viene montata qui una sola volta.
 /// Le pagine interne cambiano nel [child], mentre la navigazione principale
 /// del viaggio rimane nella shell.
-class TripWorkspaceShell extends StatelessWidget {
+class TripWorkspaceShell extends ConsumerWidget {
   const TripWorkspaceShell({
     super.key,
     required this.tripId,
@@ -33,10 +42,14 @@ class TripWorkspaceShell extends StatelessWidget {
   static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     // A trip opened from a link is also a first real page (Extra G).
     WidgetsBinding.instance.addPostFrameCallback((_) => amaterasuAppReady());
     final section = _currentSection;
+    final voices = amaterasuPhaseNavigationEnabled
+        ? _phaseVoices(context, ref)
+        : null;
+    if (voices != null) return _phaseShell(context, voices);
     // Phone: the bottom bar of today; tablet and computer: the side bar
     // (only with amaterasuAdaptiveNavigationEnabled).
     return AmaterasuNavigation(
@@ -49,6 +62,47 @@ class TripWorkspaceShell extends StatelessWidget {
         currentSection: section,
       ),
       // Ctrl/Cmd+K opens Cerca (step 5g, amaterasuDesktopPointerEnabled).
+      child: AmaterasuShortcuts(
+        onSearch: () => context.go('/trips/$tripId/more/search'),
+        child: child,
+      ),
+    );
+  }
+
+  /// The voices of the phase of the trip; null before it (today's bar).
+  List<TripPhaseVoice>? _phaseVoices(BuildContext context, WidgetRef ref) {
+    final trip = ref.watch(tripProvider(tripId)).asData?.value;
+    if (trip == null) return null;
+    return tripPhaseVoices(
+      AppLocalizations.of(context)!,
+      tripHomePhaseOf(trip, DateTime.now()),
+      tripId,
+    );
+  }
+
+  /// Step 6j: the bar of "Durante" or "Dopo".
+  Widget _phaseShell(BuildContext context, List<TripPhaseVoice> voices) {
+    final selected = tripPhaseSelected(voices, location);
+    final destinations = [for (final v in voices) v.destination];
+    void open(int i) {
+      final voice = voices[i];
+      if (voice.quickAdd) {
+        showTripQuickAdd(context, tripId);
+      } else {
+        context.go(voice.route!);
+      }
+    }
+
+    return AmaterasuNavigation(
+      backgroundColor: _backgroundColor,
+      destinations: destinations,
+      selectedIndex: selected,
+      onSelected: open,
+      bottomBar: AmaterasuBottomBar(
+        destinations: destinations,
+        selectedIndex: selected,
+        onDestinationSelected: open,
+      ),
       child: AmaterasuShortcuts(
         onSearch: () => context.go('/trips/$tripId/more/search'),
         child: child,

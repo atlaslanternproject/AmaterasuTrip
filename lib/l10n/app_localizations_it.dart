@@ -1852,6 +1852,39 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tripNavToday => 'Oggi';
+
+  @override
+  String get tripNavMap => 'Mappa';
+
+  @override
+  String get tripNavQuick => 'Al volo';
+
+  @override
+  String get tripNavSummary => 'Riepilogo';
+
+  @override
+  String get tripNavMemories => 'Ricordi';
+
+  @override
+  String get tripNavAccounts => 'Conti';
+
+  @override
+  String get tripQuickTitle => 'Aggiungi al volo';
+
+  @override
+  String get tripQuickExpense => 'Spesa';
+
+  @override
+  String get tripQuickExpenseHint => 'Apre le spese del viaggio';
+
+  @override
+  String get tripQuickNote => 'Nota';
+
+  @override
+  String get tripQuickNoteHint => 'Apre le note del viaggio';
+
+  @override
   String get tripMoreGroupOrganize => 'Organizza';
 
   @override

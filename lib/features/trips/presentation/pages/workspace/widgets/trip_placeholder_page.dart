@@ -39,7 +39,12 @@ class TripPlaceholderPage extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 children: [
                   IconButton(
@@ -72,14 +77,18 @@ class TripPlaceholderPage extends StatelessWidget {
                   padding: const EdgeInsets.all(AmaterasuSpacing.lg),
                   child: Container(
                     width: double.infinity,
-                    constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
+                    constraints: const BoxConstraints(
+                      maxWidth: AmaterasuLayout.narrowMaxWidth,
+                    ),
                     padding: const EdgeInsets.symmetric(
                       horizontal: AmaterasuSpacing.lg,
                       vertical: AmaterasuSpacing.legacy36,
                     ),
                     decoration: BoxDecoration(
                       color: _surfaceColor,
-                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy22,
+                      ),
                       border: Border.all(
                         color: _borderColor.withValues(alpha: 0.7),
                       ),
