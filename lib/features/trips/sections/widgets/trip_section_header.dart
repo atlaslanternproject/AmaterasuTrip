@@ -36,7 +36,12 @@ class TripSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+    padding: const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.sm2,
+      AmaterasuSpacing.sm2,
+      AmaterasuSpacing.legacy20,
+      AmaterasuSpacing.sm2,
+    ),
     child: Row(
       children: [
         IconButton(

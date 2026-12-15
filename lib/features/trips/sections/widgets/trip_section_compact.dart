@@ -108,7 +108,12 @@ class TripSectionDetailsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     key: Key('$keyPrefix-row-${entry.id}'),
-    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.legacy6, AmaterasuSpacing.xs, AmaterasuSpacing.legacy6),
+    padding: const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.sm2,
+      AmaterasuSpacing.legacy6,
+      AmaterasuSpacing.xs,
+      AmaterasuSpacing.legacy6,
+    ),
     decoration: BoxDecoration(
       color: AmaterasuColors.surfaceRaised,
       borderRadius: BorderRadius.circular(AmaterasuRadius.md),

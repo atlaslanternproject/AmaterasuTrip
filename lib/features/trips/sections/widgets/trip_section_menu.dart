@@ -34,7 +34,9 @@ class TripSectionMenu extends StatelessWidget {
     return IconButton(
       key: Key('$keyPrefix-menu-$id'),
       tooltip: l10n.sectionsDelete,
-      padding: dense ? EdgeInsets.zero : const EdgeInsets.all(AmaterasuSpacing.sm),
+      padding: dense
+          ? EdgeInsets.zero
+          : const EdgeInsets.all(AmaterasuSpacing.sm),
       iconSize: dense ? 20 : 24,
       color: AmaterasuColors.accentErrorSoft,
       icon: const Icon(Icons.delete_outline_rounded),

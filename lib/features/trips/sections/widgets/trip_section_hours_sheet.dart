@@ -75,7 +75,12 @@ class _HoursSheetState extends ConsumerState<_HoursSheet> {
     final t = widget.target;
     return SingleChildScrollView(
       key: Key('${t.keyPrefix}-hours-sheet-${t.id}'),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.lg, AmaterasuSpacing.sm, AmaterasuSpacing.lg, AmaterasuSpacing.lg),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.lg,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.lg,
+        AmaterasuSpacing.lg,
+      ),
       child: FutureBuilder(
         future: _info,
         builder: (context, snap) {
@@ -103,7 +108,9 @@ class _HoursSheetState extends ConsumerState<_HoursSheet> {
                 else
                   for (final line in info.hours.weekdayText)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.xs),
+                      padding: const EdgeInsets.only(
+                        bottom: AmaterasuSpacing.xs,
+                      ),
                       child: Text(
                         line,
                         style: const TextStyle(

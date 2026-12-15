@@ -3,12 +3,14 @@
 // selettore della vista, ricordata sul dispositivo.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_bar.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_sheet.dart';
-import '../data/trip_section_view_preferences.dart';
 import '../models/trip_section_view.dart';
 import 'trip_section_view_selector.dart';
+
+export 'trip_section_view_memory.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
@@ -123,23 +125,32 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.legacy10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            0,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.legacy10,
+          ),
+          child: Flex(
+            // Step 6g: "Filtri" on the left and Card / Elenco on the right,
+            // in one row (amaterasuHeaderViewSwitchEnabled).
+            direction: amaterasuHeaderViewSwitchEnabled
+                ? Axis.horizontal
+                : Axis.vertical,
+            crossAxisAlignment: amaterasuHeaderViewSwitchEnabled
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
             children: [
               if (groups.isNotEmpty)
-                AmaterasuFilterBar(
-                  keyPrefix: widget.keyPrefix,
-                  activeCount: groups.where((g) => g.isActive).length,
-                  shown: widget.shown,
-                  total: widget.total,
-                  sortLabel: sortLabel,
-                  onOpen: _open,
-                  onClear: widget.onClear,
-                  padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
-                ),
+                amaterasuHeaderViewSwitchEnabled
+                    ? Expanded(child: _filterBar(sortLabel))
+                    : _filterBar(sortLabel)
+              else if (amaterasuHeaderViewSwitchEnabled)
+                const Spacer(),
               TripSectionViewSelector(
                 keyPrefix: widget.keyPrefix,
                 view: widget.view,
@@ -151,31 +162,20 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
       ),
     );
   }
-}
 
-/// Loads and saves the chosen view of [section] for this user and trip.
-mixin TripSectionViewMemory<W extends StatefulWidget> on State<W> {
-  TripSectionView view = TripSectionView.cards;
-
-  String get viewSection;
-  String get viewTripId;
-  String? get viewUid;
-
-  @override
-  void initState() {
-    super.initState();
-    final uid = viewUid;
-    if (uid == null) return;
-    TripSectionViewPreferences.load(viewSection, uid, viewTripId).then((saved) {
-      if (saved != null && mounted) setState(() => view = saved);
-    });
-  }
-
-  void changeView(TripSectionView value) {
-    setState(() => view = value);
-    final uid = viewUid;
-    if (uid != null) {
-      TripSectionViewPreferences.save(viewSection, uid, viewTripId, value);
-    }
+  Widget _filterBar(String? sortLabel) {
+    final groups = widget.groups;
+    return AmaterasuFilterBar(
+      keyPrefix: widget.keyPrefix,
+      activeCount: groups.where((g) => g.isActive).length,
+      shown: widget.shown,
+      total: widget.total,
+      sortLabel: sortLabel,
+      onOpen: _open,
+      onClear: widget.onClear,
+      padding: amaterasuHeaderViewSwitchEnabled
+          ? EdgeInsets.zero
+          : const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+    );
   }
 }

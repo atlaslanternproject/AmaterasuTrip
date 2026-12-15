@@ -23,7 +23,12 @@ Future<void> showTripSectionInfo(
 }) => showAmaterasuSheet<void>(
   context,
   builder: (_) => Padding(
-    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
+    padding: const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.md,
+      AmaterasuSpacing.sm,
+      AmaterasuSpacing.md,
+      AmaterasuSpacing.md,
+    ),
     child: SingleChildScrollView(
       child: Column(
         key: Key('$keyPrefix-info-${entry.id}'),
@@ -93,7 +98,10 @@ Future<void> showTripSectionInfo(
               ],
             ),
           ],
-          for (final a in actions) ...[const SizedBox(height: AmaterasuSpacing.sm2), a],
+          for (final a in actions) ...[
+            const SizedBox(height: AmaterasuSpacing.sm2),
+            a,
+          ],
         ],
       ),
     ),
