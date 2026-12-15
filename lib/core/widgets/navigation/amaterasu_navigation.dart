@@ -3,12 +3,16 @@
 // oggi); tablet = barra laterale stretta (icona e nome sotto); computer =
 // barra laterale larga (icona e nome in riga, logo in alto). Con
 // [adaptive] spento (amaterasuAdaptiveNavigationEnabled) è la barra in
-// basso di oggi su ogni schermo.
+// basso di oggi su ogni schermo. La pagina aperta sta nella cornice comune
+// (AmaterasuPageFrame) con la larghezza del suo tipo (decisione 1).
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
+import 'amaterasu_page_kinds.dart';
 import 'amaterasu_nav_destinations.dart';
 import 'amaterasu_side_bar.dart';
 
@@ -42,6 +46,15 @@ class AmaterasuNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final format = AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width);
+    final location =
+        GoRouter.maybeOf(
+          context,
+        )?.routeInformationProvider.value.uri.toString() ??
+        '';
+    final child = AmaterasuPageFrame(
+      kind: amaterasuPageKindFor(location),
+      child: this.child,
+    );
     if (!adaptive || format == AmaterasuFormat.phone) {
       return Scaffold(
         backgroundColor: backgroundColor,

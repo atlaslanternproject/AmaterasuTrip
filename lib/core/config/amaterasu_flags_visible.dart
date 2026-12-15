@@ -68,3 +68,10 @@ const bool amaterasuInfoPanelEnabled = amaterasuPreview;
 /// 6y: Impostazioni riordinate (niente profilo nel viaggio, gruppo
 /// "Sul dispositivo").
 const bool amaterasuSettingsTidyEnabled = amaterasuPreview;
+
+/// Fondamenta 2.0.0 (15/12/2026 notte), decisione 1: ogni pagina in una
+/// colonna centrata con la larghezza del suo tipo (AmaterasuPageFrame).
+const bool amaterasuPageColumnEnabled = amaterasuPreview;
+
+/// Decisione 2: logo trasparente dentro l'app (mai il quadrato nero).
+const bool amaterasuTransparentLogoEnabled = amaterasuPreview;

@@ -28,6 +28,10 @@ abstract final class AmaterasuLayout {
   /// Forms and editors (640 today).
   static const formMaxWidth = 640.0;
 
+  /// Sign-in, new trip and short forms in the page frame (decision 1 of
+  /// 15/12/2026: 480-560).
+  static const pageFormMaxWidth = 520.0;
+
   /// Toasts (360 today).
   static const toastMaxWidth = 360.0;
 

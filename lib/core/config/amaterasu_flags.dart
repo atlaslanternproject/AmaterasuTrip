@@ -9,14 +9,15 @@ export 'amaterasu_flags_visible.dart';
 /// Anteprima della 2.0.0 (15/12/2026): spenta di serie. Con
 /// `flutter run -d chrome --dart-define=AMATERASU_ANTEPRIMA=true` si
 /// accendono insieme tutti gli interruttori nuovi della 2.0.0 (grafica,
-/// Hikari, Spese v2). Non accende i Collegamenti (servono le regole
-/// pubblicate), Discord, la pulizia del dispositivo né l'avviso di versione.
+/// Hikari, Spese v2, avviso di versione, pulizia del dispositivo). Non
+/// accende i Collegamenti (servono le regole pubblicate) né Discord.
 /// Elenco completo in docs/v2.0.0/ANTEPRIMA.md (file locale).
 const bool amaterasuPreview = bool.fromEnvironment('AMATERASU_ANTEPRIMA');
 
 /// Avviso "Nuova versione disponibile" sul sito (14/12/2026).
-/// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero.
-const bool amaterasuUpdateNoticeEnabled = false;
+/// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero
+/// (acceso in anteprima, prompt del 15/12 notte).
+const bool amaterasuUpdateNoticeEnabled = amaterasuPreview;
 
 /// Accesso con Discord (decisione del 01/12/2026): il pulsante resta
 /// nascosto in accesso e registrazione. Per accenderlo: serve un'app
@@ -26,8 +27,8 @@ const bool amaterasuDiscordEnabled = false;
 /// Pulizia del dispositivo all'uscita e all'eliminazione dell'account
 /// (14/12/2026, lib/core/storage/amaterasu_device_wipe.dart). Per
 /// accenderla: ok del proprietario (dopo l'uscita si azzerano le viste
-/// ricordate e le ricerche recenti sul dispositivo).
-const bool amaterasuDeviceWipeEnabled = false;
+/// ricordate e le ricerche recenti sul dispositivo; accesa in anteprima).
+const bool amaterasuDeviceWipeEnabled = amaterasuPreview;
 
 /// Mascotte Hikari (ok del 10/12/2026) nei popup, negli errori, nelle
 /// sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio. Per

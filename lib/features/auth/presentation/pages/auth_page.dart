@@ -1,6 +1,7 @@
 // Pagina di accesso: sfondo, intestazione e card del login.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
 import '../../../../core/widgets/layout/amaterasu_background.dart';
 import '../../../../core/widgets/layout/amaterasu_hero.dart';
 import '../widgets/login_card.dart';
@@ -21,14 +22,17 @@ class AuthPage extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: IntrinsicHeight(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const AmaterasuHero(),
-                        const SizedBox(height: AmaterasuSpacing.sm2),
-                        LoginCard(returnTo: returnTo),
-                        const SizedBox(height: AmaterasuSpacing.legacy40),
-                      ],
+                    child: AmaterasuPageFrame(
+                      kind: AmaterasuPageKind.form,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const AmaterasuHero(),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
+                          LoginCard(returnTo: returnTo),
+                          const SizedBox(height: AmaterasuSpacing.legacy40),
+                        ],
+                      ),
                     ),
                   ),
                 ),

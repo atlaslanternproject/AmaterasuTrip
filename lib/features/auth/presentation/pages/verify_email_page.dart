@@ -1,6 +1,7 @@
 // Pagina che chiede di verificare l'email e controlla quando è verificata.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/core/navigation/invite_auth_return.dart';
@@ -60,25 +61,30 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
       body: AmaterasuBackground(
         child: SafeArea(
           child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const AmaterasuHero(),
-                const SizedBox(height: AmaterasuSpacing.lg),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg),
-                  child: AmaterasuEmailVerificationCard(
-                    title: l10n.authVerifyEmailTitle,
-                    description: l10n.authVerifyEmailDescription,
-                    confirmedText: l10n.authVerifyEmailConfirmed,
-                    resendText: l10n.authVerifyEmailResend,
-                    message: verifyError,
-                    onConfirmed: checkVerification,
-                    onResend: resendEmail,
-                    compact: true,
+            child: AmaterasuPageFrame(
+              kind: AmaterasuPageKind.form,
+              child: Column(
+                children: [
+                  const AmaterasuHero(),
+                  const SizedBox(height: AmaterasuSpacing.lg),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AmaterasuSpacing.lg,
+                    ),
+                    child: AmaterasuEmailVerificationCard(
+                      title: l10n.authVerifyEmailTitle,
+                      description: l10n.authVerifyEmailDescription,
+                      confirmedText: l10n.authVerifyEmailConfirmed,
+                      resendText: l10n.authVerifyEmailResend,
+                      message: verifyError,
+                      onConfirmed: checkVerification,
+                      onResend: resendEmail,
+                      compact: true,
+                    ),
                   ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy40),
-              ],
+                  const SizedBox(height: AmaterasuSpacing.legacy40),
+                ],
+              ),
             ),
           ),
         ),
