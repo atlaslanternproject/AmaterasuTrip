@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.142.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Strumenti come le nuove tavole. Converti con \"Al volo\" (tre cambi pronti), Statistiche con quattro numeri, grafico della distanza tra le tappe e \"In breve\", Info paese divisa in Prima di partire / Sul posto / Se serve aiuto, Cerca con i risultati per sezione, Audit Trail con Tutto / Spese e i giorni, nuova pagina \"Aggiungi al calendario\" in Strumenti ed Esporta con la scelta a spunte del PDF, pacchetti pronti e codici di prenotazione spenti di serie."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Tools like the new boards. Convert with \"Quick\" (three ready conversions), Statistics with four numbers, a chart of the distance between stops and \"In short\", Country info in Before leaving / On site / If you need help, Search with results by section, Audit Trail with All / Expenses and days, a new \"Add to calendar\" page in Tools and Export with ticks for the PDF, ready packs and booking codes off by default."]
+    },
+    {
       "version": "1.141.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Itinerario e Mappa come le nuove tavole. Schede Giorni / Linea / Mappa con la riga sotto il titolo, minuti a piedi tra le tappe e \"Tempo stretto\" quando non bastano, \"Dormi a\" con l'alloggio della notte, vista Linea compatta con i giorni raggruppati per alloggio, mappa per giorno con tappe e chilometri, elenco dei giorni accanto al giorno sul computer; nella Mappa del viaggio la ricerca tra i posti e il pulsante Indicazioni."],
