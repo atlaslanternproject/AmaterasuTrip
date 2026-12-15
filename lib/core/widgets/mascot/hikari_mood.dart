@@ -29,6 +29,9 @@ abstract final class HikariMoods {
   static const guide = HikariMood.indica;
   static const tip = HikariMood.pensa;
   static const celebrate = HikariMood.festeggia;
+
+  /// Short messages (step 6q): happy, the closest is "festeggia".
+  static const toast = HikariMood.festeggia;
   static const countdown = HikariMood.pronta;
   static const deadlineSoon = HikariMood.sorpresa;
 }

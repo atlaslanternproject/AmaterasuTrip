@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_toast_hikari.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
@@ -39,7 +41,12 @@ void showAmaterasuToast(
   }
 
   entry = OverlayEntry(
-    builder: (_) => _ToastLayer(message: message, kind: kind, onClose: close),
+    builder: (_) => _ToastLayer(
+      message: message,
+      kind: kind,
+      onClose: close,
+      duration: duration,
+    ),
   );
   _current = entry;
   overlay.insert(entry);
@@ -58,8 +65,10 @@ class _ToastLayer extends StatelessWidget {
     required this.message,
     required this.kind,
     required this.onClose,
+    required this.duration,
   });
 
+  final Duration duration;
   final String message;
   final AmaterasuToastKind kind;
   final VoidCallback onClose;
@@ -98,27 +107,26 @@ class _ToastLayer extends StatelessWidget {
                 color: AmaterasuColors.surfaceCard,
                 borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                 elevation: 8,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.toastMaxWidth),
-                  child: Padding(
-                    padding: const EdgeInsets.all(AmaterasuSpacing.md),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(icon, color: color),
-                        const SizedBox(width: AmaterasuSpacing.sm2),
-                        Flexible(
-                          child: Text(
-                            message,
-                            style: const TextStyle(
-                              color: AmaterasuColors.textPrimary,
-                              fontSize: AmaterasuTextSize.body,
-                            ),
-                          ),
+                // Step 6q: coloured border, Hikari above, a bar that empties.
+                shape: amaterasuHikariToastEnabled
+                    ? RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.md2,
                         ),
-                      ],
-                    ),
+                        side: BorderSide(color: color),
+                      )
+                    : null,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.toastMaxWidth,
                   ),
+                  child: amaterasuHikariToastEnabled
+                      ? AmaterasuToastHikari(
+                          color: color,
+                          duration: duration,
+                          child: _content(icon, color),
+                        )
+                      : _content(icon, color),
                 ),
               ),
             ),
@@ -127,4 +135,24 @@ class _ToastLayer extends StatelessWidget {
       ],
     );
   }
+
+  Widget _content(IconData icon, Color color) => Padding(
+    padding: const EdgeInsets.all(AmaterasuSpacing.md),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: color),
+        const SizedBox(width: AmaterasuSpacing.sm2),
+        Flexible(
+          child: Text(
+            message,
+            style: const TextStyle(
+              color: AmaterasuColors.textPrimary,
+              fontSize: AmaterasuTextSize.body,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
