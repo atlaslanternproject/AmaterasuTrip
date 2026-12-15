@@ -10589,6 +10589,42 @@ abstract class AppLocalizations {
   /// **'All {count} nights have a place to stay'**
   String sectionsStaysAllCovered(int count);
 
+  /// No description provided for @placesAllIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} places of the trip, from every section'**
+  String placesAllIntro(int count);
+
+  /// No description provided for @placesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get placesAll;
+
+  /// No description provided for @placesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other places'**
+  String get placesOther;
+
+  /// No description provided for @placesOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Each place appears once, even if it is in more sections. Tap it to open it where it is saved.'**
+  String get placesOnce;
+
+  /// No description provided for @placesViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get placesViewList;
+
+  /// No description provided for @placesViewMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get placesViewMap;
+
   /// No description provided for @sectionsSummaryBucket.
   ///
   /// In en, this message translates to:

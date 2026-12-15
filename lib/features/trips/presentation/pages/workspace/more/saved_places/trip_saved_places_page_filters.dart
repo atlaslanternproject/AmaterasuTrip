@@ -102,4 +102,14 @@ extension _TripSavedPlacesFilters on _TripSavedPlacesPageState {
       onSelected: (v) => setState(() => _sort = v),
     ),
   ];
+
+  /// Blocco D (tavola LuoghiSalvati): il raccoglitore attorno all'elenco.
+  Widget _collect(Widget list) => amaterasuSectionsV2Enabled
+      ? TripPlacesCollector(
+          tripId: widget.tripId,
+          pill: _pill,
+          onPill: (p) => setState(() => _pill = p),
+          savedList: list,
+        )
+      : list;
 }

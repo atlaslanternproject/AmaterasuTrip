@@ -5751,6 +5751,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String placesAllIntro(int count) {
+    return 'Tutti i $count luoghi del viaggio, da ogni sezione';
+  }
+
+  @override
+  String get placesAll => 'Tutti';
+
+  @override
+  String get placesOther => 'Altri luoghi';
+
+  @override
+  String get placesOnce => 'Ogni luogo compare una volta sola, anche se è in più sezioni. Toccalo per aprirlo dove è salvato.';
+
+  @override
+  String get placesViewList => 'Elenco';
+
+  @override
+  String get placesViewMap => 'Mappa';
+
+  @override
   String sectionsSummaryBucket(int count, int members, int toVote) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
