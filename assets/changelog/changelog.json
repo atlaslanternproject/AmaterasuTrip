@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.141.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Itinerario e Mappa come le nuove tavole. Schede Giorni / Linea / Mappa con la riga sotto il titolo, minuti a piedi tra le tappe e \"Tempo stretto\" quando non bastano, \"Dormi a\" con l'alloggio della notte, vista Linea compatta con i giorni raggruppati per alloggio, mappa per giorno con tappe e chilometri, elenco dei giorni accanto al giorno sul computer; nella Mappa del viaggio la ricerca tra i posti e il pulsante Indicazioni."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Itinerary and Map like the new boards. Days / Line / Map tabs with the line under the title, minutes on foot between stops and \"Tight time\" when they are not enough, \"Sleep at\" with the stay of the night, compact Line view with the days grouped by stay, map per day with stops and kilometres, list of days beside the day on a computer; in the trip Map, search among the places and a Directions button."]
+    },
+    {
       "version": "1.140.0",
       "date": "2026-12-15",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): sezioni come le nuove tavole. Riga di riepilogo sotto ogni titolo (es. \"4 alloggi · 14 notti coperte\"), pannello Aggiungi con \"Incolla un link\", modifica a tendina con riepiloghi, \"Incolla una conferma\" che legge codici, voli e date dalla mail senza AI, vista Linea dei Trasporti, Note con \"Nota vuota / Da modello\", Ricordi Diario/Foto con il ricordo della sera, Checklist Prima/Dopo con la Valigia del ritorno e Luoghi salvati come raccoglitore di tutti i luoghi del viaggio."],
