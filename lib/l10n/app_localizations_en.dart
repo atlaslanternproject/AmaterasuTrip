@@ -4313,6 +4313,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportCodesNote => 'Off by default: the PDF can be forwarded.';
 
   @override
+  String exportPdfContains(String list) {
+    return 'Contains: $list';
+  }
+
+  @override
+  String exportPdfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tripMoreAudit => 'Audit Trail';
 
   @override

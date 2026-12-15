@@ -129,3 +129,37 @@ class TripPdfChoices extends StatelessWidget {
     );
   }
 }
+
+/// Blocco F (tavola ReportPagina1): "15 giorni" e "Contiene: …" in testa al
+/// PDF, già protetti per l'HTML.
+String tripPdfIntro(
+  AppLocalizations l10n, {
+  required int days,
+  required Set<TripPdfPart> parts,
+  required bool expenses,
+  required String Function(String) escape,
+}) {
+  final names = [
+    for (final p in TripPdfPart.values)
+      if (parts.contains(p))
+        switch (p) {
+          TripPdfPart.stays => l10n.tripMoreHotels,
+          TripPdfPart.transports => l10n.tripMoreTransport,
+          TripPdfPart.reservations => l10n.tripMoreBookings,
+          TripPdfPart.restaurants => l10n.tripMoreRestaurants,
+          TripPdfPart.memories => l10n.tripMoreMemories,
+        },
+    if (expenses) l10n.exportExpensesTitle,
+  ];
+  return '<p><strong>${escape(l10n.exportPdfDays(days))}</strong></p>'
+      '<p>${escape(l10n.exportPdfContains(names.join(' · ')))}</p>';
+}
+
+/// Days of the trip, both ends included (calendar days, no clock hours).
+int tripPdfDays(DateTime start, DateTime end) =>
+    DateTime.utc(
+      end.year,
+      end.month,
+      end.day,
+    ).difference(DateTime.utc(start.year, start.month, start.day)).inDays +
+    1;

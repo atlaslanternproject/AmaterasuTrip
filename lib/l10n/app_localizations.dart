@@ -8123,6 +8123,18 @@ abstract class AppLocalizations {
   /// **'Off by default: the PDF can be forwarded.'**
   String get exportCodesNote;
 
+  /// No description provided for @exportPdfContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains: {list}'**
+  String exportPdfContains(String list);
+
+  /// No description provided for @exportPdfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String exportPdfDays(int count);
+
   /// No description provided for @tripMoreAudit.
   ///
   /// In en, this message translates to:

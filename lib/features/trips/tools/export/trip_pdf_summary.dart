@@ -48,12 +48,13 @@ abstract final class TripPdfSummary {
     String extra = '',
     Set<TripPdfPart>? parts,
     bool codes = true,
+    String intro = '',
   }) {
     bool want(TripPdfPart p) => parts == null || parts.contains(p);
     String when(DateTime? day, String? time) => day == null
         ? ''
         : [dayOf(day), if (time != null) timeOf(time)].join(' ');
-    final out = StringBuffer();
+    final out = StringBuffer(intro);
     void table(
       TripPdfPart part,
       String title,

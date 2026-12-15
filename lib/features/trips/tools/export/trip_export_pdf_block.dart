@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/files/amaterasu_files.dart';
+import 'package:amaterasutrip/core/files/amaterasu_print_page.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
@@ -95,6 +96,15 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
         extra: extra,
         parts: amaterasuToolsV2Enabled ? _parts : null,
         codes: !amaterasuToolsV2Enabled || _codes,
+        intro: !amaterasuToolsV2Enabled
+            ? ''
+            : tripPdfIntro(
+                l10n,
+                days: tripPdfDays(trip.startDate, trip.endDate),
+                parts: _parts,
+                expenses: extra.isNotEmpty,
+                escape: amaterasuPrintEscape,
+              ),
       );
       if (!widget.print(html)) {
         showAmaterasuMessageOn(messenger, l10n.exportPdfBlocked);

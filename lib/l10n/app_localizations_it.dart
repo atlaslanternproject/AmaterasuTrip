@@ -4313,6 +4313,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportCodesNote => 'Spenti di serie: il PDF si può inoltrare.';
 
   @override
+  String exportPdfContains(String list) {
+    return 'Contiene: $list';
+  }
+
+  @override
+  String exportPdfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tripMoreAudit => 'Audit Trail';
 
   @override

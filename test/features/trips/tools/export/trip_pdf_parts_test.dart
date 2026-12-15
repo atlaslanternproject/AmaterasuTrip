@@ -45,4 +45,17 @@ void main() {
     expect(noStays, contains('drive.google.com'));
     expect(_html(parts: {}), isNot(contains('drive.google.com/drive')));
   });
+
+  test('giorni e Contiene', () {
+    expect(tripPdfDays(DateTime(2027, 3, 20), DateTime(2027, 4, 2)), 14);
+    final intro = tripPdfIntro(
+      AppLocalizationsIt(),
+      days: 15,
+      parts: {TripPdfPart.stays},
+      expenses: false,
+      escape: (s) => s,
+    );
+    expect(intro, contains('15 giorni'));
+    expect(intro, contains('Contiene: Hotel e alloggi'));
+  });
 }
