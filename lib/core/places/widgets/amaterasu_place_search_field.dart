@@ -33,7 +33,8 @@ class AmaterasuPlaceSearchField extends StatefulWidget {
 }
 
 class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
-  final _search = TextEditingController();
+  /// Text already written when opened from "Incolla un link" (block D).
+  final _search = TextEditingController(text: amaterasuTakePlaceSearchQuery());
 
   /// Focus at once when opened from "Cerca su Google Maps" (step 6d).
   final _autofocus = amaterasuTakePlaceSearchFirst();

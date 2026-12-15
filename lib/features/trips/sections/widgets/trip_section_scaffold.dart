@@ -74,7 +74,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final onAdd = amaterasuAddChoicesEnabled && searchesPlaces
-        ? () => tripSectionAddWithChoices(context, this.onAdd)
+        ? () => tripSectionAddWithChoices(context, this.onAdd, title: addLabel)
         : this.onAdd;
     // Redraw when the appearance choices change (date and time formats).
     ref.watch(amaterasuAppearanceProvider);

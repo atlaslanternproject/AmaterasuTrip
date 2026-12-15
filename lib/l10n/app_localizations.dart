@@ -10487,6 +10487,42 @@ abstract class AppLocalizations {
   /// **'Write the name, address and details yourself'**
   String get sectionsAddManualHint;
 
+  /// No description provided for @sectionsAddChoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to start: you can change everything later.'**
+  String get sectionsAddChoiceHint;
+
+  /// No description provided for @sectionsAddPasteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link'**
+  String get sectionsAddPasteLink;
+
+  /// No description provided for @sectionsAddPasteLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From Google Maps or the place\'s website'**
+  String get sectionsAddPasteLinkHint;
+
+  /// No description provided for @sectionsAddPasteLinkField.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get sectionsAddPasteLinkField;
+
+  /// No description provided for @sectionsAddPasteLinkGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get sectionsAddPasteLinkGo;
+
+  /// No description provided for @sectionsAddPasteLinkUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t find the name in the link: type it in the search.'**
+  String get sectionsAddPasteLinkUnknown;
+
   /// No description provided for @sectionsSummaryRestaurants.
   ///
   /// In en, this message translates to:

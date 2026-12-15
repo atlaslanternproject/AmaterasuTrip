@@ -5618,6 +5618,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsAddManualHint => 'Write the name, address and details yourself';
 
   @override
+  String get sectionsAddChoiceHint => 'Choose how to start: you can change everything later.';
+
+  @override
+  String get sectionsAddPasteLink => 'Paste a link';
+
+  @override
+  String get sectionsAddPasteLinkHint => 'From Google Maps or the place\'s website';
+
+  @override
+  String get sectionsAddPasteLinkField => 'Link';
+
+  @override
+  String get sectionsAddPasteLinkGo => 'Continue';
+
+  @override
+  String get sectionsAddPasteLinkUnknown => 'I can\'t find the name in the link: type it in the search.';
+
+  @override
   String sectionsSummaryRestaurants(int count, int other) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
