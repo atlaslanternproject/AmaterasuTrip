@@ -184,11 +184,15 @@ class _TripSectionListState<T extends TripSectionItem>
             item,
             open == null
                 ? _item(item)
-                : GestureDetector(
-                    key: Key('$keyPrefix-open-${item.id}'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => open(item),
-                    child: _item(item),
+                // Read as a button by screen readers (step 4a).
+                : Semantics(
+                    button: true,
+                    child: GestureDetector(
+                      key: Key('$keyPrefix-open-${item.id}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => open(item),
+                      child: _item(item),
+                    ),
                   ),
           );
           final group = groupOf?.call(item);

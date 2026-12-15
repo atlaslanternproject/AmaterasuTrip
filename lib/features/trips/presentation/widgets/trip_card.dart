@@ -60,42 +60,48 @@ class TripCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
-        child: Ink(
-          // 250 as always; taller only with enlarged text (130%, 200%).
-          height: 250 + 60 * _textGrowth(context),
-          decoration: BoxDecoration(
-            color: _surfaceColor,
-            borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
-            border: Border.all(
-              color: status == TripCardStatus.inProgress
-                  ? _accentColor.withValues(alpha: 0.72)
-                  : _borderColor.withValues(alpha: _isCompleted ? 0.48 : 0.72),
-              width: status == TripCardStatus.inProgress ? 1.25 : 1,
+    // Read as a button by screen readers (step 4a).
+    return Semantics(
+      button: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+          child: Ink(
+            // 250 as always; taller only with enlarged text (130%, 200%).
+            height: 250 + 60 * _textGrowth(context),
+            decoration: BoxDecoration(
+              color: _surfaceColor,
+              borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+              border: Border.all(
+                color: status == TripCardStatus.inProgress
+                    ? _accentColor.withValues(alpha: 0.72)
+                    : _borderColor.withValues(
+                        alpha: _isCompleted ? 0.48 : 0.72,
+                      ),
+                width: status == TripCardStatus.inProgress ? 1.25 : 1,
+              ),
+              boxShadow: status == TripCardStatus.inProgress
+                  ? [
+                      BoxShadow(
+                        color: _accentColor.withValues(alpha: 0.09),
+                        blurRadius: 24,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
             ),
-            boxShadow: status == TripCardStatus.inProgress
-                ? [
-                    BoxShadow(
-                      color: _accentColor.withValues(alpha: 0.09),
-                      blurRadius: 24,
-                      spreadRadius: 1,
-                    ),
-                  ]
-                : null,
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy19),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                _buildBackground(),
-                _buildImageTreatment(),
-                _buildContent(),
-              ],
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy19),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _buildBackground(),
+                  _buildImageTreatment(),
+                  _buildContent(),
+                ],
+              ),
             ),
           ),
         ),
