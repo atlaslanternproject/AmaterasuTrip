@@ -23,6 +23,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripManagementSettingsPage extends ConsumerStatefulWidget {
   const TripManagementSettingsPage({super.key, required this.tripId});
@@ -62,9 +63,7 @@ class _TripManagementSettingsPageState
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
+    showAmaterasuMessage(context, text, replace: true);
   }
 
   void _startInitialVerification(TripCloudArchive archive) {
@@ -603,9 +602,7 @@ class _TripManagementSettingsPageState
             ),
             Expanded(
               child: tripAsync.when(
-                loading: () => const Center(
-                  child: AmaterasuLoader(),
-                ),
+                loading: () => const Center(child: AmaterasuLoader()),
                 error: (_, _) =>
                     _CenteredMessage(text: l10n.tripManagementLoadError),
                 data: (trip) {
@@ -649,7 +646,12 @@ class _TripManagementSettingsPageState
 
                   return ListView(
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.sm2,
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
                       _SectionTitle(l10n.tripManagementArchiveSection),
                       const SizedBox(height: AmaterasuSpacing.sm),
@@ -828,7 +830,12 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm2,
+      ),
       child: Row(
         children: [
           IconButton(

@@ -40,6 +40,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 part 'bucket_activity_editor_part.dart';
 part 'bucket_activity_delete_request_part.dart';

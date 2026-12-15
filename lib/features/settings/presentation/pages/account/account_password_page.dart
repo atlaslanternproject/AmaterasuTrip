@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class AccountPasswordPage extends StatefulWidget {
   const AccountPasswordPage({super.key});
@@ -135,9 +136,7 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 
   @override
@@ -318,9 +317,7 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 
   @override
@@ -430,7 +427,10 @@ class _PasswordSubItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.legacy14,
+            vertical: 13,
+          ),
           child: Row(
             children: [
               Container(

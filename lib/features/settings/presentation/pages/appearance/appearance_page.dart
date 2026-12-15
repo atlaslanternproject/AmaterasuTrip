@@ -18,6 +18,7 @@ import 'appearance_currency_row.dart';
 import 'appearance_hikari_tips.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 part 'appearance_page_cards.dart';
 
@@ -37,7 +38,7 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     final ok = await ref
         .read(amaterasuAppearanceProvider.notifier)
         .update(value);
-    if (!ok) messenger.showSnackBar(SnackBar(content: Text(failed)));
+    if (!ok) showAmaterasuMessageOn(messenger, failed);
   }
 
   Widget _card(
@@ -80,7 +81,12 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
       ),
       body: ListView(
         key: const Key('appearance-page'),
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           Text(
             l10n.appearanceIntro,

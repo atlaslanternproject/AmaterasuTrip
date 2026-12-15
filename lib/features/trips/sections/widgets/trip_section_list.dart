@@ -27,6 +27,7 @@ import 'trip_section_quick_actions.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 part 'trip_section_list_item.dart';
 
@@ -109,9 +110,7 @@ class _TripSectionListState<T extends TripSectionItem>
     ref.read(tripSectionFocusProvider.notifier).set(null);
     if (!widget.items.any((item) => item.id == id)) {
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.tripSectionFocusHidden)));
+      showAmaterasuMessage(context, l10n.tripSectionFocusHidden);
       return;
     }
     setState(() => _lit = id);
@@ -167,7 +166,12 @@ class _TripSectionListState<T extends TripSectionItem>
       child: ListView.separated(
         key: Key('$keyPrefix-list'),
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.md,
+          AmaterasuSpacing.xs,
+          AmaterasuSpacing.md,
+          AmaterasuSpacing.xl,
+        ),
         itemCount: items.length + 1,
         separatorBuilder: (_, index) => SizedBox(
           height: index == 0 ? 0 : (view == TripSectionView.details ? 8 : 12),
@@ -196,7 +200,10 @@ class _TripSectionListState<T extends TripSectionItem>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm),
+                padding: const EdgeInsets.only(
+                  top: AmaterasuSpacing.sm,
+                  bottom: AmaterasuSpacing.sm,
+                ),
                 child: Text(
                   group,
                   key: Key('$keyPrefix-group-$group'),

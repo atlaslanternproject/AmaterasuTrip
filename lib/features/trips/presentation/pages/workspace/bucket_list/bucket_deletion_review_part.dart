@@ -142,7 +142,8 @@ extension _BucketDeletionReview on _TripBucketListPageState {
               child: ListView.separated(
                 padding: const EdgeInsets.all(AmaterasuSpacing.md),
                 itemCount: groups.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AmaterasuSpacing.legacy18),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: AmaterasuSpacing.legacy18),
                 itemBuilder: (context, index) {
                   final group = groups[index];
 
@@ -172,7 +173,9 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                         const SizedBox(height: AmaterasuSpacing.sm2),
                         for (final request in group.requests)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+                            padding: const EdgeInsets.only(
+                              bottom: AmaterasuSpacing.sm,
+                            ),
                             child: Text(
                               '${request.requestedByUid}: '
                               '${request.reason.isEmpty ? _l.bucketNoReasonProvided : request.reason}',
@@ -278,19 +281,14 @@ extension _BucketDeletionReview on _TripBucketListPageState {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            approve ? _l.bucketActivityDeleted : _l.bucketRequestRejected,
-          ),
-        ),
+      showAmaterasuMessage(
+        context,
+        approve ? _l.bucketActivityDeleted : _l.bucketRequestRejected,
       );
     } catch (_) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_l.bucketOperationNotCompletedRefresh)),
-      );
+      showAmaterasuMessage(context, _l.bucketOperationNotCompletedRefresh);
     } finally {
       if (mounted) await _refresh();
     }

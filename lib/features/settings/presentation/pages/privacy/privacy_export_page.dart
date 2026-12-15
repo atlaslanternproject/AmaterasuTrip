@@ -13,6 +13,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class PrivacyExportPage extends StatefulWidget {
   const PrivacyExportPage({
@@ -56,9 +57,9 @@ class _PrivacyExportPageState extends State<PrivacyExportPage> {
         PersonalDataExport.text(data),
       );
       if (!ok) throw StateError('download');
-      messenger.showSnackBar(SnackBar(content: Text(l10n.privacyExportDone)));
+      showAmaterasuMessageOn(messenger, l10n.privacyExportDone);
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.privacyExportError)));
+      showAmaterasuMessageOn(messenger, l10n.privacyExportError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -88,7 +89,11 @@ class _PrivacyExportPageState extends State<PrivacyExportPage> {
         const SizedBox(height: AmaterasuSpacing.sm2),
         Text(
           l10n.privacyExportBody,
-          style: const TextStyle(color: _textColor, fontSize: AmaterasuTextSize.body, height: 1.55),
+          style: const TextStyle(
+            color: _textColor,
+            fontSize: AmaterasuTextSize.body,
+            height: 1.55,
+          ),
         ),
         const SizedBox(height: AmaterasuSpacing.md),
         AmaterasuButton.primary(

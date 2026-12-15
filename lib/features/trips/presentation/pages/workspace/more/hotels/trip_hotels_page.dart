@@ -26,6 +26,7 @@ import 'widgets/trip_stays_filtered_view.dart';
 import 'widgets/trip_stays_list.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripHotelsPage extends ConsumerWidget {
   const TripHotelsPage({
@@ -73,7 +74,7 @@ class TripHotelsPage extends ConsumerWidget {
             initial == null ? repository.create(stay) : repository.update(stay),
       );
       if (saved) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.staysSaved)));
+        showAmaterasuMessageOn(messenger, l10n.staysSaved);
       }
     }
 
@@ -83,7 +84,12 @@ class TripHotelsPage extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 children: [
                   IconButton(

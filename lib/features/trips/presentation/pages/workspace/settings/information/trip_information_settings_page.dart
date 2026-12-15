@@ -27,6 +27,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripInformationSettingsPage extends ConsumerStatefulWidget {
   const TripInformationSettingsPage({super.key, required this.tripId});
@@ -70,9 +71,7 @@ class _TripInformationSettingsPageState
       backgroundColor: _backgroundColor,
       body: SafeArea(
         child: tripAsync.when(
-          loading: () => const Center(
-            child: AmaterasuLoader(),
-          ),
+          loading: () => const Center(child: AmaterasuLoader()),
           error: (error, stackTrace) => Center(
             child: Text(
               l10n.tripOverviewError,
@@ -95,7 +94,12 @@ class _TripInformationSettingsPageState
                 Expanded(
                   child: ListView(
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.sm2,
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
                       _buildInformationSection(context, l10n, trip),
                       const SizedBox(height: AmaterasuSpacing.legacy20),
@@ -113,7 +117,12 @@ class _TripInformationSettingsPageState
 
   Widget _buildHeader(BuildContext context, AppLocalizations l10n) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm2,
+      ),
       child: Row(
         children: [
           IconButton(
@@ -163,7 +172,12 @@ class _TripInformationSettingsPageState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18, AmaterasuSpacing.sm2),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy18,
+              AmaterasuSpacing.legacy18,
+              AmaterasuSpacing.legacy18,
+              AmaterasuSpacing.sm2,
+            ),
             child: Text(
               l10n.tripInformationSectionTitle,
               style: const TextStyle(
@@ -683,16 +697,17 @@ class _TripInformationSettingsPageState
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [AmaterasuLegacyVeils.c00000000, AmaterasuLegacyVeils.c99000000],
+                        colors: [
+                          AmaterasuLegacyVeils.c00000000,
+                          AmaterasuLegacyVeils.c99000000,
+                        ],
                       ),
                     ),
                   ),
                   if (_isUpdatingCover)
                     const ColoredBox(
                       color: AmaterasuLegacyVeils.c99000000,
-                      child: Center(
-                        child: AmaterasuLoader(),
-                      ),
+                      child: Center(child: AmaterasuLoader()),
                     ),
                 ],
               ),
@@ -730,7 +745,9 @@ class _TripInformationSettingsPageState
                     style: FilledButton.styleFrom(
                       backgroundColor: _accentColor,
                       foregroundColor: AmaterasuLegacySurfaces.cFF160B07,
-                      padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy14),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.legacy14,
+                      ),
                     ),
                     icon: const Icon(Icons.image_outlined),
                     label: Text(
@@ -959,9 +976,7 @@ class _TripInformationSettingsPageState
 
   // TODO(audit): C9 _showMessage (SnackBar) ripetuto in 6 file: valutare una funzione condivisa.
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 }
 
@@ -987,7 +1002,10 @@ class _InformationRow extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy18, vertical: AmaterasuSpacing.legacy14),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.legacy18,
+              vertical: AmaterasuSpacing.legacy14,
+            ),
             child: Row(
               children: [
                 Icon(
@@ -1060,7 +1078,11 @@ class _CoverFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AmaterasuLegacySurfaces.cFF35160F, AmaterasuLegacySurfaces.cFF1C100D, AmaterasuLegacySurfaces.cFF0D0908],
+          colors: [
+            AmaterasuLegacySurfaces.cFF35160F,
+            AmaterasuLegacySurfaces.cFF1C100D,
+            AmaterasuLegacySurfaces.cFF0D0908,
+          ],
         ),
       ),
       child: Center(

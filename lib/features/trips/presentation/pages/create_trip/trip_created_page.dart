@@ -16,6 +16,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripCreatedPage extends ConsumerStatefulWidget {
   const TripCreatedPage({
@@ -101,9 +102,7 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
         return;
       }
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.tripCreatedLinkCopied)));
+      showAmaterasuMessage(context, l10n.tripCreatedLinkCopied, replace: true);
     } catch (_) {
       _showInviteError();
     }
@@ -123,9 +122,11 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
         await Clipboard.setData(ClipboardData(text: url));
         if (!mounted) return;
 
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.tripCreatedLinkCopied)));
+        showAmaterasuMessage(
+          context,
+          l10n.tripCreatedLinkCopied,
+          replace: true,
+        );
         return;
       }
 
@@ -147,9 +148,7 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
 
     final l10n = AppLocalizations.of(context)!;
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.tripCreatedInviteError)));
+    showAmaterasuMessage(context, l10n.tripCreatedInviteError, replace: true);
   }
 
   @override
@@ -160,7 +159,12 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
       backgroundColor: _backgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy22, 34, AmaterasuSpacing.legacy22, AmaterasuSpacing.xl),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy22,
+            34,
+            AmaterasuSpacing.legacy22,
+            AmaterasuSpacing.xl,
+          ),
           child: Column(
             children: [
               const _SuccessHero(),
@@ -257,7 +261,11 @@ class _SuccessHero extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AmaterasuLegacyTones.cFF7A2E1D, AmaterasuLegacySurfaces.cFF351711, AmaterasuLegacySurfaces.cFF160D0A],
+            colors: [
+              AmaterasuLegacyTones.cFF7A2E1D,
+              AmaterasuLegacySurfaces.cFF351711,
+              AmaterasuLegacySurfaces.cFF160D0A,
+            ],
           ),
         ),
         child: Stack(

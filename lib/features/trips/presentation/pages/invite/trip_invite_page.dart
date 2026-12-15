@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repos
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripInvitePage extends ConsumerStatefulWidget {
   const TripInvitePage({super.key, required this.tripId, required this.token});
@@ -107,18 +108,13 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
                     'failed-precondition' => 'Verifica la tua email.',
                     _ => 'Impossibile confermare la partecipazione.',
                   };
-                  ScaffoldMessenger.of(
-                    this.context,
-                  ).showSnackBar(SnackBar(content: Text(message)));
+                  showAmaterasuMessage(this.context, message);
                 } catch (error) {
                   debugPrint('AMATERASU_JOIN_ERROR_TYPE: ${error.runtimeType}');
                   if (!mounted) return;
-                  ScaffoldMessenger.of(this.context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Impossibile confermare la partecipazione.',
-                      ),
-                    ),
+                  showAmaterasuMessage(
+                    this.context,
+                    'Impossibile confermare la partecipazione.',
                   );
                 }
               },

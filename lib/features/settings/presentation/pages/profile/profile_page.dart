@@ -19,6 +19,7 @@ import 'widgets/profile_header.dart';
 import 'widgets/profile_view_card.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -100,9 +101,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     final l10n = AppLocalizations.of(context)!;
 
     if (_bioController.text.trim().length > 200) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileBioTooLong)));
+      showAmaterasuMessage(context, l10n.profileBioTooLong);
 
       return false;
     }
@@ -145,9 +144,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         _isEditing = false;
       });
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileSaveSuccess)));
+      showAmaterasuMessage(context, l10n.profileSaveSuccess);
 
       return true;
     } catch (_) {
@@ -159,9 +156,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         _isSaving = false;
       });
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileSaveError)));
+      showAmaterasuMessage(context, l10n.profileSaveError);
 
       return false;
     }
@@ -220,9 +215,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
     final l10n = AppLocalizations.of(context)!;
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.profileUsernameChangeSuccess)));
+    showAmaterasuMessage(context, l10n.profileUsernameChangeSuccess);
   }
 
   Future<void> _consumeRecoveredProfilePhoto() async {
@@ -291,9 +284,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
       final l10n = AppLocalizations.of(context)!;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profilePhotoPickerError)));
+      showAmaterasuMessage(context, l10n.profilePhotoPickerError);
     }
   }
 
@@ -328,9 +319,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           return;
         }
 
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.profilePhotoRemoveError)));
+        showAmaterasuMessage(context, l10n.profilePhotoRemoveError);
       }
 
       return;
@@ -432,9 +421,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profilePhotoPickerError)));
+      showAmaterasuMessage(context, l10n.profilePhotoPickerError);
     }
   }
 
@@ -504,9 +491,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           ],
         ),
         body: profileAsync.when(
-          loading: () => const Center(
-            child: AmaterasuLoader(),
-          ),
+          loading: () => const Center(child: AmaterasuLoader()),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AmaterasuSpacing.lg),
@@ -578,7 +563,12 @@ class _ProfileContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.legacy20, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         ProfileHeader(profile: profile, onChangePhoto: onChangePhoto),
         const SizedBox(height: AmaterasuSpacing.lg),

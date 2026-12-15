@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
   const TripTravellerProfileEditPage({super.key, required this.tripId});
@@ -110,14 +111,11 @@ class _TripTravellerProfileEditPageState
       return true;
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _t(
-                'Salvataggio non riuscito. Riprova.',
-                'Unable to save. Please try again.',
-              ),
-            ),
+        showAmaterasuMessage(
+          context,
+          _t(
+            'Salvataggio non riuscito. Riprova.',
+            'Unable to save. Please try again.',
           ),
         );
       }
@@ -258,8 +256,7 @@ class _TripTravellerProfileEditPageState
           title: Text(_t('Il mio questionario', 'My questionnaire')),
         ),
         body: members.when(
-          loading: () =>
-              const Center(child: AmaterasuLoader()),
+          loading: () => const Center(child: AmaterasuLoader()),
           error: (error, stack) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AmaterasuSpacing.lg),
@@ -302,7 +299,12 @@ class _TripTravellerProfileEditPageState
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 660),
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.md, AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy40),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.legacy40,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -313,7 +315,10 @@ class _TripTravellerProfileEditPageState
                               AmaterasuRadius.lg,
                             ),
                             gradient: const LinearGradient(
-                              colors: [AmaterasuLegacyTones.cFF70261D, AmaterasuLegacySurfaces.cFF302018],
+                              colors: [
+                                AmaterasuLegacyTones.cFF70261D,
+                                AmaterasuLegacySurfaces.cFF302018,
+                              ],
                             ),
                             border: Border.all(
                               color: _gold.withValues(alpha: 0.5),

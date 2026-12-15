@@ -32,6 +32,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class CreateTripPage extends ConsumerStatefulWidget {
   const CreateTripPage({super.key});
@@ -280,7 +281,9 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Padding(
-                          padding: EdgeInsets.only(top: AmaterasuSpacing.legacy6),
+                          padding: EdgeInsets.only(
+                            top: AmaterasuSpacing.legacy6,
+                          ),
                           child: Icon(
                             Icons.circle,
                             color: AmaterasuColors.accentBudget,
@@ -403,9 +406,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 
   Future<void> _createTrip() async {
@@ -571,7 +572,12 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.sm, AmaterasuSpacing.legacy18, AmaterasuSpacing.xl),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.sm,
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.xl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -595,7 +601,10 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
               ),
               const SizedBox(height: AmaterasuSpacing.lg),
               Padding(
-                padding: const EdgeInsets.only(left: AmaterasuSpacing.xs, bottom: 9),
+                padding: const EdgeInsets.only(
+                  left: AmaterasuSpacing.xs,
+                  bottom: 9,
+                ),
                 child: Text(
                   l10n.createTripDates,
                   style: const TextStyle(

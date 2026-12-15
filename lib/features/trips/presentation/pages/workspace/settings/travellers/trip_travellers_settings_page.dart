@@ -23,6 +23,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripTravellersSettingsPage extends ConsumerStatefulWidget {
   const TripTravellersSettingsPage({super.key, required this.tripId});
@@ -408,9 +409,7 @@ class _TripTravellersSettingsPageState
 
   // TODO(audit): C9 _showMessage (SnackBar) ripetuto in 6 file: valutare una funzione condivisa.
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 
   Future<void> _refresh() async {
@@ -450,7 +449,12 @@ class _TripTravellersSettingsPageState
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+                  padding: const EdgeInsets.fromLTRB(
+                    AmaterasuSpacing.legacy20,
+                    AmaterasuSpacing.sm2,
+                    AmaterasuSpacing.legacy20,
+                    AmaterasuSpacing.xl,
+                  ),
                   children: [
                     _InviteCard(
                       enabled: canInvite && trip != null,
@@ -485,7 +489,9 @@ class _TripTravellersSettingsPageState
                     const SizedBox(height: AmaterasuSpacing.legacy10),
                     membersAsync.when(
                       loading: () => const Padding(
-                        padding: EdgeInsets.symmetric(vertical: AmaterasuSpacing.xl),
+                        padding: EdgeInsets.symmetric(
+                          vertical: AmaterasuSpacing.xl,
+                        ),
                         child: Center(child: AmaterasuLoader()),
                       ),
                       error: (error, stackTrace) => _MessageCard(
@@ -518,7 +524,9 @@ class _TripTravellersSettingsPageState
                                     _openMember(members[index], access),
                               ),
                               if (index != members.length - 1)
-                                const SizedBox(height: AmaterasuSpacing.legacy10),
+                                const SizedBox(
+                                  height: AmaterasuSpacing.legacy10,
+                                ),
                             ],
                           ],
                         );
@@ -550,7 +558,12 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm2,
+      ),
       child: Row(
         children: [
           IconButton(
@@ -941,7 +954,10 @@ class _TinyBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm, vertical: AmaterasuSpacing.legacy3),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.sm,
+        vertical: AmaterasuSpacing.legacy3,
+      ),
       decoration: BoxDecoration(
         color: _TripTravellersSettingsPageState._accentColor.withValues(
           alpha: 0.12,
@@ -1006,7 +1022,12 @@ class _MemberDetailsSheet extends StatelessWidget {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xs,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

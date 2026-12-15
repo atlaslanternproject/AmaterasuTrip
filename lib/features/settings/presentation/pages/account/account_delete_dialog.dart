@@ -15,6 +15,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class AccountDeleteDialog extends ConsumerStatefulWidget {
   const AccountDeleteDialog({super.key});
@@ -114,9 +115,7 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
           ? l10n.accountDeleteBlockedByTrips
           : l10n.accountDeleteError;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      showAmaterasuMessage(context, message);
     } finally {
       if (mounted) {
         setState(() {
@@ -201,7 +200,9 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
                       },
                 borderRadius: BorderRadius.circular(AmaterasuRadius.sm),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: AmaterasuSpacing.xs,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -219,7 +220,9 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
                       const SizedBox(width: AmaterasuSpacing.xs),
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
+                          padding: const EdgeInsets.only(
+                            top: AmaterasuSpacing.sm2,
+                          ),
                           child: Text(
                             l10n.accountDeleteDialogConfirmation,
                             style: const TextStyle(
@@ -270,7 +273,9 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
               backgroundColor: _dangerColor,
               foregroundColor: AmaterasuColors.white,
               disabledBackgroundColor: _dangerColor.withValues(alpha: 0.25),
-              disabledForegroundColor: AmaterasuColors.white.withValues(alpha: 0.45),
+              disabledForegroundColor: AmaterasuColors.white.withValues(
+                alpha: 0.45,
+              ),
             ),
             child: Text(l10n.accountDeleteConfirmButton),
           ),

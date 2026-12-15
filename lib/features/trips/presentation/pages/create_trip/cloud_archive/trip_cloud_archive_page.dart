@@ -13,6 +13,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripCloudArchivePage extends ConsumerStatefulWidget {
   const TripCloudArchivePage({super.key, this.currentArchive});
@@ -46,7 +47,12 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
       builder: (context) {
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.xs, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy18),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy18,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.legacy18,
+              AmaterasuSpacing.legacy18,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,15 +183,11 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
         return;
       }
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.tripCloudGoogleDriveError,
-            ),
-          ),
-        );
+      showAmaterasuMessage(
+        context,
+        AppLocalizations.of(context)!.tripCloudGoogleDriveError,
+        replace: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -217,7 +219,12 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
       body: SafeArea(
         top: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy18, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy18, AmaterasuSpacing.xl),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.xl,
+          ),
           children: [
             Text(
               l10n.tripCloudHeading,
@@ -432,7 +439,9 @@ class _ProviderCard extends StatelessWidget {
                     color: isSelected
                         ? _accentColor.withValues(alpha: 0.12)
                         : AmaterasuColors.surfaceRaised,
-                    borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
+                    borderRadius: BorderRadius.circular(
+                      AmaterasuRadius.legacy13,
+                    ),
                   ),
                   child: isLoading
                       ? const SizedBox(

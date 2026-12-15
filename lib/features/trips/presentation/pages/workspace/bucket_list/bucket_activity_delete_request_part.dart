@@ -12,7 +12,9 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
       context: dialogContext,
       builder: (context) => AlertDialog(
         backgroundColor: AmaterasuColors.surfaceSheet,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AmaterasuRadius.lg2)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+        ),
         title: Text(_l.bucketRequestDeletion),
         content: Text(_l.bucketDeleteRequestBody),
         actions: [
@@ -89,16 +91,12 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
         activityId: activity.id,
       );
       if (dialogContext.mounted) {
-        ScaffoldMessenger.of(dialogContext).showSnackBar(
-          SnackBar(content: Text(_l.bucketRequestSentTheActivity)),
-        );
+        showAmaterasuMessage(dialogContext, _l.bucketRequestSentTheActivity);
       }
       return true;
     } catch (_) {
       if (dialogContext.mounted) {
-        ScaffoldMessenger.of(dialogContext).showSnackBar(
-          SnackBar(content: Text(_l.bucketRequestFailedOrAlready)),
-        );
+        showAmaterasuMessage(dialogContext, _l.bucketRequestFailedOrAlready);
       }
       return false;
     }
