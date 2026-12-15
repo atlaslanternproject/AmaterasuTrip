@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.136.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): il report spese si può aggiungere al PDF del viaggio."],
+      "en": ["Expenses (in preparation, not visible yet): the expenses report can be added to the trip PDF."]
+    },
+    {
       "version": "1.135.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): sul computer spese e grafici affiancati e la vista a tabella."],
