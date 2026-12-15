@@ -5,6 +5,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 class TripNameField extends StatelessWidget {
   const TripNameField({
@@ -32,7 +33,12 @@ class TripNameField extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         border: Border.all(color: _borderColor),
       ),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.legacy10, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy10),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.legacy10,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy10,
+      ),
       child: Row(
         children: [
           const Icon(Icons.luggage_outlined, color: _creamColor, size: 24),
@@ -63,6 +69,7 @@ class TripNameField extends StatelessWidget {
           ),
           if (controller.text.isNotEmpty)
             IconButton(
+              tooltip: AppLocalizations.of(context)!.uiClear,
               onPressed: controller.clear,
               visualDensity: VisualDensity.compact,
               icon: const Icon(

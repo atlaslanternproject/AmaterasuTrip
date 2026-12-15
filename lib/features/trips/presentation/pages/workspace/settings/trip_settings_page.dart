@@ -66,10 +66,18 @@ class TripSettingsPage extends ConsumerWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 children: [
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).backButtonTooltip,
                     onPressed: () => context.go('/trips/$tripId'),
                     icon: const Icon(
                       Icons.arrow_back_rounded,
@@ -105,7 +113,12 @@ class TripSettingsPage extends ConsumerWidget {
             ),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.lg),
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.sm2,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.lg,
+                ),
                 itemCount: items.length,
                 separatorBuilder: (context, index) =>
                     const SizedBox(height: AmaterasuSpacing.legacy10),

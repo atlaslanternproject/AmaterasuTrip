@@ -42,7 +42,10 @@ extension _BucketMethodPageView on _TripBucketListPageState {
           key: ValueKey(label + value),
           initialValue: value,
           dropdownColor: surface,
-          style: const TextStyle(color: cream, fontSize: AmaterasuTextSize.label),
+          style: const TextStyle(
+            color: cream,
+            fontSize: AmaterasuTextSize.label,
+          ),
           decoration: InputDecoration(
             labelText: label,
             labelStyle: const TextStyle(color: muted),
@@ -127,14 +130,20 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                       const SizedBox(height: AmaterasuSpacing.legacy5),
                       Text(
                         item.city,
-                        style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.label),
+                        style: const TextStyle(
+                          color: muted,
+                          fontSize: AmaterasuTextSize.label,
+                        ),
                       ),
                       const SizedBox(height: AmaterasuSpacing.legacy5),
                       Text(
                         item.customCategory?.trim().isNotEmpty == true
                             ? item.customCategory!
                             : _typeLabel(item.type),
-                        style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.label),
+                        style: const TextStyle(
+                          color: muted,
+                          fontSize: AmaterasuTextSize.label,
+                        ),
                       ),
                       const SizedBox(height: AmaterasuSpacing.legacy6),
                       Text(
@@ -161,7 +170,10 @@ extension _BucketMethodPageView on _TripBucketListPageState {
               const SizedBox(height: AmaterasuSpacing.legacy10),
               Text(
                 _l.bucketYourPriority,
-                style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.label),
+                style: const TextStyle(
+                  color: muted,
+                  fontSize: AmaterasuTextSize.label,
+                ),
               ),
               const SizedBox(height: AmaterasuSpacing.legacy6),
               Row(
@@ -169,7 +181,9 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                   for (final priority in BucketPriority.values)
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.only(right: AmaterasuSpacing.legacy5),
+                        padding: const EdgeInsets.only(
+                          right: AmaterasuSpacing.legacy5,
+                        ),
                         child: FilledButton(
                           style: FilledButton.styleFrom(
                             backgroundColor: votes[uid] == priority
@@ -195,11 +209,19 @@ extension _BucketMethodPageView on _TripBucketListPageState {
     Widget bucketFilterPanel(void Function(VoidCallback) update) {
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.legacy18, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy18,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+        ),
         decoration: const BoxDecoration(
           color: surface,
           border: Border(
-            bottom: BorderSide(color: AmaterasuLegacyTones.cFF503629, width: 1.6),
+            bottom: BorderSide(
+              color: AmaterasuLegacyTones.cFF503629,
+              width: 1.6,
+            ),
           ),
         ),
         child: Column(
@@ -310,7 +332,10 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             const SizedBox(height: AmaterasuSpacing.sm2),
             Text(
               _l.bucketSortDirection,
-              style: const TextStyle(color: cream, fontSize: AmaterasuTextSize.bodySmall),
+              style: const TextStyle(
+                color: cream,
+                fontSize: AmaterasuTextSize.bodySmall,
+              ),
             ),
             const SizedBox(height: AmaterasuSpacing.sm),
             SegmentedButton<bool>(
@@ -354,10 +379,18 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.legacy6),
+                  padding: const EdgeInsets.fromLTRB(
+                    AmaterasuSpacing.md,
+                    AmaterasuSpacing.sm,
+                    AmaterasuSpacing.md,
+                    AmaterasuSpacing.legacy6,
+                  ),
                   child: Row(
                     children: [
                       IconButton(
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
                         onPressed: () => context.go('/trips/${widget.tripId}'),
                         icon: const Icon(
                           Icons.arrow_back_ios_new_rounded,
@@ -424,19 +457,26 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                                                   _l.bucketFiltersAndSorting,
                                                   style: const TextStyle(
                                                     color: cream,
-                                                    fontSize: AmaterasuTextSize.title,
+                                                    fontSize:
+                                                        AmaterasuTextSize.title,
                                                     fontWeight: FontWeight.w700,
                                                   ),
                                                 ),
                                               ),
                                               IconButton(
+                                                tooltip:
+                                                    MaterialLocalizations.of(
+                                                      context,
+                                                    ).closeButtonTooltip,
                                                 onPressed: () =>
                                                     Navigator.pop(sheetContext),
                                                 icon: const Icon(Icons.close),
                                               ),
                                             ],
                                           ),
-                                          const SizedBox(height: AmaterasuSpacing.sm2),
+                                          const SizedBox(
+                                            height: AmaterasuSpacing.sm2,
+                                          ),
                                           bucketFilterPanel((change) {
                                             setState(change);
                                             setSheetState(() {});
@@ -499,7 +539,12 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                     onRefresh: _refresh,
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.legacy14, AmaterasuSpacing.md, AmaterasuSpacing.legacy30),
+                      padding: const EdgeInsets.fromLTRB(
+                        AmaterasuSpacing.md,
+                        AmaterasuSpacing.legacy14,
+                        AmaterasuSpacing.md,
+                        AmaterasuSpacing.legacy30,
+                      ),
                       children: [
                         _pendingDeletionEntry(),
                         FutureBuilder<int>(
@@ -508,7 +553,9 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                             final total = snapshot.data;
 
                             return Padding(
-                              padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
+                              padding: const EdgeInsets.only(
+                                bottom: AmaterasuSpacing.sm2,
+                              ),
                               child: Text(
                                 total == null
                                     ? _l.bucketCountingActivities
@@ -527,7 +574,10 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                         if (_hasMore)
                           Text(
                             _l.bucketFiltersApplyToLoaded,
-                            style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.label),
+                            style: const TextStyle(
+                              color: muted,
+                              fontSize: AmaterasuTextSize.label,
+                            ),
                           ),
                         if (_loading)
                           const Center(child: AmaterasuLoader())

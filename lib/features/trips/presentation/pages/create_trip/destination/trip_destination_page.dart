@@ -248,6 +248,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.of(context).pop(),
           icon: const Icon(Icons.arrow_back_rounded, color: _creamColor),
         ),
@@ -266,7 +267,12 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy20, AmaterasuSpacing.lg),
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.legacy10,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.lg,
+                ),
                 children: [
                   DestinationSearchField(
                     controller: _searchController,
@@ -287,7 +293,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
 
                   if (_searching || _loadingDetails)
                     const Padding(
-                      padding: EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy18),
+                      padding: EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.legacy18,
+                      ),
                       child: Center(child: AmaterasuLoader()),
                     ),
 
@@ -296,7 +304,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                       padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
                       decoration: BoxDecoration(
                         color: _surfaceColor,
-                        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.md2,
+                        ),
                         border: Border.all(
                           color: _accentColor.withValues(alpha: 0.5),
                         ),
@@ -333,7 +343,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                       _predictions.isEmpty &&
                       destination == null)
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy18),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.legacy18,
+                      ),
                       child: Text(
                         l10n.destinationPickerNoResults,
                         textAlign: TextAlign.center,
@@ -344,7 +356,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                   if (_predictions.isNotEmpty)
                     ..._predictions.map(
                       (prediction) => Padding(
-                        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
+                        padding: const EdgeInsets.only(
+                          bottom: AmaterasuSpacing.legacy10,
+                        ),
                         child: DestinationResultCard(
                           flag: '',
                           title: prediction.primaryText,
@@ -360,7 +374,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                       padding: const EdgeInsets.all(AmaterasuSpacing.md),
                       decoration: BoxDecoration(
                         color: _surfaceColor,
-                        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.legacy18,
+                        ),
                         border: Border.all(
                           color: _accentColor.withValues(alpha: 0.65),
                         ),
@@ -389,7 +405,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                             child: destination.flagEmoji.isNotEmpty
                                 ? Text(
                                     destination.flagEmoji,
-                                    style: const TextStyle(fontSize: AmaterasuTextSize.legacy25),
+                                    style: const TextStyle(
+                                      fontSize: AmaterasuTextSize.legacy25,
+                                    ),
                                   )
                                 : const Icon(
                                     Icons.location_on_rounded,
@@ -424,7 +442,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                                 ],
                                 if (destination.country != null &&
                                     destination.country!.isNotEmpty) ...[
-                                  const SizedBox(height: AmaterasuSpacing.legacy7),
+                                  const SizedBox(
+                                    height: AmaterasuSpacing.legacy7,
+                                  ),
                                   Text(
                                     destination.country!,
                                     style: const TextStyle(
@@ -450,7 +470,12 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
             ),
 
             Container(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy18),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.legacy18,
+              ),
               decoration: const BoxDecoration(
                 color: _backgroundColor,
                 border: Border(top: BorderSide(color: _borderColor)),

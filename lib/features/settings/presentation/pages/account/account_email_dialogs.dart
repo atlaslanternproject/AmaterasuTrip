@@ -116,6 +116,9 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
             decoration: InputDecoration(
               labelText: l10n.accountEmailCurrentPassword,
               suffixIcon: IconButton(
+                tooltip: _obscurePassword
+                    ? AppLocalizations.of(context)!.uiShowPassword
+                    : AppLocalizations.of(context)!.uiHidePassword,
                 onPressed: () {
                   setState(() {
                     _obscurePassword = !_obscurePassword;

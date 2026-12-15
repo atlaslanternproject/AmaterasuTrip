@@ -79,7 +79,9 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy18),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.legacy20,
+            ),
             child: Text(
               widget.title,
               style: const TextStyle(
@@ -91,12 +93,17 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
           ),
           const SizedBox(height: AmaterasuSpacing.md),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+            ),
             child: TextField(
               controller: _searchController,
               autofocus: false,
               textInputAction: TextInputAction.search,
-              style: const TextStyle(color: _titleColor, fontSize: AmaterasuTextSize.legacy15),
+              style: const TextStyle(
+                color: _titleColor,
+                fontSize: AmaterasuTextSize.legacy15,
+              ),
               cursorColor: _accentColor,
               onChanged: (value) {
                 setState(() {
@@ -114,6 +121,9 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                 ),
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).closeButtonTooltip,
                         onPressed: () {
                           _searchController.clear();
 
@@ -163,7 +173,12 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                 : ListView.separated(
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.lg),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      0,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.lg,
+                    ),
                     itemCount: currencies.length,
                     separatorBuilder: (_, _) => Divider(
                       height: 1,
@@ -196,7 +211,9 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                                     0xFFD96C32,
                                   ).withValues(alpha: 0.12)
                                 : _fieldColor,
-                            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
+                            borderRadius: BorderRadius.circular(
+                              AmaterasuRadius.sm2,
+                            ),
                             border: Border.all(
                               color: isSelected
                                   ? const Color(
@@ -208,7 +225,9 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Padding(
-                              padding: const EdgeInsets.all(AmaterasuSpacing.legacy6),
+                              padding: const EdgeInsets.all(
+                                AmaterasuSpacing.legacy6,
+                              ),
                               child: Text(
                                 currency.symbol,
                                 style: const TextStyle(

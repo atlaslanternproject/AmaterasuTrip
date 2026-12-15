@@ -51,6 +51,7 @@ class DestinationSearchField extends StatelessWidget {
         ),
         suffixIcon: controller.text.isNotEmpty
             ? IconButton(
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 onPressed: () {
                   controller.clear();
                   onChanged('');

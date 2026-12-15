@@ -62,9 +62,7 @@ class TripPrivacySettingsPage extends ConsumerWidget {
             ),
             Expanded(
               child: tripAsync.when(
-                loading: () => const Center(
-                  child: AmaterasuLoader(),
-                ),
+                loading: () => const Center(child: AmaterasuLoader()),
                 error: (error, stackTrace) =>
                     _CenteredMessage(text: l10n.tripPrivacyLoadError),
                 data: (trip) {
@@ -109,7 +107,12 @@ class TripPrivacySettingsPage extends ConsumerWidget {
 
                   return ListView(
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.sm2,
+                      AmaterasuSpacing.legacy20,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
                       _SectionTitle(l10n.tripPrivacyAccessSection),
 
@@ -257,10 +260,16 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm2,
+      ),
       child: Row(
         children: [
           IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: onBack,
             icon: const Icon(
               Icons.arrow_back_rounded,

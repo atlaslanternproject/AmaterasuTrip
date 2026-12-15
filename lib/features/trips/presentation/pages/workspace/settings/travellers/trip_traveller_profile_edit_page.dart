@@ -125,7 +125,9 @@ class _TripTravellerProfileEditPageState
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.tripTravellerQuizUnsavedTitle),
+        title: Text(
+          AppLocalizations.of(context)!.tripTravellerQuizUnsavedTitle,
+        ),
         content: Text(
           AppLocalizations.of(context)!.tripTravellerQuizUnsavedBody,
         ),
@@ -239,6 +241,7 @@ class _TripTravellerProfileEditPageState
           backgroundColor: _background,
           foregroundColor: _cream,
           leading: IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: _saving ? null : _back,
             icon: const Icon(Icons.arrow_back_rounded),
           ),
@@ -317,7 +320,9 @@ class _TripTravellerProfileEditPageState
                               ),
                               const SizedBox(height: AmaterasuSpacing.md),
                               Text(
-                                AppLocalizations.of(context)!.tripTravellerQuizHeading,
+                                AppLocalizations.of(
+                                  context,
+                                )!.tripTravellerQuizHeading,
                                 style: const TextStyle(
                                   color: _cream,
                                   fontSize: AmaterasuTextSize.legacy26,
@@ -326,7 +331,9 @@ class _TripTravellerProfileEditPageState
                               ),
                               const SizedBox(height: AmaterasuSpacing.legacy10),
                               Text(
-                                AppLocalizations.of(context)!.tripTravellerQuizIntro,
+                                AppLocalizations.of(
+                                  context,
+                                )!.tripTravellerQuizIntro,
                                 style: const TextStyle(
                                   color: _muted,
                                   fontSize: AmaterasuTextSize.body,
@@ -338,19 +345,25 @@ class _TripTravellerProfileEditPageState
                         ),
                         const SizedBox(height: AmaterasuSpacing.lg),
                         _question(
-                          title: AppLocalizations.of(context)!.tripTravellerQuizQuestionInternet,
+                          title: AppLocalizations.of(
+                            context,
+                          )!.tripTravellerQuizQuestionInternet,
                           value: _internet,
                           onChanged: _changeInternet,
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy14),
                         _question(
-                          title: AppLocalizations.of(context)!.tripTravellerQuizQuestionChecked,
+                          title: AppLocalizations.of(
+                            context,
+                          )!.tripTravellerQuizQuestionChecked,
                           value: _checked,
                           onChanged: _changeChecked,
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy14),
                         _question(
-                          title: AppLocalizations.of(context)!.tripTravellerQuizQuestionCabin,
+                          title: AppLocalizations.of(
+                            context,
+                          )!.tripTravellerQuizQuestionCabin,
                           value: _cabin,
                           onChanged: _changeCabin,
                         ),
@@ -368,8 +381,12 @@ class _TripTravellerProfileEditPageState
                               : const Icon(Icons.save_outlined),
                           label: Text(
                             _saving
-                                ? AppLocalizations.of(context)!.tripTravellerQuizSaving
-                                : AppLocalizations.of(context)!.tripTravellerQuizSave,
+                                ? AppLocalizations.of(
+                                    context,
+                                  )!.tripTravellerQuizSaving
+                                : AppLocalizations.of(
+                                    context,
+                                  )!.tripTravellerQuizSave,
                           ),
                           style: FilledButton.styleFrom(
                             backgroundColor: _vermilion,

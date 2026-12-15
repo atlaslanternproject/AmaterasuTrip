@@ -126,6 +126,7 @@ class _TripInformationSettingsPageState
       child: Row(
         children: [
           IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: () => context.go('/trips/${widget.tripId}/settings'),
             icon: const Icon(Icons.arrow_back_rounded, color: _titleColor),
           ),

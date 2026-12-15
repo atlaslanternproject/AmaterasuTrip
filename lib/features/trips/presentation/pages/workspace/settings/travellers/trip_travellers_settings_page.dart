@@ -568,6 +568,7 @@ class _Header extends StatelessWidget {
       child: Row(
         children: [
           IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: onBack,
             icon: const Icon(
               Icons.arrow_back_rounded,
@@ -1004,9 +1005,7 @@ class _MemberDetailsSheet extends StatelessWidget {
         ? l10n.tripTravellersOwnerRole
         : l10n.tripTravellersTravelerRole;
 
-    final name =
-        tripMemberShownName(member) ??
-        l10n.tripTravellersTravelerRole;
+    final name = tripMemberShownName(member) ?? l10n.tripTravellersTravelerRole;
 
     final joinedAt = member.joinedAt == null
         ? l10n.tripTravellersUnknown
