@@ -1917,6 +1917,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseShortestNote => 'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".';
 
   @override
+  String speseDailyGroup(String value) {
+    return 'Group: $value per day';
+  }
+
+  @override
+  String speseDailyMine(String value) {
+    return 'You: $value per day';
+  }
+
+  @override
+  String speseDailyDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'over $count days',
+      one: 'over 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get speseNewTitle => 'New expense';
 
   @override

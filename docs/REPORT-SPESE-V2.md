@@ -20,6 +20,7 @@ storage.rules, nessun deploy, nessun dato riscritto.
 | 4 Budget, computer, report | spese-v2/budget-computer-report | 1.131.0+155 | Parziale |
 | 5 Pulizia | spese-v2/pulizia | 1.132.0+156 | Fatto |
 | Regola dei 3 giorni | spese-v2/regola-3-giorni | 1.133.0+157 | Fatto, da pubblicare |
+| 4 completato | spese-v2/budget-computer | dalla 1.134.0+158 | vedi sotto |
 
 ### 1 Base
 - Conti più corti: `budget_min_transfers.dart` (app) e
@@ -59,8 +60,9 @@ storage.rules, nessun deploy, nessun dato riscritto.
 ### 4 Budget, computer, report
 - Fatto: "Report spese" (CSV o PDF) solo nella pagina Esporta del viaggio;
   nella pagina Spese resta solo Aggiorna.
-- Non fatto: budget Il mio / Del gruppo con media al giorno, tabella e
-  grafici sul computer, report dentro un unico PDF insieme al resto.
+- Fatto (1.134.0): media al giorno nel riepilogo del budget (Del gruppo:
+  media del gruppo e la tua; Il mio: una media), giorni dal primo
+  all'ultimo giorno con spese.
 
 ### 5 Pulizia
 - Guardiano `test/guardians/spese_v2_components_test.dart`: in

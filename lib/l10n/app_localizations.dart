@@ -3767,6 +3767,24 @@ abstract class AppLocalizations {
   /// **'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".'**
   String get speseShortestNote;
 
+  /// No description provided for @speseDailyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {value} per day'**
+  String speseDailyGroup(String value);
+
+  /// No description provided for @speseDailyMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {value} per day'**
+  String speseDailyMine(String value);
+
+  /// No description provided for @speseDailyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{over 1 day} other{over {count} days}}'**
+  String speseDailyDays(int count);
+
   /// No description provided for @speseNewTitle.
   ///
   /// In en, this message translates to:

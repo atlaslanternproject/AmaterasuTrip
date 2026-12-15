@@ -106,6 +106,15 @@ budget-revision-apply.ts usato anche da approveBudgetRevision (stesso
 comportamento, test con emulatori emu_settle_revision); nell'app
 spese_v2_revision_rule.dart nel pannello delle modifiche. NON pubblicata: il
 deploy lo fa Yato dopo il backup (ordine nelle note private).
+Passo 4 completato (spese-v2/budget-computer, dalla 1.134.0). Valutazione
+(regola 1): (a) esistono già il riepilogo del budget (Gruppo/Personali), i
+grafici e il PDF del viaggio; (b) si riusa identico (BudgetCategoryTotals,
+pill comuni, BudgetExportWriter) e si aggiunge solo dietro l'interruttore;
+(c) tocca budget_category_dashboard_summary, trip_expenses_page,
+trip_export_pdf_block; test v2, golden, budget, export.
+4a (1.134.0): media al giorno (spese_v2_daily_average.dart) nel riepilogo:
+Del gruppo = media del gruppo e la tua, Il mio = una media; giorni dal primo
+all'ultimo con spese. Solo lettura, nessun calcolo dei debiti.
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)

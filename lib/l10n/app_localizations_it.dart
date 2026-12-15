@@ -1917,6 +1917,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get speseShortestNote => 'È una proposta: ogni rimborso si segna poi qui sotto con \"Ho pagato\" e \"Confermo\".';
 
   @override
+  String speseDailyGroup(String value) {
+    return 'Gruppo: $value al giorno';
+  }
+
+  @override
+  String speseDailyMine(String value) {
+    return 'Tu: $value al giorno';
+  }
+
+  @override
+  String speseDailyDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'su $count giorni',
+      one: 'su 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get speseNewTitle => 'Nuova spesa';
 
   @override

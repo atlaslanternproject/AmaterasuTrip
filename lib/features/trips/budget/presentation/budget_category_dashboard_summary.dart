@@ -144,6 +144,15 @@ extension _BudgetCategoryDashboardStateSummary
             ),
           ),
         const Divider(height: 30),
+        // Spese v2: media al giorno ("Il mio" o "Del gruppo").
+        if (amaterasuSpeseV2Enabled && converted > 0)
+          SpeseV2DailyAverage(
+            daily: daily,
+            total: total,
+            myShare: myShare,
+            currency: target,
+            personal: _chartPersonal,
+          ),
         if (ordered.isEmpty)
           Text(
             l10n.b6NoExpenses,
