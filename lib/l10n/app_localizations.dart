@@ -9533,6 +9533,24 @@ abstract class AppLocalizations {
   /// **'Add details'**
   String get sectionsAddDetails;
 
+  /// No description provided for @sectionsStepBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get sectionsStepBack;
+
+  /// No description provided for @sectionsStepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get sectionsStepNext;
+
+  /// No description provided for @sectionsStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String sectionsStepOf(int step, int total);
+
   /// No description provided for @sectionsAddChoiceTitle.
   ///
   /// In en, this message translates to:

@@ -5048,6 +5048,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsAddDetails => 'Aggiungi dettagli';
 
   @override
+  String get sectionsStepBack => 'Indietro';
+
+  @override
+  String get sectionsStepNext => 'Avanti';
+
+  @override
+  String sectionsStepOf(int step, int total) {
+    return 'Passo $step di $total';
+  }
+
+  @override
   String get sectionsAddChoiceTitle => 'Come vuoi aggiungerlo?';
 
   @override

@@ -13,6 +13,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_editor_panel.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
+import 'trip_section_editor_steps.dart';
+import 'trip_section_wide_save.dart';
 
 export 'trip_section_editor_save.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -90,22 +92,24 @@ class TripSectionEditorFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    if (amaterasuEditorLayoutEnabled) return _withLabelsAbove(context, l10n);
+    // Step 6l: a new item is created step by step (one block per step).
+    final steps = amaterasuStepperEditorsEnabled && isNew
+        ? tripSectionStepsOf(children, _isDetail)
+        : const <Widget>[];
+    if (steps.length > 1) {
+      return TripSectionEditorSteps(
+        keyPrefix: keyPrefix,
+        title: title,
+        steps: steps,
+        messages: messages,
+        saving: saving,
+        onSave: onSave,
+      );
+    }
+    if (amaterasuEditorLayoutEnabled) {
+      return tripSectionLabelsAbove(context, _column(context, l10n));
+    }
     return _column(context, l10n);
-  }
-
-  /// Step 6e: labels above the fields and "Salva" full width at the bottom.
-  Widget _withLabelsAbove(BuildContext context, AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    return Theme(
-      data: theme.copyWith(
-        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-          floatingLabelBehavior: FloatingLabelBehavior.always,
-          alignLabelWithHint: true,
-        ),
-      ),
-      child: _column(context, l10n),
-    );
   }
 
   Widget _column(BuildContext context, AppLocalizations l10n) {
@@ -156,30 +160,10 @@ class TripSectionEditorFrame extends StatelessWidget {
           ),
         if (saving) const AmaterasuLoader(),
         if (amaterasuEditorLayoutEnabled)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AmaterasuSpacing.md,
-              AmaterasuSpacing.sm,
-              AmaterasuSpacing.md,
-              AmaterasuSpacing.sm2,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AmaterasuButton.large(
-                  key: Key('$keyPrefix-save'),
-                  label: l10n.sectionsSave,
-                  loading: saving,
-                  onPressed: onSave,
-                ),
-                AmaterasuButton.tertiary(
-                  label: l10n.sectionsCancel,
-                  onPressed: saving
-                      ? null
-                      : () => Navigator.pop(context, false),
-                ),
-              ],
-            ),
+          TripSectionWideSave(
+            keyPrefix: keyPrefix,
+            saving: saving,
+            onSave: onSave,
           )
         else
           Padding(
