@@ -95,6 +95,11 @@ della pagina Spese resta solo Aggiorna). Parziali: il report è a sé (CSV o PDF
 non ancora "insieme al resto" in un unico PDF; 4a (budget Il mio / Del gruppo
 con media al giorno e Hikari) e 4b (tabella e grafici sul computer) non fatti:
 il budget per categoria di oggi resta com'è.
+Passo 5 (spese-v2/pulizia, 1.132.0): guardiano spese_v2_components_test,
+prove manuali (sezione 9 della checklist del budget), docs/REPORT-SPESE-V2.md
+con i file vecchi da togliere dopo il tuo ok (NON tolti). Migrazione: non serve
+(stessi documenti di oggi). Decisioni del 15/12: regola dei 3 giorni SÌ (senza
+deploy), pagatori multipli NO (idea 2.x).
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)
