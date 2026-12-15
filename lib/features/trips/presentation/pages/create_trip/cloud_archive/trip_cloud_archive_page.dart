@@ -347,7 +347,7 @@ class _LocationOptionTile extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _TripCloudArchivePageState._titleColor,
-                        fontSize: 14.5,
+                        fontSize: AmaterasuTextSize.legacy14_5,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

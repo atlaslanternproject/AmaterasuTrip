@@ -38,11 +38,7 @@ void main() {
       'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/budget_user_settlement_summary_data.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/cloud_archive/google_drive_folder_browser_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/trips_page.dart', // da sistemare
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_widgets.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero.dart', // da sistemare
     ];
     final pattern = RegExp(r'fontSize:\s*\d');
     final result = guardianCheck(

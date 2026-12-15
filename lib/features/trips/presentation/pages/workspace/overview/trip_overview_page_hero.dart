@@ -89,7 +89,7 @@ class _TripHero extends StatelessWidget {
                   style: const TextStyle(
                     color: _titleColor,
                     fontFamily: 'serif',
-                    fontSize: 38,
+                    fontSize: AmaterasuTextSize.legacy38,
                     height: 1.02,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.8,

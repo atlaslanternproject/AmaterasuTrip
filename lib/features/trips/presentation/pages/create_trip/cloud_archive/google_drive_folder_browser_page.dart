@@ -543,7 +543,7 @@ class _GoogleDriveFolderBrowserPageState
               children: [
                 Text(
                   _l10n.driveBrowserTripFolder,
-                  style: TextStyle(color: _secondaryTextColor, fontSize: 11.5),
+                  style: TextStyle(color: _secondaryTextColor, fontSize: AmaterasuTextSize.legacy11_5),
                 ),
                 const SizedBox(height: AmaterasuSpacing.xs),
                 Text(

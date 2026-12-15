@@ -226,7 +226,7 @@ class TripsPage extends ConsumerWidget {
             l10n.tripsTitle,
             style: const TextStyle(
               color: _titleColor,
-              fontSize: 32,
+              fontSize: AmaterasuTextSize.legacy32,
               height: 1.05,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.9,
