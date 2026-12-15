@@ -3,6 +3,7 @@
 // i dettagli e li passa a [onPicked], che compila i campi della sezione.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'amaterasu_place_search_first.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 
@@ -33,6 +34,9 @@ class AmaterasuPlaceSearchField extends StatefulWidget {
 
 class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
   final _search = TextEditingController();
+
+  /// Focus at once when opened from "Cerca su Google Maps" (step 6d).
+  final _autofocus = amaterasuTakePlaceSearchFirst();
   List<DestinationPrediction>? _results;
   String? _error;
   bool _busy = false;
@@ -96,6 +100,7 @@ class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
               child: TextField(
                 key: Key('${widget.keyPrefix}-search'),
                 controller: _search,
+                autofocus: _autofocus,
                 onSubmitted: (_) => _find(),
                 decoration: InputDecoration(labelText: l10n.placesSearchHint),
               ),

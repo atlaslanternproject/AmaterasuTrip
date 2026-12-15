@@ -5006,6 +5006,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsAddDetails => 'Aggiungi dettagli';
 
   @override
+  String get sectionsAddChoiceTitle => 'Come vuoi aggiungerlo?';
+
+  @override
+  String get sectionsAddSearchMaps => 'Cerca su Google Maps';
+
+  @override
+  String get sectionsAddSearchMapsHint => 'Trovi il posto e indirizzo e posizione si compilano da soli';
+
+  @override
+  String get sectionsAddManual => 'Inserisci a mano';
+
+  @override
+  String get sectionsAddManualHint => 'Scrivi tu nome, indirizzo e dettagli';
+
+  @override
   String get stripPrevious => 'Indietro';
 
   @override

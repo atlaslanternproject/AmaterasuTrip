@@ -102,6 +102,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
       title: l10n.tripSavedPlacesTitle,
       addLabel: l10n.savedPlaceAdd,
       onAdd: _edit,
+      searchesPlaces: true,
       items: ref.watch(tripSavedPlacesProvider(tripId)),
       emptyIcon: Icons.bookmark_rounded,
       emptyText: l10n.savedPlaceEmpty,

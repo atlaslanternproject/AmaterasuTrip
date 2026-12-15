@@ -9449,6 +9449,36 @@ abstract class AppLocalizations {
   /// **'Add details'**
   String get sectionsAddDetails;
 
+  /// No description provided for @sectionsAddChoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to add it?'**
+  String get sectionsAddChoiceTitle;
+
+  /// No description provided for @sectionsAddSearchMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Google Maps'**
+  String get sectionsAddSearchMaps;
+
+  /// No description provided for @sectionsAddSearchMapsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the place and the address and position fill in by themselves'**
+  String get sectionsAddSearchMapsHint;
+
+  /// No description provided for @sectionsAddManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get sectionsAddManual;
+
+  /// No description provided for @sectionsAddManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the name, address and details yourself'**
+  String get sectionsAddManualHint;
+
   /// No description provided for @stripPrevious.
   ///
   /// In en, this message translates to:

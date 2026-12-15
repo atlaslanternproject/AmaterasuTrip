@@ -5006,6 +5006,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsAddDetails => 'Add details';
 
   @override
+  String get sectionsAddChoiceTitle => 'How do you want to add it?';
+
+  @override
+  String get sectionsAddSearchMaps => 'Search Google Maps';
+
+  @override
+  String get sectionsAddSearchMapsHint => 'Find the place and the address and position fill in by themselves';
+
+  @override
+  String get sectionsAddManual => 'Enter manually';
+
+  @override
+  String get sectionsAddManualHint => 'Write the name, address and details yourself';
+
+  @override
   String get stripPrevious => 'Back';
 
   @override

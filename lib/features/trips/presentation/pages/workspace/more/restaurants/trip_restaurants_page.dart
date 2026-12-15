@@ -105,6 +105,7 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
       title: l10n.tripRestaurantsTitle,
       addLabel: l10n.restaurantAdd,
       onAdd: _edit,
+      searchesPlaces: true,
       items: ref.watch(tripRestaurantsProvider(tripId)),
       emptyIcon: Icons.restaurant_rounded,
       emptyText: l10n.restaurantEmpty,

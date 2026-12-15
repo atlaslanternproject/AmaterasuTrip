@@ -17,6 +17,7 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_fixed_header_page.da
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_add_button.dart';
+import 'trip_section_add_choices.dart';
 import 'trip_section_empty.dart';
 import 'trip_section_header.dart';
 
@@ -33,6 +34,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     required this.emptyText,
     required this.body,
     this.top,
+    this.searchesPlaces = false,
   });
 
   final String tripId;
@@ -48,9 +50,15 @@ class TripSectionScaffold<T> extends ConsumerWidget {
   /// Shown above the content and the empty state (e.g. tabs).
   final Widget? top;
 
+  /// The section searches places: "+" asks how to add (step 6d).
+  final bool searchesPlaces;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final onAdd = amaterasuAddChoicesEnabled && searchesPlaces
+        ? () => tripSectionAddWithChoices(context, this.onAdd)
+        : this.onAdd;
     // Redraw when the appearance choices change (date and time formats).
     ref.watch(amaterasuAppearanceProvider);
     final header = TripSectionHeader(
