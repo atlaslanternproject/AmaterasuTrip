@@ -107,3 +107,7 @@ const bool amaterasuSectionsV2Enabled = amaterasuPreview;
 /// Decisione 18 "Da approvare" (interruttore separato): inviti leggibili,
 /// ospiti, Info paese ampliata, note automatiche.
 const bool amaterasuToApproveEnabled = amaterasuPreview;
+
+/// Blocco E: Itinerario e Mappa come le tavole (ItinGiorni, ItinLinea,
+/// ItinMappa, ItinComputer, MappaSezione).
+const bool amaterasuItineraryV2Enabled = amaterasuPreview;

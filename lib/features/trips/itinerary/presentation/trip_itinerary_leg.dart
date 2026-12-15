@@ -1,6 +1,7 @@
 // Tratto tra due tappe consecutive dell'Itinerario: distanza in linea
 // d'aria (km o miglia secondo Aspetto) e "Apri a piedi su Google Maps"
-// (nessuna API di percorso, AmaterasuLinkOpener.openMaps).
+// (nessuna API di percorso, AmaterasuLinkOpener.openMaps). Blocco E: minuti a
+// piedi stimati e "Tempo stretto" (trip_itinerary_walk.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
+import '../models/trip_itinerary_walk.dart';
 import 'trip_itinerary_day_content.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -39,6 +41,11 @@ class TripItineraryLeg extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final km = TripItineraryLogic.distanceKm(from.place, to.place)!;
+    final distance = TripItineraryLogic.distanceLabel(km, actions.units);
+    final walk = tripItineraryWalkMinutes(km);
+    final gap = tripItineraryGapMinutes(from, to);
+    final v2 = amaterasuItineraryV2Enabled;
+    final tight = v2 && gap != null && gap < walk;
     return Padding(
       key: Key('itinerary-leg-${from.id}'),
       padding: const EdgeInsets.fromLTRB(
@@ -59,12 +66,16 @@ class TripItineraryLeg extends StatelessWidget {
             color: AmaterasuColors.textMuted,
           ),
           Text(
-            l10n.itineraryLeg(
-              TripItineraryLogic.distanceLabel(km, actions.units),
-              to.title,
-            ),
-            style: const TextStyle(
-              color: AmaterasuColors.textMuted,
+            tight
+                ? l10n.itineraryTight(gap, walk, distance)
+                : v2
+                ? l10n.itineraryWalkMinutes(walk, distance)
+                : l10n.itineraryLeg(distance, to.title),
+            key: tight ? Key('itinerary-tight-${from.id}') : null,
+            style: TextStyle(
+              color: tight
+                  ? AmaterasuColors.accentGold
+                  : AmaterasuColors.textMuted,
               fontSize: AmaterasuTextSize.label,
             ),
           ),

@@ -8339,6 +8339,90 @@ abstract class AppLocalizations {
   /// **'Open walking route on Google Maps'**
   String get itineraryWalk;
 
+  /// No description provided for @itineraryWalkMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'~{minutes} min on foot · {distance}'**
+  String itineraryWalkMinutes(int minutes, String distance);
+
+  /// No description provided for @itineraryTight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tight time: {gap} min between the stops, on foot it takes {walk} ({distance})'**
+  String itineraryTight(int gap, int walk, String distance);
+
+  /// No description provided for @itinerarySleepAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep at: {name}'**
+  String itinerarySleepAt(String name);
+
+  /// No description provided for @itineraryTabDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get itineraryTabDays;
+
+  /// No description provided for @itineraryTabLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get itineraryTabLine;
+
+  /// No description provided for @itineraryTabMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get itineraryTabMap;
+
+  /// No description provided for @itinerarySubDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count, plural, =1{1 day} other{{count} days}}'**
+  String itinerarySubDays(String name, int count);
+
+  /// No description provided for @itinerarySubLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole trip at a glance'**
+  String get itinerarySubLine;
+
+  /// No description provided for @itinerarySubMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map · by day and by area'**
+  String get itinerarySubMap;
+
+  /// No description provided for @itineraryLineNights.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count, plural, =1{1 night} other{{count} nights}}'**
+  String itineraryLineNights(String name, int count);
+
+  /// No description provided for @itineraryLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to open it.'**
+  String get itineraryLineHint;
+
+  /// No description provided for @itineraryLineNoStay.
+  ///
+  /// In en, this message translates to:
+  /// **'No place to stay'**
+  String get itineraryLineNoStay;
+
+  /// No description provided for @itineraryMapAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get itineraryMapAll;
+
+  /// No description provided for @itineraryMapDaySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop} other{{count} stops}} · {distance}'**
+  String itineraryMapDaySummary(int count, String distance);
+
   /// No description provided for @itineraryMapsFailed.
   ///
   /// In en, this message translates to:

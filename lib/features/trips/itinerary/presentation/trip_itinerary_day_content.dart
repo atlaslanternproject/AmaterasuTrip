@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_leg.dart';
@@ -25,7 +28,11 @@ class TripItineraryActions {
     this.launch,
     this.onReorder,
     this.onInfo,
+    this.sleepOf,
   });
+
+  /// Blocco E: "Dormi a" del giorno (null: nessun alloggio).
+  final String? Function(DateTime day)? sleepOf;
 
   final ValueChanged<TripItineraryItem> onEdit;
   final ValueChanged<TripItineraryItem> onDelete;
@@ -100,9 +107,33 @@ class TripItineraryDayContent extends StatelessWidget {
       onUp: move(i, -1),
       onDown: move(i, 1),
     );
+    final sleep = amaterasuItineraryV2Enabled
+        ? actions.sleepOf?.call(items.first.day)
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (sleep != null)
+          Padding(
+            key: const Key('itinerary-sleep'),
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.bed_rounded,
+                  size: 18,
+                  color: AmaterasuColors.accentAmber,
+                ),
+                const SizedBox(width: AmaterasuSpacing.sm),
+                Expanded(
+                  child: Text(
+                    l10n.itinerarySleepAt(sleep),
+                    style: const TextStyle(color: AmaterasuColors.textPrimary),
+                  ),
+                ),
+              ],
+            ),
+          ),
         for (final (a, b) in TripItineraryLogic.overlaps(numbered))
           TripItineraryNotice(
             key: Key('itinerary-overlap-${a.id}'),

@@ -6,6 +6,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import '../models/trip_itinerary_walk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
@@ -176,6 +177,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
         ),
       ),
       canDelete: (i) => i.createdByUid == _uid || trip?.ownerUid == _uid,
+      sleepOf: (d) => tripItinerarySleepAt(catalog, d),
       onEdit: (shown) => _run(() async {
         // The saved item (not the row with the name of the element).
         final i = liveOf(

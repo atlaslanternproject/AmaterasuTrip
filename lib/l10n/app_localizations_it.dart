@@ -4428,6 +4428,78 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itineraryWalk => 'Apri a piedi su Google Maps';
 
   @override
+  String itineraryWalkMinutes(int minutes, String distance) {
+    return '~$minutes min a piedi · $distance';
+  }
+
+  @override
+  String itineraryTight(int gap, int walk, String distance) {
+    return 'Tempo stretto: $gap min tra le tappe, a piedi ne servono $walk ($distance)';
+  }
+
+  @override
+  String itinerarySleepAt(String name) {
+    return 'Dormi a: $name';
+  }
+
+  @override
+  String get itineraryTabDays => 'Giorni';
+
+  @override
+  String get itineraryTabLine => 'Linea';
+
+  @override
+  String get itineraryTabMap => 'Mappa';
+
+  @override
+  String itinerarySubDays(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get itinerarySubLine => 'Tutto il viaggio a colpo d\'occhio';
+
+  @override
+  String get itinerarySubMap => 'Mappa · per giorno e per zona';
+
+  @override
+  String itineraryLineNights(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notti',
+      one: '1 notte',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get itineraryLineHint => 'Tocca un giorno per aprirlo.';
+
+  @override
+  String get itineraryLineNoStay => 'Senza alloggio';
+
+  @override
+  String get itineraryMapAll => 'Tutti';
+
+  @override
+  String itineraryMapDaySummary(int count, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tappe',
+      one: '1 tappa',
+    );
+    return '$_temp0 · $distance';
+  }
+
+  @override
   String get itineraryMapsFailed => 'Impossibile aprire Google Maps.';
 
   @override
