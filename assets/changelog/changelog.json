@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.137.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): pagine in una colonna centrata sul computer, logo senza sfondo, barre laterali uguali, card con lo stesso stile ovunque, titoli in Noto Serif."],
+      "en": ["2.0.0 look (in preparation, not visible yet): pages in a centred column on the computer, logo without background, matching side bars, the same card style everywhere, titles in Noto Serif."]
+    },
+    {
       "version": "1.136.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): il report spese si può aggiungere al PDF del viaggio."],
