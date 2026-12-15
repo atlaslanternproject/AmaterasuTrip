@@ -10,6 +10,25 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro del 15/12/2026 (prompt "secondo giro lungo")
+### B1 - Completamento UI (ui/completamento, 1.125.7)
+Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e
+AmaterasuPrimaryButton, showAmaterasuMessage e AmaterasuDates; (b) si unisce
+(PrimaryButton -> AmaterasuButton.large; colori quasi uguali -> un nome) e si
+riusa identico (token, AmaterasuDates, tripMemberShownName); (c) tocca quasi
+tutti i file fuori dalle spese; test: golden prima di tutto (test/golden), guardiani,
+schermate al 130%/200%; spenti gli interruttori l'aspetto resta identico.
+Fatto: golden di 7 schermate; interruttore di anteprima (AMATERASU_ANTEPRIMA);
+tema completo in lib/core/theme/components (interruttore amaterasuNewThemeEnabled);
+colori doppi uniti; pulsanti uniti; messaggi brevi come toast con l'interruttore;
+numeri -> token in tutte le aree (valori fuori scala = token "legacy", identici da
+spenti); 48 SnackBar al componente unico; 7 date; 18 testi _t(); username nei
+viaggiatori; tooltip nei moduli approvati; Semantics; test 130%/200%; guardiano
+delle misure di pagina.
+Non fatto qui (motivo): 52 showDialog con contenuto proprio e i pulsanti/campi
+con stile proprio: spostarli cambia l'aspetto, vanno con B2-f e B3 (dietro
+interruttore). I 5 menu "tre puntini" hanno tutti più voci: nessuno diventa cestino.
+
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)
 - D1: l'elenco degli alloggi usa il segno comune tripSectionFocusProvider (Cerca e "Portami alla selezione" della Mappa): scorre fino all'alloggio e lo evidenzia 3 secondi.

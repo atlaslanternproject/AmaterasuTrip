@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.125.7",
+      "date": "2026-12-15",
+      "it": ["Impostazioni del viaggio > Viaggiatori: si vede sempre lo username, mai il nome completo.","Novità, Conformità, invito e card dei viaggi usano il formato della data scelto in Aspetto.","Testo grande (130% e 200%): accesso e card dei viaggi non escono più dallo spazio.","Pulizia interna della grafica (colori, misure e messaggi da un solo posto): l'aspetto resta lo stesso."],
+      "en": ["Trip settings > Travellers: always the username, never the full name.","What's new, Compliance, invite and trip cards use the date format chosen in Appearance.","Large text (130% and 200%): sign-in and trip cards no longer overflow.","Internal clean-up of the graphics (colours, sizes and messages from one place): the look stays the same."]
+    },
+    {
       "version": "1.125.6",
       "date": "2026-12-15",
       "it": ["Nuovo logo di Amaterasu Trip: icona del sito, icona dell'app installata e logo nelle pagine di accesso."],
