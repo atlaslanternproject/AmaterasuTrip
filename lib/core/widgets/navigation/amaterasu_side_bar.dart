@@ -1,7 +1,8 @@
 // Barra laterale della navigazione (passo 5a): stretta sul tablet (icona e
 // nome sotto, larga AmaterasuLayout.railWidth) e larga sul computer (logo in
 // alto, icona e nome in riga, larga AmaterasuLayout.sideBarWidth). Stesse
-// voci e stessi colori della barra in basso.
+// voci e stessi colori della barra in basso. Con amaterasuTripSideBarEnabled
+// la barra larga usa le stesse voci della barra del viaggio (decisione 6).
 
 import 'package:flutter/material.dart';
 
@@ -17,6 +18,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_nav_destinations.dart';
+import 'amaterasu_side_bar_tile.dart';
 
 class AmaterasuSideBar extends StatelessWidget {
   const AmaterasuSideBar({
@@ -64,12 +66,20 @@ class AmaterasuSideBar extends StatelessWidget {
                     ),
             ),
           for (final (i, d) in destinations.indexed)
-            _Item(
-              destination: d,
-              selected: i == selectedIndex,
-              wide: wide,
-              onTap: () => onSelected(i),
-            ),
+            if (wide && amaterasuTripSideBarEnabled)
+              AmaterasuSideBarTile(
+                icon: i == selectedIndex ? d.selectedIcon : d.icon,
+                label: d.label,
+                selected: i == selectedIndex,
+                onTap: () => onSelected(i),
+              )
+            else
+              _Item(
+                destination: d,
+                selected: i == selectedIndex,
+                wide: wide,
+                onTap: () => onSelected(i),
+              ),
         ],
       ),
     ),

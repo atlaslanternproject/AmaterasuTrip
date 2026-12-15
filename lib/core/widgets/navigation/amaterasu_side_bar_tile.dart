@@ -1,5 +1,6 @@
-// Voce e titolo di gruppo della barra laterale del viaggio (passo 6r):
-// icona e nome in riga, voce attiva con fondo ambra leggero.
+// Voce e titolo di gruppo delle barre laterali (passo 6r, comune dalle
+// fondamenta 2.0.0 alla barra del viaggio e a quella globale): icona e nome
+// in riga, voce attiva con fondo ambra leggero.
 
 import 'package:flutter/material.dart';
 
@@ -8,8 +9,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
-class TripSideBarTile extends StatelessWidget {
-  const TripSideBarTile({
+class AmaterasuSideBarTile extends StatelessWidget {
+  const AmaterasuSideBarTile({
     super.key,
     required this.icon,
     required this.label,
@@ -85,8 +86,8 @@ class TripSideBarTile extends StatelessWidget {
   }
 }
 
-class TripSideBarGroupTitle extends StatelessWidget {
-  const TripSideBarGroupTitle(this.title, {super.key});
+class AmaterasuSideBarGroupTitle extends StatelessWidget {
+  const AmaterasuSideBarGroupTitle(this.title, {super.key});
 
   final String title;
 

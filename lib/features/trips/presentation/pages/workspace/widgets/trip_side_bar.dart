@@ -23,7 +23,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/t
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_side_bar_header.dart';
-import 'trip_side_bar_tile.dart';
+import 'package:amaterasutrip/core/widgets/navigation/amaterasu_side_bar_tile.dart';
 
 class TripSideBar extends ConsumerWidget {
   const TripSideBar({
@@ -76,13 +76,13 @@ class TripSideBar extends ConsumerWidget {
               onTap: () => context.go('/trips/$tripId/more/search'),
             ),
             for (final (i, d) in destinations.indexed)
-              TripSideBarTile(
+              AmaterasuSideBarTile(
                 icon: i == selectedIndex ? d.selectedIcon : d.icon,
                 label: d.label,
                 selected: i == selectedIndex,
                 onTap: () => onSelected(i),
               ),
-            TripSideBarTile(
+            AmaterasuSideBarTile(
               icon: Icons.settings_rounded,
               label: l10n.tripMoreSettings,
               selected: location.startsWith(settings),
@@ -112,9 +112,9 @@ class TripSideBar extends ConsumerWidget {
                     l10n,
                     tripId,
                   )) ...[
-                    TripSideBarGroupTitle(title),
+                    AmaterasuSideBarGroupTitle(title),
                     for (final item in items)
-                      TripSideBarTile(
+                      AmaterasuSideBarTile(
                         icon: item.icon,
                         label: item.title,
                         selected: location.startsWith(item.route),
