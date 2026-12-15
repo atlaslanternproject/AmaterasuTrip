@@ -58,6 +58,7 @@ import '../features/trips/tools/country_info/trip_country_info_page.dart';
 import '../features/trips/tools/weather/trip_weather_page.dart';
 import '../features/trips/tools/audit/trip_audit_page.dart';
 import '../features/trips/tools/export/trip_export_page.dart';
+import '../features/trips/tools/export/trip_calendar_page.dart';
 import '../features/trips/tools/search/trip_search_page.dart';
 import '../features/trips/tools/stats/trip_stats_page.dart';
 import '../features/settings/presentation/pages/account/account_page.dart';
@@ -459,6 +460,12 @@ final amaterasuRouter = GoRouter(
           path: '/trips/:tripId/more/export',
           builder: (context, state) =>
               TripExportPage(tripId: state.pathParameters['tripId']!),
+        ),
+        // STRUMENTI > AGGIUNGI AL CALENDARIO (blocco F, decisione 16)
+        GoRoute(
+          path: '/trips/:tripId/more/calendar',
+          builder: (context, state) =>
+              TripCalendarPage(tripId: state.pathParameters['tripId']!),
         ),
         // ALTRO > STATISTICHE (nuova tappa 3b)
         GoRoute(

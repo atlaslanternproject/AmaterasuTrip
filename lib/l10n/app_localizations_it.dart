@@ -4026,6 +4026,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripMoreExportSubtitle => 'Calendario .ics e PDF del viaggio';
 
   @override
+  String get tripMoreCalendar => 'Aggiungi al calendario';
+
+  @override
+  String get tripMoreCalendarSubtitle => 'Alloggi, trasporti e prenotazioni nel tuo calendario';
+
+  @override
   String get exportTitle => 'Esporta';
 
   @override
@@ -4056,6 +4062,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportIcsFailed => 'Download non riuscito: riprova dal browser.';
+
+  @override
+  String get calendarIntro => 'Scarica il file del calendario e aprilo con Google Calendar, Apple, Outlook o un altro calendario. Il file non si aggiorna da solo: se il viaggio cambia, scaricalo di nuovo.';
+
+  @override
+  String get calendarCheckInOut => 'Check-in e check-out';
+
+  @override
+  String calendarEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventi',
+      one: '1 evento',
+      zero: 'nessun evento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarDownload => 'Scarica il calendario (.ics)';
+
+  @override
+  String get calendarOnlyYou => 'Il file lo scarichi solo tu: non crea link condivisi.';
 
   @override
   String exportIcsCode(String code) {

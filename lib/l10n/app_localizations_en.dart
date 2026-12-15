@@ -4026,6 +4026,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreExportSubtitle => 'Trip calendar (.ics) and PDF';
 
   @override
+  String get tripMoreCalendar => 'Add to calendar';
+
+  @override
+  String get tripMoreCalendarSubtitle => 'Stays, transport and bookings in your calendar';
+
+  @override
   String get exportTitle => 'Export';
 
   @override
@@ -4056,6 +4062,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportIcsFailed => 'Download failed: try again from the browser.';
+
+  @override
+  String get calendarIntro => 'Download the calendar file and open it with Google Calendar, Apple, Outlook or another calendar. The file does not update by itself: if the trip changes, download it again.';
+
+  @override
+  String get calendarCheckInOut => 'Check-in and check-out';
+
+  @override
+  String calendarEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+      zero: 'no events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarDownload => 'Download the calendar (.ics)';
+
+  @override
+  String get calendarOnlyYou => 'Only you download the file: no shared link is created.';
 
   @override
   String exportIcsCode(String code) {

@@ -1,9 +1,8 @@
-// Voci della pagina "Altro" scritte una volta: l'elenco di oggi (stesso
-// ordine) e i tre gruppi della griglia del passo 6h (Organizza, Strumenti,
-// Viaggio). Nessuna voce sparisce: le spese restano in Organizza.
+// Voci della pagina "Altro" scritte una volta: l'elenco di oggi e i tre gruppi
+// della griglia (Organizza, Strumenti, Viaggio); nessuna voce sparisce.
 
 import 'package:flutter/material.dart';
-
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 class TripMoreItem {
@@ -131,6 +130,14 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
     id: 'export',
     route: '/trips/$tripId/more/export',
   ),
+  if (amaterasuToolsV2Enabled)
+    TripMoreItem(
+      title: l10n.tripMoreCalendar,
+      subtitle: l10n.tripMoreCalendarSubtitle,
+      icon: Icons.event_available_rounded,
+      id: 'calendar',
+      route: '/trips/$tripId/more/calendar',
+    ),
   TripMoreItem(
     title: l10n.tripMoreStats,
     subtitle: l10n.tripMoreStatsSubtitle,
@@ -179,7 +186,14 @@ List<(String, List<TripMoreItem>)> tripMoreGroups(
     ),
     (
       l10n.tripMoreGroupTools,
-      pick(['convert', 'weather', 'country-info', 'stats', 'export']),
+      pick([
+        'convert',
+        'weather',
+        'country-info',
+        'stats',
+        'export',
+        if (amaterasuToolsV2Enabled) 'calendar',
+      ]),
     ),
     (l10n.tripMoreGroupTrip, pick(['map', 'audit', 'settings'])),
   ];

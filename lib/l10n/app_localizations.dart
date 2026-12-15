@@ -7631,6 +7631,18 @@ abstract class AppLocalizations {
   /// **'Trip calendar (.ics) and PDF'**
   String get tripMoreExportSubtitle;
 
+  /// No description provided for @tripMoreCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get tripMoreCalendar;
+
+  /// No description provided for @tripMoreCalendarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays, transport and bookings in your calendar'**
+  String get tripMoreCalendarSubtitle;
+
   /// No description provided for @exportTitle.
   ///
   /// In en, this message translates to:
@@ -7678,6 +7690,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download failed: try again from the browser.'**
   String get exportIcsFailed;
+
+  /// No description provided for @calendarIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the calendar file and open it with Google Calendar, Apple, Outlook or another calendar. The file does not update by itself: if the trip changes, download it again.'**
+  String get calendarIntro;
+
+  /// No description provided for @calendarCheckInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in and check-out'**
+  String get calendarCheckInOut;
+
+  /// No description provided for @calendarEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no events} =1{1 event} other{{count} events}}'**
+  String calendarEvents(int count);
+
+  /// No description provided for @calendarDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the calendar (.ics)'**
+  String get calendarDownload;
+
+  /// No description provided for @calendarOnlyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you download the file: no shared link is created.'**
+  String get calendarOnlyYou;
 
   /// No description provided for @exportIcsCode.
   ///

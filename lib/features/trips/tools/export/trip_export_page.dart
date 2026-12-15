@@ -18,6 +18,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_export_data.dart';
 import 'trip_export_expenses_block.dart';
 import 'trip_export_pdf_block.dart';
+import 'trip_ics_build.dart';
 import 'trip_ics_events.dart';
 import 'trip_ics_writer.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -68,15 +69,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
     try {
       final data = await ref.read(tripExportLoaderProvider)(widget.tripId);
       final build = TripIcsEvents(l10n, offsetOf: widget.offsetOf);
-      final events = [
-        if (_chosen.contains(TripIcsCategory.stays)) ...build.stays(data.stays),
-        if (_chosen.contains(TripIcsCategory.transports))
-          ...build.transports(data.transports),
-        if (_chosen.contains(TripIcsCategory.reservations))
-          ...build.reservations(data.reservations),
-        if (_chosen.contains(TripIcsCategory.restaurants))
-          ...build.restaurants(data.restaurants),
-      ];
+      final events = tripIcsEventsOf(build, data, _chosen);
       if (events.isEmpty) {
         showAmaterasuMessageOn(messenger, l10n.exportIcsEmpty);
         return;
@@ -86,11 +79,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
         events: events,
         now: DateTime.now(),
       );
-      final slug = name
-          .toLowerCase()
-          .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
-          .replaceAll(RegExp(r'^-+|-+$'), '');
-      final file = 'amaterasu-${slug.isEmpty ? 'viaggio' : slug}.ics';
+      final file = tripIcsFileName(name);
       final ok = widget.download(file, 'text/calendar;charset=utf-8', text);
       showAmaterasuMessageOn(
         messenger,
