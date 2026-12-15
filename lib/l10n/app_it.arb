@@ -119,6 +119,8 @@
   "settingsInfoVersion": "Versione {version} · novità",
   "languageSystem": "Come il sistema",
   "languageNote": "Cambia solo la lingua dei testi. Formato delle date e valuta di visualizzazione si scelgono in Aspetto.",
+  "licensesSearch": "Cerca una libreria",
+  "licensesNone": "Nessuna libreria con questo nome.",
   "@settingsInfoVersion": {"placeholders":{"version":{"type":"String"}}},
   "accessReading": "Lettura",
   "accessDyslexia": "Font per la dislessia",

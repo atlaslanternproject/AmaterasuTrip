@@ -352,6 +352,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageNote => 'Only the language of the texts changes. Date format and display currency are chosen in Appearance.';
 
   @override
+  String get licensesSearch => 'Search a library';
+
+  @override
+  String get licensesNone => 'No library with this name.';
+
+  @override
   String get accessReading => 'Reading';
 
   @override

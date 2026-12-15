@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'information_licenses_search.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -76,6 +77,8 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
       ),
       body: _loading
           ? const Center(child: AmaterasuLoader())
+          : amaterasuSettingsV2Enabled
+          ? InformationLicensesSearch(licenses: _licenses)
           : ListView.separated(
               padding: const EdgeInsets.fromLTRB(
                 AmaterasuSpacing.legacy20,

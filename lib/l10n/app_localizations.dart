@@ -749,6 +749,18 @@ abstract class AppLocalizations {
   /// **'Only the language of the texts changes. Date format and display currency are chosen in Appearance.'**
   String get languageNote;
 
+  /// No description provided for @licensesSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a library'**
+  String get licensesSearch;
+
+  /// No description provided for @licensesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No library with this name.'**
+  String get licensesNone;
+
   /// No description provided for @accessReading.
   ///
   /// In en, this message translates to:

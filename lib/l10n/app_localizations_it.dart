@@ -352,6 +352,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get languageNote => 'Cambia solo la lingua dei testi. Formato delle date e valuta di visualizzazione si scelgono in Aspetto.';
 
   @override
+  String get licensesSearch => 'Cerca una libreria';
+
+  @override
+  String get licensesNone => 'Nessuna libreria con questo nome.';
+
+  @override
   String get accessReading => 'Lettura';
 
   @override

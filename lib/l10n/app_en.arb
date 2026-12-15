@@ -119,6 +119,8 @@
   "settingsInfoVersion": "Version {version} · what is new",
   "languageSystem": "Same as the system",
   "languageNote": "Only the language of the texts changes. Date format and display currency are chosen in Appearance.",
+  "licensesSearch": "Search a library",
+  "licensesNone": "No library with this name.",
   "@settingsInfoVersion": {"placeholders":{"version":{"type":"String"}}},
   "accessReading": "Reading",
   "accessDyslexia": "Dyslexia-friendly font",
