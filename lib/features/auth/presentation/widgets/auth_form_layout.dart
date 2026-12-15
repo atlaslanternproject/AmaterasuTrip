@@ -19,16 +19,18 @@ class AuthFormLayout extends StatelessWidget {
     super.key,
     required this.title,
     required this.subtitle,
-    required this.google,
+    this.google,
     required this.children,
-    required this.footer,
+    this.footer,
   });
 
   final String title;
   final String subtitle;
-  final Widget google;
+  /// "Continua con Google" e "oppure"; null nelle pagine senza Google
+  /// (Verifica email, Crea username).
+  final Widget? google;
   final List<Widget> children;
-  final Widget footer;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -57,13 +59,17 @@ class AuthFormLayout extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AmaterasuSpacing.lg),
-        google,
-        const SizedBox(height: AmaterasuSpacing.md),
-        const AmaterasuDivider(),
-        const SizedBox(height: AmaterasuSpacing.md),
+        if (google case final google?) ...[
+          google,
+          const SizedBox(height: AmaterasuSpacing.md),
+          const AmaterasuDivider(),
+          const SizedBox(height: AmaterasuSpacing.md),
+        ],
         ...children,
-        const SizedBox(height: AmaterasuSpacing.md),
-        footer,
+        if (footer case final footer?) ...[
+          const SizedBox(height: AmaterasuSpacing.md),
+          footer,
+        ],
       ],
     );
     final wide = MediaQuery.sizeOf(context).width >= AmaterasuLayout.tabletFrom;

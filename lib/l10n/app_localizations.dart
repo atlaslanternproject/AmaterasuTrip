@@ -443,6 +443,42 @@ abstract class AppLocalizations {
   /// **'Resend email'**
   String get authVerifyEmailResend;
 
+  /// No description provided for @authVerifyCheckMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get authVerifyCheckMail;
+
+  /// No description provided for @authVerifySentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a link to {email}. Open it to activate the account.'**
+  String authVerifySentTo(String email);
+
+  /// No description provided for @authVerifyHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can’t find it, look in Spam or Promotions too.'**
+  String get authVerifyHikari;
+
+  /// No description provided for @authVerifyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ve verified, continue'**
+  String get authVerifyContinue;
+
+  /// No description provided for @authVerifyResendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me the link again'**
+  String get authVerifyResendLink;
+
+  /// No description provided for @authVerifyWait.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask again in {seconds} seconds.'**
+  String authVerifyWait(int seconds);
+
   /// No description provided for @createUsernameTitle.
   ///
   /// In en, this message translates to:
@@ -478,6 +514,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This username is already in use. Choose another one.'**
   String get createUsernameAlreadyTaken;
+
+  /// No description provided for @createUsernameAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get createUsernameAsk;
+
+  /// No description provided for @createUsernameOnlyThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Other travellers will only see this name. Never your full name.'**
+  String get createUsernameOnlyThis;
+
+  /// No description provided for @createUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get createUsernameLabel;
+
+  /// No description provided for @createUsernameRules.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 20 characters, letters and numbers'**
+  String get createUsernameRules;
+
+  /// No description provided for @createUsernameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available ✓'**
+  String get createUsernameAvailable;
+
+  /// No description provided for @createUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Already taken'**
+  String get createUsernameTaken;
+
+  /// No description provided for @createUsernameHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to meet you! I’m Hikari, I’ll travel with you.'**
+  String get createUsernameHikari;
+
+  /// No description provided for @createUsernameStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get createUsernameStart;
 
   /// No description provided for @commonOr.
   ///

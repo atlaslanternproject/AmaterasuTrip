@@ -183,6 +183,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authVerifyEmailResend => 'Reinvia email';
 
   @override
+  String get authVerifyCheckMail => 'Controlla la posta';
+
+  @override
+  String authVerifySentTo(String email) {
+    return 'Ti abbiamo mandato un link a $email. Aprilo per attivare l’account.';
+  }
+
+  @override
+  String get authVerifyHikari => 'Se non la trovi, guarda anche in Spam o Promozioni.';
+
+  @override
+  String get authVerifyContinue => 'Ho verificato, continua';
+
+  @override
+  String get authVerifyResendLink => 'Mandami di nuovo il link';
+
+  @override
+  String authVerifyWait(int seconds) {
+    return 'Puoi richiederlo di nuovo tra $seconds secondi.';
+  }
+
+  @override
   String get createUsernameTitle => 'Crea Username';
 
   @override
@@ -199,6 +221,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get createUsernameAlreadyTaken => 'Questo username è già in uso. Scegline un altro.';
+
+  @override
+  String get createUsernameAsk => 'Come ti chiamiamo?';
+
+  @override
+  String get createUsernameOnlyThis => 'Gli altri viaggiatori vedranno solo questo nome. Mai il tuo nome completo.';
+
+  @override
+  String get createUsernameLabel => 'Username';
+
+  @override
+  String get createUsernameRules => 'da 3 a 20 caratteri, lettere e numeri';
+
+  @override
+  String get createUsernameAvailable => 'Disponibile ✓';
+
+  @override
+  String get createUsernameTaken => 'Già usato';
+
+  @override
+  String get createUsernameHikari => 'Piacere! Io sono Hikari, ti accompagno nei tuoi viaggi.';
+
+  @override
+  String get createUsernameStart => 'Inizia';
 
   @override
   String get commonOr => 'oppure';

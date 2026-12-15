@@ -34,4 +34,7 @@ abstract final class HikariMoods {
   static const toast = HikariMood.festeggia;
   static const countdown = HikariMood.pronta;
   static const deadlineSoon = HikariMood.sorpresa;
+
+  /// Crea username: Hikari si presenta.
+  static const welcome = HikariMood.saluta;
 }

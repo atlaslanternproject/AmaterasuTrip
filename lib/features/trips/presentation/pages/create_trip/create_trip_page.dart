@@ -41,8 +41,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_stepper.dart';
-import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
-import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'steps/trip_cover_preset_grid.dart';
 import 'steps/trip_cover_preset_image.dart';
 

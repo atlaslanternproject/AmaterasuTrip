@@ -50,17 +50,7 @@ extension _CreateTripStepsMore on _CreateTripPageState {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            if (amaterasuMascotEnabled) ...[
-              const AmaterasuMascot(mood: HikariMoods.guide, size: 64),
-              const SizedBox(width: AmaterasuSpacing.sm2),
-            ],
-            Expanded(
-              child: Text(l10n.createTripFolderHikari, style: _stepTextStyle),
-            ),
-          ],
-        ),
+        AmaterasuHikariNote(text: l10n.createTripFolderHikari),
         const SizedBox(height: AmaterasuSpacing.md),
         TripCloudSelector(
           sectionLabel: l10n.createTripStorageSection,
