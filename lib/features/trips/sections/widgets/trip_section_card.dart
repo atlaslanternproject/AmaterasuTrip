@@ -3,6 +3,8 @@
 // sottotitolo, date evidenziate, etichette, dettagli, link e azioni.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'trip_section_card_pills.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
@@ -93,7 +95,11 @@ class TripSectionCard extends StatelessWidget {
                 const SizedBox(height: AmaterasuSpacing.legacy10),
                 Wrap(spacing: 7, runSpacing: 7, children: entry.chips),
               ],
-              for (final line in entry.lines) TripSectionCardLine(line),
+              // Short lines as pills (step 6f, behind a switch).
+              if (amaterasuCardPillsEnabled)
+                ...tripSectionPillsAndLines(entry.lines)
+              else
+                for (final line in entry.lines) TripSectionCardLine(line),
               if (entry.links.isNotEmpty) ...[
                 const SizedBox(height: AmaterasuSpacing.legacy10),
                 Wrap(
