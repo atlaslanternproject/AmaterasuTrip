@@ -19,8 +19,8 @@ import 'trip_stats.dart';
 import 'trip_stats_data.dart';
 import 'trip_stats_expenses.dart';
 import 'trip_stats_planned_block.dart';
+import 'trip_stats_v2.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
@@ -34,31 +34,6 @@ class TripStatsPage extends ConsumerWidget {
   const TripStatsPage({super.key, required this.tripId});
 
   final String tripId;
-
-  Widget _number(String key, String value, String label) => Container(
-    key: Key('stats-$key'),
-    width: 150,
-    padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
-    decoration: BoxDecoration(
-      color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
-      border: Border.all(color: AmaterasuColors.borderWarm),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            color: AmaterasuColors.accentGold,
-            fontSize: AmaterasuTextSize.number,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        Text(label, style: _muted),
-      ],
-    ),
-  );
 
   Widget _body(BuildContext context, TripStatsData data) {
     final l10n = AppLocalizations.of(context)!;
@@ -75,21 +50,24 @@ class TripStatsPage extends ConsumerWidget {
         AmaterasuSpacing.xl,
       ),
       children: [
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            _number('nights', '${s.nights}', l10n.statsNights),
-            _number('cities', '${s.cities.length}', l10n.statsCities),
-            _number(
-              'spent',
-              e == null
-                  ? '—'
-                  : BudgetMoneyFormatter.format(e.totals.total, e.currency),
-              l10n.statsSpent,
-            ),
-          ],
-        ),
+        if (amaterasuToolsV2Enabled)
+          TripStatsTop(tripId: tripId, data: data)
+        else
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              tripStatsNumber('nights', '${s.nights}', l10n.statsNights),
+              tripStatsNumber('cities', '${s.cities.length}', l10n.statsCities),
+              tripStatsNumber(
+                'spent',
+                e == null
+                    ? '—'
+                    : BudgetMoneyFormatter.format(e.totals.total, e.currency),
+                l10n.statsSpent,
+              ),
+            ],
+          ),
         const SizedBox(height: AmaterasuSpacing.sm2),
         TripStatsExpenseBlocks(expenses: e),
         TripStatsPlannedBlock(data: data),

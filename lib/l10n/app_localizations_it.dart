@@ -4168,6 +4168,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get statsRetry => 'Riprova';
 
   @override
+  String get statsDays => 'Giorni';
+
+  @override
+  String get statsVisitedPlaces => 'Luoghi visitati';
+
+  @override
+  String get statsKm => 'tra le tappe';
+
+  @override
+  String get statsKmPerDay => 'Distanza tra le tappe per giorno';
+
+  @override
+  String get statsKmNote => 'In linea d\'aria tra le tappe dell\'Itinerario: è una stima.';
+
+  @override
+  String get statsInShort => 'In breve';
+
+  @override
+  String get statsSeeExpenses => 'Vedi Spese';
+
+  @override
   String get exportPdf => 'PDF del viaggio';
 
   @override

@@ -4168,6 +4168,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsRetry => 'Try again';
 
   @override
+  String get statsDays => 'Days';
+
+  @override
+  String get statsVisitedPlaces => 'Places visited';
+
+  @override
+  String get statsKm => 'between stops';
+
+  @override
+  String get statsKmPerDay => 'Distance between stops per day';
+
+  @override
+  String get statsKmNote => 'As the crow flies between the Itinerary stops: an estimate.';
+
+  @override
+  String get statsInShort => 'In short';
+
+  @override
+  String get statsSeeExpenses => 'See Expenses';
+
+  @override
   String get exportPdf => 'Trip PDF';
 
   @override

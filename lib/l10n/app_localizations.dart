@@ -7859,6 +7859,48 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get statsRetry;
 
+  /// No description provided for @statsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get statsDays;
+
+  /// No description provided for @statsVisitedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places visited'**
+  String get statsVisitedPlaces;
+
+  /// No description provided for @statsKm.
+  ///
+  /// In en, this message translates to:
+  /// **'between stops'**
+  String get statsKm;
+
+  /// No description provided for @statsKmPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance between stops per day'**
+  String get statsKmPerDay;
+
+  /// No description provided for @statsKmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'As the crow flies between the Itinerary stops: an estimate.'**
+  String get statsKmNote;
+
+  /// No description provided for @statsInShort.
+  ///
+  /// In en, this message translates to:
+  /// **'In short'**
+  String get statsInShort;
+
+  /// No description provided for @statsSeeExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'See Expenses'**
+  String get statsSeeExpenses;
+
   /// No description provided for @exportPdf.
   ///
   /// In en, this message translates to:
