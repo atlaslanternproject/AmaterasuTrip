@@ -13,6 +13,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_editor_panel.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
+
+export 'trip_section_editor_save.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -31,7 +33,9 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
       backgroundColor: AmaterasuColors.surfaceCard,
       insetPadding: EdgeInsets.all(narrow ? 8 : AmaterasuSpacing.lg),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.formMaxWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.formMaxWidth,
+        ),
         child: editor,
       ),
     ),
@@ -86,12 +90,36 @@ class TripSectionEditorFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuEditorLayoutEnabled) return _withLabelsAbove(context, l10n);
+    return _column(context, l10n);
+  }
+
+  /// Step 6e: labels above the fields and "Salva" full width at the bottom.
+  Widget _withLabelsAbove(BuildContext context, AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+          floatingLabelBehavior: FloatingLabelBehavior.always,
+          alignLabelWithHint: true,
+        ),
+      ),
+      child: _column(context, l10n),
+    );
+  }
+
+  Widget _column(BuildContext context, AppLocalizations l10n) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.sm,
+          ),
           child: Text(
             title,
             style: const TextStyle(
@@ -103,13 +131,20 @@ class TripSectionEditorFrame extends StatelessWidget {
         ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+            ),
             child: Column(children: _blocks(context)),
           ),
         ),
         for (final message in messages)
           Padding(
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, 0),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.legacy20,
+              0,
+            ),
             child: Text(
               message,
               key: Key('$keyPrefix-editor-error'),
@@ -120,55 +155,59 @@ class TripSectionEditorFrame extends StatelessWidget {
             ),
           ),
         if (saving) const AmaterasuLoader(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm2, AmaterasuSpacing.sm2),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              AmaterasuButton.tertiary(
-                label: l10n.sectionsCancel,
-                onPressed: saving ? null : () => Navigator.pop(context, false),
-              ),
-              const SizedBox(width: AmaterasuSpacing.sm),
-              AmaterasuButton.primary(
-                key: Key('$keyPrefix-save'),
-                label: l10n.sectionsSave,
-                onPressed: saving ? null : onSave,
-              ),
-            ],
+        if (amaterasuEditorLayoutEnabled)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.md,
+              AmaterasuSpacing.sm,
+              AmaterasuSpacing.md,
+              AmaterasuSpacing.sm2,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AmaterasuButton.large(
+                  key: Key('$keyPrefix-save'),
+                  label: l10n.sectionsSave,
+                  loading: saving,
+                  onPressed: onSave,
+                ),
+                AmaterasuButton.tertiary(
+                  label: l10n.sectionsCancel,
+                  onPressed: saving
+                      ? null
+                      : () => Navigator.pop(context, false),
+                ),
+              ],
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.sm2,
+              AmaterasuSpacing.sm,
+              AmaterasuSpacing.sm2,
+              AmaterasuSpacing.sm2,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                AmaterasuButton.tertiary(
+                  label: l10n.sectionsCancel,
+                  onPressed: saving
+                      ? null
+                      : () => Navigator.pop(context, false),
+                ),
+                const SizedBox(width: AmaterasuSpacing.sm),
+                AmaterasuButton.primary(
+                  key: Key('$keyPrefix-save'),
+                  label: l10n.sectionsSave,
+                  onPressed: saving ? null : onSave,
+                ),
+              ],
+            ),
           ),
-        ),
       ],
     );
-  }
-}
-
-/// Saving logic shared by the section editors: checks the problems, shows
-/// them, saves, closes on success and shows a message on failure.
-mixin TripSectionEditorSave<W extends StatefulWidget> on State<W> {
-  List<String> messages = const [];
-  bool saving = false;
-
-  Future<void> saveWith({
-    required List<String> problems,
-    required Future<void> Function() save,
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    if (problems.isNotEmpty) {
-      setState(() => messages = problems.toSet().toList());
-      return;
-    }
-    setState(() {
-      saving = true;
-      messages = const [];
-    });
-    try {
-      await save();
-      if (mounted) Navigator.pop(context, true);
-    } catch (_) {
-      if (mounted) setState(() => messages = [l10n.sectionsSaveError]);
-    } finally {
-      if (mounted) setState(() => saving = false);
-    }
   }
 }
