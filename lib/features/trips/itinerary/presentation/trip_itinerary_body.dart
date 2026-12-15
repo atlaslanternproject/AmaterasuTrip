@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import '../models/trip_itinerary_day_memory.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
@@ -20,6 +21,9 @@ import 'trip_itinerary_day_view.dart';
 import 'trip_itinerary_line.dart';
 import 'trip_itinerary_timeline.dart';
 import 'trip_itinerary_view.dart';
+
+/// Larghezza da cui il giorno ha accanto l'elenco dei giorni.
+const double tripItineraryWideMin = 1100;
 
 class TripItineraryBody extends StatelessWidget {
   const TripItineraryBody({
@@ -88,11 +92,22 @@ class TripItineraryBody extends StatelessWidget {
           for (final (n, i) in tripItineraryNumbered(day).indexed)
             if (pinned(i)) ?TripMapPoint.ofItem(i, number: n + 1),
     ];
+    // Blocco E (ItinComputer): su schermo largo l'elenco dei giorni a
+    // sinistra e il giorno scelto a destra.
+    final wide =
+        amaterasuItineraryV2Enabled &&
+        onOpenDay != null &&
+        view == TripItineraryView.day &&
+        MediaQuery.sizeOf(context).width >= tripItineraryWideMin;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxWidth: view == TripItineraryView.map ? double.infinity : 820,
+          maxWidth: view == TripItineraryView.map
+              ? double.infinity
+              : wide
+              ? 1200
+              : 820,
         ),
         child: switch (view) {
           TripItineraryView.timeline
@@ -108,6 +123,34 @@ class TripItineraryBody extends StatelessWidget {
             shown: shown,
             days: days,
             actions: actions,
+          ),
+          TripItineraryView.day when wide => Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 340,
+                child: TripItineraryLine(
+                  all: all,
+                  days: days,
+                  sleepOf: actions.sleepOf ?? (_) => null,
+                  onOpenDay: onOpenDay!,
+                ),
+              ),
+              Expanded(
+                child: TripItineraryDayView(
+                  key: ValueKey(
+                    TripItineraryDayMemory.pick(tripId, days, DateTime.now()),
+                  ),
+                  tripId: tripId,
+                  all: all,
+                  shown: shown,
+                  days: days,
+                  actions: actions,
+                  filtered: filtered,
+                  onReorder: onReorder,
+                ),
+              ),
+            ],
           ),
           TripItineraryView.day => TripItineraryDayView(
             tripId: tripId,
