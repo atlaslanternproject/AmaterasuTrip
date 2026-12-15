@@ -50,23 +50,23 @@ class _TripStatusChip extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: AmaterasuSpacing.legacy6),
       decoration: BoxDecoration(
-        color: const Color(0xCC32150F),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0xAAFF7A3D)),
-        boxShadow: const [BoxShadow(color: Color(0x33FF6B32), blurRadius: 12)],
+        color: AmaterasuLegacyVeils.cCC32150F,
+        borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
+        border: Border.all(color: AmaterasuLegacyVeils.cAAFF7A3D),
+        boxShadow: const [BoxShadow(color: AmaterasuLegacyVeils.c33FF6B32, blurRadius: 12)],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: const Color(0xFFFFA05E)),
-          const SizedBox(width: 6),
+          Icon(icon, size: 14, color: AmaterasuLegacyTones.cFFFFA05E),
+          const SizedBox(width: AmaterasuSpacing.legacy6),
           Text(
             label.toUpperCase(),
             style: const TextStyle(
-              color: Color(0xFFFFC28F),
-              fontSize: 11,
+              color: AmaterasuLegacyTones.cFFFFC28F,
+              fontSize: AmaterasuTextSize.legacy11,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.8,
             ),
@@ -92,13 +92,13 @@ class _TripOverviewMessage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 42, color: AmaterasuColors.accentBudget),
-            const SizedBox(height: 14),
+            const SizedBox(height: AmaterasuSpacing.legacy14),
             Text(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: AmaterasuColors.textSecondary,
-                fontSize: 14,
+                fontSize: AmaterasuTextSize.body,
               ),
             ),
           ],

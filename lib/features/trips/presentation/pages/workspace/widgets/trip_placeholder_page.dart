@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripPlaceholderPage extends StatelessWidget {
   const TripPlaceholderPage({
@@ -36,7 +38,7 @@ class TripPlaceholderPage extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
               child: Row(
                 children: [
                   IconButton(
@@ -55,7 +57,7 @@ class TripPlaceholderPage extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 24,
+                        fontSize: AmaterasuTextSize.display,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -71,12 +73,12 @@ class TripPlaceholderPage extends StatelessWidget {
                     width: double.infinity,
                     constraints: const BoxConstraints(maxWidth: 520),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 36,
+                      horizontal: AmaterasuSpacing.lg,
+                      vertical: AmaterasuSpacing.legacy36,
                     ),
                     decoration: BoxDecoration(
                       color: _surfaceColor,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
                       border: Border.all(
                         color: _borderColor.withValues(alpha: 0.7),
                       ),
@@ -96,13 +98,13 @@ class TripPlaceholderPage extends StatelessWidget {
                           ),
                           child: Icon(icon, color: _accentColor, size: 32),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: AmaterasuSpacing.legacy20),
                         Text(
                           title,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: _titleColor,
-                            fontSize: 22,
+                            fontSize: AmaterasuTextSize.number,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -112,7 +114,7 @@ class TripPlaceholderPage extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: _secondaryTextColor,
-                            fontSize: 12,
+                            fontSize: AmaterasuTextSize.label,
                           ),
                         ),
                       ],

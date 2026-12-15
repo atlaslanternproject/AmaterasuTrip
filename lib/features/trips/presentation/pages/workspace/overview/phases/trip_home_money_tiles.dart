@@ -17,6 +17,7 @@ import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_rules.da
 import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_tiles.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Shared expenses read once when the home opens.
 final tripHomeExpensesProvider = FutureProvider.autoDispose
@@ -74,7 +75,7 @@ class TripHomeMoneyTiles extends ConsumerWidget {
                     tripWeatherSkyIcon(tripWeatherSkyOf(forecast.code)),
                     color: AmaterasuColors.accentGold,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AmaterasuSpacing.sm),
                   Expanded(
                     child: Text(
                       '${tripWeatherSkyLabel(l10n, tripWeatherSkyOf(forecast.code))}'

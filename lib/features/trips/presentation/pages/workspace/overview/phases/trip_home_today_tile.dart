@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_during_data.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeTodayTile extends StatelessWidget {
   const TripHomeTodayTile({
@@ -58,7 +59,7 @@ class TripHomeTodayTile extends StatelessWidget {
           ),
         if (next != null)
           Padding(
-            padding: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy6),
             child: Text(
               l10n.tripHomeNext(next.time!, _label(l10n, next)),
               key: const Key('trip-home-next'),
@@ -72,7 +73,7 @@ class TripHomeTodayTile extends StatelessWidget {
           InkWell(
             onTap: () => open(e.page),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
               child: Row(
                 children: [
                   SizedBox(
@@ -89,7 +90,7 @@ class TripHomeTodayTile extends StatelessWidget {
                     size: 18,
                     color: AmaterasuColors.accentBudget,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AmaterasuSpacing.sm),
                   Expanded(
                     child: Text(
                       _label(l10n, e),

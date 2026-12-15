@@ -16,6 +16,8 @@ import 'package:amaterasutrip/features/trips/tools/stats/trip_stats.dart';
 import 'package:amaterasutrip/features/trips/tools/stats/trip_stats_data.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeAfterTiles extends ConsumerWidget {
   const TripHomeAfterTiles({super.key, required this.trip});
@@ -24,7 +26,7 @@ class TripHomeAfterTiles extends ConsumerWidget {
 
   static Widget _number(String key, String value, String label) => Padding(
     key: Key('trip-home-stat-$key'),
-    padding: const EdgeInsets.only(right: 16),
+    padding: const EdgeInsets.only(right: AmaterasuSpacing.md),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,7 +34,7 @@ class TripHomeAfterTiles extends ConsumerWidget {
           value,
           style: const TextStyle(
             color: AmaterasuColors.textPrimary,
-            fontSize: 20,
+            fontSize: AmaterasuTextSize.title,
             fontWeight: FontWeight.w700,
           ),
         ),

@@ -2,6 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripSectionTitle extends StatelessWidget {
   const TripSectionTitle({
@@ -26,7 +28,7 @@ class TripSectionTitle extends StatelessWidget {
           height: 34,
           decoration: BoxDecoration(
             color: accentColor.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy10),
           ),
           child: Icon(icon, size: 19, color: accentColor),
         ),
@@ -35,7 +37,7 @@ class TripSectionTitle extends StatelessWidget {
           title,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 18,
+            fontSize: AmaterasuTextSize.legacy18,
             fontWeight: FontWeight.w700,
           ),
         ),

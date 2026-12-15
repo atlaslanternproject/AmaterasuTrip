@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 // TODO(audit): C1 widget non usato da nessuna pagina: decidere se eliminarlo o usarlo.
 class TripWorkspaceHeader extends StatelessWidget {
@@ -29,10 +31,10 @@ class TripWorkspaceHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy20),
       decoration: BoxDecoration(
         color: _surfaceColor,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
         border: Border.all(color: _borderColor.withValues(alpha: 0.65)),
       ),
       child: Row(
@@ -43,7 +45,7 @@ class TripWorkspaceHeader extends StatelessWidget {
             height: 56,
             decoration: BoxDecoration(
               color: _accentColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
             ),
             child: const Icon(
               Icons.travel_explore_rounded,
@@ -62,7 +64,7 @@ class TripWorkspaceHeader extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontSize: 24,
+                    fontSize: AmaterasuTextSize.display,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.4,
                     height: 1.1,
@@ -76,7 +78,7 @@ class TripWorkspaceHeader extends StatelessWidget {
                       color: _secondaryTextColor,
                       size: 17,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
                         destination,
@@ -84,13 +86,13 @@ class TripWorkspaceHeader extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                         ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: AmaterasuSpacing.legacy5),
                 Row(
                   children: [
                     const Icon(
@@ -98,7 +100,7 @@ class TripWorkspaceHeader extends StatelessWidget {
                       color: _secondaryTextColor,
                       size: 17,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
                         dateRange,
@@ -106,7 +108,7 @@ class TripWorkspaceHeader extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                         ),
                       ),
                     ),

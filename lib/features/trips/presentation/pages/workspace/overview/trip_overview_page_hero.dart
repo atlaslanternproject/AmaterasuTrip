@@ -10,8 +10,8 @@ class _TripHero extends StatelessWidget {
   final VoidCallback onSettingsPressed;
 
   static const Color _accentColor = AmaterasuColors.accentOrangeBright;
-  static const Color _titleColor = Color(0xFFFFF4E7);
-  static const Color _secondaryTextColor = Color(0xFFE0CDBA);
+  static const Color _titleColor = AmaterasuLegacyTones.cFFFFF4E7;
+  static const Color _secondaryTextColor = AmaterasuLegacyTones.cFFE0CDBA;
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +42,9 @@ class _TripHero extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 stops: [0.0, 0.32, 0.68, 1.0],
                 colors: [
-                  Color(0x66000000),
-                  Color(0x22000000),
-                  Color(0x99100C0A),
+                  AmaterasuLegacyVeils.c66000000,
+                  AmaterasuLegacyVeils.c22000000,
+                  AmaterasuLegacyVeils.c99100C0A,
                   AmaterasuColors.surfaceDeep,
                 ],
               ),
@@ -81,7 +81,7 @@ class _TripHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _TripStatusChip(trip: trip),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 Text(
                   trip.name,
                   maxLines: 2,
@@ -93,10 +93,10 @@ class _TripHero extends StatelessWidget {
                     height: 1.02,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.8,
-                    shadows: [Shadow(color: Color(0xAA000000), blurRadius: 14)],
+                    shadows: [Shadow(color: AmaterasuLegacyVeils.cAA000000, blurRadius: 14)],
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AmaterasuSpacing.legacy10),
                 Row(
                   children: [
                     const Icon(
@@ -104,7 +104,7 @@ class _TripHero extends StatelessWidget {
                       color: _accentColor,
                       size: 18,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
                         trip.destination,
@@ -112,14 +112,14 @@ class _TripHero extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 7),
+                const SizedBox(height: AmaterasuSpacing.legacy7),
                 Row(
                   children: [
                     const Icon(
@@ -127,7 +127,7 @@ class _TripHero extends StatelessWidget {
                       color: _accentColor,
                       size: 18,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
                         _formatDateRange(trip.startDate, trip.endDate),
@@ -135,7 +135,7 @@ class _TripHero extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                           fontWeight: FontWeight.w500,
                         ),
                       ),

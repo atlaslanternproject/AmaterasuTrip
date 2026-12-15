@@ -19,11 +19,6 @@ void main() {
       'lib/features/trips/budget/presentation/budget_traveler_tile.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_hero_parts.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_widgets.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_bottom_bar.dart', // da sistemare
-      'lib/features/trips/presentation/widgets/trip_card.dart', // da sistemare
     ];
     final color = RegExp(r'Color\(0x');
     final result = guardianCheck(

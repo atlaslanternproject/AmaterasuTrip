@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/c
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_before_data.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeBeforeTiles extends ConsumerWidget {
   const TripHomeBeforeTiles({super.key, required this.trip, required this.now});
@@ -54,7 +55,7 @@ class TripHomeBeforeTiles extends ConsumerWidget {
               id: focusId,
             ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
         child: Row(
           children: [
             Icon(
@@ -62,7 +63,7 @@ class TripHomeBeforeTiles extends ConsumerWidget {
               size: 18,
               color: ok ? AmaterasuColors.success : AmaterasuColors.error,
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AmaterasuSpacing.sm),
             Expanded(
               child: Text(
                 text,
@@ -151,7 +152,7 @@ class TripHomeBeforeTiles extends ConsumerWidget {
                 InkWell(
                   onTap: () => open(d.section),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
                     child: Text(
                       deadline(d),
                       style: const TextStyle(

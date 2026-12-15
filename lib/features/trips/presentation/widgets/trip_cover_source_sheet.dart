@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 enum TripCoverSourceAction { camera, gallery, remove }
 
@@ -20,7 +21,7 @@ Future<TripCoverSourceAction?> showTripCoverSourceSheet({
     builder: (sheetContext) {
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 18),
+          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.xs, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -16,6 +16,8 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_people.d
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeDebts {
   const TripHomeDebts({
@@ -101,7 +103,7 @@ class TripHomeDebtsTile extends ConsumerWidget {
     );
     Widget row(String key, String text, String currency, int value) => Padding(
       key: Key(key),
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
       child: Row(
         children: [
           Expanded(
@@ -110,13 +112,13 @@ class TripHomeDebtsTile extends ConsumerWidget {
               style: const TextStyle(color: AmaterasuColors.textPrimary),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AmaterasuSpacing.sm),
           Flexible(
             child: BudgetDisplayAmount(
               minorUnits: value,
               originalCurrency: currency,
               displayCurrency: d.currency,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
             ),
           ),
         ],

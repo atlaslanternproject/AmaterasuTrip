@@ -5,6 +5,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeTile extends StatelessWidget {
   const TripHomeTile({
@@ -24,31 +27,31 @@ class TripHomeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
     child: Material(
       color: AmaterasuColors.surfaceWarm,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         side: const BorderSide(color: AmaterasuColors.borderWarm),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   Icon(icon, size: 20, color: AmaterasuColors.accentBudget),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AmaterasuSpacing.legacy10),
                   Expanded(
                     child: Text(
                       title,
                       style: const TextStyle(
                         color: AmaterasuColors.textPrimary,
-                        fontSize: 16,
+                        fontSize: AmaterasuTextSize.legacy16,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -60,7 +63,7 @@ class TripHomeTile extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AmaterasuSpacing.sm),
               ...children,
             ],
           ),

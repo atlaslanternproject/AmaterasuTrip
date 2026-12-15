@@ -20,6 +20,11 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 
 part 'trip_overview_page_hero.dart';
 part 'trip_overview_page_hero_parts.dart';
@@ -93,7 +98,7 @@ class _TripOverviewContent extends StatelessWidget {
             behavior: const _NoOverscrollBehavior(),
             child: ListView(
               physics: const ClampingScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.lg, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
               children: [
                 Text(
                   switch (phase) {
@@ -104,12 +109,12 @@ class _TripOverviewContent extends StatelessWidget {
                   key: Key('trip-home-phase-${phase.name}'),
                   style: const TextStyle(
                     color: _titleColor,
-                    fontSize: 26,
+                    fontSize: AmaterasuTextSize.legacy26,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.4,
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AmaterasuSpacing.md),
                 TripHomeCountdown(trip: trip, phase: phase, now: now),
                 if (phase == TripHomePhase.before)
                   TripHomeBeforeTiles(trip: trip, now: now),

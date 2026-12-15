@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_phase.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class TripHomeCountdown extends StatelessWidget {
   const TripHomeCountdown({
@@ -66,7 +67,7 @@ class TripHomeCountdown extends StatelessWidget {
                 text,
                 style: const TextStyle(
                   color: AmaterasuColors.accentGold,
-                  fontSize: 22,
+                  fontSize: AmaterasuTextSize.number,
                   fontWeight: FontWeight.w700,
                 ),
               ),

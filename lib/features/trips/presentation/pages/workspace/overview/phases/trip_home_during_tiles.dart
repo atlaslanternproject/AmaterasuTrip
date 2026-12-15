@@ -23,6 +23,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_during_data.dart';
 import 'trip_home_tile.dart';
 import 'trip_home_today_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeDuringTiles extends ConsumerWidget {
   const TripHomeDuringTiles({
@@ -102,7 +103,7 @@ class TripHomeDuringTiles extends ConsumerWidget {
                   style: style,
                 ),
               if (country != null && country.emergency.isNotEmpty) ...[
-                const SizedBox(height: 6),
+                const SizedBox(height: AmaterasuSpacing.legacy6),
                 Text(
                   l10n.countryInfoEmergency,
                   style: const TextStyle(color: AmaterasuColors.textSecondary),

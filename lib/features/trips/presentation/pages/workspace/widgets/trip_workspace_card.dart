@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 // TODO(audit): C1 widget non usato da nessuna pagina: decidere se eliminarlo o usarlo.
 class TripWorkspaceCard extends StatelessWidget {
@@ -30,15 +31,15 @@ class TripWorkspaceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: _surfaceColor,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(AmaterasuSpacing.md),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             border: Border.all(color: _borderColor.withValues(alpha: 0.6)),
           ),
           child: Row(
@@ -52,7 +53,7 @@ class TripWorkspaceCard extends StatelessWidget {
                 ),
                 child: Icon(icon, color: _accentColor, size: 24),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,17 +62,17 @@ class TripWorkspaceCard extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 16,
+                        fontSize: AmaterasuTextSize.legacy16,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     if (subtitle != null && subtitle!.isNotEmpty) ...[
-                      const SizedBox(height: 3),
+                      const SizedBox(height: AmaterasuSpacing.legacy3),
                       Text(
                         subtitle!,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 13,
+                          fontSize: AmaterasuTextSize.bodySmall,
                           height: 1.3,
                         ),
                       ),
@@ -79,7 +80,7 @@ class TripWorkspaceCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               const Icon(
                 Icons.chevron_right_rounded,
                 color: _secondaryTextColor,

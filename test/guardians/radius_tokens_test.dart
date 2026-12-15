@@ -25,13 +25,6 @@ void main() {
       'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page.dart', // da sistemare (modulo approvato o spese)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_widgets.dart', // da sistemare (modulo approvato o spese)
-      'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_tile.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/overview/trip_overview_page_widgets.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/widgets/trip_placeholder_page.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_card.dart', // da sistemare
-      'lib/features/trips/presentation/pages/workspace/widgets/trip_workspace_header.dart', // da sistemare
-      'lib/features/trips/presentation/widgets/trip_card.dart', // da sistemare
-      'lib/features/trips/presentation/widgets/trip_section_title.dart', // da sistemare
     ];
     final pattern = RegExp(r'BorderRadius\.circular\(\s*\d');
     final result = guardianCheck(
