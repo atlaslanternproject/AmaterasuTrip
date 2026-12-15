@@ -1852,6 +1852,60 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tripTravellerQuizSaveError => 'Unable to save. Please try again.';
+
+  @override
+  String get tripTravellerQuizUnsavedTitle => 'Unsaved changes';
+
+  @override
+  String get tripTravellerQuizUnsavedBody => 'Leave without saving your answers?';
+
+  @override
+  String get tripTravellerQuizStay => 'Stay';
+
+  @override
+  String get tripTravellerQuizLeave => 'Leave';
+
+  @override
+  String get tripTravellerQuizYes => 'Yes';
+
+  @override
+  String get tripTravellerQuizNo => 'No';
+
+  @override
+  String get tripTravellerQuizTitle => 'My questionnaire';
+
+  @override
+  String get tripTravellerQuizLoadError => 'Unable to load trip information.';
+
+  @override
+  String get tripTravellerQuizNotMember => 'You are not an active member of this trip.';
+
+  @override
+  String get tripTravellerQuizHeading => 'Plan your journey';
+
+  @override
+  String get tripTravellerQuizIntro => 'Three simple questions to help you plan with your fellow travelers.';
+
+  @override
+  String get tripTravellerQuizQuestionInternet => 'Will you have Internet access or an eSIM?';
+
+  @override
+  String get tripTravellerQuizQuestionChecked => 'Will you bring checked baggage?';
+
+  @override
+  String get tripTravellerQuizQuestionCabin => 'Will you bring 10 kg cabin baggage?';
+
+  @override
+  String get tripTravellerQuizSaving => 'Saving...';
+
+  @override
+  String get tripTravellerQuizSave => 'Save and exit';
+
+  @override
+  String get tripTravellerQuizBack => 'Back';
+
+  @override
   String get uiShowPassword => 'Show password';
 
   @override

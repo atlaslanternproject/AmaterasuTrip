@@ -3677,6 +3677,114 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @tripTravellerQuizSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save. Please try again.'**
+  String get tripTravellerQuizSaveError;
+
+  /// No description provided for @tripTravellerQuizUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get tripTravellerQuizUnsavedTitle;
+
+  /// No description provided for @tripTravellerQuizUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving your answers?'**
+  String get tripTravellerQuizUnsavedBody;
+
+  /// No description provided for @tripTravellerQuizStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get tripTravellerQuizStay;
+
+  /// No description provided for @tripTravellerQuizLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get tripTravellerQuizLeave;
+
+  /// No description provided for @tripTravellerQuizYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get tripTravellerQuizYes;
+
+  /// No description provided for @tripTravellerQuizNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get tripTravellerQuizNo;
+
+  /// No description provided for @tripTravellerQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My questionnaire'**
+  String get tripTravellerQuizTitle;
+
+  /// No description provided for @tripTravellerQuizLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load trip information.'**
+  String get tripTravellerQuizLoadError;
+
+  /// No description provided for @tripTravellerQuizNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not an active member of this trip.'**
+  String get tripTravellerQuizNotMember;
+
+  /// No description provided for @tripTravellerQuizHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your journey'**
+  String get tripTravellerQuizHeading;
+
+  /// No description provided for @tripTravellerQuizIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Three simple questions to help you plan with your fellow travelers.'**
+  String get tripTravellerQuizIntro;
+
+  /// No description provided for @tripTravellerQuizQuestionInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you have Internet access or an eSIM?'**
+  String get tripTravellerQuizQuestionInternet;
+
+  /// No description provided for @tripTravellerQuizQuestionChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you bring checked baggage?'**
+  String get tripTravellerQuizQuestionChecked;
+
+  /// No description provided for @tripTravellerQuizQuestionCabin.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you bring 10 kg cabin baggage?'**
+  String get tripTravellerQuizQuestionCabin;
+
+  /// No description provided for @tripTravellerQuizSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get tripTravellerQuizSaving;
+
+  /// No description provided for @tripTravellerQuizSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and exit'**
+  String get tripTravellerQuizSave;
+
+  /// No description provided for @tripTravellerQuizBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tripTravellerQuizBack;
+
   /// No description provided for @uiShowPassword.
   ///
   /// In en, this message translates to:

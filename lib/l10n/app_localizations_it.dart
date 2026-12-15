@@ -1852,6 +1852,60 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tripTravellerQuizSaveError => 'Salvataggio non riuscito. Riprova.';
+
+  @override
+  String get tripTravellerQuizUnsavedTitle => 'Modifiche non salvate';
+
+  @override
+  String get tripTravellerQuizUnsavedBody => 'Vuoi uscire senza salvare le risposte?';
+
+  @override
+  String get tripTravellerQuizStay => 'Resta';
+
+  @override
+  String get tripTravellerQuizLeave => 'Esci';
+
+  @override
+  String get tripTravellerQuizYes => 'Sì';
+
+  @override
+  String get tripTravellerQuizNo => 'No';
+
+  @override
+  String get tripTravellerQuizTitle => 'Il mio questionario';
+
+  @override
+  String get tripTravellerQuizLoadError => 'Impossibile caricare i dati del viaggio.';
+
+  @override
+  String get tripTravellerQuizNotMember => 'Non sei un membro attivo di questo viaggio.';
+
+  @override
+  String get tripTravellerQuizHeading => 'Organizza il tuo viaggio';
+
+  @override
+  String get tripTravellerQuizIntro => 'Tre semplici domande per organizzarti insieme agli altri viaggiatori.';
+
+  @override
+  String get tripTravellerQuizQuestionInternet => 'Avrai una connessione Internet o una eSIM?';
+
+  @override
+  String get tripTravellerQuizQuestionChecked => 'Porterai un bagaglio da stiva?';
+
+  @override
+  String get tripTravellerQuizQuestionCabin => 'Porterai un bagaglio a mano da 10 kg?';
+
+  @override
+  String get tripTravellerQuizSaving => 'Salvataggio...';
+
+  @override
+  String get tripTravellerQuizSave => 'Salva e torna al viaggio';
+
+  @override
+  String get tripTravellerQuizBack => 'Indietro';
+
+  @override
   String get uiShowPassword => 'Mostra la password';
 
   @override

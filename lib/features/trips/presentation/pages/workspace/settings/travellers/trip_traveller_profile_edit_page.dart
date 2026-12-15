@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
@@ -44,12 +45,6 @@ class _TripTravellerProfileEditPageState
   bool _saving = false;
 
   bool get _complete => _internet != null && _checked != null && _cabin != null;
-
-  // TODO(audit): L5 19 testi italiano/inglese scritti nel codice: spostarli in lib/l10n.
-  String _t(String italian, String english) {
-    final language = Localizations.localeOf(context).languageCode;
-    return language == 'it' ? italian : english;
-  }
 
   void _load(TripMember member) {
     if (_initialized) return;
@@ -113,10 +108,7 @@ class _TripTravellerProfileEditPageState
       if (mounted) {
         showAmaterasuMessage(
           context,
-          _t(
-            'Salvataggio non riuscito. Riprova.',
-            'Unable to save. Please try again.',
-          ),
+          AppLocalizations.of(context)!.tripTravellerQuizSaveError,
         );
       }
       return false;
@@ -133,21 +125,18 @@ class _TripTravellerProfileEditPageState
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(_t('Modifiche non salvate', 'Unsaved changes')),
+        title: Text(AppLocalizations.of(context)!.tripTravellerQuizUnsavedTitle),
         content: Text(
-          _t(
-            'Vuoi uscire senza salvare le risposte?',
-            'Leave without saving your answers?',
-          ),
+          AppLocalizations.of(context)!.tripTravellerQuizUnsavedBody,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(_t('Resta', 'Stay')),
+            child: Text(AppLocalizations.of(context)!.tripTravellerQuizStay),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(_t('Esci', 'Leave')),
+            child: Text(AppLocalizations.of(context)!.tripTravellerQuizLeave),
           ),
         ],
       ),
@@ -202,12 +191,12 @@ class _TripTravellerProfileEditPageState
             segments: [
               ButtonSegment<bool>(
                 value: true,
-                label: Text(_t('Sì', 'Yes')),
+                label: Text(AppLocalizations.of(context)!.tripTravellerQuizYes),
                 icon: const Icon(Icons.check_rounded),
               ),
               ButtonSegment<bool>(
                 value: false,
-                label: Text(_t('No', 'No')),
+                label: Text(AppLocalizations.of(context)!.tripTravellerQuizNo),
                 icon: const Icon(Icons.close_rounded),
               ),
             ],
@@ -253,7 +242,7 @@ class _TripTravellerProfileEditPageState
             onPressed: _saving ? null : _back,
             icon: const Icon(Icons.arrow_back_rounded),
           ),
-          title: Text(_t('Il mio questionario', 'My questionnaire')),
+          title: Text(AppLocalizations.of(context)!.tripTravellerQuizTitle),
         ),
         body: members.when(
           loading: () => const Center(child: AmaterasuLoader()),
@@ -261,10 +250,7 @@ class _TripTravellerProfileEditPageState
             child: Padding(
               padding: const EdgeInsets.all(AmaterasuSpacing.lg),
               child: Text(
-                _t(
-                  'Impossibile caricare i dati del viaggio.',
-                  'Unable to load trip information.',
-                ),
+                AppLocalizations.of(context)!.tripTravellerQuizLoadError,
                 style: const TextStyle(color: _cream),
                 textAlign: TextAlign.center,
               ),
@@ -283,10 +269,7 @@ class _TripTravellerProfileEditPageState
             if (me == null) {
               return Center(
                 child: Text(
-                  _t(
-                    'Non sei un membro attivo di questo viaggio.',
-                    'You are not an active member of this trip.',
-                  ),
+                  AppLocalizations.of(context)!.tripTravellerQuizNotMember,
                   style: const TextStyle(color: _cream),
                 ),
               );
@@ -334,10 +317,7 @@ class _TripTravellerProfileEditPageState
                               ),
                               const SizedBox(height: AmaterasuSpacing.md),
                               Text(
-                                _t(
-                                  'Organizza il tuo viaggio',
-                                  'Plan your journey',
-                                ),
+                                AppLocalizations.of(context)!.tripTravellerQuizHeading,
                                 style: const TextStyle(
                                   color: _cream,
                                   fontSize: AmaterasuTextSize.legacy26,
@@ -346,12 +326,7 @@ class _TripTravellerProfileEditPageState
                               ),
                               const SizedBox(height: AmaterasuSpacing.legacy10),
                               Text(
-                                _t(
-                                  'Tre semplici domande per organizzarti '
-                                      'insieme agli altri viaggiatori.',
-                                  'Three simple questions to help you '
-                                      'plan with your fellow travelers.',
-                                ),
+                                AppLocalizations.of(context)!.tripTravellerQuizIntro,
                                 style: const TextStyle(
                                   color: _muted,
                                   fontSize: AmaterasuTextSize.body,
@@ -363,28 +338,19 @@ class _TripTravellerProfileEditPageState
                         ),
                         const SizedBox(height: AmaterasuSpacing.lg),
                         _question(
-                          title: _t(
-                            'Avrai una connessione Internet o una eSIM?',
-                            'Will you have Internet access or an eSIM?',
-                          ),
+                          title: AppLocalizations.of(context)!.tripTravellerQuizQuestionInternet,
                           value: _internet,
                           onChanged: _changeInternet,
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy14),
                         _question(
-                          title: _t(
-                            'Porterai un bagaglio da stiva?',
-                            'Will you bring checked baggage?',
-                          ),
+                          title: AppLocalizations.of(context)!.tripTravellerQuizQuestionChecked,
                           value: _checked,
                           onChanged: _changeChecked,
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy14),
                         _question(
-                          title: _t(
-                            'Porterai un bagaglio a mano da 10 kg?',
-                            'Will you bring 10 kg cabin baggage?',
-                          ),
+                          title: AppLocalizations.of(context)!.tripTravellerQuizQuestionCabin,
                           value: _cabin,
                           onChanged: _changeCabin,
                         ),
@@ -402,11 +368,8 @@ class _TripTravellerProfileEditPageState
                               : const Icon(Icons.save_outlined),
                           label: Text(
                             _saving
-                                ? _t('Salvataggio...', 'Saving...')
-                                : _t(
-                                    'Salva e torna al viaggio',
-                                    'Save and exit',
-                                  ),
+                                ? AppLocalizations.of(context)!.tripTravellerQuizSaving
+                                : AppLocalizations.of(context)!.tripTravellerQuizSave,
                           ),
                           style: FilledButton.styleFrom(
                             backgroundColor: _vermilion,
@@ -418,7 +381,7 @@ class _TripTravellerProfileEditPageState
                         TextButton(
                           onPressed: _saving ? null : _back,
                           child: Text(
-                            _t('Indietro', 'Back'),
+                            AppLocalizations.of(context)!.tripTravellerQuizBack,
                             style: const TextStyle(color: _muted),
                           ),
                         ),
