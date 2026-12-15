@@ -10613,6 +10613,90 @@ abstract class AppLocalizations {
   /// **'Are you ready?'**
   String get tripHomeReadyTitle;
 
+  /// No description provided for @tripCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the trip'**
+  String get tripCloseTitle;
+
+  /// No description provided for @tripCloseBackSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{back today} =1{back for 1 day} other{back for {days} days}}'**
+  String tripCloseBackSince(int days);
+
+  /// No description provided for @tripCloseHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back! Four things and the trip is archived properly.'**
+  String get tripCloseHikari;
+
+  /// No description provided for @tripCloseAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts settled'**
+  String get tripCloseAccounts;
+
+  /// No description provided for @tripCloseAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that nobody owes anything'**
+  String get tripCloseAccountsHint;
+
+  /// No description provided for @tripCloseRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the places'**
+  String get tripCloseRate;
+
+  /// No description provided for @tripCloseRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants tried and places visited'**
+  String get tripCloseRateHint;
+
+  /// No description provided for @tripCloseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories folder'**
+  String get tripCloseFolder;
+
+  /// No description provided for @tripCloseFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the link to the shared photos'**
+  String get tripCloseFolderHint;
+
+  /// No description provided for @tripCloseReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the report'**
+  String get tripCloseReport;
+
+  /// No description provided for @tripCloseReportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF of the whole trip, to keep'**
+  String get tripCloseReportHint;
+
+  /// No description provided for @tripCloseFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'When you are done the trip moves to \"Archive\" (always available).'**
+  String get tripCloseFooter;
+
+  /// No description provided for @tripCloseArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive the trip'**
+  String get tripCloseArchive;
+
+  /// No description provided for @tripCloseOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Four steps to archive it'**
+  String get tripCloseOpenHint;
+
   /// No description provided for @tripHomeDirections.
   ///
   /// In en, this message translates to:

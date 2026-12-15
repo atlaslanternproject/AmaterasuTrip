@@ -5709,6 +5709,57 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripHomeReadyTitle => 'Sei pronto?';
 
   @override
+  String get tripCloseTitle => 'Chiudi il viaggio';
+
+  @override
+  String tripCloseBackSince(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'tornato da $days giorni',
+      one: 'tornato da 1 giorno',
+      zero: 'tornato oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripCloseHikari => 'Bentornato! Quattro cose e il viaggio è archiviato per bene.';
+
+  @override
+  String get tripCloseAccounts => 'Conti chiusi';
+
+  @override
+  String get tripCloseAccountsHint => 'Controlla che nessuno debba niente';
+
+  @override
+  String get tripCloseRate => 'Dai un voto ai posti';
+
+  @override
+  String get tripCloseRateHint => 'Ristoranti provati e luoghi visitati';
+
+  @override
+  String get tripCloseFolder => 'Cartella dei ricordi';
+
+  @override
+  String get tripCloseFolderHint => 'Aggiungi il link alle foto condivise';
+
+  @override
+  String get tripCloseReport => 'Esporta il report';
+
+  @override
+  String get tripCloseReportHint => 'PDF di tutto il viaggio, da tenere';
+
+  @override
+  String get tripCloseFooter => 'Quando hai finito il viaggio passa in \"Archivio\" (sempre consultabile).';
+
+  @override
+  String get tripCloseArchive => 'Archivia il viaggio';
+
+  @override
+  String get tripCloseOpenHint => 'Quattro passi per archiviarlo';
+
+  @override
   String get tripHomeDirections => 'Indicazioni';
 
   @override

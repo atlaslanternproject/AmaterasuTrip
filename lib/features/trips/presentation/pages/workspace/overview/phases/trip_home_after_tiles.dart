@@ -2,6 +2,7 @@
 // HOME-VIAGGIO passo 5): tre numeri delle Statistiche (notti, città, spese
 // condivise; stessa lettura della pagina, tocco = Statistiche) e "Ricordi"
 // (diario e album, Esporta in PDF, cartella del viaggio su Drive se c'è).
+// Con amaterasuPhasesV2Enabled in cima "Chiudi il viaggio" (DopoChiusura).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/tools/stats/trip_stats.dart';
 import 'package:amaterasutrip/features/trips/tools/stats/trip_stats_data.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_close_steps_page.dart';
 import 'trip_home_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -55,6 +57,24 @@ class TripHomeAfterTiles extends ConsumerWidget {
     final folder = trip.cloudArchive?.folderUrl;
     return Column(
       children: [
+        if (amaterasuPhasesV2Enabled && trip.status == TripStatus.active)
+          TripHomeTile(
+            key: const Key('trip-home-close'),
+            icon: Icons.inventory_2_rounded,
+            title: l10n.tripCloseTitle,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    TripCloseStepsPage(trip: trip, now: DateTime.now()),
+              ),
+            ),
+            children: [
+              Text(
+                l10n.tripCloseOpenHint,
+                style: const TextStyle(color: AmaterasuColors.textSecondary),
+              ),
+            ],
+          ),
         if (data != null)
           TripHomeTile(
             key: const Key('trip-home-stats'),

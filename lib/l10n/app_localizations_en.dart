@@ -5709,6 +5709,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripHomeReadyTitle => 'Are you ready?';
 
   @override
+  String get tripCloseTitle => 'Close the trip';
+
+  @override
+  String tripCloseBackSince(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'back for $days days',
+      one: 'back for 1 day',
+      zero: 'back today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripCloseHikari => 'Welcome back! Four things and the trip is archived properly.';
+
+  @override
+  String get tripCloseAccounts => 'Accounts settled';
+
+  @override
+  String get tripCloseAccountsHint => 'Check that nobody owes anything';
+
+  @override
+  String get tripCloseRate => 'Rate the places';
+
+  @override
+  String get tripCloseRateHint => 'Restaurants tried and places visited';
+
+  @override
+  String get tripCloseFolder => 'Memories folder';
+
+  @override
+  String get tripCloseFolderHint => 'Add the link to the shared photos';
+
+  @override
+  String get tripCloseReport => 'Export the report';
+
+  @override
+  String get tripCloseReportHint => 'PDF of the whole trip, to keep';
+
+  @override
+  String get tripCloseFooter => 'When you are done the trip moves to \"Archive\" (always available).';
+
+  @override
+  String get tripCloseArchive => 'Archive the trip';
+
+  @override
+  String get tripCloseOpenHint => 'Four steps to archive it';
+
+  @override
   String get tripHomeDirections => 'Directions';
 
   @override
