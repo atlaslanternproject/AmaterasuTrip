@@ -46,6 +46,9 @@ abstract final class AmaterasuLayout {
   /// Wide pages such as the trip home (1050 today).
   static const wideMaxWidth = 1050.0;
 
+  /// Two-column grids of small cards ("Altro", step 6h) from this width.
+  static const twoColumnsFrom = 480.0;
+
   /// Card grids put 3 cards in a row from this width (2 from tabletFrom).
   static const gridThreeFrom = 960.0;
 

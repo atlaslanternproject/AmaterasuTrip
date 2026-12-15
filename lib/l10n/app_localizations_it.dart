@@ -1852,6 +1852,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tripMoreGroupOrganize => 'Organizza';
+
+  @override
+  String get tripMoreGroupTools => 'Strumenti';
+
+  @override
+  String get tripMoreGroupTrip => 'Viaggio';
+
+  @override
   String get tripTravellerQuizSaveError => 'Salvataggio non riuscito. Riprova.';
 
   @override

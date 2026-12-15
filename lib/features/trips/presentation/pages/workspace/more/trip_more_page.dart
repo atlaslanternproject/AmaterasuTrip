@@ -8,6 +8,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_more_card.dart';
+import 'trip_more_grid.dart';
+import 'trip_more_items.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -29,120 +32,7 @@ class TripMorePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    final items = [
-      _TripMoreItem(
-        title: l10n.tripMapTitle,
-        subtitle: l10n.tripMapSubtitle,
-        icon: (amaterasuRoundedIconsEnabled
-            ? Icons.map_rounded
-            : Icons.map_outlined),
-        route: '/trips/$tripId/more/map',
-      ),
-      _TripMoreItem(
-        title: l10n.tripExpensesTitle,
-        subtitle: l10n.tripExpensesSubtitle,
-        icon: (amaterasuRoundedIconsEnabled
-            ? Icons.receipt_long_rounded
-            : Icons.receipt_long_outlined),
-        route: '/trips/$tripId/more/expenses',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreRestaurants,
-        subtitle: l10n.tripMoreRestaurantsSubtitle,
-        icon: Icons.restaurant_rounded,
-        route: '/trips/$tripId/more/restaurants',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreHotels,
-        subtitle: l10n.tripMoreHotelsSubtitle,
-        icon: Icons.hotel_rounded,
-        route: '/trips/$tripId/more/hotels',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreShopping,
-        subtitle: l10n.tripMoreShoppingSubtitle,
-        icon: Icons.shopping_bag_rounded,
-        route: '/trips/$tripId/more/shopping',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreChecklists,
-        subtitle: l10n.tripMoreChecklistsSubtitle,
-        icon: Icons.checklist_rounded,
-        route: '/trips/$tripId/more/checklists',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreTransport,
-        subtitle: l10n.tripMoreTransportSubtitle,
-        icon: Icons.train_rounded,
-        route: '/trips/$tripId/more/transport',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreBookings,
-        subtitle: l10n.tripMoreBookingsSubtitle,
-        icon: Icons.confirmation_number_rounded,
-        route: '/trips/$tripId/more/bookings',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreSavedPlaces,
-        subtitle: l10n.tripMoreSavedPlacesSubtitle,
-        icon: Icons.bookmark_rounded,
-        route: '/trips/$tripId/more/saved-places',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreMemories,
-        subtitle: l10n.tripMoreMemoriesSubtitle,
-        icon: Icons.photo_library_rounded,
-        route: '/trips/$tripId/more/memories',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreNotes,
-        subtitle: l10n.tripMoreNotesSubtitle,
-        icon: Icons.notes_rounded,
-        route: '/trips/$tripId/more/notes',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreConvert,
-        subtitle: l10n.tripMoreConvertSubtitle,
-        icon: Icons.currency_exchange_rounded,
-        route: '/trips/$tripId/more/convert',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreWeather,
-        subtitle: l10n.tripMoreWeatherSubtitle,
-        icon: Icons.wb_sunny_rounded,
-        route: '/trips/$tripId/more/weather',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreCountryInfo,
-        subtitle: l10n.tripMoreCountryInfoSubtitle,
-        icon: Icons.public_rounded,
-        route: '/trips/$tripId/more/country-info',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreExport,
-        subtitle: l10n.tripMoreExportSubtitle,
-        icon: Icons.ios_share_rounded,
-        route: '/trips/$tripId/more/export',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreStats,
-        subtitle: l10n.tripMoreStatsSubtitle,
-        icon: Icons.insights_rounded,
-        route: '/trips/$tripId/more/stats',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreAudit,
-        subtitle: l10n.tripMoreAuditSubtitle,
-        icon: Icons.history_rounded,
-        route: '/trips/$tripId/more/audit',
-      ),
-      _TripMoreItem(
-        title: l10n.tripMoreSettings,
-        subtitle: l10n.tripMoreSettingsSubtitle,
-        icon: Icons.settings_rounded,
-        route: '/trips/$tripId/settings',
-      ),
-    ];
+    final items = tripMoreItems(l10n, tripId);
 
     return Scaffold(
       backgroundColor: _backgroundColor,
@@ -238,118 +128,32 @@ class TripMorePage extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(
-                  AmaterasuSpacing.legacy20,
-                  AmaterasuSpacing.sm2,
-                  AmaterasuSpacing.legacy20,
-                  AmaterasuSpacing.lg,
-                ),
-                itemCount: items.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: AmaterasuSpacing.legacy10),
-                itemBuilder: (context, index) {
-                  final item = items[index];
+              // Step 6h: three groups in a two-column grid (behind a switch).
+              child: amaterasuMoreGridEnabled
+                  ? TripMoreGrid(tripId: tripId)
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(
+                        AmaterasuSpacing.legacy20,
+                        AmaterasuSpacing.sm2,
+                        AmaterasuSpacing.legacy20,
+                        AmaterasuSpacing.lg,
+                      ),
+                      itemCount: items.length,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AmaterasuSpacing.legacy10),
+                      itemBuilder: (context, index) {
+                        final item = items[index];
 
-                  return _MoreCard(
-                    item: item,
-                    onTap: () => context.go(item.route),
-                  );
-                },
-              ),
+                        return TripMoreCard(
+                          item: item,
+                          onTap: () => context.go(item.route),
+                        );
+                      },
+                    ),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-class _MoreCard extends StatelessWidget {
-  const _MoreCard({required this.item, required this.onTap});
-
-  final _TripMoreItem item;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: TripMorePage._surfaceColor,
-      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-        child: Container(
-          padding: const EdgeInsets.all(AmaterasuSpacing.md),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-            border: Border.all(
-              color: TripMorePage._borderColor.withValues(alpha: 0.6),
-            ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: TripMorePage._accentColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-                ),
-                child: Icon(
-                  item.icon,
-                  color: TripMorePage._accentColor,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(width: AmaterasuSpacing.legacy14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.title,
-                      style: const TextStyle(
-                        color: TripMorePage._titleColor,
-                        fontSize: AmaterasuTextSize.legacy16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: AmaterasuSpacing.legacy3),
-                    Text(
-                      item.subtitle,
-                      style: const TextStyle(
-                        color: TripMorePage._secondaryTextColor,
-                        fontSize: AmaterasuTextSize.bodySmall,
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AmaterasuSpacing.legacy10),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: TripMorePage._secondaryTextColor,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TripMoreItem {
-  const _TripMoreItem({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.route,
-  });
-
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final String route;
 }

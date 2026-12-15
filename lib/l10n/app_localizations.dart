@@ -3677,6 +3677,24 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @tripMoreGroupOrganize.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise'**
+  String get tripMoreGroupOrganize;
+
+  /// No description provided for @tripMoreGroupTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get tripMoreGroupTools;
+
+  /// No description provided for @tripMoreGroupTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get tripMoreGroupTrip;
+
   /// No description provided for @tripTravellerQuizSaveError.
   ///
   /// In en, this message translates to:
