@@ -224,15 +224,33 @@ extension _BucketActivityCard on _TripBucketListPageState {
                 (amaterasuRoundedIconsEnabled
                     ? Icons.workspace_premium_rounded
                     : Icons.workspace_premium_outlined),
-                '${_l.bucketGroup} $groupPriority',
+                // Step 6n: the group priority with how many voted.
+                amaterasuCardPillsEnabled
+                    ? '${_l.bucketGroup} $groupPriority · ${_l.bucketVotedOf(count, _members.length)}'
+                    : '${_l.bucketGroup} $groupPriority',
                 foreground: amber,
               ),
-              infoPill(
-                (amaterasuRoundedIconsEnabled
-                    ? Icons.groups_rounded
-                    : Icons.groups_outlined),
-                '$count/${_members.length} ${_l.bucketVotes}',
-              ),
+              // Step 6f: status pill (everyone voted / votes missing).
+              if (amaterasuCardPillsEnabled)
+                AmaterasuStatusPill.tone(
+                  key: Key('bucket-vote-status-${item.id}'),
+                  icon: allVoted
+                      ? Icons.check_circle_rounded
+                      : Icons.schedule_rounded,
+                  tone: allVoted
+                      ? AmaterasuStatusTone.success
+                      : AmaterasuStatusTone.warning,
+                  label: allVoted
+                      ? _l.bucketAllVoted
+                      : _l.bucketMissingVotes(_members.length - count),
+                )
+              else
+                infoPill(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.groups_rounded
+                      : Icons.groups_outlined),
+                  '$count/${_members.length} ${_l.bucketVotes}',
+                ),
             ],
           ),
           if (item.usefulLinks.isNotEmpty) ...[

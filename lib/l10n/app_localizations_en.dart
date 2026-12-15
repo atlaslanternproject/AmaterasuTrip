@@ -5276,6 +5276,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketVotes => 'votes';
 
   @override
+  String bucketVotedOf(int count, int total) {
+    return '$count of $total voted';
+  }
+
+  @override
+  String get bucketAllVoted => 'Everyone voted';
+
+  @override
+  String bucketMissingVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes missing',
+      one: '1 vote missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get bucketOpenLink => 'Open link';
 
   @override

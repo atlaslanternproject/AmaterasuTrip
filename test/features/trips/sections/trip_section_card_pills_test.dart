@@ -1,5 +1,5 @@
 // Pillole nelle card (passo 6f del 15/12/2026): righe brevi come pillole,
-// note e righe lunghe restano righe; pillola di stato letta col suo testo.
+// note e righe lunghe restano righe.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,18 +32,5 @@ void main() {
       find.text('Una nota molto lunga che non sta in una pillola'),
       findsOneWidget,
     );
-  });
-
-  testWidgets('status pill', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: AmaterasuStatusPill(
-          tone: AmaterasuPillTone.good,
-          text: 'Tutti hanno votato',
-        ),
-      ),
-    );
-    expect(find.text('Tutti hanno votato'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
   });
 }

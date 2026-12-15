@@ -29,7 +29,7 @@ List<Widget> tripSectionPillsAndLines(List<TripSectionLine> lines) {
           runSpacing: AmaterasuSpacing.xs,
           children: [
             for (final line in pills)
-              AmaterasuPill(key: line.key, icon: line.icon, text: line.text),
+              AmaterasuPill(key: line.key, icon: line.icon, label: line.text),
           ],
         ),
       ),

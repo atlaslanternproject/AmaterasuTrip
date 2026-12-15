@@ -18,9 +18,6 @@ void main() {
       TripSearchSection.bucketList.route('t1', 'b 1'),
       '/trips/t1/bucket-list?focus=b%201',
     );
-    expect(
-      TripSearchSection.stays.route('t1', 's1'),
-      '/trips/t1/more/hotels',
-    );
+    expect(TripSearchSection.stays.route('t1', 's1'), '/trips/t1/more/hotels');
   });
 }

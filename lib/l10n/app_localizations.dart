@@ -9869,6 +9869,24 @@ abstract class AppLocalizations {
   /// **'votes'**
   String get bucketVotes;
 
+  /// No description provided for @bucketVotedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} voted'**
+  String bucketVotedOf(int count, int total);
+
+  /// No description provided for @bucketAllVoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone voted'**
+  String get bucketAllVoted;
+
+  /// No description provided for @bucketMissingVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vote missing} other{{count} votes missing}}'**
+  String bucketMissingVotes(int count);
+
   /// No description provided for @bucketOpenLink.
   ///
   /// In en, this message translates to:
