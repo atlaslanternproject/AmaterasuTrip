@@ -1852,6 +1852,29 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String speseRevisionIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Se nessuno rifiuta, vale da sola tra $days giorni',
+      one: 'Se nessuno rifiuta, vale da sola tra 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseRevisionDue => 'Sono passati 3 giorni senza rifiuti: la modifica si può applicare.';
+
+  @override
+  String get speseRevisionApply => 'Applica la modifica';
+
+  @override
+  String get speseRevisionApplyNow => 'Applica ora';
+
+  @override
+  String get speseRevisionReject => 'Rifiuta';
+
+  @override
   String get exportExpensesTitle => 'Report spese';
 
   @override

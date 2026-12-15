@@ -9,6 +9,7 @@ export {
 } from "./budget-fx";
 export {proposeBudgetRevision} from "./budget-propose-revision";
 export {approveBudgetRevision} from "./budget-approve-revision";
+export {settleBudgetRevision} from "./budget-settle-revision";
 export {
   requestBudgetReimbursement,
   confirmBudgetReimbursement,

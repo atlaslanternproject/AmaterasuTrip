@@ -1,8 +1,8 @@
 import {getFirestore, FieldValue} from "firebase-admin/firestore";
 import {onCall, HttpsError} from "firebase-functions/v2/https";
 import {checkBudgetMembership} from "./budget-access";
-import {loadDisplayNames} from "./budget-names";
-import {validId, Snapshot} from "./budget-validation";
+import {applyBudgetRevision} from "./budget-revision-apply";
+import {validId} from "./budget-validation";
 import {requireVerifiedUid} from "../shared/require-verified-uid";
 
 const db = getFirestore();
@@ -90,69 +90,9 @@ export const approveBudgetRevision = onCall(
         return {applied: false, state: "pending"};
       }
 
-      const version = (current.version as number) + 1;
-      const revisionRef = ref.collection("revisions")
-        .doc(String(version));
-
-      const existingRevision = await tx.get(revisionRef);
-      if (existingRevision.exists) {
-        throw new HttpsError(
-          "already-exists", "Revision already exists.",
-        );
-      }
-
-      const nextSnapshot = data.proposedSnapshot as Snapshot;
-      const oldAdvances = (current.snapshot as Snapshot).advances;
-      const payerIds = new Set([
-        ...Object.keys(oldAdvances), ...Object.keys(nextSnapshot.advances),
-      ]);
-      const samePayments = [...payerIds].every((payer) =>
-        (oldAdvances[payer]?.minorUnits ?? 0) ===
-        (nextSnapshot.advances[payer]?.minorUnits ?? 0));
-      const paymentFields = {
-        ...(samePayments && current.paymentMethods ?
-          {paymentMethods: current.paymentMethods} : {}),
-        ...(samePayments && current.accountPayments ?
-          {accountPayments: current.accountPayments} : {}),
-      };
-      tx.create(revisionRef, {
-        ...paymentFields,
-        ...(current.expenseDate ? {expenseDate: current.expenseDate} : {}),
-        number: version,
-        snapshot: data.proposedSnapshot,
-        actorUid: uid,
-        proposalId,
-        createdAt: FieldValue.serverTimestamp(),
-      });
-
-      const participantUids = [...new Set<string>([
-        ...Object.keys(nextSnapshot.shares ?? {}),
-        ...Object.keys(nextSnapshot.advances ?? {}),
-      ])].sort();
-
-      // B8.6: keep names of everyone who ever took part in the expense.
-      const participantNames = {
-        ...(current.participantNames ?? {}),
-        ...await loadDisplayNames(participantUids),
-      };
-
-      tx.update(ref, {
-        participantNames,
-        ...(!samePayments ? {
-          paymentMethods: FieldValue.delete(),
-          accountPayments: FieldValue.delete(),
-        } : {}),
-        participantUids,
-        snapshot: data.proposedSnapshot,
-        version,
-        updatedAt: FieldValue.serverTimestamp(),
-      });
-
-      tx.update(proposalRef, {
+      const version = await applyBudgetRevision(tx, {
+        ref, proposalRef, current, proposal: data, actorUid: uid, proposalId,
         approvedUids: nextApprovals,
-        state: "applied",
-        appliedVersion: version,
-        decidedAt: FieldValue.serverTimestamp(),
       });
 
       return {applied: true, state: "applied", version};

@@ -1852,6 +1852,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String speseRevisionIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'If nobody rejects it, it applies by itself in $days days',
+      one: 'If nobody rejects it, it applies by itself in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseRevisionDue => '3 days have passed with no rejections: the change can be applied.';
+
+  @override
+  String get speseRevisionApply => 'Apply the change';
+
+  @override
+  String get speseRevisionApplyNow => 'Apply now';
+
+  @override
+  String get speseRevisionReject => 'Reject';
+
+  @override
   String get exportExpensesTitle => 'Expenses report';
 
   @override

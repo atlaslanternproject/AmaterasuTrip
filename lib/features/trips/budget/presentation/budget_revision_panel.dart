@@ -12,6 +12,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'budget_api.dart';
 import 'budget_people.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_revision_rule.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -42,6 +43,9 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
   bool _busy = false;
   String? _feedback;
   late Future<Map<String, String>> _names;
+
+  /// Spese v2: read only when the switch is on (3-day rule).
+  late final Future<bool> _owner = widget.api.isTripOwner();
 
   late final Stream<QuerySnapshot<Map<String, dynamic>>> _proposals = widget.api
       .proposals(widget.expenseId);
@@ -201,6 +205,22 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                                       child: Text(l10n.budgetRevisionApprove),
                                     ),
                                   ],
+                                ),
+                              // Spese v2: regola dei 3 giorni.
+                              if (amaterasuSpeseV2Enabled)
+                                FutureBuilder<bool>(
+                                  future: _owner,
+                                  builder: (context, owner) =>
+                                      SpeseV2RevisionRule(
+                                        proposedAt:
+                                            (data['createdAt'] as Timestamp?)
+                                                ?.toDate(),
+                                        now: DateTime.now(),
+                                        owner: owner.data ?? false,
+                                        busy: _busy,
+                                        onSettle: (decision) =>
+                                            _settle(doc.id, decision),
+                                      ),
                                 ),
                               const SizedBox(height: 12),
                             ],

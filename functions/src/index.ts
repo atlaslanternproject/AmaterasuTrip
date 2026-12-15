@@ -58,6 +58,7 @@ export {
   createBudgetExpense,
   proposeBudgetRevision,
   approveBudgetRevision,
+  settleBudgetRevision,
   requestBudgetReimbursement,
   confirmBudgetReimbursement,
 } from "./budget/budget-functions";

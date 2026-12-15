@@ -110,6 +110,15 @@ emu_declared_payment() {
     "node functions/test/budget-declared-payment.emulator.cjs"
 }
 
+# Regola dei 3 giorni (Spese v2): settleBudgetRevision e approveBudgetRevision
+# con lo stesso blocco che applica la modifica.
+emu_settle_revision() {
+  FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
+    firebase emulators:exec --config "$EMU_CONFIG" \
+    --project demo-amaterasu-revision --only firestore,auth,functions \
+    "node functions/test/budget-settle-revision.emulator.cjs"
+}
+
 # deleteTrip con le copertine in Storage (Firestore+Auth+Storage+Functions).
 # Cancellazione account (1.113.0): note, checklist personali e budget
 # privato dell'utente eliminati, uscita dai membri, proprietario fermato.
@@ -148,6 +157,7 @@ step "emulatore: integrazione budget" emu_budget_rc
 step "emulatore: regole Storage" emu_storage_rules
 step "emulatore: regole Firestore e soggiorni" emu_firestore_rules
 step "emulatore: segna come pagato" emu_declared_payment
+step "emulatore: regola dei 3 giorni" emu_settle_revision
 step "emulatore: cancellazione account e dati di viaggio" emu_account_deletion
 step "emulatore: deleteTrip e copertine" emu_delete_trip_storage
 step "emulatore: deleteTrip con Storage in errore" emu_delete_trip_storage_down

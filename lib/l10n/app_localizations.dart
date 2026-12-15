@@ -3677,6 +3677,36 @@ abstract class AppLocalizations {
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
 
+  /// No description provided for @speseRevisionIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{If nobody rejects it, it applies by itself in 1 day} other{If nobody rejects it, it applies by itself in {days} days}}'**
+  String speseRevisionIn(int days);
+
+  /// No description provided for @speseRevisionDue.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days have passed with no rejections: the change can be applied.'**
+  String get speseRevisionDue;
+
+  /// No description provided for @speseRevisionApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the change'**
+  String get speseRevisionApply;
+
+  /// No description provided for @speseRevisionApplyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply now'**
+  String get speseRevisionApplyNow;
+
+  /// No description provided for @speseRevisionReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get speseRevisionReject;
+
   /// No description provided for @exportExpensesTitle.
   ///
   /// In en, this message translates to:
