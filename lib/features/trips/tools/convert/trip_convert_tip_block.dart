@@ -2,6 +2,7 @@
 // mostra mancia, totale e quota a testa nella valuta del viaggio. Solo un
 // calcolo: non crea spese.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -41,7 +42,9 @@ class _TripConvertTipBlockState extends State<TripConvertTipBlock> {
     String money(double v) => '${TripConvertMath.show(v)} ${widget.currency}';
     return TripSectionBlock(
       title: l10n.convertTip,
-      icon: Icons.room_service_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.room_service_rounded
+          : Icons.room_service_outlined),
       initiallyOpen: false,
       children: [
         TextField(

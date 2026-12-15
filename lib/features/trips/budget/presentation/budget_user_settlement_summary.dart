@@ -1,6 +1,7 @@
 // Riepilogo personale dei conti: quanto devi, quanto ti devono
 // e i movimenti tra viaggiatori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'dart:async';
 
@@ -298,10 +299,7 @@ class _BudgetUserSettlementSummaryState
                       ],
                     ),
                   ),
-                  const Divider(
-                    color: AmaterasuColors.borderStrong,
-                    height: 1,
-                  ),
+                  const Divider(color: AmaterasuColors.borderStrong, height: 1),
                 ],
               ],
             ),
@@ -402,10 +400,7 @@ class _BudgetUserSettlementSummaryState
                       );
                     },
                   ),
-                const Divider(
-                  color: AmaterasuColors.borderStrong,
-                  height: 30,
-                ),
+                const Divider(color: AmaterasuColors.borderStrong, height: 30),
                 InkWell(
                   onTap: () {
                     setState(() => _showMovements = !_showMovements);
@@ -432,7 +427,9 @@ class _BudgetUserSettlementSummaryState
                         Icon(
                           _showMovements
                               ? Icons.expand_less
-                              : Icons.expand_more,
+                              : (amaterasuRoundedIconsEnabled
+                                    ? Icons.expand_more_rounded
+                                    : Icons.expand_more),
                           color: _gold,
                         ),
                       ],

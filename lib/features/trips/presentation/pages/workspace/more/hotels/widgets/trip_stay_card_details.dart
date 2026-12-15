@@ -3,6 +3,7 @@
 // arrivo tardivo, accesso, tassa di soggiorno e ospiti, come righe con
 // icona.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_shown_amount_text.dart';
@@ -50,10 +51,17 @@ class TripStayCardDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (booking.isNotEmpty)
-          _line(Icons.confirmation_number_outlined, booking),
+          _line(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.confirmation_number_rounded
+                : Icons.confirmation_number_outlined),
+            booking,
+          ),
         if (cost != null && currency != null)
           _line(
-            Icons.payments_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.payments_rounded
+                : Icons.payments_outlined),
             l10n.staysCostEstimated(
               BudgetMoneyFormatter.format(cost, currency),
             ),
@@ -63,20 +71,29 @@ class TripStayCardDetails extends StatelessWidget {
           ),
         if (amenities.isNotEmpty)
           _line(
-            Icons.room_service_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.room_service_rounded
+                : Icons.room_service_outlined),
             l10n.staysAmenities(amenities),
             key: const Key('stay-amenities-line'),
           ),
         if (directions != null)
           _line(
-            Icons.directions_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.directions_rounded
+                : Icons.directions_outlined),
             '${l10n.staysDirections}: $directions',
             key: const Key('stay-directions-line'),
           ),
         for (final (icon, text, key) in tripStayExtrasLines(stay, l10n))
           _line(icon, text, key: key),
         if (guestNames.isNotEmpty)
-          _line(Icons.people_outline, l10n.staysGuests(guestNames.join(', '))),
+          _line(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.people_rounded
+                : Icons.people_outline),
+            l10n.staysGuests(guestNames.join(', ')),
+          ),
       ],
     );
   }

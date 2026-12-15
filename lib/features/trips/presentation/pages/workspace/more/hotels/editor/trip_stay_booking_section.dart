@@ -2,6 +2,7 @@
 // libero), link della prenotazione e codice. Il sito dell'alloggio è nella
 // sezione Contatti.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
@@ -34,7 +35,9 @@ class TripStayBookingSection extends StatelessWidget {
 
     return TripStayEditorSection(
       title: l10n.staysSectionBooking,
-      icon: Icons.confirmation_number_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.confirmation_number_rounded
+          : Icons.confirmation_number_outlined),
       children: [
         DropdownButtonFormField<TripStayBookingPlatform?>(
           key: const Key('stay-booked-via'),

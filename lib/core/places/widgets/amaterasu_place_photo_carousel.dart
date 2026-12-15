@@ -5,6 +5,7 @@
 // esaurita o la foto non si carica resta l'icona e non si riprova.
 // Toccando la foto si apre il visore (autori della foto e "Google Maps").
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,7 +24,9 @@ class AmaterasuPlacePhotoCarousel extends ConsumerStatefulWidget {
   const AmaterasuPlacePhotoCarousel({
     super.key,
     required this.placeId,
-    this.placeholderIcon = Icons.place_outlined,
+    this.placeholderIcon = (amaterasuRoundedIconsEnabled
+        ? Icons.place_rounded
+        : Icons.place_outlined),
     this.keyPrefix = 'place',
     required this.height,
     this.controls = true,
@@ -117,7 +120,12 @@ class _CarouselState extends ConsumerState<AmaterasuPlacePhotoCarousel> {
                           foregroundColor: AmaterasuColors.textPrimary,
                         ),
                         onPressed: _ask,
-                        icon: const Icon(Icons.photo_camera_outlined, size: 16),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.photo_camera_rounded
+                              : Icons.photo_camera_outlined),
+                          size: 16,
+                        ),
                         label: Text(l10n.placesPhotoShow),
                       ),
                     ),

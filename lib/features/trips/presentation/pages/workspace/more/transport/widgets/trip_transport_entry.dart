@@ -2,6 +2,7 @@
 // percorso, partenza → arrivo con fuso orario, etichette di stato e tipo,
 // durata, posti, codice, prenotato su, passeggeri, costo, note e link.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_pickers.dart';
@@ -66,29 +67,39 @@ TripSectionEntry tripTransportEntry(
         ),
       if (item.seats case final seats?)
         TripSectionLine(
-          Icons.event_seat_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.event_seat_rounded
+              : Icons.event_seat_outlined),
           l10n.transportSeatsValue(seats),
         ),
       if (item.bookingCode case final code?)
         TripSectionLine(
-          Icons.confirmation_number_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           l10n.sectionsBookingCodeValue(code),
         ),
       if (item.bookedVia case final via?)
         TripSectionLine(
-          Icons.storefront_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.storefront_rounded
+              : Icons.storefront_outlined),
           l10n.transportBookedViaValue(via),
         ),
       if (item.passengerUids.isNotEmpty)
         TripSectionLine(
-          Icons.people_outline,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.people_rounded
+              : Icons.people_outline),
           l10n.transportPassengersValue(
             item.passengerUids.map(nameOf).join(', '),
           ),
         ),
       if (cost != null)
         TripSectionLine(
-          Icons.payments_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           cost,
           key: Key('transport-cost-${item.id}'),
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
@@ -102,7 +113,12 @@ TripSectionEntry tripTransportEntry(
         nameOf: nameOf,
       ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: [
       if (url != null) (l10n.transportBookingLink, url),

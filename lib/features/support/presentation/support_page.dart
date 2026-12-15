@@ -3,6 +3,7 @@
 // AmaterasuSupportEmail). Stato dell'app in
 // Informazioni; informativa e conformità in Privacy e legale.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -34,11 +35,18 @@ class SupportPage extends StatelessWidget {
       ),
       body: ListView(
         key: const Key('support-page'),
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           AmaterasuSettingsCard(
             key: const Key('support-bug'),
-            icon: Icons.bug_report_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.bug_report_rounded
+                : Icons.bug_report_outlined),
             title: l10n.supportReportProblem,
             subtitle: l10n.supportReportProblemSubtitle,
             onTap: () =>

@@ -3,6 +3,7 @@
 // codice della porta, Wi-Fi, istruzioni di accesso e tassa di soggiorno a
 // persona per notte. Contiene anche il suo stato modificabile.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -85,7 +86,9 @@ class TripStayArrivalSection extends StatelessWidget {
     final e = draft.extras;
     return TripStayEditorSection(
       title: l10n.staysSectionArrival,
-      icon: Icons.vpn_key_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.vpn_key_rounded
+          : Icons.vpn_key_outlined),
       children: [
         TripSectionTimeButton(
           fieldKey: 'stay-late-arrival',

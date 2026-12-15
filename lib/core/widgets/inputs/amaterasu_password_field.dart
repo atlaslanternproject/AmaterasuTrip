@@ -1,5 +1,6 @@
 // Campo password nello stile dell'app, con il bottone per mostrare/nascondere.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../../theme/amaterasu_colors.dart';
@@ -29,7 +30,9 @@ class _AmaterasuPasswordFieldState extends State<AmaterasuPasswordField> {
         hintText: widget.hintText,
         hintStyle: const TextStyle(color: AmaterasuColors.white54),
         prefixIcon: const Icon(
-          Icons.lock_outline,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.lock_rounded
+              : Icons.lock_outline),
           color: AmaterasuColors.white54,
         ),
         suffixIcon: IconButton(
@@ -42,7 +45,11 @@ class _AmaterasuPasswordFieldState extends State<AmaterasuPasswordField> {
             });
           },
           icon: Icon(
-            _obscure ? Icons.visibility_off : Icons.visibility,
+            _obscure
+                ? Icons.visibility_off
+                : (amaterasuRoundedIconsEnabled
+                      ? Icons.visibility_rounded
+                      : Icons.visibility),
             color: AmaterasuColors.white54,
           ),
         ),

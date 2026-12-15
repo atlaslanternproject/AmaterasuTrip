@@ -2,6 +2,7 @@
 // giorno, testo, autore) e link agli album esterni; filtro diario/album,
 // ordine per giorno, tre viste ricordate, editor ed eliminazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -128,7 +129,9 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
                       alignment: Alignment.centerLeft,
                       child: AmaterasuButton.secondary(
                         key: const Key('memory-map'),
-                        icon: Icons.map_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.map_rounded
+                            : Icons.map_outlined),
                         label: l10n.memoryMap,
                         onPressed: () => showTripMemoriesMap(
                           context,

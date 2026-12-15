@@ -1,6 +1,7 @@
 // Pagina Dati e sincronizzazione: sezioni connessione, spazio
 // e sincronizzazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -47,10 +48,17 @@ class _DataSyncPageState extends State<DataSyncPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           AmaterasuSettingsCard(
-            icon: Icons.sync_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.sync_rounded
+                : Icons.sync_outlined),
             title: l10n.dataSyncSection,
             subtitle: l10n.dataSyncSectionSubtitle,
             isExpanded: _syncExpanded,
@@ -63,7 +71,9 @@ class _DataSyncPageState extends State<DataSyncPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.storage_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.storage_rounded
+                : Icons.storage_outlined),
             title: l10n.dataStorageSection,
             subtitle: l10n.dataStorageSectionSubtitle,
             isExpanded: _storageExpanded,
@@ -76,7 +86,9 @@ class _DataSyncPageState extends State<DataSyncPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.wifi_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.wifi_rounded
+                : Icons.wifi_outlined),
             title: l10n.dataConnectionSection,
             subtitle: l10n.dataConnectionSectionSubtitle,
             isExpanded: _connectionExpanded,

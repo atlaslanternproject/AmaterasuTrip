@@ -1,5 +1,6 @@
 // Riconoscimenti: team e tecnologie usate.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -24,13 +25,17 @@ class InformationCreditsPage extends StatelessWidget {
     return Column(
       children: [
         _InformationCreditsSubItem(
-          icon: Icons.groups_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.groups_rounded
+              : Icons.groups_outlined),
           title: l10n.informationCreditsDevelopedBy,
           subtitle: l10n.informationCreditsTeam,
         ),
         const SizedBox(height: AmaterasuSpacing.legacy10),
         _InformationCreditsSubItem(
-          icon: Icons.code_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.code_rounded
+              : Icons.code_outlined),
           title: l10n.informationCreditsTechnologies,
           subtitle: l10n.informationCreditsTechnologiesSubtitle,
         ),
@@ -61,7 +66,10 @@ class _InformationCreditsSubItem extends StatelessWidget {
           width: 1,
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: 13,
+      ),
       child: Row(
         children: [
           Container(

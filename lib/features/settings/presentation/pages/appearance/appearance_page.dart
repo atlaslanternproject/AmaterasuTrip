@@ -134,7 +134,9 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
           if (amaterasuMascotEnabled)
             _card(
               'hikari',
-              Icons.tips_and_updates_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.tips_and_updates_rounded
+                  : Icons.tips_and_updates_outlined),
               l10n.appearanceHikariTips,
               l10n.appearanceHikariTipsSummary,
               const [AppearanceHikariTips()],

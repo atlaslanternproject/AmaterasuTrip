@@ -2,6 +2,7 @@
 // dati" crea nel browser un solo file JSON con profilo e viaggi
 // (PersonalDataExport), che vale anche come backup. Nessun server.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,9 @@ class _PrivacyExportPageState extends State<PrivacyExportPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Icon(
-          Icons.download_for_offline_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.download_for_offline_rounded
+              : Icons.download_for_offline_outlined),
           color: _accentColor,
           size: 40,
         ),

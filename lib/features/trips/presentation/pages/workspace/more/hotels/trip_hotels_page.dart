@@ -3,6 +3,7 @@
 // sovrapposizioni ed eliminazione
 // (solo creatore o proprietario del viaggio).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -120,7 +121,11 @@ class TripHotelsPage extends ConsumerWidget {
                       backgroundColor: AmaterasuColors.accentBudget,
                     ),
                     onPressed: () => openEditor(),
-                    icon: const Icon(Icons.add),
+                    icon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.add_rounded
+                          : Icons.add),
+                    ),
                   ),
                 ],
               ),

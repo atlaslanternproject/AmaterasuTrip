@@ -1,6 +1,7 @@
 // Avviso solo informativo dell'Itinerario (es. due voci a meno di un'ora
 // di distanza): icona e testo nel colore oro, nessun blocco.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -18,7 +19,9 @@ class TripItineraryNotice extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Icon(
-          Icons.info_outline,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.info_rounded
+              : Icons.info_outline),
           size: 18,
           color: AmaterasuColors.accentGold,
         ),

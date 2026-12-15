@@ -2,6 +2,7 @@
 // Google con il modulo Luogo condiviso; scegliendo un risultato si
 // compilano nome, indirizzo, luogo Google e coordinate (scollegabile).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_search_field.dart';
@@ -101,7 +102,9 @@ class TripSectionPlaceField extends StatelessWidget {
           Row(
             children: [
               const Icon(
-                Icons.check_circle,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.check_circle_rounded
+                    : Icons.check_circle),
                 size: 16,
                 color: AmaterasuColors.success,
               ),

@@ -3,6 +3,7 @@
 // valuta, data, partecipanti con "Tutti", pagatori, categoria, metodi di
 // pagamento, link facoltativo e sezione di origine (aperto dalle sezioni).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
@@ -184,7 +185,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
         subtitle: _step == 0
             ? (budgetL10n(it).btCreateEssentialDetails)
             : (budgetL10n(it).btCreateAmountsAndTravelers),
-        icon: Icons.receipt_long_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.receipt_long_rounded
+            : Icons.receipt_long_outlined),
       ),
       content: SizedBox(
         width: 550,
@@ -204,7 +207,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                   const SizedBox(width: AmaterasuSpacing.sm),
                   modeButton(
                     label: budgetL10n(it).btCreate2Amounts,
-                    icon: Icons.payments_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.payments_rounded
+                        : Icons.payments_outlined),
                     selected: _step == 1,
                     onTap: () {
                       if (_title.text.trim().isEmpty) {
@@ -226,13 +231,17 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
               if (_step == 0) ...[
                 BudgetCreateSection(
                   title: budgetL10n(it).btCreateExpenseType,
-                  icon: Icons.account_balance_wallet_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.account_balance_wallet_rounded
+                      : Icons.account_balance_wallet_outlined),
                   subtitle: budgetL10n(it).btCreateChooseWhoCanSee,
                   children: [_kindSelector(it, modeButton)],
                 ),
                 BudgetCreateSection(
                   title: budgetL10n(it).btCreateExpenseDetails,
-                  icon: Icons.receipt_long_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.receipt_long_rounded
+                      : Icons.receipt_long_outlined),
                   children: [
                     TextField(
                       controller: _title,
@@ -242,13 +251,21 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                       decoration: InputDecoration(
                         labelText: budgetL10n(it).btCreateExpenseName,
                         hintText: budgetL10n(it).btCreateEGKyotoHotel,
-                        prefixIcon: const Icon(Icons.edit_outlined),
+                        prefixIcon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.edit_rounded
+                              : Icons.edit_outlined),
+                        ),
                         border: const OutlineInputBorder(),
                       ),
                     ),
                     const SizedBox(height: AmaterasuSpacing.sm),
                     ListTile(
-                      leading: const Icon(Icons.calendar_today_outlined),
+                      leading: const Icon(
+                        (amaterasuRoundedIconsEnabled
+                            ? Icons.calendar_today_rounded
+                            : Icons.calendar_today_outlined),
+                      ),
                       title: Text(budgetL10n(it).btCreateExpenseDate),
                       subtitle: Text(AmaterasuDates.day(context, _expenseDate)),
                       onTap: _saving
@@ -316,7 +333,11 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                             ? budgetL10n(it).btCreatePricePerPerson
                             : budgetL10n(it).btCreateTotalAmount,
                         suffixText: _selectedCurrency,
-                        prefixIcon: const Icon(Icons.payments_outlined),
+                        prefixIcon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.payments_rounded
+                              : Icons.payments_outlined),
+                        ),
                         border: const OutlineInputBorder(),
                       ),
                     ),
@@ -354,7 +375,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                 if (_shared)
                   BudgetCreateSection(
                     title: budgetL10n(it).btCreateSplitBetweenTravelers,
-                    icon: Icons.groups_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.groups_rounded
+                        : Icons.groups_outlined),
                     children: [
                       _perPersonSelector(it, modeButton),
                       const SizedBox(height: AmaterasuSpacing.sm),
@@ -363,7 +386,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                           children: [
                             modeButton(
                               label: budgetL10n(it).btCreateEqualShares,
-                              icon: Icons.balance_outlined,
+                              icon: (amaterasuRoundedIconsEnabled
+                                  ? Icons.balance_rounded
+                                  : Icons.balance_outlined),
                               selected: !_customSplit,
                               onTap: () => setState(() => _customSplit = false),
                             ),
@@ -434,7 +459,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                 if (_status != 'planned')
                   BudgetCreateSection(
                     title: budgetL10n(it).btCreateHowWasItPaid,
-                    icon: Icons.credit_card_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.credit_card_rounded
+                        : Icons.credit_card_outlined),
                     subtitle: budgetL10n(it).btCreateRecordOnlyPaymentsYou,
                     children: [
                       BudgetPaymentMethodsEditor(
@@ -450,7 +477,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                   ),
                 BudgetCreateSection(
                   title: budgetL10n(it).btCreateSummary,
-                  icon: Icons.fact_check_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.fact_check_rounded
+                      : Icons.fact_check_outlined),
                   children: [_expensePreview(it)],
                 ),
               ],

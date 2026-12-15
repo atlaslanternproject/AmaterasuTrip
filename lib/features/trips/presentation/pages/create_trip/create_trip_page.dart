@@ -1,6 +1,7 @@
 // Pagina di creazione del viaggio: nome, destinazione, date, valuta,
 // copertina e archivio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/media/web_media_consent_dialog.dart';
@@ -285,7 +286,9 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
                             top: AmaterasuSpacing.legacy6,
                           ),
                           child: Icon(
-                            Icons.circle,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.circle_rounded
+                                : Icons.circle),
                             color: AmaterasuColors.accentBudget,
                             size: 7,
                           ),

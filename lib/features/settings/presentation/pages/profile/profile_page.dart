@@ -1,5 +1,6 @@
 // Pagina Profilo: mostra e modifica nome, cognome, bio, username e foto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -474,7 +475,12 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                             height: 20,
                             child: AmaterasuLoader(),
                           )
-                        : const Icon(Icons.check, color: _accentColor),
+                        : const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.check_rounded
+                                : Icons.check),
+                            color: _accentColor,
+                          ),
                   );
                 }
 
@@ -483,7 +489,12 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   onPressed: () {
                     _startEditing(profile);
                   },
-                  icon: const Icon(Icons.edit_outlined, color: _accentColor),
+                  icon: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.edit_rounded
+                        : Icons.edit_outlined),
+                    color: _accentColor,
+                  ),
                 );
               },
               orElse: () => const SizedBox.shrink(),

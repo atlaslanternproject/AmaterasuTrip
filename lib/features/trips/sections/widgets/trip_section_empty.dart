@@ -35,7 +35,9 @@ class TripSectionEmpty extends StatelessWidget {
     child: SingleChildScrollView(
       padding: const EdgeInsets.all(AmaterasuSpacing.lg),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.messageMaxWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.messageMaxWidth,
+        ),
         child: Column(
           key: Key('$keyPrefix-empty'),
           mainAxisSize: MainAxisSize.min,
@@ -71,7 +73,9 @@ class TripSectionEmpty extends StatelessWidget {
             const SizedBox(height: AmaterasuSpacing.md),
             AmaterasuButton.primary(
               onPressed: onAdd,
-              icon: Icons.add,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.add_rounded
+                  : Icons.add),
               label: addLabel,
             ),
           ],

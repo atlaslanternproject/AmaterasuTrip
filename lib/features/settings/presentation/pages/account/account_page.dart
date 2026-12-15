@@ -1,6 +1,7 @@
 // Pagina Account delle impostazioni: email, password, sicurezza,
 // logout e cancellazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -55,10 +56,17 @@ class _AccountPageState extends State<AccountPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           AmaterasuSettingsCard(
-            icon: Icons.email_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.email_rounded
+                : Icons.email_outlined),
             title: l10n.accountEmail,
             subtitle: l10n.accountEmailSubtitle,
             enabled: canManageEmail,
@@ -76,7 +84,9 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.password_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.password_rounded
+                : Icons.password_outlined),
             title: l10n.accountPassword,
             subtitle: l10n.accountPasswordSubtitle,
             enabled: canManagePassword,
@@ -94,14 +104,18 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.link_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.link_rounded
+                : Icons.link_outlined),
             title: l10n.accountLinkedAccounts,
             subtitle: l10n.accountLinkedAccountsSubtitle,
             onTap: () {},
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.devices_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.devices_rounded
+                : Icons.devices_outlined),
             title: l10n.accountSession,
             subtitle: l10n.accountSessionSubtitle,
             onTap: () {},
@@ -109,7 +123,9 @@ class _AccountPageState extends State<AccountPage> {
 
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.manage_accounts_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.manage_accounts_rounded
+                : Icons.manage_accounts_outlined),
             title: l10n.accountDelete,
             subtitle: l10n.accountDeleteDescription,
             isExpanded: _deleteExpanded,

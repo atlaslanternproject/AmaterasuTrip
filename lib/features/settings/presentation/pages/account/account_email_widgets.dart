@@ -32,7 +32,10 @@ class _AccountSubItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.legacy14,
+            vertical: 13,
+          ),
           child: Row(
             children: [
               Container(
@@ -74,7 +77,13 @@ class _AccountSubItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AmaterasuSpacing.legacy10),
-              const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_right),
+                color: _chevronColor,
+                size: 22,
+              ),
             ],
           ),
         ),

@@ -1,6 +1,7 @@
 // Opzioni di sincronizzazione: attivazione, stato, ultima
 // sincronizzazione e comando "sincronizza ora".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -74,7 +75,9 @@ class _DataSyncSettingsPageState extends State<DataSyncSettingsPage> {
     return Column(
       children: [
         _SwitchItem(
-          icon: Icons.sync,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.sync_rounded
+              : Icons.sync),
           title: l10n.dataSyncEnabled,
           subtitle: l10n.dataSyncEnabledSubtitle,
           value: _syncEnabled,
@@ -82,21 +85,27 @@ class _DataSyncSettingsPageState extends State<DataSyncSettingsPage> {
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _InfoItem(
-          icon: Icons.sync_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.sync_rounded
+              : Icons.sync_outlined),
           title: l10n.dataSyncNow,
           subtitle: l10n.dataSyncNowSubtitle,
           enabled: false,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _InfoItem(
-          icon: Icons.history,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.history_rounded
+              : Icons.history),
           title: l10n.dataSyncLast,
           subtitle: l10n.dataSyncNever,
           enabled: false,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _InfoItem(
-          icon: Icons.cloud_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.cloud_rounded
+              : Icons.cloud_outlined),
           title: l10n.dataSyncStatus,
           subtitle: l10n.dataSyncStatusUnavailable,
           enabled: false,
@@ -129,7 +138,10 @@ class _SwitchItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: _DataSyncSettingsPageState._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 11),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: 11,
+      ),
       child: Row(
         children: [
           _SettingsIcon(icon: icon),
@@ -200,7 +212,10 @@ class _InfoItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: _DataSyncSettingsPageState._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: 13,
+      ),
       child: Row(
         children: [
           _SettingsIcon(icon: icon, enabled: enabled),

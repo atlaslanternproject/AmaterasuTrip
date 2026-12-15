@@ -2,6 +2,7 @@
 // conferme, rifiuti, pagamenti registrati dal creditore
 // ("segna come pagato") e chiusura dei debiti.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -340,7 +341,11 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                         debt,
                                         _name(debt.debtorUid, names),
                                       ),
-                                icon: const Icon(Icons.task_alt_outlined),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.task_alt_rounded
+                                      : Icons.task_alt_outlined),
+                                ),
                                 label: Text(l10n.b86CloseDebt),
                               ),
                             if (isCreditor && !involvesFormer && remaining > 0)
@@ -355,7 +360,11 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                         _name(debt.debtorUid, names),
                                         _pendingFor(docs, debt),
                                       ),
-                                icon: const Icon(Icons.price_check_outlined),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.price_check_rounded
+                                      : Icons.price_check_outlined),
+                                ),
                                 label: Text(l10n.btPaidMarkAsPaid),
                               ),
                             if (isDebtor &&
@@ -370,7 +379,11 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                         currency,
                                         _name(debt.creditorUid, names),
                                       ),
-                                icon: const Icon(Icons.payments_outlined),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.payments_rounded
+                                      : Icons.payments_outlined),
+                                ),
                                 label: Text(
                                   budgetL10n(_it).btRefundsReportAReimbursement,
                                 ),

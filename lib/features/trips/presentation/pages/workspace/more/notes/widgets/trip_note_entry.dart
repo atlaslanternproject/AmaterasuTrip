@@ -3,6 +3,7 @@
 // avanzamento della checklist; nella card grande le voci della checklist
 // si spuntano direttamente. Qui anche nomi e icone delle sezioni collegabili.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -24,10 +25,19 @@ abstract final class TripNoteLabels {
   };
 
   static IconData sectionIcon(String code) => switch (code) {
-    'stays' => Icons.hotel_outlined,
+    'stays' =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.hotel_rounded
+          : Icons.hotel_outlined),
     'transports' => Icons.flight_takeoff_rounded,
-    'reservations' => Icons.confirmation_number_outlined,
-    'restaurants' => Icons.restaurant_outlined,
+    'reservations' =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.confirmation_number_rounded
+          : Icons.confirmation_number_outlined),
+    'restaurants' =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.restaurant_rounded
+          : Icons.restaurant_outlined),
     _ => Icons.bookmark_outline_rounded,
   };
 }
@@ -41,7 +51,9 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
         ? Icons.push_pin_rounded
         : (note.isPrivate
               ? Icons.lock_outline_rounded
-              : Icons.sticky_note_2_outlined),
+              : (amaterasuRoundedIconsEnabled
+                    ? Icons.sticky_note_2_rounded
+                    : Icons.sticky_note_2_outlined)),
     title: note.title,
     highlight: total == 0
         ? null
@@ -54,13 +66,17 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
             : AmaterasuColors.textSecondary,
         icon: note.isPrivate
             ? Icons.lock_outline_rounded
-            : Icons.group_outlined,
+            : (amaterasuRoundedIconsEnabled
+                  ? Icons.group_rounded
+                  : Icons.group_outlined),
       ),
       if (note.pinned)
         TripSectionChip(
           label: l10n.notePinned,
           color: AmaterasuColors.accentBudget,
-          icon: Icons.push_pin_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.push_pin_rounded
+              : Icons.push_pin_outlined),
         ),
       for (final label in note.customCategories)
         TripSectionChip(
@@ -80,7 +96,13 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
           key: Key('note-linked-${note.id}'),
         ),
       if (note.body case final body?)
-        TripSectionLine(Icons.notes_outlined, body, formatted: true),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          body,
+          formatted: true,
+        ),
     ],
     links: TripSectionLabels.usefulLinks(note.usefulLinks, l10n),
   );

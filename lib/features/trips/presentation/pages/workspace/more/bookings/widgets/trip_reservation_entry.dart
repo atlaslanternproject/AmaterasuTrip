@@ -3,6 +3,7 @@
 // prenotare in evidenza, codice, intestatario, biglietti, partecipanti,
 // regole di cancellazione, costo, note, link e foto del luogo Google).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -28,11 +29,21 @@ abstract final class TripReservationLabels {
       };
 
   static IconData icon(TripReservationCategory c) => switch (c) {
-    TripReservationCategory.ticket => Icons.local_activity_outlined,
-    TripReservationCategory.entry => Icons.museum_outlined,
-    TripReservationCategory.tour => Icons.tour_outlined,
+    TripReservationCategory.ticket =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.local_activity_rounded
+          : Icons.local_activity_outlined),
+    TripReservationCategory.entry =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.museum_rounded
+          : Icons.museum_outlined),
+    TripReservationCategory.tour =>
+      (amaterasuRoundedIconsEnabled ? Icons.tour_rounded : Icons.tour_outlined),
     TripReservationCategory.excursion => Icons.hiking_rounded,
-    TripReservationCategory.other => Icons.confirmation_number_outlined,
+    TripReservationCategory.other =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.confirmation_number_rounded
+          : Icons.confirmation_number_outlined),
   };
 }
 
@@ -95,40 +106,57 @@ TripSectionEntry tripReservationEntry(
     lines: [
       if (item.bookingCode case final code?)
         TripSectionLine(
-          Icons.confirmation_number_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           l10n.sectionsBookingCodeValue(code),
         ),
       if (item.holder case final holder?)
         TripSectionLine(
-          Icons.badge_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.badge_rounded
+              : Icons.badge_outlined),
           l10n.reservationHolderValue(holder),
         ),
       if (item.ticketCount case final count?)
         TripSectionLine(
-          Icons.local_activity_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.local_activity_rounded
+              : Icons.local_activity_outlined),
           l10n.reservationTicketsValue(count),
         ),
       if (item.participantUids.isNotEmpty)
         TripSectionLine(
-          Icons.people_outline,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.people_rounded
+              : Icons.people_outline),
           l10n.reservationParticipantsValue(
             item.participantUids.map(nameOf).join(', '),
           ),
         ),
       if (item.cancellationPolicy case final policy?)
         TripSectionLine(
-          Icons.event_busy_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.event_busy_rounded
+              : Icons.event_busy_outlined),
           l10n.reservationPolicyValue(policy),
         ),
       if (cost != null)
         TripSectionLine(
-          Icons.payments_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           cost,
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
           moneyText: l10n.sectionsCostEstimated,
         ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: [
       if (url != null) (l10n.reservationLink, url),

@@ -1,5 +1,6 @@
 // Nuovo accesso (password o Google) richiesto prima di cancellare l'account.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,7 +111,11 @@ class AccountDeleteReauthentication {
                 textInputAction: TextInputAction.done,
                 decoration: InputDecoration(
                   labelText: l10n.accountDeleteReauthenticationPasswordLabel,
-                  prefixIcon: const Icon(Icons.lock_outline),
+                  prefixIcon: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.lock_rounded
+                        : Icons.lock_outline),
+                  ),
                 ),
                 onChanged: (value) {
                   password = value;

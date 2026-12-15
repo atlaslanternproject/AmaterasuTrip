@@ -1,6 +1,7 @@
 // Pagina Bucket List del viaggio: attività condivise, voti, filtri,
 // ricerca e richieste di cancellazione. Il codice è diviso in file "part".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';

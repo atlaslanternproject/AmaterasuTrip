@@ -1,6 +1,7 @@
 // Sezione "Date e orari" dell'editor: giorni di check-in e check-out (il
 // check-out non può essere prima del check-in) e orari facoltativi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -82,7 +83,12 @@ class TripStayDatesSection extends StatelessWidget {
           OutlinedButton.icon(
             key: Key(checkIn ? 'stay-checkin-day' : 'stay-checkout-day'),
             onPressed: () => _pickDay(context, checkIn),
-            icon: const Icon(Icons.event_outlined, size: 18),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.event_rounded
+                  : Icons.event_outlined),
+              size: 18,
+            ),
             label: Text(
               '${checkIn ? l10n.staysCheckInDay : l10n.staysCheckOutDay}: ${format(day)}',
             ),
@@ -90,7 +96,12 @@ class TripStayDatesSection extends StatelessWidget {
           TextButton.icon(
             key: Key(checkIn ? 'stay-checkin-time' : 'stay-checkout-time'),
             onPressed: () => _pickTime(context, checkIn),
-            icon: const Icon(Icons.schedule, size: 18),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.schedule_rounded
+                  : Icons.schedule),
+              size: 18,
+            ),
             label: Text(
               time == null
                   ? '${checkIn ? l10n.staysCheckInTime : l10n.staysCheckOutTime}: ${l10n.staysTimeNone}'
@@ -102,7 +113,9 @@ class TripStayDatesSection extends StatelessWidget {
               tooltip: l10n.staysTimeClear,
               onPressed: () => _clearTime(checkIn),
               icon: const Icon(
-                Icons.close,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.close_rounded
+                    : Icons.close),
                 size: 18,
                 color: AmaterasuColors.textSecondary,
               ),
@@ -113,7 +126,9 @@ class TripStayDatesSection extends StatelessWidget {
 
     return TripStayEditorSection(
       title: l10n.staysSectionDates,
-      icon: Icons.date_range_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.date_range_rounded
+          : Icons.date_range_outlined),
       children: [
         row(true),
         const SizedBox(height: AmaterasuSpacing.legacy6),

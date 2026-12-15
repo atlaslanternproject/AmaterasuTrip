@@ -2,21 +2,38 @@
 // livelli di aria e pollini, nomi dei pollini e link a 3B Meteo (pagina
 // della città per l'Italia, home con la ricerca per l'estero: nessun dato).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_weather_rules.dart';
 
 IconData tripWeatherSkyIcon(TripWeatherSky? sky) => switch (sky) {
-  TripWeatherSky.clear => Icons.wb_sunny_outlined,
-  TripWeatherSky.partly => Icons.wb_cloudy_outlined,
-  TripWeatherSky.cloudy => Icons.cloud_outlined,
+  TripWeatherSky.clear =>
+    (amaterasuRoundedIconsEnabled
+        ? Icons.wb_sunny_rounded
+        : Icons.wb_sunny_outlined),
+  TripWeatherSky.partly =>
+    (amaterasuRoundedIconsEnabled
+        ? Icons.wb_cloudy_rounded
+        : Icons.wb_cloudy_outlined),
+  TripWeatherSky.cloudy =>
+    (amaterasuRoundedIconsEnabled ? Icons.cloud_rounded : Icons.cloud_outlined),
   TripWeatherSky.fog => Icons.foggy,
-  TripWeatherSky.drizzle => Icons.grain,
-  TripWeatherSky.rain => Icons.umbrella_outlined,
-  TripWeatherSky.snow => Icons.ac_unit,
-  TripWeatherSky.storm => Icons.thunderstorm_outlined,
-  null => Icons.help_outline,
+  TripWeatherSky.drizzle =>
+    (amaterasuRoundedIconsEnabled ? Icons.grain_rounded : Icons.grain),
+  TripWeatherSky.rain =>
+    (amaterasuRoundedIconsEnabled
+        ? Icons.umbrella_rounded
+        : Icons.umbrella_outlined),
+  TripWeatherSky.snow =>
+    (amaterasuRoundedIconsEnabled ? Icons.ac_unit_rounded : Icons.ac_unit),
+  TripWeatherSky.storm =>
+    (amaterasuRoundedIconsEnabled
+        ? Icons.thunderstorm_rounded
+        : Icons.thunderstorm_outlined),
+  null =>
+    (amaterasuRoundedIconsEnabled ? Icons.help_rounded : Icons.help_outline),
 };
 
 String tripWeatherSkyLabel(AppLocalizations l10n, TripWeatherSky? sky) =>

@@ -68,7 +68,9 @@ class _TripHero extends StatelessWidget {
             top: topSafePadding + 12,
             right: 16,
             child: _HeroButton(
-              icon: Icons.settings_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.settings_rounded
+                  : Icons.settings_outlined),
               onPressed: onSettingsPressed,
             ),
           ),
@@ -93,14 +95,21 @@ class _TripHero extends StatelessWidget {
                     height: 1.02,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.8,
-                    shadows: [Shadow(color: AmaterasuLegacyVeils.cAA000000, blurRadius: 14)],
+                    shadows: [
+                      Shadow(
+                        color: AmaterasuLegacyVeils.cAA000000,
+                        blurRadius: 14,
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: AmaterasuSpacing.legacy10),
                 Row(
                   children: [
                     const Icon(
-                      Icons.location_on_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.location_on_rounded
+                          : Icons.location_on_outlined),
                       color: _accentColor,
                       size: 18,
                     ),
@@ -123,7 +132,9 @@ class _TripHero extends StatelessWidget {
                 Row(
                   children: [
                     const Icon(
-                      Icons.calendar_month_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.calendar_month_rounded
+                          : Icons.calendar_month_outlined),
                       color: _accentColor,
                       size: 18,
                     ),

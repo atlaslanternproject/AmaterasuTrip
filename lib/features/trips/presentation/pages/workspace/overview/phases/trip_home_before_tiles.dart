@@ -3,6 +3,7 @@
 // della Valigia (stessa barra delle checklist). Dati letti una volta
 // (tripHomeBeforeProvider).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -93,7 +94,9 @@ class TripHomeBeforeTiles extends ConsumerWidget {
       children: [
         TripHomeTile(
           key: const Key('trip-home-ready'),
-          icon: Icons.fact_check_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.fact_check_rounded
+              : Icons.fact_check_outlined),
           title: l10n.tripHomeReadyTitle,
           children: [
             row(
@@ -145,14 +148,18 @@ class TripHomeBeforeTiles extends ConsumerWidget {
         if (deadlines.isNotEmpty)
           TripHomeTile(
             key: const Key('trip-home-deadlines'),
-            icon: Icons.event_busy_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.event_busy_rounded
+                : Icons.event_busy_outlined),
             title: l10n.tripHomeDeadlinesTitle,
             children: [
               for (final d in deadlines)
                 InkWell(
                   onTap: () => open(d.section),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.xs,
+                    ),
                     child: Text(
                       deadline(d),
                       style: const TextStyle(
@@ -166,7 +173,9 @@ class TripHomeBeforeTiles extends ConsumerWidget {
         if (total > 0)
           TripHomeTile(
             key: const Key('trip-home-packing'),
-            icon: Icons.luggage_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.luggage_rounded
+                : Icons.luggage_outlined),
             title: l10n.tripHomePackingTitle,
             onTap: () => open('checklists'),
             children: [TripChecklistProgress(done: done, total: total)],

@@ -3,6 +3,7 @@
 // link, minuti per arrivare in aeroporto; per il noleggio carburante e
 // franchigia.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
@@ -121,7 +122,9 @@ class TripTransportExtrasBlock extends StatelessWidget
     return TripSectionBlock(
       title: l10n.transportBlockExtras,
       detail: true,
-      icon: Icons.event_seat_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.event_seat_rounded
+          : Icons.event_seat_outlined),
       initiallyOpen: false,
       children: [
         for (final uid in passengers) ...[

@@ -26,7 +26,9 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
       TripSectionBlock(
         title: l10n.restaurantBlockKind,
         detail: true,
-        icon: Icons.ramen_dining_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.ramen_dining_rounded
+            : Icons.ramen_dining_outlined),
         children: [
           TripSectionChoices<TripRestaurantStatus>(
             keyPrefix: 'restaurant-status',

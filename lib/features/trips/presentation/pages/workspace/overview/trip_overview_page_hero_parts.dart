@@ -14,7 +14,11 @@ class _TripCoverFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AmaterasuLegacySurfaces.cFF35160F, AmaterasuLegacySurfaces.cFF1C100D, AmaterasuLegacySurfaces.cFF0D0908],
+          colors: [
+            AmaterasuLegacySurfaces.cFF35160F,
+            AmaterasuLegacySurfaces.cFF1C100D,
+            AmaterasuLegacySurfaces.cFF0D0908,
+          ],
         ),
       ),
       child: Stack(
@@ -24,7 +28,9 @@ class _TripCoverFallback extends StatelessWidget {
             left: -40,
             bottom: 40,
             child: Icon(
-              Icons.landscape_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.landscape_rounded
+                  : Icons.landscape_outlined),
               size: 190,
               color: AmaterasuLegacyVeils.c1AFF8A4C,
             ),
@@ -46,7 +52,11 @@ class _FallbackSun extends StatelessWidget {
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
         gradient: RadialGradient(
-          colors: [AmaterasuLegacyVeils.c99FF9A4E, AmaterasuLegacyVeils.c44E65B2A, AmaterasuLegacyVeils.c00E65B2A],
+          colors: [
+            AmaterasuLegacyVeils.c99FF9A4E,
+            AmaterasuLegacyVeils.c44E65B2A,
+            AmaterasuLegacyVeils.c00E65B2A,
+          ],
         ),
       ),
     );
@@ -63,7 +73,9 @@ class _HeroButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AmaterasuLegacyVeils.c990A0807,
-      shape: const CircleBorder(side: BorderSide(color: AmaterasuLegacyVeils.c664B2A20)),
+      shape: const CircleBorder(
+        side: BorderSide(color: AmaterasuLegacyVeils.c664B2A20),
+      ),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onPressed,

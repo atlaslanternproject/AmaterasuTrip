@@ -1,5 +1,6 @@
 // Card di un viaggio nell'elenco: copertina, nome, date e stato.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -232,7 +233,13 @@ class TripCard extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy7),
           Row(
             children: [
-              Icon(Icons.location_on_outlined, size: 16, color: _statusColor),
+              Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.location_on_rounded
+                    : Icons.location_on_outlined),
+                size: 16,
+                color: _statusColor,
+              ),
               const SizedBox(width: AmaterasuSpacing.legacy6),
               Expanded(
                 child: Text(
@@ -420,7 +427,9 @@ class _TripCoverFallback extends StatelessWidget {
           ),
           Center(
             child: Icon(
-              Icons.landscape_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.landscape_rounded
+                  : Icons.landscape_outlined),
               size: 58,
               color: AmaterasuLegacyTones.cFFE7B287.withValues(alpha: 0.24),
             ),

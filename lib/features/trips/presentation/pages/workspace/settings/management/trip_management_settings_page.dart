@@ -1,6 +1,7 @@
 // Impostazioni del viaggio - Gestione: stato, archivio, duplicazione
 // e cancellazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -659,7 +660,9 @@ class _TripManagementSettingsPageState
                       _InfoCard(
                         icon: hasArchive
                             ? Icons.cloud_done_outlined
-                            : Icons.cloud_off_outlined,
+                            : (amaterasuRoundedIconsEnabled
+                                  ? Icons.cloud_off_rounded
+                                  : Icons.cloud_off_outlined),
                         title: l10n.tripManagementArchiveStatus,
                         body: _archiveStatusLabel(l10n, hasArchive),
                       ),
@@ -667,7 +670,9 @@ class _TripManagementSettingsPageState
                       if (hasArchive) ...[
                         const SizedBox(height: AmaterasuSpacing.legacy10),
                         _InfoCard(
-                          icon: Icons.folder_outlined,
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.folder_rounded
+                              : Icons.folder_outlined),
                           title: l10n.tripManagementArchiveFolder,
                           body:
                               '${_providerLabel(l10n, archive.provider)}\n'
@@ -679,7 +684,9 @@ class _TripManagementSettingsPageState
 
                       if (!hasArchive)
                         AmaterasuSettingsCard(
-                          icon: Icons.cloud_upload_outlined,
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.cloud_upload_rounded
+                              : Icons.cloud_upload_outlined),
                           title: l10n.tripManagementFinalConfigureArchive,
                           subtitle:
                               l10n.tripManagementFinalConfigureArchiveSubtitle,
@@ -689,7 +696,9 @@ class _TripManagementSettingsPageState
 
                       if (googleDriveArchive) ...[
                         AmaterasuSettingsCard(
-                          icon: Icons.verified_outlined,
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.verified_rounded
+                              : Icons.verified_outlined),
                           title: l10n.tripManagementArchiveVerify,
                           subtitle: l10n.tripManagementArchiveVerifySubtitle,
                           onTap: () =>
@@ -727,7 +736,9 @@ class _TripManagementSettingsPageState
 
                       if (hasArchive)
                         AmaterasuSettingsCard(
-                          icon: Icons.drive_file_move_outline,
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.drive_file_move_rounded
+                              : Icons.drive_file_move_outline),
                           title: l10n.tripManagementArchiveChange,
                           subtitle: l10n.tripManagementArchiveChangeSubtitle,
                           onTap: () => _configureOrChangeArchive(trip),
@@ -737,7 +748,9 @@ class _TripManagementSettingsPageState
                       const SizedBox(height: AmaterasuSpacing.legacy10),
 
                       _InfoCard(
-                        icon: Icons.shield_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.shield_rounded
+                            : Icons.shield_outlined),
                         title: l10n.tripManagementFinalArchiveOwnershipTitle,
                         body: l10n.tripManagementFinalArchiveOwnershipBody,
                       ),
@@ -751,7 +764,9 @@ class _TripManagementSettingsPageState
                       _InfoCard(
                         icon: trip.status == TripStatus.active
                             ? Icons.play_circle_outline_rounded
-                            : Icons.inventory_2_outlined,
+                            : (amaterasuRoundedIconsEnabled
+                                  ? Icons.inventory_2_rounded
+                                  : Icons.inventory_2_outlined),
                         title: l10n.tripManagementFinalTripStatus,
                         body: trip.status == TripStatus.active
                             ? '${l10n.tripManagementFinalStatusActive}\n'
@@ -765,7 +780,9 @@ class _TripManagementSettingsPageState
                       AmaterasuSettingsCard(
                         icon: trip.status == TripStatus.active
                             ? Icons.archive_outlined
-                            : Icons.unarchive_outlined,
+                            : (amaterasuRoundedIconsEnabled
+                                  ? Icons.unarchive_rounded
+                                  : Icons.unarchive_outlined),
                         title: trip.status == TripStatus.active
                             ? l10n.tripManagementFinalArchiveAction
                             : l10n.tripManagementFinalReactivateAction,
@@ -783,7 +800,9 @@ class _TripManagementSettingsPageState
                       const SizedBox(height: AmaterasuSpacing.sm),
 
                       AmaterasuSettingsCard(
-                        icon: Icons.copy_all_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.copy_all_rounded
+                            : Icons.copy_all_outlined),
                         title: l10n.tripManagementDuplicate,
                         subtitle: l10n.tripManagementDuplicateSubtitle,
                         onTap: () => _duplicateTrip(trip),
@@ -797,7 +816,9 @@ class _TripManagementSettingsPageState
                       const SizedBox(height: AmaterasuSpacing.sm),
 
                       AmaterasuSettingsCard(
-                        icon: Icons.delete_forever_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.delete_forever_rounded
+                            : Icons.delete_forever_outlined),
                         title: l10n.tripManagementDelete,
                         subtitle: l10n.tripManagementDeleteSubtitle,
                         onTap: () => _deleteTrip(trip),

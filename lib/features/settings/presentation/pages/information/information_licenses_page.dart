@@ -1,5 +1,6 @@
 // Licenze dei pacchetti usati dall'app.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -76,9 +77,15 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
       body: _loading
           ? const Center(child: AmaterasuLoader())
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.xl,
+              ),
               itemCount: _licenses.length,
-              separatorBuilder: (_, _) => const SizedBox(height: AmaterasuSpacing.legacy10),
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: AmaterasuSpacing.legacy10),
               itemBuilder: (context, index) {
                 final license = _licenses[index];
                 final packages = license.packages.toList()..sort();
@@ -97,7 +104,9 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Icon(
-                            Icons.description_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.description_rounded
+                                : Icons.description_outlined),
                             color: _accentColor,
                             size: 20,
                           ),
@@ -117,7 +126,9 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
                       const SizedBox(height: AmaterasuSpacing.sm2),
                       ...license.paragraphs.map(
                         (paragraph) => Padding(
-                          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
+                          padding: const EdgeInsets.only(
+                            bottom: AmaterasuSpacing.legacy10,
+                          ),
                           child: Text(
                             paragraph.text,
                             style: const TextStyle(

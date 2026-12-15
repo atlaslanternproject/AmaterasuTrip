@@ -2,6 +2,7 @@
 // check-out a destra (giorno in evidenza e orario sotto) e, in mezzo, le
 // notti. Su schermo stretto i testi vanno a capo senza uscire.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -24,7 +25,10 @@ class TripStayCardDates extends StatelessWidget {
     String format(DateTime d) => AmaterasuDates.day(context, d);
     return Container(
       key: Key('stay-dates-${stay.id}'),
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: AmaterasuSpacing.sm2,
+      ),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
         borderRadius: BorderRadius.circular(AmaterasuRadius.md),
@@ -41,9 +45,14 @@ class TripStayCardDates extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.sm,
+            ),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.legacy6),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.legacy10,
+                vertical: AmaterasuSpacing.legacy6,
+              ),
               decoration: BoxDecoration(
                 color: AmaterasuColors.accentBudget.withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
@@ -52,7 +61,9 @@ class TripStayCardDates extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(
-                    Icons.nightlight_round,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.nightlight_round_rounded
+                        : Icons.nightlight_round),
                     size: 14,
                     color: AmaterasuColors.accentGold,
                   ),

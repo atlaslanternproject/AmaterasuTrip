@@ -1,6 +1,7 @@
 // Impostazioni del viaggio - Viaggiatori: elenco, inviti, profili
 // e rimozione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -504,7 +505,9 @@ class _TripTravellersSettingsPageState
                       data: (members) {
                         if (members.isEmpty) {
                           return _MessageCard(
-                            icon: Icons.group_off_outlined,
+                            icon: (amaterasuRoundedIconsEnabled
+                                ? Icons.group_off_rounded
+                                : Icons.group_off_outlined),
                             message: l10n.tripTravellersEmpty,
                           );
                         }
@@ -760,7 +763,9 @@ class _PrivacyNotice extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Icon(
-            Icons.shield_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.shield_rounded
+                : Icons.shield_outlined),
             color: _TripTravellersSettingsPageState._accentColor,
             size: 20,
           ),

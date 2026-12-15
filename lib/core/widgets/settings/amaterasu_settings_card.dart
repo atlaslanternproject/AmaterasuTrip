@@ -1,5 +1,6 @@
 // Card espandibile usata nelle pagine delle impostazioni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -130,7 +131,9 @@ class AmaterasuSettingsCard extends StatelessWidget {
                       Icon(
                         enabled && isExpanded
                             ? Icons.keyboard_arrow_down
-                            : Icons.chevron_right,
+                            : (amaterasuRoundedIconsEnabled
+                                  ? Icons.chevron_right_rounded
+                                  : Icons.chevron_right),
                         color: effectiveChevronColor,
                         size: 24,
                       ),
@@ -139,7 +142,12 @@ class AmaterasuSettingsCard extends StatelessWidget {
                 ),
                 if (showExpandedContent)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.md),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      0,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.md,
+                    ),
                     child: Column(children: _withSpacing(children)),
                   ),
               ],

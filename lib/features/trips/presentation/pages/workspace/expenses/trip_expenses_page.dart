@@ -1,6 +1,7 @@
 // Pagina Spese del workspace: schede condivise e personali,
 // lista, dashboard, rimborsi e budget personale.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -184,7 +185,9 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                       children: [
                         _tab(
                           label: budgetL10n(it).btPageShared,
-                          icon: Icons.groups_outlined,
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.groups_rounded
+                              : Icons.groups_outlined),
                           selected: !_showPersonal,
                           onTap: () => setState(() => _showPersonal = false),
                         ),
@@ -214,7 +217,9 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
 
                   _sectionHeading(
                     budgetL10n(it).btPageTripExpenseList,
-                    Icons.receipt_long_outlined,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.receipt_long_rounded
+                        : Icons.receipt_long_outlined),
                   ),
 
                   StreamBuilder<Map<String, String>>(

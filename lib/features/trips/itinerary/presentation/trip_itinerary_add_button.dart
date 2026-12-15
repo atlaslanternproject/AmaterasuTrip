@@ -3,6 +3,7 @@
 // mostra "Già nell'itinerario" (un tocco apre l'Itinerario). Le voci si
 // leggono una volta per pagina (un solo ascolto, chiuso uscendo).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -74,7 +75,11 @@ class TripItineraryAddButton extends ConsumerWidget {
     if (labeled) {
       return AmaterasuButton.secondary(
         key: Key('itinerary-info-${linked ? 'open' : 'add'}-$refId'),
-        icon: linked ? Icons.playlist_add_check_rounded : Icons.playlist_add,
+        icon: linked
+            ? Icons.playlist_add_check_rounded
+            : (amaterasuRoundedIconsEnabled
+                  ? Icons.playlist_add_rounded
+                  : Icons.playlist_add),
         label: linked ? l10n.itineraryAlreadyIn : l10n.itineraryAddThis,
         onPressed: linked ? open : add,
       );

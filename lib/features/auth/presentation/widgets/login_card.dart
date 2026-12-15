@@ -70,7 +70,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           AmaterasuTextField(
             hintText: l10n.authEmailHint,
             controller: emailController,
-            prefixIcon: Icons.person_outline,
+            prefixIcon: (amaterasuRoundedIconsEnabled
+                ? Icons.person_rounded
+                : Icons.person_outline),
             onChanged: (_) {
               setState(() {
                 loginError = null;

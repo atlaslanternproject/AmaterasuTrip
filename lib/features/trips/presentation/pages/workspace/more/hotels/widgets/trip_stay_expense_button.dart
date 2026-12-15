@@ -2,6 +2,7 @@
 // apre un menu "Crea spesa" / "Collega spesa esistente"; con la spesa
 // collegata apre "Vedi spesa". Usa le stesse azioni del piè di card.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -57,7 +58,9 @@ class TripStayExpenseButton extends StatelessWidget {
           padding: EdgeInsets.zero,
           iconSize: TripStayQuickActions.iconSize,
           icon: const Icon(
-            Icons.add_card_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.add_card_rounded
+                : Icons.add_card_outlined),
             color: AmaterasuColors.accentBudget,
           ),
           color: AmaterasuColors.surfaceCard,
@@ -86,7 +89,9 @@ class TripStayExpenseButton extends StatelessWidget {
         final doc = matches.isEmpty ? null : matches.first;
         return TripStayQuickButton(
           key: Key('stay-quick-expense-${stay.id}'),
-          icon: Icons.receipt_long_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.receipt_long_rounded
+              : Icons.receipt_long_outlined),
           tooltip: doc == null && snapshot.hasData
               ? l10n.staysExpenseNotVisible
               : l10n.staysExpenseView,

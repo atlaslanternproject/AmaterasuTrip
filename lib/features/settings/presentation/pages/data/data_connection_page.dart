@@ -1,6 +1,7 @@
 // Opzioni di connessione: download automatici, uso dei dati mobili
 // e scaricamento solo con Wi-Fi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -91,7 +92,9 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
     return Column(
       children: [
         _ConnectionSwitchItem(
-          icon: Icons.wifi,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.wifi_rounded
+              : Icons.wifi),
           title: l10n.dataWifiOnly,
           subtitle: l10n.dataWifiOnlySubtitle,
           value: _wifiOnly,
@@ -99,7 +102,9 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _ConnectionSwitchItem(
-          icon: Icons.signal_cellular_alt,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.signal_cellular_alt_rounded
+              : Icons.signal_cellular_alt),
           title: l10n.dataMobileData,
           subtitle: l10n.dataMobileDataSubtitle,
           value: _mobileData,
@@ -107,7 +112,9 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _ConnectionSwitchItem(
-          icon: Icons.download_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.download_rounded
+              : Icons.download_outlined),
           title: l10n.dataAutomaticDownloads,
           subtitle: l10n.dataAutomaticDownloadsSubtitle,
           value: _automaticDownloads,
@@ -141,7 +148,10 @@ class _ConnectionSwitchItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: _DataConnectionPageState._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 11),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: 11,
+      ),
       child: Row(
         children: [
           Container(
@@ -156,7 +166,9 @@ class _ConnectionSwitchItem extends StatelessWidget {
               ),
             ),
             child: const Icon(
-              Icons.circle,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.circle_rounded
+                  : Icons.circle),
               color: _DataConnectionPageState._accentColor,
               size: 20,
             ),

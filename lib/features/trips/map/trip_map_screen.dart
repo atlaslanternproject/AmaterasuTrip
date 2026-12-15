@@ -3,6 +3,7 @@
 // filtri condivisi (sezione, giorno, stato, persona): con un giorno scelto
 // gli elementi senza giorno restano visibili ma attenuati.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -61,7 +62,9 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                   key: const Key('map-refresh'),
                   tooltip: l10n.searchRefresh,
                   icon: const Icon(
-                    Icons.refresh,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.refresh_rounded
+                        : Icons.refresh),
                     color: AmaterasuColors.textPrimary,
                   ),
                   onPressed: () =>

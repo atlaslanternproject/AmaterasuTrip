@@ -1,6 +1,7 @@
 // Sezione "Stato" dell'editor: prenotato, da confermare o annullato, con
 // gli stessi colori della card.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
@@ -24,7 +25,9 @@ class TripStayStatusSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripStayEditorSection(
       title: l10n.staysSectionStatus,
-      icon: Icons.flag_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.flag_rounded
+          : Icons.flag_outlined),
       children: [
         Wrap(
           spacing: 8,

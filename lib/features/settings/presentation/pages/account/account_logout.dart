@@ -1,6 +1,7 @@
 // Sezione dell'account per uscire (logout) con conferma nel pannello comune
 // (confirmAmaterasuAction) e messaggio comune se l'uscita non riesce.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,7 +36,9 @@ class AccountLogoutPage extends ConsumerWidget {
       title: l10n.accountLogoutTitle,
       body: l10n.accountLogoutDescription,
       confirmLabel: l10n.accountLogoutConfirm,
-      icon: Icons.logout,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.logout_rounded
+          : Icons.logout),
       keyPrefix: 'logout',
     );
     if (confirmed && context.mounted) await _logout(context, ref);
@@ -46,7 +49,10 @@ class AccountLogoutPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     return ListTile(
-      leading: Icon(Icons.logout, color: colorScheme.error),
+      leading: Icon(
+        (amaterasuRoundedIconsEnabled ? Icons.logout_rounded : Icons.logout),
+        color: colorScheme.error,
+      ),
       title: Text(
         l10n.accountLogout,
         style: TextStyle(color: colorScheme.error, fontWeight: FontWeight.w600),

@@ -1,6 +1,7 @@
 // Pannello delle revisioni di una spesa: proposte di modifica
 // e approvazione da parte dei viaggiatori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'budget_money_input.dart';
 import '../calculations/budget_money_formatter.dart';
@@ -128,7 +129,11 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                         onPressed: canEdit && !_busy
                             ? () => _edit(names)
                             : null,
-                        icon: const Icon(Icons.edit_outlined),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.edit_rounded
+                              : Icons.edit_outlined),
+                        ),
                         label: Text(l10n.budgetRevisionEdit),
                       ),
 

@@ -2,6 +2,7 @@
 // libero, priorità, dove, comprato, budget stimato, prezzo reale, note)
 // nella cornice comune delle sezioni. Chi l'ha comprato si salva da solo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -86,7 +87,9 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
       children: [
         TripSectionBlock(
           title: l10n.shoppingBlockItem,
-          icon: Icons.shopping_bag_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.shopping_bag_rounded
+              : Icons.shopping_bag_outlined),
           children: [
             TextField(
               key: const Key('shopping-name'),
@@ -147,7 +150,9 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'shopping-budget',

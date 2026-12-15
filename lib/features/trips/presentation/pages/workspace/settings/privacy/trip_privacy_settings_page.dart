@@ -1,5 +1,6 @@
 // Impostazioni del viaggio - Privacy: link di invito, ruoli e permessi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -141,7 +142,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                       const SizedBox(height: AmaterasuSpacing.legacy10),
 
                       AmaterasuSettingsCard(
-                        icon: Icons.group_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.group_rounded
+                            : Icons.group_outlined),
                         title: l10n.tripPrivacyTravellers,
                         subtitle: l10n.tripPrivacyTravellersSubtitle,
                         onTap: () {
@@ -157,7 +160,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                       const SizedBox(height: AmaterasuSpacing.sm),
 
                       AmaterasuSettingsCard(
-                        icon: Icons.badge_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.badge_rounded
+                            : Icons.badge_outlined),
                         title: l10n.tripPrivacyProfileData,
                         subtitle: l10n.tripPrivacyProfileDataSubtitle,
                         onTap: () {
@@ -169,7 +174,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                       const SizedBox(height: AmaterasuSpacing.legacy10),
 
                       _PrivacyNoticeCard(
-                        icon: Icons.shield_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.shield_rounded
+                            : Icons.shield_outlined),
                         title: l10n.tripPrivacyProfileData,
                         body:
                             '${l10n.tripTravellersSensitiveDataNotice}\n\n'
@@ -183,7 +190,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                       const SizedBox(height: AmaterasuSpacing.sm),
 
                       _PrivacyNoticeCard(
-                        icon: Icons.admin_panel_settings_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.admin_panel_settings_rounded
+                            : Icons.admin_panel_settings_outlined),
                         title: l10n.tripPrivacyRoles,
                         body: rolesText,
                       ),
@@ -195,7 +204,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                       const SizedBox(height: AmaterasuSpacing.sm),
 
                       _PrivacyNoticeCard(
-                        icon: Icons.cloud_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.cloud_rounded
+                            : Icons.cloud_outlined),
                         title: l10n.tripPrivacyExternalArchive,
                         body:
                             '$archiveText\n\n'

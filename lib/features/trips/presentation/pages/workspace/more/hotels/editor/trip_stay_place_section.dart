@@ -3,6 +3,7 @@
 // paese e coordinate; telefono e sito con AmaterasuContactsAutofill) e
 // campi modificabili a mano.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/places/amaterasu_contacts_autofill.dart';
@@ -73,7 +74,9 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
     final draft = widget.draft;
     return TripStayEditorSection(
       title: l10n.staysSectionPlace,
-      icon: Icons.place_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.place_rounded
+          : Icons.place_outlined),
       children: [
         TextField(
           key: const Key('stay-name'),
@@ -91,7 +94,9 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
           Row(
             children: [
               const Icon(
-                Icons.check_circle,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.check_circle_rounded
+                    : Icons.check_circle),
                 size: 16,
                 color: AmaterasuColors.success,
               ),

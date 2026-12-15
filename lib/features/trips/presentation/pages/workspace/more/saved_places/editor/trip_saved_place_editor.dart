@@ -3,6 +3,7 @@
 // ricavano nome e coordinate se ci sono), contatti (telefono e sito,
 // compilati da Google), categoria e note, dati della visita.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -108,7 +109,9 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
       children: [
         TripSectionBlock(
           title: l10n.savedPlaceBlockPlace,
-          icon: Icons.place_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.place_rounded
+              : Icons.place_outlined),
           children: [
             TripSectionPlaceField(
               keyPrefix: 'saved-place',
@@ -152,7 +155,9 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
         ),
         TripSectionBlock(
           title: l10n.savedPlaceBlockCategory,
-          icon: Icons.category_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.category_rounded
+              : Icons.category_outlined),
           children: [
             TripSectionChoices<TripSavedPlaceCategory>(
               keyPrefix: 'saved-place-category',

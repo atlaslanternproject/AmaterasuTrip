@@ -4,6 +4,7 @@
 // servizi, come arrivare e ospiti, link con Mappa e
 // Contatta, spesa collegata (se data), pulsante Modifica e menu Elimina.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -75,7 +76,8 @@ class TripStayCard extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
+          final wide =
+              constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -135,7 +137,9 @@ class TripStayCard extends StatelessWidget {
                       tooltip: AppLocalizations.of(context)!.staysEdit,
                       onPressed: onEdit,
                       icon: const Icon(
-                        Icons.edit_outlined,
+                        (amaterasuRoundedIconsEnabled
+                            ? Icons.edit_rounded
+                            : Icons.edit_outlined),
                         color: AmaterasuColors.accentGold,
                       ),
                     ),
@@ -179,7 +183,9 @@ class _Place extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       const Icon(
-        Icons.location_on_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.location_on_rounded
+            : Icons.location_on_outlined),
         size: 16,
         color: AmaterasuColors.textSecondary,
       ),

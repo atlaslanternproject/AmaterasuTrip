@@ -2,6 +2,7 @@
 // Meteo", giorni della previsione (si sceglie un giorno), ore, cosa
 // mettere, aria e pollini del giorno scelto, clima tipico e fonte.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -44,11 +45,19 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
     final selected = _selected ?? _defaultDay;
     final day = _w.days.where((d) => d.date == selected).firstOrNull;
     final tripInForecast = _w.days.any((d) => _w.inTrip(d.date));
-    const muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
+    const muted = TextStyle(
+      color: AmaterasuColors.textMuted,
+      fontSize: AmaterasuTextSize.label,
+    );
     final fetched = _w.fetchedAt;
     return ListView(
       key: const Key('weather-page'),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         if (fetched != null)
           Text(
@@ -84,7 +93,9 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
         ),
         TripSectionBlock(
           title: l10n.weatherForecast,
-          icon: Icons.calendar_view_week_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.calendar_view_week_rounded
+              : Icons.calendar_view_week_outlined),
           children: [
             Text(
               tripInForecast || _w.tripStart == null

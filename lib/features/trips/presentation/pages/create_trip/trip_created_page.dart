@@ -1,5 +1,6 @@
 // Pagina di conferma dopo la creazione del viaggio, con invito e apertura.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -195,7 +196,9 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
 
               _PrimaryButton(
                 label: l10n.tripCreatedInviteTravellers,
-                icon: Icons.group_add_outlined,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.group_add_rounded
+                    : Icons.group_add_outlined),
                 onTap: _shareInvitation,
               ),
               const SizedBox(height: AmaterasuSpacing.sm2),
@@ -274,7 +277,9 @@ class _SuccessHero extends StatelessWidget {
             const Positioned(
               top: 35,
               child: Icon(
-                Icons.wb_sunny_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.wb_sunny_rounded
+                    : Icons.wb_sunny_outlined),
                 color: AmaterasuLegacyVeils.c55F4A261,
                 size: 76,
               ),
@@ -293,7 +298,9 @@ class _SuccessHero extends StatelessWidget {
               child: Transform.rotate(
                 angle: 0.45,
                 child: const Icon(
-                  Icons.local_florist_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.local_florist_rounded
+                      : Icons.local_florist_outlined),
                   color: AmaterasuLegacyVeils.c99F2B5A7,
                   size: 22,
                 ),
@@ -305,7 +312,9 @@ class _SuccessHero extends StatelessWidget {
               child: Transform.rotate(
                 angle: -0.4,
                 child: const Icon(
-                  Icons.local_florist_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.local_florist_rounded
+                      : Icons.local_florist_outlined),
                   color: AmaterasuLegacyVeils.c77F2B5A7,
                   size: 17,
                 ),
@@ -455,7 +464,9 @@ class _BottomDecoration extends StatelessWidget {
             left: 20,
             bottom: 10,
             child: Icon(
-              Icons.landscape_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.landscape_rounded
+                  : Icons.landscape_outlined),
               color: AmaterasuLegacyVeils.c33F2E7D5,
               size: 70,
             ),

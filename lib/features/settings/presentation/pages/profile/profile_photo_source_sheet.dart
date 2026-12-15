@@ -1,6 +1,7 @@
 // Foglio in basso per scegliere la foto del profilo
 // (galleria, fotocamera o rimozione).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -22,13 +23,20 @@ Future<ProfilePhotoSourceAction?> showProfilePhotoSourceSheet({
     builder: (sheetContext) {
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.legacy20),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.sm,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.legacy20,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
                 leading: const Icon(
-                  Icons.camera_alt_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.camera_alt_rounded
+                      : Icons.camera_alt_outlined),
                   color: AmaterasuColors.accentSettings,
                 ),
                 title: Text(
@@ -43,7 +51,9 @@ Future<ProfilePhotoSourceAction?> showProfilePhotoSourceSheet({
               ),
               ListTile(
                 leading: const Icon(
-                  Icons.photo_library_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.photo_library_rounded
+                      : Icons.photo_library_outlined),
                   color: AmaterasuColors.accentSettings,
                 ),
                 title: Text(
@@ -59,7 +69,9 @@ Future<ProfilePhotoSourceAction?> showProfilePhotoSourceSheet({
               if (hasCustomPhoto)
                 ListTile(
                   leading: const Icon(
-                    Icons.delete_outline,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.delete_rounded
+                        : Icons.delete_outline),
                     color: AmaterasuColors.accentRose,
                   ),
                   title: Text(

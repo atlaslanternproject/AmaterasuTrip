@@ -1,6 +1,7 @@
 // Dialogo con i dettagli di una spesa: importi, quote, pagatori,
 // stato, cambio, revisioni, rimborsi e storico.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import '../calculations/budget_converted_split.dart';
 import '../calculations/budget_money_formatter.dart';
 import '../data/budget_fx_service.dart';
@@ -122,7 +123,11 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                               return const SizedBox.shrink();
                             }
                             return TextButton.icon(
-                              icon: const Icon(Icons.currency_exchange),
+                              icon: const Icon(
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.currency_exchange_rounded
+                                    : Icons.currency_exchange),
+                              ),
                               label: Text(
                                 budgetL10n(
                                   it,
@@ -179,12 +184,16 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                       const SizedBox(height: AmaterasuSpacing.md),
                       BudgetDialogChrome.section(
                         title: l10n.budgetSplitExpense,
-                        icon: Icons.groups_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.groups_rounded
+                            : Icons.groups_outlined),
                         children: [_shownRows(shares, it)],
                       ),
                       BudgetDialogChrome.section(
                         title: l10n.budgetSupplierPayments,
-                        icon: Icons.account_balance_wallet_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.account_balance_wallet_rounded
+                            : Icons.account_balance_wallet_outlined),
                         children: [_shownRows(advances, it)],
                       ),
                       BudgetExpenseHistory(
@@ -213,7 +222,9 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                       ),
                       BudgetDialogChrome.section(
                         title: budgetL10n(it).btDetailsManageExpense,
-                        icon: Icons.settings_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.settings_rounded
+                            : Icons.settings_outlined),
                         children: [
                           BudgetExpenseControls(
                             api: api,

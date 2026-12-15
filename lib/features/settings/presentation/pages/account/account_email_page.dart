@@ -1,6 +1,7 @@
 // Sezione Email delle impostazioni account: email attuale,
 // stato di verifica e cambio email.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:firebase_auth/firebase_auth.dart';
@@ -40,7 +41,9 @@ class _AccountEmailPageState extends ConsumerState<AccountEmailPage>
     return Column(
       children: [
         _AccountSubItem(
-          icon: Icons.alternate_email,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.alternate_email_rounded
+              : Icons.alternate_email),
           title: l10n.accountEmailCurrent,
           subtitle: email,
           onTap: () {},
@@ -48,7 +51,9 @@ class _AccountEmailPageState extends ConsumerState<AccountEmailPage>
         _AccountSubItem(
           icon: _verified
               ? Icons.verified_outlined
-              : Icons.mark_email_unread_outlined,
+              : (amaterasuRoundedIconsEnabled
+                    ? Icons.mark_email_unread_rounded
+                    : Icons.mark_email_unread_outlined),
           title: _verified
               ? l10n.accountEmailVerified
               : l10n.accountEmailNotVerified,
@@ -60,7 +65,9 @@ class _AccountEmailPageState extends ConsumerState<AccountEmailPage>
               : _resendVerificationEmail,
         ),
         _AccountSubItem(
-          icon: Icons.edit_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.edit_rounded
+              : Icons.edit_outlined),
           title: l10n.accountEmailChange,
           subtitle: l10n.accountEmailChangeDescription,
           onTap: _showChangeEmailDialog,

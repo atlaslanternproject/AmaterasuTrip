@@ -1,5 +1,6 @@
 // Campo del nome del viaggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -41,7 +42,13 @@ class TripNameField extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.luggage_outlined, color: _creamColor, size: 24),
+          const Icon(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.luggage_rounded
+                : Icons.luggage_outlined),
+            color: _creamColor,
+            size: 24,
+          ),
           const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: TextField(

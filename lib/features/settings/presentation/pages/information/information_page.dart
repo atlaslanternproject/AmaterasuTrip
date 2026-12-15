@@ -2,6 +2,7 @@
 // con le novità, build) e Crediti e licenze. Privacy e assistenza hanno
 // le loro pagine (Privacy e legale, Assistenza).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -48,11 +49,18 @@ class _InformationPageState extends State<InformationPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           AmaterasuSettingsCard(
             key: const Key('information-app'),
-            icon: Icons.verified_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.verified_rounded
+                : Icons.verified_outlined),
             title: l10n.informationApp,
             subtitle: l10n.informationAppSubtitle,
             isExpanded: _appExpanded,
@@ -66,7 +74,9 @@ class _InformationPageState extends State<InformationPage> {
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('information-credits'),
-            icon: Icons.favorite_border,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.favorite_border_rounded
+                : Icons.favorite_border),
             title: l10n.informationCredits,
             subtitle: l10n.informationCreditsSubtitle,
             isExpanded: _creditsExpanded,
@@ -80,7 +90,9 @@ class _InformationPageState extends State<InformationPage> {
               const SizedBox(height: AmaterasuSpacing.legacy10),
               InformationSubItem(
                 key: const Key('information-licenses'),
-                icon: Icons.description_outlined,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.description_rounded
+                    : Icons.description_outlined),
                 title: l10n.informationOpenSourceLicenses,
                 subtitle: l10n.informationOpenSourceLicensesSubtitle,
                 onTap: () => Navigator.of(context).push(

@@ -1,6 +1,7 @@
 // Sezione Password dell'account: cambio password e recupero,
 // o avviso se l'account usa solo Google.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -156,7 +157,9 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Icon(
-              Icons.account_circle_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.account_circle_rounded
+                  : Icons.account_circle_outlined),
               color: AmaterasuColors.accentSettings,
             ),
             const SizedBox(width: AmaterasuSpacing.sm2),
@@ -178,14 +181,18 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
     return Column(
       children: [
         _PasswordSubItem(
-          icon: Icons.password_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.password_rounded
+              : Icons.password_outlined),
           title: l10n.accountPasswordChange,
           subtitle: l10n.accountPasswordChangeDescription,
           onTap: _loading ? null : _showChangePasswordDialog,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _PasswordSubItem(
-          icon: Icons.mark_email_read_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.mark_email_read_rounded
+              : Icons.mark_email_read_outlined),
           title: l10n.accountPasswordRecover,
           subtitle: l10n.accountPasswordRecoverSubtitle,
           onTap: _loading ? null : _sendPasswordResetEmail,
@@ -472,7 +479,13 @@ class _PasswordSubItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AmaterasuSpacing.legacy10),
-              const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_right),
+                color: _chevronColor,
+                size: 22,
+              ),
             ],
           ),
         ),

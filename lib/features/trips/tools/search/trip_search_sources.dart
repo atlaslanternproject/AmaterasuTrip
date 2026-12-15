@@ -3,6 +3,7 @@
 // condivise e proprie private). Letti alla prima ricerca e tenuti per la
 // sessione; nessuna copia salvata altrove, nessuna API.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,7 +42,12 @@ enum TripSearchSection {
   shopping('shopping', Icons.shopping_bag_rounded),
   checklists('checklists', Icons.checklist_rounded),
   memories('memories', Icons.photo_library_rounded),
-  expenses('expenses', Icons.receipt_long_outlined),
+  expenses(
+    'expenses',
+    (amaterasuRoundedIconsEnabled
+        ? Icons.receipt_long_rounded
+        : Icons.receipt_long_outlined),
+  ),
   bucketList('bucket-list', Icons.favorite_rounded);
 
   const TripSearchSection(this.page, this.icon);

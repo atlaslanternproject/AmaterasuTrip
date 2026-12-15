@@ -2,6 +2,7 @@
 // nessun alloggio attivo copre, raggruppate in periodi (es. "10 apr,
 // 13 apr – 15 apr"). Non appare se tutte le notti sono coperte.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -42,7 +43,9 @@ class TripStaysGapsBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Icon(
-            Icons.bedtime_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.bedtime_rounded
+                : Icons.bedtime_outlined),
             color: AmaterasuColors.accentGold,
             size: 20,
           ),

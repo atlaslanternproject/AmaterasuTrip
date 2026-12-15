@@ -2,6 +2,7 @@
 // ordine di orario, con il prossimo evento evidenziato; un tocco apre la
 // sezione (le voci libere aprono l'Itinerario).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,10 +27,22 @@ class TripHomeTodayTile extends StatelessWidget {
   static IconData _icon(TripHomeTodayKind kind) => switch (kind) {
     TripHomeTodayKind.checkIn => Icons.login_rounded,
     TripHomeTodayKind.checkOut => Icons.logout_rounded,
-    TripHomeTodayKind.transport => Icons.directions_transit_outlined,
-    TripHomeTodayKind.reservation => Icons.confirmation_number_outlined,
-    TripHomeTodayKind.restaurant => Icons.restaurant_outlined,
-    TripHomeTodayKind.itinerary => Icons.route_outlined,
+    TripHomeTodayKind.transport =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.directions_transit_rounded
+          : Icons.directions_transit_outlined),
+    TripHomeTodayKind.reservation =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.confirmation_number_rounded
+          : Icons.confirmation_number_outlined),
+    TripHomeTodayKind.restaurant =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.restaurant_rounded
+          : Icons.restaurant_outlined),
+    TripHomeTodayKind.itinerary =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.route_rounded
+          : Icons.route_outlined),
   };
 
   String _label(AppLocalizations l10n, TripHomeTodayEntry e) =>
@@ -49,7 +62,9 @@ class TripHomeTodayTile extends StatelessWidget {
     );
     return TripHomeTile(
       key: const Key('trip-home-today'),
-      icon: Icons.today_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.today_rounded
+          : Icons.today_outlined),
       title: l10n.tripHomeTodayTitle,
       children: [
         if (today.isEmpty)
@@ -73,7 +88,9 @@ class TripHomeTodayTile extends StatelessWidget {
           InkWell(
             onTap: () => open(e.page),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
+              padding: const EdgeInsets.symmetric(
+                vertical: AmaterasuSpacing.xs,
+              ),
               child: Row(
                 children: [
                   SizedBox(

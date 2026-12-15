@@ -130,7 +130,9 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
   Widget _serviceBlock(AppLocalizations l10n) => TripSectionBlock(
     title: l10n.transportBlockService,
     detail: true,
-    icon: Icons.badge_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.badge_rounded
+        : Icons.badge_outlined),
     children: [
       _field('transport-carrier', _draft.carrier, l10n.transportCarrier, 120),
       _field('transport-number', _draft.number, l10n.transportNumber, 120),
@@ -148,7 +150,9 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
   Widget _bookingBlock(AppLocalizations l10n) => TripSectionBlock(
     title: l10n.transportBlockBooking,
     detail: true,
-    icon: Icons.confirmation_number_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.confirmation_number_rounded
+        : Icons.confirmation_number_outlined),
     children: [
       _field(
         'transport-code',

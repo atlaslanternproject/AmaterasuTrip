@@ -46,15 +46,33 @@ extension _BudgetCreateDialogKind on _BudgetCreateDialogState {
       children: [
         Row(
           children: [
-            button('all', t.btCreateKindAll, Icons.groups_outlined),
+            button(
+              'all',
+              t.btCreateKindAll,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.groups_rounded
+                  : Icons.groups_outlined),
+            ),
             const SizedBox(width: AmaterasuSpacing.sm),
-            button('some', t.btCreateKindSome, Icons.group_outlined),
+            button(
+              'some',
+              t.btCreateKindSome,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.group_rounded
+                  : Icons.group_outlined),
+            ),
           ],
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         Row(
           children: [
-            button('advance', t.btCreateKindAdvance, Icons.volunteer_activism),
+            button(
+              'advance',
+              t.btCreateKindAdvance,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.volunteer_activism_rounded
+                  : Icons.volunteer_activism),
+            ),
             if (!widget.sharedOnly) ...[
               const SizedBox(width: AmaterasuSpacing.sm),
               button(
@@ -114,7 +132,11 @@ extension _BudgetCreateDialogKind on _BudgetCreateDialogState {
     keyboardType: TextInputType.url,
     decoration: InputDecoration(
       labelText: budgetL10n(it).btCreateLinkOptional,
-      prefixIcon: const Icon(Icons.link_outlined),
+      prefixIcon: const Icon(
+        (amaterasuRoundedIconsEnabled
+            ? Icons.link_rounded
+            : Icons.link_outlined),
+      ),
       border: const OutlineInputBorder(),
     ),
   );

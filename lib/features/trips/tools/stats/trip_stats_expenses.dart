@@ -3,6 +3,7 @@
 // legenda, e spese per persona; importi già sommati dal modulo condiviso
 // del budget e scritti con il suo formato.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -15,7 +16,10 @@ import 'trip_stats_data.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
-const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
+const _muted = TextStyle(
+  color: AmaterasuColors.textMuted,
+  fontSize: AmaterasuTextSize.label,
+);
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
 
 class TripStatsExpenseBlocks extends StatelessWidget {
@@ -29,7 +33,13 @@ class TripStatsExpenseBlocks extends StatelessWidget {
     child: Row(
       children: [
         if (dot != null) ...[
-          Icon(Icons.circle, size: 10, color: dot),
+          Icon(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.circle_rounded
+                : Icons.circle),
+            size: 10,
+            color: dot,
+          ),
           const SizedBox(width: AmaterasuSpacing.sm),
         ],
         Expanded(child: Text(label, style: _text)),
@@ -45,7 +55,9 @@ class TripStatsExpenseBlocks extends StatelessWidget {
     if (e == null) {
       return TripSectionBlock(
         title: l10n.statsByCategory,
-        icon: Icons.donut_large_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.donut_large_rounded
+            : Icons.donut_large_outlined),
         children: [Text(l10n.statsExpensesUnavailable, style: _text)],
       );
     }
@@ -62,7 +74,9 @@ class TripStatsExpenseBlocks extends StatelessWidget {
       children: [
         TripSectionBlock(
           title: l10n.statsByCategory,
-          icon: Icons.donut_large_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.donut_large_rounded
+              : Icons.donut_large_outlined),
           children: [
             if (ordered.isEmpty)
               Text(l10n.statsNoExpenses, style: _text)
@@ -91,7 +105,9 @@ class TripStatsExpenseBlocks extends StatelessWidget {
         if (people.isNotEmpty)
           TripSectionBlock(
             title: l10n.statsByPerson,
-            icon: Icons.group_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.group_rounded
+                : Icons.group_outlined),
             children: [
               for (final p in people)
                 _row(

@@ -3,6 +3,7 @@
 // lista, la foto si chiede al tocco di "Mostra foto", una per luogo e
 // ricordata per la sessione; al primo errore resta l'icona, senza riprovare.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -116,7 +117,9 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
         height: widget.height,
         child: const Center(
           child: Icon(
-            Icons.landscape_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.landscape_rounded
+                : Icons.landscape_outlined),
             size: 56,
             color: AmaterasuLegacyTones.cFF8A6250,
           ),
@@ -152,7 +155,9 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
                           ),
                           onPressed: _ask,
                           icon: const Icon(
-                            Icons.photo_camera_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.photo_camera_rounded
+                                : Icons.photo_camera_outlined),
                             size: 16,
                           ),
                           label: Text(

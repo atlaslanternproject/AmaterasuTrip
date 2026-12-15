@@ -1,5 +1,6 @@
 // Selettore delle date di inizio e fine del viaggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/presentation/utils/trip_date_formatter.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -86,7 +87,10 @@ class _DateBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
           height: 76,
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 11),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.legacy14,
+            vertical: 11,
+          ),
           decoration: BoxDecoration(
             color: TripDateSelector._surfaceColor,
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
@@ -95,7 +99,9 @@ class _DateBox extends StatelessWidget {
           child: Row(
             children: [
               const Icon(
-                Icons.calendar_month_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.calendar_month_rounded
+                    : Icons.calendar_month_outlined),
                 color: TripDateSelector._creamColor,
                 size: 22,
               ),

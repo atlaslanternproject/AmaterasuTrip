@@ -1,5 +1,6 @@
 // Pagina per scegliere l'archivio cloud del viaggio (Google Drive).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -76,7 +77,9 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
                 ),
                 const SizedBox(height: AmaterasuSpacing.legacy18),
                 _LocationOptionTile(
-                  icon: Icons.cloud_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.cloud_rounded
+                      : Icons.cloud_outlined),
                   title: l10n.tripCloudGoogleDriveRoot,
                   subtitle: l10n.tripCloudGoogleDriveRootSubtitle,
                   onTap: () {
@@ -246,7 +249,9 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
             ),
             const SizedBox(height: 26),
             _ProviderCard(
-              icon: Icons.add_to_drive_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.add_to_drive_rounded
+                  : Icons.add_to_drive_outlined),
               title: l10n.tripCloudGoogleDrive,
               subtitle: l10n.tripCloudGoogleDriveSubtitle,
               isSelected:
@@ -257,7 +262,9 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
             ),
             const SizedBox(height: AmaterasuSpacing.sm2),
             _ProviderCard(
-              icon: Icons.cloud_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.cloud_rounded
+                  : Icons.cloud_outlined),
               title: l10n.tripCloudOneDrive,
               subtitle: l10n.tripCloudProviderComingSoon,
               isSelected:
@@ -267,7 +274,9 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
             ),
             const SizedBox(height: AmaterasuSpacing.sm2),
             _ProviderCard(
-              icon: Icons.inventory_2_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.inventory_2_rounded
+                  : Icons.inventory_2_outlined),
               title: l10n.tripCloudDropbox,
               subtitle: l10n.tripCloudProviderComingSoon,
               isSelected:

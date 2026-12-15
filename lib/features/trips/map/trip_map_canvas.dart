@@ -4,6 +4,7 @@
 // riquadro; linea
 // tratteggiata tra le voci di ogni giorno, solo estetica.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -154,7 +155,11 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
           key: const Key('map-north'),
           tooltip: AppLocalizations.of(context)!.mapNorth,
           onPressed: _north,
-          icon: const Icon(Icons.explore_outlined),
+          icon: const Icon(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.explore_rounded
+                : Icons.explore_outlined),
+          ),
         ),
       ),
     ],

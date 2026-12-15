@@ -3,6 +3,7 @@
 // mostra la barra "Filtri", il selettore Card/Elenco/Dettagli, l'elenco
 // filtrato e ordinato, oppure uno stato vuoto se nessuno corrisponde.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
@@ -83,7 +84,9 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
         Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.listMaxWidth,
+            ),
             child: Align(
               alignment: Alignment.centerLeft,
               child: TripStaysFilterBar(
@@ -103,9 +106,16 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
         Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.listMaxWidth,
+            ),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.legacy10),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.md,
+                0,
+                AmaterasuSpacing.md,
+                AmaterasuSpacing.legacy10,
+              ),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: TripStaysViewSelector(view: _view, onChanged: _setView),
@@ -117,7 +127,9 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
           child: shown.isEmpty
               ? TripStaysEmpty(
                   boxKey: const Key('stays-no-match'),
-                  icon: Icons.filter_alt_off_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.filter_alt_off_rounded
+                      : Icons.filter_alt_off_outlined),
                   title: l10n.staysNoMatchTitle,
                   body: l10n.staysNoMatchBody,
                   actionKey: const Key('stays-no-match-clear'),

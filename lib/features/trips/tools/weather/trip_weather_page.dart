@@ -2,6 +2,7 @@
 // dalla funzione getTripWeather (cache condivisa per viaggio), con stati
 // di caricamento ed errore ("Riprova"). Nessun dato salvato dall'app.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,12 +35,12 @@ class TripWeatherPage extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: weather.when(
                     data: (w) => TripWeatherBody(weather: w),
-                    loading: () => const Center(
-                      child: AmaterasuLoader(),
-                    ),
+                    loading: () => const Center(child: AmaterasuLoader()),
                     error: (error, _) => _TripWeatherError(
                       error: tripWeatherErrorOf(error),
                       onRetry: () =>
@@ -73,7 +74,11 @@ class _TripWeatherError extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              noPlace ? Icons.location_off_outlined : Icons.cloud_off_outlined,
+              noPlace
+                  ? Icons.location_off_outlined
+                  : (amaterasuRoundedIconsEnabled
+                        ? Icons.cloud_off_rounded
+                        : Icons.cloud_off_outlined),
               color: AmaterasuColors.textMuted,
               size: 40,
             ),

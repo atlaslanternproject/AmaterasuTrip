@@ -3,6 +3,7 @@
 // paesi e città, trasporti per tipo, ristoranti provati e luoghi
 // visitati. Solo lettura, dati letti all'apertura della pagina.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,7 +25,10 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
-const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
+const _muted = TextStyle(
+  color: AmaterasuColors.textMuted,
+  fontSize: AmaterasuTextSize.label,
+);
 
 class TripStatsPage extends ConsumerWidget {
   const TripStatsPage({super.key, required this.tripId});
@@ -64,7 +68,12 @@ class TripStatsPage extends ConsumerWidget {
         values.isEmpty ? l10n.statsNone : (values.toList()..sort()).join(', ');
     return ListView(
       key: const Key('stats-page'),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         Wrap(
           spacing: 10,
@@ -86,7 +95,9 @@ class TripStatsPage extends ConsumerWidget {
         TripStatsPlannedBlock(data: data),
         TripSectionBlock(
           title: l10n.statsPlaces,
-          icon: Icons.public_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.public_rounded
+              : Icons.public_outlined),
           children: [
             Text(
               list(s.countries),
@@ -103,7 +114,9 @@ class TripStatsPage extends ConsumerWidget {
         ),
         TripSectionBlock(
           title: l10n.statsTransports,
-          icon: Icons.train_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.train_rounded
+              : Icons.train_outlined),
           children: [
             if (s.transportsByType.isEmpty) Text(l10n.statsNone, style: _text),
             for (final t in s.transportsByType.entries)
@@ -129,7 +142,9 @@ class TripStatsPage extends ConsumerWidget {
         ),
         TripSectionBlock(
           title: l10n.statsFoodAndPlaces,
-          icon: Icons.restaurant_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.restaurant_rounded
+              : Icons.restaurant_outlined),
           children: [
             Text(l10n.statsTried(s.tried, s.restaurants), style: _text),
             if (s.averageRating != null)
@@ -158,7 +173,9 @@ class TripStatsPage extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: stats.when(
                     data: (data) => _body(context, data),
                     loading: () => const Center(child: AmaterasuLoader()),

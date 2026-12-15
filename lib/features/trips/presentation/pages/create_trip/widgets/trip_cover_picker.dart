@@ -1,5 +1,6 @@
 // Scelta e anteprima della copertina del viaggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -40,7 +41,11 @@ class TripCoverPicker extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AmaterasuLegacyTones.cFF542116, AmaterasuLegacySurfaces.cFF21100C, AmaterasuLegacySurfaces.cFF0F0B09],
+          colors: [
+            AmaterasuLegacyTones.cFF542116,
+            AmaterasuLegacySurfaces.cFF21100C,
+            AmaterasuLegacySurfaces.cFF0F0B09,
+          ],
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -86,7 +91,9 @@ class TripCoverPicker extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Icons.photo_camera_outlined,
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.photo_camera_rounded
+                              : Icons.photo_camera_outlined),
                           size: 20,
                           color: _creamColor,
                         ),
@@ -181,7 +188,11 @@ class _TripCoverFallback extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [AmaterasuLegacyTones.cFF542116, AmaterasuLegacySurfaces.cFF21100C, AmaterasuLegacySurfaces.cFF0F0B09],
+              colors: [
+                AmaterasuLegacyTones.cFF542116,
+                AmaterasuLegacySurfaces.cFF21100C,
+                AmaterasuLegacySurfaces.cFF0F0B09,
+              ],
             ),
           ),
         ),

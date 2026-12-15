@@ -1,5 +1,6 @@
 // Intestazione del workspace del viaggio (oggi non usata da nessuna pagina).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -74,7 +75,9 @@ class TripWorkspaceHeader extends StatelessWidget {
                 Row(
                   children: [
                     const Icon(
-                      Icons.location_on_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.location_on_rounded
+                          : Icons.location_on_outlined),
                       color: _secondaryTextColor,
                       size: 17,
                     ),
@@ -96,7 +99,9 @@ class TripWorkspaceHeader extends StatelessWidget {
                 Row(
                   children: [
                     const Icon(
-                      Icons.calendar_month_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.calendar_month_rounded
+                          : Icons.calendar_month_outlined),
                       color: _secondaryTextColor,
                       size: 17,
                     ),
@@ -125,7 +130,11 @@ class TripWorkspaceHeader extends StatelessWidget {
               backgroundColor: _accentColor.withValues(alpha: 0.10),
               foregroundColor: _titleColor,
             ),
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.settings_rounded
+                  : Icons.settings_outlined),
+            ),
           ),
         ],
       ),

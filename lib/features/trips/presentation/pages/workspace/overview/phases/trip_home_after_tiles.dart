@@ -3,6 +3,7 @@
 // condivise; stessa lettura della pagina, tocco = Statistiche) e "Ricordi"
 // (diario e album, Esporta in PDF, cartella del viaggio su Drive se c'è).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,7 +58,9 @@ class TripHomeAfterTiles extends ConsumerWidget {
         if (data != null)
           TripHomeTile(
             key: const Key('trip-home-stats'),
-            icon: Icons.insights_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.insights_rounded
+                : Icons.insights_outlined),
             title: l10n.statsTitle,
             onTap: () => open('stats'),
             children: [
@@ -88,7 +91,9 @@ class TripHomeAfterTiles extends ConsumerWidget {
           ),
         TripHomeTile(
           key: const Key('trip-home-memories'),
-          icon: Icons.photo_album_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.photo_album_rounded
+              : Icons.photo_album_outlined),
           title: l10n.tripMoreMemories,
           children: [
             Wrap(
@@ -97,20 +102,26 @@ class TripHomeAfterTiles extends ConsumerWidget {
               children: [
                 AmaterasuButton.secondary(
                   key: const Key('trip-home-open-memories'),
-                  icon: Icons.auto_stories_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.auto_stories_rounded
+                      : Icons.auto_stories_outlined),
                   label: l10n.tripMoreMemories,
                   onPressed: () => open('memories'),
                 ),
                 AmaterasuButton.secondary(
                   key: const Key('trip-home-open-export'),
-                  icon: Icons.picture_as_pdf_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.picture_as_pdf_rounded
+                      : Icons.picture_as_pdf_outlined),
                   label: l10n.exportTitle,
                   onPressed: () => open('export'),
                 ),
                 if (folder != null)
                   AmaterasuButton.secondary(
                     key: const Key('trip-home-open-folder'),
-                    icon: Icons.folder_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.folder_rounded
+                        : Icons.folder_outlined),
                     label: l10n.exportPdfFolder,
                     onPressed: () => AmaterasuLinkOpener.openWebLink(
                       context,

@@ -1,6 +1,7 @@
 // Card riutilizzabile che invita a verificare l'email
 // e permette di reinviare il messaggio di verifica.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -44,7 +45,9 @@ class AmaterasuEmailVerificationCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            Icons.mark_email_read_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.mark_email_read_rounded
+                : Icons.mark_email_read_outlined),
             color: Colors.amber,
             size: compact ? 48 : 72,
           ),

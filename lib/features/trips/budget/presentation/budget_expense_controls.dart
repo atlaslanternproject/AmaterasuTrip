@@ -1,6 +1,7 @@
 // Comandi di gestione di una spesa: richiesta di annullamento,
 // decisione e annullamento delle spese personali.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
@@ -93,7 +94,11 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
                       ),
                     );
                   },
-            icon: const Icon(Icons.category_outlined),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.category_rounded
+                  : Icons.category_outlined),
+            ),
             label: Text(AppLocalizations.of(context)!.b6EditCategory),
           ),
         const SizedBox(height: 10),
@@ -108,7 +113,9 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
                     body: budgetL10n(_it).btControlsTheExpenseWillBe,
                     confirmLabel: budgetL10n(_it).btActionConfirm,
                     destructive: true,
-                    icon: Icons.delete_outline,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.delete_rounded
+                        : Icons.delete_outline),
                     keyPrefix: 'budget-cancel',
                   )) {
                     return;
@@ -119,7 +126,9 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
                         : widget.api.requestCancellation(widget.expenseId),
                   );
                 },
-          icon: Icons.delete_outline,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.delete_rounded
+              : Icons.delete_outline),
           label: widget.isPrivate
               ? (budgetL10n(_it).btControlsCancelPersonalExpense)
               : (budgetL10n(_it).btControlsProposeCancellation),

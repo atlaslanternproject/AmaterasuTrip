@@ -2,6 +2,7 @@
 // UE da segnalare (spuntabili), una nota libera e le etichette di dieta.
 // Valgono per il ristorante, non per le singole persone.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -55,7 +56,9 @@ class TripRestaurantFoodBlock extends StatelessWidget
     return TripSectionBlock(
       title: l10n.restaurantBlockFood,
       detail: true,
-      icon: Icons.no_food_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.no_food_rounded
+          : Icons.no_food_outlined),
       summary: [
         ...allergens.map((c) => TripRestaurantFoodLabels.allergen(c, l10n)),
         ...diets.map((c) => TripRestaurantFoodLabels.diet(c, l10n)),

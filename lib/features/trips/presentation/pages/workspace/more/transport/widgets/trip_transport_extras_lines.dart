@@ -3,6 +3,7 @@
 // per passeggero, apertura del check-in online, ora per arrivare in
 // aeroporto, noleggio (carburante e franchigia) e "Stato del volo".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
@@ -52,12 +53,16 @@ List<TripSectionLine> tripTransportExtraLines(
       ),
     if (seats.isNotEmpty)
       TripSectionLine(
-        Icons.event_seat_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.event_seat_rounded
+            : Icons.event_seat_outlined),
         l10n.transportSeatsValue(seats.join(' · ')),
       ),
     if (opens != null && item.isActive)
       TripSectionLine(
-        Icons.how_to_reg_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.how_to_reg_rounded
+            : Icons.how_to_reg_outlined),
         opens.isAfter(now)
             ? l10n.transportCheckInOpensIn(
                 TripTransportLabels.duration(opens.difference(now).inMinutes),
@@ -72,12 +77,16 @@ List<TripSectionLine> tripTransportExtraLines(
       ),
     if (extras.fuelPolicy case final fuel?)
       TripSectionLine(
-        Icons.local_gas_station_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.local_gas_station_rounded
+            : Icons.local_gas_station_outlined),
         l10n.transportFuelValue(fuel),
       ),
     if (extras.deductible case final deductible?)
       TripSectionLine(
-        Icons.shield_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.shield_rounded
+            : Icons.shield_outlined),
         l10n.transportDeductibleValue(deductible),
       ),
   ];

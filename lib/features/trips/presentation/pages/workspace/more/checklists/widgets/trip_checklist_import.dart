@@ -3,6 +3,7 @@
 // condivisa "Valigia" con quantità, persona e spunte, poi toglie le vecchie
 // voci (quelle che l'utente può eliminare).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,12 +96,16 @@ class TripChecklistImport extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             TripSectionNotice(
-              icon: Icons.luggage_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.luggage_rounded
+                  : Icons.luggage_outlined),
               lines: [l10n.checklistImportText(items.length)],
             ),
             AmaterasuButton.secondary(

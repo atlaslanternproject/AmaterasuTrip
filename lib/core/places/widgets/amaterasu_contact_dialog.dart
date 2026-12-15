@@ -2,6 +2,7 @@
 // (chiama, copia), email (scrivi, copia) e sito (apri, copia). Mostra solo i dati presenti; il
 // pulsante che lo apre compare solo se ce n'è almeno uno.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -55,7 +56,9 @@ Future<void> showAmaterasuContactDialog(
     builder: (dialogContext) => AlertDialog(
       key: Key('$keyPrefix-dialog'),
       backgroundColor: AmaterasuColors.surfaceCard,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
+      ),
       title: Text(
         title,
         style: const TextStyle(
@@ -73,7 +76,9 @@ Future<void> showAmaterasuContactDialog(
               AmaterasuContactRow(
                 keyPrefix: keyPrefix,
                 id: 'phone',
-                icon: Icons.phone_outlined,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.phone_rounded
+                    : Icons.phone_outlined),
                 label: l10n.placesContactPhone,
                 value: phone,
                 actionLabel: l10n.placesContactCall,
@@ -89,7 +94,9 @@ Future<void> showAmaterasuContactDialog(
               AmaterasuContactRow(
                 keyPrefix: keyPrefix,
                 id: 'email',
-                icon: Icons.mail_outline,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.mail_rounded
+                    : Icons.mail_outline),
                 label: l10n.placesContactEmail,
                 value: email,
                 actionLabel: l10n.placesContactWrite,

@@ -26,17 +26,29 @@ extension _BudgetExpenseListLabels on BudgetExpenseList {
   IconData _categoryIcon(String category) {
     switch (category) {
       case 'accommodation':
-        return Icons.hotel_outlined;
+        return (amaterasuRoundedIconsEnabled
+            ? Icons.hotel_rounded
+            : Icons.hotel_outlined);
       case 'food':
-        return Icons.restaurant_outlined;
+        return (amaterasuRoundedIconsEnabled
+            ? Icons.restaurant_rounded
+            : Icons.restaurant_outlined);
       case 'transport':
-        return Icons.train_outlined;
+        return (amaterasuRoundedIconsEnabled
+            ? Icons.train_rounded
+            : Icons.train_outlined);
       case 'activities':
-        return Icons.local_activity_outlined;
+        return (amaterasuRoundedIconsEnabled
+            ? Icons.local_activity_rounded
+            : Icons.local_activity_outlined);
       case 'shopping':
-        return Icons.shopping_bag_outlined;
+        return (amaterasuRoundedIconsEnabled
+            ? Icons.shopping_bag_rounded
+            : Icons.shopping_bag_outlined);
       default:
-        return Icons.receipt_long_outlined;
+        return (amaterasuRoundedIconsEnabled
+            ? Icons.receipt_long_rounded
+            : Icons.receipt_long_outlined);
     }
   }
 

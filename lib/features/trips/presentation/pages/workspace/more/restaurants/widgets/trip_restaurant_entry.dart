@@ -2,6 +2,7 @@
 // e come appare un ristorante (foto Google, luogo, prenotazione, stato,
 // cucina, prezzo, note, costo, sito, contatti e mappa).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars.dart';
@@ -71,7 +72,9 @@ TripSectionEntry tripRestaurantEntry(
         TripSectionChip(
           label: cuisine,
           color: AmaterasuColors.textSecondary,
-          icon: Icons.ramen_dining_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.ramen_dining_rounded
+              : Icons.ramen_dining_outlined),
         ),
       if (item.priceLevel case final level?)
         TripSectionChip(
@@ -88,7 +91,9 @@ TripSectionEntry tripRestaurantEntry(
         TripSectionChip(
           label: TripRestaurantFoodLabels.diet(diet, l10n),
           color: AmaterasuColors.success,
-          icon: Icons.eco_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.eco_rounded
+              : Icons.eco_outlined),
         ),
       for (final label in item.customCategories)
         TripSectionChip(
@@ -100,7 +105,9 @@ TripSectionEntry tripRestaurantEntry(
     lines: [
       if (item.allergens.isNotEmpty || item.allergenNotes != null)
         TripSectionLine(
-          Icons.no_food_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.no_food_rounded
+              : Icons.no_food_outlined),
           [
             if (item.allergens.isNotEmpty)
               l10n.restaurantAllergensValue(
@@ -113,16 +120,28 @@ TripSectionEntry tripRestaurantEntry(
           key: Key('restaurant-allergens-${item.id}'),
         ),
       if (item.triedNote case final note?)
-        TripSectionLine(Icons.rate_review_outlined, note),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.rate_review_rounded
+              : Icons.rate_review_outlined),
+          note,
+        ),
       if (cost != null)
         TripSectionLine(
-          Icons.payments_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           cost,
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
           moneyText: l10n.sectionsCostEstimated,
         ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: [
       if (item.website case final site?) (l10n.restaurantWebsite, site),

@@ -3,6 +3,7 @@
 // stampare o salvare come PDF (lib/core/files); avviso se il browser blocca
 // la scheda. Date e ore nel formato scelto in Aspetto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,7 +77,9 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
     final ready = ref.watch(tripProvider(widget.tripId)).asData?.value != null;
     return TripSectionBlock(
       title: l10n.exportPdf,
-      icon: Icons.picture_as_pdf_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.picture_as_pdf_rounded
+          : Icons.picture_as_pdf_outlined),
       children: [
         Text(
           l10n.exportPdfBody,
@@ -86,7 +89,11 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
         AmaterasuButton.large(
           key: const Key('export-pdf-open'),
           label: l10n.exportPdfButton,
-          leading: const Icon(Icons.print_outlined),
+          leading: const Icon(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.print_rounded
+                : Icons.print_outlined),
+          ),
           loading: _busy,
           onPressed: !ready || _busy ? null : _open,
         ),

@@ -2,6 +2,7 @@
 // dashboard della fase (Prima, Durante, Dopo) con i riquadri in phases/.
 // Dalla 1.96.0 niente riquadri che ripetono la barra inferiore.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
@@ -51,13 +52,17 @@ class TripOverviewPage extends ConsumerWidget {
       body: tripAsync.when(
         loading: () => const Center(child: AmaterasuLoader()),
         error: (error, stackTrace) => _TripOverviewMessage(
-          icon: Icons.error_outline,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.error_rounded
+              : Icons.error_outline),
           message: l10n.tripOverviewError,
         ),
         data: (trip) {
           if (trip == null) {
             return _TripOverviewMessage(
-              icon: Icons.travel_explore_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.travel_explore_rounded
+                  : Icons.travel_explore_outlined),
               message: l10n.tripOverviewNotFound,
             );
           }
@@ -99,7 +104,12 @@ class _TripOverviewContent extends StatelessWidget {
             behavior: const _NoOverscrollBehavior(),
             child: ListView(
               physics: const ClampingScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.lg, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.lg,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.xl,
+              ),
               children: [
                 Text(
                   switch (phase) {

@@ -3,6 +3,7 @@
 // dati si leggono solo premendo i pulsanti, file e stampa dal browser
 // (lib/core/files). Nessun dato salvato, nessuna API.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -114,14 +115,23 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: ListView(
                     key: const Key('export-page'),
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xs,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
                       TripSectionBlock(
                         title: l10n.exportIcs,
-                        icon: Icons.event_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.event_rounded
+                            : Icons.event_outlined),
                         children: [
                           Text(
                             l10n.exportIcsBody,

@@ -1,5 +1,6 @@
 // Pagina di un invito ricevuto: controlla il link e permette di unirsi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -158,7 +159,9 @@ class _InviteContent extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.narrowMaxWidth,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -191,7 +194,11 @@ class _InviteContent extends StatelessWidget {
                       const SizedBox(height: AmaterasuSpacing.sm2),
                       Row(
                         children: [
-                          const Icon(Icons.location_on_outlined),
+                          const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.location_on_rounded
+                                : Icons.location_on_outlined),
+                          ),
                           const SizedBox(width: AmaterasuSpacing.sm),
                           Expanded(child: Text(invite.destination)),
                         ],
@@ -200,7 +207,11 @@ class _InviteContent extends StatelessWidget {
                         const SizedBox(height: AmaterasuSpacing.sm2),
                         Row(
                           children: [
-                            const Icon(Icons.calendar_month_outlined),
+                            const Icon(
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.calendar_month_rounded
+                                  : Icons.calendar_month_outlined),
+                            ),
                             const SizedBox(width: AmaterasuSpacing.sm),
                             Expanded(child: Text(dateLabel)),
                           ],
@@ -241,7 +252,9 @@ class _InviteError extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.narrowMaxWidth,
+          ),
           child: Column(
             children: [
               Icon(

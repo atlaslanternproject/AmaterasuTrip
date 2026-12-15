@@ -2,6 +2,7 @@
 // tutti facoltativi e modificabili. Telefono e sito si compilano da soli
 // quando si sceglie il luogo con la ricerca Google (l'email no).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
@@ -34,7 +35,9 @@ class TripStayContactsSection extends StatelessWidget {
 
     return TripStayEditorSection(
       title: l10n.staysSectionContacts,
-      icon: Icons.contact_phone_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.contact_phone_rounded
+          : Icons.contact_phone_outlined),
       children: [
         TextField(
           key: const Key('stay-phone'),

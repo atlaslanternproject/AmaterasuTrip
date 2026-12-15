@@ -2,6 +2,7 @@
 // chi, dove, budget stimato, prezzo reale, comprato) e una voce della
 // valigia (per chi, quantità, messa in valigia), più la casella da spuntare.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -37,7 +38,9 @@ TripSectionEntry tripShoppingEntry(
   final boughtBy = item.boughtByUid;
   return TripSectionEntry(
     id: item.id,
-    icon: Icons.shopping_bag_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.shopping_bag_rounded
+        : Icons.shopping_bag_outlined),
     title: item.name,
     subtitle: item.where,
     highlight: recipients.isEmpty ? null : l10n.shoppingForValue(recipients),
@@ -65,26 +68,37 @@ TripSectionEntry tripShoppingEntry(
     lines: [
       if (item.bought && boughtBy != null)
         TripSectionLine(
-          Icons.how_to_reg_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.how_to_reg_rounded
+              : Icons.how_to_reg_outlined),
           l10n.shoppingBoughtBy(nameOf(boughtBy)),
           key: Key('shopping-bought-by-${item.id}'),
         ),
       if (budget != null)
         TripSectionLine(
-          Icons.savings_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.savings_rounded
+              : Icons.savings_outlined),
           l10n.shoppingBudgetValue(budget),
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
           moneyText: l10n.shoppingBudgetValue,
         ),
       if (price != null)
         TripSectionLine(
-          Icons.payments_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           l10n.shoppingPriceValue(price),
           money: (item.actualCostMinorUnits!, item.actualCostCurrency!),
           moneyText: l10n.shoppingPriceValue,
         ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: TripSectionLabels.usefulLinks(item.usefulLinks, l10n),
   );
@@ -100,7 +114,9 @@ TripSectionEntry tripPackingEntry(
   final quantity = item.quantity;
   return TripSectionEntry(
     id: item.id,
-    icon: Icons.luggage_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.luggage_rounded
+        : Icons.luggage_outlined),
     title: quantity == null || quantity == 1
         ? item.name
         : '${item.name} × $quantity',

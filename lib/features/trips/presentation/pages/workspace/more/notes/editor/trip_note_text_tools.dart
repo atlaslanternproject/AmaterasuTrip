@@ -2,6 +2,7 @@
 // (Info utili, Frasi utili, Contatti) e la barra di formattazione di base
 // (titolo "# ", elenco "- ", grassetto ** **) che scrive i segni nel testo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -45,7 +46,9 @@ class TripNoteTemplates extends StatelessWidget {
         ),
         button(
           'contacts',
-          Icons.contact_phone_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.contact_phone_rounded
+              : Icons.contact_phone_outlined),
           l10n.noteTemplateContacts,
           l10n.noteTemplateContactsTitle,
           l10n.noteTemplateContactsBody,

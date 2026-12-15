@@ -2,6 +2,7 @@
 // mostra una riga di riepilogo. Con [forceOpen] resta aperta (es. quando
 // contiene un errore). Stesso aspetto dei blocchi degli editor.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -56,7 +57,12 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
             borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
             onTap: () => setState(() => _open = !_shown),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy14, AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm2),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy14,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm,
+                AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 children: [
                   Icon(
@@ -91,7 +97,11 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
                     ),
                   ),
                   Icon(
-                    _shown ? Icons.expand_less : Icons.expand_more,
+                    _shown
+                        ? Icons.expand_less
+                        : (amaterasuRoundedIconsEnabled
+                              ? Icons.expand_more_rounded
+                              : Icons.expand_more),
                     color: AmaterasuColors.textSecondary,
                   ),
                 ],
@@ -100,7 +110,12 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
           ),
           if (_shown)
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy14, 0, AmaterasuSpacing.legacy14, AmaterasuSpacing.legacy14),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy14,
+                0,
+                AmaterasuSpacing.legacy14,
+                AmaterasuSpacing.legacy14,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: widget.children,

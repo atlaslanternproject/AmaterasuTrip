@@ -3,6 +3,7 @@
 // alto, collegamento a un elemento del viaggio, checklist, modelli pronti
 // (Info utili, Frasi utili, Contatti) per le note nuove.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -122,7 +123,9 @@ class _TripNoteEditorState extends State<TripNoteEditor>
       children: [
         TripSectionBlock(
           title: l10n.noteBlockText,
-          icon: Icons.sticky_note_2_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.sticky_note_2_rounded
+              : Icons.sticky_note_2_outlined),
           children: [
             if (widget.initial == null) TripNoteTemplates(onPick: _useTemplate),
             TextField(

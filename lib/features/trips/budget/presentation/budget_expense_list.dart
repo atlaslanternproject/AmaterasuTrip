@@ -1,5 +1,6 @@
 // Lista delle spese raggruppate per giorno, con stato, categoria e importi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
@@ -76,7 +77,9 @@ class BudgetExpenseList extends StatelessWidget {
             height: 320,
             child: TripSectionEmpty(
               keyPrefix: 'budget',
-              icon: Icons.receipt_long_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.receipt_long_rounded
+                  : Icons.receipt_long_outlined),
               text: budgetL10n(it).btListNoExpensesToDisplay,
               addLabel: AppLocalizations.of(context)!.budgetAddExpense,
               onAdd: onAdd!,
@@ -90,7 +93,9 @@ class BudgetExpenseList extends StatelessWidget {
             child: Column(
               children: [
                 const Icon(
-                  Icons.receipt_long_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.receipt_long_rounded
+                      : Icons.receipt_long_outlined),
                   size: 32,
                   color: _muted,
                 ),
@@ -236,7 +241,10 @@ class BudgetExpenseList extends StatelessWidget {
                                             Icon(
                                               private
                                                   ? Icons.lock_outline_rounded
-                                                  : Icons.groups_outlined,
+                                                  : (amaterasuRoundedIconsEnabled
+                                                        ? Icons.groups_rounded
+                                                        : Icons
+                                                              .groups_outlined),
                                               size: 14,
                                               color: _gold,
                                             ),
@@ -290,7 +298,9 @@ class BudgetExpenseList extends StatelessWidget {
                                         const Tooltip(
                                           message: 'Note',
                                           child: Icon(
-                                            Icons.notes_outlined,
+                                            (amaterasuRoundedIconsEnabled
+                                                ? Icons.notes_rounded
+                                                : Icons.notes_outlined),
                                             color: _muted,
                                             size: 17,
                                           ),

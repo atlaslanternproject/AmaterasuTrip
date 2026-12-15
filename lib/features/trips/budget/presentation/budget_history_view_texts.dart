@@ -46,29 +46,51 @@ String budgetHistoryText(
 IconData budgetHistoryIcon(String type) {
   switch (type) {
     case 'created':
-      return Icons.add_circle_outline;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.add_circle_rounded
+          : Icons.add_circle_outline);
     case 'revised':
-      return Icons.edit_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.edit_rounded
+          : Icons.edit_outlined);
     case 'reimbursementRequested':
-      return Icons.payments_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.payments_rounded
+          : Icons.payments_outlined);
     case 'reimbursementConfirmed':
-      return Icons.check_circle_outline;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.check_circle_rounded
+          : Icons.check_circle_outline);
     case 'reimbursementRejected':
     case 'cancellationRejected':
-      return Icons.cancel_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.cancel_rounded
+          : Icons.cancel_outlined);
     case 'debtClosed':
-      return Icons.task_alt_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.task_alt_rounded
+          : Icons.task_alt_outlined);
     case 'paymentDeclared':
-      return Icons.price_check_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.price_check_rounded
+          : Icons.price_check_outlined);
     case 'paymentVoided':
-      return Icons.undo_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.undo_rounded
+          : Icons.undo_outlined);
     case 'cancellationRequested':
     case 'cancellationApproved':
     case 'cancelled':
-      return Icons.block_outlined;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.block_rounded
+          : Icons.block_outlined);
     case 'rateChanged':
-      return Icons.currency_exchange;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.currency_exchange_rounded
+          : Icons.currency_exchange);
     default:
-      return Icons.history;
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.history_rounded
+          : Icons.history);
   }
 }

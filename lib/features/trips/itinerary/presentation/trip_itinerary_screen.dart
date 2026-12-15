@@ -3,6 +3,7 @@
 // letto con la Mappa); viste ricordate (la prima volta secondo la fase del
 // viaggio), filtri, aggiungi, modifica; elimina solo autore o proprietario.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -219,7 +220,9 @@ class _State extends ConsumerState<TripItineraryScreen> {
                   key: const Key('itinerary-refresh'),
                   tooltip: l10n.searchRefresh,
                   icon: const Icon(
-                    Icons.refresh,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.refresh_rounded
+                        : Icons.refresh),
                     color: AmaterasuColors.textPrimary,
                   ),
                   onPressed: () =>
@@ -240,7 +243,9 @@ class _State extends ConsumerState<TripItineraryScreen> {
                   key: const Key('itinerary-add'),
                   tooltip: l10n.itineraryAdd,
                   icon: const Icon(
-                    Icons.add_circle_outline,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.add_circle_rounded
+                        : Icons.add_circle_outline),
                     color: AmaterasuColors.accentOrange,
                   ),
                   onPressed: days.isEmpty ? null : add,
@@ -248,7 +253,12 @@ class _State extends ConsumerState<TripItineraryScreen> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.md,
+                0,
+                AmaterasuSpacing.md,
+                AmaterasuSpacing.sm,
+              ),
               child: TripSectionSegments<TripItineraryView>(
                 keyPrefix: 'itinerary',
                 values: TripItineraryView.values,

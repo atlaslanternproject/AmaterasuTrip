@@ -3,6 +3,7 @@
 // almeno una riga vuota, pulsante "Aggiungi un link" fino al massimo.
 // Lo stato (AmaterasuLinksDraft) dà i link puliti e quelli non validi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -75,7 +76,11 @@ class AmaterasuLinksField extends StatelessWidget {
                   keyboardType: TextInputType.url,
                   decoration: InputDecoration(
                     labelText: l10n.commonLinkNumber(i + 1),
-                    prefixIcon: const Icon(Icons.link_outlined),
+                    prefixIcon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.link_rounded
+                          : Icons.link_outlined),
+                    ),
                   ),
                 ),
               ),
@@ -87,7 +92,9 @@ class AmaterasuLinksField extends StatelessWidget {
                   onChanged();
                 },
                 icon: const Icon(
-                  Icons.remove_circle_outline,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.remove_circle_rounded
+                      : Icons.remove_circle_outline),
                   color: AmaterasuColors.textSecondary,
                 ),
               ),
@@ -103,7 +110,9 @@ class AmaterasuLinksField extends StatelessWidget {
                   draft.add();
                   onChanged();
                 },
-          icon: Icons.add_link,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.add_link_rounded
+              : Icons.add_link),
           label: l10n.commonLinkAdd,
         ),
       ],

@@ -1,6 +1,7 @@
 // Informazioni sul recupero dell'account (funzione in sviluppo),
 // mostrate dentro la card Account.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -25,7 +26,12 @@ class AccountSecurityRecoveryPage extends StatelessWidget {
         title: Text(l10n.accountRecoveryTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: const [AccountSecurityRecoveryContent()],
       ),
     );
@@ -60,7 +66,13 @@ class AccountSecurityRecoveryContent extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.shield_outlined, color: _accent, size: 28),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.shield_rounded
+                    : Icons.shield_outlined),
+                color: _accent,
+                size: 28,
+              ),
               const SizedBox(height: AmaterasuSpacing.sm2),
               Text(
                 l10n.accountRecoveryStatus,
@@ -102,19 +114,25 @@ class AccountSecurityRecoveryContent extends StatelessWidget {
         ),
         const SizedBox(height: AmaterasuSpacing.legacy10),
         _RecoveryInfoItem(
-          icon: Icons.key_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.key_rounded
+              : Icons.key_outlined),
           title: l10n.accountRecoveryCodeTitle,
           description: l10n.accountRecoveryCodeDescription,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _RecoveryInfoItem(
-          icon: Icons.lock_outline,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.lock_rounded
+              : Icons.lock_outline),
           title: l10n.accountRecoveryStorageTitle,
           description: l10n.accountRecoveryStorageDescription,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _RecoveryInfoItem(
-          icon: Icons.devices_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.devices_rounded
+              : Icons.devices_outlined),
           title: l10n.accountRecoveryDeviceTitle,
           description: l10n.accountRecoveryDeviceDescription,
         ),
@@ -122,7 +140,13 @@ class AccountSecurityRecoveryContent extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.info_outline, color: _accent, size: 17),
+            const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.info_rounded
+                  : Icons.info_outline),
+              color: _accent,
+              size: 17,
+            ),
             const SizedBox(width: AmaterasuSpacing.legacy10),
             Expanded(
               child: Text(

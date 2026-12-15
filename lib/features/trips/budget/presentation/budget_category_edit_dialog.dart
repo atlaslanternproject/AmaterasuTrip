@@ -1,5 +1,6 @@
 // Dialogo per cambiare la categoria di una spesa.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -69,7 +70,9 @@ class _BudgetCategoryEditDialogState extends State<BudgetCategoryEditDialog> {
       actionsPadding: BudgetDialogChrome.actionsPadding,
       title: BudgetDialogChrome.header(
         title: l10n.b6EditCategory,
-        icon: Icons.category_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.category_rounded
+            : Icons.category_outlined),
       ),
       content: SizedBox(
         width: 430,

@@ -1,6 +1,7 @@
 // Stato dell'app (Informazioni): nome, versione e build; toccando la
 // versione si apre l'elenco di tutte le versioni con le novità.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -44,14 +45,18 @@ class _InformationAppPageState extends State<InformationAppPage> {
     return Column(
       children: [
         InformationSubItem(
-          icon: Icons.apps_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.apps_rounded
+              : Icons.apps_outlined),
           title: l10n.informationAppName,
           subtitle: 'Amaterasu Trip',
           onTap: () {},
         ),
         const SizedBox(height: AmaterasuSpacing.legacy10),
         InformationSubItem(
-          icon: Icons.new_releases_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.new_releases_rounded
+              : Icons.new_releases_outlined),
           title: l10n.informationVersion,
           subtitle: _packageInfo?.version ?? '—',
           // Opens every past version with its news (Extra A).
@@ -59,7 +64,9 @@ class _InformationAppPageState extends State<InformationAppPage> {
         ),
         const SizedBox(height: AmaterasuSpacing.legacy10),
         InformationSubItem(
-          icon: Icons.tag_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.tag_rounded
+              : Icons.tag_outlined),
           title: l10n.informationBuild,
           subtitle: _packageInfo?.buildNumber ?? '—',
           onTap: () {},

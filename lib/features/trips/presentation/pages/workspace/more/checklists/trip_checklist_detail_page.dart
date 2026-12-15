@@ -3,6 +3,7 @@
 // tendina con voci in linea e azioni (azzera spunte, duplica, stampa,
 // esporta, nuova categoria). Le azioni stanno nel file part.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'widgets/trip_checklist_shopping_link.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
@@ -75,7 +76,12 @@ class _TripChecklistDetailPageState
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm,
+                AmaterasuSpacing.sm,
+              ),
               child: Row(
                 children: [
                   IconButton(
@@ -128,10 +134,17 @@ class _TripChecklistDetailPageState
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
         child: ListView(
           key: const Key('checklist-detail'),
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            0,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xl,
+          ),
           children: [
             TripChecklistProgress(
               done: list.doneCount,
@@ -185,7 +198,11 @@ class _TripChecklistDetailPageState
               child: TextButton.icon(
                 key: const Key('checklist-add-category'),
                 onPressed: () => _addCategory(list, l10n),
-                icon: const Icon(Icons.add),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.add_rounded
+                      : Icons.add),
+                ),
                 label: Text(l10n.checklistAddCategory),
               ),
             ),

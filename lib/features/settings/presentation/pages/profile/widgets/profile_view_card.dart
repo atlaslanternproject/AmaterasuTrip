@@ -1,5 +1,6 @@
 // Card del profilo in sola lettura.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
@@ -56,25 +57,33 @@ class ProfileViewCard extends StatelessWidget {
       child: Column(
         children: [
           ProfileInfoRow(
-            icon: Icons.alternate_email,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.alternate_email_rounded
+                : Icons.alternate_email),
             label: l10n.profileUsername,
             value: _valueOrDash(profile.username),
           ),
           const ProfileDivider(),
           ProfileInfoRow(
-            icon: Icons.badge_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.badge_rounded
+                : Icons.badge_outlined),
             label: l10n.profileFullName,
             value: _fullName,
           ),
           const ProfileDivider(),
           ProfileInfoRow(
-            icon: Icons.email_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.email_rounded
+                : Icons.email_outlined),
             label: l10n.profileEmail,
             value: _valueOrDash(profile.email),
           ),
           const ProfileDivider(),
           ProfileInfoRow(
-            icon: Icons.notes_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.notes_rounded
+                : Icons.notes_outlined),
             label: l10n.profileBio,
             value: _valueOrDash(profile.bio),
             alignTop: true,

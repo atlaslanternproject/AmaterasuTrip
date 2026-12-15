@@ -2,6 +2,7 @@
 // (importo e valuta, diventa il valore di partenza di "Crea spesa") e
 // ultimo giorno di cancellazione gratuita, anch'esso facoltativo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -43,7 +44,9 @@ class TripStayCostSection extends StatelessWidget {
     final until = draft.freeCancellationUntil;
     return TripStayEditorSection(
       title: l10n.staysSectionCost,
-      icon: Icons.payments_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.payments_rounded
+          : Icons.payments_outlined),
       children: [
         BudgetCurrencyButton(
           key: const Key('stay-cost-currency'),
@@ -81,7 +84,12 @@ class TripStayCostSection extends StatelessWidget {
             OutlinedButton.icon(
               key: const Key('stay-cancellation-day'),
               onPressed: () => _pickCancellation(context),
-              icon: const Icon(Icons.event_available_outlined, size: 18),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.event_available_rounded
+                    : Icons.event_available_outlined),
+                size: 18,
+              ),
               label: Text(
                 '${l10n.staysFreeCancellation}: '
                 '${until == null ? l10n.staysFreeCancellationNone : format(until)}',
@@ -96,7 +104,9 @@ class TripStayCostSection extends StatelessWidget {
                   onChanged();
                 },
                 icon: const Icon(
-                  Icons.close,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.close_rounded
+                      : Icons.close),
                   size: 18,
                   color: AmaterasuColors.textSecondary,
                 ),

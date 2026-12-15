@@ -207,7 +207,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               title: Row(
                 children: [
                   const Icon(
-                    Icons.auto_awesome_outlined,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.auto_awesome_rounded
+                        : Icons.auto_awesome_outlined),
                     color: AmaterasuColors.accentAmber,
                   ),
                   const SizedBox(width: AmaterasuSpacing.sm2),
@@ -255,7 +257,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           child: Row(
                             children: [
                               Icon(
-                                Icons.travel_explore_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.travel_explore_rounded
+                                    : Icons.travel_explore_outlined),
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
@@ -279,7 +283,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 onSubmitted: (_) => findPlaces(),
                                 decoration: decoration(
                                   _l.bucketSearchPlaces,
-                                  Icons.travel_explore_outlined,
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.travel_explore_rounded
+                                      : Icons.travel_explore_outlined),
                                 ),
                               ),
                             ),
@@ -295,7 +301,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                       height: 18,
                                       child: AmaterasuLoader(),
                                     )
-                                  : const Icon(Icons.search),
+                                  : const Icon(
+                                      (amaterasuRoundedIconsEnabled
+                                          ? Icons.search_rounded
+                                          : Icons.search),
+                                    ),
                             ),
                           ],
                         ),
@@ -317,7 +327,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               itemBuilder: (context, index) {
                                 final prediction = predictions[index];
                                 return ListTile(
-                                  leading: const Icon(Icons.place_outlined),
+                                  leading: const Icon(
+                                    (amaterasuRoundedIconsEnabled
+                                        ? Icons.place_rounded
+                                        : Icons.place_outlined),
+                                  ),
                                   title: Text(prediction.primaryText),
                                   subtitle: Text(prediction.secondaryText),
                                   enabled: !selecting && !saving,
@@ -339,7 +353,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           Row(
                             children: [
                               const Icon(
-                                Icons.check_circle_outline,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.check_circle_rounded
+                                    : Icons.check_circle_outline),
                                 color: AmaterasuColors.accentAmber,
                               ),
                               const SizedBox(width: AmaterasuSpacing.sm),
@@ -363,7 +379,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                           longitude = null;
                                         });
                                       },
-                                icon: const Icon(Icons.link_off),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.link_off_rounded
+                                      : Icons.link_off),
+                                ),
                               ),
                             ],
                           ),
@@ -382,7 +402,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 )!,
                                 failedMessage: _l.bucketCouldNotOpenGoogle,
                               ),
-                              icon: const Icon(Icons.open_in_new),
+                              icon: const Icon(
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.open_in_new_rounded
+                                    : Icons.open_in_new),
+                              ),
                               label: Text(_l.bucketOpenMap),
                             ),
                         ],
@@ -395,7 +419,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           child: Row(
                             children: [
                               Icon(
-                                Icons.edit_note_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.edit_note_rounded
+                                    : Icons.edit_note_outlined),
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
@@ -416,7 +442,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 200,
                           decoration: decoration(
                             _l.bucketActivityName,
-                            Icons.edit_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.edit_rounded
+                                : Icons.edit_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
@@ -425,7 +453,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 150,
                           decoration: decoration(
                             _l.bucketCityArea,
-                            Icons.location_city_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.location_city_rounded
+                                : Icons.location_city_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
@@ -434,7 +464,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 150,
                           decoration: decoration(
                             _l.bucketCountry,
-                            Icons.public_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.public_rounded
+                                : Icons.public_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
@@ -443,7 +475,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           isExpanded: true,
                           decoration: decoration(
                             _l.bucketCategory,
-                            Icons.category_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.category_rounded
+                                : Icons.category_outlined),
                           ),
                           items: BucketItemType.values.map((value) {
                             return DropdownMenuItem(
@@ -466,7 +500,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                             maxLength: 60,
                             decoration: decoration(
                               _l.bucketCustomCategoryOptional,
-                              Icons.label_outline,
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.label_rounded
+                                  : Icons.label_outline),
                             ),
                           ),
                         if (type == BucketItemType.other &&
@@ -489,7 +525,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           keyboardType: TextInputType.number,
                           decoration: decoration(
                             _l.bucketDurationInMinutesOptional,
-                            Icons.schedule_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.schedule_rounded
+                                : Icons.schedule_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy14),
@@ -513,7 +551,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                       _l.bucketLink,
                                       (i + 1).toString(),
                                     ].join(' '),
-                                    Icons.link_outlined,
+                                    (amaterasuRoundedIconsEnabled
+                                        ? Icons.link_rounded
+                                        : Icons.link_outlined),
                                   ),
                                 ),
                               ),
@@ -537,7 +577,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                           }
                                         });
                                       },
-                                icon: const Icon(Icons.remove_circle_outline),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.remove_circle_rounded
+                                      : Icons.remove_circle_outline),
+                                ),
                               ),
                             ],
                           ),
@@ -551,7 +595,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                     TextEditingController(),
                                   ),
                                 ),
-                          icon: const Icon(Icons.add_link),
+                          icon: const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.add_link_rounded
+                                : Icons.add_link),
+                          ),
                           label: Text(_l.bucketAddALink),
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy14),
@@ -563,7 +611,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           child: Row(
                             children: [
                               Icon(
-                                Icons.notes_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.notes_rounded
+                                    : Icons.notes_outlined),
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
@@ -585,7 +635,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 10000,
                           decoration: decoration(
                             _l.bucketNotes,
-                            Icons.notes_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.notes_rounded
+                                : Icons.notes_outlined),
                           ),
                         ),
                       ],
@@ -614,7 +666,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                     }
                                   },
                             icon: const Icon(
-                              Icons.delete_outline,
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.delete_rounded
+                                  : Icons.delete_outline),
                               color: AmaterasuColors.accentSalmon,
                             ),
                             label: Text(
@@ -864,7 +918,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                     }
                                   }
                                 },
-                          icon: const Icon(Icons.check),
+                          icon: const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.check_rounded
+                                : Icons.check),
+                          ),
                           label: Text(saving ? _l.bucketSaving : _l.bucketSave),
                         ),
                       ),

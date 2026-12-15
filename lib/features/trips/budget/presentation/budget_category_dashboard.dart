@@ -1,6 +1,7 @@
 // Dashboard delle categorie: totali per categoria e andamento nel tempo,
 // solo per le spese a cui l'utente partecipa.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
@@ -149,7 +150,9 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                               children: [
                                 _tab(
                                   l10n.b6Group,
-                                  Icons.groups_outlined,
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.groups_rounded
+                                      : Icons.groups_outlined),
                                   false,
                                 ),
                                 _tab(

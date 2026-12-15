@@ -1,5 +1,6 @@
 // Campo che apre la scelta della destinazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -36,7 +37,10 @@ class TripDestinationField extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: 13,
+          ),
           decoration: BoxDecoration(
             color: _surfaceColor,
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
@@ -45,7 +49,9 @@ class TripDestinationField extends StatelessWidget {
           child: Row(
             children: [
               const Icon(
-                Icons.location_on_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.location_on_rounded
+                    : Icons.location_on_outlined),
                 color: _creamColor,
                 size: 24,
               ),

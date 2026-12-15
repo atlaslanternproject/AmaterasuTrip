@@ -2,6 +2,7 @@
 // entrambi i versi (scelta a pulsanti come nelle sezioni) e la tabella
 // indicativa delle taglie delle scarpe EU/UK/US.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -113,7 +114,9 @@ class TripConvertSizesBlock extends StatelessWidget {
     );
     return TripSectionBlock(
       title: l10n.convertShoeSizes,
-      icon: Icons.ice_skating_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.ice_skating_rounded
+          : Icons.ice_skating_outlined),
       initiallyOpen: false,
       children: [
         Table(

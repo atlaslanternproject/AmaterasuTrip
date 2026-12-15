@@ -4,6 +4,7 @@
 // Impostazioni. Nessuna email né identificativo a schermo. Le card sono le
 // stesse di "I miei viaggi" (tripCardFor).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,7 +32,10 @@ class HomePage extends ConsumerWidget {
   static const _muted = TextStyle(color: AmaterasuColors.textSecondary);
 
   Widget _title(String text) => Padding(
-    padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy20, bottom: AmaterasuSpacing.legacy10),
+    padding: const EdgeInsets.only(
+      top: AmaterasuSpacing.legacy20,
+      bottom: AmaterasuSpacing.legacy10,
+    ),
     child: Text(
       text,
       style: const TextStyle(
@@ -56,10 +60,17 @@ class HomePage extends ConsumerWidget {
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.listMaxWidth,
+            ),
             child: ListView(
               key: const Key('home-page'),
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy22, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.legacy22,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.xl,
+              ),
               children: [
                 Row(
                   children: [
@@ -80,7 +91,9 @@ class HomePage extends ConsumerWidget {
                       tooltip: l10n.bottomBarSettings,
                       onPressed: () => context.go('/settings'),
                       icon: const Icon(
-                        Icons.settings_outlined,
+                        (amaterasuRoundedIconsEnabled
+                            ? Icons.settings_rounded
+                            : Icons.settings_outlined),
                         color: AmaterasuColors.textPrimary,
                       ),
                     ),
@@ -96,7 +109,9 @@ class HomePage extends ConsumerWidget {
                   ],
                   error: (_, _) => [
                     Padding(
-                      padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy20),
+                      padding: const EdgeInsets.only(
+                        top: AmaterasuSpacing.legacy20,
+                      ),
                       child: Text(l10n.homeTripsError, style: _muted),
                     ),
                   ],
@@ -112,7 +127,9 @@ class HomePage extends ConsumerWidget {
                 const SizedBox(height: AmaterasuSpacing.legacy10),
                 AmaterasuButton.secondary(
                   key: const Key('home-all'),
-                  icon: Icons.luggage_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.luggage_rounded
+                      : Icons.luggage_outlined),
                   label: l10n.homeAllTrips,
                   onPressed: () => context.go('/trips'),
                 ),
@@ -178,12 +195,7 @@ class HomePage extends ConsumerWidget {
       if (open.length > 1) ...[
         _title(l10n.homeOtherTrips),
         for (final t in open.skip(1).take(3)) ...[
-          tripCardFor(
-            context,
-            t,
-            status: tripCardStatusOf(t, day),
-            today: day,
-          ),
+          tripCardFor(context, t, status: tripCardStatusOf(t, day), today: day),
           const SizedBox(height: AmaterasuSpacing.sm2),
         ],
       ],

@@ -1,6 +1,7 @@
 // Lista delle operazioni di una spesa o dell'intero viaggio,
 // letta dalla Cloud Function listBudgetHistory.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';

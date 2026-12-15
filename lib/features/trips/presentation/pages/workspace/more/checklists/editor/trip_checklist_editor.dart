@@ -2,6 +2,7 @@
 // si sceglie il modello pronto (Valigia, Documenti…), poi titolo e se è
 // condivisa o personale (lo cambia solo chi l'ha creata).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -100,7 +101,9 @@ class _TripChecklistEditorState extends State<TripChecklistEditor>
         if (widget.initial == null)
           TripSectionBlock(
             title: l10n.checklistTemplate,
-            icon: Icons.auto_awesome_motion_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.auto_awesome_motion_rounded
+                : Icons.auto_awesome_motion_outlined),
             children: [
               TripSectionChoices<String>(
                 keyPrefix: 'checklist-template',

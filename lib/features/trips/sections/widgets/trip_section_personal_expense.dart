@@ -4,6 +4,7 @@
 // vede solo chi l'ha creata. Selettore comune "Collega spesa esistente"
 // con spese di gruppo e personali, etichettate. Alloggi e sezioni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -103,7 +104,11 @@ Future<(String, bool)?> pickTripSectionExpense(
         subtitle: Text(tripExpenseDocAmount(doc.data())),
         trailing: Chip(
           avatar: Icon(
-            personal ? Icons.lock_outline_rounded : Icons.groups_outlined,
+            personal
+                ? Icons.lock_outline_rounded
+                : (amaterasuRoundedIconsEnabled
+                      ? Icons.groups_rounded
+                      : Icons.groups_outlined),
             size: 14,
             color: AmaterasuColors.accentGold,
           ),

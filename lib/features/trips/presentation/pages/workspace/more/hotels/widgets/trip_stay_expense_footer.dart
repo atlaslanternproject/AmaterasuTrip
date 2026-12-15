@@ -2,6 +2,7 @@
 // importo della spesa collegata con "Vedi spesa", oppure "Crea spesa" e
 // "Collega spesa esistente" se non ce n'è una.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_shown_amount_text.dart';
@@ -83,7 +84,12 @@ class TripStayExpenseFooter extends StatelessWidget {
                 key: Key('stay-expense-create-${stay.id}'),
                 onPressed: () =>
                     createExpenseForStay(context, api, repository, stay),
-                icon: const Icon(Icons.add_card_outlined, size: 18),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.add_card_rounded
+                      : Icons.add_card_outlined),
+                  size: 18,
+                ),
                 label: Text(l10n.staysExpenseCreate, style: accent),
               ),
               TextButton(
@@ -129,7 +135,9 @@ class TripStayExpenseFooter extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               const Icon(
-                Icons.receipt_long_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.receipt_long_rounded
+                    : Icons.receipt_long_outlined),
                 size: 18,
                 color: AmaterasuColors.accentBudget,
               ),
@@ -162,7 +170,10 @@ class TripStayExpenseFooter extends StatelessWidget {
 /// The linked expense, its amount in the display currency with the rate of
 /// the expense, as in the budget (Extra E7).
 Widget _linkedLine(String title, Map<String, dynamic> expense, String amount) {
-  const style = TextStyle(color: AmaterasuColors.textPrimary, fontSize: AmaterasuTextSize.bodySmall);
+  const style = TextStyle(
+    color: AmaterasuColors.textPrimary,
+    fontSize: AmaterasuTextSize.bodySmall,
+  );
   final snapshot = expense['snapshot'];
   final total = snapshot is Map ? snapshot['total'] : null;
   final minor = total is Map ? total['minorUnits'] : null;

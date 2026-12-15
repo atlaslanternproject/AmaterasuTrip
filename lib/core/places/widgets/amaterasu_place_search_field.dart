@@ -2,6 +2,7 @@
 // di ricerca, pulsante, risultati e messaggi. Scegliendo un risultato carica
 // i dettagli e li passa a [onPicked], che compila i campi della sezione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 
@@ -103,7 +104,11 @@ class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
               key: Key('${widget.keyPrefix}-search-go'),
               tooltip: l10n.placesSearchButton,
               onPressed: _busy ? null : _find,
-              icon: const Icon(Icons.search),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.search_rounded
+                    : Icons.search),
+              ),
             ),
           ],
         ),
@@ -125,7 +130,9 @@ class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
               dense: true,
               contentPadding: EdgeInsets.zero,
               leading: const Icon(
-                Icons.place,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.place_rounded
+                    : Icons.place),
                 color: AmaterasuColors.accentBudget,
               ),
               title: Text(result.primaryText),

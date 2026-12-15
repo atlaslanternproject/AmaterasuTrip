@@ -162,7 +162,12 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                 IconButton(
                   tooltip: _l.bucketEdit,
                   onPressed: () => _openEditor(item),
-                  icon: const Icon(Icons.edit_outlined, color: gold),
+                  icon: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.edit_rounded
+                        : Icons.edit_outlined),
+                    color: gold,
+                  ),
                 ),
               ],
             ),
@@ -230,7 +235,11 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             TextField(
               decoration: InputDecoration(
                 hintText: _l.bucketSearchActivityCityCategory,
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.search_rounded
+                      : Icons.search),
+                ),
                 border: const OutlineInputBorder(),
               ),
               onChanged: (value) {
@@ -351,7 +360,12 @@ extension _BucketMethodPageView on _TripBucketListPageState {
             Align(
               alignment: Alignment.centerRight,
               child: TextButton.icon(
-                icon: const Icon(Icons.filter_alt_off_outlined, size: 17),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.filter_alt_off_rounded
+                      : Icons.filter_alt_off_outlined),
+                  size: 17,
+                ),
                 label: Text(_l.bucketResetFiltersAndSorting),
                 onPressed: () => update(() {
                   _filterCity = '';
@@ -375,7 +389,9 @@ extension _BucketMethodPageView on _TripBucketListPageState {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AmaterasuLayout.wideMaxWidth),
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.wideMaxWidth,
+            ),
             child: Column(
               children: [
                 Padding(
@@ -411,7 +427,12 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                       IconButton(
                         tooltip: _l.bucketRefresh,
                         onPressed: _refresh,
-                        icon: const Icon(Icons.refresh, color: cream),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.refresh_rounded
+                              : Icons.refresh),
+                          color: cream,
+                        ),
                       ),
 
                       // Shared filter button with the count (COERENZA E5).
@@ -470,7 +491,11 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                                                     ).closeButtonTooltip,
                                                 onPressed: () =>
                                                     Navigator.pop(sheetContext),
-                                                icon: const Icon(Icons.close),
+                                                icon: const Icon(
+                                                  (amaterasuRoundedIconsEnabled
+                                                      ? Icons.close_rounded
+                                                      : Icons.close),
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -496,7 +521,9 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                         tooltip: _l.bucketNewActivity,
                         onPressed: () => _openEditor(),
                         icon: const Icon(
-                          Icons.add_circle_outline,
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.add_circle_rounded
+                              : Icons.add_circle_outline),
                           color: orange,
                         ),
                       ),
@@ -511,17 +538,29 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                       ButtonSegment(
                         value: 'cards',
                         label: Text(_l.bucketCards),
-                        icon: const Icon(Icons.grid_view),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.grid_view_rounded
+                              : Icons.grid_view),
+                        ),
                       ),
                       ButtonSegment(
                         value: 'list',
                         label: Text(_l.bucketList),
-                        icon: const Icon(Icons.view_list),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.view_list_rounded
+                              : Icons.view_list),
+                        ),
                       ),
                       ButtonSegment(
                         value: 'details',
                         label: Text(_l.bucketDetails),
-                        icon: const Icon(Icons.table_rows),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.table_rows_rounded
+                              : Icons.table_rows),
+                        ),
                       ),
                     ],
                     selected: {_viewMode},

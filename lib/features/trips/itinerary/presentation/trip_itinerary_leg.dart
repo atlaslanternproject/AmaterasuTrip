@@ -2,6 +2,7 @@
 // d'aria (km o miglia secondo Aspetto) e "Apri a piedi su Google Maps"
 // (nessuna API di percorso, AmaterasuLinkOpener.openMaps).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -40,13 +41,20 @@ class TripItineraryLeg extends StatelessWidget {
     final km = TripItineraryLogic.distanceKm(from.place, to.place)!;
     return Padding(
       key: Key('itinerary-leg-${from.id}'),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, 0, 0, AmaterasuSpacing.sm),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy20,
+        0,
+        0,
+        AmaterasuSpacing.sm,
+      ),
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 6,
         children: [
           const Icon(
-            Icons.directions_walk,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.directions_walk_rounded
+                : Icons.directions_walk),
             size: 16,
             color: AmaterasuColors.textMuted,
           ),

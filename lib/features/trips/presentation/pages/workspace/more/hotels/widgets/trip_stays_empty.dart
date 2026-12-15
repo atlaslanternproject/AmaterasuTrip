@@ -3,6 +3,7 @@
 // Con testi e pulsante diversi serve anche per "nessun alloggio con
 // questi filtri".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -21,7 +22,9 @@ class TripStaysEmpty extends StatelessWidget {
     this.title,
     this.body,
     this.actionKey = const Key('stays-empty-add'),
-    this.actionIcon = Icons.add,
+    this.actionIcon = (amaterasuRoundedIconsEnabled
+        ? Icons.add_rounded
+        : Icons.add),
     this.actionLabel,
     this.onAction,
   });
@@ -49,8 +52,13 @@ class TripStaysEmpty extends StatelessWidget {
         child: Container(
           key: boxKey,
           width: double.infinity,
-          constraints: const BoxConstraints(maxWidth: AmaterasuLayout.narrowMaxWidth),
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg, vertical: AmaterasuSpacing.legacy36),
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.narrowMaxWidth,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.lg,
+            vertical: AmaterasuSpacing.legacy36,
+          ),
           decoration: BoxDecoration(
             color: AmaterasuColors.surfaceWarm,
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),

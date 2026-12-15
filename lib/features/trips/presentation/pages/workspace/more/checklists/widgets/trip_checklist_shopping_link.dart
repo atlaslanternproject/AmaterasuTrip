@@ -101,7 +101,12 @@ class TripChecklistShoppingLink extends ConsumerWidget {
           route: '/trips/${list.tripId}/more/shopping',
           id: linked,
         ),
-        icon: const Icon(Icons.shopping_bag_outlined, size: 16),
+        icon: const Icon(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.shopping_bag_rounded
+              : Icons.shopping_bag_outlined),
+          size: 16,
+        ),
         label: Text(l10n.checklistInShopping),
       );
     }

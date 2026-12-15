@@ -2,6 +2,7 @@
 // Dati, Privacy e legale, Assistenza, Informazioni (schema del 26/11/2026),
 // tutte con la stessa distanza tra le card.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
@@ -41,11 +42,18 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           AmaterasuSettingsCard(
             key: const Key('settings-account'),
-            icon: Icons.lock_outline,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.lock_rounded
+                : Icons.lock_outline),
             title: l10n.settingsAccount,
             subtitle: l10n.settingsAccountSubtitle,
             onTap: () {
@@ -55,7 +63,9 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-profile'),
-            icon: Icons.person_outline,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.person_rounded
+                : Icons.person_outline),
             title: l10n.settingsProfile,
             subtitle: l10n.settingsProfileSubtitle,
             onTap: () {
@@ -65,7 +75,9 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-language'),
-            icon: Icons.language,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.language_rounded
+                : Icons.language),
             title: l10n.settingsLanguage,
             subtitle: l10n.settingsLanguageSubtitle,
             onTap: () {
@@ -85,7 +97,9 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-data'),
-            icon: Icons.cloud_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.cloud_rounded
+                : Icons.cloud_outlined),
             title: l10n.settingsDataSync,
             subtitle: l10n.settingsDataSyncSubtitle,
             onTap: () {
@@ -95,7 +109,9 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-privacy'),
-            icon: Icons.shield_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.shield_rounded
+                : Icons.shield_outlined),
             title: l10n.settingsPrivacy,
             subtitle: l10n.settingsPrivacySubtitle,
             onTap: () {
@@ -115,7 +131,9 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('settings-information'),
-            icon: Icons.info_outline,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.info_rounded
+                : Icons.info_outline),
             title: l10n.settingsInformation,
             subtitle: l10n.settingsInformationSubtitle,
             onTap: () {

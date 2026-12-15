@@ -3,6 +3,7 @@
 // "Apri la sezione" apre prima la finestra Info (trip_map_info.dart), poi
 // "Portami alla selezione"; "Apri su Maps". Chiudibile.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -119,7 +120,9 @@ class TripMapPanel extends StatelessWidget {
                 ),
               AmaterasuButton.tertiary(
                 key: const Key('map-open-maps'),
-                icon: Icons.open_in_new,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.open_in_new_rounded
+                    : Icons.open_in_new),
                 label: l10n.mapOpenMaps,
                 onPressed: () => AmaterasuLinkOpener.openMaps(
                   context,

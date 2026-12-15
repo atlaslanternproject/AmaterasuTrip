@@ -5,6 +5,7 @@
 // altrimenti lo stesso editor con giorno e ora facoltativa. Autore: chi
 // aggiunge.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -67,7 +68,12 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
   final picked = await showAmaterasuSheet<Object>(
     context,
     builder: (sheet) => Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -90,12 +96,17 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
             ),
             choice(
               'free-day',
-              Icons.wb_sunny_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.wb_sunny_rounded
+                  : Icons.wb_sunny_outlined),
               l10n.itineraryAddFreeDay,
               TripItineraryKind.freeDay,
             ),
             Padding(
-              padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm),
+              padding: const EdgeInsets.only(
+                top: AmaterasuSpacing.sm,
+                bottom: AmaterasuSpacing.sm,
+              ),
               child: Text(
                 l10n.itineraryAddExisting,
                 style: const TextStyle(color: AmaterasuColors.textSecondary),

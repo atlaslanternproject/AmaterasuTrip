@@ -2,6 +2,7 @@
 // (TripSectionSegments, stesso SegmentedButton della bucket list e degli
 // alloggi) con Card, Elenco e Dettagli, scorrevole su schermo stretto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -33,9 +34,18 @@ class TripSectionViewSelector extends StatelessWidget {
         TripSectionView.details => l10n.sectionsViewDetails,
       },
       iconOf: (v) => switch (v) {
-        TripSectionView.cards => Icons.grid_view,
-        TripSectionView.list => Icons.view_list,
-        TripSectionView.details => Icons.table_rows,
+        TripSectionView.cards =>
+          (amaterasuRoundedIconsEnabled
+              ? Icons.grid_view_rounded
+              : Icons.grid_view),
+        TripSectionView.list =>
+          (amaterasuRoundedIconsEnabled
+              ? Icons.view_list_rounded
+              : Icons.view_list),
+        TripSectionView.details =>
+          (amaterasuRoundedIconsEnabled
+              ? Icons.table_rows_rounded
+              : Icons.table_rows),
       },
       selected: view,
       onChanged: onChanged,

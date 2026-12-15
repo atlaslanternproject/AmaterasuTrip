@@ -4,6 +4,7 @@
 // letti una volta all'apertura; importi con BudgetDisplayAmount nella
 // valuta di Aspetto (altrimenti del viaggio), nomi con lo username.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -126,7 +127,9 @@ class TripHomeDebtsTile extends ConsumerWidget {
     );
     return TripHomeTile(
       key: const Key('trip-home-debts'),
-      icon: Icons.handshake_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.handshake_rounded
+          : Icons.handshake_outlined),
       title: after ? l10n.tripHomeDebtsAfter : l10n.tripHomeDebtsTitle,
       onTap: () => context.go('/trips/$tripId/more/expenses'),
       children: [

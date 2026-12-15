@@ -2,6 +2,7 @@
 // lo ha pagato. Importo (di default il residuo), data (di default oggi),
 // metodo e nota facoltativi. Restituisce i dati, non salva nulla.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 
@@ -158,7 +159,11 @@ class _BudgetDeclarePaymentDialogState
               TextButton.icon(
                 key: const Key('paid-date'),
                 onPressed: _pickDate,
-                icon: const Icon(Icons.event_outlined),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.event_rounded
+                      : Icons.event_outlined),
+                ),
                 label: Text(AmaterasuDates.day(context, _paidOn)),
               ),
               const SizedBox(height: AmaterasuSpacing.sm),

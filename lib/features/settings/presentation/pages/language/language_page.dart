@@ -1,5 +1,6 @@
 // Pagina per scegliere la lingua dell'app (italiano, inglese, sistema).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/features/settings/providers/language_provider.dart';
@@ -54,7 +55,12 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
         children: [
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.md),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.md,
+              ),
               itemCount: supportedLocales.length,
               itemBuilder: (context, index) {
                 final locale = supportedLocales[index];
@@ -62,7 +68,9 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
 
                 return Padding(
                   padding: EdgeInsets.only(
-                    bottom: index == supportedLocales.length - 1 ? 0 : AmaterasuSpacing.legacy10,
+                    bottom: index == supportedLocales.length - 1
+                        ? 0
+                        : AmaterasuSpacing.legacy10,
                   ),
                   child: _LanguageCard(
                     title: l10n.settingsLanguageName(locale.languageCode),
@@ -79,7 +87,12 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, 0, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy20,
+              0,
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xl,
+            ),
             child: AmaterasuButton.large(
               label: l10n.confirm,
               onPressed: _selectedLocale == currentLocale
@@ -131,7 +144,10 @@ class _LanguageCard extends StatelessWidget {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: 15),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+              vertical: 15,
+            ),
             child: Row(
               children: [
                 Container(
@@ -180,7 +196,9 @@ class _LanguageCard extends StatelessWidget {
                   ),
                   child: isSelected
                       ? const Icon(
-                          Icons.check,
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.check_rounded
+                              : Icons.check),
                           color: LanguagePage._backgroundColor,
                           size: 18,
                         )

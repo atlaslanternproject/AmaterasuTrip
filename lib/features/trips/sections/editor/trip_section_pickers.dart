@@ -1,6 +1,7 @@
 // Campi di scelta riusati dagli editor delle sezioni: giorno e ora con
 // pulsante "togli" e testo di data e ora per le viste.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -49,7 +50,12 @@ class TripSectionDayButton extends StatelessWidget {
           );
           if (picked != null) onChanged(picked);
         },
-        icon: const Icon(Icons.event_outlined, size: 18),
+        icon: const Icon(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.event_rounded
+              : Icons.event_outlined),
+          size: 18,
+        ),
         label: Text('$label: $text'),
       ),
       onClear: day == null ? null : onClear,
@@ -95,7 +101,12 @@ class TripSectionTimeButton extends StatelessWidget {
             '${picked.minute.toString().padLeft(2, '0')}',
           );
         },
-        icon: const Icon(Icons.schedule, size: 18),
+        icon: const Icon(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.schedule_rounded
+              : Icons.schedule),
+          size: 18,
+        ),
         label: Text(
           '$label: ${time == null ? l10n.sectionsTimeNone : AmaterasuDates.time(context, time)}',
         ),
@@ -124,7 +135,7 @@ class _Picker extends StatelessWidget {
           tooltip: AppLocalizations.of(context)!.sectionsClear,
           onPressed: onClear,
           icon: const Icon(
-            Icons.close,
+            (amaterasuRoundedIconsEnabled ? Icons.close_rounded : Icons.close),
             size: 18,
             color: AmaterasuColors.textSecondary,
           ),

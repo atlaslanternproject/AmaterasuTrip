@@ -68,7 +68,9 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                 child: Row(
                   children: [
                     const Icon(
-                      Icons.assignment_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.assignment_rounded
+                          : Icons.assignment_outlined),
                       color: AmaterasuColors.accentGoldLight,
                     ),
                     const SizedBox(width: AmaterasuSpacing.sm2),
@@ -94,7 +96,9 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                       ),
                     ),
                     const Icon(
-                      Icons.chevron_right,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.chevron_right_rounded
+                          : Icons.chevron_right),
                       color: AmaterasuColors.accentGoldLight,
                     ),
                   ],
@@ -136,7 +140,11 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                       context,
                     ).closeButtonTooltip,
                     onPressed: () => Navigator.pop(sheetContext),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.close_rounded
+                          : Icons.close),
+                    ),
                   ),
                 ],
               ),

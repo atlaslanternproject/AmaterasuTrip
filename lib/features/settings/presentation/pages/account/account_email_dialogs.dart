@@ -127,7 +127,9 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
                 icon: Icon(
                   _obscurePassword
                       ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+                      : (amaterasuRoundedIconsEnabled
+                            ? Icons.visibility_off_rounded
+                            : Icons.visibility_off_outlined),
                 ),
               ),
             ),

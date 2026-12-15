@@ -2,6 +2,7 @@
 // (compila anche telefono e sito), stato, cucina e prezzo, prenotazione,
 // contatti, costo e note.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -143,7 +144,9 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         TripSectionBlock(
           title: l10n.restaurantBlockReservation,
           detail: true,
-          icon: Icons.event_seat_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.event_seat_rounded
+              : Icons.event_seat_outlined),
           children: [
             TripSectionDayButton(
               fieldKey: 'restaurant-day',
@@ -176,7 +179,9 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'restaurant',
@@ -188,7 +193,9 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
           detail: true,
-          icon: Icons.notes_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
           children: [
             _text('notes', d.notes, l10n.sectionsNotes, max: 10000, lines: 2),
           ],

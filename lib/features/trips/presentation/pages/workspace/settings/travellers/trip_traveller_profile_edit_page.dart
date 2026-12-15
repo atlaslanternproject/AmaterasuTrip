@@ -1,5 +1,6 @@
 // Modifica del proprio profilo organizzativo nel viaggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -284,7 +285,9 @@ class _TripTravellerProfileEditPageState
             return SafeArea(
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.questionnaireMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.questionnaireMaxWidth,
+                  ),
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(
                       AmaterasuSpacing.legacy20,
@@ -315,7 +318,9 @@ class _TripTravellerProfileEditPageState
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Icon(
-                                Icons.wb_sunny_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.wb_sunny_rounded
+                                    : Icons.wb_sunny_outlined),
                                 color: _gold,
                                 size: 34,
                               ),
@@ -379,7 +384,11 @@ class _TripTravellerProfileEditPageState
                                   height: 18,
                                   child: AmaterasuLoader(),
                                 )
-                              : const Icon(Icons.save_outlined),
+                              : const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.save_rounded
+                                      : Icons.save_outlined),
+                                ),
                           label: Text(
                             _saving
                                 ? AppLocalizations.of(

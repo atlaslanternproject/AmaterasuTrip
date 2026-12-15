@@ -1,6 +1,7 @@
 // Card del budget personale privato: importo, valuta, speso
 // e disponibile.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
@@ -207,7 +208,9 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                                 tooltip: budgetL10n(it).btPersonalEditBudget,
                                 onPressed: () => _edit(budget),
                                 icon: const Icon(
-                                  Icons.edit_outlined,
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.edit_rounded
+                                      : Icons.edit_outlined),
                                   color: _gold,
                                 ),
                               ),

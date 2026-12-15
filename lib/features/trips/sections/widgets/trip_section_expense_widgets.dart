@@ -2,6 +2,7 @@
 // "Vedi spesa" oppure "Crea spesa" / "Collega spesa esistente"; come icona
 // (Elenco e Dettagli) un menu o "Vedi spesa". Come negli alloggi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_shown_amount_text.dart';
@@ -106,7 +107,12 @@ class TripSectionExpenseFooter extends StatelessWidget {
               TextButton.icon(
                 key: Key('$p-expense-create-$id'),
                 onPressed: () => createTripSectionExpense(context, api, target),
-                icon: const Icon(Icons.add_card_outlined, size: 18),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.add_card_rounded
+                      : Icons.add_card_outlined),
+                  size: 18,
+                ),
                 label: Text(l10n.sectionsExpenseCreate, style: accent),
               ),
               TextButton(
@@ -145,7 +151,9 @@ class TripSectionExpenseFooter extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             const Icon(
-              Icons.receipt_long_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.receipt_long_rounded
+                  : Icons.receipt_long_outlined),
               size: 18,
               color: AmaterasuColors.accentBudget,
             ),
@@ -200,7 +208,9 @@ class TripSectionExpenseButton extends StatelessWidget {
           padding: EdgeInsets.zero,
           iconSize: TripSectionQuickButton.iconSize,
           icon: const Icon(
-            Icons.add_card_outlined,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.add_card_rounded
+                : Icons.add_card_outlined),
             color: AmaterasuColors.accentBudget,
           ),
           color: AmaterasuColors.surfaceCard,
@@ -222,7 +232,9 @@ class TripSectionExpenseButton extends StatelessWidget {
       expenseId,
       (context, data, loaded) => TripSectionQuickButton(
         key: key,
-        icon: Icons.receipt_long_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.receipt_long_rounded
+            : Icons.receipt_long_outlined),
         tooltip: data == null && loaded
             ? l10n.sectionsExpenseNotVisible
             : l10n.sectionsExpenseView,

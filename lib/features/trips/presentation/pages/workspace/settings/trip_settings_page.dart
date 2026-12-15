@@ -1,5 +1,6 @@
 // Impostazioni del viaggio: elenco delle sezioni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -40,7 +41,9 @@ class TripSettingsPage extends ConsumerWidget {
       _TripSettingsItem(
         title: l10n.tripSettingsTravellers,
         subtitle: l10n.tripSettingsTravellersSubtitle,
-        icon: Icons.group_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.group_rounded
+            : Icons.group_outlined),
         route: '/trips/$tripId/settings/travellers',
         permission: TripPermission.viewTravellers,
       ),

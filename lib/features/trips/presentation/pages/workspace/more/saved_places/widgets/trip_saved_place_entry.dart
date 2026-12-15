@@ -3,6 +3,7 @@
 // aggiunto, giorno e zona, tempo di visita, prezzo d'ingresso, note, link
 // di Google Maps e dei biglietti, mappa).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -27,11 +28,24 @@ abstract final class TripSavedPlaceLabels {
       };
 
   static IconData icon(TripSavedPlaceCategory c) => switch (c) {
-    TripSavedPlaceCategory.sight => Icons.photo_camera_outlined,
-    TripSavedPlaceCategory.food => Icons.restaurant_outlined,
-    TripSavedPlaceCategory.shopping => Icons.shopping_bag_outlined,
-    TripSavedPlaceCategory.nature => Icons.park_outlined,
-    TripSavedPlaceCategory.nightlife => Icons.nightlife_outlined,
+    TripSavedPlaceCategory.sight =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.photo_camera_rounded
+          : Icons.photo_camera_outlined),
+    TripSavedPlaceCategory.food =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.restaurant_rounded
+          : Icons.restaurant_outlined),
+    TripSavedPlaceCategory.shopping =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.shopping_bag_rounded
+          : Icons.shopping_bag_outlined),
+    TripSavedPlaceCategory.nature =>
+      (amaterasuRoundedIconsEnabled ? Icons.park_rounded : Icons.park_outlined),
+    TripSavedPlaceCategory.nightlife =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.nightlife_rounded
+          : Icons.nightlife_outlined),
     TripSavedPlaceCategory.other => Icons.bookmark_outline_rounded,
   };
 
@@ -92,7 +106,9 @@ TripSectionEntry tripSavedPlaceEntry(
     lines: [
       if (item.plannedDay != null || item.area != null)
         TripSectionLine(
-          Icons.event_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.event_rounded
+              : Icons.event_outlined),
           [
             if (item.plannedDay case final day?)
               AmaterasuDates.day(context, day),
@@ -108,13 +124,20 @@ TripSectionEntry tripSavedPlaceEntry(
         ),
       if (price != null)
         TripSectionLine(
-          Icons.confirmation_number_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           l10n.savedPlaceEntryPriceValue(price),
           money: (item.entryPriceMinorUnits!, item.entryPriceCurrency!),
           moneyText: l10n.savedPlaceEntryPriceValue,
         ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: [
       if (link != null) (l10n.savedPlaceMapsLink, link),

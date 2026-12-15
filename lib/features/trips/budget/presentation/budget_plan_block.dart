@@ -4,6 +4,7 @@
 // notifica), "parziale" se mancano tassi. Il gruppo lo imposta solo
 // l'organizzatore; il personale ognuno per sé. Solo confronto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -68,7 +69,12 @@ class BudgetPlanBlock extends StatelessWidget {
                       categories: categories,
                       labelOf: labelOf,
                     ),
-                    icon: const Icon(Icons.edit_outlined, size: 18),
+                    icon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.edit_rounded
+                          : Icons.edit_outlined),
+                      size: 18,
+                    ),
                     label: Text(l10n.budgetPlanEdit),
                   )
                 : null;

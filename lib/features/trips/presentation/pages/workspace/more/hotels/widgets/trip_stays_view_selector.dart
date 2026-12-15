@@ -2,6 +2,7 @@
 // SegmentedButton della bucket list, con gli stessi nomi (Card, Elenco,
 // Dettagli) e le stesse icone, scorrevole in orizzontale su schermo stretto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/stays/models/trip_stays_view.dart';
@@ -29,17 +30,29 @@ class TripStaysViewSelector extends StatelessWidget {
           ButtonSegment(
             value: TripStaysView.cards,
             label: Text(l10n.staysViewCards),
-            icon: const Icon(Icons.grid_view),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.grid_view_rounded
+                  : Icons.grid_view),
+            ),
           ),
           ButtonSegment(
             value: TripStaysView.list,
             label: Text(l10n.staysViewList),
-            icon: const Icon(Icons.view_list),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.view_list_rounded
+                  : Icons.view_list),
+            ),
           ),
           ButtonSegment(
             value: TripStaysView.details,
             label: Text(l10n.staysViewDetails),
-            icon: const Icon(Icons.table_rows),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.table_rows_rounded
+                  : Icons.table_rows),
+            ),
           ),
         ],
         selected: {view},

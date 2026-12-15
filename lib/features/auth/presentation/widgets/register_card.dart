@@ -65,7 +65,9 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
           AmaterasuTextField(
             hintText: l10n.authUsernameHint,
             controller: usernameController,
-            prefixIcon: Icons.person_outline,
+            prefixIcon: (amaterasuRoundedIconsEnabled
+                ? Icons.person_rounded
+                : Icons.person_outline),
             onChanged: (_) {
               setState(() {
                 registerError = null;
@@ -77,7 +79,9 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             hintText: l10n.authEmailHint,
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
-            prefixIcon: Icons.email_outlined,
+            prefixIcon: (amaterasuRoundedIconsEnabled
+                ? Icons.email_rounded
+                : Icons.email_outlined),
             onChanged: (_) {
               setState(() {
                 registerError = null;

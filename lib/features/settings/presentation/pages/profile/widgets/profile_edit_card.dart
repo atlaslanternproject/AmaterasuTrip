@@ -1,5 +1,6 @@
 // Card del profilo in modalità modifica (campi di testo).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
@@ -75,7 +76,10 @@ class ProfileEditCard extends StatelessWidget {
         children: [
           Text(
             l10n.profileUsername,
-            style: const TextStyle(color: _subtitleColor, fontSize: AmaterasuTextSize.label),
+            style: const TextStyle(
+              color: _subtitleColor,
+              fontSize: AmaterasuTextSize.label,
+            ),
           ),
           const SizedBox(height: AmaterasuSpacing.legacy6),
           Row(
@@ -92,7 +96,12 @@ class ProfileEditCard extends StatelessWidget {
               ),
               TextButton.icon(
                 onPressed: isSaving ? null : onChangeUsername,
-                icon: const Icon(Icons.edit_outlined, size: 18),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.edit_rounded
+                      : Icons.edit_outlined),
+                  size: 18,
+                ),
                 label: Text(l10n.profileChangeUsername),
                 style: TextButton.styleFrom(foregroundColor: _accentColor),
               ),
@@ -124,7 +133,9 @@ class ProfileEditCard extends StatelessWidget {
             decoration: _decoration(
               label: l10n.profileEmail,
               suffixIcon: const Icon(
-                Icons.lock_outline,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.lock_rounded
+                    : Icons.lock_outline),
                 color: _subtitleColor,
                 size: 20,
               ),
@@ -133,7 +144,10 @@ class ProfileEditCard extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.legacy6),
           Text(
             l10n.profileEmailReadOnly,
-            style: const TextStyle(color: _subtitleColor, fontSize: AmaterasuTextSize.label),
+            style: const TextStyle(
+              color: _subtitleColor,
+              fontSize: AmaterasuTextSize.label,
+            ),
           ),
           const SizedBox(height: AmaterasuSpacing.legacy14),
           TextField(

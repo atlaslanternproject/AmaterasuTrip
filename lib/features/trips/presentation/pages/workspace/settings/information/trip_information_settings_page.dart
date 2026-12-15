@@ -1,6 +1,7 @@
 // Impostazioni del viaggio - Informazioni: nome, destinazione, date,
 // valuta e copertina.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -189,13 +190,17 @@ class _TripInformationSettingsPageState
             ),
           ),
           _InformationRow(
-            icon: Icons.badge_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.badge_rounded
+                : Icons.badge_outlined),
             label: l10n.tripInformationName,
             value: trip.name,
             onTap: () => _editName(trip),
           ),
           _InformationRow(
-            icon: Icons.location_on_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.location_on_rounded
+                : Icons.location_on_outlined),
             label: l10n.tripInformationDestination,
             onTap: () => _editDestination(trip),
             value: trip.destination,
@@ -750,7 +755,11 @@ class _TripInformationSettingsPageState
                         vertical: AmaterasuSpacing.legacy14,
                       ),
                     ),
-                    icon: const Icon(Icons.image_outlined),
+                    icon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.image_rounded
+                          : Icons.image_outlined),
+                    ),
                     label: Text(
                       hasCover ? l10n.tripCoverChange : l10n.tripCoverAdd,
                     ),
@@ -1088,7 +1097,9 @@ class _CoverFallback extends StatelessWidget {
       ),
       child: Center(
         child: Icon(
-          Icons.landscape_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.landscape_rounded
+              : Icons.landscape_outlined),
           size: 64,
           color: AmaterasuLegacyVeils.c66FF8A4C,
         ),

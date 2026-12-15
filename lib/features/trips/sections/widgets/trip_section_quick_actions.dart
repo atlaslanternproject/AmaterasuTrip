@@ -3,6 +3,7 @@
 // "Aggiungi all'itinerario" (sezioni che l'Itinerario collega), Modifica e
 // il cestino per chi può eliminare.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -62,7 +63,9 @@ class TripSectionQuickActions extends StatelessWidget {
         if (maps != null)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-map-$id'),
-            icon: Icons.map_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.map_rounded
+                : Icons.map_outlined),
             tooltip: l10n.sectionsOpenMap,
             onPressed: () => AmaterasuLinkOpener.openMaps(
               context,
@@ -76,7 +79,9 @@ class TripSectionQuickActions extends StatelessWidget {
         if (hasContacts)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-contact-$id'),
-            icon: Icons.contact_phone_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.contact_phone_rounded
+                : Icons.contact_phone_outlined),
             tooltip: l10n.sectionsContact,
             onPressed: () => showAmaterasuContactDialog(
               context,
@@ -91,7 +96,9 @@ class TripSectionQuickActions extends StatelessWidget {
         if (onEdit != null)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-edit-$id'),
-            icon: Icons.edit_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.edit_rounded
+                : Icons.edit_outlined),
             tooltip: l10n.sectionsEdit,
             onPressed: onEdit,
           ),

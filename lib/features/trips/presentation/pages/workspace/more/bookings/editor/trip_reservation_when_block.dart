@@ -2,6 +2,7 @@
 // fuso orario per città (Extra C) e luogo Google. Stesso aspetto di prima,
 // spostato qui per tenere l'editor sotto le 200 righe.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_field.dart';
@@ -36,7 +37,9 @@ class TripReservationWhenBlock extends StatelessWidget {
 
     return TripSectionBlock(
       title: l10n.reservationBlockWhenWhere,
-      icon: Icons.event_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.event_rounded
+          : Icons.event_outlined),
       children: [
         TripSectionDayButton(
           fieldKey: 'reservation-day',

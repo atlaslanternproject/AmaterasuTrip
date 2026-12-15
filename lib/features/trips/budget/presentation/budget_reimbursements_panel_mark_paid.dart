@@ -164,7 +164,11 @@ extension _BudgetReimbursementsPanelStateMarkPaid
                     '${_name(debtorUid, names)} · '
                     '${BudgetMoneyFormatter.format(amount, currency)}',
                   ),
-            icon: const Icon(Icons.undo_outlined),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.undo_rounded
+                  : Icons.undo_outlined),
+            ),
             label: Text(l10n.btPaidVoidAction),
           ),
       ],

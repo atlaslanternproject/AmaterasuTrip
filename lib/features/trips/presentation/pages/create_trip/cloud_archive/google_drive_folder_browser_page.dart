@@ -1,5 +1,6 @@
 // Navigazione tra le cartelle di Google Drive per scegliere l'archivio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -336,7 +337,9 @@ class _GoogleDriveFolderBrowserPageState
               borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
             ),
             child: const Icon(
-              Icons.add_to_drive_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.add_to_drive_rounded
+                  : Icons.add_to_drive_outlined),
               color: _accentColor,
               size: 24,
             ),
@@ -549,7 +552,11 @@ class _GoogleDriveFolderBrowserPageState
                     height: 18,
                     child: AmaterasuLoader(),
                   )
-                : const Icon(Icons.create_new_folder_outlined),
+                : const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.create_new_folder_rounded
+                        : Icons.create_new_folder_outlined),
+                  ),
             label: Text(_l10n.driveBrowserNewFolder),
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),

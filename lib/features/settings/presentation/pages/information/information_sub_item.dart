@@ -1,6 +1,7 @@
 // Riga toccabile delle card di Informazioni (icona nel cerchio, titolo,
 // descrizione, freccia): usata da Stato dell'app e da Crediti e licenze.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -42,7 +43,10 @@ class InformationSubItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.legacy14,
+            vertical: 13,
+          ),
           child: Row(
             children: [
               Container(
@@ -84,7 +88,13 @@ class InformationSubItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AmaterasuSpacing.legacy10),
-              const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_right),
+                color: _chevronColor,
+                size: 22,
+              ),
             ],
           ),
         ),

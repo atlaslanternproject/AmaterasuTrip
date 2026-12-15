@@ -2,6 +2,7 @@
 // (colazione, parcheggio, Wi-Fi, cucina), ognuno con la sua icona e
 // spuntabile, e un testo libero su come raggiungere l'alloggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -28,7 +29,9 @@ class TripStayServicesSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripStayEditorSection(
       title: l10n.staysSectionServices,
-      icon: Icons.room_service_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.room_service_rounded
+          : Icons.room_service_outlined),
       children: [
         Wrap(
           spacing: 8,

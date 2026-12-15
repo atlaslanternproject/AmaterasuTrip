@@ -2,6 +2,7 @@
 // con la barra "Cerca" in alto (ricerca in tutte le sezioni, stessa pagina
 // di prima).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:go_router/go_router.dart';
@@ -32,13 +33,17 @@ class TripMorePage extends StatelessWidget {
       _TripMoreItem(
         title: l10n.tripMapTitle,
         subtitle: l10n.tripMapSubtitle,
-        icon: Icons.map_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.map_rounded
+            : Icons.map_outlined),
         route: '/trips/$tripId/more/map',
       ),
       _TripMoreItem(
         title: l10n.tripExpensesTitle,
         subtitle: l10n.tripExpensesSubtitle,
-        icon: Icons.receipt_long_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.receipt_long_rounded
+            : Icons.receipt_long_outlined),
         route: '/trips/$tripId/more/expenses',
       ),
       _TripMoreItem(
@@ -145,7 +150,12 @@ class TripMorePage extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 children: [
                   IconButton(
@@ -187,7 +197,12 @@ class TripMorePage extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, 0, AmaterasuSpacing.legacy20, AmaterasuSpacing.xs),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                0,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.xs,
+              ),
               child: Material(
                 color: _surfaceColor,
                 shape: RoundedRectangleBorder(
@@ -224,7 +239,12 @@ class TripMorePage extends StatelessWidget {
             ),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.lg),
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.sm2,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.lg,
+                ),
                 itemCount: items.length,
                 separatorBuilder: (context, index) =>
                     const SizedBox(height: AmaterasuSpacing.legacy10),

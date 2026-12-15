@@ -32,7 +32,7 @@ Widget? tripSectionHeaderAdd(
     return AmaterasuButton.primary(
       key: Key('$keyPrefix-add'),
       label: label,
-      icon: Icons.add,
+      icon: (amaterasuRoundedIconsEnabled ? Icons.add_rounded : Icons.add),
       onPressed: onAdd,
     );
   }
@@ -46,7 +46,9 @@ Widget? tripSectionHeaderAdd(
           : null,
     ),
     onPressed: onAdd,
-    icon: const Icon(Icons.add),
+    icon: const Icon(
+      (amaterasuRoundedIconsEnabled ? Icons.add_rounded : Icons.add),
+    ),
   );
 }
 
@@ -65,6 +67,8 @@ Widget? tripSectionFloatingAdd(
     backgroundColor: AmaterasuColors.accentBudget,
     foregroundColor: AmaterasuColors.onAccent,
     onPressed: onAdd,
-    child: const Icon(Icons.add),
+    child: const Icon(
+      (amaterasuRoundedIconsEnabled ? Icons.add_rounded : Icons.add),
+    ),
   );
 }

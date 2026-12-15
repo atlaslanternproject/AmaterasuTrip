@@ -2,6 +2,7 @@
 // pioggia, scritta "Viaggio"; si tocca per sceglierlo) e il blocco "Ora per
 // ora" del giorno scelto, con alba, tramonto, vento e raggi UV.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -64,7 +65,10 @@ class TripWeatherDayTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm2, vertical: AmaterasuSpacing.sm),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.sm2,
+              vertical: AmaterasuSpacing.sm,
+            ),
             child: Row(
               children: [
                 Icon(
@@ -145,10 +149,15 @@ class TripWeatherHoursBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    const small = TextStyle(color: AmaterasuColors.textSecondary, fontSize: AmaterasuTextSize.label);
+    const small = TextStyle(
+      color: AmaterasuColors.textSecondary,
+      fontSize: AmaterasuTextSize.label,
+    );
     return TripSectionBlock(
       title: l10n.weatherHours(tripWeatherDayLabel(context, day.date)),
-      icon: Icons.schedule_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.schedule_rounded
+          : Icons.schedule_outlined),
       children: [
         Text(
           l10n.weatherSun(
@@ -171,8 +180,12 @@ class TripWeatherHoursBlock extends StatelessWidget {
               for (final h in hours)
                 Container(
                   width: 64,
-                  margin: const EdgeInsets.only(right: AmaterasuSpacing.legacy6),
-                  padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy6),
+                  margin: const EdgeInsets.only(
+                    right: AmaterasuSpacing.legacy6,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: AmaterasuSpacing.legacy6,
+                  ),
                   decoration: BoxDecoration(
                     border: Border.all(color: AmaterasuColors.borderWarm),
                     borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),

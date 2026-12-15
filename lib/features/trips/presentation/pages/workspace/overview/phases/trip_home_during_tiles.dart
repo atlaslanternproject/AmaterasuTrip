@@ -3,6 +3,7 @@
 // Info paese, nessuna rete) e pulsanti rapidi (stesso dialogo "Crea spesa"
 // della pagina spese, stesso editor delle note).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -92,7 +93,9 @@ class TripHomeDuringTiles extends ConsumerWidget {
         if (time != null || (country?.emergency.isNotEmpty ?? false))
           TripHomeTile(
             key: const Key('trip-home-place'),
-            icon: Icons.place_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.place_rounded
+                : Icons.place_outlined),
             title: l10n.tripHomePlaceTitle,
             onTap: () => context.go('/trips/$tripId/more/country-info'),
             children: [
@@ -118,7 +121,9 @@ class TripHomeDuringTiles extends ConsumerWidget {
           ),
         TripHomeTile(
           key: const Key('trip-home-quick'),
-          icon: Icons.bolt_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.bolt_rounded
+              : Icons.bolt_outlined),
           title: l10n.tripHomeQuickTitle,
           children: [
             Wrap(
@@ -127,13 +132,17 @@ class TripHomeDuringTiles extends ConsumerWidget {
               children: [
                 AmaterasuButton.secondary(
                   key: const Key('trip-home-add-expense'),
-                  icon: Icons.receipt_long_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.receipt_long_rounded
+                      : Icons.receipt_long_outlined),
                   label: l10n.tripHomeAddExpense,
                   onPressed: () => _addExpense(context, ref),
                 ),
                 AmaterasuButton.secondary(
                   key: const Key('trip-home-add-note'),
-                  icon: Icons.sticky_note_2_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.sticky_note_2_rounded
+                      : Icons.sticky_note_2_outlined),
                   label: l10n.tripHomeAddNote,
                   onPressed: () => _addNote(context, ref),
                 ),

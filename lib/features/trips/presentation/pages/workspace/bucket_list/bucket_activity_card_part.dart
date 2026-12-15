@@ -42,7 +42,10 @@ extension _BucketActivityCard on _TripBucketListPageState {
 
     Widget infoPill(IconData icon, String label, {Color? foreground}) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.legacy7),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AmaterasuSpacing.legacy10,
+          vertical: AmaterasuSpacing.legacy7,
+        ),
         decoration: BoxDecoration(
           color: AmaterasuColors.surfacePill,
           borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
@@ -128,7 +131,12 @@ extension _BucketActivityCard on _TripBucketListPageState {
                     ],
                     lines: [
                       if (item.address case final a?)
-                        TripSectionLine(Icons.place_outlined, a),
+                        TripSectionLine(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.place_rounded
+                              : Icons.place_outlined),
+                          a,
+                        ),
                       if (item.notes.trim().isNotEmpty)
                         TripSectionLine(Icons.notes_rounded, item.notes),
                     ],
@@ -161,19 +169,33 @@ extension _BucketActivityCard on _TripBucketListPageState {
               IconButton(
                 tooltip: _l.bucketEditActivity,
                 onPressed: () => _openEditor(item),
-                icon: const Icon(Icons.edit_outlined, color: amber),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.edit_rounded
+                      : Icons.edit_outlined),
+                  color: amber,
+                ),
               ),
             ],
           ),
           const SizedBox(height: AmaterasuSpacing.legacy5),
           Row(
             children: [
-              const Icon(Icons.location_on_outlined, size: 16, color: muted),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.location_on_rounded
+                    : Icons.location_on_outlined),
+                size: 16,
+                color: muted,
+              ),
               const SizedBox(width: AmaterasuSpacing.xs),
               Expanded(
                 child: Text(
                   '${item.city} · ${item.country}',
-                  style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.bodySmall),
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: AmaterasuTextSize.bodySmall,
+                  ),
                 ),
               ),
             ],
@@ -186,21 +208,29 @@ extension _BucketActivityCard on _TripBucketListPageState {
             runSpacing: 7,
             children: [
               infoPill(
-                Icons.category_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.category_rounded
+                    : Icons.category_outlined),
                 item.customCategory ?? _typeLabel(item.type),
               ),
               if (item.durationMinutes != null)
                 infoPill(
-                  Icons.schedule_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.schedule_rounded
+                      : Icons.schedule_outlined),
                   '${item.durationMinutes} min',
                 ),
               infoPill(
-                Icons.workspace_premium_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.workspace_premium_rounded
+                    : Icons.workspace_premium_outlined),
                 '${_l.bucketGroup} $groupPriority',
                 foreground: amber,
               ),
               infoPill(
-                Icons.groups_outlined,
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.groups_rounded
+                    : Icons.groups_outlined),
                 '$count/${_members.length} ${_l.bucketVotes}',
               ),
             ],
@@ -213,7 +243,12 @@ extension _BucketActivityCard on _TripBucketListPageState {
               children: [
                 for (final link in item.usefulLinks)
                   ActionChip(
-                    avatar: const Icon(Icons.open_in_new, size: 15),
+                    avatar: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.open_in_new_rounded
+                          : Icons.open_in_new),
+                      size: 15,
+                    ),
                     label: Text(
                       Uri.tryParse(link)?.host ?? _l.bucketOpenLink,
                       overflow: TextOverflow.ellipsis,
@@ -237,7 +272,10 @@ extension _BucketActivityCard on _TripBucketListPageState {
               item.notes.trim(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: muted, fontSize: AmaterasuTextSize.bodySmall),
+              style: const TextStyle(
+                color: muted,
+                fontSize: AmaterasuTextSize.bodySmall,
+              ),
             ),
           ],
           const SizedBox(height: 15),
@@ -271,15 +309,25 @@ extension _BucketActivityCard on _TripBucketListPageState {
               final selected = priority == myVote;
               return Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(right: AmaterasuSpacing.legacy5),
+                  padding: const EdgeInsets.only(
+                    right: AmaterasuSpacing.legacy5,
+                  ),
                   child: Material(
-                    color: selected ? vermilion : AmaterasuLegacySurfaces.cFF352820,
-                    borderRadius: BorderRadius.circular(AmaterasuRadius.legacy11),
+                    color: selected
+                        ? vermilion
+                        : AmaterasuLegacySurfaces.cFF352820,
+                    borderRadius: BorderRadius.circular(
+                      AmaterasuRadius.legacy11,
+                    ),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy11),
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy11,
+                      ),
                       onTap: () => _vote(item, priority),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy10),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AmaterasuSpacing.legacy10,
+                        ),
                         child: Text(
                           priority.name.toUpperCase(),
                           textAlign: TextAlign.center,
@@ -300,7 +348,11 @@ extension _BucketActivityCard on _TripBucketListPageState {
           Row(
             children: [
               Icon(
-                allVoted ? Icons.check_circle_outline : Icons.hourglass_empty,
+                allVoted
+                    ? Icons.check_circle_outline
+                    : (amaterasuRoundedIconsEnabled
+                          ? Icons.hourglass_empty_rounded
+                          : Icons.hourglass_empty),
                 size: 16,
                 color: allVoted ? amber : muted,
               ),
@@ -323,7 +375,12 @@ extension _BucketActivityCard on _TripBucketListPageState {
             width: double.infinity,
             child: OutlinedButton.icon(
               onPressed: null,
-              icon: const Icon(Icons.event_note_outlined, size: 17),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.event_note_rounded
+                    : Icons.event_note_outlined),
+                size: 17,
+              ),
               label: Text(_l.bucketAddToItinerary),
             ),
           ),
@@ -349,7 +406,8 @@ extension _BucketActivityCard on _TripBucketListPageState {
         padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final horizontal = constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
+            final horizontal =
+                constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
 
             if (horizontal) {
               return Row(

@@ -2,6 +2,7 @@
 // data del file (numeri di emergenza con il loro significato); le voci senza dati non compaiono. Sotto, le schede
 // ufficiali (Viaggiare Sicuri, consolati, Wikidata) per tutto il resto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -65,21 +66,27 @@ class TripCountryInfoEntries extends StatelessWidget {
       if (c.callingCode.isNotEmpty)
         (
           'calling',
-          Icons.call_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.call_rounded
+              : Icons.call_outlined),
           l10n.countryInfoCallingCode,
           c.callingCode.join(', '),
         ),
       if (c.emergency.isNotEmpty)
         (
           'emergency',
-          Icons.emergency_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.emergency_rounded
+              : Icons.emergency_outlined),
           l10n.countryInfoEmergency,
           tripCountryEmergencyText(l10n, c),
         ),
       if (c.plugs.isNotEmpty)
         (
           'plugs',
-          Icons.power_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.power_rounded
+              : Icons.power_outlined),
           l10n.countryInfoPlugs,
           [
             if (plugs.isNotEmpty) l10n.countryInfoPlugType(plugs.join(', ')),
@@ -89,14 +96,18 @@ class TripCountryInfoEntries extends StatelessWidget {
       if (c.voltage.isNotEmpty)
         (
           'voltage',
-          Icons.bolt_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.bolt_rounded
+              : Icons.bolt_outlined),
           l10n.countryInfoVoltage,
           c.voltage.map((v) => '$v V').join(', '),
         ),
       if (c.driving != null)
         (
           'driving',
-          Icons.directions_car_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.directions_car_rounded
+              : Icons.directions_car_outlined),
           l10n.countryInfoDriving,
           c.driving == 'left'
               ? l10n.countryInfoDrivingLeft
@@ -105,7 +116,9 @@ class TripCountryInfoEntries extends StatelessWidget {
       if (c.timeZones.isNotEmpty)
         (
           'zones',
-          Icons.schedule_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.schedule_rounded
+              : Icons.schedule_outlined),
           l10n.countryInfoTimeZones,
           c.timeZones.join(', '),
         ),
@@ -115,7 +128,9 @@ class TripCountryInfoEntries extends StatelessWidget {
         if (entries.isNotEmpty)
           TripSectionBlock(
             title: l10n.countryInfoPractical,
-            icon: Icons.info_outline,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.info_rounded
+                : Icons.info_outline),
             children: [
               for (final (id, icon, title, value) in entries)
                 _Entry(
@@ -129,7 +144,9 @@ class TripCountryInfoEntries extends StatelessWidget {
           ),
         TripSectionBlock(
           title: l10n.countryInfoOfficial,
-          icon: Icons.verified_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.verified_rounded
+              : Icons.verified_outlined),
           children: [
             Text(
               l10n.countryInfoOfficialBody,

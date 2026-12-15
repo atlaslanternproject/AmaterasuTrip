@@ -2,6 +2,7 @@
 // sezioni: blocchi tipo e stato, da/a, partenza e arrivo, compagnia e
 // passeggeri, prenotazione, costo e note (blocchi nel file part).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_field.dart';
@@ -133,7 +134,9 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'transport',
@@ -145,7 +148,9 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
           detail: true,
-          icon: Icons.notes_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
           children: [
             TextField(
               key: const Key('transport-notes'),

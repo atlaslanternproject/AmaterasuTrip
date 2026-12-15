@@ -1,5 +1,6 @@
 // Sezione dell'account per avviare la cancellazione dell'account.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -64,7 +65,12 @@ class AccountDeletePage extends StatelessWidget {
             width: double.infinity,
             child: OutlinedButton.icon(
               onPressed: () => _showDeleteDialog(context),
-              icon: const Icon(Icons.delete_forever_outlined, size: 20),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.delete_forever_rounded
+                    : Icons.delete_forever_outlined),
+                size: 20,
+              ),
               label: Text(l10n.accountDeleteButton),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _dangerColor,

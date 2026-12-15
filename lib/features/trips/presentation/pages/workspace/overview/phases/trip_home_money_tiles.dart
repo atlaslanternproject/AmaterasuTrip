@@ -4,6 +4,7 @@
 // oggi o della partenza. Spese: totali del modulo condiviso del budget come
 // nelle Statistiche (stessa valuta, stessi tassi), finora e di oggi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -61,7 +62,9 @@ class TripHomeMoneyTiles extends ConsumerWidget {
         if (forecast != null)
           TripHomeTile(
             key: const Key('trip-home-weather'),
-            icon: Icons.wb_sunny_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.wb_sunny_rounded
+                : Icons.wb_sunny_outlined),
             title: during
                 ? l10n.tripHomeWeatherToday
                 : l10n.tripHomeWeatherStart(
@@ -91,7 +94,9 @@ class TripHomeMoneyTiles extends ConsumerWidget {
         if (e != null)
           TripHomeTile(
             key: const Key('trip-home-spent'),
-            icon: Icons.account_balance_wallet_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.account_balance_wallet_rounded
+                : Icons.account_balance_wallet_outlined),
             title: l10n.tripHomeSpentTitle,
             onTap: () => open('expenses'),
             children: [

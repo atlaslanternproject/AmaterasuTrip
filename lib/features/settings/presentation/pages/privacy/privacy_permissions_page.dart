@@ -1,6 +1,7 @@
 // Spiega i permessi del dispositivo (posizione, foto, notifiche)
 // e a cosa servono.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -24,21 +25,31 @@ class PrivacyPermissionsPage extends StatelessWidget {
       children: [
         Text(
           l10n.privacyPermissionsIntro,
-          style: const TextStyle(color: _textColor, fontSize: AmaterasuTextSize.body, height: 1.5),
+          style: const TextStyle(
+            color: _textColor,
+            fontSize: AmaterasuTextSize.body,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: AmaterasuSpacing.lg),
         _PermissionSection(
-          icon: Icons.notifications_none_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notifications_none_rounded
+              : Icons.notifications_none_outlined),
           title: l10n.privacyPermissionsNotificationsTitle,
           body: l10n.privacyPermissionsNotificationsBody,
         ),
         _PermissionSection(
-          icon: Icons.photo_library_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.photo_library_rounded
+              : Icons.photo_library_outlined),
           title: l10n.privacyPermissionsMediaTitle,
           body: l10n.privacyPermissionsMediaBody,
         ),
         _PermissionSection(
-          icon: Icons.location_on_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.location_on_rounded
+              : Icons.location_on_outlined),
           title: l10n.privacyPermissionsLocationTitle,
           body: l10n.privacyPermissionsLocationBody,
         ),

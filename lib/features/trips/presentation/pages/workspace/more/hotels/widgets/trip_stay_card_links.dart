@@ -2,6 +2,7 @@
 // AmaterasuLinkChip, pulsante mappa (Google Maps) con AmaterasuLinkOpener e
 // pulsante "Contatta" (solo se ci sono telefono, email o sito).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
@@ -70,7 +71,12 @@ class TripStayCardLinks extends StatelessWidget {
                 failedMessage: l10n.commonMapsOpenFailed,
                 launch: launch ?? AmaterasuLinkOpener.defaultLaunch,
               ),
-              icon: const Icon(Icons.map_outlined, size: 18),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.map_rounded
+                    : Icons.map_outlined),
+                size: 18,
+              ),
               label: Text(l10n.staysOpenMap),
             ),
           if (contacts)
@@ -81,7 +87,12 @@ class TripStayCardLinks extends StatelessWidget {
               ),
               onPressed: () =>
                   showTripStayContactDialog(context, stay, launch: launch),
-              icon: const Icon(Icons.contact_phone_outlined, size: 18),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.contact_phone_rounded
+                    : Icons.contact_phone_outlined),
+                size: 18,
+              ),
               label: Text(l10n.staysContact),
             ),
         ],

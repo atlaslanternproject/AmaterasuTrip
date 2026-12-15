@@ -1,5 +1,6 @@
 // Intestazione del profilo: foto e nome.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
@@ -91,7 +92,9 @@ class ProfileHeader extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.camera_alt_outlined,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.camera_alt_rounded
+                        : Icons.camera_alt_outlined),
                     size: 17,
                     color: AmaterasuColors.surfaceDeep,
                   ),
@@ -115,7 +118,10 @@ class ProfileHeader extends StatelessWidget {
           Text(
             _fullName,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: _subtitleColor, fontSize: AmaterasuTextSize.body),
+            style: const TextStyle(
+              color: _subtitleColor,
+              fontSize: AmaterasuTextSize.body,
+            ),
           ),
         ],
       ],

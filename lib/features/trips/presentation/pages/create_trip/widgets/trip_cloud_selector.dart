@@ -1,5 +1,6 @@
 // Selettore dell'archivio cloud nella creazione del viaggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -77,12 +78,16 @@ class TripCloudSelector extends StatelessWidget {
                       color: hasProvider
                           ? _accentColor.withValues(alpha: 0.16)
                           : AmaterasuColors.surfaceRaised,
-                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy13),
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy13,
+                      ),
                     ),
                     child: Icon(
                       hasProvider
                           ? Icons.cloud_done_rounded
-                          : Icons.cloud_outlined,
+                          : (amaterasuRoundedIconsEnabled
+                                ? Icons.cloud_rounded
+                                : Icons.cloud_outlined),
                       color: hasProvider ? _accentColor : _creamColor,
                       size: 24,
                     ),
@@ -100,7 +105,9 @@ class TripCloudSelector extends StatelessWidget {
                             ),
                             decoration: BoxDecoration(
                               color: _accentColor.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+                              borderRadius: BorderRadius.circular(
+                                AmaterasuRadius.lg2,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

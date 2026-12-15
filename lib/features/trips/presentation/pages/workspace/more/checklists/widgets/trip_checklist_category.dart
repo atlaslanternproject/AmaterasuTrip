@@ -2,6 +2,7 @@
 // avanzamento, voci in linea (riordinabili trascinandole quando non ci sono
 // filtri) e campo per aggiungere una voce al volo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
@@ -121,7 +122,11 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
               key: Key('checklist-add-go-${widget.name}'),
               tooltip: l10n.checklistAddEntry,
               onPressed: _add,
-              icon: const Icon(Icons.add_circle_outline),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.add_circle_rounded
+                    : Icons.add_circle_outline),
+              ),
             ),
           ],
         ),

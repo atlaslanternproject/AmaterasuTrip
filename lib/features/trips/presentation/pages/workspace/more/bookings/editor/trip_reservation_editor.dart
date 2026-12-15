@@ -2,6 +2,7 @@
 // categoria e stato; data, ora e luogo Google; codice, link e
 // partecipanti; regole di cancellazione; biglietti; costo; note.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -104,7 +105,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
       children: [
         TripSectionBlock(
           title: l10n.reservationBlockMain,
-          icon: Icons.confirmation_number_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           children: [
             _text('name', d.name, l10n.reservationName, 200),
             TripSectionChoices<TripReservationCategory>(
@@ -135,7 +138,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripSectionBlock(
           title: l10n.reservationBlockBooking,
           detail: true,
-          icon: Icons.receipt_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.receipt_rounded
+              : Icons.receipt_outlined),
           children: [
             _text('code', d.bookingCode, l10n.sectionsBookingCode, 100),
             _text('url', d.bookingUrl, l10n.reservationLink, 2048),
@@ -155,7 +160,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'reservation',
@@ -167,7 +174,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
           detail: true,
-          icon: Icons.notes_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
           children: [
             _text('notes', d.notes, l10n.sectionsNotes, 10000, lines: 2),
           ],

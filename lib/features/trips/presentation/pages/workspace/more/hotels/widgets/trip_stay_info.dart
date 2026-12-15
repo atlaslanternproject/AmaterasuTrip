@@ -3,6 +3,7 @@
 // di check-in e check-out con le notti, indirizzo, stato, codice, note e
 // link. Sola lettura, nessun dato dell'alloggio cambiato.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
@@ -49,7 +50,9 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
     lines: [
       if (stay.confirmationCode case final code?)
         TripSectionLine(
-          Icons.confirmation_number_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           l10n.staysConfirmationCode(code),
         ),
       if (stay.notes case final notes?)

@@ -46,16 +46,23 @@ class _TripStatusChip extends StatelessWidget {
       icon = Icons.schedule_rounded;
     } else {
       label = l10n.tripsInProgress;
-      icon = Icons.local_fire_department_outlined;
+      icon = (amaterasuRoundedIconsEnabled
+          ? Icons.local_fire_department_rounded
+          : Icons.local_fire_department_outlined);
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: AmaterasuSpacing.legacy6),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 11,
+        vertical: AmaterasuSpacing.legacy6,
+      ),
       decoration: BoxDecoration(
         color: AmaterasuLegacyVeils.cCC32150F,
         borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
         border: Border.all(color: AmaterasuLegacyVeils.cAAFF7A3D),
-        boxShadow: const [BoxShadow(color: AmaterasuLegacyVeils.c33FF6B32, blurRadius: 12)],
+        boxShadow: const [
+          BoxShadow(color: AmaterasuLegacyVeils.c33FF6B32, blurRadius: 12),
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

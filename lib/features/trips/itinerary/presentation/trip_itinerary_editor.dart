@@ -3,6 +3,7 @@
 // Dove, Previsto/fatto; "Salva" arancio e "Annulla" testuale. Restituisce
 // la voce cambiata; "Salva" resta spento finché manca il titolo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -121,7 +122,12 @@ class _EditorState extends State<_Editor> {
     final l10n = AppLocalizations.of(context)!;
     final freeDay = widget.item.kind == TripItineraryKind.freeDay;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -149,7 +155,9 @@ class _EditorState extends State<_Editor> {
             ),
             TripSectionBlock(
               title: l10n.itineraryBlockWhen,
-              icon: Icons.schedule_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.schedule_rounded
+                  : Icons.schedule_outlined),
               initiallyOpen: false,
               children: [
                 if (widget.datesFromElement)
@@ -188,7 +196,9 @@ class _EditorState extends State<_Editor> {
             if (!freeDay)
               TripSectionBlock(
                 title: l10n.itineraryBlockWhere,
-                icon: Icons.place_outlined,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.place_rounded
+                    : Icons.place_outlined),
                 initiallyOpen: false,
                 children: [
                   TextField(

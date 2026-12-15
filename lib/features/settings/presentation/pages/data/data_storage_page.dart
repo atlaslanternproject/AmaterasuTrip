@@ -1,5 +1,6 @@
 // Spazio occupato e dati disponibili offline (gestione e pulizia).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -24,28 +25,36 @@ class DataStoragePage extends StatelessWidget {
     return Column(
       children: [
         _StorageItem(
-          icon: Icons.offline_pin_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.offline_pin_rounded
+              : Icons.offline_pin_outlined),
           title: l10n.dataOfflineAvailable,
           subtitle: l10n.dataOfflineAvailableSubtitle,
           enabled: false,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _StorageItem(
-          icon: Icons.sd_storage_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.sd_storage_rounded
+              : Icons.sd_storage_outlined),
           title: l10n.dataStorageUsed,
           subtitle: l10n.dataStorageUsedUnavailable,
           enabled: false,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _StorageItem(
-          icon: Icons.folder_open_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.folder_open_rounded
+              : Icons.folder_open_outlined),
           title: l10n.dataManageOffline,
           subtitle: l10n.dataManageOfflineSubtitle,
           enabled: false,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _StorageItem(
-          icon: Icons.delete_outline,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.delete_rounded
+              : Icons.delete_outline),
           title: l10n.dataClearOffline,
           subtitle: l10n.dataClearOfflineSubtitle,
           enabled: false,
@@ -81,7 +90,10 @@ class _StorageItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: DataStoragePage._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy14, vertical: 13),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: 13,
+      ),
       child: Row(
         children: [
           Container(
@@ -109,7 +121,11 @@ class _StorageItem extends StatelessWidget {
                 const SizedBox(height: AmaterasuSpacing.xs),
                 Text(
                   subtitle,
-                  style: TextStyle(color: color, fontSize: AmaterasuTextSize.label, height: 1.25),
+                  style: TextStyle(
+                    color: color,
+                    fontSize: AmaterasuTextSize.label,
+                    height: 1.25,
+                  ),
                 ),
               ],
             ),

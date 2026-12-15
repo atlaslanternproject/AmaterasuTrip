@@ -59,7 +59,9 @@ Future<void> checkAmaterasuUpdate(BuildContext context) async {
       title: l10n.updateNoticeTitle,
       body: l10n.updateNoticeBody,
       confirmLabel: l10n.updateNoticeReload,
-      icon: Icons.system_update_alt,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.system_update_alt_rounded
+          : Icons.system_update_alt),
       keyPrefix: 'update-notice',
       cancelLabel: l10n.updateNoticeLater,
     );

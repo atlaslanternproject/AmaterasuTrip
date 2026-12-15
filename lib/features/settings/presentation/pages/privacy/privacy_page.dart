@@ -1,6 +1,7 @@
 // Pagina Privacy delle impostazioni: consensi, permessi, esportazione
 // e informativa.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/links/amaterasu_privacy_url.dart';
 import 'package:go_router/go_router.dart';
@@ -56,7 +57,12 @@ class _PrivacyPageState extends State<PrivacyPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm2, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           Text(
             l10n.privacyIntro,
@@ -68,14 +74,18 @@ class _PrivacyPageState extends State<PrivacyPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy20),
           AmaterasuSettingsCard(
-            icon: Icons.policy_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.policy_rounded
+                : Icons.policy_outlined),
             title: l10n.privacyDataTitle,
             subtitle: l10n.privacyDataSubtitle,
             onTap: _openPrivacyPolicy,
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.admin_panel_settings_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.admin_panel_settings_rounded
+                : Icons.admin_panel_settings_outlined),
             title: l10n.privacyPermissionsTitle,
             subtitle: l10n.privacyPermissionsSubtitle,
             isExpanded: _permissionsExpanded,
@@ -88,7 +98,9 @@ class _PrivacyPageState extends State<PrivacyPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.fact_check_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.fact_check_rounded
+                : Icons.fact_check_outlined),
             title: l10n.privacyConsentTitle,
             subtitle: l10n.privacyConsentSubtitle,
             isExpanded: _consentExpanded,
@@ -101,7 +113,9 @@ class _PrivacyPageState extends State<PrivacyPage> {
           ),
           const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.download_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.download_rounded
+                : Icons.download_outlined),
             title: l10n.privacyExportTitle,
             subtitle: l10n.privacyExportSubtitle,
             isExpanded: _exportExpanded,
