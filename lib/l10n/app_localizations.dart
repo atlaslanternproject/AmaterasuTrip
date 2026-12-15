@@ -209,6 +209,24 @@ abstract class AppLocalizations {
   /// **'Welcome back'**
   String get authWelcomeBack;
 
+  /// No description provided for @authSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to find your trips.'**
+  String get authSignInSubtitle;
+
+  /// No description provided for @authContinueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueGoogle;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free. We only ask for an email and a password.'**
+  String get authRegisterSubtitle;
+
   /// No description provided for @authPasswordHint.
   ///
   /// In en, this message translates to:

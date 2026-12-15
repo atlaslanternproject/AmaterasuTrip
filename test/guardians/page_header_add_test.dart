@@ -40,8 +40,6 @@ void main() {
     // un componente comune toglile da qui (il test lo segnala).
     const exceptions = <String>[
       'lib/core/widgets/auth/amaterasu_email_verification_card.dart',
-      'lib/features/auth/presentation/widgets/login_card.dart',
-      'lib/features/auth/presentation/widgets/register_card.dart',
       'lib/features/settings/presentation/pages/language/language_page.dart',
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart',
       'lib/features/trips/presentation/pages/create_trip/destination/widgets/destination_result_card.dart',

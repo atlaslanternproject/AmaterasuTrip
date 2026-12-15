@@ -66,6 +66,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBack => 'Welcome back';
 
   @override
+  String get authSignInSubtitle => 'Sign in to find your trips.';
+
+  @override
+  String get authContinueGoogle => 'Continue with Google';
+
+  @override
+  String get authRegisterSubtitle => 'Free. We only ask for an email and a password.';
+
+  @override
   String get authPasswordHint => 'Password';
 
   @override

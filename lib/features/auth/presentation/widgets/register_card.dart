@@ -22,6 +22,9 @@ import 'package:amaterasutrip/core/links/amaterasu_privacy_url.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'auth_form_layout.dart';
+
+part 'register_card_parts.dart';
 
 class RegisterCard extends ConsumerStatefulWidget {
   const RegisterCard({super.key, this.returnTo});
@@ -49,6 +52,7 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuAuthV2Enabled) return _v2(l10n);
     return AmaterasuCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -62,121 +66,13 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.lg),
-          AmaterasuTextField(
-            hintText: l10n.authUsernameHint,
-            controller: usernameController,
-            prefixIcon: (amaterasuRoundedIconsEnabled
-                ? Icons.person_rounded
-                : Icons.person_outline),
-            onChanged: (_) {
-              setState(() {
-                registerError = null;
-              });
-            },
-          ),
-          const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuTextField(
-            hintText: l10n.authEmailHint,
-            controller: emailController,
-            keyboardType: TextInputType.emailAddress,
-            prefixIcon: (amaterasuRoundedIconsEnabled
-                ? Icons.email_rounded
-                : Icons.email_outlined),
-            onChanged: (_) {
-              setState(() {
-                registerError = null;
-              });
-            },
-          ),
-          const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuPasswordField(
-            hintText: l10n.authPasswordHint,
-            controller: passwordController,
-          ),
-          const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuPasswordField(
-            hintText: l10n.authConfirmPasswordHint,
-            controller: confirmPasswordController,
-          ),
+          ..._fields(l10n),
           const SizedBox(height: AmaterasuSpacing.sm),
           if (registerError != null) ...[
-            Container(
-              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-              decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
-                border: Border.all(
-                  color: Colors.redAccent.withValues(alpha: 0.40),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.warning_amber_rounded,
-                    color: Colors.redAccent,
-                  ),
-                  const SizedBox(width: AmaterasuSpacing.legacy10),
-                  Expanded(
-                    child: Text(
-                      registerError!,
-                      style: const TextStyle(color: AmaterasuColors.white),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _registerErrorBox(),
             const SizedBox(height: AmaterasuSpacing.md),
           ],
-          AmaterasuButton.large(
-            label: l10n.authRegister,
-            onPressed: () async {
-              setState(() {
-                registerError = null;
-              });
-              if (usernameController.text.trim().isEmpty ||
-                  emailController.text.trim().isEmpty ||
-                  passwordController.text.isEmpty ||
-                  confirmPasswordController.text.isEmpty) {
-                setState(() {
-                  registerError = l10n.authRegisterFillFields;
-                });
-                return;
-              }
-              if (passwordController.text != confirmPasswordController.text) {
-                setState(() {
-                  registerError = l10n.authRegisterPasswordsMismatch;
-                });
-                return;
-              }
-              try {
-                await ref
-                    .read(authControllerProvider)
-                    .register(
-                      username: usernameController.text.trim(),
-                      email: emailController.text.trim(),
-                      password: passwordController.text,
-                    );
-                debugPrint("REGISTER OK");
-                if (!context.mounted) return;
-                context.go(
-                  InviteAuthReturn.route('/verify-email', widget.returnTo),
-                );
-              } on FirebaseAuthException catch (e) {
-                debugPrint("ERRORE REGISTER: ${e.code}");
-                if (!context.mounted) return;
-                setState(() {
-                  registerError = switch (e.code) {
-                    'email-already-in-use' =>
-                      l10n.authRegisterEmailAlreadyInUse,
-                    'weak-password' => l10n.authRegisterWeakPassword,
-                    'invalid-email' => l10n.authRegisterInvalidEmail,
-                    _ => l10n.authRegisterGenericError,
-                  };
-                });
-              }
-            },
-          ),
+          AmaterasuButton.large(label: l10n.authRegister, onPressed: _register),
           const SizedBox(height: AmaterasuSpacing.legacy20),
           const AmaterasuDivider(),
           const SizedBox(height: AmaterasuSpacing.legacy20),
@@ -192,24 +88,8 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
             AmaterasuDiscordButton(onPressed: () {}),
           ],
           const SizedBox(height: AmaterasuSpacing.md),
-          TextButton(
-            onPressed: () {
-              context.go(InviteAuthReturn.route('/', widget.returnTo));
-            },
-            child: Text(l10n.authAlreadyHaveAccountSignIn),
-          ),
-          // 1.118.0: the privacy policy, on the app's own domain.
-          TextButton(
-            key: const Key('register-privacy'),
-            onPressed: () => AmaterasuLinkOpener.openWebLink(
-              context,
-              amaterasuPrivacyPolicyUrl,
-              invalidMessage: l10n.commonLinkInvalid,
-              failedMessage: l10n.commonLinkOpenFailed,
-              copyLabel: l10n.commonLinkCopy,
-            ),
-            child: Text(l10n.authPrivacyPolicy),
-          ),
+          _signInLink(l10n),
+          _privacyLink(l10n),
         ],
       ),
     );

@@ -79,3 +79,7 @@ const bool amaterasuTransparentLogoEnabled = amaterasuPreview;
 /// Decisione 7: card comuni (AmaterasuCardSurface) con lo stile delle
 /// tavole: stessi bordi, raggi, spazi e ombre ovunque.
 const bool amaterasuCommonCardsEnabled = amaterasuPreview;
+
+/// Blocco B: Accedi e Registrati come le tavole (Google sopra, "oppure",
+/// card stretta centrata, logo trasparente).
+const bool amaterasuAuthV2Enabled = amaterasuPreview;

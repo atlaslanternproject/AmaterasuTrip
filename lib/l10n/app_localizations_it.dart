@@ -66,6 +66,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authWelcomeBack => 'Bentornato';
 
   @override
+  String get authSignInSubtitle => 'Accedi per ritrovare i tuoi viaggi.';
+
+  @override
+  String get authContinueGoogle => 'Continua con Google';
+
+  @override
+  String get authRegisterSubtitle => 'Gratis. Ti chiediamo solo email e password.';
+
+  @override
   String get authPasswordHint => 'Password';
 
   @override

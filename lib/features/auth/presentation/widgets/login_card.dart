@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/core/navigation/invite_auth_return.dart';
 import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'auth_form_layout.dart';
 import '../../../../core/config/amaterasu_flags.dart';
 import '../../../../core/widgets/buttons/amaterasu_discord_button.dart';
 import '../../../../core/widgets/buttons/amaterasu_google_button.dart';
@@ -27,6 +28,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
 part 'login_card_login.dart';
+part 'login_card_parts.dart';
 
 class LoginCard extends ConsumerStatefulWidget {
   const LoginCard({super.key, this.returnTo});
@@ -51,9 +53,53 @@ class _LoginCardState extends ConsumerState<LoginCard> {
     super.dispose();
   }
 
+  void _forgotPassword() {
+    final l10n = AppLocalizations.of(context)!;
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(l10n.authForgotPassword),
+          content: TextField(
+            controller: resetEmailController,
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(hintText: l10n.authInsertEmail),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text(l10n.authCancel),
+            ),
+            TextButton(
+              onPressed: () async {
+                try {
+                  await FirebaseAuth.instance.sendPasswordResetEmail(
+                    email: resetEmailController.text.trim(),
+                  );
+                  if (!context.mounted) return;
+                  Navigator.pop(context);
+                  showAmaterasuMessage(
+                    context,
+                    l10n.authPasswordResetEmailSent,
+                  );
+                } on FirebaseAuthException catch (e) {
+                  debugPrint("RESET PASSWORD ERRORE: ${e.code}");
+                }
+              },
+              child: Text(l10n.authContinue),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuAuthV2Enabled) return _v2(l10n);
     return AmaterasuCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -84,87 +130,9 @@ class _LoginCardState extends ConsumerState<LoginCard> {
             hintText: l10n.authPasswordHint,
             controller: passwordController,
           ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    return AlertDialog(
-                      title: Text(l10n.authForgotPassword),
-                      content: TextField(
-                        controller: resetEmailController,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          hintText: l10n.authInsertEmail,
-                        ),
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          child: Text(l10n.authCancel),
-                        ),
-                        TextButton(
-                          onPressed: () async {
-                            try {
-                              await FirebaseAuth.instance
-                                  .sendPasswordResetEmail(
-                                    email: resetEmailController.text.trim(),
-                                  );
-                              if (!context.mounted) return;
-                              Navigator.pop(context);
-                              showAmaterasuMessage(
-                                context,
-                                l10n.authPasswordResetEmailSent,
-                              );
-                            } on FirebaseAuthException catch (e) {
-                              debugPrint("RESET PASSWORD ERRORE: ${e.code}");
-                            }
-                          },
-                          child: Text(l10n.authContinue),
-                        ),
-                      ],
-                    );
-                  },
-                );
-              },
-              child: Text(l10n.authForgotPasswordQuestion),
-            ),
-          ),
-          Row(
-            children: [
-              Checkbox(
-                value: rememberMe,
-                onChanged: (value) {
-                  setState(() {
-                    rememberMe = value ?? false;
-                  });
-                },
-              ),
-              Flexible(
-                child: Text(
-                  l10n.authStaySignedIn,
-                  style: const TextStyle(color: Colors.white70),
-                ),
-              ),
-            ],
-          ),
-          if (loginError != null)
-            Container(
-              margin: const EdgeInsets.only(top: AmaterasuSpacing.sm),
-              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-              decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
-              ),
-              child: Text(
-                getLoginErrorMessage(l10n, loginError!),
-                style: const TextStyle(color: AmaterasuColors.white),
-              ),
-            ),
+          _forgotLink(l10n),
+          _rememberRow(l10n),
+          if (loginError != null) _loginErrorBox(l10n),
           const SizedBox(height: AmaterasuSpacing.md),
           AmaterasuButton.large(
             label: loading ? l10n.authSigningIn : l10n.authSignIn,
@@ -173,68 +141,13 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           const SizedBox(height: AmaterasuSpacing.legacy20),
           const AmaterasuDivider(),
           const SizedBox(height: AmaterasuSpacing.legacy20),
-          AmaterasuGoogleButton(
-            onPressed: () async {
-              try {
-                final credential = await ref
-                    .read(authControllerProvider)
-                    .loginWithGoogle();
-
-                if (!mounted) return;
-
-                final user = credential?.user;
-                if (user == null) return;
-
-                final doc = await FirebaseFirestore.instance
-                    .collection('viaggiatori')
-                    .doc(user.uid)
-                    .get();
-
-                if (!mounted) return;
-
-                if (doc.exists) {
-                  this.context.go(
-                    InviteAuthReturn.destinationOrHome(widget.returnTo),
-                  );
-                } else {
-                  this.context.go(
-                    InviteAuthReturn.route('/create-username', widget.returnTo),
-                  );
-                }
-              } on FirebaseAuthException catch (e) {
-                debugPrint('AMATERASU_GOOGLE_AUTH: ${e.code}');
-
-                if (!mounted) return;
-
-                showAmaterasuMessage(
-                  this.context,
-                  AppLocalizations.of(
-                    this.context,
-                  )!.authGoogleErrorCode(e.code),
-                );
-              } catch (e) {
-                debugPrint('AMATERASU_GOOGLE_AUTH_ERROR: $e');
-
-                if (!mounted) return;
-
-                showAmaterasuMessage(
-                  this.context,
-                  AppLocalizations.of(this.context)!.authGoogleFailed,
-                );
-              }
-            },
-          ),
+          AmaterasuGoogleButton(onPressed: _googleSignIn),
           if (amaterasuDiscordEnabled) ...[
             const SizedBox(height: AmaterasuSpacing.sm2),
             const AmaterasuDiscordButton(),
           ],
           const SizedBox(height: AmaterasuSpacing.legacy20),
-          TextButton(
-            onPressed: () {
-              context.go(InviteAuthReturn.route('/register', widget.returnTo));
-            },
-            child: Text(l10n.authNoAccountRegister),
-          ),
+          _registerLink(l10n),
         ],
       ),
     );
