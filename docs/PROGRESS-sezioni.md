@@ -78,6 +78,17 @@ Spese · pagato da" e il prezzo reale letto dalla spesa); 2b non fatto (il
 dettaglio resta quello di oggi; la modifica in attesa con i 3 giorni chiede una
 funzione nuova e il deploy). Limiti: valuta = quella di partenza, chi ha pagato
 = solo chi crea (il server non accetta altri), niente "circa X €".
+Passo 3 (spese-v2/home-e-conti, 1.130.0): spese_v2_settle_up (debiti rimasti
+meno i rimborsi confermati, per valuta, poi budgetMinTransfers) e
+spese_v2_situation (La tua situazione + Conti più corti con interruttore, solo
+lettura), in cima al riepilogo dei conti; con l'interruttore lo storico dei
+rimborsi si nasconde (resta nell'Audit Trail). Parziale: l'interruttore "Conti
+più corti" non è ricordato tra le sessioni; Ho pagato / Confermo / Rifiuta / Mi
+ha pagato restano il pannello rimborsi di oggi (spesa per spesa: un rimborso
+"corto" tra due persone senza una spesa comune non si può registrare senza
+cambiare il server); la Home Spese con filtri Gruppo/Personali e "Chiudi il
+viaggio" con i conti come passo 1 non sono fatti; Hikari nei Conti no (al
+massimo una per schermata). 3c: la voce "Conti" nella fase Dopo c'è dal 6j.
 
 ## Giro 7 COERENZA (D, E, B, C con la Home, A per ultimo)
 ### Gruppo D - Alloggi (1.92.0)

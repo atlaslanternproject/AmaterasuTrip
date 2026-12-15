@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.130.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): \"La tua situazione\" e \"Conti più corti\", il minor numero di rimborsi per chiudere tutto."],
+      "en": ["Expenses (in preparation, not visible yet): \"Your situation\" and \"Shortest settle-up\", the fewest reimbursements to close everything."]
+    },
+    {
       "version": "1.129.0",
       "date": "2026-12-15",
       "it": ["Spese (in preparazione, non ancora visibile): nuova spesa a passi, spesa veloce dal tasto Al volo e spesa già compilata quando segni un acquisto come comprato."],
