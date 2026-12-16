@@ -54,6 +54,8 @@ class AmaterasuBottomBar extends StatelessWidget {
               fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               color: selected
                   ? AmaterasuLegacyTones.cFFFFB06A
+                  : amaterasuAncoraDaFareEnabled
+                  ? AmaterasuColors.textMuted
                   : AmaterasuLegacyTones.cFFE8D8C8,
               letterSpacing: 0.2,
             );
@@ -85,8 +87,12 @@ class _AmaterasuNavIcon extends StatelessWidget {
   const _AmaterasuNavIcon({required this.icon, this.selected = false});
   @override
   Widget build(BuildContext context) {
+    // Sesto giro, blocco F: le voci spente in grigio caldo, solo quella
+    // attiva arancione.
     final iconColor = selected
         ? AmaterasuColors.accentOrangeLight
+        : amaterasuAncoraDaFareEnabled
+        ? AmaterasuColors.textMuted
         : AmaterasuLegacyTones.cFFD9784A;
     if (!selected) {
       return Icon(icon, size: 27, color: iconColor);

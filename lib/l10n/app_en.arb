@@ -1454,6 +1454,7 @@
   "convertSwap": "Swap",
   "convertUnavailable": "Rate not available now",
   "convertRateSource": "Rate {source} of {date} (the same as the budget)",
+  "convertRateEcb": "European Central Bank rate of {date} (the same as the budget)",
   "@convertRateSource": {"placeholders":{"source":{"type":"String"},"date":{"type":"String"}}},
   "convertUnits": "Units",
   "convertValue": "Value",

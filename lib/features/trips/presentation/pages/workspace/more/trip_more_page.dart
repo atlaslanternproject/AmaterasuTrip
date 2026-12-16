@@ -5,7 +5,9 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_more_card.dart';
@@ -74,11 +76,19 @@ class TripMorePage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy2),
-                        Text(
-                          l10n.tripMoreSubtitle,
-                          style: const TextStyle(
-                            color: _secondaryTextColor,
-                            fontSize: AmaterasuTextSize.bodySmall,
+                        // Sesto giro, blocco F: il nome del viaggio, come
+                        // la tavola Altro.
+                        Consumer(
+                          builder: (context, ref, _) => Text(
+                            amaterasuAncoraDaFareEnabled
+                                ? ref.watch(tripProvider(tripId)).value?.name ??
+                                      l10n.tripMoreSubtitle
+                                : l10n.tripMoreSubtitle,
+                            key: const Key('more-subtitle'),
+                            style: const TextStyle(
+                              color: _secondaryTextColor,
+                              fontSize: AmaterasuTextSize.bodySmall,
+                            ),
                           ),
                         ),
                       ],

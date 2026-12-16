@@ -289,3 +289,8 @@ const bool amaterasuImpostazioniTavoleEnabled = amaterasuPreview;
 /// viaggiatori, giorni mancanti) e l'errore di caricamento è quello comune
 /// con Hikari; nella Home "Gli altri viaggi" ha il suo stato vuoto.
 const bool amaterasuViaggiCardEnabled = amaterasuPreview;
+
+/// Sesto giro, blocco F: correzioni piccole della verifica dei 130 punti
+/// (nome del viaggio in Altro, Continua pieno, cambio della BCE con la data
+/// leggibile, nomi degli hotel non in maiuscolo, voce attiva della barra).
+const bool amaterasuAncoraDaFareEnabled = amaterasuPreview;

@@ -12,6 +12,16 @@ interruttore spento).
 
 ## Sesto giro (16/12/2026): verifica dei 130 punti
 
+### F - Ancora da fare (v2/ancora-da-fare, 1.180.0)
+Esiste già? Sì per tutti: piccole correzioni dentro i componenti di oggi,
+con amaterasuAncoraDaFareEnabled. Altro con il nome del viaggio (P31),
+Continua pieno nel recupero password (P7), Converti con BCE e data
+leggibile (P45, trip_convert_source.dart), nomi in MAIUSCOLO ammorbiditi
+solo nelle scadenze (P17, trip_home_display_name.dart, test), voci spente
+della barra in grigio (M20), Itinerario senza freccia (M14,
+TripSectionHeader.showBack). Bucket, Alloggi e Spese non toccati (moduli
+approvati); i punti grandi restano in VERIFICA-130.md.
+
 ### E - Card del viaggio ed errore (v2/viaggi-card-errore, 1.179.0)
 Esiste già? Sì: la card "Prossimo viaggio" della Home e AmaterasuErrorBox.
 Estratta senza cambiamenti la card della Home in TripCoverCard (trips/

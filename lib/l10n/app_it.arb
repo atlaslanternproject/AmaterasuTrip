@@ -1421,6 +1421,7 @@
   "convertSwap": "Inverti",
   "convertUnavailable": "Cambio non disponibile ora",
   "convertRateSource": "Cambio {source} del {date} (lo stesso del budget)",
+  "convertRateEcb": "Cambio della Banca centrale europea del {date} (lo stesso del budget)",
   "convertUnits": "Unità di misura",
   "convertValue": "Valore",
   "convertShoeSizes": "Taglie delle scarpe",

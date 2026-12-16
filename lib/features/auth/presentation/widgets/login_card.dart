@@ -66,29 +66,37 @@ class _LoginCardState extends ConsumerState<LoginCard> {
         keyboardType: TextInputType.emailAddress,
         decoration: InputDecoration(hintText: l10n.authInsertEmail),
       ),
-      actions: (context) => [
-        TextButton(
-          onPressed: () {
+      actions: (context) {
+        Future<void> send() async {
+          try {
+            await FirebaseAuth.instance.sendPasswordResetEmail(
+              email: resetEmailController.text.trim(),
+            );
+            if (!context.mounted) return;
             Navigator.pop(context);
-          },
-          child: Text(l10n.authCancel),
-        ),
-        TextButton(
-          onPressed: () async {
-            try {
-              await FirebaseAuth.instance.sendPasswordResetEmail(
-                email: resetEmailController.text.trim(),
-              );
-              if (!context.mounted) return;
-              Navigator.pop(context);
-              showAmaterasuMessage(context, l10n.authPasswordResetEmailSent);
-            } on FirebaseAuthException catch (e) {
-              debugPrint("RESET PASSWORD ERRORE: ${e.code}");
-            }
-          },
-          child: Text(l10n.authContinue),
-        ),
-      ],
+            showAmaterasuMessage(context, l10n.authPasswordResetEmailSent);
+          } on FirebaseAuthException catch (e) {
+            debugPrint("RESET PASSWORD ERRORE: ${e.code}");
+          }
+        }
+
+        final label = Text(l10n.authContinue);
+        return [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.authCancel),
+          ),
+          // Sesto giro, blocco F: "Continua" è il pulsante pieno.
+          if (amaterasuAncoraDaFareEnabled)
+            FilledButton(
+              key: const Key('reset-continue'),
+              onPressed: send,
+              child: label,
+            )
+          else
+            TextButton(onPressed: send, child: label),
+        ];
+      },
     );
   }
 

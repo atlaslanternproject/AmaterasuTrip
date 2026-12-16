@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_in
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_convert_quick.dart';
+import 'trip_convert_source.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -153,7 +154,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
                 ),
                 if (quote != null)
                   Text(
-                    l10n.convertRateSource(quote.source, quote.observedIso),
+                    tripConvertSourceText(context, l10n, quote),
                     style: const TextStyle(
                       color: AmaterasuColors.textMuted,
                       fontSize: AmaterasuTextSize.label,

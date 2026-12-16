@@ -160,6 +160,8 @@ class _State extends ConsumerState<TripItineraryScreen> {
                 days: days.length,
               ),
               backRoute: '/trips/${widget.tripId}',
+              // Sesto giro, blocco F: pagina della barra, niente freccia.
+              showBack: !amaterasuAncoraDaFareEnabled,
               actions: _headerActions(
                 l10n,
                 filters: f,

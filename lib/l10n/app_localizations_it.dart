@@ -4107,6 +4107,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String convertRateEcb(Object date) {
+    return 'Cambio della Banca centrale europea del $date (lo stesso del budget)';
+  }
+
+  @override
   String get convertUnits => 'Unità di misura';
 
   @override

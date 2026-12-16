@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.180.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima, Altro mostra il nome del viaggio sotto il titolo.","Recupera password: Continua è un pulsante pieno.","Converti scrive \"Cambio della Banca centrale europea\" con la data leggibile.","Nelle scadenze i nomi scritti tutti in maiuscolo si leggono con le iniziali maiuscole.","Nella barra in basso solo la voce attiva è arancione; l'Itinerario non ha più la freccia indietro."],
+      "en": ["In preview, More shows the trip name under the title.","Reset password: Continue is a filled button.","Convert says \"European Central Bank rate\" with a readable date.","In deadlines, names written all in capitals read with capital initials.","In the bottom bar only the active item is orange; the Itinerary no longer has a back arrow."]
+    },
+    {
       "version": "1.179.0",
       "date": "2026-12-16",
       "it": ["In anteprima, la card del viaggio è la stessa in Home e in I miei viaggi: copertina, nome, date, viaggiatori e giorni alla partenza.","Se i viaggi non si caricano compare un riquadro chiaro con Riprova; i dettagli tecnici restano chiusi sotto Dettagli.","In Home, Gli altri viaggi dice quando è vuoto e Tutti i miei viaggi compare solo se ce ne sono altri da vedere."],

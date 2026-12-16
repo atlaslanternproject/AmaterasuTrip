@@ -7745,6 +7745,12 @@ abstract class AppLocalizations {
   /// **'Rate {source} of {date} (the same as the budget)'**
   String convertRateSource(String source, String date);
 
+  /// No description provided for @convertRateEcb.
+  ///
+  /// In en, this message translates to:
+  /// **'European Central Bank rate of {date} (the same as the budget)'**
+  String convertRateEcb(Object date);
+
   /// No description provided for @convertUnits.
   ///
   /// In en, this message translates to:

@@ -17,6 +17,7 @@ class TripSectionHeader extends StatelessWidget {
     this.actions = const [],
     this.subtitle,
     this.backRoute,
+    this.showBack = true,
   });
 
   final String tripId;
@@ -32,11 +33,16 @@ class TripSectionHeader extends StatelessWidget {
   /// Where the arrow goes; Altro when null (Itinerario: the trip home).
   final String? backRoute;
 
+  /// False on the pages of the bottom bar (no arrow: they are main pages).
+  final bool showBack;
+
   @override
   Widget build(BuildContext context) => AmaterasuPageHeader(
     title: title,
     subtitle: subtitle,
-    onBack: () => context.go(backRoute ?? '/trips/$tripId/more'),
+    onBack: showBack
+        ? () => context.go(backRoute ?? '/trips/$tripId/more')
+        : null,
     actions: [?action, ...actions],
   );
 }

@@ -18,6 +18,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_before_data.dart';
 import 'trip_home_before_ready.dart';
 import 'trip_home_tile.dart';
+import 'trip_home_display_name.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeBeforeTiles extends ConsumerWidget {
@@ -80,15 +81,15 @@ class TripHomeBeforeTiles extends ConsumerWidget {
     String deadline(TripHomeDeadline d) => switch (d.kind) {
       TripHomeDeadlineKind.bookBy => l10n.tripHomeBookBy(
         AmaterasuDates.day(context, d.at),
-        d.name,
+        tripHomeDisplayName(d.name),
       ),
       TripHomeDeadlineKind.freeCancellation => l10n.tripHomeFreeCancel(
         AmaterasuDates.day(context, d.at),
-        d.name,
+        tripHomeDisplayName(d.name),
       ),
       TripHomeDeadlineKind.checkIn => l10n.tripHomeCheckIn(
         AmaterasuDates.day(context, d.at),
-        d.name,
+        tripHomeDisplayName(d.name),
       ),
     };
     return Column(
