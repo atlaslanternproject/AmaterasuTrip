@@ -9,11 +9,11 @@ import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_cover_presets.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_cover_image.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_v2/trips_v2_groups.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -60,10 +60,6 @@ class TripCoverCard extends StatelessWidget {
     final days = tripsV2GroupOf(trip, today) == TripsV2Group.now
         ? tripsV2DaysTo(trip, today)
         : 0;
-    final cover = trip.coverUrl;
-    final fallback = DecoratedBox(
-      decoration: BoxDecoration(gradient: AmaterasuCoverPreset.sunset.gradient),
-    );
     return AmaterasuCardSurface(
       common: true,
       photo: true,
@@ -72,16 +68,7 @@ class TripCoverCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: 150,
-            child: cover == null || cover.isEmpty
-                ? fallback
-                : Image.network(
-                    cover,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => fallback,
-                  ),
-          ),
+          AmaterasuCoverImage(url: trip.coverUrl),
           Padding(
             padding: const EdgeInsets.all(AmaterasuSpacing.md),
             child: Row(
