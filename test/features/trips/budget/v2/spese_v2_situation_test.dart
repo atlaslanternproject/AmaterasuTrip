@@ -85,6 +85,10 @@ void main() {
     );
     expect(find.textContaining('Devi restituire'), findsOneWidget);
     expect(find.textContaining('Bastano 2 rimborsi'), findsOneWidget);
+    expect(
+      find.textContaining('Con 2 rimborsi siete tutti pari'),
+      findsOneWidget,
+    );
     expect(find.textContaining('mio → yato'), findsOneWidget);
     await tester.tap(find.byKey(const Key('spese-v2-shortest')));
     await tester.pump();

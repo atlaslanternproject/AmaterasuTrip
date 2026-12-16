@@ -3,7 +3,8 @@
 // rimborsi bastano e quali), con l'interruttore per nasconderli. Solo
 // lettura: i rimborsi si segnano qui sotto con "Ho pagato" e "Confermo".
 // Blocco H: la scelta di "Conti più corti" resta salvata sul dispositivo,
-// per ogni viaggio (si cancella all'uscita con le altre preferenze).
+// per ogni viaggio (si cancella all'uscita con le altre preferenze), e
+// Hikari dice quanti rimborsi bastano (tavola SpeseConti).
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,6 +13,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_min_transfers.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_user_balances.dart';
@@ -86,6 +89,13 @@ class _SituationState extends State<SpeseV2Situation> {
       key: const Key('spese-v2-situation'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (count > 0) ...[
+          AmaterasuHikariNote(
+            text: l10n.speseHikariShortest(count),
+            mood: HikariMoods.tip,
+          ),
+          const SizedBox(height: AmaterasuSpacing.md),
+        ],
         Text(l10n.speseSituationTitle, style: _title),
         const SizedBox(height: AmaterasuSpacing.sm),
         Wrap(

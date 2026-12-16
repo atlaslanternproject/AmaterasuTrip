@@ -2253,6 +2253,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get speseShortestNote => 'È una proposta: ogni rimborso si segna poi qui sotto con \"Ho pagato\" e \"Confermo\".';
 
   @override
+  String speseHikariShortest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Con $count rimborsi siete tutti pari. Ho già fatto io i conti più corti.',
+      one: 'Con 1 rimborso siete tutti pari. Ho già fatto io i conti più corti.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String speseDailyGroup(String value) {
     return 'Gruppo: $value al giorno';
   }

@@ -828,6 +828,8 @@
   "@speseShortestCount": {"placeholders":{"count":{"type":"int"}}},
   "speseShortestNone": "No reimbursements needed",
   "speseShortestNote": "It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".",
+  "speseHikariShortest": "{count, plural, =1{With 1 refund you are all even. I already worked out the shortest settle-up.} other{With {count} refunds you are all even. I already worked out the shortest settle-up.}}",
+  "@speseHikariShortest": {"placeholders":{"count":{"type":"int"}}},
   "speseDailyGroup": "Group: {value} per day",
   "@speseDailyGroup": {"placeholders":{"value":{"type":"String"}}},
   "speseDailyMine": "You: {value} per day",

@@ -4325,6 +4325,12 @@ abstract class AppLocalizations {
   /// **'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".'**
   String get speseShortestNote;
 
+  /// No description provided for @speseHikariShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{With 1 refund you are all even. I already worked out the shortest settle-up.} other{With {count} refunds you are all even. I already worked out the shortest settle-up.}}'**
+  String speseHikariShortest(int count);
+
   /// No description provided for @speseDailyGroup.
   ///
   /// In en, this message translates to:

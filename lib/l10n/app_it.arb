@@ -828,6 +828,8 @@
   "@speseShortestCount": {"placeholders":{"count":{"type":"int"}}},
   "speseShortestNone": "Nessun rimborso da fare",
   "speseShortestNote": "È una proposta: ogni rimborso si segna poi qui sotto con \"Ho pagato\" e \"Confermo\".",
+  "speseHikariShortest": "{count, plural, =1{Con 1 rimborso siete tutti pari. Ho già fatto io i conti più corti.} other{Con {count} rimborsi siete tutti pari. Ho già fatto io i conti più corti.}}",
+  "@speseHikariShortest": {"placeholders":{"count":{"type":"int"}}},
   "speseDailyGroup": "Gruppo: {value} al giorno",
   "@speseDailyGroup": {"placeholders":{"value":{"type":"String"}}},
   "speseDailyMine": "Tu: {value} al giorno",

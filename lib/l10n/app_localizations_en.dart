@@ -2253,6 +2253,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseShortestNote => 'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".';
 
   @override
+  String speseHikariShortest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'With $count refunds you are all even. I already worked out the shortest settle-up.',
+      one: 'With 1 refund you are all even. I already worked out the shortest settle-up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String speseDailyGroup(String value) {
     return 'Group: $value per day';
   }
