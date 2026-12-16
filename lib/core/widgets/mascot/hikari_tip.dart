@@ -2,14 +2,19 @@
 // fumetto e "Ho capito". Compare solo con l'interruttore della mascotte
 // acceso e i suggerimenti attivi in Impostazioni > Aspetto. Blocco J: con
 // [framed] sta in una card (in basso, sopra la pagina); mentre si vede, le
-// altre Hikari della pagina si nascondono.
+// altre Hikari della pagina si nascondono. Blocco B: con [popup] e
+// amaterasuLucienPopupsEnabled è un popup al centro (card comune).
 
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../config/amaterasu_flags.dart';
 import '../../theme/amaterasu_spacing.dart';
+import '../../theme/amaterasu_colors.dart';
+import '../../theme/amaterasu_layout.dart';
+import '../buttons/amaterasu_button.dart';
 import '../cards/amaterasu_card_surface.dart';
+import '../dialogs/amaterasu_popup_card.dart';
 import 'amaterasu_mascot.dart';
 import 'amaterasu_speech_bubble.dart';
 import 'hikari_mood.dart';
@@ -21,6 +26,7 @@ class HikariTip extends StatefulWidget {
     required this.id,
     required this.text,
     this.framed = false,
+    this.popup = false,
   });
 
   /// Stable id: never change it, or the tip shows again.
@@ -31,6 +37,9 @@ class HikariTip extends StatefulWidget {
 
   /// In a card of its own (the tip of the open page).
   final bool framed;
+
+  /// In the centre of the screen, over a veil (the tip of the open page).
+  final bool popup;
 
   @override
   State<HikariTip> createState() => _HikariTipState();
@@ -68,6 +77,7 @@ class _HikariTipState extends State<HikariTip> {
   @override
   Widget build(BuildContext context) {
     if (!_show) return const SizedBox.shrink();
+    if (widget.popup && amaterasuLucienPopupsEnabled) return _popup(context);
     final tip = Padding(
       key: Key('hikari-tip-${widget.id}'),
       padding: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
@@ -103,4 +113,33 @@ class _HikariTipState extends State<HikariTip> {
       child: tip,
     );
   }
+
+  Widget _popup(BuildContext context) => Stack(
+    key: Key('hikari-tip-${widget.id}'),
+    children: [
+      const ModalBarrier(color: AmaterasuColors.popupVeil, dismissible: false),
+      Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AmaterasuSpacing.lg),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.popupMaxWidth,
+            ),
+            child: AmaterasuPopupCard(
+              keyPrefix: 'hikari-tip',
+              mood: HikariMoods.tip,
+              line: widget.text,
+              actions: [
+                AmaterasuButton.primary(
+                  key: Key('hikari-tip-ok-${widget.id}'),
+                  label: AppLocalizations.of(context)!.mascotTipOk,
+                  onPressed: _dismiss,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }

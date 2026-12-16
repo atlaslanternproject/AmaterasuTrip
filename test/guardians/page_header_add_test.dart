@@ -54,7 +54,11 @@ void main() {
           RegExp(r'class _?\w*Card\b[^{]*extends').hasMatch(file.source) &&
           file.source.contains('BoxDecoration('),
       exceptions: exceptions,
-      allowedPrefixes: const ['lib/core/widgets/cards/'],
+      allowedPrefixes: const [
+        'lib/core/widgets/cards/',
+        // Blocco B: la card comune dei popup.
+        'lib/core/widgets/dialogs/amaterasu_popup_card.dart',
+      ],
     );
     expect(result.offenders, isEmpty, reason: 'Usa una card comune.');
     expect(

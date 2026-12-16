@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.148.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): popup nuovi. Ogni popup è una card al centro con Hikari più grande che esce dal bordo alto e dice la sua frase nel fumetto, il titolo al centro e i pulsanti affiancati; anche i suggerimenti di Hikari diventano un popup al centro, così non coprono più le card."],
+      "en": ["2.0.0 look (in preparation, not visible yet): new popups. Every popup is a card in the centre with a bigger Hikari leaning out of the top edge and speaking in her bubble, the title in the middle and the buttons side by side; Hikari's tips also become a popup in the centre, so they no longer cover the cards."]
+    },
+    {
       "version": "1.147.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): spazi e sfondo. Un solo sfondo da bordo a bordo, senza bande ai lati; le pagine dello stesso tipo hanno la stessa larghezza; spazi solo dalla scala 4/8/12/16/24/32; Accessibilità con le voci raccolte in card; \"Amaterasu Trip\" scritto per intero nella barra laterale; negli Alloggi \"Aggiungi\" scritto su computer."],

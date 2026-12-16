@@ -58,6 +58,7 @@ abstract final class AmaterasuWhatsNew {
   static Future<void> show(BuildContext context, AmaterasuVersionNews entry) =>
       showAmaterasuSheet<void>(
         context,
+        mood: HikariMoods.whatsNew,
         builder: (sheetContext) {
           final l10n = AppLocalizations.of(sheetContext)!;
           final lang = Localizations.localeOf(sheetContext).languageCode;
@@ -67,7 +68,8 @@ abstract final class AmaterasuWhatsNew {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (amaterasuMascotEnabled)
+                // Blocco B: Hikari sta già in testa alla card del popup.
+                if (amaterasuMascotEnabled && !amaterasuLucienPopupsEnabled)
                   const Padding(
                     padding: EdgeInsets.only(bottom: AmaterasuSpacing.sm),
                     child: AmaterasuMascot(
@@ -118,6 +120,7 @@ abstract final class AmaterasuWhatsNew {
     if (!context.mounted) return;
     await showAmaterasuSheet<void>(
       context,
+      mood: HikariMoods.whatsNew,
       builder: (sheetContext) {
         final l10n = AppLocalizations.of(sheetContext)!;
         final lang = Localizations.localeOf(sheetContext).languageCode;

@@ -29,12 +29,19 @@ final amaterasuToastHikariShown = ValueNotifier<bool>(false);
 /// della pagina si nascondono finché resta.
 final amaterasuTipShown = ValueNotifier<bool>(false);
 
+/// Blocco B: how many popups with Hikari are open; while one is, the
+/// Hikari of the page hide.
+final amaterasuPopupHikariCount = ValueNotifier<int>(0);
+
 /// Whether a Hikari must hide because another one owns the screen.
 bool amaterasuMascotHidden({
   bool inToast = false,
   bool keepOffline = false,
   bool inTip = false,
+  bool inPopup = false,
 }) {
+  if (inPopup) return false;
+  if (amaterasuPopupHikariCount.value > 0) return true;
   if (inToast) return false;
   if (amaterasuToastHikariShown.value) return true;
   if (keepOffline) return false;
@@ -50,6 +57,7 @@ class AmaterasuMascot extends StatefulWidget {
     this.keepOffline = false,
     this.inToast = false,
     this.inTip = false,
+    this.inPopup = false,
   });
 
   final HikariMood mood;
@@ -63,6 +71,9 @@ class AmaterasuMascot extends StatefulWidget {
 
   /// The Hikari of the tip card.
   final bool inTip;
+
+  /// The Hikari of a popup (blocco B): it stays, the page ones hide.
+  final bool inPopup;
 
   @override
   State<AmaterasuMascot> createState() => _AmaterasuMascotState();
@@ -158,10 +169,12 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
         amaterasuOfflineCardShown,
         amaterasuToastHikariShown,
         amaterasuTipShown,
+        amaterasuPopupHikariCount,
       ]),
       builder: (_, child) =>
           amaterasuMascotHidden(
             inToast: widget.inToast,
+            inPopup: widget.inPopup,
             keepOffline: widget.keepOffline,
             inTip: widget.inTip,
           )

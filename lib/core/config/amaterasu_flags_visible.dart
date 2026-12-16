@@ -127,3 +127,7 @@ const bool amaterasuTipsEnabled = amaterasuPreview;
 /// Correzioni del 16/12 (blocco A): un solo fondo #1A0B08 da bordo a
 /// bordo, larghezze e spazi uguali per le pagine dello stesso tipo.
 const bool amaterasuSpacesV2Enabled = amaterasuPreview;
+
+/// Correzioni del 16/12 (blocco B): un solo popup al centro, come quelli
+/// di Lucien, con Hikari grande che esce dal bordo alto e il suo fumetto.
+const bool amaterasuLucienPopupsEnabled = amaterasuPreview;

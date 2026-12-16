@@ -19,6 +19,13 @@ al posto del fondo scuro delle pagine, i numeri degli spazi diventano token
 (legacy = stesso valore da spento); (c) tocca 120 file solo nei valori;
 test: guardiani (nuovo spacing_scale_test), golden, check_all completo.
 
+### B - Popup come Lucien (v2/popup-lucien, 1.148.0)
+Valutazione (regola 1): (a) esistevano showAmaterasuSheet, la conferma,
+showAmaterasuFormDialog, HikariTip e AmaterasuMascot; (b) si aggiunge UNA
+card (AmaterasuPopupCard + fumetto) usata da tutti e quattro, senza varianti;
+(c) tocca solo lib/core/widgets (dialogs, mascot) e le Novità; test: nuovo
+amaterasu_popup_card_test, core, guardiani, check_all.
+
 ## Giro del 15/12/2026 (prompt "secondo giro lungo")
 ### B1 - Completamento UI (ui/completamento, 1.125.7)
 Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e

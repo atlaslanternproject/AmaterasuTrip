@@ -2,7 +2,8 @@
 // principale e secondario. Le azioni distruttive sono rosse e chiedono una
 // seconda conferma nello stesso pannello (niente popup sopra popup). Con la
 // mascotte accesa, nelle azioni distruttive Hikari "seria" prende il posto
-// dell'icona (o l'espressione scelta con [mascot]).
+// dell'icona (o l'espressione scelta con [mascot]). Blocco B: con
+// amaterasuLucienPopupsEnabled è la card comune (AmaterasuPopupCard).
 
 import 'package:flutter/material.dart';
 
@@ -14,6 +15,7 @@ import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_sheet.dart';
+import 'amaterasu_confirm_lucien.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -44,6 +46,7 @@ Future<bool> confirmAmaterasuAction(
 }) async {
   final result = await showAmaterasuSheet<bool>(
     context,
+    bare: true,
     builder: (_) => _ConfirmPanel(
       title: title,
       body: body,
@@ -102,6 +105,20 @@ class _ConfirmPanelState extends State<_ConfirmPanel> {
     void confirm() => widget.destructive && !_second
         ? setState(() => _second = true)
         : Navigator.pop(context, true);
+    if (amaterasuLucienPopupsEnabled) {
+      return amaterasuConfirmCard(
+        context,
+        mood: mood ?? HikariMood.neutra,
+        title: widget.title,
+        body: widget.body,
+        second: _second,
+        destructive: widget.destructive,
+        keyPrefix: widget.keyPrefix,
+        cancelLabel: widget.cancelLabel ?? l10n.uiCancel,
+        confirmLabel: _second ? l10n.uiConfirmYes : widget.confirmLabel,
+        onConfirm: confirm,
+      );
+    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AmaterasuSpacing.lg,

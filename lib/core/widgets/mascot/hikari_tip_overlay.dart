@@ -1,12 +1,14 @@
 // Suggerimento di Hikari della schermata aperta (blocco J,
 // amaterasuTipsEnabled): in basso, sopra la barra, lo stesso HikariTip di
 // sempre scelto dal percorso della pagina. Si vede una volta sola; non c'è
-// senza rete (lì parla la card "Senza rete").
+// senza rete (lì parla la card "Senza rete"). Blocco B: con
+// amaterasuLucienPopupsEnabled è un popup al centro (correzioni 16/12, 6).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/network/amaterasu_online_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -32,6 +34,17 @@ class HikariTipOverlay extends ConsumerWidget {
           AppLocalizations,
         );
         if (id == null || l10n == null) return const SizedBox.shrink();
+        if (amaterasuLucienPopupsEnabled) {
+          return Material(
+            type: MaterialType.transparency,
+            child: HikariTip(
+              key: ValueKey('tip-$id'),
+              id: 'page.$id',
+              text: hikariTipText(l10n, id),
+              popup: true,
+            ),
+          );
+        }
         return SafeArea(
           child: Align(
             alignment: Alignment.bottomCenter,
