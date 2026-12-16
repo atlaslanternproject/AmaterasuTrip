@@ -20,6 +20,7 @@ import 'budget_people.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_card_line.dart';
 
 part 'budget_expense_details_dialog_labels.dart';
 part 'budget_expense_details_dialog_shown.dart';
@@ -106,14 +107,32 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Text(
-                        _categoryLabel(category, it),
-                        style: const TextStyle(
-                          color: AmaterasuColors.textSecondary,
+                      // Spese v2, blocco H: una riga come la tavola
+                      // SpesaDettaglio (categoria · giorno · tipo · pagato da).
+                      if (amaterasuSpeseV2Enabled) ...[
+                        SpeseV2CardLine(
+                          api: api,
+                          data: expense,
+                          category: [
+                            _categoryLabel(category, it),
+                            if (day != null) AmaterasuDates.day(context, day),
+                            isPrivate
+                                ? l10n.budgetKindPersonal
+                                : l10n.budgetKindGroup,
+                          ].join(' · '),
+                          private: isPrivate,
                         ),
-                      ),
-                      const SizedBox(height: 18),
-                      if (day != null) Text(AmaterasuDates.day(context, day)),
+                        const SizedBox(height: 18),
+                      ] else ...[
+                        Text(
+                          _categoryLabel(category, it),
+                          style: const TextStyle(
+                            color: AmaterasuColors.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        if (day != null) Text(AmaterasuDates.day(context, day)),
+                      ],
                       if (expense['createdByUid'] == api.currentUid)
                         FutureBuilder<String>(
                           future: api.tripCurrency(),
