@@ -2831,6 +2831,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mascotTipOk => 'Got it';
 
   @override
+  String get welcomeTitle1 => 'Hi, I am Hikari';
+
+  @override
+  String get welcomeBody1 => 'I will keep you company on your trip: here you write, organise and find everything in one place.';
+
+  @override
+  String get welcomeTitle2 => 'First, create the trip';
+
+  @override
+  String get welcomeBody2 => 'In Trips tap \"New trip\": name, dates and destination. You can add the rest whenever you like.';
+
+  @override
+  String get welcomeTitle3 => 'Before, During, After';
+
+  @override
+  String get welcomeBody3 => 'The trip Home changes with the dates: before it helps you get ready, during it shows the day, after it gathers your memories.';
+
+  @override
+  String get welcomeTitle4 => 'Expenses and Balances';
+
+  @override
+  String get welcomeBody4 => 'Note group and personal expenses. In Balances you see who owes whom and record the reimbursements.';
+
+  @override
+  String get welcomeTitle5 => 'All set';
+
+  @override
+  String get welcomeBody5 => 'If you have a doubt, Support has the frequently asked questions. Have a good trip!';
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String welcomeStep(int step, int total) {
+    return '$step of $total';
+  }
+
+  @override
   String get tipHome => 'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.';
 
   @override

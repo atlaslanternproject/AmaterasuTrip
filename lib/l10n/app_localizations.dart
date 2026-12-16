@@ -5345,6 +5345,90 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get mascotTipOk;
 
+  /// No description provided for @welcomeTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I am Hikari'**
+  String get welcomeTitle1;
+
+  /// No description provided for @welcomeBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'I will keep you company on your trip: here you write, organise and find everything in one place.'**
+  String get welcomeBody1;
+
+  /// No description provided for @welcomeTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'First, create the trip'**
+  String get welcomeTitle2;
+
+  /// No description provided for @welcomeBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Trips tap \"New trip\": name, dates and destination. You can add the rest whenever you like.'**
+  String get welcomeBody2;
+
+  /// No description provided for @welcomeTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Before, During, After'**
+  String get welcomeTitle3;
+
+  /// No description provided for @welcomeBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip Home changes with the dates: before it helps you get ready, during it shows the day, after it gathers your memories.'**
+  String get welcomeBody3;
+
+  /// No description provided for @welcomeTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses and Balances'**
+  String get welcomeTitle4;
+
+  /// No description provided for @welcomeBody4.
+  ///
+  /// In en, this message translates to:
+  /// **'Note group and personal expenses. In Balances you see who owes whom and record the reimbursements.'**
+  String get welcomeBody4;
+
+  /// No description provided for @welcomeTitle5.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get welcomeTitle5;
+
+  /// No description provided for @welcomeBody5.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have a doubt, Support has the frequently asked questions. Have a good trip!'**
+  String get welcomeBody5;
+
+  /// No description provided for @welcomeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get welcomeNext;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} of {total}'**
+  String welcomeStep(int step, int total);
+
   /// No description provided for @tipHome.
   ///
   /// In en, this message translates to:

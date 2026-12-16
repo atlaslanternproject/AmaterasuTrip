@@ -213,3 +213,11 @@ const bool amaterasuBugPrivacyEnabled = amaterasuPreview;
 /// soldi "6.120 €") e parole del glossario (Registro modifiche, Bucket
 /// list, Conti, niente "UTC").
 const bool amaterasuFormattatoriEnabled = amaterasuPreview;
+
+/// Quinto giro (16/12, blocco D): un solo popup al centro (Filtri compresi),
+/// passaggio tra le pagine senza due pagine sovrapposte.
+const bool amaterasuPopupUnicoEnabled = amaterasuPreview;
+
+/// Quinto giro, scelta 1: giro di benvenuto alla prima apertura (4-5
+/// schermate con Hikari) al posto dei suggerimenti su ogni pagina.
+const bool amaterasuGiroBenvenutoEnabled = amaterasuPreview;

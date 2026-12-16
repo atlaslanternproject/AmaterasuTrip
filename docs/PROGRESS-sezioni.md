@@ -12,6 +12,18 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### D - Popup unico (v2/popup-unico, 1.168.0)
+Esiste già? showAmaterasuSheet e AmaterasuPopupCard sì: i Filtri li riusano
+identici (lucien, mood "scelta"); nuovi solo il giro di benvenuto
+(HikariWelcomeTour, 5 passi nel popup comune, visto una volta per
+dispositivo, solo con accesso fatto, sostituisce HikariTipOverlay) e la
+transizione comune delle pagine (dissolvenza, Riduci animazioni = niente).
+Tocca app.dart, filtri, popup card (il conteggio delle Hikari scende dopo il
+fotogramma: un popup tolto durante un ridisegno dava errore). Interruttori
+amaterasuPopupUnicoEnabled e amaterasuGiroBenvenutoEnabled (anteprima).
+Guardiano nuovo: showModalBottomSheet solo nei componenti comuni (11 file
+"da sistemare" in eccezione). Test: hikari_welcome_tour_test (5).
+
 ### C - Formattatori (v2/formattatori, 1.167.0)
 - Valutazione: date quasi tutte da AmaterasuDates.day (63 punti), soldi da
   BudgetMoneyFormatter (41 file): cambiati i due comuni invece delle

@@ -16,6 +16,9 @@ import '../features/profile/providers/user_provider.dart';
 import '../features/settings/providers/language_provider.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_page_transitions.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_welcome_tour.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class AmaterasuTripApp extends ConsumerStatefulWidget {
   const AmaterasuTripApp({super.key});
@@ -94,6 +97,11 @@ class _AmaterasuTripAppState extends ConsumerState<AmaterasuTripApp>
     }
   }
 
+  /// Signed in or not, for the welcome tour (opened once).
+  late final Stream<bool> _signedIn = FirebaseAuth.instance
+      .authStateChanges()
+      .map((user) => user != null);
+
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(languageProvider);
@@ -108,7 +116,12 @@ class _AmaterasuTripAppState extends ConsumerState<AmaterasuTripApp>
 
     return MaterialApp.router(
       title: 'Amaterasu Trip',
-      theme: access.themeOf(appTheme),
+      theme: amaterasuPopupUnicoEnabled
+          // Quinto giro (blocco D): never two pages on top of each other.
+          ? access
+                .themeOf(appTheme)
+                .copyWith(pageTransitionsTheme: amaterasuPageTransitionsTheme)
+          : access.themeOf(appTheme),
       routerConfig: amaterasuRouter,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -127,7 +140,11 @@ class _AmaterasuTripAppState extends ConsumerState<AmaterasuTripApp>
                   // Decisione 11: card fissa "Senza rete".
                   const AmaterasuOfflineCard(),
                   // Blocco J: suggerimento di Hikari della pagina aperta.
-                  if (amaterasuTipsEnabled)
+                  // Quinto giro (scelta 1): the welcome tour instead of a
+                  // tip on every page.
+                  if (amaterasuGiroBenvenutoEnabled)
+                    HikariWelcomeGate(signedIn: _signedIn)
+                  else if (amaterasuTipsEnabled)
                     HikariTipOverlay(router: amaterasuRouter),
                 ],
               )

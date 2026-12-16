@@ -2831,6 +2831,50 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mascotTipOk => 'Ho capito';
 
   @override
+  String get welcomeTitle1 => 'Ciao, sono Hikari';
+
+  @override
+  String get welcomeBody1 => 'Ti accompagno nel tuo viaggio: qui scrivi, organizzi e ritrovi tutto in un posto solo.';
+
+  @override
+  String get welcomeTitle2 => 'Prima crea il viaggio';
+
+  @override
+  String get welcomeBody2 => 'In Viaggi tocca \"Nuovo viaggio\": nome, date e destinazione. Il resto lo aggiungi quando vuoi.';
+
+  @override
+  String get welcomeTitle3 => 'Prima, Durante, Dopo';
+
+  @override
+  String get welcomeBody3 => 'La Home del viaggio cambia con le date: prima ti aiuta a prepararti, durante mostra la giornata, dopo raccoglie i ricordi.';
+
+  @override
+  String get welcomeTitle4 => 'Spese e Conti';
+
+  @override
+  String get welcomeBody4 => 'Segna le spese di gruppo e quelle personali. In Conti vedi chi deve a chi e segni i rimborsi.';
+
+  @override
+  String get welcomeTitle5 => 'Tutto pronto';
+
+  @override
+  String get welcomeBody5 => 'Se hai un dubbio, in Supporto trovi le domande frequenti. Buon viaggio!';
+
+  @override
+  String get welcomeNext => 'Avanti';
+
+  @override
+  String get welcomeStart => 'Inizia';
+
+  @override
+  String get welcomeSkip => 'Salta';
+
+  @override
+  String welcomeStep(int step, int total) {
+    return '$step di $total';
+  }
+
+  @override
   String get tipHome => 'Qui trovi il viaggio in corso o il prossimo, con quello che serve oggi. Tocca una card per entrare nel viaggio.';
 
   @override

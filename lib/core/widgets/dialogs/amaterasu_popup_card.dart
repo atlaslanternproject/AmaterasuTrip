@@ -172,7 +172,13 @@ class _PopupHikariState extends State<_PopupHikari> {
 
   @override
   void dispose() {
-    if (_counted) amaterasuPopupHikariCount.value--;
+    // After the frame too: a popup removed during a rebuild (the welcome
+    // tour) must not rebuild the page Hikari while the tree is locked.
+    if (_counted) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => amaterasuPopupHikariCount.value--,
+      );
+    }
     super.dispose();
   }
 

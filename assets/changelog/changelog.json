@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.168.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: un giro di benvenuto con Hikari alla prima apertura, al posto dei suggerimenti su ogni pagina.","I Filtri si aprono nel popup comune.","Il cambio di pagina è una dissolvenza leggera, ferma con Riduci animazioni."],
+      "en": ["In preview: a welcome tour with Hikari the first time you open the app, instead of tips on every page.","Filters open in the common popup.","Changing page is a light fade, still with Reduce motion."]
+    },
+    {
       "version": "1.167.0",
       "date": "2026-12-16",
       "it": ["In anteprima: date e importi scritti sempre allo stesso modo, come \"ven 13 ago\" e \"6.120 €\".","Un nome solo per ogni cosa: Registro modifiche, Bucket list, Conti.","I fusi orari si leggono come \"fuso +9\"."],
