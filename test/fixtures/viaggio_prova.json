@@ -1,0 +1,54 @@
+{
+  "_nota": "Viaggio di prova (quinto giro, scelta 5): solo nei test e nell'emulatore. Persone finte, solo username, ruoli OWNER e TRAVELER, soldi in unita minime intere.",
+  "tripId": "viaggio-prova",
+  "trip": {
+    "name": "Kyoto in autunno (prova)",
+    "destination": "Kyoto, Giappone",
+    "currency": "EUR",
+    "startDate": "2027-11-05",
+    "endDate": "2027-11-12",
+    "status": "active",
+    "ownerUid": "prova-anna",
+    "memberUids": ["prova-anna", "prova-bruno", "prova-chiara"]
+  },
+  "members": [
+    {"uid": "prova-anna", "username": "anna_prova", "role": "OWNER"},
+    {"uid": "prova-bruno", "username": "bruno_prova", "role": "TRAVELER"},
+    {"uid": "prova-chiara", "username": "chiara_prova", "role": "TRAVELER"}
+  ],
+  "expenses": [
+    {
+      "id": "prova-hotel",
+      "title": "Ryokan vicino a Gion",
+      "category": "accommodation",
+      "day": "2027-11-05",
+      "createdByUid": "prova-anna",
+      "participantUids": ["prova-anna", "prova-bruno", "prova-chiara"],
+      "total": {"currency": "EUR", "minorUnits": 90000},
+      "shares": {"prova-anna": 30000, "prova-bruno": 30000, "prova-chiara": 30000},
+      "advances": {"prova-anna": 90000}
+    },
+    {
+      "id": "prova-treno",
+      "title": "Shinkansen da Tokyo",
+      "category": "transport",
+      "day": "2027-11-05",
+      "createdByUid": "prova-bruno",
+      "participantUids": ["prova-anna", "prova-bruno", "prova-chiara"],
+      "total": {"currency": "JPY", "minorUnits": 41700},
+      "shares": {"prova-anna": 13900, "prova-bruno": 13900, "prova-chiara": 13900},
+      "advances": {"prova-bruno": 41700}
+    },
+    {
+      "id": "prova-cena",
+      "title": "Cena a Pontocho",
+      "category": "food",
+      "day": "2027-11-07",
+      "createdByUid": "prova-chiara",
+      "participantUids": ["prova-bruno", "prova-chiara"],
+      "total": {"currency": "JPY", "minorUnits": 12001},
+      "shares": {"prova-bruno": 6001, "prova-chiara": 6000},
+      "advances": {"prova-chiara": 12001}
+    }
+  ]
+}

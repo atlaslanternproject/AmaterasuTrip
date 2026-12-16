@@ -12,6 +12,17 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### M - Collaudo (v2/collaudo, 1.174.0)
+L (Impostazioni) saltato: modulo approvato, serve l'ok. Viaggio di prova
+(scelta 5) solo nei dati dei test: test/fixtures/viaggio_prova.json con il
+suo test (quote e anticipi interi che sommano al totale, solo OWNER e
+TRAVELER, solo username). tool/crea_viaggio_prova.cjs lo scrive SOLO
+nell'emulatore (rifiuta senza FIRESTORE_EMULATOR_HOST e senza progetto
+demo-...): non lanciato. tool/collaudo_anteprima.sh legge solo pagine
+pubbliche di un canale amaterasutrip--* (risposta, versione, intestazioni):
+non lanciato. Fotografie: test/screenshots/screenshot_kit.dart comune,
+in più Altro e Home del viaggio (saltate di serie).
+
 ### I - Residui e accesso (v2/residui-accesso, 1.173.0)
 Esiste già? I campi comuni sì: ricevono in più autofillHints,
 textInputAction e onSubmitted (facoltativi, nessun cambio se non passati).

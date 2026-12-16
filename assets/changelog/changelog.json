@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.174.0",
+      "date": "2026-12-16",
+      "it": ["Controlli interni: un viaggio di prova con persone finte, usato solo nei test.","Fotografie automatiche delle pagine dell'anteprima su telefono e computer."],
+      "en": ["Internal checks: a sample trip with fake people, used only in tests.","Automatic pictures of the preview pages on phone and computer."]
+    },
+    {
       "version": "1.173.0",
       "date": "2026-12-16",
       "it": ["In anteprima: Accedi e Registrati funzionano con i gestori di password del browser.","Invio passa al campo dopo e, sulla password, accede.","Le note automatiche (indirizzi per il taxi, numeri di emergenza) si copiano con un tocco."],
