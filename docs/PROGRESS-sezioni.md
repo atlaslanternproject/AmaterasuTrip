@@ -61,6 +61,17 @@ ricerca, poi "Scrivici" con le stesse card) dietro
 amaterasuSupportoFaqEnabled SPENTO anche in anteprima; (c) tocca Esporta
 dati e Supporto; test: FAQ, link, check_all.
 
+### E - Hai speso (v2/spese-totale, 1.161.0)
+- Valutazione: il totale in valute diverse non esisteva; nuova function
+  updateBudgetSpending (trigger sulle spese condivise) che riusa la stessa
+  formula di convertMinor e la stessa tabella dei decimali (test che le
+  confronta). L'app legge 1 documento: trips/{id}/budgetSpending/{uid}.
+- Regola nuova budgetSpending: solo lettura del proprio documento, nessuna
+  scrittura dall'app, nessuna regola esistente cambia (2 test). NON
+  pubblicate: né la function né la regola.
+- App: SpeseV2SpentRow dietro amaterasuSpeseTotaleEnabled; senza riepilogo
+  o con errore la riga non compare. "gruppo" = spese a cui partecipi.
+
 ## Correzioni dell'anteprima del 16/12/2026, giro 2
 ### A - Pannello info unico (v2/pannello-info, 1.153.0)
 Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la

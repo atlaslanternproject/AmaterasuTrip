@@ -24,8 +24,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_expense_table.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
-
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_conti_page.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_spent_row.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_expenses_export_button.dart';

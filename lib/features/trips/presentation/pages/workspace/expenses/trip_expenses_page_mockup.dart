@@ -38,11 +38,22 @@ extension _TripExpensesPageMockup on _TripExpensesPageState {
   }
 
   /// "La tua situazione" in two tiles with the Conti button.
-  Widget _situationTiles(String shown) => BudgetUserSettlementSummary(
-    api: _api,
-    displayCurrency: shown,
-    onConti: () => _openConti(shown),
-  );
+  Widget _situationTiles(String shown) {
+    final tiles = BudgetUserSettlementSummary(
+      api: _api,
+      displayCurrency: shown,
+      onConti: () => _openConti(shown),
+    );
+    // Terzo giro, blocco E: "Hai speso X · gruppo Y" from the server.
+    if (!amaterasuSpeseTotaleEnabled) return tiles;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        tiles,
+        SpeseV2SpentRow(summary: _api.spendingSummary),
+      ],
+    );
+  }
 
   /// Budget per categoria and, under it, my budget.
   List<Widget> _budgetBlocks(String currency, String shown) => [

@@ -4433,6 +4433,18 @@ abstract class AppLocalizations {
   /// **'Balances'**
   String get speseContiOpen;
 
+  /// No description provided for @speseSpentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {mine} · group {group}'**
+  String speseSpentLine(String mine, String group);
+
+  /// No description provided for @speseSpentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense not counted yet: its rate is missing} other{{count} expenses not counted yet: their rate is missing}}'**
+  String speseSpentMissing(int count);
+
   /// No description provided for @speseTitle.
   ///
   /// In en, this message translates to:

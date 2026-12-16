@@ -555,6 +555,14 @@ service cloud.firestore {
         }
       }
 
+      // "Hai speso X · gruppo Y" (terzo giro, blocco E, NON pubblicata): il
+      // riepilogo lo scrive solo il server (updateBudgetSpending); ognuno
+      // legge soltanto il suo documento, nessuno lo scrive dall'app.
+      match /budgetSpending/{uid} {
+        allow get: if budgetActiveMember() && request.auth.uid == uid;
+        allow list, create, update, delete: if false;
+      }
+
       // Budget 2 (v1.109.0): planned amounts per category, compared with
       // the expenses in the app (no money calculation, no balance).
       function validBudgetPlan(data) {

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.161.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: nelle Spese vedi quanto hai speso tu e il gruppo, nella valuta del viaggio.","La riga compare quando il riepilogo è pronto."],
+      "en": ["In preview: in Expenses you see how much you and the group spent, in the trip currency.","The line appears when the summary is ready."]
+    },
+    {
       "version": "1.160.0",
       "date": "2026-12-16",
       "it": ["In anteprima: in Esporta dati trovi il Report spese di ogni viaggio.","Un tocco apre Esporta del viaggio, dove si scarica."],

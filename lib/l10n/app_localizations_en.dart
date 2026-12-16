@@ -2315,6 +2315,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseContiOpen => 'Balances';
 
   @override
+  String speseSpentLine(String mine, String group) {
+    return 'You spent $mine · group $group';
+  }
+
+  @override
+  String speseSpentMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses not counted yet: their rate is missing',
+      one: '1 expense not counted yet: its rate is missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get speseTitle => 'Expenses';
 
   @override

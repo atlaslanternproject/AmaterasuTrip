@@ -189,3 +189,8 @@ const bool amaterasuEsportaReportEnabled = amaterasuPreview;
 /// per gruppi, ricerca, Scrivici). SPENTO anche in anteprima finché Yato
 /// non approva docs/v2.0.0/FAQ-BOZZA.md.
 const bool amaterasuSupportoFaqEnabled = false;
+
+/// Terzo giro (16/12, blocco E): riga "Hai speso X · gruppo Y" nelle Spese,
+/// dal riepilogo scritto dal server (function non ancora pubblicata: finché
+/// manca la riga non compare).
+const bool amaterasuSpeseTotaleEnabled = amaterasuPreview;

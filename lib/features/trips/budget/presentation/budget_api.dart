@@ -122,6 +122,24 @@ class BudgetApi {
       .where('participantUids', arrayContains: currentUid)
       .snapshots();
 
+  /// "Hai speso X · gruppo Y" (terzo giro, blocco E): the summary the
+  /// server writes for the current traveler. Never an error: without the
+  /// function or the rule (not published yet) it simply gives nothing.
+  Stream<Map<String, dynamic>?> spendingSummary() {
+    try {
+      return _db
+          .collection('trips')
+          .doc(tripId)
+          .collection('budgetSpending')
+          .doc(currentUid)
+          .snapshots()
+          .map((doc) => doc.data())
+          .handleError((Object _) {});
+    } catch (_) {
+      return Stream.value(null);
+    }
+  }
+
   Stream<QuerySnapshot<Map<String, dynamic>>> privateExpenses() => _db
       .collection('trips')
       .doc(tripId)
