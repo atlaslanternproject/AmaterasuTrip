@@ -49,6 +49,18 @@ in più; dietro amaterasuReportCostiEnabled; aspetto del report invariato;
 condivise: le personali non compaiono); test: numeri (trip_pdf_costs),
 report, strumenti, check_all.
 
+### D - Esporta dati e FAQ (v2/esporta-faq, 1.160.0)
+Valutazione (regola 1): (a) il Report spese esiste già in Esporta del
+viaggio; la pagina Supporto aveva solo le card email; (b) niente CSV
+nuovo: in Esporta dati un link per viaggio che apre Esporta del viaggio
+(PrivacyExpensesReportLink, viaggi già letti da userTripsProvider) dietro
+amaterasuEsportaReportEnabled; FAQ in bozza (docs/v2.0.0/FAQ-BOZZA.md, 5
+gruppi, 19 domande, struttura delle FAQ di AtlasLantern letta in sola
+lettura) con i testi in lib/l10n e la sezione SupportFaqSection (gruppi,
+ricerca, poi "Scrivici" con le stesse card) dietro
+amaterasuSupportoFaqEnabled SPENTO anche in anteprima; (c) tocca Esporta
+dati e Supporto; test: FAQ, link, check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026, giro 2
 ### A - Pannello info unico (v2/pannello-info, 1.153.0)
 Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la

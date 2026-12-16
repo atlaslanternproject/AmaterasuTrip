@@ -180,3 +180,12 @@ const bool amaterasuConformitaV2Enabled = amaterasuPreview;
 /// e la spesa collegata di ogni voce, con il totale per sezione (solo dati,
 /// aspetto del report invariato).
 const bool amaterasuReportCostiEnabled = amaterasuPreview;
+
+/// Terzo giro (16/12, blocco D): in Esporta dati il link al Report spese
+/// di ogni viaggio (niente CSV nuovo).
+const bool amaterasuEsportaReportEnabled = amaterasuPreview;
+
+/// Terzo giro (16/12, blocco D): Supporto come la tavola (domande frequenti
+/// per gruppi, ricerca, Scrivici). SPENTO anche in anteprima finché Yato
+/// non approva docs/v2.0.0/FAQ-BOZZA.md.
+const bool amaterasuSupportoFaqEnabled = false;

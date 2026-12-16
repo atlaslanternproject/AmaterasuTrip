@@ -4277,6 +4277,18 @@ abstract class AppLocalizations {
   /// **'Download my data'**
   String get privacyExportButton;
 
+  /// No description provided for @privacyExpensesReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip expenses report is downloaded from the trip Export.'**
+  String get privacyExpensesReportBody;
+
+  /// No description provided for @privacyExpensesReportOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses report · {trip}'**
+  String privacyExpensesReportOpen(String trip);
+
   /// No description provided for @privacyExportBusy.
   ///
   /// In en, this message translates to:
@@ -9964,6 +9976,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No automatic error log and no usage statistics: only what you write reaches us.'**
   String get supportNoTracking;
+
+  /// No description provided for @faqGroup1.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get faqGroup1;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I create a trip?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Trips and tap \"New trip\". Choose name, dates and destination: you can add the rest whenever you like.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What are Before, During and After?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'They are the phases of the trip, set by its dates. The trip Home changes: before it helps you get ready, during it shows the day, after it gathers your memories.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I sign in?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'With your email and a password, or with your Google account.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change the language?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, in Settings > Language: Italian or English.'**
+  String get faqA4;
+
+  /// No description provided for @faqGroup2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip and group'**
+  String get faqGroup2;
+
+  /// No description provided for @faqQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I invite the group?'**
+  String get faqQ5;
+
+  /// No description provided for @faqA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the trip settings, then Travellers and \"Invite traveller\". Share the private link with whoever you want. You can revoke it or create a new one.'**
+  String get faqA5;
+
+  /// No description provided for @faqQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can edit the trip?'**
+  String get faqQ6;
+
+  /// No description provided for @faqA6.
+  ///
+  /// In en, this message translates to:
+  /// **'Every traveller can add and edit the contents. Only the organizer can delete the trip.'**
+  String get faqA6;
+
+  /// No description provided for @faqQ7.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I leave a trip?'**
+  String get faqQ7;
+
+  /// No description provided for @faqA7.
+  ///
+  /// In en, this message translates to:
+  /// **'In Travellers tap your name and then \"Leave trip\". The organizer cannot leave: they can delete the trip.'**
+  String get faqA7;
+
+  /// No description provided for @faqQ8.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the app give directions?'**
+  String get faqQ8;
+
+  /// No description provided for @faqA8.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Tapping \"Directions\" or \"Open in Maps\" opens Google Maps with the route.'**
+  String get faqA8;
+
+  /// No description provided for @faqGroup3.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get faqGroup3;
+
+  /// No description provided for @faqQ9.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the difference between group and personal expenses?'**
+  String get faqQ9;
+
+  /// No description provided for @faqA9.
+  ///
+  /// In en, this message translates to:
+  /// **'Group expenses are split among the travellers and everyone sees them. Personal ones are visible only to you.'**
+  String get faqA9;
+
+  /// No description provided for @faqQ10.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I settle up?'**
+  String get faqQ10;
+
+  /// No description provided for @faqA10.
+  ///
+  /// In en, this message translates to:
+  /// **'In Expenses tap \"Balances\": you see who owes whom. When someone has paid you, even outside the app, tap \"Mark as paid\".'**
+  String get faqA10;
+
+  /// No description provided for @faqQ11.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use different currencies?'**
+  String get faqQ11;
+
+  /// No description provided for @faqA11.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Each expense stays in its own currency. Converted amounts are only a guide and do not change the expense.'**
+  String get faqA11;
+
+  /// No description provided for @faqQ12.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees my personal expenses?'**
+  String get faqQ12;
+
+  /// No description provided for @faqA12.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you. The others see neither the amount nor the title.'**
+  String get faqA12;
+
+  /// No description provided for @faqGroup4.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and privacy'**
+  String get faqGroup4;
+
+  /// No description provided for @faqQ13.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my data?'**
+  String get faqQ13;
+
+  /// No description provided for @faqA13.
+  ///
+  /// In en, this message translates to:
+  /// **'On servers in the European Union. We only save what you write.'**
+  String get faqA13;
+
+  /// No description provided for @faqQ14.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I download my data?'**
+  String get faqQ14;
+
+  /// No description provided for @faqA14.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings > Privacy > Data export: you get a single file with your profile and your trips\' data.'**
+  String get faqA14;
+
+  /// No description provided for @faqQ15.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get faqQ15;
+
+  /// No description provided for @faqA15.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings > Account > Delete account. First delete the trips you organize; you leave the others automatically.'**
+  String get faqA15;
+
+  /// No description provided for @faqQ16.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you collect statistics about me?'**
+  String get faqQ16;
+
+  /// No description provided for @faqA16.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The app uses no usage statistics and no profiling cookies.'**
+  String get faqA16;
+
+  /// No description provided for @faqGroup5.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get faqGroup5;
+
+  /// No description provided for @faqQ17.
+  ///
+  /// In en, this message translates to:
+  /// **'What works without a connection?'**
+  String get faqQ17;
+
+  /// No description provided for @faqA17.
+  ///
+  /// In en, this message translates to:
+  /// **'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.'**
+  String get faqA17;
+
+  /// No description provided for @faqQ18.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem?'**
+  String get faqQ18;
+
+  /// No description provided for @faqA18.
+  ///
+  /// In en, this message translates to:
+  /// **'In Support tap \"Report a problem\": your email app opens with the version already filled in.'**
+  String get faqA18;
+
+  /// No description provided for @faqQ19.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I suggest an idea?'**
+  String get faqQ19;
+
+  /// No description provided for @faqA19.
+  ///
+  /// In en, this message translates to:
+  /// **'In Support tap \"Suggest an idea\": your email app opens.'**
+  String get faqA19;
+
+  /// No description provided for @supportFaqSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the questions'**
+  String get supportFaqSearch;
+
+  /// No description provided for @supportFaqNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No question found.'**
+  String get supportFaqNone;
+
+  /// No description provided for @supportFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get supportFaqTitle;
+
+  /// No description provided for @supportWriteUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us'**
+  String get supportWriteUs;
 
   /// No description provided for @supportComplianceApplies.
   ///

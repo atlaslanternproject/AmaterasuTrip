@@ -2221,6 +2221,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportButton => 'Download my data';
 
   @override
+  String get privacyExpensesReportBody => 'A trip expenses report is downloaded from the trip Export.';
+
+  @override
+  String privacyExpensesReportOpen(String trip) {
+    return 'Expenses report · $trip';
+  }
+
+  @override
   String get privacyExportBusy => 'Preparing the file...';
 
   @override
@@ -5370,6 +5378,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportNoTracking => 'No automatic error log and no usage statistics: only what you write reaches us.';
+
+  @override
+  String get faqGroup1 => 'Getting started';
+
+  @override
+  String get faqQ1 => 'How do I create a trip?';
+
+  @override
+  String get faqA1 => 'Go to Trips and tap \"New trip\". Choose name, dates and destination: you can add the rest whenever you like.';
+
+  @override
+  String get faqQ2 => 'What are Before, During and After?';
+
+  @override
+  String get faqA2 => 'They are the phases of the trip, set by its dates. The trip Home changes: before it helps you get ready, during it shows the day, after it gathers your memories.';
+
+  @override
+  String get faqQ3 => 'How do I sign in?';
+
+  @override
+  String get faqA3 => 'With your email and a password, or with your Google account.';
+
+  @override
+  String get faqQ4 => 'Can I change the language?';
+
+  @override
+  String get faqA4 => 'Yes, in Settings > Language: Italian or English.';
+
+  @override
+  String get faqGroup2 => 'Trip and group';
+
+  @override
+  String get faqQ5 => 'How do I invite the group?';
+
+  @override
+  String get faqA5 => 'Open the trip settings, then Travellers and \"Invite traveller\". Share the private link with whoever you want. You can revoke it or create a new one.';
+
+  @override
+  String get faqQ6 => 'Who can edit the trip?';
+
+  @override
+  String get faqA6 => 'Every traveller can add and edit the contents. Only the organizer can delete the trip.';
+
+  @override
+  String get faqQ7 => 'How do I leave a trip?';
+
+  @override
+  String get faqA7 => 'In Travellers tap your name and then \"Leave trip\". The organizer cannot leave: they can delete the trip.';
+
+  @override
+  String get faqQ8 => 'Does the app give directions?';
+
+  @override
+  String get faqA8 => 'No. Tapping \"Directions\" or \"Open in Maps\" opens Google Maps with the route.';
+
+  @override
+  String get faqGroup3 => 'Expenses';
+
+  @override
+  String get faqQ9 => 'What is the difference between group and personal expenses?';
+
+  @override
+  String get faqA9 => 'Group expenses are split among the travellers and everyone sees them. Personal ones are visible only to you.';
+
+  @override
+  String get faqQ10 => 'How do I settle up?';
+
+  @override
+  String get faqA10 => 'In Expenses tap \"Balances\": you see who owes whom. When someone has paid you, even outside the app, tap \"Mark as paid\".';
+
+  @override
+  String get faqQ11 => 'Can I use different currencies?';
+
+  @override
+  String get faqA11 => 'Yes. Each expense stays in its own currency. Converted amounts are only a guide and do not change the expense.';
+
+  @override
+  String get faqQ12 => 'Who sees my personal expenses?';
+
+  @override
+  String get faqA12 => 'Only you. The others see neither the amount nor the title.';
+
+  @override
+  String get faqGroup4 => 'Account and privacy';
+
+  @override
+  String get faqQ13 => 'Where is my data?';
+
+  @override
+  String get faqA13 => 'On servers in the European Union. We only save what you write.';
+
+  @override
+  String get faqQ14 => 'How do I download my data?';
+
+  @override
+  String get faqA14 => 'In Settings > Privacy > Data export: you get a single file with your profile and your trips\' data.';
+
+  @override
+  String get faqQ15 => 'How do I delete my account?';
+
+  @override
+  String get faqA15 => 'In Settings > Account > Delete account. First delete the trips you organize; you leave the others automatically.';
+
+  @override
+  String get faqQ16 => 'Do you collect statistics about me?';
+
+  @override
+  String get faqA16 => 'No. The app uses no usage statistics and no profiling cookies.';
+
+  @override
+  String get faqGroup5 => 'Problems';
+
+  @override
+  String get faqQ17 => 'What works without a connection?';
+
+  @override
+  String get faqA17 => 'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.';
+
+  @override
+  String get faqQ18 => 'How do I report a problem?';
+
+  @override
+  String get faqA18 => 'In Support tap \"Report a problem\": your email app opens with the version already filled in.';
+
+  @override
+  String get faqQ19 => 'How do I suggest an idea?';
+
+  @override
+  String get faqA19 => 'In Support tap \"Suggest an idea\": your email app opens.';
+
+  @override
+  String get supportFaqSearch => 'Search the questions';
+
+  @override
+  String get supportFaqNone => 'No question found.';
+
+  @override
+  String get supportFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get supportWriteUs => 'Write to us';
 
   @override
   String get supportComplianceApplies => 'Applies to us';

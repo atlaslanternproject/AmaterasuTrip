@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:amaterasutrip/features/support/data/amaterasu_support_email.dart';
+import 'package:amaterasutrip/features/support/presentation/support_faq.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -42,6 +44,12 @@ class SupportPage extends StatelessWidget {
           AmaterasuSpacing.xl,
         ),
         children: [
+          // Terzo giro, blocco D (tavola Supporto): questions first, then
+          // "Scrivici" with the same cards. Off until the draft is approved.
+          if (amaterasuSupportoFaqEnabled) ...[
+            const SupportFaqSection(),
+            AmaterasuGroupLabel(l10n.supportWriteUs),
+          ],
           AmaterasuSettingsCard(
             key: const Key('support-bug'),
             icon: (amaterasuRoundedIconsEnabled

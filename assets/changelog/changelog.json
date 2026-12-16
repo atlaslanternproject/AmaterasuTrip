@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.160.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: in Esporta dati trovi il Report spese di ogni viaggio.","Un tocco apre Esporta del viaggio, dove si scarica."],
+      "en": ["In preview: in Data export you find the expenses report of each trip.","One tap opens the trip Export, where you download it."]
+    },
+    {
       "version": "1.159.0",
       "date": "2026-12-16",
       "it": ["In anteprima: il PDF del viaggio mostra anche i costi.","Per ogni voce vedi il costo previsto e la spesa collegata.","Ogni sezione ha il suo totale.","C'è anche lo Shopping con un costo."],

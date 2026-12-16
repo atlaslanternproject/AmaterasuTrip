@@ -15,6 +15,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_expenses_report_link.dart';
 
 class PrivacyExportPage extends StatefulWidget {
   const PrivacyExportPage({
@@ -105,6 +106,8 @@ class _PrivacyExportPageState extends State<PrivacyExportPage> {
           label: _busy ? l10n.privacyExportBusy : l10n.privacyExportButton,
           onPressed: _busy ? null : _export,
         ),
+        // Terzo giro, blocco D: the expenses report of each trip.
+        if (amaterasuEsportaReportEnabled) const PrivacyExpensesReportLink(),
       ],
     );
   }

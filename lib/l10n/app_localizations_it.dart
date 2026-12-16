@@ -2221,6 +2221,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyExportButton => 'Scarica i miei dati';
 
   @override
+  String get privacyExpensesReportBody => 'Il report delle spese di un viaggio si scarica da Esporta del viaggio.';
+
+  @override
+  String privacyExpensesReportOpen(String trip) {
+    return 'Report spese · $trip';
+  }
+
+  @override
   String get privacyExportBusy => 'Preparo il file...';
 
   @override
@@ -5370,6 +5378,147 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supportNoTracking => 'Nessun registro automatico degli errori e nessuna statistica d\'uso: arriva solo ciò che scrivi tu.';
+
+  @override
+  String get faqGroup1 => 'Primi passi';
+
+  @override
+  String get faqQ1 => 'Come creo un viaggio?';
+
+  @override
+  String get faqA1 => 'Vai in Viaggi e tocca \"Nuovo viaggio\". Scegli nome, date e destinazione: il resto lo aggiungi quando vuoi.';
+
+  @override
+  String get faqQ2 => 'Cosa sono Prima, Durante e Dopo?';
+
+  @override
+  String get faqA2 => 'Sono le fasi del viaggio, decise dalle date. La Home del viaggio cambia: prima ti aiuta a prepararti, durante mostra la giornata, dopo raccoglie i ricordi.';
+
+  @override
+  String get faqQ3 => 'Come entro nell\'app?';
+
+  @override
+  String get faqA3 => 'Con la tua email e una password, oppure con il tuo account Google.';
+
+  @override
+  String get faqQ4 => 'Posso cambiare lingua?';
+
+  @override
+  String get faqA4 => 'Sì, in Impostazioni > Lingua: italiano o inglese.';
+
+  @override
+  String get faqGroup2 => 'Viaggio e gruppo';
+
+  @override
+  String get faqQ5 => 'Come invito il gruppo?';
+
+  @override
+  String get faqA5 => 'Apri le impostazioni del viaggio, poi Viaggiatori e \"Invita viaggiatore\". Condividi il link privato con chi vuoi. Puoi revocarlo o crearne uno nuovo.';
+
+  @override
+  String get faqQ6 => 'Chi può modificare il viaggio?';
+
+  @override
+  String get faqA6 => 'Tutti i viaggiatori possono aggiungere e modificare i contenuti. Solo l\'organizzatore può eliminare il viaggio.';
+
+  @override
+  String get faqQ7 => 'Come esco da un viaggio?';
+
+  @override
+  String get faqA7 => 'In Viaggiatori tocca il tuo nome e poi \"Lascia il viaggio\". L\'organizzatore non può uscire: può eliminare il viaggio.';
+
+  @override
+  String get faqQ8 => 'L\'app mi porta a destinazione?';
+
+  @override
+  String get faqA8 => 'No. Toccando \"Indicazioni\" o \"Apri in Maps\" si apre Google Maps con il percorso.';
+
+  @override
+  String get faqGroup3 => 'Spese';
+
+  @override
+  String get faqQ9 => 'Che differenza c\'è tra spese di gruppo e personali?';
+
+  @override
+  String get faqA9 => 'Le spese di gruppo si dividono tra i viaggiatori e tutti le vedono. Quelle personali le vedi solo tu.';
+
+  @override
+  String get faqQ10 => 'Come chiudo i conti?';
+
+  @override
+  String get faqA10 => 'In Spese tocca \"Conti\": vedi chi deve a chi. Quando qualcuno ti ha pagato, anche fuori dall\'app, tocca \"Segna come pagato\".';
+
+  @override
+  String get faqQ11 => 'Posso usare valute diverse?';
+
+  @override
+  String get faqA11 => 'Sì. Ogni spesa resta nella sua valuta. Gli importi convertiti servono solo a darti un\'idea e non cambiano la spesa.';
+
+  @override
+  String get faqQ12 => 'Chi vede le mie spese personali?';
+
+  @override
+  String get faqA12 => 'Solo tu. Gli altri non vedono né l\'importo né il titolo.';
+
+  @override
+  String get faqGroup4 => 'Account e privacy';
+
+  @override
+  String get faqQ13 => 'Dove stanno i miei dati?';
+
+  @override
+  String get faqA13 => 'Su server nell\'Unione Europea. Salviamo solo quello che scrivi tu.';
+
+  @override
+  String get faqQ14 => 'Come scarico i miei dati?';
+
+  @override
+  String get faqA14 => 'In Impostazioni > Privacy > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.';
+
+  @override
+  String get faqQ15 => 'Come elimino l\'account?';
+
+  @override
+  String get faqA15 => 'In Impostazioni > Account > Elimina account. Prima elimina i viaggi di cui sei organizzatore; dagli altri esci in automatico.';
+
+  @override
+  String get faqQ16 => 'Raccogliete statistiche su di me?';
+
+  @override
+  String get faqA16 => 'No. L\'app non usa statistiche d\'uso né cookie di profilazione.';
+
+  @override
+  String get faqGroup5 => 'Problemi';
+
+  @override
+  String get faqQ17 => 'Senza rete cosa funziona?';
+
+  @override
+  String get faqA17 => 'La mappa di Google e le foto dei luoghi servono la rete. Per il resto riprova appena torna la connessione.';
+
+  @override
+  String get faqQ18 => 'Come segnalo un problema?';
+
+  @override
+  String get faqA18 => 'In Supporto tocca \"Segnala un problema\": si apre la tua app di posta con la versione già scritta.';
+
+  @override
+  String get faqQ19 => 'Come suggerisco un\'idea?';
+
+  @override
+  String get faqA19 => 'In Supporto tocca \"Suggerisci un\'idea\": si apre la tua app di posta.';
+
+  @override
+  String get supportFaqSearch => 'Cerca nelle domande';
+
+  @override
+  String get supportFaqNone => 'Nessuna domanda trovata.';
+
+  @override
+  String get supportFaqTitle => 'Domande frequenti';
+
+  @override
+  String get supportWriteUs => 'Scrivici';
 
   @override
   String get supportComplianceApplies => 'Ci riguarda';
