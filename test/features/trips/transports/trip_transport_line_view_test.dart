@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/widgets/trip_transport_line_view.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_journeys.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
