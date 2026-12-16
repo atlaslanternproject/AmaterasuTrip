@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.150.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): moduli approvati. Niente più card rosse in Account, Viaggiatori e Bucket list; ruoli dei viaggiatori in italiano (Organizzatore, Viaggiatore, \"· tu\"); voti S/A/B a contorno finché non li scegli; nelle Spese \"Sei in pari\" anche quando tutto è a zero e colori della ciambella ben distinti; Nuovo viaggio al centro come un popup sul computer; le finestre dei moduli approvati con l'aspetto dei popup nuovi."],
+      "en": ["2.0.0 look (in preparation, not visible yet): approved modules. No more red cards in Account, Travellers and Bucket list; traveller roles in plain words (Organizer, Traveler, \"· you\"); S/A/B votes outlined until you pick one; in Expenses \"You're even\" also when everything is zero and clearly different donut colours; New trip in the centre like a popup on computers; the windows of the approved modules with the look of the new popups."]
+    },
+    {
       "version": "1.149.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): scheda dei dettagli. Sul computer, toccando un elemento il pannello a destra mostra la scheda completa: immagine grande, nome, date, tutto il testo e le azioni in fondo; le frecce su e giù passano all'elemento vicino. Sul telefono la freccia › apre la stessa scheda a pagina intera. Via il cerchio (i) dalle card."],

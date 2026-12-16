@@ -7,7 +7,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Kind of page, from the narrowest to the widest.
 enum AmaterasuPageKind {
@@ -30,11 +33,16 @@ class AmaterasuPageFrame extends StatelessWidget {
     required this.kind,
     required this.child,
     this.enabled = amaterasuPageColumnEnabled,
+    this.popup = false,
   });
 
   final AmaterasuPageKind kind;
   final Widget child;
   final bool enabled;
+
+  /// Blocco D (16/12, tavola DesktopPopup): on the computer the page sits
+  /// in a centred card like the popups (Nuovo viaggio).
+  final bool popup;
 
   /// Largest width of a [kind] of page.
   static double maxWidthOf(AmaterasuPageKind kind) => switch (kind) {
@@ -53,6 +61,38 @@ class AmaterasuPageFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!enabled || kind == AmaterasuPageKind.full) return child;
     final width = MediaQuery.sizeOf(context).width;
+    if (popup &&
+        amaterasuSpacesV2Enabled &&
+        AmaterasuLayout.formatOf(width) == AmaterasuFormat.desktop) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AmaterasuSpacing.xl),
+          child: ConstrainedBox(
+            key: const Key('amaterasu-page-frame-popup'),
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.formMaxWidth,
+            ),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+                border: Border.all(color: AmaterasuColors.popupBorder),
+                boxShadow: const [
+                  BoxShadow(
+                    color: AmaterasuColors.popupShadow,
+                    blurRadius: 60,
+                    offset: Offset(0, 24),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     if (AmaterasuLayout.formatOf(width) == AmaterasuFormat.phone &&
         kind != AmaterasuPageKind.form) {
       return child;

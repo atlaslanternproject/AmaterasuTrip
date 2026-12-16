@@ -34,6 +34,13 @@ TripSectionEntry, usata dal pannello, dalla pagina del telefono e dalla
 finestra Info; (c) tocca le sezioni, Alloggi, Bucket e Itinerario solo
 nell'icona; test: trip_section_detail_test, sezioni, alloggi, itinerario.
 
+### D - Moduli approvati (v2/moduli-approvati, 1.150.0)
+Valutazione (regola 1): (a) le card rosse venivano dai token legacy (fondi
+mappati sul rosso col tema nuovo); (b) si corregge la mappa in un posto
+solo, con un guardiano; ruoli, voti, Spese e Nuovo viaggio riusano token e
+cornice esistenti; (c) tocca tema, Viaggiatori, Bucket, Spese v2 (solo
+aspetto), cornice; test: guardiani, budget, golden, impostazioni, check_all.
+
 ## Giro del 15/12/2026 (prompt "secondo giro lungo")
 ### B1 - Completamento UI (ui/completamento, 1.125.7)
 Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e

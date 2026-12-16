@@ -4,7 +4,9 @@
 
 import 'package:flutter/material.dart';
 
+import '../../config/amaterasu_flags.dart';
 import '../amaterasu_colors.dart';
+import '../amaterasu_fonts.dart';
 import '../amaterasu_radius.dart';
 import '../amaterasu_text.dart';
 
@@ -13,12 +15,21 @@ RoundedRectangleBorder _rounded(double radius) => RoundedRectangleBorder(
   side: const BorderSide(color: AmaterasuColors.borderWarm),
 );
 
-/// Centred popups.
+/// Centred popups. Blocco D (amaterasuLucienPopupsEnabled): the finestre
+/// written by hand in the approved modules take the look of the common
+/// popup card (border, corners 24, veil, serif title).
 DialogThemeData amaterasuDialogTheme() => DialogThemeData(
   backgroundColor: AmaterasuColors.surfaceSheet,
-  shape: _rounded(AmaterasuRadius.lg2),
+  shape: amaterasuLucienPopupsEnabled
+      ? RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+          side: const BorderSide(color: AmaterasuColors.popupBorder),
+        )
+      : _rounded(AmaterasuRadius.lg2),
+  barrierColor: amaterasuLucienPopupsEnabled ? AmaterasuColors.popupVeil : null,
   titleTextStyle: AmaterasuText.title.copyWith(
     color: AmaterasuColors.textPrimary,
+    fontFamily: amaterasuLucienPopupsEnabled ? AmaterasuFonts.title : null,
   ),
   contentTextStyle: AmaterasuText.body.copyWith(
     color: AmaterasuColors.textSecondary,

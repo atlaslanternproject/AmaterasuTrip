@@ -53,6 +53,7 @@ class AmaterasuNavigation extends StatelessWidget {
         '';
     final child = AmaterasuPageFrame(
       kind: amaterasuPageKindFor(location),
+      popup: Uri.parse(location).path == '/trips/create',
       child: this.child,
     );
     if (!adaptive || format == AmaterasuFormat.phone) {
