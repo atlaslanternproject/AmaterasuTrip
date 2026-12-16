@@ -12,6 +12,14 @@ interruttore spento).
 
 ## Quarto giro (16/12/2026): FAQ e script dei riepiloghi
 
+### B - Script dei riepiloghi (v2/script-riepiloghi, 1.164.0)
+- Valutazione: calcolo e scrittura di un viaggio estratti da
+  updateBudgetSpending in budget-spending-trip.ts (planTripSpending /
+  writeTripSpending): la funzione e lo script usano lo stesso codice.
+- functions/scripts/backfill-budget-spending.cjs: prova di serie; scrive
+  solo con --apply --confirm-production-write; solo budgetSpending; si può
+  rilanciare. NON lanciato. Test (3) in budget-spending-backfill.test.cjs.
+
 ### A - FAQ approvate (v2/faq, 1.163.0)
 - Valutazione: testi già in l10n (faq...); cambiati faqA13 (senza dire
   dove: la regione di Storage non è verificabile dai file), nuove

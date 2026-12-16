@@ -57,6 +57,7 @@ node_tests() {
     functions/test/trip-weather.test.cjs \
     functions/test/audit-changes.test.cjs \
     functions/test/budget-spending.test.cjs \
+    functions/test/budget-spending-backfill.test.cjs \
     functions/test/app-check-monitor.test.cjs || return 1
   # Questi test ricevono il percorso del file compilato come argomento.
   node functions/test/account-deletion-cleanup-orchestrator.test.cjs \

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.164.0",
+      "date": "2026-12-16",
+      "it": ["Preparato lo strumento che crea i totali di \"Hai speso\" per i viaggi già esistenti.","Nell'app non cambia niente finché non lo pubblichiamo."],
+      "en": ["Prepared the tool that creates the \"You spent\" totals for existing trips.","Nothing changes in the app until we publish it."]
+    },
+    {
       "version": "1.163.0",
       "date": "2026-12-16",
       "it": ["In anteprima: in Supporto trovi le domande frequenti, divise per gruppi e con la ricerca.","Le risposte dicono solo quello che l'app fa davvero."],
