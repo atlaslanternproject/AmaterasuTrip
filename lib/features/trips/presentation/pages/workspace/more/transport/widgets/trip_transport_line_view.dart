@@ -12,19 +12,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_journeys.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_timeline.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-
-/// Tratte raggruppate per codice (senza codice: una per gruppo), in ordine.
-List<List<TripTransport>> tripTransportLineGroups(List<TripTransport> items) {
-  final groups = <String, List<TripTransport>>{};
-  for (final t in items) {
-    final code = t.bookingCode?.trim();
-    final key = code == null || code.isEmpty ? '#${t.id}' : code;
-    (groups[key] ??= []).add(t);
-  }
-  return groups.values.toList();
-}
 
 class TripTransportLineView extends StatelessWidget {
   const TripTransportLineView({

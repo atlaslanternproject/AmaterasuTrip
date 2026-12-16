@@ -91,7 +91,12 @@ class TripItineraryTile extends StatelessWidget {
     return Container(
       key: Key('itinerary-item-${i.id}'),
       margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy10, AmaterasuSpacing.legacy2, AmaterasuSpacing.legacy10),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy10,
+        AmaterasuSpacing.legacy10,
+        AmaterasuSpacing.legacy2,
+        AmaterasuSpacing.legacy10,
+      ),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceWarm,
         borderRadius: BorderRadius.circular(AmaterasuRadius.md),
@@ -110,10 +115,14 @@ class TripItineraryTile extends StatelessWidget {
                   top: -6,
                   child: Container(
                     key: Key('itinerary-number-${i.id}'),
-                    padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AmaterasuSpacing.legacy6,
+                    ),
                     decoration: BoxDecoration(
                       color: AmaterasuColors.accentBudget,
-                      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy10),
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy10,
+                      ),
                     ),
                     child: Text(
                       '$number',

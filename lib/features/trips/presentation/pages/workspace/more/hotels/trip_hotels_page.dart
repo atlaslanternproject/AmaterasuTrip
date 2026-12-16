@@ -6,6 +6,8 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_nights.dart';
+import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
@@ -53,6 +55,12 @@ class TripHotelsPage extends ConsumerWidget {
     final names = ref.watch(tripStaysMemberNamesProvider(tripId));
     final uid = repository.currentUid;
     final trip = ref.watch(tripStaysTripInfoProvider(tripId));
+    // Blocco E: le notti passate in viaggio non sono scoperte.
+    final transit = amaterasuTripDataV2Enabled
+        ? tripTransportNights(
+            ref.watch(tripTransportsProvider(tripId)).value ?? const [],
+          )
+        : const <DateTime>{};
 
     bool canDelete(TripStay stay) =>
         uid != null && (uid == stay.createdByUid || uid == ownerUid);
@@ -86,7 +94,7 @@ class TripHotelsPage extends ConsumerWidget {
             TripHotelsHeader(
               tripId: tripId,
               onAdd: () => openEditor(),
-              summary: _summary(l10n, stays.value, trip),
+              summary: _summary(l10n, stays.value, trip, transit),
             ),
             Expanded(
               child: stays.when(
@@ -139,6 +147,7 @@ class TripHotelsPage extends ConsumerWidget {
                                   items,
                                   trip.start,
                                   trip.end,
+                                  inTransit: transit,
                                 ),
                         ),
                       ),
@@ -156,6 +165,7 @@ String? _summary(
   AppLocalizations l10n,
   List<TripStay>? stays,
   TripStaysTripInfo? trip,
+  Set<DateTime> transit,
 ) {
   if (!amaterasuSectionsV2Enabled || stays == null || stays.isEmpty) {
     return null;
@@ -163,7 +173,12 @@ String? _summary(
   final active = stays.where((s) => s.isActive).length;
   if (trip == null) return l10n.sectionsSummaryStays(active, 0);
   final total = TripStayDates.nights(trip.start, trip.end);
-  final gaps = TripStaysGaps.uncoveredNights(stays, trip.start, trip.end);
+  final gaps = TripStaysGaps.uncoveredNights(
+    stays,
+    trip.start,
+    trip.end,
+    inTransit: transit,
+  );
   final covered = (total - gaps.length).clamp(0, total);
   return l10n.sectionsSummaryStays(active, covered);
 }

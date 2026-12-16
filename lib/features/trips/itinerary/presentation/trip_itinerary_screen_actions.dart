@@ -80,6 +80,9 @@ extension _ItineraryScreenActions on _State {
       ),
       canDelete: (i) => i.createdByUid == _uid || ownerUid == _uid,
       sleepOf: (d) => tripItinerarySleepAt(catalog, d),
+      transitOf: amaterasuTripDataV2Enabled
+          ? (d) => tripItineraryTransitAt(catalog, d)
+          : null,
       onEdit: (shown) => _run(() async {
         // The saved item (not the row with the name of the element).
         final i = liveOf(

@@ -43,3 +43,18 @@ String? tripItinerarySleepAt(List<TripItineraryRef> catalog, DateTime day) {
   }
   return null;
 }
+
+/// Blocco E: the transport the night of [day] is spent on (it leaves that
+/// day and arrives on a later one), or null.
+String? tripItineraryTransitAt(List<TripItineraryRef> catalog, DateTime day) {
+  final d = DateTime(day.year, day.month, day.day);
+  for (final r in catalog) {
+    if (r.section != TripSearchSection.transports || r.legs.isEmpty) continue;
+    final a = r.legs.first.day, b = r.legs.last.day;
+    if (a == null || b == null) continue;
+    final from = DateTime(a.year, a.month, a.day);
+    final to = DateTime(b.year, b.month, b.day);
+    if (!d.isBefore(from) && d.isBefore(to)) return r.title;
+  }
+  return null;
+}

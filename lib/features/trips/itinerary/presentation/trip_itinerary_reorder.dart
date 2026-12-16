@@ -39,7 +39,10 @@ class _TripItineraryReorderListState extends State<TripItineraryReorderList> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: AmaterasuSpacing.xs),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: AmaterasuSpacing.xs,
+          ),
           child: Text(
             l10n.itineraryReorderHint,
             style: const TextStyle(
@@ -51,7 +54,12 @@ class _TripItineraryReorderListState extends State<TripItineraryReorderList> {
         Expanded(
           child: ReorderableListView(
             key: const Key('itinerary-reorder-list'),
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.md,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.md,
+              AmaterasuSpacing.xl,
+            ),
             // The new index already accounts for the removed item.
             onReorderItem: (from, to) {
               setState(() => _order.insert(to, _order.removeAt(from)));

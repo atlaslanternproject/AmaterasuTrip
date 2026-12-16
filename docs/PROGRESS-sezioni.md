@@ -41,6 +41,15 @@ solo, con un guardiano; ruoli, voti, Spese e Nuovo viaggio riusano token e
 cornice esistenti; (c) tocca tema, Viaggiatori, Bucket, Spese v2 (solo
 aspetto), cornice; test: guardiani, budget, golden, impostazioni, check_all.
 
+### E - Dati del viaggio (v2/dati-viaggio, 1.151.0)
+Valutazione (regola 1): (a) esistevano TripStaysGaps, TripTransportSchedule
+(scali, check-in), la linea dell'Itinerario e la vista Linea dei Trasporti;
+(b) si aggiungono solo calcoli piccoli (notti in viaggio, andata/ritorno,
+limite di 24 h per lo scalo, 3 km a piedi) riusati identici dove servono,
+dietro amaterasuTripDataV2Enabled; nessun dato nuovo; (c) tocca Alloggi
+(solo il conteggio delle notti), Home Prima, Itinerario, Trasporti; test:
+nuovo trip_transport_journeys_test, sezioni, check_all.
+
 ## Giro del 15/12/2026 (prompt "secondo giro lungo")
 ### B1 - Completamento UI (ui/completamento, 1.125.7)
 Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e

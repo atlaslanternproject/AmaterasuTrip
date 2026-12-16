@@ -136,3 +136,8 @@ const bool amaterasuLucienPopupsEnabled = amaterasuPreview;
 /// Links" (pannello a destra sul computer, pagina intera sul telefono con
 /// la freccia ›); niente più cerchio (i) nelle card.
 const bool amaterasuInfoSheetEnabled = amaterasuPreview;
+
+/// Correzioni del 16/12 (blocco E): dati del viaggio più sensati (notti in
+/// volo, avviso "a piedi" solo tra luoghi vicini, check-in con la data,
+/// scali nella stessa tratta, andata e ritorno separati).
+const bool amaterasuTripDataV2Enabled = amaterasuPreview;

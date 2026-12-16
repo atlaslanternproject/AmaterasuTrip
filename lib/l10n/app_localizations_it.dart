@@ -4783,6 +4783,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String itineraryEmptyDaysShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni senza voci',
+      one: '1 giorno senza voci',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String itineraryLeg(String distance, String name) {
     return '$distance in linea d\'aria fino a «$name»';
   }
@@ -4847,6 +4858,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itineraryLineNoStay => 'Senza alloggio';
+
+  @override
+  String itineraryLineInTransit(String name) {
+    return 'In viaggio · $name';
+  }
 
   @override
   String get itineraryMapAll => 'Tutti';
@@ -8431,6 +8447,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String transportCheckInOpensIn(String duration) {
     return 'Check-in apre tra $duration';
+  }
+
+  @override
+  String transportCheckInOpensOn(String date) {
+    return 'Check-in dal $date';
   }
 
   @override

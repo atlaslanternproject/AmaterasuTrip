@@ -29,10 +29,14 @@ class TripItineraryActions {
     this.onReorder,
     this.onInfo,
     this.sleepOf,
+    this.transitOf,
   });
 
   /// Blocco E: "Dormi a" del giorno (null: nessun alloggio).
   final String? Function(DateTime day)? sleepOf;
+
+  /// Blocco E (16/12): the transport of a night spent travelling.
+  final String? Function(DateTime day)? transitOf;
 
   final ValueChanged<TripItineraryItem> onEdit;
   final ValueChanged<TripItineraryItem> onDelete;

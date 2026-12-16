@@ -8975,6 +8975,12 @@ abstract class AppLocalizations {
   /// **'Days without items: {days}.'**
   String itineraryEmptyDays(String days);
 
+  /// No description provided for @itineraryEmptyDaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day without items} other{{count} days without items}}'**
+  String itineraryEmptyDaysShort(int count);
+
   /// No description provided for @itineraryLeg.
   ///
   /// In en, this message translates to:
@@ -9058,6 +9064,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No place to stay'**
   String get itineraryLineNoStay;
+
+  /// No description provided for @itineraryLineInTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelling · {name}'**
+  String itineraryLineInTransit(String name);
 
   /// No description provided for @itineraryMapAll.
   ///
@@ -15298,6 +15310,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check-in opens in {duration}'**
   String transportCheckInOpensIn(String duration);
+
+  /// No description provided for @transportCheckInOpensOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in from {date}'**
+  String transportCheckInOpensOn(String date);
 
   /// No description provided for @transportCheckInOpen.
   ///

@@ -113,6 +113,7 @@ class TripItineraryBody extends StatelessWidget {
               all: all,
               days: days,
               sleepOf: actions.sleepOf ?? (_) => null,
+              transitOf: actions.transitOf,
               onOpenDay: onOpenDay!,
             ),
           TripItineraryView.timeline => TripItineraryTimeline(

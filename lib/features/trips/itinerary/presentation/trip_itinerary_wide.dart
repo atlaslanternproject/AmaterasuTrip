@@ -55,6 +55,7 @@ class TripItineraryWide extends StatelessWidget {
             all: all,
             days: days,
             sleepOf: actions.sleepOf ?? (_) => null,
+            transitOf: actions.transitOf,
             onOpenDay: onOpenDay,
           ),
         ),

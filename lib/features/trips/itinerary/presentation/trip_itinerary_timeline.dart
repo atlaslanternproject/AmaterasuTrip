@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
@@ -29,8 +30,10 @@ String tripItineraryDayTitle(
   return day == today ? '$title · ${l10n.itineraryToday}' : title;
 }
 
-/// Notice of the trip days without items (unfiltered), or nothing.
-class TripItineraryEmptyDays extends StatelessWidget {
+/// Notice of the trip days without items (unfiltered), or nothing. With the
+/// v2 trip data it is one short line ("3 giorni senza voci") that opens and
+/// closes the list of dates.
+class TripItineraryEmptyDays extends StatefulWidget {
   const TripItineraryEmptyDays({
     super.key,
     required this.all,
@@ -41,18 +44,55 @@ class TripItineraryEmptyDays extends StatelessWidget {
   final List<DateTime> days;
 
   @override
+  State<TripItineraryEmptyDays> createState() => _EmptyDaysState();
+}
+
+class _EmptyDaysState extends State<TripItineraryEmptyDays> {
+  bool _open = false;
+
+  @override
   Widget build(BuildContext context) {
-    final empty = TripItineraryLogic.emptyDays(all, days);
+    final empty = TripItineraryLogic.emptyDays(widget.all, widget.days);
     if (empty.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
-      child: Text(
-        l10n.itineraryEmptyDays(
-          empty.map((d) => AmaterasuDates.day(context, d)).join(', '),
+    final dates = empty.map((d) => AmaterasuDates.day(context, d)).join(', ');
+    const gold = TextStyle(color: AmaterasuColors.accentGold);
+    if (!amaterasuTripDataV2Enabled) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
+        child: Text(
+          l10n.itineraryEmptyDays(dates),
+          key: const Key('itinerary-empty-days'),
+          style: gold,
         ),
-        key: const Key('itinerary-empty-days'),
-        style: const TextStyle(color: AmaterasuColors.accentGold),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InkWell(
+            key: const Key('itinerary-empty-days'),
+            onTap: () => setState(() => _open = !_open),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l10n.itineraryEmptyDaysShort(empty.length), style: gold),
+                Icon(
+                  _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                  color: AmaterasuColors.accentGold,
+                ),
+              ],
+            ),
+          ),
+          if (_open)
+            Text(
+              dates,
+              key: const Key('itinerary-empty-days-list'),
+              style: const TextStyle(color: AmaterasuColors.textSecondary),
+            ),
+        ],
       ),
     );
   }
@@ -81,7 +121,12 @@ class TripItineraryTimeline extends StatelessWidget {
     final outside = TripItineraryLogic.outside(shown, days);
     return ListView(
       key: const Key('itinerary-timeline'),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         TripItineraryEmptyDays(all: all, days: days),
         if (withItems.isEmpty && outside.isEmpty)
@@ -91,7 +136,10 @@ class TripItineraryTimeline extends StatelessWidget {
           ),
         for (final d in withItems) ...[
           Padding(
-            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.sm),
+            padding: const EdgeInsets.only(
+              top: AmaterasuSpacing.sm,
+              bottom: AmaterasuSpacing.sm,
+            ),
             child: Text(
               tripItineraryDayTitle(context, days, d),
               key: Key('itinerary-day-${days.indexOf(d) + 1}'),

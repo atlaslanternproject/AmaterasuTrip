@@ -44,7 +44,12 @@ class _PickState extends State<_Pick> {
             .toList()
           ..sort((a, b) => a.title.compareTo(b.title));
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           key: const Key('itinerary-actual-pick'),

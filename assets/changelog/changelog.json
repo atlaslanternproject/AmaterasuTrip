@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.151.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): dati del viaggio più giusti. Le notti passate in volo non sono più \"senza alloggio\" e nell'Itinerario compaiono come \"In viaggio · nome del volo\"; il tratto \"a piedi\" solo tra luoghi vicini (fino a 3 km) e mai da o verso un trasporto; il check-in che apre fra più di due giorni mostra la data (\"Check-in dal 12 ago, 15:35\"); lo scalo vale solo dentro la stessa tratta e nella vista Linea dei Trasporti andata e ritorno sono blocchi separati; \"Giorni senza voci\" è una riga corta che si apre e si chiude."],
+      "en": ["2.0.0 look (in preparation, not visible yet): more accurate trip data. Nights spent on a flight are no longer \"without a stay\" and show in the Itinerary as \"Travelling · flight name\"; the walking leg only between nearby places (up to 3 km) and never to or from a transport; a check-in opening in more than two days shows the date (\"Check-in from 12 Aug, 15:35\"); a layover only counts within the same journey and in the Transport Line view outbound and return are separate blocks; \"Days without items\" is a short line you can open and close."]
+    },
+    {
       "version": "1.150.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): moduli approvati. Niente più card rosse in Account, Viaggiatori e Bucket list; ruoli dei viaggiatori in italiano (Organizzatore, Viaggiatore, \"· tu\"); voti S/A/B a contorno finché non li scegli; nelle Spese \"Sei in pari\" anche quando tutto è a zero e colori della ciambella ben distinti; Nuovo viaggio al centro come un popup sul computer; le finestre dei moduli approvati con l'aspetto dei popup nuovi."],

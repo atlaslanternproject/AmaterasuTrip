@@ -1,6 +1,7 @@
 // Vista "Linea" compatta dell'Itinerario (tavola ItinLinea, blocco E): i
 // giorni raggruppati per alloggio ("Hotel · N notti"), una riga per giorno
 // con numero, giorno della settimana, data e zone; il tocco apre il giorno.
+// Correzioni 16/12 (E): le notti in volo sono "In viaggio · Volo X".
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -42,12 +43,24 @@ class TripItineraryLine extends StatelessWidget {
     required this.days,
     required this.sleepOf,
     required this.onOpenDay,
+    this.transitOf,
   });
 
   final List<TripItineraryItem> all;
   final List<DateTime> days;
   final String? Function(DateTime day) sleepOf;
   final ValueChanged<DateTime> onOpenDay;
+
+  /// The transport of a night spent travelling (null: none).
+  final String? Function(DateTime day)? transitOf;
+
+  /// Transit nights are grouped under a key that no stay name has.
+  static const _mark = '\u0000';
+
+  String? _transit(DateTime d) {
+    final t = transitOf?.call(d);
+    return t == null ? null : '$_mark$t';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +75,10 @@ class TripItineraryLine extends StatelessWidget {
           l10n.itineraryLineHint,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
-        for (final (stay, group) in tripItineraryLineGroups(days, sleepOf)) ...[
+        for (final (stay, group) in tripItineraryLineGroups(
+          days,
+          (d) => sleepOf(d) ?? _transit(d),
+        )) ...[
           Padding(
             padding: const EdgeInsets.only(
               top: AmaterasuSpacing.md,
@@ -71,6 +87,8 @@ class TripItineraryLine extends StatelessWidget {
             child: Text(
               stay == null
                   ? l10n.itineraryLineNoStay
+                  : stay.startsWith(_mark)
+                  ? l10n.itineraryLineInTransit(stay.substring(1))
                   : l10n.itineraryLineNights(stay, group.length),
               style: const TextStyle(
                 color: AmaterasuColors.accentGold,

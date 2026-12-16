@@ -118,7 +118,12 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xs),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xs,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xs,
+          ),
           child: Wrap(
             spacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -169,7 +174,12 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
               ? TripItineraryReorderList(items: items, onDone: widget.onReorder)
               : ListView(
                   key: const Key('itinerary-day-list'),
-                  padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+                  padding: const EdgeInsets.fromLTRB(
+                    AmaterasuSpacing.md,
+                    AmaterasuSpacing.xs,
+                    AmaterasuSpacing.md,
+                    AmaterasuSpacing.xl,
+                  ),
                   children: [
                     TripItineraryEmptyDays(all: widget.all, days: widget.days),
                     if (showOutside)

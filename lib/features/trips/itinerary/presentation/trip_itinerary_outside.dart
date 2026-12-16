@@ -33,7 +33,10 @@ class TripItineraryOutside extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm, bottom: AmaterasuSpacing.xs),
+          padding: const EdgeInsets.only(
+            top: AmaterasuSpacing.sm,
+            bottom: AmaterasuSpacing.xs,
+          ),
           child: Text(
             l10n.itineraryOutsideDates,
             style: const TextStyle(
