@@ -5534,13 +5534,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get faqA12 => 'Solo tu. Gli altri non vedono né l\'importo né il titolo.';
 
   @override
+  String get faqQ20 => 'Perché una modifica è in attesa?';
+
+  @override
+  String get faqA20 => 'Quando qualcuno cambia una spesa di gruppo, chi è coinvolto può rifiutare la modifica. Se nessuno la rifiuta entro 3 giorni, la modifica si può applicare. L\'organizzatore può decidere prima: \"Applica ora\" o \"Rifiuta\".';
+
+  @override
   String get faqGroup4 => 'Account e privacy';
 
   @override
   String get faqQ13 => 'Dove stanno i miei dati?';
 
   @override
-  String get faqA13 => 'Su server nell\'Unione Europea. Salviamo solo quello che scrivi tu.';
+  String get faqA13 => 'Su server Google Firebase protetti. Salviamo solo quello che scrivi tu.';
 
   @override
   String get faqQ14 => 'Come scarico i miei dati?';
@@ -5568,6 +5574,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA17 => 'La mappa di Google e le foto dei luoghi servono la rete. Per il resto riprova appena torna la connessione.';
+
+  @override
+  String get faqA17Offline => 'I viaggi che hai aperto restano sul dispositivo e si consultano anche senza rete, finché la pagina resta aperta. La mappa di Google e le foto dei luoghi servono la rete. Puoi vedere e togliere i viaggi salvati in Impostazioni > Dati e offline.';
 
   @override
   String get faqQ18 => 'Come segnalo un problema?';

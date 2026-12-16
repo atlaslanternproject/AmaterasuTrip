@@ -186,9 +186,9 @@ const bool amaterasuReportCostiEnabled = amaterasuPreview;
 const bool amaterasuEsportaReportEnabled = amaterasuPreview;
 
 /// Terzo giro (16/12, blocco D): Supporto come la tavola (domande frequenti
-/// per gruppi, ricerca, Scrivici). SPENTO anche in anteprima finché Yato
-/// non approva docs/v2.0.0/FAQ-BOZZA.md.
-const bool amaterasuSupportoFaqEnabled = false;
+/// per gruppi, ricerca, Scrivici). Testi approvati il 16/12 (quarto giro):
+/// acceso in anteprima, spento con gli interruttori di serie.
+const bool amaterasuSupportoFaqEnabled = amaterasuPreview;
 
 /// Terzo giro (16/12, blocco E): riga "Hai speso X · gruppo Y" nelle Spese,
 /// dal riepilogo scritto dal server (function non ancora pubblicata: finché

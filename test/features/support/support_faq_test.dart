@@ -1,6 +1,7 @@
 // Test delle domande frequenti del Supporto (terzo giro, blocco D): 5
 // gruppi e 19 domande con risposta in it/en, ricerca che filtra e messaggio
-// quando non trova niente.
+// quando non trova niente. Quarto giro: "Senza rete" segue i Dati offline,
+// la modifica in attesa compare solo con la regola dei 3 giorni.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +24,20 @@ void main() {
       }
     });
   }
+
+  test('interruttori: senza rete e modifica in attesa', () {
+    final l = lookupAppLocalizations(const Locale('it'));
+    final on = supportFaq(l, offline: true, revisionRule: true);
+    final all = on.expand((g) => g.$2).toList();
+    expect(all, hasLength(20));
+    expect(all, contains((l.faqQ20, l.faqA20)));
+    expect(all, contains((l.faqQ17, l.faqA17Offline)));
+    expect(l.faqA17Offline, contains('Dati e offline'));
+    expect(l.faqA13, isNot(contains('Unione Europea')));
+    final off = supportFaq(l, offline: false, revisionRule: false);
+    expect(off.expand((g) => g.$2), isNot(contains((l.faqQ20, l.faqA20))));
+    expect(off.expand((g) => g.$2), contains((l.faqQ17, l.faqA17)));
+  });
 
   test('la ricerca guarda domande e risposte', () {
     final groups = supportFaq(lookupAppLocalizations(const Locale('it')));
@@ -49,10 +64,7 @@ void main() {
       ),
     );
     expect(find.text('Come creo un viaggio?'), findsOneWidget);
-    await tester.enterText(
-      find.byKey(const Key('support-faq-search')),
-      'zzzz',
-    );
+    await tester.enterText(find.byKey(const Key('support-faq-search')), 'zzzz');
     await tester.pump();
     expect(find.byKey(const Key('support-faq-none')), findsOneWidget);
     expect(find.text('Come creo un viaggio?'), findsNothing);

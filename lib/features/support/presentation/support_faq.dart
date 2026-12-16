@@ -1,9 +1,11 @@
 // Domande frequenti del Supporto (terzo giro, blocco D, tavola Supporto):
 // gruppi con domande e risposte scritte a mano in lib/l10n (faq...), come
-// le FAQ di AtlasLantern; testi in BOZZA (docs/v2.0.0/FAQ-BOZZA.md), dietro
-// amaterasuSupportoFaqEnabled spento finché Yato non li approva.
+// le FAQ di AtlasLantern; testi APPROVATI il 16/12 (docs/v2.0.0/FAQ-BOZZA.md).
+// "Senza rete" segue i Dati offline; la modifica in attesa la regola dei 3 giorni.
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -13,8 +15,13 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 typedef SupportFaqGroup = (String title, List<(String q, String a)> items);
 
-/// The groups in the order of the mockup.
-List<SupportFaqGroup> supportFaq(AppLocalizations l) => [
+/// The groups in the order of the mockup; [offline] and [revisionRule]
+/// follow the switches of the offline copy and of the 3-day rule.
+List<SupportFaqGroup> supportFaq(
+  AppLocalizations l, {
+  bool offline = amaterasuOfflineEnabled,
+  bool revisionRule = amaterasuSpeseV2Enabled,
+}) => [
   (
     l.faqGroup1,
     [
@@ -40,6 +47,7 @@ List<SupportFaqGroup> supportFaq(AppLocalizations l) => [
       (l.faqQ10, l.faqA10),
       (l.faqQ11, l.faqA11),
       (l.faqQ12, l.faqA12),
+      if (revisionRule) (l.faqQ20, l.faqA20),
     ],
   ),
   (
@@ -53,7 +61,11 @@ List<SupportFaqGroup> supportFaq(AppLocalizations l) => [
   ),
   (
     l.faqGroup5,
-    [(l.faqQ17, l.faqA17), (l.faqQ18, l.faqA18), (l.faqQ19, l.faqA19)],
+    [
+      (l.faqQ17, offline ? l.faqA17Offline : l.faqA17),
+      (l.faqQ18, l.faqA18),
+      (l.faqQ19, l.faqA19),
+    ],
   ),
 ];
 

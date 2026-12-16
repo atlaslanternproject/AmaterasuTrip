@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.163.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: in Supporto trovi le domande frequenti, divise per gruppi e con la ricerca.","Le risposte dicono solo quello che l'app fa davvero."],
+      "en": ["In preview: in Support you find the frequently asked questions, in groups and with search.","The answers only say what the app really does."]
+    },
+    {
       "version": "1.162.0",
       "date": "2026-12-16",
       "it": ["In anteprima: in Dati offline scarichi un viaggio per consultarlo senza rete.","Vedi lo spazio occupato e togli un viaggio quando vuoi.","La copia sul dispositivo si cancella quando esci dall'account."],

@@ -5534,13 +5534,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqA12 => 'Only you. The others see neither the amount nor the title.';
 
   @override
+  String get faqQ20 => 'Why is a change pending?';
+
+  @override
+  String get faqA20 => 'When someone changes a group expense, the people involved can reject the change. If nobody rejects it within 3 days, the change can be applied. The organizer can decide sooner: \"Apply now\" or \"Reject\".';
+
+  @override
   String get faqGroup4 => 'Account and privacy';
 
   @override
   String get faqQ13 => 'Where is my data?';
 
   @override
-  String get faqA13 => 'On servers in the European Union. We only save what you write.';
+  String get faqA13 => 'On protected Google Firebase servers. We only save what you write.';
 
   @override
   String get faqQ14 => 'How do I download my data?';
@@ -5568,6 +5574,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA17 => 'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.';
+
+  @override
+  String get faqA17Offline => 'The trips you opened stay on the device and can be viewed offline, as long as the page stays open. The Google map and the place photos need a connection. You can see and remove the saved trips in Settings > Data and offline.';
 
   @override
   String get faqQ18 => 'How do I report a problem?';

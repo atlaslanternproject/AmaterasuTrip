@@ -10253,6 +10253,18 @@ abstract class AppLocalizations {
   /// **'Only you. The others see neither the amount nor the title.'**
   String get faqA12;
 
+  /// No description provided for @faqQ20.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is a change pending?'**
+  String get faqQ20;
+
+  /// No description provided for @faqA20.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone changes a group expense, the people involved can reject the change. If nobody rejects it within 3 days, the change can be applied. The organizer can decide sooner: \"Apply now\" or \"Reject\".'**
+  String get faqA20;
+
   /// No description provided for @faqGroup4.
   ///
   /// In en, this message translates to:
@@ -10268,7 +10280,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqA13.
   ///
   /// In en, this message translates to:
-  /// **'On servers in the European Union. We only save what you write.'**
+  /// **'On protected Google Firebase servers. We only save what you write.'**
   String get faqA13;
 
   /// No description provided for @faqQ14.
@@ -10324,6 +10336,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.'**
   String get faqA17;
+
+  /// No description provided for @faqA17Offline.
+  ///
+  /// In en, this message translates to:
+  /// **'The trips you opened stay on the device and can be viewed offline, as long as the page stays open. The Google map and the place photos need a connection. You can see and remove the saved trips in Settings > Data and offline.'**
+  String get faqA17Offline;
 
   /// No description provided for @faqQ18.
   ///

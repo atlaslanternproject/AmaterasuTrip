@@ -10,6 +10,15 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Quarto giro (16/12/2026): FAQ e script dei riepiloghi
+
+### A - FAQ approvate (v2/faq, 1.163.0)
+- Valutazione: testi già in l10n (faq...); cambiati faqA13 (senza dire
+  dove: la regione di Storage non è verificabile dai file), nuove
+  faqA17Offline e faqQ20/faqA20. supportFaq sceglie con gli interruttori
+  (offline, regola dei 3 giorni = amaterasuSpeseV2Enabled). Test aggiornati.
+- amaterasuSupportoFaqEnabled = amaterasuPreview.
+
 ## Terzo giro dell'anteprima (16/12/2026)
 ### A - Viaggiatori (v2/viaggiatori, 1.157.0)
 Valutazione (regola 1): (a) trip_travellers_settings_page aveva 1281
