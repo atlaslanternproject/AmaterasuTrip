@@ -6,6 +6,7 @@ import 'package:intl/intl.dart' as intl;
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import '../calculations/budget_money_formatter.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
 part 'budget_charts_data.dart';
@@ -25,7 +26,22 @@ abstract final class BudgetChartPalette {
     AmaterasuColors.accentRose,
   ];
 
-  static Color at(int index) => colors[index % colors.length];
+  /// Spese v2 (blocco D, 16/12): eight hues far from each other.
+  static const distinct = <Color>[
+    AmaterasuColors.accentOrange,
+    AmaterasuColors.chartBlue,
+    AmaterasuColors.success,
+    AmaterasuColors.accentGold,
+    AmaterasuColors.chartViolet,
+    AmaterasuColors.accentRose,
+    AmaterasuColors.chartTeal,
+    AmaterasuColors.textPrimary,
+  ];
+
+  static Color at(int index) {
+    const list = amaterasuSpeseV2Enabled ? distinct : colors;
+    return list[index % list.length];
+  }
 
   static const track = AmaterasuColors.borderTrack;
   static const muted = AmaterasuColors.textSecondary;

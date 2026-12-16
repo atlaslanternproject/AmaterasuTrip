@@ -1739,6 +1739,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersYou => 'You';
 
   @override
+  String get tripTravellersOwnerName => 'Organizer';
+
+  @override
+  String get tripTravellersTravelerName => 'Traveler';
+
+  @override
+  String tripTravellersRoleYou(String role) {
+    return '$role · you';
+  }
+
+  @override
   String get tripTravellersSensitiveDataNotice => 'The trip profile contains organisational information, such as Internet connectivity and baggage preferences. Answers are visible to trip participants and can be updated by the person they belong to.';
 
   @override

@@ -807,9 +807,17 @@ class _MemberCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCurrentUser = currentUser?.uid == member.uid;
 
-    final roleLabel = member.isAdmin
-        ? l10n.tripTravellersOwnerRole
-        : l10n.tripTravellersTravelerRole;
+    // Blocco D (16/12): ruoli in parole semplici, "· tu" per sé.
+    final roleName = member.isAdmin
+        ? l10n.tripTravellersOwnerName
+        : l10n.tripTravellersTravelerName;
+    final roleLabel = !amaterasuSpacesV2Enabled
+        ? (member.isAdmin
+              ? l10n.tripTravellersOwnerRole
+              : l10n.tripTravellersTravelerRole)
+        : isCurrentUser
+        ? l10n.tripTravellersRoleYou(roleName)
+        : roleName;
 
     final displayName =
         tripMemberShownName(member) ??
@@ -975,9 +983,11 @@ class _TinyBadge extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           color: _TripTravellersSettingsPageState._accentColor,
-          fontSize: AmaterasuTextSize.legacy10,
+          fontSize: amaterasuSpacesV2Enabled
+              ? AmaterasuTextSize.label
+              : AmaterasuTextSize.legacy10,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1008,9 +1018,13 @@ class _MemberDetailsSheet extends StatelessWidget {
 
     final profile = member.organizationalProfile;
 
-    final role = member.isAdmin
-        ? l10n.tripTravellersOwnerRole
-        : l10n.tripTravellersTravelerRole;
+    final role = amaterasuSpacesV2Enabled
+        ? (member.isAdmin
+              ? l10n.tripTravellersOwnerName
+              : l10n.tripTravellersTravelerName)
+        : (member.isAdmin
+              ? l10n.tripTravellersOwnerRole
+              : l10n.tripTravellersTravelerRole);
 
     final name = tripMemberShownName(member) ?? l10n.tripTravellersTravelerRole;
 

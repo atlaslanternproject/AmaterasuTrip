@@ -10,34 +10,34 @@ import 'amaterasu_colors.dart';
 
 abstract final class AmaterasuLegacyTones {
   static const cFF503629 = amaterasuNewThemeEnabled
-      ? AmaterasuColors.primary
+      ? AmaterasuColors.borderAccent
       : Color(0xFF503629);
   static const cFF542116 = amaterasuNewThemeEnabled
-      ? AmaterasuColors.primary
+      ? AmaterasuColors.borderAccent
       : Color(0xFF542116);
   static const cFF5B3023 = amaterasuNewThemeEnabled
-      ? AmaterasuColors.primary
+      ? AmaterasuColors.borderAccent
       : Color(0xFF5B3023);
   static const cFF5F5A55 = amaterasuNewThemeEnabled
-      ? AmaterasuColors.error
+      ? AmaterasuColors.textMuted
       : Color(0xFF5F5A55);
   static const cFF653322 = amaterasuNewThemeEnabled
-      ? AmaterasuColors.accentBudget
+      ? AmaterasuColors.borderAccent
       : Color(0xFF653322);
   static const cFF6D6761 = amaterasuNewThemeEnabled
-      ? AmaterasuColors.error
+      ? AmaterasuColors.textMuted
       : Color(0xFF6D6761);
   static const cFF6F665F = amaterasuNewThemeEnabled
-      ? AmaterasuColors.error
+      ? AmaterasuColors.textMuted
       : Color(0xFF6F665F);
   static const cFF70261D = amaterasuNewThemeEnabled
-      ? AmaterasuColors.accentBudget
+      ? AmaterasuColors.borderAccent
       : Color(0xFF70261D);
   static const cFF77716B = amaterasuNewThemeEnabled
-      ? AmaterasuColors.error
+      ? AmaterasuColors.textMuted
       : Color(0xFF77716B);
   static const cFF7A2E1D = amaterasuNewThemeEnabled
-      ? AmaterasuColors.accentOrange
+      ? AmaterasuColors.borderAccent
       : Color(0xFF7A2E1D);
   static const cFF8A6250 = amaterasuNewThemeEnabled
       ? AmaterasuColors.accentGold

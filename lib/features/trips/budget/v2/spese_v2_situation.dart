@@ -80,8 +80,12 @@ class _SituationState extends State<SpeseV2Situation> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final b = widget.balances;
-    final currencies = {...b.incoming.keys, ...b.outgoing.keys}.toList()
-      ..sort();
+    // Solo le valute con qualcosa da dare o ricevere: tutto a 0 = in pari.
+    final currencies =
+        {...b.incoming.keys, ...b.outgoing.keys}
+            .where((c) => _sum(b.incoming[c]) > 0 || _sum(b.outgoing[c]) > 0)
+            .toList()
+          ..sort();
     final count = widget.transfers.values.fold(0, (a, t) => a + t.length);
     String money(int units, String currency) =>
         BudgetMoneyFormatter.format(units, currency);

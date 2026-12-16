@@ -66,7 +66,7 @@ List<Widget> settingsV2Items(BuildContext context, WidgetRef ref) {
     ),
     item(
       'accessibility',
-      Icons.accessibility_new_rounded,
+      Icons.visibility_rounded, // tavola Impostazioni: l'occhio
       l10n.settingsAccessibility,
       l10n.settingsAccessibilitySubtitle,
       '/settings/accessibility',

@@ -3401,6 +3401,24 @@ abstract class AppLocalizations {
   /// **'You'**
   String get tripTravellersYou;
 
+  /// No description provided for @tripTravellersOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get tripTravellersOwnerName;
+
+  /// No description provided for @tripTravellersTravelerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler'**
+  String get tripTravellersTravelerName;
+
+  /// No description provided for @tripTravellersRoleYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · you'**
+  String tripTravellersRoleYou(String role);
+
   /// No description provided for @tripTravellersSensitiveDataNotice.
   ///
   /// In en, this message translates to:

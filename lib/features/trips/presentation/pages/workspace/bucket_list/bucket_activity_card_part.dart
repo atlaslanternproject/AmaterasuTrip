@@ -330,12 +330,23 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   padding: const EdgeInsets.only(
                     right: AmaterasuSpacing.legacy5,
                   ),
+                  // Blocco D (tavola Bucket): voto non scelto a contorno,
+                  // scelto pieno.
                   child: Material(
                     color: selected
                         ? vermilion
+                        : amaterasuSpacesV2Enabled
+                        ? Colors.transparent
                         : AmaterasuLegacySurfaces.cFF352820,
-                    borderRadius: BorderRadius.circular(
-                      AmaterasuRadius.legacy11,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy11,
+                      ),
+                      side: selected || !amaterasuSpacesV2Enabled
+                          ? BorderSide.none
+                          : const BorderSide(
+                              color: AmaterasuColors.borderAccent,
+                            ),
                     ),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(

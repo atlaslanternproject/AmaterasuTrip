@@ -102,6 +102,12 @@ class AmaterasuColors {
       : Color(0xFFFF8A4C);
   static const accentVermilion = Color(0xFFE35B28);
   static const accentRose = Color(0xFFD66A5E);
+
+  /// Cool colours only for the charts (blocco D: the slices of the donut
+  /// must be told apart; the warm ones alone look the same).
+  static const chartBlue = Color(0xFF6FA8DC);
+  static const chartViolet = Color(0xFFA98BD6);
+  static const chartTeal = Color(0xFF4DB6AC);
   static const accentSalmon = Color(0xFFFF9B80);
   static const accentPeach = Color(0xFFFFB4A2);
 
