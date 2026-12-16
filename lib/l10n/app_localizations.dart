@@ -1868,7 +1868,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataConnectionSectionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Manage how Amaterasu uses your connection'**
+  /// **'Manage how Amaterasu Trip uses your connection'**
   String get dataConnectionSectionSubtitle;
 
   /// No description provided for @dataSyncEnabled.
@@ -10930,6 +10930,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to the automatic value'**
   String get appearanceCurrencyAuto;
+
+  /// No description provided for @settingsSupportV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupportV2;
+
+  /// No description provided for @settingsSupportSubV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and reports'**
+  String get settingsSupportSubV2;
+
+  /// No description provided for @settingsAppearanceSubV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, dates and currencies'**
+  String get settingsAppearanceSubV2;
+
+  /// No description provided for @settingsDataOfflineSubV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips available offline'**
+  String get settingsDataOfflineSubV2;
+
+  /// No description provided for @appearanceTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearanceTheme;
+
+  /// No description provided for @appearanceThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceThemeDark;
+
+  /// No description provided for @appearanceThemeSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The light theme and \"Same as system\" will come later: for now Amaterasu Trip is dark only.'**
+  String get appearanceThemeSoon;
+
+  /// No description provided for @appearanceCurrenciesSummaryV2.
+  ///
+  /// In en, this message translates to:
+  /// **'New expenses in {entry}, amounts shown in {shown}'**
+  String appearanceCurrenciesSummaryV2(Object entry, Object shown);
+
+  /// No description provided for @appearanceCurrencyTripShort.
+  ///
+  /// In en, this message translates to:
+  /// **'the trip currency'**
+  String get appearanceCurrencyTripShort;
+
+  /// No description provided for @appearanceDisplayOriginalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'their original currency'**
+  String get appearanceDisplayOriginalShort;
+
+  /// No description provided for @dataPageIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded trips open even without a connection. Google maps and photos need to be online.'**
+  String get dataPageIntro;
+
+  /// No description provided for @dataGroupOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get dataGroupOffline;
 
   /// No description provided for @appearanceOriginalsUnchanged.
   ///

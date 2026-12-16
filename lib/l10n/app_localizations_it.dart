@@ -914,7 +914,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataConnectionSection => 'Connessione';
 
   @override
-  String get dataConnectionSectionSubtitle => 'Gestisci come Amaterasu utilizza la connessione';
+  String get dataConnectionSectionSubtitle => 'Gestisci come Amaterasu Trip usa la connessione';
 
   @override
   String get dataSyncEnabled => 'Sincronizzazione dati';
@@ -5893,6 +5893,44 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appearanceCurrencyAuto => 'Torna al valore automatico';
+
+  @override
+  String get settingsSupportV2 => 'Supporto';
+
+  @override
+  String get settingsSupportSubV2 => 'Domande e segnalazioni';
+
+  @override
+  String get settingsAppearanceSubV2 => 'Tema, date e valute';
+
+  @override
+  String get settingsDataOfflineSubV2 => 'Viaggi disponibili senza rete';
+
+  @override
+  String get appearanceTheme => 'Tema';
+
+  @override
+  String get appearanceThemeDark => 'Scuro';
+
+  @override
+  String get appearanceThemeSoon => 'Il tema chiaro e «Come il sistema» arriveranno più avanti: per ora Amaterasu Trip è solo scura.';
+
+  @override
+  String appearanceCurrenciesSummaryV2(Object entry, Object shown) {
+    return 'Nuove spese in $entry, importi mostrati in $shown';
+  }
+
+  @override
+  String get appearanceCurrencyTripShort => 'valuta del viaggio';
+
+  @override
+  String get appearanceDisplayOriginalShort => 'valuta originale';
+
+  @override
+  String get dataPageIntro => 'I viaggi scaricati si aprono anche senza rete. Mappe e foto di Google servono online.';
+
+  @override
+  String get dataGroupOffline => 'Senza rete';
 
   @override
   String get appearanceOriginalsUnchanged => 'Gli importi originali rimangono invariati: la valuta di visualizzazione cambia solo come li vedi.';

@@ -12,6 +12,20 @@ interruttore spento).
 
 ## Sesto giro (16/12/2026): verifica dei 130 punti
 
+### D - Impostazioni come le tavole (v2/impostazioni-tavole, 1.178.0)
+Esiste già? Sì: pagine Aspetto, Dati (tre card), Supporto e la card comune
+AmaterasuSettingsCard. Con amaterasuImpostazioniTavoleEnabled: Tema in
+Aspetto (solo Scuro, gli altri "in arrivo", decisione 12) al posto di
+"Dimensione del testo" (resta in Accessibilità); riassunto della valuta
+leggibile; Dati e offline in una pagina (data_one_page.dart, stesse parti
+di prima, titolo uguale alla voce, "Amaterasu Trip"); "Supporto"; Account
+subito sotto il profilo; titoli dei gruppi con AmaterasuGroupLabel (le
+tavole li vogliono in maiuscolo ovunque); icone in quadrato pieno
+(AmaterasuIconBadge) nelle card e nelle righe di Dati, Account,
+Informazioni. FAQ 20 già legata alla regola dei 3 giorni
+(amaterasuSpeseV2Enabled, accesa in anteprima). Foto in
+test/screenshots/impostazioni_screenshots_test.dart.
+
 ### C - Itinerario su computer (v2/itinerario-computer, 1.177.0)
 Esiste già? Sì, TripItineraryWide (tavola ItinComputer), ma a 1440 la mappa
 non c'era mai (serviva 1400 + il pannello). Con

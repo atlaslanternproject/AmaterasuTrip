@@ -4,6 +4,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -154,25 +155,32 @@ class _ConnectionSwitchItem extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: _DataConnectionPageState._accentColor.withValues(
-                  alpha: 0.65,
+          amaterasuImpostazioniTavoleEnabled
+              ? AmaterasuIconBadge(
+                  icon: icon,
+                  color: _DataConnectionPageState._accentColor,
+                  size: 40,
+                  iconSize: 20,
+                )
+              : Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: _DataConnectionPageState._accentColor.withValues(
+                        alpha: 0.65,
+                      ),
+                    ),
+                  ),
+                  child: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.circle_rounded
+                        : Icons.circle),
+                    color: _DataConnectionPageState._accentColor,
+                    size: 20,
+                  ),
                 ),
-              ),
-            ),
-            child: const Icon(
-              (amaterasuRoundedIconsEnabled
-                  ? Icons.circle_rounded
-                  : Icons.circle),
-              color: _DataConnectionPageState._accentColor,
-              size: 20,
-            ),
-          ),
           const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(

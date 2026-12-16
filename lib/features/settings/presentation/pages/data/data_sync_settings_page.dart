@@ -4,6 +4,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -262,6 +263,14 @@ class _SettingsIcon extends StatelessWidget {
         ? _DataSyncSettingsPageState._accentColor
         : _DataSyncSettingsPageState._disabledColor;
 
+    if (amaterasuImpostazioniTavoleEnabled) {
+      return AmaterasuIconBadge(
+        icon: icon,
+        color: color,
+        size: 40,
+        iconSize: 20,
+      );
+    }
     return Container(
       width: 40,
       height: 40,

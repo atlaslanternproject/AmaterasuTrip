@@ -914,7 +914,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataConnectionSection => 'Connection';
 
   @override
-  String get dataConnectionSectionSubtitle => 'Manage how Amaterasu uses your connection';
+  String get dataConnectionSectionSubtitle => 'Manage how Amaterasu Trip uses your connection';
 
   @override
   String get dataSyncEnabled => 'Data synchronisation';
@@ -5893,6 +5893,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceCurrencyAuto => 'Back to the automatic value';
+
+  @override
+  String get settingsSupportV2 => 'Support';
+
+  @override
+  String get settingsSupportSubV2 => 'Questions and reports';
+
+  @override
+  String get settingsAppearanceSubV2 => 'Theme, dates and currencies';
+
+  @override
+  String get settingsDataOfflineSubV2 => 'Trips available offline';
+
+  @override
+  String get appearanceTheme => 'Theme';
+
+  @override
+  String get appearanceThemeDark => 'Dark';
+
+  @override
+  String get appearanceThemeSoon => 'The light theme and \"Same as system\" will come later: for now Amaterasu Trip is dark only.';
+
+  @override
+  String appearanceCurrenciesSummaryV2(Object entry, Object shown) {
+    return 'New expenses in $entry, amounts shown in $shown';
+  }
+
+  @override
+  String get appearanceCurrencyTripShort => 'the trip currency';
+
+  @override
+  String get appearanceDisplayOriginalShort => 'their original currency';
+
+  @override
+  String get dataPageIntro => 'Downloaded trips open even without a connection. Google maps and photos need to be online.';
+
+  @override
+  String get dataGroupOffline => 'Offline';
 
   @override
   String get appearanceOriginalsUnchanged => 'Original amounts stay unchanged: the display currency only changes how you see them.';

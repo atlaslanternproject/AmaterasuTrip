@@ -2,6 +2,7 @@
 // Privacy (COERENZA F): frase introduttiva e card espandibili con icona,
 // titolo e scelta attuale (Testo, Unità, Data e ora, Valute). Ogni scelta
 // si salva subito (dispositivo e profilo); gli importi non cambiano mai.
+// Sesto giro, blocco D: Tema in cima e niente Testo (sta in Accessibilità).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -107,13 +108,22 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.legacy20),
-          _card(
-            'text',
-            Icons.format_size_rounded,
-            l10n.appearanceTextSize,
-            '${a.textScale}%',
-            [_textChoices(l10n, a)],
-          ),
+          if (amaterasuImpostazioniTavoleEnabled)
+            _card(
+              'theme',
+              Icons.dark_mode_rounded,
+              l10n.appearanceTheme,
+              l10n.appearanceThemeDark,
+              [_themeChoices(l10n)],
+            )
+          else
+            _card(
+              'text',
+              Icons.format_size_rounded,
+              l10n.appearanceTextSize,
+              '${a.textScale}%',
+              [_textChoices(l10n, a)],
+            ),
           _card(
             'units',
             Icons.straighten_rounded,
@@ -133,12 +143,7 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
             'currencies',
             Icons.currency_exchange_rounded,
             l10n.appearanceCurrencies,
-            l10n.appearanceCurrenciesSummary(
-              a.defaultCurrency ?? l10n.appearanceCurrencyTrip,
-              a.displayCurrency ??
-                  a.defaultCurrency ??
-                  l10n.appearanceDisplayOriginal,
-            ),
+            _currencySummary(l10n, a),
             _currencyRows(l10n, a),
           ),
           if (amaterasuMascotEnabled)

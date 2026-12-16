@@ -94,20 +94,34 @@ class AmaterasuSettingsCard extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: ShapeDecoration(
-                          shape: CircleBorder(
-                            side: BorderSide(
-                              color: effectiveIconColor.withValues(
-                                alpha: enabled ? 0.75 : 0.45,
+                      // Blocco D del sesto giro: quadrato pieno come le
+                      // Impostazioni del viaggio e Altro.
+                      if (amaterasuImpostazioniTavoleEnabled)
+                        AmaterasuIconBadge(
+                          icon: icon,
+                          color: effectiveIconColor,
+                          size: 44,
+                          iconSize: 23,
+                        )
+                      else
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: ShapeDecoration(
+                            shape: CircleBorder(
+                              side: BorderSide(
+                                color: effectiveIconColor.withValues(
+                                  alpha: enabled ? 0.75 : 0.45,
+                                ),
                               ),
                             ),
                           ),
+                          child: Icon(
+                            icon,
+                            color: effectiveIconColor,
+                            size: 23,
+                          ),
                         ),
-                        child: Icon(icon, color: effectiveIconColor, size: 23),
-                      ),
                       const SizedBox(width: AmaterasuSpacing.legacy14),
                       Expanded(
                         child: Column(

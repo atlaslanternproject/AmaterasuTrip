@@ -43,15 +43,22 @@ class _StorageItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: color.withValues(alpha: 0.65)),
-              ),
-              child: Icon(icon, color: color, size: 20),
-            ),
+            amaterasuImpostazioniTavoleEnabled
+                ? AmaterasuIconBadge(
+                    icon: icon,
+                    color: color,
+                    size: 40,
+                    iconSize: 20,
+                  )
+                : Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: color.withValues(alpha: 0.65)),
+                    ),
+                    child: Icon(icon, color: color, size: 20),
+                  ),
             const SizedBox(width: AmaterasuSpacing.legacy14),
             Expanded(
               child: Column(

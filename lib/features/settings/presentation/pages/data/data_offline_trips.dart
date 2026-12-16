@@ -12,7 +12,11 @@ String dataOfflineSize(int bytes, String locale) {
 }
 
 class DataOfflineTrips extends ConsumerStatefulWidget {
-  const DataOfflineTrips({super.key});
+  const DataOfflineTrips({super.key, this.inGroup = false});
+
+  /// In the one-page "Dati e offline" the page writes the group title and
+  /// the space used comes after the trips.
+  final bool inGroup;
 
   @override
   ConsumerState<DataOfflineTrips> createState() => _DataOfflineTripsState();
@@ -72,37 +76,54 @@ class _DataOfflineTripsState extends ConsumerState<DataOfflineTrips> {
     final locale = Localizations.localeOf(context).toString();
     final trips = ref.watch(userTripsProvider).asData?.value ?? const [];
     final used = _used;
+    final space = _StorageItem(
+      key: const Key('data-offline-space'),
+      icon: Icons.sd_storage_rounded,
+      title: l10n.dataOfflineSpace,
+      subtitle: used == null
+          ? l10n.dataOfflineSpaceUnknown
+          : l10n.dataOfflineSpaceValue(dataOfflineSize(used, locale)),
+      enabled: true,
+    );
+    if (widget.inGroup) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final trip in trips) ...[
+            _tripRow(trip, l10n, locale),
+            const SizedBox(height: AmaterasuSpacing.sm),
+          ],
+          space,
+          const SizedBox(height: AmaterasuSpacing.sm),
+          _limits(l10n),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: AmaterasuSpacing.sm),
-        _StorageItem(
-          key: const Key('data-offline-space'),
-          icon: Icons.sd_storage_rounded,
-          title: l10n.dataOfflineSpace,
-          subtitle: used == null
-              ? l10n.dataOfflineSpaceUnknown
-              : l10n.dataOfflineSpaceValue(dataOfflineSize(used, locale)),
-          enabled: true,
-        ),
+        space,
         const SizedBox(height: AmaterasuSpacing.md),
         AmaterasuGroupLabel(l10n.dataOfflineTrips),
         for (final trip in trips) ...[
           _tripRow(trip, l10n, locale),
           const SizedBox(height: AmaterasuSpacing.sm),
         ],
-        Text(
-          l10n.dataOfflineLimits,
-          key: const Key('data-offline-limits'),
-          style: const TextStyle(
-            color: AmaterasuColors.textSecondary,
-            fontSize: AmaterasuTextSize.label,
-            height: 1.3,
-          ),
-        ),
+        _limits(l10n),
       ],
     );
   }
+
+  Widget _limits(AppLocalizations l10n) => Text(
+    l10n.dataOfflineLimits,
+    key: const Key('data-offline-limits'),
+    style: const TextStyle(
+      color: AmaterasuColors.textSecondary,
+      fontSize: AmaterasuTextSize.label,
+      height: 1.3,
+    ),
+  );
 
   Widget _tripRow(Trip trip, AppLocalizations l10n, String locale) {
     final saved = _saved[trip.id];

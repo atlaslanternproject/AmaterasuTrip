@@ -6,6 +6,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -28,7 +29,11 @@ part 'data_offline_trips.dart';
 part 'data_storage_item.dart';
 
 class DataStoragePage extends StatelessWidget {
-  const DataStoragePage({super.key});
+  const DataStoragePage({super.key, this.withTrips = true});
+
+  /// False in the one-page "Dati e offline" (sesto giro, blocco D), which
+  /// shows the trips in their own group above.
+  final bool withTrips;
 
   static const Color _sectionColor = AmaterasuColors.surface;
   static const Color _borderColor = AmaterasuColors.borderWarm;
@@ -84,16 +89,19 @@ class DataStoragePage extends StatelessWidget {
   Widget _onDevice(BuildContext context, AppLocalizations l10n) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
-        child: Text(
-          l10n.dataOnDevice,
-          style: const TextStyle(
-            color: AmaterasuColors.accentGold,
-            fontWeight: FontWeight.w700,
+      if (!withTrips)
+        AmaterasuGroupLabel(l10n.dataOnDevice)
+      else
+        Padding(
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+          child: Text(
+            l10n.dataOnDevice,
+            style: const TextStyle(
+              color: AmaterasuColors.accentGold,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
-      ),
       _StorageItem(
         key: const Key('data-clear-cache'),
         icon: Icons.cleaning_services_rounded,
@@ -123,7 +131,7 @@ class DataStoragePage extends StatelessWidget {
           if (ok) await container.read(offlineTripsActionsProvider).eraseAll();
         },
       ),
-      if (amaterasuOfflineEnabled) const DataOfflineTrips(),
+      if (amaterasuOfflineEnabled && withTrips) const DataOfflineTrips(),
     ],
   );
 }

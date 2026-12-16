@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.178.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima, Impostazioni come le tavole: in Aspetto c'è il Tema (per ora solo scuro) e la dimensione del testo resta in Accessibilità.","Dati e offline in una sola pagina: viaggi senza rete, connessione, sincronizzazione ed Elimina cache.","\"Assistenza\" diventa \"Supporto\"; Account sta sotto il profilo; icone e titoli dei gruppi uguali in tutte le impostazioni."],
+      "en": ["In preview, Settings as in the designs: Appearance has the Theme (dark only for now) and the text size stays in Accessibility.","Data and offline on one page: offline trips, connection, sync and Clear cache.","Support is easier to find; Account sits under the profile; icons and group titles look the same in all settings."]
+    },
+    {
       "version": "1.177.0",
       "date": "2026-12-16",
       "it": ["In anteprima, Itinerario sul computer: a sinistra i giorni, al centro il giorno scelto, a destra la mappa del giorno con le tappe numerate.","Tocca una tappa per vederne la scheda al posto della mappa; \"Torna alla mappa\" la richiude."],

@@ -1,4 +1,4 @@
-// Pagina "Assistenza" delle Impostazioni globali: segnala un problema,
+// Pagina "Supporto" (prima "Assistenza") delle Impostazioni globali: segnala un problema,
 // suggerisci un'idea e contatti, tutti per email (stesso flusso,
 // AmaterasuSupportEmail). Stato dell'app in
 // Informazioni; informativa e conformità in Privacy e legale.
@@ -27,7 +27,9 @@ class SupportPage extends StatelessWidget {
         backgroundColor: AmaterasuColors.page,
         elevation: 0,
         title: Text(
-          l10n.supportTitle,
+          amaterasuImpostazioniTavoleEnabled
+              ? l10n.settingsSupportV2
+              : l10n.supportTitle,
           style: const TextStyle(
             color: AmaterasuColors.textPrimary,
             fontSize: AmaterasuTextSize.display,

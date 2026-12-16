@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_strength.da
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_field.dart';
@@ -447,17 +448,24 @@ class _PasswordSubItem extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: _accentColor.withValues(alpha: 0.65),
-                  ),
-                ),
-                child: Icon(icon, color: _accentColor, size: 20),
-              ),
+              amaterasuImpostazioniTavoleEnabled
+                  ? AmaterasuIconBadge(
+                      icon: icon,
+                      color: _accentColor,
+                      size: 40,
+                      iconSize: 20,
+                    )
+                  : Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: _accentColor.withValues(alpha: 0.65),
+                        ),
+                      ),
+                      child: Icon(icon, color: _accentColor, size: 20),
+                    ),
               const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(

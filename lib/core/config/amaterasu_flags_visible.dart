@@ -277,3 +277,9 @@ const bool amaterasuShoppingV2Enabled = amaterasuPreview;
 /// ItinComputer (giorni, giorno scelto, mappa del giorno; la scheda della
 /// tappa prende il posto della mappa, con "Torna alla mappa").
 const bool amaterasuItinerarioComputerEnabled = amaterasuPreview;
+
+/// Sesto giro, blocco D: Impostazioni come le tavole (Tema in Aspetto
+/// senza "Dimensione del testo", Dati e offline in una pagina, "Supporto",
+/// titoli dei gruppi uguali ovunque, icone in quadrati pieni, Account nel
+/// gruppo del profilo).
+const bool amaterasuImpostazioniTavoleEnabled = amaterasuPreview;
