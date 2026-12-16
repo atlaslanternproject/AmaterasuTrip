@@ -25,6 +25,7 @@ import 'trip_map_point.dart';
 import 'trip_map_sources.dart';
 import 'trip_map_near_sheet.dart';
 import 'trip_map_view.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_error_box.dart';
 
 class TripMapScreen extends ConsumerStatefulWidget {
   const TripMapScreen({super.key, required this.tripId});
@@ -130,12 +131,22 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
               child: data.when(
                 loading: () => const Center(child: AmaterasuLoader()),
                 error: (_, _) => Center(
-                  child: TextButton(
-                    key: const Key('map-retry'),
-                    onPressed: () =>
-                        ref.invalidate(tripMapDataProvider(widget.tripId)),
-                    child: Text('${l10n.mapError} ${l10n.mapRetry}'),
-                  ),
+                  // Quinto giro, blocco H: the common error box.
+                  child: amaterasuKitPaginaEnabled
+                      ? AmaterasuErrorBox(
+                          key: const Key('map-retry'),
+                          message: l10n.mapError,
+                          onRetry: () => ref.invalidate(
+                            tripMapDataProvider(widget.tripId),
+                          ),
+                        )
+                      : TextButton(
+                          key: const Key('map-retry'),
+                          onPressed: () => ref.invalidate(
+                            tripMapDataProvider(widget.tripId),
+                          ),
+                          child: Text('${l10n.mapError} ${l10n.mapRetry}'),
+                        ),
                 ),
                 data: (d) {
                   // Read only while the filter is on (no listener otherwise).

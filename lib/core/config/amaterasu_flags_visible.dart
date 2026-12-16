@@ -235,3 +235,15 @@ const bool amaterasuCardAzioniEnabled = amaterasuPreview;
 /// tutta larghezza sul telefono, "0 €" con la valuta, niente freccia orfana
 /// nel dettaglio).
 const bool amaterasuSpeseTavoleEnabled = amaterasuPreview;
+
+/// Quinto giro, scelta 2: copertina compatta nella Home del viaggio (240
+/// invece di 410, periodo scritto come "13 – 20 ago").
+const bool amaterasuCopertinaCompattaEnabled = amaterasuPreview;
+
+/// Quinto giro, scelta 3: "Altro" a griglia di riquadri (icona e nome, 3
+/// per riga sul telefono, fino a 6 sul computer), divisi nei tre gruppi.
+const bool amaterasuAltroGrigliaEnabled = amaterasuPreview;
+
+/// Quinto giro, scelta 4: "Esporta" unico (una sola voce in Altro che
+/// raccoglie report, calendario ed esportazione).
+const bool amaterasuEsportaUnicoEnabled = amaterasuPreview;

@@ -18,6 +18,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_markers.dart';
 import 'trip_map_point.dart';
+import 'package:amaterasutrip/core/maps/amaterasu_map_problem.dart';
 
 part 'trip_map_canvas_map.dart';
 
@@ -164,6 +165,8 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
           ),
         ),
       ),
+      // Common error box over the grey map (quinto giro, blocco H).
+      const Positioned.fill(child: AmaterasuMapProblem()),
     ],
   );
 }

@@ -134,7 +134,8 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
     id: 'export',
     route: '/trips/$tripId/more/export',
   ),
-  if (amaterasuToolsV2Enabled)
+  // Esporta unico (quinto giro): the calendar is inside Esporta.
+  if (amaterasuToolsV2Enabled && !amaterasuEsportaUnicoEnabled)
     TripMoreItem(
       title: l10n.tripMoreCalendar,
       subtitle: l10n.tripMoreCalendarSubtitle,

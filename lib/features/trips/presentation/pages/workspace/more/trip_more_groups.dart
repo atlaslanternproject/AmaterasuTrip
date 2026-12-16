@@ -37,7 +37,8 @@ List<(String, List<TripMoreItem>)> tripMoreGroups(
         'country-info',
         'stats',
         'export',
-        if (amaterasuToolsV2Enabled) 'calendar',
+        if (amaterasuToolsV2Enabled && !amaterasuEsportaUnicoEnabled)
+          'calendar',
       ]),
     ),
     (l10n.tripMoreGroupTrip, pick(['map', 'audit', 'settings'])),

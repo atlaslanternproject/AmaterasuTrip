@@ -23,6 +23,7 @@ import 'trip_ics_events.dart';
 import 'trip_ics_writer.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'trip_export_calendar_link.dart';
 
 typedef TripExportDownload =
     bool Function(String name, String mime, String text);
@@ -177,6 +178,7 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
                                 ? null
                                 : _downloadIcs,
                           ),
+                          TripExportCalendarLink(tripId: widget.tripId),
                         ],
                       ),
                       TripExportPdfBlock(

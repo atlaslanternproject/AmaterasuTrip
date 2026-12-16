@@ -5345,6 +5345,18 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get mascotTipOk;
 
+  /// No description provided for @mapProblemKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.'**
+  String get mapProblemKey;
+
+  /// No description provided for @mapProblemLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'The map did not load. Check your connection and tap Retry.'**
+  String get mapProblemLoad;
+
   /// No description provided for @votoSemantics.
   ///
   /// In en, this message translates to:

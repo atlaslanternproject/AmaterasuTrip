@@ -2831,6 +2831,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mascotTipOk => 'Got it';
 
   @override
+  String get mapProblemKey => 'The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.';
+
+  @override
+  String get mapProblemLoad => 'The map did not load. Check your connection and tap Retry.';
+
+  @override
   String votoSemantics(String level) {
     return 'Priority $level';
   }

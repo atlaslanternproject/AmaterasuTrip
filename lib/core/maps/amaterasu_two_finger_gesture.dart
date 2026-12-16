@@ -5,7 +5,8 @@
 
 import 'package:flutter/gestures.dart';
 
-class AmaterasuTwoFingerMapGestureRecognizer extends OneSequenceGestureRecognizer {
+class AmaterasuTwoFingerMapGestureRecognizer
+    extends OneSequenceGestureRecognizer {
   final Set<int> _pointers = <int>{};
   final Set<int> _trackedPointers = <int>{};
 

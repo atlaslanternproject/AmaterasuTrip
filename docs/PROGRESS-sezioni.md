@@ -12,6 +12,18 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### H - Pagine grandi (v2/pagine-grandi, 1.172.0)
+Scelte 2-4 dell'utente, ognuna col suo interruttore: copertina compatta
+(240 invece di 410, periodo con amaterasuFormatPeriodo), Altro a riquadri
+(TripMoreTiles, stessi gruppi e rotte, 3-6 per riga, descrizione nel
+suggerimento e per i lettori di schermo), Esporta unico (Aggiungi al
+calendario esce da Altro e si apre dal blocco Calendario di Esporta: la
+pagina resta). Mappa: errore dei dati nel riquadro comune; nuovo
+AmaterasuMapProblem sopra la mappa se lo script non si carica (Riprova) o
+se Google rifiuta la chiave (gm_authFailure in web/google_maps_loader.js).
+Prontezza: esiste già (trip_home_before_ready). Itinerario a 3 colonne:
+non fatto (da fare con calma). Test trip_more_tiles_test (4).
+
 ### G - Spese come le tavole (v2/spese-tavole, 1.171.0)
 Esiste già? Spese v2 era già quasi tutta "uguale" (CONFRONTO-MOCKUP); le
 differenze rimaste chiedono functions nuove (regola 7). Nuovo test

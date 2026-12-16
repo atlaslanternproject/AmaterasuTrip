@@ -20,7 +20,8 @@ class _TripHero extends StatelessWidget {
     final topSafePadding = MediaQuery.paddingOf(context).top;
 
     return SizedBox(
-      height: 410,
+      // Quinto giro, scelta 2: compact cover, the tiles show sooner.
+      height: amaterasuCopertinaCompattaEnabled ? 240 : 410,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -78,7 +79,7 @@ class _TripHero extends StatelessWidget {
           Positioned(
             left: 20,
             right: 20,
-            bottom: 26,
+            bottom: amaterasuCopertinaCompattaEnabled ? 16 : 26,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -91,7 +92,9 @@ class _TripHero extends StatelessWidget {
                   style: const TextStyle(
                     color: _titleColor,
                     fontFamily: AmaterasuFonts.cover,
-                    fontSize: AmaterasuTextSize.legacy38,
+                    fontSize: amaterasuCopertinaCompattaEnabled
+                        ? AmaterasuTextSize.legacy30
+                        : AmaterasuTextSize.legacy38,
                     height: 1.02,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.8,
@@ -141,7 +144,13 @@ class _TripHero extends StatelessWidget {
                     const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
-                        _formatDateRange(trip.startDate, trip.endDate),
+                        amaterasuCopertinaCompattaEnabled
+                            ? amaterasuFormatPeriodo(
+                                trip.startDate,
+                                trip.endDate,
+                                Localizations.localeOf(context).languageCode,
+                              )
+                            : _formatDateRange(trip.startDate, trip.endDate),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

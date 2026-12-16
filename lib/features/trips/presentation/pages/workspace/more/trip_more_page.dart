@@ -11,6 +11,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_more_card.dart';
 import 'trip_more_grid.dart';
 import 'trip_more_items.dart';
+import 'trip_more_tiles.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -129,7 +130,10 @@ class TripMorePage extends StatelessWidget {
             ),
             Expanded(
               // Step 6h: three groups in a two-column grid (behind a switch).
-              child: amaterasuMoreGridEnabled
+              // Quinto giro, scelta 3: tiles grid first.
+              child: amaterasuAltroGrigliaEnabled
+                  ? TripMoreTiles(tripId: tripId)
+                  : amaterasuMoreGridEnabled
                   ? TripMoreGrid(tripId: tripId)
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(

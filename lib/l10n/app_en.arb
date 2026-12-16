@@ -1017,6 +1017,8 @@
   "checklistAddToShopping": "Add to Shopping",
   "checklistInShopping": "In Shopping",
   "mascotTipOk": "Got it",
+  "mapProblemKey": "The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.",
+  "mapProblemLoad": "The map did not load. Check your connection and tap Retry.",
   "votoSemantics": "Priority {level}",
   "@votoSemantics": {"placeholders":{"level":{"type":"String"}}},
   "listSlowLoading": "This is taking longer than usual. Check your connection: the list will arrive as soon as possible.",

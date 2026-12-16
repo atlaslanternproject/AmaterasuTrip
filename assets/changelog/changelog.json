@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.172.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: copertina del viaggio più bassa, le informazioni arrivano prima.","Altro è una griglia di riquadri con icona e nome.","Esporta raccoglie anche Aggiungi al calendario.","Se la mappa non si apre, compare il riquadro di errore con il motivo."],
+      "en": ["In preview: a lower trip cover, so the information comes sooner.","More is a grid of tiles with icon and name.","Export also holds Add to calendar.","If the map does not open, the error box explains why."]
+    },
+    {
       "version": "1.171.0",
       "date": "2026-12-16",
       "it": ["In anteprima, Spese: \"Devi restituire 0 €\" ora ha la valuta.","Sul telefono i riquadri dei numeri usano tutta la larghezza.","Lo Storico della spesa ha lo stesso riquadro delle altre parti del dettaglio."],
