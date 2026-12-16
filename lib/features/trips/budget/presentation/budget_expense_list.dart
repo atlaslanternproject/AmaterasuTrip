@@ -15,6 +15,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_card_line.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_day_groups.dart';
 
 part 'budget_expense_list_labels.dart';
 
@@ -111,9 +112,14 @@ class BudgetExpenseList extends StatelessWidget {
           );
         }
 
+        final rows = [for (final d in docs) d.data()];
         return Column(
           children: [
-            for (final doc in docs)
+            for (final (i, doc) in docs.indexed) ...[
+              // Spese v2: le spese raggruppate per giorno (tavola SpeseHome).
+              if (amaterasuSpeseV2Enabled &&
+                  speseV2NewDay(rows, i, filters.sort))
+                SpeseV2DayHeader(expense: rows[i]),
               Builder(
                 builder: (context) {
                   final data = doc.data();
@@ -334,6 +340,7 @@ class BudgetExpenseList extends StatelessWidget {
                   );
                 },
               ),
+            ],
           ],
         );
       },
