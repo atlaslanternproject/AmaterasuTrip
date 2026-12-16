@@ -791,6 +791,24 @@ abstract class AppLocalizations {
   /// **'See what is new again'**
   String get infoReplay;
 
+  /// No description provided for @passwordWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak · use at least 10 characters'**
+  String get passwordWeak;
+
+  /// No description provided for @passwordMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium · add numbers or symbols'**
+  String get passwordMedium;
+
+  /// No description provided for @passwordStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong ✓'**
+  String get passwordStrong;
+
   /// No description provided for @accessReading.
   ///
   /// In en, this message translates to:

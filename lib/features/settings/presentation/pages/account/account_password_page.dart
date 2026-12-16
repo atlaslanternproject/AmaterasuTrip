@@ -2,6 +2,7 @@
 // o avviso se l'account usa solo Google.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_strength.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -347,6 +348,8 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
               controller: _newPasswordController,
               hintText: l10n.accountPasswordNew,
             ),
+            if (amaterasuSettingsV2Enabled)
+              AmaterasuPasswordStrength(controller: _newPasswordController),
             const SizedBox(height: AmaterasuSpacing.sm2),
             AmaterasuPasswordField(
               controller: _confirmPasswordController,

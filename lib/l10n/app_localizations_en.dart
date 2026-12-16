@@ -373,6 +373,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get infoReplay => 'See what is new again';
 
   @override
+  String get passwordWeak => 'Weak · use at least 10 characters';
+
+  @override
+  String get passwordMedium => 'Medium · add numbers or symbols';
+
+  @override
+  String get passwordStrong => 'Strong ✓';
+
+  @override
   String get accessReading => 'Reading';
 
   @override
