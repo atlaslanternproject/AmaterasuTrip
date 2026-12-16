@@ -53,6 +53,22 @@ extension _BudgetCategoryDashboardStateWidgets
     );
   }
 
+  /// The number tiles: 220 wide; on a phone (two do not fit) each one is as
+  /// wide as the card (quinto giro, blocco G, amaterasuSpeseTavoleEnabled).
+  Widget _metricsWrap(List<Widget> children) {
+    Widget wrap(List<Widget> items) =>
+        Wrap(spacing: 10, runSpacing: 10, children: items);
+    if (!amaterasuSpeseTavoleEnabled) return wrap(children);
+    return LayoutBuilder(
+      builder: (context, box) => box.maxWidth >= 2 * 220 + 10
+          ? wrap(children)
+          : wrap([
+              for (final child in children)
+                SizedBox(width: box.maxWidth, child: child),
+            ]),
+    );
+  }
+
   Widget _overviewMetric(
     String label,
     String value, {

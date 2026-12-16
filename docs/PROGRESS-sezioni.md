@@ -12,6 +12,15 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### G - Spese come le tavole (v2/spese-tavole, 1.171.0)
+Esiste già? Spese v2 era già quasi tutta "uguale" (CONFRONTO-MOCKUP); le
+differenze rimaste chiedono functions nuove (regola 7). Nuovo test
+test/screenshots (saltato di serie) che fotografa Spese a 390x844 e
+1440x900 con i font veri; le foto (docs/v2.0.0/screenshot) hanno mostrato
+"Devi restituire 0" senza valuta, riquadri a metà larghezza sul telefono e
+lo Storico senza riquadro: corretti con amaterasuSpeseTavoleEnabled,
+aspetto identico da spento. Nessun calcolo toccato.
+
 ### F - Card e voto (v2/card-azioni, 1.170.0)
 Esiste già? AmaterasuCard sì, e le azioni delle card sono già un solo
 componente (TripSectionQuickActions, in tutte le sezioni): nessun

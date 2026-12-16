@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -31,6 +32,15 @@ class SpeseV2SituationTiles extends StatelessWidget {
       if (sum > 0) parts.add(BudgetMoneyFormatter.format(sum, c));
     }
     return parts.join(' + ');
+  }
+
+  /// "0 €" in the currency of the other tile (quinto giro, blocco G: a bare
+  /// "0" without the currency read like a missing number).
+  static String _zero(Map<String, Map<String, int>> other) {
+    final currencies = other.keys.toList()..sort();
+    return currencies.isEmpty
+        ? '0'
+        : BudgetMoneyFormatter.format(0, currencies.first);
   }
 
   @override
@@ -71,7 +81,11 @@ class SpeseV2SituationTiles extends StatelessWidget {
                 Expanded(
                   child: _Tile(
                     label: l10n.speseOweYouLabel,
-                    amount: incoming.isEmpty ? '0' : incoming,
+                    amount: incoming.isEmpty
+                        ? (amaterasuSpeseTavoleEnabled
+                              ? _zero(balances.outgoing)
+                              : '0')
+                        : incoming,
                     color: AmaterasuColors.success,
                   ),
                 ),
@@ -79,7 +93,11 @@ class SpeseV2SituationTiles extends StatelessWidget {
                 Expanded(
                   child: _Tile(
                     label: l10n.speseYouOweLabel,
-                    amount: outgoing.isEmpty ? '0' : outgoing,
+                    amount: outgoing.isEmpty
+                        ? (amaterasuSpeseTavoleEnabled
+                              ? _zero(balances.incoming)
+                              : '0')
+                        : outgoing,
                     color: AmaterasuColors.accentAmber,
                   ),
                 ),

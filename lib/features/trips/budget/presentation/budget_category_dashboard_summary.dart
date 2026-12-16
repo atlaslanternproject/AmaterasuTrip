@@ -131,46 +131,42 @@ extension _BudgetCategoryDashboardStateSummary
           ),
         ),
         const SizedBox(height: AmaterasuSpacing.sm2),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            if (!_chartPersonal && people.isNotEmpty)
-              _overviewMetric(
-                l10n.b6GroupTotal,
-                _money(total, target),
-                info: l10n.budgetGroupTotalInfo,
-                onTap: explain(l10n.b6GroupTotal, (line) => line.total),
-              ),
+        _metricsWrap([
+          if (!_chartPersonal && people.isNotEmpty)
             _overviewMetric(
+              l10n.b6GroupTotal,
+              _money(total, target),
+              info: l10n.budgetGroupTotalInfo,
+              onTap: explain(l10n.b6GroupTotal, (line) => line.total),
+            ),
+          _overviewMetric(
+            budgetL10n(it).btDashMyAdvances,
+            converted == 0 && hasExpenses
+                ? '— $target'
+                : _money(myAdvances, target),
+            info: l10n.budgetIPaidInfo,
+            onTap: explain(
               budgetL10n(it).btDashMyAdvances,
-              converted == 0 && hasExpenses
-                  ? '— $target'
-                  : _money(myAdvances, target),
-              info: l10n.budgetIPaidInfo,
-              onTap: explain(
-                budgetL10n(it).btDashMyAdvances,
-                (line) => line.myAdvance,
-              ),
-              below: amaterasuSoldiEnabled && !_chartPersonal
-                  ? SoldiReturnedLine(
-                      summary: widget.api.spendingSummary,
-                      currency: target,
-                    )
-                  : null,
+              (line) => line.myAdvance,
             ),
-            _overviewMetric(
-              l10n.b6PaidToSuppliers,
-              visiblePaid,
-              onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
-            ),
-            _overviewMetric(
-              l10n.b6OutstandingSuppliers,
-              visibleRemaining,
-              accent: true,
-            ),
-          ],
-        ),
+            below: amaterasuSoldiEnabled && !_chartPersonal
+                ? SoldiReturnedLine(
+                    summary: widget.api.spendingSummary,
+                    currency: target,
+                  )
+                : null,
+          ),
+          _overviewMetric(
+            l10n.b6PaidToSuppliers,
+            visiblePaid,
+            onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
+          ),
+          _overviewMetric(
+            l10n.b6OutstandingSuppliers,
+            visibleRemaining,
+            accent: true,
+          ),
+        ]),
         if (mostRecentTitle != null && mostRecentTitle.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),

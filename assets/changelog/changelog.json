@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.171.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima, Spese: \"Devi restituire 0 €\" ora ha la valuta.","Sul telefono i riquadri dei numeri usano tutta la larghezza.","Lo Storico della spesa ha lo stesso riquadro delle altre parti del dettaglio."],
+      "en": ["In preview, Expenses: \"You owe 0 €\" now shows the currency.","On phones the number tiles use the full width.","The expense History has the same box as the other parts of the details."]
+    },
+    {
       "version": "1.170.0",
       "date": "2026-12-16",
       "it": ["In anteprima: il voto SS, S, A, B ha la stessa pillola ovunque, con un colore per livello.","SS ha la fiammella; il lettore di schermo legge \"Priorità SS\"."],

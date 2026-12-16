@@ -230,3 +230,8 @@ const bool amaterasuKitPaginaEnabled = amaterasuPreview;
 /// Quinto giro, blocco F: il voto SS/S/A/B con la pillola comune
 /// (AmaterasuVoto), un tono per livello, nelle card delle sezioni.
 const bool amaterasuCardAzioniEnabled = amaterasuPreview;
+
+/// Quinto giro, blocco G: Spese come le tavole (riquadri del cruscotto a
+/// tutta larghezza sul telefono, "0 €" con la valuta, niente freccia orfana
+/// nel dettaglio).
+const bool amaterasuSpeseTavoleEnabled = amaterasuPreview;
