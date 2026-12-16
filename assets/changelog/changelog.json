@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.169.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: tutte le sezioni a elenco hanno la stessa pagina.","Se un elenco non si carica, compare il riquadro di errore con Riprova.","Se l'attesa è lunga, l'app lo spiega."],
+      "en": ["In preview: every list section has the same page.","If a list does not load, the error box with Retry appears.","If the wait is long, the app explains why."]
+    },
+    {
       "version": "1.168.0",
       "date": "2026-12-16",
       "it": ["In anteprima: un giro di benvenuto con Hikari alla prima apertura, al posto dei suggerimenti su ogni pagina.","I Filtri si aprono nel popup comune.","Il cambio di pagina è una dissolvenza leggera, ferma con Riduci animazioni."],

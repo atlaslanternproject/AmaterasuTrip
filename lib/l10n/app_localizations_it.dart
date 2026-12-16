@@ -2831,6 +2831,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mascotTipOk => 'Ho capito';
 
   @override
+  String get listSlowLoading => 'Ci sta mettendo più del solito. Controlla la connessione: l\'elenco arriva appena possibile.';
+
+  @override
   String get welcomeTitle1 => 'Ciao, sono Hikari';
 
   @override

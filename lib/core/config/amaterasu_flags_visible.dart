@@ -221,3 +221,8 @@ const bool amaterasuPopupUnicoEnabled = amaterasuPreview;
 /// Quinto giro, scelta 1: giro di benvenuto alla prima apertura (4-5
 /// schermate con Hikari) al posto dei suggerimenti su ogni pagina.
 const bool amaterasuGiroBenvenutoEnabled = amaterasuPreview;
+
+/// Quinto giro, blocco E: pagine a elenco con il kit comune
+/// (AmaterasuListPage): errore nel riquadro comune con Riprova, attesa lunga
+/// spiegata, stessa intestazione e stessi margini.
+const bool amaterasuKitPaginaEnabled = amaterasuPreview;

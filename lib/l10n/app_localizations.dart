@@ -5345,6 +5345,12 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get mascotTipOk;
 
+  /// No description provided for @listSlowLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual. Check your connection: the list will arrive as soon as possible.'**
+  String get listSlowLoading;
+
   /// No description provided for @welcomeTitle1.
   ///
   /// In en, this message translates to:

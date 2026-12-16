@@ -12,6 +12,15 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### E - Kit di pagina (v2/kit-pagina, 1.169.0)
+Esiste già? Sì: TripSectionScaffold era già comune a 8 sezioni. Estratto in
+core come AmaterasuListPage (intestazione fissa, schede, attesa, errore,
+vuoto, elenco, "+", tasto N) e la sezione lo riusa identico. Con
+amaterasuKitPaginaEnabled: errore nel riquadro comune, attesa paziente.
+Fuori dal kit restano Hotel, Bucket list, Spese e Viaggi (moduli approvati,
+da decidere: Viaggi mostra l'errore tecnico così com'è). Guardiano
+list_page_kit_test; test amaterasu_list_page_test (3).
+
 ### D - Popup unico (v2/popup-unico, 1.168.0)
 Esiste già? showAmaterasuSheet e AmaterasuPopupCard sì: i Filtri li riusano
 identici (lucien, mood "scelta"); nuovi solo il giro di benvenuto

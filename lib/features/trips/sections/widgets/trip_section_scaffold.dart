@@ -4,16 +4,15 @@
 // ridisegna quando cambiano le scelte di Aspetto (formati di data e ora).
 // Dietro interruttore (15/12/2026): cornice con intestazione allineata al
 // contenuto (5b), "Aggiungi" adattivo (5h) e il tasto N per aggiungere (5g).
+// Dal quinto giro passa per la pagina a elenco comune (AmaterasuListPage).
 
-import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
-import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart';
-import 'package:amaterasutrip/core/widgets/layout/amaterasu_fixed_header_page.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_list_page.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
@@ -89,53 +88,30 @@ class TripSectionScaffold<T> extends ConsumerWidget {
         onAdd: onAdd,
       ),
     );
-    final content = items.when(
-      loading: () => const Center(child: AmaterasuLoader()),
-      error: (_, _) => Center(
-        child: Text(
-          l10n.sectionsLoadError,
-          style: const TextStyle(color: AmaterasuColors.textSecondary),
-        ),
-      ),
-      data: (list) => list.isEmpty
-          ? TripSectionEmpty(
-              keyPrefix: keyPrefix,
-              icon: emptyIcon,
-              text: emptyText,
-              addLabel: addLabel,
-              onAdd: onAdd,
-            )
-          : body(list),
-    );
-    return Scaffold(
-      backgroundColor: AmaterasuColors.page,
-      floatingActionButton: amaterasuFloatingAdd(
+    // The common list page (quinto giro, blocco E): same look as before.
+    return AmaterasuListPage<T>(
+      header: header,
+      top: top,
+      items: items,
+      errorText: l10n.sectionsLoadError,
+      onAdd: onAdd,
+      floatingAdd: amaterasuFloatingAdd(
         context,
         keyPrefix: keyPrefix,
         label: addLabel,
         onAdd: onAdd,
       ),
-      body: SafeArea(
-        child: AmaterasuShortcuts(
-          onAdd: onAdd,
-          child: amaterasuPageFrameEnabled
-              // Header and content share the same width (step 5b).
-              ? AmaterasuFixedHeaderPage(
-                  maxWidth: amaterasuCardGridEnabled
-                      ? AmaterasuLayout.wideMaxWidth
-                      : AmaterasuLayout.listMaxWidth,
-                  header: Column(children: [header, ?top]),
-                  body: content,
-                )
-              : Column(
-                  children: [
-                    header,
-                    ?top,
-                    Expanded(child: content),
-                  ],
-                ),
-        ),
+      maxWidth: amaterasuCardGridEnabled
+          ? AmaterasuLayout.wideMaxWidth
+          : AmaterasuLayout.listMaxWidth,
+      empty: TripSectionEmpty(
+        keyPrefix: keyPrefix,
+        icon: emptyIcon,
+        text: emptyText,
+        addLabel: addLabel,
+        onAdd: onAdd,
       ),
+      body: body,
     );
   }
 }
