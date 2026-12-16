@@ -3,6 +3,7 @@
 // con numero, giorno della settimana, data e zone; il tocco apre il giorno.
 // Correzioni 16/12 (E): le notti in volo sono "In viaggio · Volo X".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -120,8 +121,10 @@ class TripItineraryLine extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${DateFormat.E(tag).format(d)} '
-                      '${AmaterasuDates.day(context, d)}',
+                      amaterasuBugPrivacyEnabled
+                          ? AmaterasuDates.dayWithWeekday(context, d)
+                          : '${DateFormat.E(tag).format(d)} '
+                                '${AmaterasuDates.day(context, d)}',
                       style: const TextStyle(
                         color: AmaterasuColors.textPrimary,
                       ),

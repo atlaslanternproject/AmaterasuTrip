@@ -12,6 +12,23 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### B - Bug e privacy (v2/bug-privacy, 1.166.0)
+- Bucket list: le card già caricate erano nascoste finché _refresh non
+  finiva; una lettura senza risposta teneva il sole per sempre. Ora le card
+  si vedono subito e le letture hanno un limite di 20 s (poi errore).
+- Spese su computer: il cruscotto aspettava i cambi (servizio esterno)
+  senza limite e ignorava l'errore del FutureBuilder. Ora 10 s per cambio
+  (poi "cambio non disponibile") e AmaterasuPatientLoader (nuovo, comune)
+  nel cruscotto e nel budget personale.
+- "ven ven 13 ago": il formato della lingua ha già il giorno della
+  settimana; AmaterasuDates.dayWithWeekday lo scrive una volta sola.
+- Primo tocco: SemanticsBinding.ensureSemantics() all'avvio sul web (il
+  motore web usava il primo tocco per accendere la semantica). Da
+  verificare in anteprima su telefono.
+- Profilo: senza nome e cognome, email nascosta (profileMaskedEmail); i
+  dati salvati non cambiano. "No Bio" non esiste nel codice.
+- Tutto dietro amaterasuBugPrivacyEnabled.
+
 ### A - Soldi (v2/soldi, 1.165.0)
 - Valutazione: media al giorno in SpeseV2DailyAverage (ora con tripDays da
   BudgetApi.tripDays); "La mia parte" usata per due numeri diversi

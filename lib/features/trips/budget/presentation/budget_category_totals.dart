@@ -8,6 +8,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import '../data/budget_fx_service.dart';
 import 'budget_expense_day.dart';
 import 'budget_totals_line.dart';
@@ -38,7 +40,12 @@ Future<BudgetFxQuote?> budgetCategoryQuoteFor(
     if (created == null) {
       return null;
     }
-    return await fx.forDay(source, target, created);
+    final quote = fx.forDay(source, target, created);
+    // Quinto giro (blocco B): a rate that never comes must not keep the
+    // page loading; without it the expense is "cambio non disponibile".
+    return amaterasuBugPrivacyEnabled
+        ? await quote.timeout(const Duration(seconds: 10))
+        : await quote;
   } catch (_) {
     return null;
   }

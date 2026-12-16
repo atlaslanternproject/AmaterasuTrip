@@ -113,7 +113,7 @@ class ProfileHeader extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        if (_fullName.isNotEmpty) ...[
+        if (_fullName.isNotEmpty && !amaterasuBugPrivacyEnabled) ...[
           const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             _fullName,

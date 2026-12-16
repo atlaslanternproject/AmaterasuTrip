@@ -4,6 +4,7 @@
 import 'package:flutter/foundation.dart'
     show kDebugMode, kIsWeb, defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show SemanticsBinding;
 import 'package:flutter/services.dart' show appFlavor;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -16,6 +17,7 @@ import 'core/security/firebase_app_check_bootstrap.dart';
 
 import 'core/maps/google_maps_loader.dart';
 import 'dart:async';
+import 'core/config/amaterasu_flags.dart';
 import 'features/settings/data/services/offline_cache.dart';
 
 const bool _localFirebaseTest = bool.fromEnvironment(
@@ -68,6 +70,12 @@ Future<void> _configureFirebase() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Quinto giro (blocco B): semantics on from the start. On phones the web
+  // engine could use the first tap to switch it on ("primo tocco a vuoto");
+  // it also gives screen readers the labels of the buttons.
+  if (kIsWeb && amaterasuBugPrivacyEnabled) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
   await _configureFirebase();
   await AmaterasuAppCheckBootstrap.initialize(
     localFirebaseTest: _localFirebaseTest,

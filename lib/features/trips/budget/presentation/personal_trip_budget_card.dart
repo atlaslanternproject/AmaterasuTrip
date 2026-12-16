@@ -4,6 +4,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_patient_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -83,6 +84,13 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
   }
 
   // TODO(audit): build di ~213 righe: valutare l'estrazione delle sezioni in widget.
+  /// The sun; with amaterasuBugPrivacyEnabled it gives way to a text.
+  Widget _wait(BuildContext context) => amaterasuBugPrivacyEnabled
+      ? AmaterasuPatientLoader(
+          slowText: AppLocalizations.of(context)!.btPersonalBudgetLoadError,
+        )
+      : const AmaterasuLoader();
+
   @override
   Widget build(BuildContext context) {
     final it = Localizations.localeOf(context).languageCode == 'it';
@@ -100,7 +108,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
         }
 
         if (state.connectionState == ConnectionState.waiting) {
-          return const AmaterasuLoader();
+          return _wait(context);
         }
 
         final budget = state.data;
@@ -147,7 +155,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
             }
 
             if (!shared.hasData) {
-              return const AmaterasuLoader();
+              return _wait(context);
             }
 
             return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
@@ -163,7 +171,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                 }
 
                 if (!personal.hasData) {
-                  return const AmaterasuLoader();
+                  return _wait(context);
                 }
 
                 return FutureBuilder<_SpendingResult>(

@@ -31,15 +31,21 @@ extension _BucketMethodLoadMore on _TripBucketListPageState {
     setState(() => _busy = true);
 
     try {
-      final page = await _activities.fetchPage(
-        tripId: widget.tripId,
-        after: _cursor,
+      // Quinto giro (blocco B): a read that never answers becomes an
+      // error ("Caricamento non riuscito"), not a sun that spins forever.
+      Future<T> patient<T>(Future<T> read) => amaterasuBugPrivacyEnabled
+          ? read.timeout(const Duration(seconds: 20))
+          : read;
+      final page = await patient(
+        _activities.fetchPage(tripId: widget.tripId, after: _cursor),
       );
 
-      final voteEntries = await Future.wait(
-        page.items.map(
-          (item) =>
-              _votes.fetchVotes(tripId: widget.tripId, activityId: item.id),
+      final voteEntries = await patient(
+        Future.wait(
+          page.items.map(
+            (item) =>
+                _votes.fetchVotes(tripId: widget.tripId, activityId: item.id),
+          ),
         ),
       );
 

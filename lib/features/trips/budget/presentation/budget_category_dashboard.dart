@@ -3,6 +3,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_patient_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -94,6 +95,11 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
     }
   }
 
+  /// The sun; with amaterasuBugPrivacyEnabled it gives way to a text.
+  Widget _wait(AppLocalizations l10n) => amaterasuBugPrivacyEnabled
+      ? AmaterasuPatientLoader(slowText: l10n.b6LoadingError)
+      : const AmaterasuLoader();
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -106,7 +112,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
           return Text(l10n.b6LoadingError);
         }
         if (!shared.hasData) {
-          return const AmaterasuLoader();
+          return _wait(l10n);
         }
         return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
           stream: _private,
@@ -115,7 +121,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
               return Text(l10n.b6LoadingError);
             }
             if (!personal.hasData) {
-              return const AmaterasuLoader();
+              return _wait(l10n);
             }
             return StreamBuilder<Map<String, String>>(
               stream: _categories,
@@ -191,14 +197,19 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                         FutureBuilder<Map<String, BudgetFxQuote?>>(
                           future: _quoteFuture(docs, target),
                           builder: (context, rates) {
-                            if (!rates.hasData) {
-                              return const AmaterasuLoader();
+                            // Quinto giro (blocco B): a failed lookup of
+                            // the rates is "no rate", never a loader that
+                            // spins forever.
+                            final failed =
+                                amaterasuBugPrivacyEnabled && rates.hasError;
+                            if (!rates.hasData && !failed) {
+                              return _wait(l10n);
                             }
                             return _summary(
                               context,
                               docs,
                               target,
-                              rates.data!,
+                              rates.data ?? const {},
                               custom,
                               l10n,
                               it,

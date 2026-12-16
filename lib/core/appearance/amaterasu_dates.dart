@@ -31,6 +31,17 @@ abstract final class AmaterasuDates {
   static String day(BuildContext context, DateTime d, {bool full = false}) =>
       withFormat(context, _appearance(context).dateFormat, d, full: full);
 
+  /// The day with its weekday ("ven 13 ago"), the weekday written once:
+  /// the language format already has it (quinto giro, blocco B).
+  static String dayWithWeekday(BuildContext context, DateTime d) {
+    final text = day(context, d);
+    final tag = Localizations.localeOf(context).toLanguageTag();
+    final weekday = DateFormat.E(tag).format(d);
+    return text.toLowerCase().contains(weekday.toLowerCase())
+        ? text
+        : '$weekday $text';
+  }
+
   /// [d] written with one of AmaterasuAppearance.dateFormats (also the
   /// example of each choice in Appearance).
   static String withFormat(

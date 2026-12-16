@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.166.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: Bucket list e Spese non restano più a caricare per sempre.","Nell'Itinerario il giorno della settimana compare una volta sola.","Nel Profilo si vedono solo username e bio; l'email è nascosta."],
+      "en": ["In preview: Bucket list and Expenses no longer keep loading forever.","In the Itinerary the weekday appears only once.","The Profile shows only username and bio; the email is hidden."]
+    },
+    {
       "version": "1.165.0",
       "date": "2026-12-16",
       "it": ["In anteprima: la media al giorno delle Spese conta i giorni del viaggio.","Ogni numero ha un nome solo; toccandolo vedi le voci che lo formano.","Sotto \"Ho pagato\" vedrai quanto ti è già stato restituito."],

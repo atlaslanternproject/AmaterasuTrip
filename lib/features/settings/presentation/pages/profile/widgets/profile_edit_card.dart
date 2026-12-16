@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'profile_email_mask.dart';
 
 class ProfileEditCard extends StatelessWidget {
   const ProfileEditCard({
@@ -109,26 +110,33 @@ class ProfileEditCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AmaterasuSpacing.md),
+          // Quinto giro (blocco B): only username and bio are shown.
+          if (!amaterasuBugPrivacyEnabled) ...[
+            TextField(
+              controller: firstNameController,
+              enabled: !isSaving,
+              textCapitalization: TextCapitalization.words,
+              cursorColor: _accentColor,
+              style: const TextStyle(color: _titleColor),
+              decoration: _decoration(label: l10n.profileFirstName),
+            ),
+            const SizedBox(height: AmaterasuSpacing.legacy14),
+            TextField(
+              controller: lastNameController,
+              enabled: !isSaving,
+              textCapitalization: TextCapitalization.words,
+              cursorColor: _accentColor,
+              style: const TextStyle(color: _titleColor),
+              decoration: _decoration(label: l10n.profileLastName),
+            ),
+            const SizedBox(height: AmaterasuSpacing.legacy14),
+          ],
           TextField(
-            controller: firstNameController,
-            enabled: !isSaving,
-            textCapitalization: TextCapitalization.words,
-            cursorColor: _accentColor,
-            style: const TextStyle(color: _titleColor),
-            decoration: _decoration(label: l10n.profileFirstName),
-          ),
-          const SizedBox(height: AmaterasuSpacing.legacy14),
-          TextField(
-            controller: lastNameController,
-            enabled: !isSaving,
-            textCapitalization: TextCapitalization.words,
-            cursorColor: _accentColor,
-            style: const TextStyle(color: _titleColor),
-            decoration: _decoration(label: l10n.profileLastName),
-          ),
-          const SizedBox(height: AmaterasuSpacing.legacy14),
-          TextField(
-            controller: TextEditingController(text: profile.email ?? ''),
+            controller: TextEditingController(
+              text: amaterasuBugPrivacyEnabled
+                  ? profileMaskedEmail(profile.email)
+                  : profile.email ?? '',
+            ),
             enabled: false,
             style: const TextStyle(color: _subtitleColor),
             decoration: _decoration(

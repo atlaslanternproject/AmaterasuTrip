@@ -619,7 +619,10 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                                 fontSize: AmaterasuTextSize.label,
                               ),
                             ),
-                          if (_loading)
+                          // Quinto giro (blocco B): the cards already loaded
+                          // are shown while the rest is still loading.
+                          if (_loading &&
+                              (!amaterasuBugPrivacyEnabled || _items.isEmpty))
                             const Center(child: AmaterasuLoader())
                           else ...[
                             if (_error != null)
@@ -638,7 +641,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                                       : brief(item, _viewMode == 'details'),
                                 ),
                               ),
-                            if (visible.isEmpty && _error == null)
+                            if (visible.isEmpty && _error == null && !_loading)
                               Text(
                                 _l.bucketNoResults,
                                 style: const TextStyle(color: muted),

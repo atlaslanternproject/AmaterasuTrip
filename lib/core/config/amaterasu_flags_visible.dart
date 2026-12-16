@@ -203,3 +203,8 @@ const bool amaterasuOfflineEnabled = amaterasuPreview;
 /// viaggio, due nomi chiari per "la mia parte", "di cui già restituito"
 /// dal riepilogo del server e "come si arriva a questo numero".
 const bool amaterasuSoldiEnabled = amaterasuPreview;
+
+/// Quinto giro (16/12, blocco B): correzioni dei bug gravi (Bucket list e
+/// Spese senza caricamenti infiniti, giorno della settimana una volta sola,
+/// semantica accesa: basta un tocco) e Profilo con solo username e bio.
+const bool amaterasuBugPrivacyEnabled = amaterasuPreview;
