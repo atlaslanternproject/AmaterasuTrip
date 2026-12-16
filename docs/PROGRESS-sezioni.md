@@ -25,6 +25,17 @@ firebaseAuthProvider (stesso FirebaseAuth.instance); test: guardiani
 (eccezioni spostate sui file nuovi, pagina aggiunta al guardiano del
 pannello), check_all.
 
+### B - Conformità come la tavola (v2/conformita, 1.158.0)
+Valutazione (regola 1): (a) la pagina Conformità aveva le schede lette da
+assets/compliance/compliance.json; (b) si aggiunge in testa, dietro
+amaterasuConformitaV2Enabled, la tabella della tavola (ComplianceTable:
+norma, Sì / In parte / Non serve, il perché in una riga) con testi in
+lib/l10n presi da docs/audit/CONFORMITA-LACUNE.md; le schede restano sotto
+come "Dettagli e fonti", con due fatti aggiornati (esportazione dei dati
+dalla 1.114.0, Audit Trail costruito); riusati AmaterasuGroupLabel,
+AmaterasuCardSurface e AmaterasuStatusPill; (c) tocca solo la pagina
+Conformità; test: support, guardiani, check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026, giro 2
 ### A - Pannello info unico (v2/pannello-info, 1.153.0)
 Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la

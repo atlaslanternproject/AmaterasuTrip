@@ -171,3 +171,7 @@ const bool amaterasuModuliApprovati2Enabled = amaterasuPreview;
 /// ImpViaggioViaggiatori ("N nel viaggio", invito in fondo) con il pannello
 /// info su computer.
 const bool amaterasuViaggiatoriV2Enabled = amaterasuPreview;
+
+/// Terzo giro (16/12, blocco B): Conformità come la tavola, tabella con
+/// Sì / In parte / Non serve e i dettagli con le fonti sotto.
+const bool amaterasuConformitaV2Enabled = amaterasuPreview;

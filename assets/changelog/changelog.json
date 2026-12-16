@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.158.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: la pagina Conformità ha una tabella semplice.","Per ogni norma vedi Sì, In parte o Non serve, con il perché.","Sotto restano i dettagli e le fonti."],
+      "en": ["In preview: the Compliance page has a simple table.","For each rule you see Yes, Partly or Not needed, with the reason.","The details and sources stay below."]
+    },
+    {
       "version": "1.157.0",
       "date": "2026-12-16",
       "it": ["In anteprima: la pagina Viaggiatori è più chiara.","In alto vedi quanti siete nel viaggio.","Il pulsante per invitare sta in fondo all'elenco.","Sul computer, a destra, vedi la scheda della persona scelta."],

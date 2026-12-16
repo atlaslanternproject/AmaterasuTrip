@@ -5373,6 +5373,90 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get complianceTitle => 'Norme a cui siamo conformi';
+
+  @override
+  String get complianceDetails => 'Dettagli e fonti';
+
+  @override
+  String get complianceNotNeeded => 'Non serve';
+
+  @override
+  String get complianceInPart => 'In parte';
+
+  @override
+  String get complianceGdpr => 'GDPR';
+
+  @override
+  String get complianceGdprWhy => 'Dati nell\'Unione Europea, solo quelli che scrivi tu.';
+
+  @override
+  String get complianceRights => 'I tuoi diritti';
+
+  @override
+  String get complianceRightsWhy => 'Vedi, correggi, esporti in un file ed elimini i tuoi dati dall\'app.';
+
+  @override
+  String get complianceCookies => 'Cookie (ePrivacy)';
+
+  @override
+  String get complianceCookiesWhy => 'Nessun cookie di profilazione; quelli di reCAPTCHA sono da verificare.';
+
+  @override
+  String get complianceAccessibility => 'Accessibilità (EAA)';
+
+  @override
+  String get complianceAccessibilityWhy => 'Testo più grande, grassetto, carattere per la dislessia e meno animazioni; verifica completa da fare.';
+
+  @override
+  String get compliancePayments => 'Pagamenti (PSD2)';
+
+  @override
+  String get compliancePaymentsWhy => 'L\'app non sposta soldi: registra solo le spese.';
+
+  @override
+  String get complianceMinors => 'Minori (Codice Privacy)';
+
+  @override
+  String get complianceMinorsWhy => 'L\'app non chiede l\'età: da verificare se serve un\'età minima.';
+
+  @override
+  String get complianceTerms => 'Informativa e termini';
+
+  @override
+  String get complianceTermsWhy => 'L\'informativa è online; i termini d\'uso sono ancora da scrivere.';
+
+  @override
+  String get complianceFirebase => 'Firebase e Google Cloud';
+
+  @override
+  String get complianceFirebaseWhy => 'Regole di sicurezza provate dai test, server in Europa.';
+
+  @override
+  String get complianceMaps => 'Google Maps';
+
+  @override
+  String get complianceMapsWhy => 'Le foto non si salvano mai; telefono e sito salvati nei tuoi campi: da verificare.';
+
+  @override
+  String get complianceDrive => 'Google Drive';
+
+  @override
+  String get complianceDriveWhy => 'Solo i file creati dall\'app; la verifica di Google è da fare prima dell\'uscita.';
+
+  @override
+  String get complianceOpenData => 'Dati aperti';
+
+  @override
+  String get complianceOpenDataWhy => 'Meteo, Info paese e cambi con fonte e licenza indicate.';
+
+  @override
+  String get complianceCfr => '21 CFR Part 11';
+
+  @override
+  String get complianceCfrWhy => 'Solo l\'ispirazione per l\'Audit Trail, non una norma per noi.';
+
+  @override
   String get settingsAppearance => 'Aspetto';
 
   @override

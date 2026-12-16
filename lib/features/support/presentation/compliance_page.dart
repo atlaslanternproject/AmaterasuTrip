@@ -16,6 +16,10 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
+import 'compliance_table.dart';
 
 class CompliancePage extends StatelessWidget {
   const CompliancePage({super.key});
@@ -76,6 +80,21 @@ class CompliancePage extends StatelessWidget {
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
               const SizedBox(height: AmaterasuSpacing.sm2),
+              // Terzo giro, blocco B (tavola Conformita): the table first,
+              // then the same details with their sources.
+              if (amaterasuConformitaV2Enabled) ...[
+                AmaterasuGroupLabel(l10n.complianceTitle),
+                const AmaterasuCardSurface(
+                  common: true,
+                  today: AmaterasuCardLook(radius: AmaterasuRadius.lg2),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AmaterasuSpacing.md,
+                    vertical: AmaterasuSpacing.xs,
+                  ),
+                  child: ComplianceTable(),
+                ),
+                AmaterasuGroupLabel(l10n.complianceDetails),
+              ],
               for (final row in rows)
                 Container(
                   margin: const EdgeInsets.only(

@@ -9971,6 +9971,174 @@ abstract class AppLocalizations {
   /// **'Principles we apply, not a certification nor legal advice. Last check: {date}. Points «to be verified» have not been confirmed.'**
   String supportComplianceDisclaimer(String date);
 
+  /// No description provided for @complianceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules we comply with'**
+  String get complianceTitle;
+
+  /// No description provided for @complianceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and sources'**
+  String get complianceDetails;
+
+  /// No description provided for @complianceNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get complianceNotNeeded;
+
+  /// No description provided for @complianceInPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly'**
+  String get complianceInPart;
+
+  /// No description provided for @complianceGdpr.
+  ///
+  /// In en, this message translates to:
+  /// **'GDPR'**
+  String get complianceGdpr;
+
+  /// No description provided for @complianceGdprWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in the European Union, only what you write.'**
+  String get complianceGdprWhy;
+
+  /// No description provided for @complianceRights.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get complianceRights;
+
+  /// No description provided for @complianceRightsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'See, correct, export to a file and delete your data from the app.'**
+  String get complianceRightsWhy;
+
+  /// No description provided for @complianceCookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Cookies (ePrivacy)'**
+  String get complianceCookies;
+
+  /// No description provided for @complianceCookiesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'No profiling cookies; the reCAPTCHA ones are still to be checked.'**
+  String get complianceCookiesWhy;
+
+  /// No description provided for @complianceAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility (EAA)'**
+  String get complianceAccessibility;
+
+  /// No description provided for @complianceAccessibilityWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger text, bold, a dyslexia-friendly font and fewer animations; a full check is still to do.'**
+  String get complianceAccessibilityWhy;
+
+  /// No description provided for @compliancePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments (PSD2)'**
+  String get compliancePayments;
+
+  /// No description provided for @compliancePaymentsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not move money: it only records expenses.'**
+  String get compliancePaymentsWhy;
+
+  /// No description provided for @complianceMinors.
+  ///
+  /// In en, this message translates to:
+  /// **'Minors (Italian Privacy Code)'**
+  String get complianceMinors;
+
+  /// No description provided for @complianceMinorsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not ask for age: to check whether a minimum age is needed.'**
+  String get complianceMinorsWhy;
+
+  /// No description provided for @complianceTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy and terms'**
+  String get complianceTerms;
+
+  /// No description provided for @complianceTermsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The privacy policy is online; the terms of use are still to be written.'**
+  String get complianceTermsWhy;
+
+  /// No description provided for @complianceFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase and Google Cloud'**
+  String get complianceFirebase;
+
+  /// No description provided for @complianceFirebaseWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Security rules proven by tests, servers in Europe.'**
+  String get complianceFirebaseWhy;
+
+  /// No description provided for @complianceMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps'**
+  String get complianceMaps;
+
+  /// No description provided for @complianceMapsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are never saved; phone and website saved in your fields: to check.'**
+  String get complianceMapsWhy;
+
+  /// No description provided for @complianceDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive'**
+  String get complianceDrive;
+
+  /// No description provided for @complianceDriveWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the files the app creates; Google\'s review is still to do before launch.'**
+  String get complianceDriveWhy;
+
+  /// No description provided for @complianceOpenData.
+  ///
+  /// In en, this message translates to:
+  /// **'Open data'**
+  String get complianceOpenData;
+
+  /// No description provided for @complianceOpenDataWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, Country info and rates with source and licence shown.'**
+  String get complianceOpenDataWhy;
+
+  /// No description provided for @complianceCfr.
+  ///
+  /// In en, this message translates to:
+  /// **'21 CFR Part 11'**
+  String get complianceCfr;
+
+  /// No description provided for @complianceCfrWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the inspiration for the Audit Trail, not a rule for us.'**
+  String get complianceCfrWhy;
+
   /// No description provided for @settingsAppearance.
   ///
   /// In en, this message translates to:

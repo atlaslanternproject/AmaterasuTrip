@@ -5373,6 +5373,90 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get complianceTitle => 'Rules we comply with';
+
+  @override
+  String get complianceDetails => 'Details and sources';
+
+  @override
+  String get complianceNotNeeded => 'Not needed';
+
+  @override
+  String get complianceInPart => 'Partly';
+
+  @override
+  String get complianceGdpr => 'GDPR';
+
+  @override
+  String get complianceGdprWhy => 'Data in the European Union, only what you write.';
+
+  @override
+  String get complianceRights => 'Your rights';
+
+  @override
+  String get complianceRightsWhy => 'See, correct, export to a file and delete your data from the app.';
+
+  @override
+  String get complianceCookies => 'Cookies (ePrivacy)';
+
+  @override
+  String get complianceCookiesWhy => 'No profiling cookies; the reCAPTCHA ones are still to be checked.';
+
+  @override
+  String get complianceAccessibility => 'Accessibility (EAA)';
+
+  @override
+  String get complianceAccessibilityWhy => 'Bigger text, bold, a dyslexia-friendly font and fewer animations; a full check is still to do.';
+
+  @override
+  String get compliancePayments => 'Payments (PSD2)';
+
+  @override
+  String get compliancePaymentsWhy => 'The app does not move money: it only records expenses.';
+
+  @override
+  String get complianceMinors => 'Minors (Italian Privacy Code)';
+
+  @override
+  String get complianceMinorsWhy => 'The app does not ask for age: to check whether a minimum age is needed.';
+
+  @override
+  String get complianceTerms => 'Policy and terms';
+
+  @override
+  String get complianceTermsWhy => 'The privacy policy is online; the terms of use are still to be written.';
+
+  @override
+  String get complianceFirebase => 'Firebase and Google Cloud';
+
+  @override
+  String get complianceFirebaseWhy => 'Security rules proven by tests, servers in Europe.';
+
+  @override
+  String get complianceMaps => 'Google Maps';
+
+  @override
+  String get complianceMapsWhy => 'Photos are never saved; phone and website saved in your fields: to check.';
+
+  @override
+  String get complianceDrive => 'Google Drive';
+
+  @override
+  String get complianceDriveWhy => 'Only the files the app creates; Google\'s review is still to do before launch.';
+
+  @override
+  String get complianceOpenData => 'Open data';
+
+  @override
+  String get complianceOpenDataWhy => 'Weather, Country info and rates with source and licence shown.';
+
+  @override
+  String get complianceCfr => '21 CFR Part 11';
+
+  @override
+  String get complianceCfrWhy => 'Only the inspiration for the Audit Trail, not a rule for us.';
+
+  @override
   String get settingsAppearance => 'Appearance';
 
   @override
