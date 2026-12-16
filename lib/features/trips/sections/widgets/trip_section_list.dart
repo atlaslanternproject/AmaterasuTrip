@@ -10,6 +10,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,8 @@ import '../models/trip_section_item.dart';
 import '../models/trip_section_view.dart';
 import 'trip_section_card.dart';
 import 'trip_section_compact.dart';
+import 'trip_section_detail.dart';
+import 'trip_section_detail_page.dart';
 import 'trip_section_entry.dart';
 import 'trip_section_expense_actions.dart';
 import 'trip_section_expense_widgets.dart';
@@ -35,8 +38,10 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_hover.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 
 part 'trip_section_list_body.dart';
+part 'trip_section_list_detail.dart';
 part 'trip_section_list_info.dart';
 part 'trip_section_list_item.dart';
 
@@ -134,11 +139,13 @@ class _TripSectionListState<T extends TripSectionItem>
     if (mounted && _lit == id) setState(() => _lit = null);
   }
 
-  /// The item, with an accent border while it is highlighted.
-  Widget _marked(T item, Widget child) => item.id != _lit
+  /// The item, with an accent border while it is highlighted (or, blocco
+  /// C, while its sheet is in the panel).
+  Widget _marked(T item, Widget child) =>
+      item.id != _lit && !(amaterasuInfoSheetEnabled && item.id == _selected)
       ? child
       : DecoratedBox(
-          key: _focusKey,
+          key: item.id == _lit ? _focusKey : null,
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),

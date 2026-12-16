@@ -6,6 +6,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -129,8 +130,8 @@ class TripStayCard extends StatelessWidget {
                     key: Key('stay-info-button-${stay.id}'),
                     tooltip: AppLocalizations.of(context)!.sectionsInfo,
                     onPressed: () => showTripStayInfo(context, stay),
-                    icon: const Icon(
-                      Icons.info_outline_rounded,
+                    icon: Icon(
+                      tripSectionDetailIcon,
                       color: AmaterasuColors.textSecondary,
                     ),
                   ),

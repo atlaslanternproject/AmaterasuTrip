@@ -2,14 +2,20 @@
 // semplice con le informazioni importanti, senza entrare in Modifica.
 // Costruita dallo stesso TripSectionEntry della card (titolo, luogo, date,
 // etichette, righe, link) con gli stessi pezzi; la foto solo al tocco.
+// Blocco C: con amaterasuInfoSheetEnabled è la scheda TripSectionDetail, a
+// pagina intera sul telefono e nel popup sugli schermi larghi.
 
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'trip_section_card_parts.dart';
+import 'trip_section_detail.dart';
+import 'trip_section_detail_page.dart';
 import 'trip_section_entry.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -20,6 +26,45 @@ Future<void> showTripSectionInfo(
   required String keyPrefix,
   required TripSectionEntry entry,
   List<Widget> actions = const [],
+}) {
+  if (amaterasuInfoSheetEnabled) {
+    final phone =
+        AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+        AmaterasuFormat.phone;
+    if (phone) {
+      return openTripSectionDetail(
+        context,
+        keyPrefix: keyPrefix,
+        entry: entry,
+        actionsOf: (_) => actions,
+      );
+    }
+    return showAmaterasuSheet<void>(
+      context,
+      mood: null,
+      builder: (_) => SingleChildScrollView(
+        padding: const EdgeInsets.all(AmaterasuSpacing.md),
+        child: TripSectionDetail(
+          keyPrefix: keyPrefix,
+          entry: entry,
+          actions: actions,
+        ),
+      ),
+    );
+  }
+  return _oldInfo(
+    context,
+    keyPrefix: keyPrefix,
+    entry: entry,
+    actions: actions,
+  );
+}
+
+Future<void> _oldInfo(
+  BuildContext context, {
+  required String keyPrefix,
+  required TripSectionEntry entry,
+  required List<Widget> actions,
 }) => showAmaterasuSheet<void>(
   context,
   builder: (_) => Padding(

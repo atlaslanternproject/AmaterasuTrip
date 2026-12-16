@@ -11,6 +11,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_deletion_request.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';

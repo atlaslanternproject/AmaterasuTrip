@@ -155,7 +155,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
                     ),
                   ],
                 ),
-                icon: const Icon(Icons.info_outline_rounded, color: muted),
+                icon: Icon(tripSectionDetailIcon, color: muted),
               ),
               // Same action as the cards of the new sections (1.84.0).
               TripItineraryAddButton(

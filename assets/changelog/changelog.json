@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.149.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): scheda dei dettagli. Sul computer, toccando un elemento il pannello a destra mostra la scheda completa: immagine grande, nome, date, tutto il testo e le azioni in fondo; le frecce su e giù passano all'elemento vicino. Sul telefono la freccia › apre la stessa scheda a pagina intera. Via il cerchio (i) dalle card."],
+      "en": ["2.0.0 look (in preparation, not visible yet): details sheet. On computers, tapping an item shows its full sheet in the panel on the right: large picture, name, dates, all the text and the actions at the bottom; the up and down arrows move to the next item. On phones the › arrow opens the same sheet as a full page. The (i) circle is gone from the cards."]
+    },
+    {
       "version": "1.148.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): popup nuovi. Ogni popup è una card al centro con Hikari più grande che esce dal bordo alto e dice la sua frase nel fumetto, il titolo al centro e i pulsanti affiancati; anche i suggerimenti di Hikari diventano un popup al centro, così non coprono più le card."],

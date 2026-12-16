@@ -26,6 +26,14 @@ card (AmaterasuPopupCard + fumetto) usata da tutti e quattro, senza varianti;
 (c) tocca solo lib/core/widgets (dialogs, mascot) e le Novità; test: nuovo
 amaterasu_popup_card_test, core, guardiani, check_all.
 
+### C - Scheda info (v2/scheda-info, 1.149.0)
+Valutazione (regola 1): (a) esistevano il pannello del passo 6w
+(TripSectionList), la finestra Info (showTripSectionInfo) e TripSectionEntry;
+(b) UNA scheda nuova (TripSectionDetail) costruita dallo stesso
+TripSectionEntry, usata dal pannello, dalla pagina del telefono e dalla
+finestra Info; (c) tocca le sezioni, Alloggi, Bucket e Itinerario solo
+nell'icona; test: trip_section_detail_test, sezioni, alloggi, itinerario.
+
 ## Giro del 15/12/2026 (prompt "secondo giro lungo")
 ### B1 - Completamento UI (ui/completamento, 1.125.7)
 Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e

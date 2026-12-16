@@ -36,6 +36,12 @@ extension _TripSectionListItem<T extends TripSectionItem>
               buttonKey: Key('$keyPrefix-quick-itinerary-${item.id}'),
             ),
       launch: launch,
+      // Blocco C: sul computer la scheda sta nel pannello a destra.
+      showDetail:
+          !amaterasuInfoPanelEnabled ||
+          AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) !=
+              AmaterasuFormat.desktop,
+      onDetail: () => _openDetail(item),
       menu: TripSectionMenu(
         keyPrefix: keyPrefix,
         id: item.id,

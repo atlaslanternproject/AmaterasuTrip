@@ -4,6 +4,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
@@ -50,7 +51,7 @@ class TripStayQuickActions extends StatelessWidget {
       children: [
         TripStayQuickButton(
           key: Key('stay-quick-info-${stay.id}'),
-          icon: Icons.info_outline_rounded,
+          icon: tripSectionDetailIcon,
           tooltip: l10n.sectionsInfo,
           onPressed: () => showTripStayInfo(context, stay),
         ),

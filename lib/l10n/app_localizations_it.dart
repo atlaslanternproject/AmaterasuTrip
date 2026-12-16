@@ -2422,6 +2422,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsInfoPanelEmpty => 'Tocca una card: i dettagli compaiono qui.';
 
   @override
+  String get sectionsInfoPanelHikari => 'Tocca un elemento per vedere i dettagli.';
+
+  @override
+  String get sectionsDetailEdit => 'Modifica';
+
+  @override
   String get cropTitle => 'Sistema la foto';
 
   @override

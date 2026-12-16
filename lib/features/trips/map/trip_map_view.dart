@@ -4,6 +4,7 @@
 // voci nello stesso luogo: frecce "1/3"). Linee tratteggiate per giorno.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -172,7 +173,13 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                         widget.points,
                         withRoutes: widget.routes.isNotEmpty,
                       ),
-                icon: const Icon(Icons.info_outline_rounded, size: 18),
+                // Blocco C: niente cerchio (i), la legenda ha la sua icona.
+                icon: Icon(
+                  amaterasuInfoSheetEnabled
+                      ? Icons.format_list_bulleted_rounded
+                      : Icons.info_outline_rounded,
+                  size: 18,
+                ),
               ),
             ],
           ),

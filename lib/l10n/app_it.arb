@@ -883,6 +883,8 @@
   "dataClearCacheSubtitle": "Foto e mappe salvate su questo dispositivo. I tuoi dati restano sul server.",
   "dataCacheCleared": "Cache eliminata.",
   "sectionsInfoPanelEmpty": "Tocca una card: i dettagli compaiono qui.",
+  "sectionsInfoPanelHikari": "Tocca un elemento per vedere i dettagli.",
+  "sectionsDetailEdit": "Modifica",
   "cropTitle": "Sistema la foto",
   "cropCover": "Copertina 16:9",
   "cropSquare": "Quadrato",

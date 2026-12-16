@@ -4,6 +4,7 @@
 // barrata e sotto c'è cosa si è fatto davvero.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -198,7 +199,7 @@ class TripItineraryTile extends StatelessWidget {
               key: Key('itinerary-info-${i.id}'),
               tooltip: l10n.sectionsInfo,
               color: AmaterasuColors.textSecondary,
-              icon: const Icon(Icons.info_outline_rounded),
+              icon: Icon(tripSectionDetailIcon),
               onPressed: onInfo,
             ),
           AmaterasuEditButton(

@@ -1,7 +1,9 @@
 // Azioni rapide di un elemento come icone (viste Elenco e Dettagli, e
 // riga in fondo alla card): Info (1.85.0), Mappa, Spesa, Contatta (se c'è un contatto),
 // "Aggiungi all'itinerario" (sezioni che l'Itinerario collega), Modifica e
-// il cestino per chi può eliminare.
+// il cestino per chi può eliminare. Blocco C (amaterasuInfoSheetEnabled):
+// al posto del cerchio (i) la freccia › che apre la scheda dell'elemento
+// (nessuna dove la scheda sta già nel pannello a destra).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,8 @@ class TripSectionQuickActions extends StatelessWidget {
     this.menu,
     this.launch,
     this.itinerary,
+    this.onDetail,
+    this.showDetail = true,
   });
 
   final String keyPrefix;
@@ -36,6 +40,12 @@ class TripSectionQuickActions extends StatelessWidget {
   /// "Aggiungi all'itinerario" / "Già nell'itinerario" (1.107.0).
   final TripItineraryAddButton? itinerary;
 
+  /// Opens the sheet of the item (blocco C); null: the common sheet.
+  final VoidCallback? onDetail;
+
+  /// False where the sheet is already in the panel on the right.
+  final bool showDetail;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -46,20 +56,22 @@ class TripSectionQuickActions extends StatelessWidget {
       email: entry.email,
       website: entry.website,
     );
+    void info() => showTripSectionInfo(
+      context,
+      keyPrefix: keyPrefix,
+      entry: entry,
+      actions: [?itinerary?.asLabeled()],
+    );
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        TripSectionQuickButton(
-          key: Key('$keyPrefix-quick-info-$id'),
-          icon: Icons.info_outline_rounded,
-          tooltip: l10n.sectionsInfo,
-          onPressed: () => showTripSectionInfo(
-            context,
-            keyPrefix: keyPrefix,
-            entry: entry,
-            actions: [?itinerary?.asLabeled()],
+        if (!amaterasuInfoSheetEnabled)
+          TripSectionQuickButton(
+            key: Key('$keyPrefix-quick-info-$id'),
+            icon: Icons.info_outline_rounded,
+            tooltip: l10n.sectionsInfo,
+            onPressed: info,
           ),
-        ),
         if (maps != null)
           TripSectionQuickButton(
             key: Key('$keyPrefix-quick-map-$id'),
@@ -103,6 +115,13 @@ class TripSectionQuickActions extends StatelessWidget {
             onPressed: onEdit,
           ),
         ?menu,
+        if (amaterasuInfoSheetEnabled && showDetail)
+          TripSectionQuickButton(
+            key: Key('$keyPrefix-quick-detail-$id'),
+            icon: Icons.chevron_right_rounded,
+            tooltip: l10n.sectionsInfo,
+            onPressed: onDetail ?? info,
+          ),
       ],
     );
   }

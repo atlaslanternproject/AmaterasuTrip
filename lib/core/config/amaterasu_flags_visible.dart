@@ -131,3 +131,8 @@ const bool amaterasuSpacesV2Enabled = amaterasuPreview;
 /// Correzioni del 16/12 (blocco B): un solo popup al centro, come quelli
 /// di Lucien, con Hikari grande che esce dal bordo alto e il suo fumetto.
 const bool amaterasuLucienPopupsEnabled = amaterasuPreview;
+
+/// Correzioni del 16/12 (blocco C): la scheda di un elemento "stile Duel
+/// Links" (pannello a destra sul computer, pagina intera sul telefono con
+/// la freccia ›); niente più cerchio (i) nelle card.
+const bool amaterasuInfoSheetEnabled = amaterasuPreview;

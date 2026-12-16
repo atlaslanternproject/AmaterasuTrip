@@ -4607,6 +4607,18 @@ abstract class AppLocalizations {
   /// **'Tap a card: its details appear here.'**
   String get sectionsInfoPanelEmpty;
 
+  /// No description provided for @sectionsInfoPanelHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to see its details.'**
+  String get sectionsInfoPanelHikari;
+
+  /// No description provided for @sectionsDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sectionsDetailEdit;
+
   /// No description provided for @cropTitle.
   ///
   /// In en, this message translates to:
