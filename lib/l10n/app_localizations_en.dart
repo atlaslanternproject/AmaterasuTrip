@@ -2283,6 +2283,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseTablePaidBy => 'Paid by';
 
   @override
+  String speseCardPaidBy(String category, String names) {
+    return '$category · paid by $names';
+  }
+
+  @override
+  String speseCardYourShare(String amount) {
+    return 'your share $amount';
+  }
+
+  @override
   String get speseViewTable => 'Table view';
 
   @override

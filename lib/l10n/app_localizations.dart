@@ -4361,6 +4361,18 @@ abstract class AppLocalizations {
   /// **'Paid by'**
   String get speseTablePaidBy;
 
+  /// No description provided for @speseCardPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · paid by {names}'**
+  String speseCardPaidBy(String category, String names);
+
+  /// No description provided for @speseCardYourShare.
+  ///
+  /// In en, this message translates to:
+  /// **'your share {amount}'**
+  String speseCardYourShare(String amount);
+
   /// No description provided for @speseViewTable.
   ///
   /// In en, this message translates to:

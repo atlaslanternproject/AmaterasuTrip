@@ -14,6 +14,7 @@ import 'budget_display_amount.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_card_line.dart';
 
 part 'budget_expense_list_labels.dart';
 
@@ -200,14 +201,25 @@ class BudgetExpenseList extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 5),
-                                  Text(
-                                    categoryNames[category] ??
-                                        _categoryLabel(category, it),
-                                    style: const TextStyle(
-                                      color: _muted,
-                                      fontSize: 13,
+                                  // Spese v2, blocco H: "pagato da" e "tua parte".
+                                  if (amaterasuSpeseV2Enabled)
+                                    SpeseV2CardLine(
+                                      api: api,
+                                      data: data,
+                                      category:
+                                          categoryNames[category] ??
+                                          _categoryLabel(category, it),
+                                      private: private,
+                                    )
+                                  else
+                                    Text(
+                                      categoryNames[category] ??
+                                          _categoryLabel(category, it),
+                                      style: const TextStyle(
+                                        color: _muted,
+                                        fontSize: 13,
+                                      ),
                                     ),
-                                  ),
                                   const SizedBox(height: 11),
                                   Wrap(
                                     spacing: 8,
