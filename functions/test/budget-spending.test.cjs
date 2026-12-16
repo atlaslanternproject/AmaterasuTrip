@@ -28,7 +28,7 @@ test("stessa valuta: quote e totale", () => {
   ], "EUR");
   assert.deepEqual(out, {
     currency: "EUR", mineMinor: 8000, groupMinor: 13000,
-    expenses: 2, missingFx: 0,
+    expenses: 2, missingFx: 0, paidMinor: 0, returnedMinor: 0,
   });
 });
 
@@ -53,7 +53,7 @@ test("senza cambio, annullata o di altri: non si somma", () => {
   ], "EUR");
   assert.deepEqual(out, {
     currency: "EUR", mineMinor: 1000, groupMinor: 1000,
-    expenses: 1, missingFx: 1,
+    expenses: 1, missingFx: 1, paidMinor: 0, returnedMinor: 0,
   });
 });
 
@@ -80,3 +80,64 @@ test("decimali uguali a quelli dell'app", () => {
     .map((m) => [m[1], Number(m[2])]));
   assert.deepEqual(currencyDigits, app);
 });
+
+// Quinto giro, blocco A: "Ho pagato" e "di cui già restituito"; tre
+// viaggi finti (in pari, creditore, debitore) dove i numeri tornano.
+const paidBy = (payer, total, shares) => ({
+  participantUids: Object.keys(shares),
+  snapshot: {total, shares, advances: {[payer]: total}},
+});
+const refund = (debtorUid, creditorUid, minorUnits, status = "confirmed") =>
+  ({debtorUid, creditorUid, minorUnits, currency: "EUR", status});
+
+test("ho pagato e già restituito: solo i rimborsi confermati a me", () => {
+  const out = spendingFor("anna", [
+    paidBy("anna", money(9000, "EUR"), {anna: money(3000, "EUR"),
+      bea: money(3000, "EUR"), carlo: money(3000, "EUR")}),
+  ], "EUR", [[refund("bea", "anna", 3000), refund("carlo", "anna", 3000,
+    "requested"), refund("anna", "bea", 100)]]);
+  assert.equal(out.paidMinor, 9000);
+  assert.equal(out.returnedMinor, 3000);
+  assert.equal(out.mineMinor, 3000);
+});
+
+test("anticipo per una spesa a cui non partecipo: conta solo in ho pagato",
+  () => {
+    const out = spendingFor("anna", [
+      paidBy("anna", money(2000, "EUR"), {bea: money(2000, "EUR")}),
+    ], "EUR");
+    assert.equal(out.paidMinor, 2000);
+    assert.equal(out.groupMinor, 0);
+    assert.equal(out.expenses, 0);
+  });
+
+for (const [name, expenses, refunds, balance] of [
+  ["in pari", [
+    paidBy("anna", money(6000, "EUR"),
+      {anna: money(3000, "EUR"), bea: money(3000, "EUR")}),
+    paidBy("bea", money(6000, "EUR"),
+      {anna: money(3000, "EUR"), bea: money(3000, "EUR")}),
+  ], [], 0],
+  ["creditore", [
+    paidBy("anna", money(9000, "EUR"), {anna: money(3000, "EUR"),
+      bea: money(3000, "EUR"), carlo: money(3000, "EUR")}),
+  ], [[refund("bea", "anna", 3000)]], 3000],
+  ["debitore", [
+    paidBy("bea", money(8000, "EUR"),
+      {anna: money(4000, "EUR"), bea: money(4000, "EUR")}),
+  ], [], -4000],
+]) {
+  test(`tre viaggi finti: ${name}`, () => {
+    const people = ["anna", "bea", "carlo"];
+    const all = people.map((u) => spendingFor(u, expenses, "EUR", refunds));
+    const anna = all[0];
+    // Who paid the suppliers = the sum of all shares (nothing lost).
+    const paid = all.reduce((s, x) => s + x.paidMinor, 0);
+    const shares = all.reduce((s, x) => s + x.mineMinor, 0);
+    assert.equal(paid, shares);
+    // Still owed to Anna = paid - own share - already given back.
+    assert.equal(anna.paidMinor - anna.mineMinor - anna.returnedMinor,
+      balance);
+    assert.ok(anna.returnedMinor <= anna.paidMinor);
+  });
+}

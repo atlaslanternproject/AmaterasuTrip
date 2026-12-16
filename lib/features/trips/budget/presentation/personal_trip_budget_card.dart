@@ -2,6 +2,7 @@
 // e disponibile.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
@@ -246,7 +247,11 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               fontSize: 18,
                             ),
                           Text(
-                            budgetL10n(it).btPersonalYourSharePaidAnd,
+                            // Quinto giro: a name of its own (not "La mia
+                            // parte", which is the group share above).
+                            amaterasuSoldiEnabled
+                                ? AppLocalizations.of(context)!.soldiMyTotalCost
+                                : budgetL10n(it).btPersonalYourSharePaidAnd,
                             style: const TextStyle(color: _muted),
                           ),
                           const SizedBox(height: AmaterasuSpacing.legacy14),

@@ -1,9 +1,12 @@
 // Spese v2, passo 4 (budget "Il mio / Del gruppo"): la media al giorno.
-// Giorni = dal primo all'ultimo giorno con spese, estremi inclusi. Solo
+// Giorni = dal primo all'ultimo giorno con spese, estremi inclusi; con
+// amaterasuSoldiEnabled (quinto giro) i giorni del viaggio. Solo
 // lettura dei totali già calcolati per i grafici: nessun calcolo nuovo dei
 // debiti, la divisione serve solo a mostrare la cifra.
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
@@ -27,7 +30,11 @@ class SpeseV2DailyAverage extends StatelessWidget {
     required this.myShare,
     required this.currency,
     required this.personal,
+    this.tripDays,
   });
+
+  /// Days of the trip (start to end); used when amaterasuSoldiEnabled.
+  final int? tripDays;
 
   final Map<DateTime, int> daily;
   final int total;
@@ -40,7 +47,9 @@ class SpeseV2DailyAverage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final days = speseV2DaySpan(daily);
+    final trip = tripDays;
+    final onTrip = amaterasuSoldiEnabled && trip != null && trip > 0;
+    final days = onTrip ? trip : speseV2DaySpan(daily);
     if (days == 0 || total <= 0) return const SizedBox.shrink();
     String perDay(int value) =>
         BudgetMoneyFormatter.format((value / days).round(), currency);
@@ -67,7 +76,9 @@ class SpeseV2DailyAverage extends StatelessWidget {
             ),
           ],
           AmaterasuStatusPill.tone(
-            label: l10n.speseDailyDays(days),
+            label: onTrip
+                ? l10n.soldiDailyTripDays(days)
+                : l10n.speseDailyDays(days),
             tone: AmaterasuStatusTone.neutral,
           ),
         ],

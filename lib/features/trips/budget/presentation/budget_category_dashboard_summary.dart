@@ -43,6 +43,23 @@ extension _BudgetCategoryDashboardStateSummary
     String categoryLabel(String key) =>
         custom[key] ?? BudgetCategoryPicker.label(key, it);
     final hasExpenses = docs.isNotEmpty;
+    // Quinto giro (blocco A): the items behind a number, on tap.
+    VoidCallback? explain(String label, int Function(BudgetTotalsLine) of) =>
+        amaterasuSoldiEnabled && converted > 0
+        ? () => showSoldiExplain(
+            context,
+            label: label,
+            items: [
+              for (final line in r.lines)
+                if (of(line) != 0) (line.title, of(line)),
+            ],
+            total: r.lines.fold(0, (acc, line) => acc + of(line)),
+            currency: target,
+          )
+        : null;
+    final primaryLabel = _chartPersonal
+        ? l10n.b6PersonalTotal
+        : (amaterasuSoldiEnabled ? l10n.soldiMyShareGroup : l10n.b6MyShare);
     final visiblePrimary = converted == 0 && hasExpenses
         ? '— $target'
         : _money(_chartPersonal ? total : myShare, target);
@@ -68,7 +85,7 @@ extension _BudgetCategoryDashboardStateSummary
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               budgetInfoLabel(
-                _chartPersonal ? l10n.b6PersonalTotal : l10n.b6MyShare,
+                primaryLabel,
                 _chartPersonal ? null : l10n.budgetMyShareInfo,
                 const TextStyle(
                   color: _BudgetCategoryDashboardState._muted,
@@ -76,13 +93,20 @@ extension _BudgetCategoryDashboardStateSummary
                 ),
               ),
               const SizedBox(height: AmaterasuSpacing.legacy6),
-              Text(
-                visiblePrimary,
-                style: const TextStyle(
-                  color: _BudgetCategoryDashboardState._cream,
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
+              _tappable(
+                explain(
+                  primaryLabel,
+                  (line) => _chartPersonal ? line.total : line.myShare,
                 ),
+                Text(
+                  visiblePrimary,
+                  style: const TextStyle(
+                    color: _BudgetCategoryDashboardState._cream,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                l10n,
               ),
               if (partial)
                 Padding(
@@ -116,6 +140,7 @@ extension _BudgetCategoryDashboardStateSummary
                 l10n.b6GroupTotal,
                 _money(total, target),
                 info: l10n.budgetGroupTotalInfo,
+                onTap: explain(l10n.b6GroupTotal, (line) => line.total),
               ),
             _overviewMetric(
               budgetL10n(it).btDashMyAdvances,
@@ -123,8 +148,22 @@ extension _BudgetCategoryDashboardStateSummary
                   ? '— $target'
                   : _money(myAdvances, target),
               info: l10n.budgetIPaidInfo,
+              onTap: explain(
+                budgetL10n(it).btDashMyAdvances,
+                (line) => line.myAdvance,
+              ),
+              below: amaterasuSoldiEnabled && !_chartPersonal
+                  ? SoldiReturnedLine(
+                      summary: widget.api.spendingSummary,
+                      currency: target,
+                    )
+                  : null,
             ),
-            _overviewMetric(l10n.b6PaidToSuppliers, visiblePaid),
+            _overviewMetric(
+              l10n.b6PaidToSuppliers,
+              visiblePaid,
+              onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
+            ),
             _overviewMetric(
               l10n.b6OutstandingSuppliers,
               visibleRemaining,
@@ -146,12 +185,16 @@ extension _BudgetCategoryDashboardStateSummary
         const Divider(height: 30),
         // Spese v2: media al giorno ("Il mio" o "Del gruppo").
         if (amaterasuSpeseV2Enabled && converted > 0)
-          SpeseV2DailyAverage(
-            daily: daily,
-            total: total,
-            myShare: myShare,
-            currency: target,
-            personal: _chartPersonal,
+          FutureBuilder<int?>(
+            future: widget.api.tripDays,
+            builder: (context, days) => SpeseV2DailyAverage(
+              daily: daily,
+              total: total,
+              myShare: myShare,
+              currency: target,
+              personal: _chartPersonal,
+              tripDays: days.data,
+            ),
           ),
         if (ordered.isEmpty)
           Text(

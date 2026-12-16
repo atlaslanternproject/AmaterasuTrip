@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.165.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: la media al giorno delle Spese conta i giorni del viaggio.","Ogni numero ha un nome solo; toccandolo vedi le voci che lo formano.","Sotto \"Ho pagato\" vedrai quanto ti è già stato restituito."],
+      "en": ["In preview: the daily average in Expenses counts the days of the trip.","Each number has one name; tap it to see the items behind it.","Under \"I paid\" you will see how much was already given back."]
+    },
+    {
       "version": "1.164.0",
       "date": "2026-12-16",
       "it": ["Preparato lo strumento che crea i totali di \"Hai speso\" per i viaggi già esistenti.","Nell'app non cambia niente finché non lo pubblichiamo."],

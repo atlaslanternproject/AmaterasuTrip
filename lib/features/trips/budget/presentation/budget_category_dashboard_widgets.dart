@@ -58,7 +58,10 @@ extension _BudgetCategoryDashboardStateWidgets
     String value, {
     bool accent = false,
     String? info,
+    VoidCallback? onTap,
+    Widget? below,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: 220,
       padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
@@ -79,18 +82,46 @@ extension _BudgetCategoryDashboardStateWidgets
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.legacy6),
-          Text(
-            value,
-            style: TextStyle(
-              color: accent
-                  ? _BudgetCategoryDashboardState._gold
-                  : _BudgetCategoryDashboardState._cream,
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
+          _tappable(
+            onTap,
+            Text(
+              value,
+              style: TextStyle(
+                color: accent
+                    ? _BudgetCategoryDashboardState._gold
+                    : _BudgetCategoryDashboardState._cream,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+              ),
             ),
+            l10n,
           ),
+          ?below,
         ],
       ),
     );
   }
+
+  /// A number that opens "come si arriva a questo numero" (quinto giro).
+  Widget _tappable(VoidCallback? onTap, Widget number, AppLocalizations l10n) =>
+      onTap == null
+      ? number
+      : Tooltip(
+          message: l10n.soldiExplainHint,
+          child: InkWell(
+            onTap: onTap,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: number),
+                const SizedBox(width: AmaterasuSpacing.xs),
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: 16,
+                  color: _BudgetCategoryDashboardState._muted,
+                ),
+              ],
+            ),
+          ),
+        );
 }

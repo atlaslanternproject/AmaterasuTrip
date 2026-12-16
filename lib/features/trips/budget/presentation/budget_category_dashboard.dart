@@ -18,6 +18,8 @@ import 'budget_expense_filters.dart';
 import 'budget_info_label.dart';
 import 'budget_plan_block.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_daily_average.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/soldi_explain.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/soldi_returned_line.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';

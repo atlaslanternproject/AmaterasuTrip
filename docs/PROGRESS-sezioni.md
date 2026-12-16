@@ -10,6 +10,23 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Quinto giro (16/12/2026): valutazione severa
+
+### A - Soldi (v2/soldi, 1.165.0)
+- Valutazione: media al giorno in SpeseV2DailyAverage (ora con tripDays da
+  BudgetApi.tripDays); "La mia parte" usata per due numeri diversi
+  (b6MyShare = parte nelle spese di gruppo; btPersonalYourSharePaidAnd =
+  gruppo + personali senza previste) -> due nomi. "Ho pagato" (miei
+  anticipi) e "Pagato ai fornitori" (tutti gli anticipi) sono già numeri
+  diversi: nessun errore di etichetta, ora si vede con le voci.
+- "Di cui già restituito": calcolato sul server (spendingFor: paidMinor,
+  returnedMinor, rimborsi "confirmed" a me), letto dal riepilogo
+  budgetSpending. Ogni rimborso aggiorna anche la spesa: basta il trigger
+  esistente. NON pubblicato.
+- "Come si arriva a questo numero": BudgetCategoryTotals.lines (solo
+  lettura) + popup comune (showAmaterasuSheet). Tutto dietro
+  amaterasuSoldiEnabled.
+
 ## Quarto giro (16/12/2026): FAQ e script dei riepiloghi
 
 ### B - Script dei riepiloghi (v2/script-riepiloghi, 1.164.0)

@@ -4499,6 +4499,66 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{over 1 day} other{over {count} days}}'**
   String speseDailyDays(int count);
 
+  /// No description provided for @soldiMyShareGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'My share in the group'**
+  String get soldiMyShareGroup;
+
+  /// No description provided for @soldiMyTotalCost.
+  ///
+  /// In en, this message translates to:
+  /// **'My total cost (planned expenses excluded)'**
+  String get soldiMyTotalCost;
+
+  /// No description provided for @soldiReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'of which already given back {value}'**
+  String soldiReturned(String value);
+
+  /// No description provided for @soldiExplainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How this number is made'**
+  String get soldiExplainTitle;
+
+  /// No description provided for @soldiExplainTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get soldiExplainTotal;
+
+  /// No description provided for @soldiExplainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No items.'**
+  String get soldiExplainNone;
+
+  /// No description provided for @soldiExplainUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled expense'**
+  String get soldiExplainUntitled;
+
+  /// No description provided for @soldiExplainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see the items'**
+  String get soldiExplainHint;
+
+  /// No description provided for @soldiClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get soldiClose;
+
+  /// No description provided for @soldiDailyTripDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{over 1 trip day} other{over {count} trip days}}'**
+  String soldiDailyTripDays(int count);
+
   /// No description provided for @speseTableDate.
   ///
   /// In en, this message translates to:

@@ -30,10 +30,15 @@ export async function planTripSpending(
   if (currency === "") return {people: []};
   const shared = await tripRef.collection("budgetSharedExpenses").get();
   const expenses = shared.docs.map((d) => d.data());
+  // Reimbursements: every write to them also updates the expense, so the
+  // trigger on the expense runs again (one read per expense).
+  const refunds = await Promise.all(shared.docs.map(async (d) =>
+    (await d.ref.collection("reimbursements").get()).docs.map((r) =>
+      r.data())));
   return {
     people: tripPeople(data).map((uid) => ({
       uid,
-      summary: spendingFor(uid, expenses, currency),
+      summary: spendingFor(uid, expenses, currency, refunds),
     })),
   };
 }

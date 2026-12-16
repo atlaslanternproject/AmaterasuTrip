@@ -2386,6 +2386,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get soldiMyShareGroup => 'My share in the group';
+
+  @override
+  String get soldiMyTotalCost => 'My total cost (planned expenses excluded)';
+
+  @override
+  String soldiReturned(String value) {
+    return 'of which already given back $value';
+  }
+
+  @override
+  String get soldiExplainTitle => 'How this number is made';
+
+  @override
+  String get soldiExplainTotal => 'Total';
+
+  @override
+  String get soldiExplainNone => 'No items.';
+
+  @override
+  String get soldiExplainUntitled => 'Untitled expense';
+
+  @override
+  String get soldiExplainHint => 'Tap to see the items';
+
+  @override
+  String get soldiClose => 'Close';
+
+  @override
+  String soldiDailyTripDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'over $count trip days',
+      one: 'over 1 trip day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get speseTableDate => 'Date';
 
   @override

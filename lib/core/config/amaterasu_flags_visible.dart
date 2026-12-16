@@ -198,3 +198,8 @@ const bool amaterasuSpeseTotaleEnabled = amaterasuPreview;
 /// Terzo giro (16/12, blocco F): copia dei dati sul dispositivo (solo web),
 /// cancellata all'uscita, e i viaggi scaricati in Dati offline.
 const bool amaterasuOfflineEnabled = amaterasuPreview;
+
+/// Quinto giro (16/12, blocco A, soldi): media al giorno sui giorni del
+/// viaggio, due nomi chiari per "la mia parte", "di cui già restituito"
+/// dal riepilogo del server e "come si arriva a questo numero".
+const bool amaterasuSoldiEnabled = amaterasuPreview;

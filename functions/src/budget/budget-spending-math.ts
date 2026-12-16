@@ -3,6 +3,8 @@
 // spese condivise non annullate a cui la persona partecipa, convertite con
 // il cambio GIÀ BLOCCATO sulla spesa (fxHistorical): nessuna chiamata
 // esterna; una spesa senza cambio non si somma e si conta in missingFx.
+// Quinto giro (blocco A): anche "Ho pagato" (anticipi della persona) e
+// "di cui già restituito" (rimborsi confermati ricevuti), stesse regole.
 
 import {currencyFactor} from "./budget-currency-digits";
 
@@ -16,6 +18,10 @@ export interface SpendingSummary {
   expenses: number;
   /** Expenses left out because their rate is not locked yet. */
   missingFx: number;
+  /** What the person advanced for the group ("Ho pagato"). */
+  paidMinor: number;
+  /** Of that, what the others already gave back (confirmed). */
+  returnedMinor: number;
 }
 
 type Data = Record<string, unknown>;
@@ -76,34 +82,49 @@ export function convertLocked(
  * @param {string} uid The person.
  * @param {Data[]} expenses Shared expense documents.
  * @param {string} tripCurrency Currency of the trip.
+ * @param {Array<Array<Data>>} refunds Reimbursements of each expense.
  * @return {SpendingSummary} Sums in the trip currency.
  */
 export function spendingFor(
   uid: string, expenses: Data[], tripCurrency: string,
+  refunds: Data[][] = [],
 ): SpendingSummary {
   const out: SpendingSummary = {
     currency: tripCurrency, mineMinor: 0, groupMinor: 0,
-    expenses: 0, missingFx: 0,
+    expenses: 0, missingFx: 0, paidMinor: 0, returnedMinor: 0,
   };
-  for (const e of expenses) {
-    const who = Array.isArray(e.participantUids) ? e.participantUids : [];
-    if (!who.includes(uid) || e.lifecycle === "cancelled") continue;
+  expenses.forEach((e, i) => {
+    if (e.lifecycle === "cancelled") return;
     const snapshot = asMap(e.snapshot);
     const total = money(snapshot?.total);
-    if (total === null) continue;
+    if (total === null) return;
+    const convert = (minor: number, currency: string) =>
+      convertLocked(minor, currency, tripCurrency, e.fxHistorical);
+    const advance = money(asMap(snapshot?.advances)?.[uid]);
+    const returned = (refunds[i] ?? []).reduce((sum, r) =>
+      r.creditorUid === uid && r.status === "confirmed" &&
+      r.currency === total.currency && typeof r.minorUnits === "number" &&
+      Number.isSafeInteger(r.minorUnits) && r.minorUnits > 0 ?
+        sum + r.minorUnits : sum, 0);
+    const who = Array.isArray(e.participantUids) ? e.participantUids : [];
+    const takesPart = who.includes(uid);
     const share = money(asMap(snapshot?.shares)?.[uid]);
-    const group = convertLocked(
-      total.minor, total.currency, tripCurrency, e.fxHistorical);
-    const mine = share === null ? 0 : convertLocked(
-      share.minor, share.currency, tripCurrency, e.fxHistorical);
-    if (group === null || mine === null) {
-      out.missingFx++;
-      continue;
+    const group = convert(total.minor, total.currency);
+    const mine = share === null ? 0 : convert(share.minor, share.currency);
+    const paid = advance === null ? 0 :
+      convert(advance.minor, advance.currency);
+    const back = convert(returned, total.currency);
+    if (group === null || mine === null || paid === null || back === null) {
+      if (takesPart || advance !== null) out.missingFx++;
+      return;
     }
+    out.paidMinor += paid;
+    out.returnedMinor += back;
+    if (!takesPart) return;
     out.groupMinor += group;
     out.mineMinor += mine;
     out.expenses++;
-  }
+  });
   return out;
 }
 
