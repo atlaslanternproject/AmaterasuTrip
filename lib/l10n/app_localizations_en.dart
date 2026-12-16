@@ -72,7 +72,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authContinueGoogle => 'Continue with Google';
 
   @override
-  String get authRegisterSubtitle => 'Free. We only ask for an email and a password.';
+  String get authRegisterSubtitle => 'Free. We only ask for a username, an email and a password.';
 
   @override
   String get authPasswordHint => 'Password';
@@ -389,6 +389,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accessDyslexiaSub => 'Atkinson Hyperlegible';
+
+  @override
+  String get accessDyslexiaSubLexend => 'Lexend';
 
   @override
   String get accessSpacing => 'More space between lines and letters';
@@ -2247,6 +2250,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPrivacyPolicy => 'Privacy policy';
 
   @override
+  String get authCreateAccountButton => 'Create account';
+
+  @override
+  String get authConsent => 'I have read the privacy policy and accept the terms.';
+
+  @override
+  String get authConsentRead => 'Read the policy';
+
+  @override
+  String get authConsentMissing => 'To create the account tick \"I have read the privacy policy\".';
+
+  @override
+  String authRegisterMissing(String fields) {
+    return 'Missing: $fields.';
+  }
+
+  @override
   String tripHomeReadyWhich(String label, String element) {
     return '$label: $element';
   }
@@ -2892,7 +2912,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tipHome => 'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.';
 
   @override
-  String get tipTrips => 'All your trips, split into in progress, upcoming and past. With the + you create a new one in four steps.';
+  String get tipTrips => 'All your trips, split into in progress, upcoming and past. With New trip you create one in four steps.';
 
   @override
   String get tipSettings => 'Here you choose language, appearance and accessibility, and manage your account and privacy.';
@@ -5110,7 +5130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get itineraryLineHint => 'Tap a day to open it.';
+  String get itineraryLineHint => 'Choose a day to open it.';
 
   @override
   String get itineraryLineNoStay => 'No place to stay';
@@ -7122,7 +7142,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bucketTotalLoaded(int total, int loaded) {
-    return '$total total activities · $loaded loaded';
+    return '$loaded of $total activities shown';
   }
 
   @override
@@ -7457,7 +7477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketCountingActivities => 'Counting activities…';
 
   @override
-  String get bucketFiltersApplyToLoaded => 'Filters apply to loaded activities.';
+  String get bucketFiltersApplyToLoaded => 'Filters apply to the activities already shown: scroll to see more.';
 
   @override
   String get bucketNoResults => 'No results.';
@@ -9032,7 +9052,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String transportCheckInOpensOn(String date) {
-    return 'Check-in from $date';
+    return 'Check-in open from $date';
   }
 
   @override

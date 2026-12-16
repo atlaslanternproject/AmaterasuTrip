@@ -59,7 +59,10 @@ extension _LoginCardParts on _LoginCardState {
     title: l10n.authWelcomeBack,
     subtitle: l10n.authSignInSubtitle,
     google: AmaterasuGoogleButton(onPressed: _googleSignIn),
-    footer: _registerLink(l10n),
+    // Sesto giro (piccolo 2): the privacy policy here too.
+    footer: amaterasuVerificaEnabled
+        ? Column(children: [_registerLink(l10n), _privacyLink(l10n)])
+        : _registerLink(l10n),
     children: [
       AmaterasuTextField(
         hintText: l10n.authEmailHint,
@@ -100,5 +103,17 @@ extension _LoginCardParts on _LoginCardState {
         onPressed: loading ? null : login,
       ),
     ],
+  );
+
+  Widget _privacyLink(AppLocalizations l10n) => TextButton(
+    key: const Key('login-privacy'),
+    onPressed: () => AmaterasuLinkOpener.openWebLink(
+      context,
+      amaterasuPrivacyPolicyUrl,
+      invalidMessage: l10n.commonLinkInvalid,
+      failedMessage: l10n.commonLinkOpenFailed,
+      copyLabel: l10n.commonLinkCopy,
+    ),
+    child: Text(l10n.authPrivacyPolicy),
   );
 }

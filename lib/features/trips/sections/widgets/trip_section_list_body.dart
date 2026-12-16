@@ -70,11 +70,14 @@ extension _TripSectionListBody<T extends TripSectionItem>
         child: ListView.separated(
           key: Key('$keyPrefix-list'),
           controller: _scroll,
+          // Sesto giro (medio 9): room under the last card for the "+".
           padding: const EdgeInsets.fromLTRB(
             AmaterasuSpacing.md,
             AmaterasuSpacing.xs,
             AmaterasuSpacing.md,
-            AmaterasuSpacing.xl,
+            amaterasuVerificaEnabled
+                ? AmaterasuSpacing.aboveBottomBar
+                : AmaterasuSpacing.xl,
           ),
           itemCount: rows + 1,
           separatorBuilder: (_, index) =>
@@ -120,7 +123,9 @@ extension _TripSectionListBody<T extends TripSectionItem>
           AmaterasuSpacing.md,
           AmaterasuSpacing.xs,
           AmaterasuSpacing.md,
-          AmaterasuSpacing.xl,
+          amaterasuVerificaEnabled
+              ? AmaterasuSpacing.aboveBottomBar
+              : AmaterasuSpacing.xl,
         ),
         itemCount: items.length + 1,
         separatorBuilder: (_, index) => SizedBox(

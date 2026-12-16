@@ -23,6 +23,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'auth_form_layout.dart';
+import 'register_consent.dart';
+import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_strength.dart';
 
 part 'register_card_parts.dart';
 
@@ -40,8 +42,12 @@ class _RegisterCardState extends ConsumerState<RegisterCard> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   String? registerError;
+
+  /// "Ho letto l'informativa" (sesto giro, G10).
+  final consent = ValueNotifier(false);
   @override
   void dispose() {
+    consent.dispose();
     usernameController.dispose();
     emailController.dispose();
     passwordController.dispose();

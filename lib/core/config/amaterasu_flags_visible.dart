@@ -252,3 +252,18 @@ const bool amaterasuEsportaUnicoEnabled = amaterasuPreview;
 /// gestori di password (autofill), tastiera email e Invio che va avanti o
 /// conferma.
 const bool amaterasuAccessoResiduiEnabled = amaterasuPreview;
+
+/// Sesto giro, blocco A (verifica dei 130 punti): piccole correzioni che si
+/// vedono (spunta dell'informativa in Registrati con i campi mancanti per
+/// nome, forza della password, informativa in Accedi, note automatiche
+/// anche senza note).
+const bool amaterasuVerificaEnabled = amaterasuPreview;
+
+/// Sesto giro (richiesta dell'utente): font per la dislessia Lexend, come
+/// AtlasLantern, al posto di Atkinson Hyperlegible.
+const bool amaterasuLexendEnabled = amaterasuPreview;
+
+/// The family used by "Font per la dislessia".
+const String amaterasuDyslexiaFont = amaterasuLexendEnabled
+    ? 'Lexend'
+    : 'AtkinsonHyperlegible';

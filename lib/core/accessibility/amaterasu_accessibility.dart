@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 class AmaterasuAccessibility {
   const AmaterasuAccessibility({
     this.dyslexiaFont = false,
@@ -66,7 +68,7 @@ class AmaterasuAccessibility {
   ThemeData themeOf(ThemeData theme) {
     if (!dyslexiaFont && !moreSpacing) return theme;
     TextStyle? fix(TextStyle? s) => s?.copyWith(
-      fontFamily: dyslexiaFont ? 'AtkinsonHyperlegible' : null,
+      fontFamily: dyslexiaFont ? amaterasuDyslexiaFont : null,
       height: moreSpacing ? 1.6 : null,
       letterSpacing: moreSpacing ? 0.6 : null,
     );

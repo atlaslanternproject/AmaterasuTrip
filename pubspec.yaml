@@ -1,7 +1,7 @@
 name: amaterasutrip
 description: "Amaterasu Trip - organizzazione e gestione dei viaggi"
 publish_to: 'none'
-version: 1.174.0+198
+version: 1.175.0+199
 environment:
   sdk: ^3.12.2
 dependencies:
@@ -69,6 +69,13 @@ flutter:
       fonts:
         - asset: assets/fonts/AtkinsonHyperlegible-Regular.ttf
         - asset: assets/fonts/AtkinsonHyperlegible-Bold.ttf
+          weight: 700
+    # Font per la dislessia dal sesto giro (scelta dell'utente, uguale ad
+    # AtlasLantern): Lexend, licenza SIL OFL 1.1 (assets/fonts/OFL-Lexend.txt).
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/Lexend-Regular.ttf
+        - asset: assets/fonts/Lexend-Bold.ttf
           weight: 700
 flutter_launcher_icons:
   android: true

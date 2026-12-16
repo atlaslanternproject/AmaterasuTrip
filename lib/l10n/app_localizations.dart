@@ -224,7 +224,7 @@ abstract class AppLocalizations {
   /// No description provided for @authRegisterSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Free. We only ask for an email and a password.'**
+  /// **'Free. We only ask for a username, an email and a password.'**
   String get authRegisterSubtitle;
 
   /// No description provided for @authPasswordHint.
@@ -826,6 +826,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Atkinson Hyperlegible'**
   String get accessDyslexiaSub;
+
+  /// No description provided for @accessDyslexiaSubLexend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lexend'**
+  String get accessDyslexiaSubLexend;
 
   /// No description provided for @accessSpacing.
   ///
@@ -4325,6 +4331,36 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get authPrivacyPolicy;
 
+  /// No description provided for @authCreateAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authCreateAccountButton;
+
+  /// No description provided for @authConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the privacy policy and accept the terms.'**
+  String get authConsent;
+
+  /// No description provided for @authConsentRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the policy'**
+  String get authConsentRead;
+
+  /// No description provided for @authConsentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'To create the account tick \"I have read the privacy policy\".'**
+  String get authConsentMissing;
+
+  /// No description provided for @authRegisterMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {fields}.'**
+  String authRegisterMissing(String fields);
+
   /// No description provided for @tripHomeReadyWhich.
   ///
   /// In en, this message translates to:
@@ -5462,7 +5498,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipTrips.
   ///
   /// In en, this message translates to:
-  /// **'All your trips, split into in progress, upcoming and past. With the + you create a new one in four steps.'**
+  /// **'All your trips, split into in progress, upcoming and past. With New trip you create one in four steps.'**
   String get tipTrips;
 
   /// No description provided for @tipSettings.
@@ -9476,7 +9512,7 @@ abstract class AppLocalizations {
   /// No description provided for @itineraryLineHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a day to open it.'**
+  /// **'Choose a day to open it.'**
   String get itineraryLineHint;
 
   /// No description provided for @itineraryLineNoStay.
@@ -12872,7 +12908,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketTotalLoaded.
   ///
   /// In en, this message translates to:
-  /// **'{total} total activities · {loaded} loaded'**
+  /// **'{loaded} of {total} activities shown'**
   String bucketTotalLoaded(int total, int loaded);
 
   /// No description provided for @bucketLoadFailed.
@@ -13520,7 +13556,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketFiltersApplyToLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Filters apply to loaded activities.'**
+  /// **'Filters apply to the activities already shown: scroll to see more.'**
   String get bucketFiltersApplyToLoaded;
 
   /// No description provided for @bucketNoResults.
@@ -16376,7 +16412,7 @@ abstract class AppLocalizations {
   /// No description provided for @transportCheckInOpensOn.
   ///
   /// In en, this message translates to:
-  /// **'Check-in from {date}'**
+  /// **'Check-in open from {date}'**
   String transportCheckInOpensOn(String date);
 
   /// No description provided for @transportCheckInOpen.

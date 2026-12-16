@@ -72,7 +72,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authContinueGoogle => 'Continua con Google';
 
   @override
-  String get authRegisterSubtitle => 'Gratis. Ti chiediamo solo email e password.';
+  String get authRegisterSubtitle => 'Gratis. Ti chiediamo solo username, email e password.';
 
   @override
   String get authPasswordHint => 'Password';
@@ -389,6 +389,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get accessDyslexiaSub => 'Atkinson Hyperlegible';
+
+  @override
+  String get accessDyslexiaSubLexend => 'Lexend';
 
   @override
   String get accessSpacing => 'Più spazio tra righe e lettere';
@@ -2247,6 +2250,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authPrivacyPolicy => 'Informativa privacy';
 
   @override
+  String get authCreateAccountButton => 'Crea account';
+
+  @override
+  String get authConsent => 'Ho letto l\'informativa privacy e accetto i termini.';
+
+  @override
+  String get authConsentRead => 'Leggi l\'informativa';
+
+  @override
+  String get authConsentMissing => 'Per creare l\'account spunta \"Ho letto l\'informativa privacy\".';
+
+  @override
+  String authRegisterMissing(String fields) {
+    return 'Manca: $fields.';
+  }
+
+  @override
   String tripHomeReadyWhich(String label, String element) {
     return '$label: $element';
   }
@@ -2892,7 +2912,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tipHome => 'Qui trovi il viaggio in corso o il prossimo, con quello che serve oggi. Tocca una card per entrare nel viaggio.';
 
   @override
-  String get tipTrips => 'Tutti i tuoi viaggi, divisi tra in corso, in programma e passati. Con il + ne crei uno nuovo in quattro passi.';
+  String get tipTrips => 'Tutti i tuoi viaggi, divisi tra in corso, in programma e passati. Con Nuovo viaggio ne crei uno in quattro passi.';
 
   @override
   String get tipSettings => 'Qui scegli lingua, aspetto e accessibilità, e gestisci account e privacy.';
@@ -5110,7 +5130,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get itineraryLineHint => 'Tocca un giorno per aprirlo.';
+  String get itineraryLineHint => 'Scegli un giorno per aprirlo.';
 
   @override
   String get itineraryLineNoStay => 'Senza alloggio';
@@ -7122,7 +7142,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String bucketTotalLoaded(int total, int loaded) {
-    return '$total attività totali · $loaded caricate';
+    return '$loaded di $total attività mostrate';
   }
 
   @override
@@ -7184,7 +7204,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketWaitingForOtherTravelers => 'In attesa degli altri viaggiatori';
 
   @override
-  String get bucketAddToItinerary => 'Aggiungi a itinerario';
+  String get bucketAddToItinerary => 'Aggiungi all\'itinerario';
 
   @override
   String get bucketRequestDeletion => 'Richiedere l’eliminazione?';
@@ -7457,7 +7477,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketCountingActivities => 'Conteggio attività…';
 
   @override
-  String get bucketFiltersApplyToLoaded => 'Filtri applicati alle attività caricate.';
+  String get bucketFiltersApplyToLoaded => 'I filtri valgono per le attività già mostrate: scorri per vederne altre.';
 
   @override
   String get bucketNoResults => 'Nessun risultato.';
@@ -9032,7 +9052,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String transportCheckInOpensOn(String date) {
-    return 'Check-in dal $date';
+    return 'Check-in aperto dal giorno $date';
   }
 
   @override

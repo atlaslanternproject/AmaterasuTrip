@@ -10,6 +10,20 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Sesto giro (16/12/2026): verifica dei 130 punti
+
+### A - Verifica dei 130 (v2/verifica-130, 1.175.0)
+Verifica scritta in docs/v2.0.0/VERIFICA-130.md (31 risolti nel giro 5,
+16 ora, 77 da fare, 6 non veri). Corretti ora, con amaterasuVerificaEnabled
+dove si vede: spunta dell'informativa in Registrati (G10), campi mancanti per
+nome, forza della password, informativa in Accedi, "Crea account",
+copertina compatta che scorre (G8), note automatiche anche senza note
+(G14), spazio sotto l'ultima card per il "+"; testi corretti (all'
+itinerario, Check-in, Scegli un giorno, sottotitolo di Registrati, Bucket
+"mostrate"); splash in serif. Lexend per la dislessia (richiesta
+dell'utente, file OFL copiati da AtlasLantern, solo il font) con
+amaterasuLexendEnabled; Atkinson resta a interruttore spento.
+
 ## Quinto giro (16/12/2026): valutazione severa
 
 ### M - Collaudo (v2/collaudo, 1.174.0)

@@ -99,13 +99,23 @@ extension _RegisterCardParts on _RegisterCardState {
     setState(() {
       registerError = null;
     });
-    if (usernameController.text.trim().isEmpty ||
-        emailController.text.trim().isEmpty ||
-        passwordController.text.isEmpty ||
-        confirmPasswordController.text.isEmpty) {
+    // Sesto giro (medio 16): say which fields are missing.
+    final missing = [
+      if (usernameController.text.trim().isEmpty) l10n.authUsernameHint,
+      if (emailController.text.trim().isEmpty) l10n.authEmailHint,
+      if (passwordController.text.isEmpty) l10n.authPasswordHint,
+      if (confirmPasswordController.text.isEmpty) l10n.authConfirmPasswordHint,
+    ];
+    if (missing.isNotEmpty) {
       setState(() {
-        registerError = l10n.authRegisterFillFields;
+        registerError = amaterasuVerificaEnabled
+            ? l10n.authRegisterMissing(missing.join(', '))
+            : l10n.authRegisterFillFields;
       });
+      return;
+    }
+    if (amaterasuVerificaEnabled && !consent.value) {
+      setState(() => registerError = l10n.authConsentMissing);
       return;
     }
     if (passwordController.text != confirmPasswordController.text) {
@@ -171,12 +181,22 @@ extension _RegisterCardParts on _RegisterCardState {
     footer: Column(children: [_signInLink(l10n), _privacyLink(l10n)]),
     children: [
       ..._fields(l10n),
+      if (amaterasuVerificaEnabled) ...[
+        const SizedBox(height: AmaterasuSpacing.sm),
+        AmaterasuPasswordStrength(controller: passwordController),
+        RegisterConsent(accepted: consent),
+      ],
       const SizedBox(height: AmaterasuSpacing.sm),
       if (registerError != null) ...[
         _registerErrorBox(),
         const SizedBox(height: AmaterasuSpacing.md),
       ],
-      AmaterasuButton.large(label: l10n.authRegister, onPressed: _register),
+      AmaterasuButton.large(
+        label: amaterasuVerificaEnabled
+            ? l10n.authCreateAccountButton
+            : l10n.authRegister,
+        onPressed: _register,
+      ),
     ],
   );
 }

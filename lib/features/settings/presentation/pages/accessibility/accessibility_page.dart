@@ -135,7 +135,9 @@ class AccessibilityPage extends ConsumerWidget {
             toggle(
               'dyslexia',
               l10n.accessDyslexia,
-              l10n.accessDyslexiaSub,
+              amaterasuLexendEnabled
+                  ? l10n.accessDyslexiaSubLexend
+                  : l10n.accessDyslexiaSub,
               a.dyslexiaFont,
               (v) => set(a.copy(dyslexiaFont: v)),
             ),

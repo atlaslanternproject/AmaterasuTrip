@@ -90,16 +90,76 @@ class _TripOverviewContent extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final phase = tripHomePhaseOf(trip, now);
 
+    final hero = _TripHero(
+      trip: trip,
+      onSettingsPressed: () {
+        context.push('/trips/${trip.id}/settings');
+      },
+    );
+    final content = <Widget>[
+      Text(
+        switch (phase) {
+          TripHomePhase.before => l10n.tripHomeBefore,
+          TripHomePhase.during => l10n.tripHomeDuring,
+          TripHomePhase.after => l10n.tripHomeAfter,
+        },
+        key: Key('trip-home-phase-${phase.name}'),
+        style: const TextStyle(
+          color: _titleColor,
+          fontSize: AmaterasuTextSize.legacy26,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.4,
+        ),
+      ),
+      const SizedBox(height: AmaterasuSpacing.md),
+      if (amaterasuPhasesV2Enabled && phase == TripHomePhase.before)
+        TripHomeBeforeNumbers(trip: trip, now: now)
+      else
+        TripHomeCountdown(trip: trip, phase: phase, now: now),
+      if (phase == TripHomePhase.before)
+        TripHomeBeforeTiles(trip: trip, now: now),
+      if (phase == TripHomePhase.during)
+        TripHomeDuringTiles(tripId: trip.id, now: now),
+      if (phase == TripHomePhase.after) TripHomeAfterTiles(trip: trip),
+      TripHomeDebtsTile(tripId: trip.id, after: phase == TripHomePhase.after),
+      if (phase != TripHomePhase.after)
+        TripHomeMoneyTiles(
+          tripId: trip.id,
+          day: phase == TripHomePhase.during ? now : trip.startDate,
+          during: phase == TripHomePhase.during,
+        ),
+    ];
+    // Sesto giro (G8): with the compact cover the cover scrolls away with
+    // the page; before, the cover stayed fixed above the list.
+    if (amaterasuCopertinaCompattaEnabled) {
+      return ScrollConfiguration(
+        behavior: const _NoOverscrollBehavior(),
+        child: ListView(
+          physics: const ClampingScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.xl),
+          children: [
+            hero,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.lg,
+                AmaterasuSpacing.legacy20,
+                0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: content,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Column(
       children: [
         // HERO FISSA:
         // è intenzionalmente FUORI dalla zona scrollabile.
-        _TripHero(
-          trip: trip,
-          onSettingsPressed: () {
-            context.push('/trips/${trip.id}/settings');
-          },
-        ),
+        hero,
 
         // SOLO il contenuto sotto la Hero può scorrere.
         Expanded(
@@ -113,43 +173,7 @@ class _TripOverviewContent extends StatelessWidget {
                 AmaterasuSpacing.legacy20,
                 AmaterasuSpacing.xl,
               ),
-              children: [
-                Text(
-                  switch (phase) {
-                    TripHomePhase.before => l10n.tripHomeBefore,
-                    TripHomePhase.during => l10n.tripHomeDuring,
-                    TripHomePhase.after => l10n.tripHomeAfter,
-                  },
-                  key: Key('trip-home-phase-${phase.name}'),
-                  style: const TextStyle(
-                    color: _titleColor,
-                    fontSize: AmaterasuTextSize.legacy26,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.4,
-                  ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.md),
-                if (amaterasuPhasesV2Enabled && phase == TripHomePhase.before)
-                  TripHomeBeforeNumbers(trip: trip, now: now)
-                else
-                  TripHomeCountdown(trip: trip, phase: phase, now: now),
-                if (phase == TripHomePhase.before)
-                  TripHomeBeforeTiles(trip: trip, now: now),
-                if (phase == TripHomePhase.during)
-                  TripHomeDuringTiles(tripId: trip.id, now: now),
-                if (phase == TripHomePhase.after)
-                  TripHomeAfterTiles(trip: trip),
-                TripHomeDebtsTile(
-                  tripId: trip.id,
-                  after: phase == TripHomePhase.after,
-                ),
-                if (phase != TripHomePhase.after)
-                  TripHomeMoneyTiles(
-                    tripId: trip.id,
-                    day: phase == TripHomePhase.during ? now : trip.startDate,
-                    during: phase == TripHomePhase.during,
-                  ),
-              ],
+              children: content,
             ),
           ),
         ),

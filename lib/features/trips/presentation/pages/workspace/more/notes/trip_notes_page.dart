@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'widgets/trip_note_add_choice.dart';
 import 'widgets/trip_note_auto_cards.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,6 +92,7 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
     final store = ref.watch(tripNotesStoreProvider);
     final uid = store.currentUid;
     final ownerUid = ref.watch(tripStaysOwnerUidProvider(tripId));
+    final notes = ref.watch(tripNotesProvider(tripId));
 
     return TripSectionScaffold<TripNote>(
       tripId: tripId,
@@ -98,7 +100,20 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
       title: l10n.tripNotesTitle,
       addLabel: l10n.noteAdd,
       onAdd: _add,
-      items: ref.watch(tripNotesProvider(tripId)),
+      items: notes,
+      // Sesto giro (G14): automatic notes also when there is no note yet
+      // (the list header is not shown then).
+      top:
+          amaterasuVerificaEnabled &&
+              amaterasuToApproveEnabled &&
+              (notes.asData?.value.isEmpty ?? false)
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.md,
+              ),
+              child: TripNoteAutoCards(tripId: tripId),
+            )
+          : null,
       summary: (l) => TripSectionSummaries.notes(l10n, l),
       emptyIcon: Icons.sticky_note_2_rounded,
       emptyText: l10n.noteEmpty,

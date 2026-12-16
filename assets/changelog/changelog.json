@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.175.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: Registrati chiede la spunta sull'informativa privacy e dice quali campi mancano.","Indicatore della forza della password e link all'informativa anche in Accedi.","Font per la dislessia: ora è Lexend.","La copertina del viaggio scorre con la pagina; le note automatiche si vedono anche senza note.","Testi più chiari in Bucket list, Trasporti e Itinerario."],
+      "en": ["In preview: Sign up asks you to tick the privacy policy and says which fields are missing.","Password strength meter, and the privacy policy link on Sign in too.","Dyslexia font: now Lexend.","The trip cover scrolls with the page; automatic notes show even with no notes.","Clearer texts in Bucket list, Transport and Itinerary."]
+    },
+    {
       "version": "1.174.0",
       "date": "2026-12-16",
       "it": ["Controlli interni: un viaggio di prova con persone finte, usato solo nei test.","Fotografie automatiche delle pagine dell'anteprima su telefono e computer."],
