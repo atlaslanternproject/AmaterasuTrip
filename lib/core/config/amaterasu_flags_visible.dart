@@ -247,3 +247,8 @@ const bool amaterasuAltroGrigliaEnabled = amaterasuPreview;
 /// Quinto giro, scelta 4: "Esporta" unico (una sola voce in Altro che
 /// raccoglie report, calendario ed esportazione).
 const bool amaterasuEsportaUnicoEnabled = amaterasuPreview;
+
+/// Quinto giro, blocco I: Accedi e Registrati con i campi riconosciuti dai
+/// gestori di password (autofill), tastiera email e Invio che va avanti o
+/// conferma.
+const bool amaterasuAccessoResiduiEnabled = amaterasuPreview;

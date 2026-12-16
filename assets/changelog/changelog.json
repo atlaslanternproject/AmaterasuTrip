@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.173.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: Accedi e Registrati funzionano con i gestori di password del browser.","Invio passa al campo dopo e, sulla password, accede.","Le note automatiche (indirizzi per il taxi, numeri di emergenza) si copiano con un tocco."],
+      "en": ["In preview: Sign in and Sign up work with the browser's password managers.","Enter moves to the next field and, on the password, signs you in.","Automatic notes (taxi addresses, emergency numbers) can be copied with one tap."]
+    },
+    {
       "version": "1.172.0",
       "date": "2026-12-16",
       "it": ["In anteprima: copertina del viaggio più bassa, le informazioni arrivano prima.","Altro è una griglia di riquadri con icona e nome.","Esporta raccoglie anche Aggiungi al calendario.","Se la mappa non si apre, compare il riquadro di errore con il motivo."],

@@ -64,6 +64,16 @@ extension _LoginCardParts on _LoginCardState {
       AmaterasuTextField(
         hintText: l10n.authEmailHint,
         controller: emailController,
+        // Quinto giro, blocco I: password managers and the Enter key.
+        autofillHints: amaterasuAccessoResiduiEnabled
+            ? const [AutofillHints.email]
+            : null,
+        keyboardType: amaterasuAccessoResiduiEnabled
+            ? TextInputType.emailAddress
+            : TextInputType.text,
+        textInputAction: amaterasuAccessoResiduiEnabled
+            ? TextInputAction.next
+            : null,
         prefixIcon: Icons.mail_rounded,
         onChanged: (_) => setState(() => loginError = null),
       ),
@@ -71,6 +81,15 @@ extension _LoginCardParts on _LoginCardState {
       AmaterasuPasswordField(
         hintText: l10n.authPasswordHint,
         controller: passwordController,
+        autofillHints: amaterasuAccessoResiduiEnabled
+            ? const [AutofillHints.password]
+            : null,
+        textInputAction: amaterasuAccessoResiduiEnabled
+            ? TextInputAction.done
+            : null,
+        onSubmitted: amaterasuAccessoResiduiEnabled
+            ? (_) => loading ? null : login()
+            : null,
       ),
       _forgotLink(l10n),
       _rememberRow(l10n),

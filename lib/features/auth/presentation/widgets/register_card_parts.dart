@@ -11,6 +11,13 @@ extension _RegisterCardParts on _RegisterCardState {
     AmaterasuTextField(
       hintText: l10n.authUsernameHint,
       controller: usernameController,
+      // Quinto giro, blocco I: password managers and the Enter key.
+      autofillHints: amaterasuAccessoResiduiEnabled
+          ? const [AutofillHints.newUsername]
+          : null,
+      textInputAction: amaterasuAccessoResiduiEnabled
+          ? TextInputAction.next
+          : null,
       prefixIcon: (amaterasuRoundedIconsEnabled
           ? Icons.person_rounded
           : Icons.person_outline),
@@ -24,6 +31,12 @@ extension _RegisterCardParts on _RegisterCardState {
     AmaterasuTextField(
       hintText: l10n.authEmailHint,
       controller: emailController,
+      autofillHints: amaterasuAccessoResiduiEnabled
+          ? const [AutofillHints.email]
+          : null,
+      textInputAction: amaterasuAccessoResiduiEnabled
+          ? TextInputAction.next
+          : null,
       keyboardType: TextInputType.emailAddress,
       prefixIcon: (amaterasuRoundedIconsEnabled
           ? Icons.email_rounded
@@ -38,11 +51,23 @@ extension _RegisterCardParts on _RegisterCardState {
     AmaterasuPasswordField(
       hintText: l10n.authPasswordHint,
       controller: passwordController,
+      autofillHints: amaterasuAccessoResiduiEnabled
+          ? const [AutofillHints.newPassword]
+          : null,
+      textInputAction: amaterasuAccessoResiduiEnabled
+          ? TextInputAction.next
+          : null,
     ),
     const SizedBox(height: AmaterasuSpacing.md),
     AmaterasuPasswordField(
       hintText: l10n.authConfirmPasswordHint,
       controller: confirmPasswordController,
+      autofillHints: amaterasuAccessoResiduiEnabled
+          ? const [AutofillHints.newPassword]
+          : null,
+      textInputAction: amaterasuAccessoResiduiEnabled
+          ? TextInputAction.done
+          : null,
     ),
   ];
 

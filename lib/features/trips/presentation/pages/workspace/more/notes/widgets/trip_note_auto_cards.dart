@@ -4,12 +4,15 @@
 // (alloggi e file locale di Info paese): nessuna scrittura, nessuna rete.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_toast.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_info_data.dart';
@@ -104,6 +107,18 @@ class _AutoCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
+              // Quinto giro, blocco I: copy (e.g. the address for the taxi).
+              if (amaterasuAccessoResiduiEnabled)
+                IconButton(
+                  key: Key('$keyName-copy'),
+                  tooltip: l10n.placesContactCopy,
+                  icon: const Icon(Icons.copy_rounded),
+                  color: AmaterasuColors.textSecondary,
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: body));
+                    showAmaterasuToast(context, l10n.placesContactCopied);
+                  },
+                ),
             ],
           ),
           const SizedBox(height: AmaterasuSpacing.xs),

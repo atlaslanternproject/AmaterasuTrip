@@ -110,6 +110,16 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           AmaterasuTextField(
             hintText: l10n.authEmailHint,
             controller: emailController,
+            // Quinto giro, blocco I: password managers and the Enter key.
+            autofillHints: amaterasuAccessoResiduiEnabled
+                ? const [AutofillHints.email]
+                : null,
+            keyboardType: amaterasuAccessoResiduiEnabled
+                ? TextInputType.emailAddress
+                : TextInputType.text,
+            textInputAction: amaterasuAccessoResiduiEnabled
+                ? TextInputAction.next
+                : null,
             prefixIcon: (amaterasuRoundedIconsEnabled
                 ? Icons.person_rounded
                 : Icons.person_outline),
@@ -123,6 +133,15 @@ class _LoginCardState extends ConsumerState<LoginCard> {
           AmaterasuPasswordField(
             hintText: l10n.authPasswordHint,
             controller: passwordController,
+            autofillHints: amaterasuAccessoResiduiEnabled
+                ? const [AutofillHints.password]
+                : null,
+            textInputAction: amaterasuAccessoResiduiEnabled
+                ? TextInputAction.done
+                : null,
+            onSubmitted: amaterasuAccessoResiduiEnabled
+                ? (_) => loading ? null : login()
+                : null,
           ),
           _forgotLink(l10n),
           _rememberRow(l10n),

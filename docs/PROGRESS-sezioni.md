@@ -12,6 +12,15 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### I - Residui e accesso (v2/residui-accesso, 1.173.0)
+Esiste già? I campi comuni sì: ricevono in più autofillHints,
+textInputAction e onSubmitted (facoltativi, nessun cambio se non passati).
+Con amaterasuAccessoResiduiEnabled: Accedi (email, password, Invio accede)
+e Registrati (nuovo username, email, nuova password) riconosciuti dai
+gestori di password; Copia sulle note automatiche. Shopping: da verificare
+(senza il testo della valutazione non so quale fosse il punto). Test
+amaterasu_fields_autofill_test (1).
+
 ### H - Pagine grandi (v2/pagine-grandi, 1.172.0)
 Scelte 2-4 dell'utente, ognuna col suo interruttore: copertina compatta
 (240 invece di 410, periodo con amaterasuFormatPeriodo), Altro a riquadri

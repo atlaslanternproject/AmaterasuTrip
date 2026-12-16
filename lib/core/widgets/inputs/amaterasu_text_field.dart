@@ -5,6 +5,12 @@ import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 
 class AmaterasuTextField extends StatelessWidget {
+  /// What the field holds, for password managers (e.g. AutofillHints.email).
+  final Iterable<String>? autofillHints;
+
+  /// The Enter key: next field or done; [onSubmitted] runs on Enter.
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
   final TextEditingController? controller;
   final String hintText;
   final IconData? prefixIcon;
@@ -15,6 +21,9 @@ class AmaterasuTextField extends StatelessWidget {
     super.key,
     this.controller,
     required this.hintText,
+    this.autofillHints,
+    this.textInputAction,
+    this.onSubmitted,
     this.prefixIcon,
     this.keyboardType = TextInputType.text,
     this.enabled = true,
@@ -23,6 +32,9 @@ class AmaterasuTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      autofillHints: autofillHints,
+      textInputAction: textInputAction,
+      onSubmitted: onSubmitted,
       controller: controller,
       keyboardType: keyboardType,
       enabled: enabled,

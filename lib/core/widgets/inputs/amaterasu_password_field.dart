@@ -7,12 +7,21 @@ import '../../theme/amaterasu_colors.dart';
 import '../../theme/amaterasu_radius.dart';
 
 class AmaterasuPasswordField extends StatefulWidget {
+  /// What the field holds, for password managers (e.g. AutofillHints.email).
+  final Iterable<String>? autofillHints;
+
+  /// The Enter key: next field or done; [onSubmitted] runs on Enter.
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
   final TextEditingController? controller;
   final String hintText;
   const AmaterasuPasswordField({
     super.key,
     this.controller,
     required this.hintText,
+    this.autofillHints,
+    this.textInputAction,
+    this.onSubmitted,
   });
   @override
   State<AmaterasuPasswordField> createState() => _AmaterasuPasswordFieldState();
@@ -23,6 +32,9 @@ class _AmaterasuPasswordFieldState extends State<AmaterasuPasswordField> {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      autofillHints: widget.autofillHints,
+      textInputAction: widget.textInputAction,
+      onSubmitted: widget.onSubmitted,
       controller: widget.controller,
       obscureText: _obscure,
       style: const TextStyle(color: AmaterasuColors.white),
