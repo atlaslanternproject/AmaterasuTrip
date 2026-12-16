@@ -24,6 +24,7 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dar
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../data/trip_itinerary_repository.dart';
 import '../models/trip_itinerary_item.dart';
+import '../models/trip_itinerary_ref.dart';
 import '../models/trip_itinerary_logic.dart';
 import '../models/trip_itinerary_day_memory.dart';
 import 'trip_itinerary_add.dart';
@@ -34,6 +35,8 @@ import 'trip_itinerary_filters.dart';
 import 'trip_itinerary_new_element.dart';
 import 'trip_itinerary_view.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+
+part 'trip_itinerary_screen_actions.dart';
 
 class TripItineraryScreen extends ConsumerStatefulWidget {
   const TripItineraryScreen({super.key, required this.tripId});
@@ -72,6 +75,9 @@ class _State extends ConsumerState<TripItineraryScreen> {
     setState(() => _view = v);
     if (_uid != null) TripItineraryViewPreferences.save(_uid, widget.tripId, v);
   }
+
+  void _setFilters(TripItineraryFilters v) =>
+      setState(() => _filters.value = v);
 
   Future<void> _run(Future<void> Function() action) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -122,92 +128,21 @@ class _State extends ConsumerState<TripItineraryScreen> {
         (days.contains(today)
             ? TripItineraryView.day
             : TripItineraryView.timeline);
-    Future<void> add() => _run(() async {
-      final items = await addTripItineraryItem(
-        context,
-        day: f.day ?? TripItineraryDayMemory.pick(widget.tripId, days, today),
-        days: days,
-        tripId: widget.tripId,
-        uid: _uid ?? '',
-        catalog: catalog,
-        linked: {for (final i in saved) '${i.section?.name}/${i.refId}'},
-        createNew: (section) async {
-          final id = await createTripSectionElement(
-            context,
-            ref,
-            tripId: widget.tripId,
-            uid: _uid ?? '',
-            section: section,
-          );
-          if (id == null) return null;
-          // Read again: the new element comes with its dates and parts.
-          final data = await ref.refresh(
-            tripMapDataProvider(widget.tripId).future,
-          );
-          return data.catalog
-              .where((c) => c.section == section && c.refId == id)
-              .firstOrNull;
-        },
-      );
-      // New items always at the end of their day; then the user reorders.
-      for (final i in TripItineraryLogic.atEnd(saved, items ?? const [])) {
-        await repo.save(i);
-      }
-      // The day just used is the default of the next addition.
-      if (items != null && items.isNotEmpty) {
-        TripItineraryDayMemory.remember(widget.tripId, items.last.day);
-      }
-    });
-    final actions = TripItineraryActions(
-      units: ref.watch(amaterasuAppearanceProvider).units,
-      // Quick reorder with the arrows, only without filters.
-      onReorder: f.count > 0 ? null : (l) => _run(() => repo.reorder(l)),
-      // Same Info window as the Map (with "Portami alla selezione").
-      onInfo: (i) => showTripMapInfo(
-        context,
-        tripId: widget.tripId,
-        point: TripMapPoint(
-          id: i.id,
-          title: i.title,
-          place: i.place ?? TripItineraryPlace(name: i.title),
-          section: i.section,
-          refId: i.refId,
-          day: i.day,
-          time: i.time,
-          status: i.status,
-        ),
-      ),
-      canDelete: (i) => i.createdByUid == _uid || trip?.ownerUid == _uid,
-      sleepOf: (d) => tripItinerarySleepAt(catalog, d),
-      onEdit: (shown) => _run(() async {
-        // The saved item (not the row with the name of the element).
-        final i = liveOf(
-          saved.where((s) => s.id == shown.id).firstOrNull ?? shown,
-        );
-        final changed = await editTripItineraryItem(
-          context,
-          item: i,
-          days: days,
-          catalog: catalog,
-          datesFromElement:
-              live['${i.section?.name}/${i.refId}']?.dated ?? false,
-        );
-        if (changed != null) {
-          await repo.save(changed);
-          TripItineraryDayMemory.remember(widget.tripId, changed.day);
-        }
-      }),
-      // A transport part takes the other parts of the same transport along.
-      onDelete: (i) => _run(() async {
-        for (final x
-            in i.part == null
-                ? [i]
-                : saved.where(
-                    (x) => x.section == i.section && x.refId == i.refId,
-                  )) {
-          await repo.delete(x);
-        }
-      }),
+    Future<void> add() => _add(
+      repo: repo,
+      days: days,
+      day: f.day ?? TripItineraryDayMemory.pick(widget.tripId, days, today),
+      catalog: catalog,
+      saved: saved,
+    );
+    final actions = _actions(
+      repo: repo,
+      filtered: f.count > 0,
+      days: days,
+      catalog: catalog,
+      saved: saved,
+      live: live,
+      ownerUid: trip?.ownerUid,
     );
     return Scaffold(
       backgroundColor: AmaterasuColors.surfaceDeep,
@@ -224,61 +159,16 @@ class _State extends ConsumerState<TripItineraryScreen> {
                 days: days.length,
               ),
               backRoute: '/trips/${widget.tripId}',
-              actions: [
-                IconButton(
-                  key: const Key('itinerary-refresh'),
-                  tooltip: l10n.searchRefresh,
-                  icon: const Icon(
-                    (amaterasuRoundedIconsEnabled
-                        ? Icons.refresh_rounded
-                        : Icons.refresh),
-                    color: AmaterasuColors.textPrimary,
-                  ),
-                  onPressed: () =>
-                      ref.invalidate(tripMapDataProvider(widget.tripId)),
-                ),
-                AmaterasuFilterIconButton(
-                  keyPrefix: 'itinerary',
-                  activeCount: f.count,
-                  onPressed: () => showTripItineraryFilters(
-                    context,
-                    filters: _filters,
-                    names: names,
-                    days: view == TripItineraryView.map ? days : const [],
-                    onChanged: (v) => setState(() => _filters.value = v),
-                  ),
-                ),
-                IconButton(
-                  key: const Key('itinerary-add'),
-                  tooltip: l10n.itineraryAdd,
-                  icon: const Icon(
-                    (amaterasuRoundedIconsEnabled
-                        ? Icons.add_circle_rounded
-                        : Icons.add_circle_outline),
-                    color: AmaterasuColors.accentOrange,
-                  ),
-                  onPressed: days.isEmpty ? null : add,
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.md,
-                0,
-                AmaterasuSpacing.md,
-                AmaterasuSpacing.sm,
-              ),
-              child: TripSectionSegments<TripItineraryView>(
-                keyPrefix: 'itinerary',
-                values: tripItineraryTabs,
-                codeOf: (v) => v.name,
-                labelOf: (v) => tripItineraryTabLabel(l10n, v),
-                iconOf: (v) => v.icon,
-                selected: view,
-                onChanged: _setView,
-                compact: !amaterasuItineraryV2Enabled,
+              actions: _headerActions(
+                l10n,
+                filters: f,
+                names: names,
+                days: days,
+                view: view,
+                onAdd: add,
               ),
             ),
+            _tabs(l10n, view),
             Expanded(
               child: TripItineraryBody(
                 tripId: widget.tripId,
