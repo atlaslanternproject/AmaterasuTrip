@@ -63,7 +63,9 @@ List<AmaterasuNavDestination> amaterasuTripDestinations(
   AmaterasuNavDestination(
     icon: Icons.favorite_border_rounded,
     selectedIcon: Icons.favorite_rounded,
-    label: l10n.tripNavBucketList,
+    label: amaterasuFormattatoriEnabled
+        ? l10n.glossBucketList
+        : l10n.tripNavBucketList,
   ),
   AmaterasuNavDestination(
     icon: Icons.more_horiz_rounded,

@@ -9,18 +9,19 @@ extension _BucketActivityEditor on _TripBucketListPageState {
   bool _bucketIsDuplicateError(Object error) {
     if (error is! StateError) return false;
 
-    final message = error.message.toString();
+    // Lower case (quinto giro): "Bucket list" and "Bucket List" both match.
+    final message = error.message.toString().toLowerCase();
 
-    return message == 'Activity ID already exists' ||
-        message.contains('already exists in this Bucket List') ||
+    return message == 'activity id already exists' ||
+        message.contains('already exists in this bucket list') ||
         message.contains('same name and city') ||
         message.contains('stesso nome e città') ||
         message.contains('stesso luogo') ||
-        message.contains('same Google Place') ||
-        message.contains('già nella Bucket List') ||
-        message.contains('already in the Bucket List') ||
-        message.contains('Google Place ID already') ||
-        message.contains('già presente nella Bucket List');
+        message.contains('same google place') ||
+        message.contains('già nella bucket list') ||
+        message.contains('already in the bucket list') ||
+        message.contains('google place id already') ||
+        message.contains('già presente nella bucket list');
   }
 
   String _bucketErrorText(Object error) {
@@ -31,7 +32,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
     final message = error.message.toString();
 
     if (_bucketIsDuplicateError(error)) {
-      return _l.bucketThisActivityAlreadyExists;
+      return amaterasuFormattatoriEnabled
+          ? _l.glossBucketExists
+          : _l.bucketThisActivityAlreadyExists;
     }
 
     switch (message) {
@@ -40,9 +43,13 @@ extension _BucketActivityEditor on _TripBucketListPageState {
       case 'Creator must be current user':
         return _l.bucketYouDoNotHave;
       case 'Activity not found':
-        return _l.bucketThisActivityNoLonger;
+        return amaterasuFormattatoriEnabled
+            ? _l.glossBucketGone
+            : _l.bucketThisActivityNoLonger;
       case 'Outdated activity update':
-        return _l.bucketTheActivityWasChanged;
+        return amaterasuFormattatoriEnabled
+            ? _l.glossBucketChanged
+            : _l.bucketTheActivityWasChanged;
     }
 
     if (message.startsWith('Immutable activity field changed:')) {

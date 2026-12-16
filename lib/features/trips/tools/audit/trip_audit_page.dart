@@ -100,7 +100,9 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
           children: [
             TripSectionHeader(
               tripId: widget.tripId,
-              title: l10n.auditTitle,
+              title: amaterasuFormattatoriEnabled
+                  ? l10n.glossAudit
+                  : l10n.auditTitle,
               subtitle: amaterasuToolsV2Enabled
                   ? Text(l10n.auditSubtitle, style: muted)
                   : null,

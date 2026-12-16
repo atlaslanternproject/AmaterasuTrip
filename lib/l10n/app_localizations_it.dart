@@ -8494,6 +8494,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get uiCancel => 'Annulla';
 
   @override
+  String formatZone(String offset) {
+    return 'fuso $offset';
+  }
+
+  @override
+  String get glossBucketList => 'Bucket list';
+
+  @override
+  String get glossAudit => 'Registro modifiche';
+
+  @override
+  String get glossDebtsAndRefunds => 'Conti e rimborsi';
+
+  @override
+  String get glossDebtsTitle => 'Conti aperti';
+
+  @override
+  String get glossCfrWhy => 'Solo l’ispirazione per il Registro modifiche, non una norma per noi.';
+
+  @override
+  String get glossBucketExists => 'Questa attività è già presente nella Bucket list.';
+
+  @override
+  String get glossBucketGone => 'L’attività non esiste più. Aggiorna la Bucket list.';
+
+  @override
+  String get glossBucketChanged => 'L’attività è stata modificata altrove. Aggiorna la Bucket list.';
+
+  @override
+  String get glossBucketRemain => 'L’attività rimarrà nella Bucket list.';
+
+  @override
+  String get glossBucketPlaceExists => 'Questo luogo Google Maps è già nella Bucket list.';
+
+  @override
   String get uiConfirmAgain => 'Sei sicuro? Questa azione non si può annullare.';
 
   @override

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 abstract final class TripTransportLabels {
   static String type(TripTransportType type, AppLocalizations l10n) =>
@@ -39,7 +40,16 @@ abstract final class TripTransportLabels {
     ].where((part) => part.isNotEmpty).join(' · ');
   }
 
-  static String offset(String offset) => 'UTC$offset';
+  /// "UTC+09:00"; with amaterasuFormattatoriEnabled and [l10n] "fuso +9"
+  /// (quinto giro, blocco C: never "UTC" on screen).
+  static String offset(String offset, [AppLocalizations? l10n]) {
+    if (!amaterasuFormattatoriEnabled || l10n == null) return 'UTC$offset';
+    final m = RegExp(r'^([+-])(\d{2}):(\d{2})$').firstMatch(offset);
+    if (m == null) return l10n.formatZone(offset);
+    final hours = int.parse(m[2]!);
+    final minutes = m[3] == '00' ? '' : ':${m[3]}';
+    return l10n.formatZone('${m[1]}$hours$minutes');
+  }
 
   /// "2 h 05 min".
   static String duration(int minutes) {

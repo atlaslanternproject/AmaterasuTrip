@@ -130,7 +130,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                 const SizedBox(height: AmaterasuSpacing.legacy18),
                 const Divider(),
                 Text(
-                  budgetL10n(_it).btRefundsDebtsAndReimbursements,
+                  amaterasuFormattatoriEnabled
+                      ? AppLocalizations.of(context)!.glossDebtsAndRefunds
+                      : budgetL10n(_it).btRefundsDebtsAndReimbursements,
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 17,

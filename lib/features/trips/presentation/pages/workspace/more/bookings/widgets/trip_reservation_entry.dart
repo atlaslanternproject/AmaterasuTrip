@@ -17,6 +17,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
 abstract final class TripReservationLabels {
   static String category(TripReservationCategory c, AppLocalizations l10n) =>
@@ -131,7 +132,10 @@ TripSectionEntry tripReservationEntry(
               ? Icons.people_rounded
               : Icons.people_outline),
           l10n.reservationParticipantsValue(
-            item.participantUids.map(nameOf).join(', '),
+            (amaterasuFormattatoriEnabled
+                    ? amaterasuNomiViaggiatori(item.participantUids.map(nameOf))
+                    : item.participantUids.map(nameOf))
+                .join(', '),
           ),
         ),
       if (item.cancellationPolicy case final policy?)

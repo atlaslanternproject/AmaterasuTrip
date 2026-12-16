@@ -12,6 +12,17 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### C - Formattatori (v2/formattatori, 1.167.0)
+- Valutazione: date quasi tutte da AmaterasuDates.day (63 punti), soldi da
+  BudgetMoneyFormatter (41 file): cambiati i due comuni invece delle
+  pagine. Nuovo lib/core/format/amaterasu_format.dart (data, periodo,
+  soldi, ordine dei viaggiatori). Soldi senza valuta (campi da modificare)
+  invariati. Fuso "fuso +9" al posto di "UTC+09:00".
+- Parole: chiavi gloss... scelte con amaterasuFormattatoriEnabled; il
+  controllo degli errori della Bucket list ora ignora maiuscole/minuscole.
+- Guardiano glossary_words_test.dart con l'elenco delle chiavi vecchie da
+  togliere alla 2.0.0. GLOSSARIO.md in docs/v2.0.0.
+
 ### B - Bug e privacy (v2/bug-privacy, 1.166.0)
 - Bucket list: le card già caricate erano nascoste finché _refresh non
   finiva; una lettura senza risposta teneva il sole per sempre. Ora le card

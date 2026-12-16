@@ -15395,6 +15395,72 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get uiCancel;
 
+  /// No description provided for @formatZone.
+  ///
+  /// In en, this message translates to:
+  /// **'time zone {offset}'**
+  String formatZone(String offset);
+
+  /// No description provided for @glossBucketList.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list'**
+  String get glossBucketList;
+
+  /// No description provided for @glossAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change log'**
+  String get glossAudit;
+
+  /// No description provided for @glossDebtsAndRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances and reimbursements'**
+  String get glossDebtsAndRefunds;
+
+  /// No description provided for @glossDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open balances'**
+  String get glossDebtsTitle;
+
+  /// No description provided for @glossCfrWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the inspiration for the Change log, not a rule for us.'**
+  String get glossCfrWhy;
+
+  /// No description provided for @glossBucketExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity already exists in the Bucket list.'**
+  String get glossBucketExists;
+
+  /// No description provided for @glossBucketGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity no longer exists. Refresh the Bucket list.'**
+  String get glossBucketGone;
+
+  /// No description provided for @glossBucketChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity was changed elsewhere. Refresh the Bucket list.'**
+  String get glossBucketChanged;
+
+  /// No description provided for @glossBucketRemain.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity will remain in the Bucket list.'**
+  String get glossBucketRemain;
+
+  /// No description provided for @glossBucketPlaceExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google Maps place is already in the Bucket list.'**
+  String get glossBucketPlaceExists;
+
   /// No description provided for @uiConfirmAgain.
   ///
   /// In en, this message translates to:

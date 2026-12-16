@@ -45,7 +45,11 @@ extension _BucketMethodSaveActivity on _TripBucketListPageState {
       if (placeId != null &&
           placeId.trim().isNotEmpty &&
           otherPlace == placeId.trim()) {
-        throw StateError(_l.bucketThisGoogleMapsPlace);
+        throw StateError(
+          amaterasuFormattatoriEnabled
+              ? _l.glossBucketPlaceExists
+              : _l.bucketThisGoogleMapsPlace,
+        );
       }
       String norm(Object? v) => (v?.toString() ?? '')
           .trim()

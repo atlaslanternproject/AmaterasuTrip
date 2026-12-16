@@ -15,6 +15,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_extras_lines.dart';
 import 'trip_stay_labels.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
 class TripStayCardDetails extends StatelessWidget {
   const TripStayCardDetails({
@@ -92,7 +93,12 @@ class TripStayCardDetails extends StatelessWidget {
             (amaterasuRoundedIconsEnabled
                 ? Icons.people_rounded
                 : Icons.people_outline),
-            l10n.staysGuests(guestNames.join(', ')),
+            l10n.staysGuests(
+              (amaterasuFormattatoriEnabled
+                      ? amaterasuNomiViaggiatori(guestNames)
+                      : guestNames)
+                  .join(', '),
+            ),
           ),
       ],
     );

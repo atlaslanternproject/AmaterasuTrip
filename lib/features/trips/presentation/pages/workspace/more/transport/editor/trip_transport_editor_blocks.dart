@@ -68,7 +68,10 @@ extension _TripTransportEditorBlocks on _TripTransportEditorState {
       value: value,
       fallback: oldOffset == null
           ? null
-          : TripTransportLabels.offset(oldOffset),
+          : TripTransportLabels.offset(
+              oldOffset,
+              AppLocalizations.of(context)!,
+            ),
       onChanged: (v) => setState(() => onChanged(v)),
     ),
   );

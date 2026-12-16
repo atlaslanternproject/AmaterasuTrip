@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.167.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: date e importi scritti sempre allo stesso modo, come \"ven 13 ago\" e \"6.120 €\".","Un nome solo per ogni cosa: Registro modifiche, Bucket list, Conti.","I fusi orari si leggono come \"fuso +9\"."],
+      "en": ["In preview: dates and amounts always written the same way, like \"Fri 13 Aug\" and \"6,120 €\".","One name for each thing: Change log, Bucket list, Balances.","Time zones read like \"time zone +9\"."]
+    },
+    {
       "version": "1.166.0",
       "date": "2026-12-16",
       "it": ["In anteprima: Bucket list e Spese non restano più a caricare per sempre.","Nell'Itinerario il giorno della settimana compare una volta sola.","Nel Profilo si vedono solo username e bio; l'email è nascosta."],

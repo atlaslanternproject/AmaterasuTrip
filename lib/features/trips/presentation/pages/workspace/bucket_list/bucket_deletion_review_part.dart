@@ -245,7 +245,9 @@ extension _BucketDeletionReview on _TripBucketListPageState {
         content: Text(
           approve
               ? _l.bucketDeleteForever(group.activity.name)
-              : _l.bucketTheActivityWillRemain,
+              : (amaterasuFormattatoriEnabled
+                    ? _l.glossBucketRemain
+                    : _l.bucketTheActivityWillRemain),
         ),
         actions: [
           TextButton(

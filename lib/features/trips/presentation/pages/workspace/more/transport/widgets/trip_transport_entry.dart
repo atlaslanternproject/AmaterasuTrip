@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_schedule.dart';
 import 'trip_transport_extras_lines.dart';
 import 'trip_transport_labels.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
 TripSectionEntry tripTransportEntry(
   BuildContext context,
@@ -27,7 +28,7 @@ TripSectionEntry tripTransportEntry(
   String when(DateTime? day, String? time, String? offset, String? city) {
     final text = tripSectionWhen(context, day, time);
     if (offset == null || time == null) return text;
-    final zone = TripTransportLabels.offset(offset);
+    final zone = TripTransportLabels.offset(offset, l10n);
     return '$text (${city == null ? zone : '$city, $zone'})';
   }
 
@@ -92,7 +93,10 @@ TripSectionEntry tripTransportEntry(
               ? Icons.people_rounded
               : Icons.people_outline),
           l10n.transportPassengersValue(
-            item.passengerUids.map(nameOf).join(', '),
+            (amaterasuFormattatoriEnabled
+                    ? amaterasuNomiViaggiatori(item.passengerUids.map(nameOf))
+                    : item.passengerUids.map(nameOf))
+                .join(', '),
           ),
         ),
       if (cost != null)

@@ -121,7 +121,7 @@ class _DataOfflineTripsState extends ConsumerState<DataOfflineTrips> {
           ? l10n.dataOfflineNotDownloaded
           : l10n.dataOfflineDownloaded(
               dataOfflineSize(saved.bytes, locale),
-              MaterialLocalizations.of(context).formatShortDate(saved.at),
+              AmaterasuDates.day(context, saved.at),
             ),
       enabled: true,
       onTap: act(),

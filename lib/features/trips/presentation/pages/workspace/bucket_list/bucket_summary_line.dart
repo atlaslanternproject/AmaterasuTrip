@@ -7,7 +7,7 @@ part of 'trip_bucket_list_page.dart';
 extension _BucketSummaryLine on _TripBucketListPageState {
   /// Il titolo di sempre (spostato qui senza cambiamenti).
   Widget _bucketTitle(Color cream) => Text(
-    'Bucket List',
+    amaterasuFormattatoriEnabled ? _l.glossBucketList : 'Bucket List',
     style: TextStyle(
       color: cream,
       fontSize: AmaterasuTextSize.display,

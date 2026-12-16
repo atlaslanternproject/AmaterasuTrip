@@ -150,7 +150,7 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
     route: '/trips/$tripId/more/stats',
   ),
   TripMoreItem(
-    title: l10n.tripMoreAudit,
+    title: amaterasuFormattatoriEnabled ? l10n.glossAudit : l10n.tripMoreAudit,
     subtitle: l10n.tripMoreAuditSubtitle,
     icon: Icons.history_rounded,
     id: 'audit',

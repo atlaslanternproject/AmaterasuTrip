@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
+
 import 'amaterasu_appearance.dart';
 import 'amaterasu_appearance_provider.dart';
 
@@ -63,10 +66,13 @@ abstract final class AmaterasuDates {
       'ymd' => '${d.year}-$mm-$dd',
       'ymdSlash' => '${d.year}/$mm/$dd',
       'long' => long(),
-      _ =>
-        full
-            ? MaterialLocalizations.of(context).formatFullDate(d)
-            : MaterialLocalizations.of(context).formatMediumDate(d),
+      _ when full => MaterialLocalizations.of(context).formatFullDate(d),
+      // Quinto giro (blocco C): "ven 13 ago" / "13 ago 2027".
+      _ when amaterasuFormattatoriEnabled => amaterasuFormatData(
+        d,
+        Localizations.localeOf(context).toLanguageTag(),
+      ),
+      _ => MaterialLocalizations.of(context).formatMediumDate(d),
     };
   }
 

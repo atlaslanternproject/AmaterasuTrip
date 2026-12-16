@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 enum ComplianceStatus { yes, partial, notNeeded }
 
@@ -31,7 +32,11 @@ List<ComplianceRow> complianceRows(AppLocalizations l) => [
   (l.complianceMaps, ComplianceStatus.partial, l.complianceMapsWhy),
   (l.complianceDrive, ComplianceStatus.partial, l.complianceDriveWhy),
   (l.complianceOpenData, ComplianceStatus.yes, l.complianceOpenDataWhy),
-  (l.complianceCfr, ComplianceStatus.notNeeded, l.complianceCfrWhy),
+  (
+    l.complianceCfr,
+    ComplianceStatus.notNeeded,
+    amaterasuFormattatoriEnabled ? l.glossCfrWhy : l.complianceCfrWhy,
+  ),
 ];
 
 class ComplianceTable extends StatelessWidget {

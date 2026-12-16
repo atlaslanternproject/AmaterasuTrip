@@ -8494,6 +8494,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiCancel => 'Cancel';
 
   @override
+  String formatZone(String offset) {
+    return 'time zone $offset';
+  }
+
+  @override
+  String get glossBucketList => 'Bucket list';
+
+  @override
+  String get glossAudit => 'Change log';
+
+  @override
+  String get glossDebtsAndRefunds => 'Balances and reimbursements';
+
+  @override
+  String get glossDebtsTitle => 'Open balances';
+
+  @override
+  String get glossCfrWhy => 'Only the inspiration for the Change log, not a rule for us.';
+
+  @override
+  String get glossBucketExists => 'This activity already exists in the Bucket list.';
+
+  @override
+  String get glossBucketGone => 'This activity no longer exists. Refresh the Bucket list.';
+
+  @override
+  String get glossBucketChanged => 'The activity was changed elsewhere. Refresh the Bucket list.';
+
+  @override
+  String get glossBucketRemain => 'The activity will remain in the Bucket list.';
+
+  @override
+  String get glossBucketPlaceExists => 'This Google Maps place is already in the Bucket list.';
+
+  @override
   String get uiConfirmAgain => 'Are you sure? This cannot be undone.';
 
   @override

@@ -15,6 +15,8 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport.da
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_journeys.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_timeline.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 class TripTransportLineView extends StatelessWidget {
   const TripTransportLineView({
@@ -71,9 +73,11 @@ class _Group extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final first = legs.first;
     final last = legs.last;
-    final day = MaterialLocalizations.of(
-      context,
-    ).formatMediumDate(first.departureDate);
+    final day = amaterasuFormattatoriEnabled
+        ? AmaterasuDates.day(context, first.departureDate)
+        : MaterialLocalizations.of(
+            context,
+          ).formatMediumDate(first.departureDate);
     final title = switch (part) {
       0 => '${l10n.transportLineOutbound} · $day',
       1 => '${l10n.transportLineReturn} · $day',

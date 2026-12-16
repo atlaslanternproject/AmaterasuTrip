@@ -9,6 +9,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
 class TripHomeTravellersLine extends ConsumerWidget {
   const TripHomeTravellersLine({super.key, required this.tripId});
@@ -32,7 +34,10 @@ class TripHomeTravellersLine extends ConsumerWidget {
           const SizedBox(width: AmaterasuSpacing.xs),
           Expanded(
             child: Text(
-              names.join(', '),
+              (amaterasuFormattatoriEnabled
+                      ? amaterasuNomiViaggiatori(names)
+                      : names)
+                  .join(', '),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(

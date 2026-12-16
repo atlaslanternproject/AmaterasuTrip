@@ -208,3 +208,8 @@ const bool amaterasuSoldiEnabled = amaterasuPreview;
 /// Spese senza caricamenti infiniti, giorno della settimana una volta sola,
 /// semantica accesa: basta un tocco) e Profilo con solo username e bio.
 const bool amaterasuBugPrivacyEnabled = amaterasuPreview;
+
+/// Quinto giro (16/12, blocco C): formattatori comuni (date "ven 13 ago",
+/// soldi "6.120 €") e parole del glossario (Registro modifiche, Bucket
+/// list, Conti, niente "UTC").
+const bool amaterasuFormattatoriEnabled = amaterasuPreview;

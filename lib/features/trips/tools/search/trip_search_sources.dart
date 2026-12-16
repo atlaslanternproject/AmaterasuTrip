@@ -79,7 +79,10 @@ enum TripSearchSection {
     checklists => l10n.tripMoreChecklists,
     memories => l10n.tripMoreMemories,
     expenses => l10n.tripExpensesTitle,
-    bucketList => l10n.tripNavBucketList,
+    bucketList =>
+      amaterasuFormattatoriEnabled
+          ? l10n.glossBucketList
+          : l10n.tripNavBucketList,
   };
 }
 

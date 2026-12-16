@@ -130,7 +130,11 @@ class TripHomeDebtsTile extends ConsumerWidget {
       icon: (amaterasuRoundedIconsEnabled
           ? Icons.handshake_rounded
           : Icons.handshake_outlined),
-      title: after ? l10n.tripHomeDebtsAfter : l10n.tripHomeDebtsTitle,
+      title: after
+          ? l10n.tripHomeDebtsAfter
+          : (amaterasuFormattatoriEnabled
+                ? l10n.glossDebtsTitle
+                : l10n.tripHomeDebtsTitle),
       onTap: () => context.go('/trips/$tripId/more/expenses'),
       children: [
         if (owe.isEmpty && owed.isEmpty)
