@@ -21,15 +21,8 @@ extension _BucketActivityCard on _TripBucketListPageState {
     }
 
     final average = count == 0 ? null : total / count;
-    final groupPriority = average == null
-        ? '-'
-        : average >= 8.5
-        ? 'SS'
-        : average >= 6
-        ? 'S'
-        : average >= 3
-        ? 'A'
-        : 'B';
+    // Same thresholds as every SS/S/A/B vote (AmaterasuVoto).
+    final groupPriority = amaterasuVotoFromAverage(average) ?? '-';
 
     final allVoted = _members.isNotEmpty && count == _members.length;
 

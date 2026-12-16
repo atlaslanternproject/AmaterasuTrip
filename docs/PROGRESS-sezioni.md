@@ -12,6 +12,16 @@ interruttore spento).
 
 ## Quinto giro (16/12/2026): valutazione severa
 
+### F - Card e voto (v2/card-azioni, 1.170.0)
+Esiste già? AmaterasuCard sì, e le azioni delle card sono già un solo
+componente (TripSectionQuickActions, in tutte le sezioni): nessun
+AmaterasuAzioni nuovo. Nuovo AmaterasuVoto (SS/S/A/B, tono per livello,
+"Priorità SS" letto) in luoghi salvati e shopping con
+amaterasuCardAzioniEnabled; la bucket list usa la stessa funzione per la
+media (amaterasuVotoFromAverage, soglie identiche, aspetto invariato).
+Card del viaggio uguale alle altre: da decidere (gestione viaggio è un
+modulo approvato). Test amaterasu_voto_test (3).
+
 ### E - Kit di pagina (v2/kit-pagina, 1.169.0)
 Esiste già? Sì: TripSectionScaffold era già comune a 8 sezioni. Estratto in
 core come AmaterasuListPage (intestazione fissa, schede, attesa, errore,

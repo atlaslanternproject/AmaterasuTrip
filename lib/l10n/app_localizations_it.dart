@@ -2831,6 +2831,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mascotTipOk => 'Ho capito';
 
   @override
+  String votoSemantics(String level) {
+    return 'Priorità $level';
+  }
+
+  @override
   String get listSlowLoading => 'Ci sta mettendo più del solito. Controlla la connessione: l\'elenco arriva appena possibile.';
 
   @override

@@ -226,3 +226,7 @@ const bool amaterasuGiroBenvenutoEnabled = amaterasuPreview;
 /// (AmaterasuListPage): errore nel riquadro comune con Riprova, attesa lunga
 /// spiegata, stessa intestazione e stessi margini.
 const bool amaterasuKitPaginaEnabled = amaterasuPreview;
+
+/// Quinto giro, blocco F: il voto SS/S/A/B con la pillola comune
+/// (AmaterasuVoto), un tono per livello, nelle card delle sezioni.
+const bool amaterasuCardAzioniEnabled = amaterasuPreview;

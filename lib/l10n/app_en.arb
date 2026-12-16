@@ -1017,6 +1017,8 @@
   "checklistAddToShopping": "Add to Shopping",
   "checklistInShopping": "In Shopping",
   "mascotTipOk": "Got it",
+  "votoSemantics": "Priority {level}",
+  "@votoSemantics": {"placeholders":{"level":{"type":"String"}}},
   "listSlowLoading": "This is taking longer than usual. Check your connection: the list will arrive as soon as possible.",
   "welcomeTitle1": "Hi, I am Hikari",
   "welcomeBody1": "I will keep you company on your trip: here you write, organise and find everything in one place.",

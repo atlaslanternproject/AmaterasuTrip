@@ -5345,6 +5345,12 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get mascotTipOk;
 
+  /// No description provided for @votoSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority {level}'**
+  String votoSemantics(String level);
+
   /// No description provided for @listSlowLoading.
   ///
   /// In en, this message translates to:

@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.d
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
 
 TripSectionEntry tripShoppingEntry(
   BuildContext context,
@@ -54,11 +55,16 @@ TripSectionEntry tripShoppingEntry(
             : AmaterasuColors.accentGold,
       ),
       if (item.priority case final priority?)
-        TripSectionChip(
-          key: Key('shopping-priority-${item.id}'),
-          label: priority,
-          color: AmaterasuColors.accentFlame,
-        ),
+        amaterasuCardAzioniEnabled
+            ? AmaterasuVoto(
+                key: Key('shopping-priority-${item.id}'),
+                level: priority,
+              )
+            : TripSectionChip(
+                key: Key('shopping-priority-${item.id}'),
+                label: priority,
+                color: AmaterasuColors.accentFlame,
+              ),
       for (final label in item.customCategories)
         TripSectionChip(
           label: label,

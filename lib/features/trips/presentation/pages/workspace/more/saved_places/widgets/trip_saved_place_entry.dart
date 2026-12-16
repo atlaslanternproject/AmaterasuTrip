@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
 
 abstract final class TripSavedPlaceLabels {
   static String category(TripSavedPlaceCategory c, AppLocalizations l10n) =>
@@ -83,11 +84,16 @@ TripSectionEntry tripSavedPlaceEntry(
         icon: TripSavedPlaceLabels.icon(item.category),
       ),
       if (item.priority case final priority?)
-        TripSectionChip(
-          key: Key('saved-place-priority-${item.id}'),
-          label: priority,
-          color: AmaterasuColors.accentFlame,
-        ),
+        amaterasuCardAzioniEnabled
+            ? AmaterasuVoto(
+                key: Key('saved-place-priority-${item.id}'),
+                level: priority,
+              )
+            : TripSectionChip(
+                key: Key('saved-place-priority-${item.id}'),
+                label: priority,
+                color: AmaterasuColors.accentFlame,
+              ),
       if (item.visited)
         TripSectionChip(
           key: Key('saved-place-visited-${item.id}'),

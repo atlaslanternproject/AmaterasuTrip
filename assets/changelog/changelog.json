@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.170.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: il voto SS, S, A, B ha la stessa pillola ovunque, con un colore per livello.","SS ha la fiammella; il lettore di schermo legge \"Priorità SS\"."],
+      "en": ["In preview: the SS, S, A, B vote has the same pill everywhere, with one colour per level.","SS has a small flame; screen readers say \"Priority SS\"."]
+    },
+    {
       "version": "1.169.0",
       "date": "2026-12-16",
       "it": ["In anteprima: tutte le sezioni a elenco hanno la stessa pagina.","Se un elenco non si carica, compare il riquadro di errore con Riprova.","Se l'attesa è lunga, l'app lo spiega."],
