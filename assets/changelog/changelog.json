@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.145.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): una sola Hikari per schermata anche con gli avvisi brevi, avvisi con un pulsante (Copia, Apri), le ultime icone arrotondate e le spese raggruppate per giorno. Ordine nel codice: finestre comuni e pagine divise in file più piccoli, con aspetto identico."],
+      "en": ["2.0.0 look (in preparation, not visible yet): only one Hikari per screen also with short notices, notices with a button (Copy, Open), the last rounded icons and expenses grouped by day. Code tidy-up: common windows and pages split into smaller files, with an identical look."]
+    },
+    {
       "version": "1.144.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Spese come le nuove tavole. Tabella su computer ordinabile toccando le intestazioni, con la colonna \"Pagato da\" (le valute non si mescolano), card e dettaglio con \"pagato da\" e \"tua parte\", Hikari che dice quanti rimborsi bastano, \"Conti più corti\" ricordato per ogni viaggio e totale previsto nella finestra del budget."],
