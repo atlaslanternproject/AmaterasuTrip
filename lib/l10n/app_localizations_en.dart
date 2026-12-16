@@ -2112,6 +2112,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetPlanSave => 'Save';
 
   @override
+  String budgetPlanTotal(String amount) {
+    return 'Planned total: $amount';
+  }
+
+  @override
   String budgetPlanHint(String currency) {
     return 'Planned amounts in $currency; leave empty not to set it.';
   }

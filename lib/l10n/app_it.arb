@@ -784,6 +784,8 @@
   "budgetPlanPersonalTitle": "Il mio budget per categoria",
   "budgetPlanEdit": "Imposta",
   "budgetPlanSave": "Salva",
+  "budgetPlanTotal": "Totale previsto: {amount}",
+  "@budgetPlanTotal": {"placeholders":{"amount":{"type":"String"}}},
   "budgetPlanHint": "Importi previsti in {currency}; lascia vuoto per non impostarlo.",
   "@budgetPlanHint": {"placeholders":{"currency":{"type":"String"}}},
   "budgetPlanLine": "Speso {spent} su {planned}",

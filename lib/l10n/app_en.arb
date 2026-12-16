@@ -784,6 +784,8 @@
   "budgetPlanPersonalTitle": "My budget by category",
   "budgetPlanEdit": "Set",
   "budgetPlanSave": "Save",
+  "budgetPlanTotal": "Planned total: {amount}",
+  "@budgetPlanTotal": {"placeholders":{"amount":{"type":"String"}}},
   "budgetPlanHint": "Planned amounts in {currency}; leave empty not to set it.",
   "@budgetPlanHint": {"placeholders":{"currency":{"type":"String"}}},
   "budgetPlanLine": "Spent {spent} of {planned}",

@@ -4115,6 +4115,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get budgetPlanSave;
 
+  /// No description provided for @budgetPlanTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned total: {amount}'**
+  String budgetPlanTotal(String amount);
+
   /// No description provided for @budgetPlanHint.
   ///
   /// In en, this message translates to:
