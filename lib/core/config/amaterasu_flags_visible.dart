@@ -119,3 +119,7 @@ const bool amaterasuToolsV2Enabled = amaterasuPreview;
 /// Blocco G: Impostazioni come le tavole (Impostazioni, Aspetto con
 /// anteprima e Annulla/Conferma, Accessibilità, Lingua, Informazioni).
 const bool amaterasuSettingsV2Enabled = amaterasuPreview;
+
+/// Blocco J: suggerimenti di Hikari alla prima apertura di ogni schermata
+/// (si spengono e si rivedono da Impostazioni > Aspetto).
+const bool amaterasuTipsEnabled = amaterasuPreview;

@@ -2632,6 +2632,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mascotTipOk => 'Got it';
 
   @override
+  String get tipHome => 'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.';
+
+  @override
+  String get tipTrips => 'All your trips, split into in progress, upcoming and past. With the + you create a new one in four steps.';
+
+  @override
+  String get tipSettings => 'Here you choose language, appearance and accessibility, and manage your account and privacy.';
+
+  @override
+  String get tipTrip => 'The trip Home changes with the dates: before it helps you prepare, during it shows the day, after it lets you look back.';
+
+  @override
+  String get tipItinerary => 'The trip day by day. Add stops from the other sections or write new ones, then put them in the right order.';
+
+  @override
+  String get tipBucketList => 'The group\'s ideas: the people travelling with you can vote on them and the best ones go into the itinerary.';
+
+  @override
+  String get tipMore => 'All the sections of the trip in one place: organise, tools and settings.';
+
+  @override
+  String get tipMap => 'All the places of the trip on a map. Tap a pin for the details and the directions, which open in Google Maps.';
+
+  @override
+  String get tipExpenses => 'Write down who paid for what: the app does the maths and tells you who owes whom, with as few refunds as possible.';
+
+  @override
+  String get tipRestaurants => 'The places to eat, with opening hours and bookings. One tap and they go into the itinerary.';
+
+  @override
+  String get tipHotels => 'The stays of the trip, with check-in and check-out dates and the linked expense.';
+
+  @override
+  String get tipShopping => 'The things to buy. When you mark one as bought you can add the expense right away.';
+
+  @override
+  String get tipConvert => 'Convert amounts between your currency and the local one, with the most common values ready.';
+
+  @override
+  String get tipWeather => 'The weather for the days of the trip, with the hours of the day.';
+
+  @override
+  String get tipCountryInfo => 'Useful information about the country, grouped by topic.';
+
+  @override
+  String get tipSearch => 'Search the whole trip: notes, places, bookings, expenses and more.';
+
+  @override
+  String get tipExport => 'Prepare the trip PDF, the calendar file or the expense report. You choose what goes in.';
+
+  @override
+  String get tipCalendar => 'Add the trip dates to your calendar, choosing which categories to bring.';
+
+  @override
+  String get tipStats => 'The trip in numbers: days, places, kilometres on foot and a summary of the expenses.';
+
+  @override
+  String get tipAudit => 'Who did what in the trip, day by day.';
+
+  @override
+  String get tipChecklists => 'Lists to tick off, like the suitcase. You can start from a template.';
+
+  @override
+  String get tipTransport => 'Flights, trains and transfers, with times and seats. Each leg can go into the itinerary.';
+
+  @override
+  String get tipBookings => 'Bookings with their codes. Paste a confirmation and the details fill in by themselves.';
+
+  @override
+  String get tipSavedPlaces => 'The collection of places that caught your eye: decide later whether to put them in the itinerary.';
+
+  @override
+  String get tipMemories => 'The trip diary: write how the day went and link the photos.';
+
+  @override
+  String get tipNotes => 'The trip notes. With the + choose an empty note or start from a template.';
+
+  @override
   String get appearanceHikariTips => 'Hikari\'s tips';
 
   @override

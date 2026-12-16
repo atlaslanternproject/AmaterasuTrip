@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/widgets/feedback/amaterasu_offline_card.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_tip_overlay.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
 import 'package:flutter/services.dart';
@@ -125,6 +126,9 @@ class _AmaterasuTripAppState extends ConsumerState<AmaterasuTripApp>
                   child ?? const SizedBox.shrink(),
                   // Decisione 11: card fissa "Senza rete".
                   const AmaterasuOfflineCard(),
+                  // Blocco J: suggerimento di Hikari della pagina aperta.
+                  if (amaterasuTipsEnabled)
+                    HikariTipOverlay(router: amaterasuRouter),
                 ],
               )
             : child ?? const SizedBox.shrink(),

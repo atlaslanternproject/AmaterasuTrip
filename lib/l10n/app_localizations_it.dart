@@ -2632,6 +2632,84 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mascotTipOk => 'Ho capito';
 
   @override
+  String get tipHome => 'Qui trovi il viaggio in corso o il prossimo, con quello che serve oggi. Tocca una card per entrare nel viaggio.';
+
+  @override
+  String get tipTrips => 'Tutti i tuoi viaggi, divisi tra in corso, in programma e passati. Con il + ne crei uno nuovo in quattro passi.';
+
+  @override
+  String get tipSettings => 'Qui scegli lingua, aspetto e accessibilità, e gestisci account e privacy.';
+
+  @override
+  String get tipTrip => 'La Home del viaggio cambia con le date: prima ti aiuta a preparare, durante ti mostra la giornata, dopo ti fa ripercorrere il viaggio.';
+
+  @override
+  String get tipItinerary => 'Il viaggio giorno per giorno. Aggiungi le tappe dalle altre sezioni o scrivine di nuove, poi mettile nell\'ordine giusto.';
+
+  @override
+  String get tipBucketList => 'Le idee del gruppo: chi viaggia con te può votarle e le migliori entrano nell\'itinerario.';
+
+  @override
+  String get tipMore => 'Tutte le sezioni del viaggio in un posto: organizza, strumenti e impostazioni.';
+
+  @override
+  String get tipMap => 'Tutti i luoghi del viaggio su una mappa. Tocca un segnaposto per i dettagli e le indicazioni, che si aprono in Google Maps.';
+
+  @override
+  String get tipExpenses => 'Segna chi ha pagato cosa: i conti li fa l\'app e ti dice chi deve restituire a chi, con meno rimborsi possibili.';
+
+  @override
+  String get tipRestaurants => 'I posti dove mangiare, con orari e prenotazioni. Un tocco e finiscono nell\'itinerario.';
+
+  @override
+  String get tipHotels => 'Gli alloggi del viaggio, con le date di arrivo e partenza e la spesa collegata.';
+
+  @override
+  String get tipShopping => 'Le cose da comprare. Quando segni Comprato puoi aggiungere subito la spesa.';
+
+  @override
+  String get tipConvert => 'Converti gli importi tra la tua valuta e quella del posto, con i valori più usati già pronti.';
+
+  @override
+  String get tipWeather => 'Il meteo dei giorni del viaggio, con le ore della giornata.';
+
+  @override
+  String get tipCountryInfo => 'Le informazioni utili sul paese, divise per argomento.';
+
+  @override
+  String get tipSearch => 'Cerca in tutto il viaggio: note, luoghi, prenotazioni, spese e altro.';
+
+  @override
+  String get tipExport => 'Prepara il PDF del viaggio, il file del calendario o il report delle spese. Scegli tu cosa metterci.';
+
+  @override
+  String get tipCalendar => 'Aggiungi le date del viaggio al tuo calendario, scegliendo quali categorie portare.';
+
+  @override
+  String get tipStats => 'I numeri del viaggio: giorni, luoghi, chilometri a piedi e un riassunto delle spese.';
+
+  @override
+  String get tipAudit => 'Chi ha fatto cosa nel viaggio, giorno per giorno.';
+
+  @override
+  String get tipChecklists => 'Le liste da spuntare, come la valigia. Puoi partire da un modello.';
+
+  @override
+  String get tipTransport => 'Voli, treni e spostamenti, con orari e posti. Ogni tratta può entrare nell\'itinerario.';
+
+  @override
+  String get tipBookings => 'Le prenotazioni con i loro codici. Incolla una conferma e i dati si compilano da soli.';
+
+  @override
+  String get tipSavedPlaces => 'Il raccoglitore dei posti che ti incuriosiscono: decidi dopo se metterli nell\'itinerario.';
+
+  @override
+  String get tipMemories => 'Il diario del viaggio: scrivi com\'è andata la giornata e collega le foto.';
+
+  @override
+  String get tipNotes => 'Le note del viaggio. Con il + scegli una nota vuota o parti da un modello.';
+
+  @override
   String get appearanceHikariTips => 'Suggerimenti di Hikari';
 
   @override

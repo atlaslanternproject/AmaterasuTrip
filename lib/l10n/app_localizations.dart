@@ -5027,6 +5027,162 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get mascotTipOk;
 
+  /// No description provided for @tipHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.'**
+  String get tipHome;
+
+  /// No description provided for @tipTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'All your trips, split into in progress, upcoming and past. With the + you create a new one in four steps.'**
+  String get tipTrips;
+
+  /// No description provided for @tipSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you choose language, appearance and accessibility, and manage your account and privacy.'**
+  String get tipSettings;
+
+  /// No description provided for @tipTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip Home changes with the dates: before it helps you prepare, during it shows the day, after it lets you look back.'**
+  String get tipTrip;
+
+  /// No description provided for @tipItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip day by day. Add stops from the other sections or write new ones, then put them in the right order.'**
+  String get tipItinerary;
+
+  /// No description provided for @tipBucketList.
+  ///
+  /// In en, this message translates to:
+  /// **'The group\'s ideas: the people travelling with you can vote on them and the best ones go into the itinerary.'**
+  String get tipBucketList;
+
+  /// No description provided for @tipMore.
+  ///
+  /// In en, this message translates to:
+  /// **'All the sections of the trip in one place: organise, tools and settings.'**
+  String get tipMore;
+
+  /// No description provided for @tipMap.
+  ///
+  /// In en, this message translates to:
+  /// **'All the places of the trip on a map. Tap a pin for the details and the directions, which open in Google Maps.'**
+  String get tipMap;
+
+  /// No description provided for @tipExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down who paid for what: the app does the maths and tells you who owes whom, with as few refunds as possible.'**
+  String get tipExpenses;
+
+  /// No description provided for @tipRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'The places to eat, with opening hours and bookings. One tap and they go into the itinerary.'**
+  String get tipRestaurants;
+
+  /// No description provided for @tipHotels.
+  ///
+  /// In en, this message translates to:
+  /// **'The stays of the trip, with check-in and check-out dates and the linked expense.'**
+  String get tipHotels;
+
+  /// No description provided for @tipShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'The things to buy. When you mark one as bought you can add the expense right away.'**
+  String get tipShopping;
+
+  /// No description provided for @tipConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert amounts between your currency and the local one, with the most common values ready.'**
+  String get tipConvert;
+
+  /// No description provided for @tipWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'The weather for the days of the trip, with the hours of the day.'**
+  String get tipWeather;
+
+  /// No description provided for @tipCountryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful information about the country, grouped by topic.'**
+  String get tipCountryInfo;
+
+  /// No description provided for @tipSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole trip: notes, places, bookings, expenses and more.'**
+  String get tipSearch;
+
+  /// No description provided for @tipExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the trip PDF, the calendar file or the expense report. You choose what goes in.'**
+  String get tipExport;
+
+  /// No description provided for @tipCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the trip dates to your calendar, choosing which categories to bring.'**
+  String get tipCalendar;
+
+  /// No description provided for @tipStats.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip in numbers: days, places, kilometres on foot and a summary of the expenses.'**
+  String get tipStats;
+
+  /// No description provided for @tipAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Who did what in the trip, day by day.'**
+  String get tipAudit;
+
+  /// No description provided for @tipChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists to tick off, like the suitcase. You can start from a template.'**
+  String get tipChecklists;
+
+  /// No description provided for @tipTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights, trains and transfers, with times and seats. Each leg can go into the itinerary.'**
+  String get tipTransport;
+
+  /// No description provided for @tipBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings with their codes. Paste a confirmation and the details fill in by themselves.'**
+  String get tipBookings;
+
+  /// No description provided for @tipSavedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection of places that caught your eye: decide later whether to put them in the itinerary.'**
+  String get tipSavedPlaces;
+
+  /// No description provided for @tipMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip diary: write how the day went and link the photos.'**
+  String get tipMemories;
+
+  /// No description provided for @tipNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip notes. With the + choose an empty note or start from a template.'**
+  String get tipNotes;
+
   /// No description provided for @appearanceHikariTips.
   ///
   /// In en, this message translates to:

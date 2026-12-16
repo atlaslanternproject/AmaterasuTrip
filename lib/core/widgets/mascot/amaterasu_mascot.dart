@@ -25,11 +25,21 @@ final amaterasuOfflineCardShown = ValueNotifier<bool>(false);
 /// l'avviso resta: al massimo una per schermata.
 final amaterasuToastHikariShown = ValueNotifier<bool>(false);
 
+/// Blocco J: true mentre c'è il suggerimento di Hikari in basso; le Hikari
+/// della pagina si nascondono finché resta.
+final amaterasuTipShown = ValueNotifier<bool>(false);
+
 /// Whether a Hikari must hide because another one owns the screen.
-bool amaterasuMascotHidden({bool inToast = false, bool keepOffline = false}) {
+bool amaterasuMascotHidden({
+  bool inToast = false,
+  bool keepOffline = false,
+  bool inTip = false,
+}) {
   if (inToast) return false;
   if (amaterasuToastHikariShown.value) return true;
-  return amaterasuOfflineCardShown.value && !keepOffline;
+  if (keepOffline) return false;
+  if (amaterasuOfflineCardShown.value) return true;
+  return !inTip && amaterasuTipShown.value;
 }
 
 class AmaterasuMascot extends StatefulWidget {
@@ -39,6 +49,7 @@ class AmaterasuMascot extends StatefulWidget {
     this.size = 96,
     this.keepOffline = false,
     this.inToast = false,
+    this.inTip = false,
   });
 
   final HikariMood mood;
@@ -49,6 +60,9 @@ class AmaterasuMascot extends StatefulWidget {
 
   /// The Hikari of a short notice (the only one while the notice stays).
   final bool inToast;
+
+  /// The Hikari of the tip card.
+  final bool inTip;
 
   @override
   State<AmaterasuMascot> createState() => _AmaterasuMascotState();
@@ -143,11 +157,13 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
       listenable: Listenable.merge([
         amaterasuOfflineCardShown,
         amaterasuToastHikariShown,
+        amaterasuTipShown,
       ]),
       builder: (_, child) =>
           amaterasuMascotHidden(
             inToast: widget.inToast,
             keepOffline: widget.keepOffline,
+            inTip: widget.inTip,
           )
           ? const SizedBox.shrink()
           : child!,
