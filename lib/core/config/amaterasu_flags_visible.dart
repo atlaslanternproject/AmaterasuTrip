@@ -283,3 +283,9 @@ const bool amaterasuItinerarioComputerEnabled = amaterasuPreview;
 /// titoli dei gruppi uguali ovunque, icone in quadrati pieni, Account nel
 /// gruppo del profilo).
 const bool amaterasuImpostazioniTavoleEnabled = amaterasuPreview;
+
+/// Sesto giro, blocco E (decisioni 2 e 3): in "I miei viaggi" la card del
+/// viaggio è la stessa della Home (copertina grande, nome, date,
+/// viaggiatori, giorni mancanti) e l'errore di caricamento è quello comune
+/// con Hikari; nella Home "Gli altri viaggi" ha il suo stato vuoto.
+const bool amaterasuViaggiCardEnabled = amaterasuPreview;

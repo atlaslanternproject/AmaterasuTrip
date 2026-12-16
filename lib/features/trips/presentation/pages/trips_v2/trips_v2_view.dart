@@ -1,10 +1,11 @@
 // "I miei viaggi" come la tavola Viaggi (amaterasuTripsListV2Enabled):
-// titolo con il riepilogo, "Nuovo viaggio", la barra dei Filtri standard
-// con Card / Elenco a destra, poi i gruppi In corso e prossimi, Conclusi e
-// Archivio. Card = la card di oggi; Elenco = una riga per viaggio.
+// titolo con il riepilogo, "Nuovo viaggio", i Filtri con Card / Elenco, poi
+// i gruppi In corso e prossimi, Conclusi e Archivio. Card = la card comune
+// con la copertina (TripCoverCard, come la Home); Elenco = una riga.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
@@ -17,6 +18,7 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.d
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../../widgets/trip_card.dart';
 import '../../widgets/trip_card_for.dart';
+import '../../widgets/trip_cover_card.dart';
 import '../../widgets/trip_section_title.dart';
 import 'trip_list_row.dart';
 import 'trips_v2_groups.dart';
@@ -146,14 +148,17 @@ class _TripsV2ViewState extends State<TripsV2View> {
         itemBuilder: (context, i) => TripListRow(trip: trips[i], today: today),
       );
     }
-    Widget card(BuildContext context, int i) => tripCardFor(
-      context,
-      trips[i],
-      status: group == TripsV2Group.now
-          ? tripCardStatusOf(trips[i], today)
-          : TripCardStatus.completed,
-      today: today,
-    );
+    // Sesto giro, blocco E: la stessa card della Home.
+    Widget card(BuildContext context, int i) => amaterasuViaggiCardEnabled
+        ? TripCoverCard(trip: trips[i], today: today)
+        : tripCardFor(
+            context,
+            trips[i],
+            status: group == TripsV2Group.now
+                ? tripCardStatusOf(trips[i], today)
+                : TripCardStatus.completed,
+            today: today,
+          );
     return AmaterasuCardGridSliver(
       itemCount: trips.length,
       itemBuilder: card,

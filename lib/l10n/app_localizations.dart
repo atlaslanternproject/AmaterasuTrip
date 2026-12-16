@@ -5699,6 +5699,18 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get uiErrorRetry;
 
+  /// No description provided for @uiErrorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get uiErrorDetails;
+
+  /// No description provided for @tripsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t load your trips. Please try again shortly.'**
+  String get tripsLoadFailed;
+
   /// No description provided for @updateNoticeTitle.
   ///
   /// In en, this message translates to:
@@ -12550,6 +12562,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other trips'**
   String get homeOtherTripsTitle;
+
+  /// No description provided for @homeOtherTripsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other trips for now. New and finished trips will appear here.'**
+  String get homeOtherTripsNone;
 
   /// No description provided for @homeTripsError.
   ///

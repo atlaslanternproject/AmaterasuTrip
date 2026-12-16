@@ -12,6 +12,19 @@ interruttore spento).
 
 ## Sesto giro (16/12/2026): verifica dei 130 punti
 
+### E - Card del viaggio ed errore (v2/viaggi-card-errore, 1.179.0)
+Esiste già? Sì: la card "Prossimo viaggio" della Home e AmaterasuErrorBox.
+Estratta senza cambiamenti la card della Home in TripCoverCard (trips/
+presentation/widgets), usata identica da HomeNextTrip e, con
+amaterasuViaggiCardEnabled, dalla vista Card di "I miei viaggi" (niente
+badge doppio, destinazione ripetuta o barra vuota). Riga "date ·
+viaggiatori" con spazi che non vanno a capo (tripCoverLine, anche nelle
+righe dell'Elenco). Errore dei viaggi: AmaterasuErrorBox con due opzioni
+nuove (hikari, codeClosed = codice dietro "Dettagli") e Riprova. Home:
+frase quando "Gli altri viaggi" è vuota, "Tutti i miei viaggi" solo se ci
+sono viaggi non mostrati. Test trip_cover_card_test; foto
+viaggi_screenshots_test (il kit accetta noRetry).
+
 ### D - Impostazioni come le tavole (v2/impostazioni-tavole, 1.178.0)
 Esiste già? Sì: pagine Aspetto, Dati (tre card), Supporto e la card comune
 AmaterasuSettingsCard. Con amaterasuImpostazioniTavoleEnabled: Tema in

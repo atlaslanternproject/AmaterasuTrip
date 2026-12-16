@@ -3016,6 +3016,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiErrorRetry => 'Try again';
 
   @override
+  String get uiErrorDetails => 'Details';
+
+  @override
+  String get tripsLoadFailed => 'I can\'t load your trips. Please try again shortly.';
+
+  @override
   String get updateNoticeTitle => 'New version available';
 
   @override
@@ -6896,6 +6902,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeOtherTripsTitle => 'Other trips';
+
+  @override
+  String get homeOtherTripsNone => 'No other trips for now. New and finished trips will appear here.';
 
   @override
   String get homeTripsError => 'Could not load the trips. Try again later.';

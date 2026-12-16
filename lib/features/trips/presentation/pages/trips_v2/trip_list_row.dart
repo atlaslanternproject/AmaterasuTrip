@@ -12,6 +12,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import '../../widgets/trip_cover_card.dart';
 import 'trips_v2_groups.dart';
 
 class TripListRow extends StatelessWidget {
@@ -57,9 +58,11 @@ class TripListRow extends StatelessWidget {
                 ),
                 const SizedBox(height: AmaterasuSpacing.xs),
                 Text(
-                  '${AmaterasuDates.day(context, trip.startDate)} – '
-                  '${AmaterasuDates.day(context, trip.endDate)} · '
-                  '${l10n.tripsTravellers(trip.memberUids.length)}',
+                  tripCoverLine(
+                    AmaterasuDates.day(context, trip.startDate),
+                    AmaterasuDates.day(context, trip.endDate),
+                    l10n.tripsTravellers(trip.memberUids.length),
+                  ),
                   style: const TextStyle(
                     color: AmaterasuColors.textSecondary,
                     fontSize: AmaterasuTextSize.bodySmall,

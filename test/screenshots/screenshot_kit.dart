@@ -68,6 +68,7 @@ Future<void> screenshot(
   Size size,
   String name, {
   List<Override> overrides = const [],
+  bool noRetry = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -75,6 +76,8 @@ Future<void> screenshot(
   await tester.pumpWidget(
     ProviderScope(
       overrides: overrides,
+      // Errors stay errors (no automatic retry) when [noRetry].
+      retry: noRetry ? (_, _) => null : null,
       child: MaterialApp(
         theme: _withRoboto(appTheme),
         debugShowCheckedModeBanner: false,

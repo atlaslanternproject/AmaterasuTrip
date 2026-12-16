@@ -1,11 +1,13 @@
 // Home globale come la tavola Main (amaterasuHomeV2Enabled): saluto per ora
 // del giorno e "Ciao, username" in serif, la card "Prossimo viaggio", poi
 // "Gli altri viaggi" (righe di "I miei viaggi", anche i conclusi) con
-// "Nuovo viaggio" a destra e "Tutti i miei viaggi" in fondo.
+// "Nuovo viaggio" a destra e "Tutti i miei viaggi" in fondo (dal sesto giro
+// solo se ci sono altri viaggi da vedere; elenco vuoto con una frase).
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -40,6 +42,8 @@ List<Widget> homeV2Children(
     ...?groups?[TripsV2Group.done],
   ].take(4).toList();
   void create() => context.push('/trips/create');
+  final shown = (next == null ? 0 : 1) + others.length;
+  final more = !amaterasuViaggiCardEnabled || (trips?.length ?? 0) > shown;
   return [
     Text(
       homeGreetingOf(l10n, now),
@@ -87,13 +91,24 @@ List<Widget> homeV2Children(
       TripListRow(trip: trip, today: today),
       const SizedBox(height: AmaterasuSpacing.sm),
     ],
-    const SizedBox(height: AmaterasuSpacing.md),
-    AmaterasuButton.secondary(
-      key: const Key('home-all'),
-      icon: Icons.luggage_rounded,
-      label: l10n.homeAllTrips,
-      onPressed: () => context.go('/trips'),
-    ),
+    if (amaterasuViaggiCardEnabled && trips != null && others.isEmpty)
+      Text(
+        l10n.homeOtherTripsNone,
+        key: const Key('home-others-none'),
+        style: const TextStyle(
+          color: AmaterasuColors.textMuted,
+          fontSize: AmaterasuTextSize.bodySmall,
+        ),
+      ),
+    if (more) ...[
+      const SizedBox(height: AmaterasuSpacing.md),
+      AmaterasuButton.secondary(
+        key: const Key('home-all'),
+        icon: Icons.luggage_rounded,
+        label: l10n.homeAllTrips,
+        onPressed: () => context.go('/trips'),
+      ),
+    ],
   ];
 }
 

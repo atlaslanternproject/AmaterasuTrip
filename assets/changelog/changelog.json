@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.179.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima, la card del viaggio è la stessa in Home e in I miei viaggi: copertina, nome, date, viaggiatori e giorni alla partenza.","Se i viaggi non si caricano compare un riquadro chiaro con Riprova; i dettagli tecnici restano chiusi sotto Dettagli.","In Home, Gli altri viaggi dice quando è vuoto e Tutti i miei viaggi compare solo se ce ne sono altri da vedere."],
+      "en": ["In preview, the trip card is the same on Home and in My trips: cover, name, dates, travellers and days to departure.","If trips do not load, a clear box with Retry appears; technical details stay closed under Details.","On Home, Other trips says when it is empty and All my trips appears only when there are more to see."]
+    },
+    {
       "version": "1.178.0",
       "date": "2026-12-16",
       "it": ["In anteprima, Impostazioni come le tavole: in Aspetto c'è il Tema (per ora solo scuro) e la dimensione del testo resta in Accessibilità.","Dati e offline in una sola pagina: viaggi senza rete, connessione, sincronizzazione ed Elimina cache.","\"Assistenza\" diventa \"Supporto\"; Account sta sotto il profilo; icone e titoli dei gruppi uguali in tutte le impostazioni."],

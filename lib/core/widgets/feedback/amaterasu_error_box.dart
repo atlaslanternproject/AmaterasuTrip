@@ -2,7 +2,8 @@
 // cosa fare (dai file di traduzione) e, se c'è, il codice tecnico piccolo
 // da comunicare all'assistenza. Letto subito dai lettori di schermo. Con
 // la mascotte accesa, negli errori di rete Hikari "preoccupata" prende il
-// posto dell'icona.
+// posto dell'icona; con [hikari] sempre, con [codeClosed] il codice sta
+// dietro un piccolo "Dettagli" chiuso (sesto giro, decisione 2).
 
 import 'package:flutter/material.dart';
 
@@ -29,7 +30,15 @@ class AmaterasuErrorBox extends StatelessWidget {
     required this.message,
     this.code,
     this.onRetry,
+    this.hikari = false,
+    this.codeClosed = false,
   });
+
+  /// Hikari "preoccupata" also when the error is not about the network.
+  final bool hikari;
+
+  /// The technical code behind a closed "Dettagli".
+  final bool codeClosed;
 
   /// Why it happened and what to do, from lib/l10n.
   final String message;
@@ -59,7 +68,7 @@ class AmaterasuErrorBox extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (amaterasuMascotEnabled && isNetwork)
+            if (amaterasuMascotEnabled && (isNetwork || hikari))
               const AmaterasuMascot(
                 key: Key('error-hikari'),
                 mood: HikariMoods.networkError,
@@ -75,6 +84,7 @@ class AmaterasuErrorBox extends StatelessWidget {
             const SizedBox(width: AmaterasuSpacing.sm),
             Expanded(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -84,7 +94,31 @@ class AmaterasuErrorBox extends StatelessWidget {
                       fontSize: AmaterasuTextSize.body,
                     ),
                   ),
-                  if (code != null) ...[
+                  if (code != null && codeClosed)
+                    ExpansionTile(
+                      key: const Key('error-details'),
+                      tilePadding: EdgeInsets.zero,
+                      dense: true,
+                      shape: const Border(),
+                      collapsedShape: const Border(),
+                      title: Text(
+                        l10n.uiErrorDetails,
+                        style: const TextStyle(
+                          color: AmaterasuColors.textMuted,
+                          fontSize: AmaterasuTextSize.label,
+                        ),
+                      ),
+                      children: [
+                        SelectableText(
+                          l10n.uiErrorCode(code!),
+                          style: const TextStyle(
+                            color: AmaterasuColors.textMuted,
+                            fontSize: AmaterasuTextSize.label,
+                          ),
+                        ),
+                      ],
+                    )
+                  else if (code != null) ...[
                     const SizedBox(height: AmaterasuSpacing.xs),
                     SelectableText(
                       l10n.uiErrorCode(code!),

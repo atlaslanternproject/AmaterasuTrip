@@ -8,6 +8,7 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_card_grid_sliver.dar
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_error_box.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -88,11 +89,22 @@ class TripsPage extends ConsumerWidget {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(AmaterasuSpacing.lg),
-            child: Text(
-              error.toString(),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _titleColor),
-            ),
+            // Sesto giro, decisione 2: errore comune con Hikari; il
+            // messaggio tecnico solo dietro "Dettagli".
+            child: amaterasuViaggiCardEnabled
+                ? AmaterasuErrorBox(
+                    key: const Key('trips-load-error'),
+                    message: l10n.tripsLoadFailed,
+                    code: error.toString(),
+                    hikari: true,
+                    codeClosed: true,
+                    onRetry: () => ref.invalidate(userTripsProvider),
+                  )
+                : Text(
+                    error.toString(),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: _titleColor),
+                  ),
           ),
         ),
       ),
