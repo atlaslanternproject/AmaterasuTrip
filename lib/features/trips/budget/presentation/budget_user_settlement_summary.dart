@@ -345,6 +345,7 @@ class _BudgetUserSettlementSummaryState
                       refunds: _refunds,
                     ),
                     names: names,
+                    tripId: widget.api.tripId,
                   ),
                   const Divider(
                     color: AmaterasuColors.borderStrong,

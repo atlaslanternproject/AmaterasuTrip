@@ -1,8 +1,10 @@
 // Spese v2, passo 3: "Conti più corti" sui debiti rimasti (meno i rimborsi
-// confermati) e la card "La tua situazione" con l'interruttore.
+// confermati) e la card "La tua situazione" con l'interruttore, ricordato
+// per viaggio (blocco H).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_min_transfers.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_user_balances.dart';
@@ -86,6 +88,35 @@ void main() {
     expect(find.textContaining('mio → yato'), findsOneWidget);
     await tester.tap(find.byKey(const Key('spese-v2-shortest')));
     await tester.pump();
+    expect(find.textContaining('mio → yato'), findsNothing);
+  });
+
+  testWidgets('Conti più corti spento resta spento per lo stesso viaggio', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final balances = BudgetUserBalances.compute(
+      expenses: expenses,
+      refunds: const {},
+      uid: 'C',
+    );
+    Widget app(String trip) => budgetTestApp(
+      SpeseV2Situation(
+        key: ValueKey(trip),
+        balances: balances,
+        transfers: speseV2SettleUp(expenses: expenses, refunds: const {}),
+        names: const {'A': 'yato', 'B': 'leo', 'C': 'mio'},
+        tripId: trip,
+      ),
+    );
+    await tester.pumpWidget(app('t1'));
+    await tester.tap(find.byKey(const Key('spese-v2-shortest')));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(app('t2'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('mio → yato'), findsOneWidget);
+    await tester.pumpWidget(app('t1'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('mio → yato'), findsNothing);
   });
 }

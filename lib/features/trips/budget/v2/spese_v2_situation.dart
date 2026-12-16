@@ -2,8 +2,11 @@
 // Devi restituire o Sei in pari, per valuta) e "Conti più corti" (quanti
 // rimborsi bastano e quali), con l'interruttore per nasconderli. Solo
 // lettura: i rimborsi si segnano qui sotto con "Ho pagato" e "Confermo".
+// Blocco H: la scelta di "Conti più corti" resta salvata sul dispositivo,
+// per ogni viaggio (si cancella all'uscita con le altre preferenze).
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -20,11 +23,15 @@ class SpeseV2Situation extends StatefulWidget {
     required this.balances,
     required this.transfers,
     required this.names,
+    this.tripId,
   });
 
   final BudgetUserBalances balances;
   final Map<String, List<BudgetTransfer>> transfers;
   final Map<String, String> names;
+
+  /// When set, the "Conti più corti" choice is remembered for this trip.
+  final String? tripId;
 
   @override
   State<SpeseV2Situation> createState() => _SituationState();
@@ -32,6 +39,30 @@ class SpeseV2Situation extends StatefulWidget {
 
 class _SituationState extends State<SpeseV2Situation> {
   bool _shortest = true;
+
+  String? get _key =>
+      widget.tripId == null ? null : 'spese.shortest.${widget.tripId}';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final key = _key;
+    if (key == null) return;
+    final saved = (await SharedPreferences.getInstance()).getBool(key);
+    if (saved != null && mounted) setState(() => _shortest = saved);
+  }
+
+  Future<void> _remember(bool value) async {
+    setState(() => _shortest = value);
+    final key = _key;
+    if (key != null) {
+      await (await SharedPreferences.getInstance()).setBool(key, value);
+    }
+  }
 
   static int _sum(Map<String, int>? amounts) =>
       (amounts ?? const {}).values.fold(0, (a, b) => a + b);
@@ -85,7 +116,7 @@ class _SituationState extends State<SpeseV2Situation> {
           key: const Key('spese-v2-shortest'),
           contentPadding: EdgeInsets.zero,
           value: _shortest,
-          onChanged: (v) => setState(() => _shortest = v),
+          onChanged: _remember,
           title: Text(l10n.speseShortest, style: _title),
           subtitle: Text(
             count == 0
