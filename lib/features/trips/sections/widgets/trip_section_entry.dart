@@ -72,3 +72,20 @@ class TripSectionEntry {
   final String? email;
   final String? website;
 }
+
+/// Links without repeats (giro 2): the same address once; two addresses
+/// with the same label get a number ("www.amazon.it (2)").
+List<(String, String)> tripSectionUniqueLinks(List<(String, String)> links) {
+  final seen = <String>{};
+  final labels = <String, int>{};
+  return [
+    for (final (label, url) in links)
+      if (seen.add(url.trim()))
+        (
+          (labels[label] = (labels[label] ?? 0) + 1) == 1
+              ? label
+              : '$label (${labels[label]})',
+          url,
+        ),
+  ];
+}

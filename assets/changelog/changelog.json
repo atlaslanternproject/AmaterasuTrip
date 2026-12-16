@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.155.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: nello Shopping c'è \"Apri in Maps\" quando il negozio ha un indirizzo.","\"Comprato\" è un interruttore ben allineato.","La spesa collegata dice fra quante persone è divisa.","Negli Alloggi l'avviso compare solo quando manca davvero un alloggio.","Nei popup il titolo parte sotto Hikari."],
+      "en": ["In preview: Shopping shows \"Open in Maps\" when the shop has an address.","\"Bought\" is a neatly aligned switch.","The linked expense says how many people share it.","In Stays the warning shows only when a stay is really missing.","In popups the title starts below Hikari."]
+    },
+    {
       "version": "1.154.0",
       "date": "2026-12-16",
       "it": ["In anteprima: le Spese con l'ordine dei disegni.","In alto \"La tua situazione\" in due riquadri: Ti devono e Devi restituire.","Il pulsante Conti apre una pagina a parte con chi deve a chi.","Sul computer le spese stanno in tabella e a destra vedi i dettagli della spesa scelta."],
@@ -16,38 +22,38 @@
     {
       "version": "1.152.0",
       "date": "2026-12-16",
-      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Incolla una conferma spiegato bene. Hikari mostra i cinque passi (apri la mail, seleziona tutto, copia, incolla, Controlla e salva) con un esempio di cosa leggiamo; il pulsante Incolla prende il testo dagli appunti quando il browser lo permette e \"Carica un PDF\" legge il testo del PDF solo sul tuo dispositivo, senza inviarlo da nessuna parte. Nella vista Linea dei Trasporti i blocchi si chiamano Andata e Ritorno."],
-      "en": ["2.0.0 look (in preparation, not visible yet): Paste a confirmation, explained. Hikari shows the five steps (open the email, select all, copy, paste, Check and save) with an example of what we read; the Paste button takes the text from the clipboard when the browser allows it and \"Load a PDF\" reads the PDF text only on your device, without sending it anywhere. In the Transport Line view the blocks are called Outbound and Return."]
+      "it": ["In anteprima: Incolla una conferma spiegato in cinque passi da Hikari.", "Il pulsante Incolla prende il testo che hai copiato.", "Puoi caricare un PDF: lo leggiamo solo sul tuo dispositivo.", "Nei Trasporti i blocchi si chiamano Andata e Ritorno."],
+      "en": ["In preview: Paste a confirmation explained by Hikari in five steps.", "The Paste button takes the text you copied.", "You can load a PDF: we read it only on your device.", "In Transport the blocks are called Outbound and Return."]
     },
     {
       "version": "1.151.0",
       "date": "2026-12-16",
-      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): dati del viaggio più giusti. Le notti passate in volo non sono più \"senza alloggio\" e nell'Itinerario compaiono come \"In viaggio · nome del volo\"; il tratto \"a piedi\" solo tra luoghi vicini (fino a 3 km) e mai da o verso un trasporto; il check-in che apre fra più di due giorni mostra la data (\"Check-in dal 12 ago, 15:35\"); lo scalo vale solo dentro la stessa tratta e nella vista Linea dei Trasporti andata e ritorno sono blocchi separati; \"Giorni senza voci\" è una riga corta che si apre e si chiude."],
-      "en": ["2.0.0 look (in preparation, not visible yet): more accurate trip data. Nights spent on a flight are no longer \"without a stay\" and show in the Itinerary as \"Travelling · flight name\"; the walking leg only between nearby places (up to 3 km) and never to or from a transport; a check-in opening in more than two days shows the date (\"Check-in from 12 Aug, 15:35\"); a layover only counts within the same journey and in the Transport Line view outbound and return are separate blocks; \"Days without items\" is a short line you can open and close."]
+      "it": ["In anteprima: le notti in volo non risultano più senza alloggio.", "Il tratto a piedi compare solo tra luoghi vicini.", "Il check-in lontano mostra la data.", "Andata e ritorno sono separati."],
+      "en": ["In preview: nights on a flight no longer count as without a stay.", "The walking leg shows only between nearby places.", "A check-in far ahead shows its date.", "Outbound and return are kept apart."]
     },
     {
       "version": "1.150.0",
       "date": "2026-12-16",
-      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): moduli approvati. Niente più card rosse in Account, Viaggiatori e Bucket list; ruoli dei viaggiatori in italiano (Organizzatore, Viaggiatore, \"· tu\"); voti S/A/B a contorno finché non li scegli; nelle Spese \"Sei in pari\" anche quando tutto è a zero e colori della ciambella ben distinti; Nuovo viaggio al centro come un popup sul computer; le finestre dei moduli approvati con l'aspetto dei popup nuovi."],
-      "en": ["2.0.0 look (in preparation, not visible yet): approved modules. No more red cards in Account, Travellers and Bucket list; traveller roles in plain words (Organizer, Traveler, \"· you\"); S/A/B votes outlined until you pick one; in Expenses \"You're even\" also when everything is zero and clearly different donut colours; New trip in the centre like a popup on computers; the windows of the approved modules with the look of the new popups."]
+      "it": ["In anteprima: niente più card rosse in Account, Viaggiatori e Bucket list.", "I ruoli si leggono in italiano: Organizzatore e Viaggiatore.", "Nelle Spese i colori del grafico sono più distinti.", "Nuovo viaggio si apre al centro sul computer."],
+      "en": ["In preview: no more red cards in Account, Travellers and Bucket list.", "Roles read in plain words: Organizer and Traveler.", "In Expenses the chart colours are easier to tell apart.", "New trip opens in the centre on computers."]
     },
     {
       "version": "1.149.0",
       "date": "2026-12-16",
-      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): scheda dei dettagli. Sul computer, toccando un elemento il pannello a destra mostra la scheda completa: immagine grande, nome, date, tutto il testo e le azioni in fondo; le frecce su e giù passano all'elemento vicino. Sul telefono la freccia › apre la stessa scheda a pagina intera. Via il cerchio (i) dalle card."],
-      "en": ["2.0.0 look (in preparation, not visible yet): details sheet. On computers, tapping an item shows its full sheet in the panel on the right: large picture, name, dates, all the text and the actions at the bottom; the up and down arrows move to the next item. On phones the › arrow opens the same sheet as a full page. The (i) circle is gone from the cards."]
+      "it": ["In anteprima: sul computer tocchi un elemento e a destra vedi tutti i dettagli.", "Sul telefono la freccia › apre la stessa scheda."],
+      "en": ["In preview: on computers tap an item and see all its details on the right.", "On phones the › arrow opens the same sheet."]
     },
     {
       "version": "1.148.0",
       "date": "2026-12-16",
-      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): popup nuovi. Ogni popup è una card al centro con Hikari più grande che esce dal bordo alto e dice la sua frase nel fumetto, il titolo al centro e i pulsanti affiancati; anche i suggerimenti di Hikari diventano un popup al centro, così non coprono più le card."],
-      "en": ["2.0.0 look (in preparation, not visible yet): new popups. Every popup is a card in the centre with a bigger Hikari leaning out of the top edge and speaking in her bubble, the title in the middle and the buttons side by side; Hikari's tips also become a popup in the centre, so they no longer cover the cards."]
+      "it": ["In anteprima: popup nuovi, al centro, con Hikari che parla dal bordo alto.", "Anche i suggerimenti di Hikari compaiono al centro."],
+      "en": ["In preview: new popups in the centre, with Hikari speaking from the top edge.", "Hikari's tips also show in the centre."]
     },
     {
       "version": "1.147.0",
       "date": "2026-12-16",
-      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): spazi e sfondo. Un solo sfondo da bordo a bordo, senza bande ai lati; le pagine dello stesso tipo hanno la stessa larghezza; spazi solo dalla scala 4/8/12/16/24/32; Accessibilità con le voci raccolte in card; \"Amaterasu Trip\" scritto per intero nella barra laterale; negli Alloggi \"Aggiungi\" scritto su computer."],
-      "en": ["2.0.0 look (in preparation, not visible yet): spacing and background. One background from edge to edge, with no bands at the sides; pages of the same kind share the same width; spacing only from the 4/8/12/16/24/32 scale; Accessibility with its options grouped in cards; \"Amaterasu Trip\" written in full in the side bar; in Stays, \"Add\" written out on computers."]
+      "it": ["In anteprima: un solo sfondo da bordo a bordo.", "Le pagine simili hanno la stessa larghezza.", "Accessibilità con le voci raccolte in card."],
+      "en": ["In preview: one background from edge to edge.", "Similar pages share the same width.", "Accessibility with its options grouped in cards."]
     },
     {
       "version": "1.146.0",

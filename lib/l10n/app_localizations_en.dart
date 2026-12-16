@@ -7026,6 +7026,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsExpenseLinked => 'Expense linked.';
 
   @override
+  String sectionsExpenseSplitCount(int count) {
+    return 'split among $count people';
+  }
+
+  @override
   String get sectionsExpenseLinkError => 'Expense created but not linked: link it with “Link existing expense”.';
 
   @override

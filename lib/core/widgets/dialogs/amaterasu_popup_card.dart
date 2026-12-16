@@ -6,6 +6,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -73,6 +74,10 @@ class AmaterasuPopupCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Giro 2: the title starts under the part of Hikari that
+            // enters the card.
+            if (amaterasuRitocchiEnabled && mood != null)
+              const SizedBox(height: _overlap + AmaterasuSpacing.sm),
             if (said != null) ...[
               AmaterasuPopupBubble(key: Key('$keyPrefix-line'), text: said),
               const SizedBox(height: AmaterasuSpacing.sm2),

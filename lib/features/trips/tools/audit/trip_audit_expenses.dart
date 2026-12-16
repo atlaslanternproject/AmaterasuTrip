@@ -31,7 +31,10 @@ class TripAuditExpenses extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    const muted = TextStyle(color: AmaterasuColors.textSecondary, fontSize: AmaterasuTextSize.bodySmall);
+    const muted = TextStyle(
+      color: AmaterasuColors.textSecondary,
+      fontSize: AmaterasuTextSize.bodySmall,
+    );
     return Column(
       key: const Key('audit-expenses'),
       crossAxisAlignment: CrossAxisAlignment.stretch,

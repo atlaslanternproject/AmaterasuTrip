@@ -2305,6 +2305,8 @@
   "sectionsExpenseLinkExisting": "Collega spesa esistente",
   "sectionsExpenseView": "Vedi spesa",
   "sectionsExpenseLinked": "Spesa collegata.",
+  "sectionsExpenseSplitCount": "divisa fra {count} persone",
+  "@sectionsExpenseSplitCount": {"placeholders":{"count":{"type":"int"}}},
   "sectionsExpenseLinkError": "Spesa creata, ma non collegata: collegala con «Collega spesa esistente».",
   "sectionsExpensePickTitle": "Scegli una spesa condivisa",
   "sectionsExpensePickEmpty": "Non ci sono spese condivise da collegare.",

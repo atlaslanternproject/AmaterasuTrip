@@ -19,7 +19,8 @@ Future<void> openSpeseConti(
   required String displayCurrency,
 }) => Navigator.of(context).push(
   MaterialPageRoute<void>(
-    builder: (_) => SpeseV2ContiPage(api: api, displayCurrency: displayCurrency),
+    builder: (_) =>
+        SpeseV2ContiPage(api: api, displayCurrency: displayCurrency),
   ),
 );
 

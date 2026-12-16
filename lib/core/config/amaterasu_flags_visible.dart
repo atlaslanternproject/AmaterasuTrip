@@ -156,3 +156,8 @@ const bool amaterasuInfoPanelV2Enabled = amaterasuPreview;
 /// SpeseConti, SpeseComputer): situazione in due riquadri, Conti in una
 /// pagina a parte, budget per categoria, spese per giorno.
 const bool amaterasuSpeseMockupEnabled = amaterasuPreview;
+
+/// Correzioni del 16/12, giro 2 (blocco C): Shopping senza "Aggiungi
+/// all'itinerario" (Apri in Maps), niente riquadro "tutte le notti coperte",
+/// titolo dei popup sotto Hikari.
+const bool amaterasuRitocchiEnabled = amaterasuPreview;

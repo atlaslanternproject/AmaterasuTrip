@@ -7026,6 +7026,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sectionsExpenseLinked => 'Spesa collegata.';
 
   @override
+  String sectionsExpenseSplitCount(int count) {
+    return 'divisa fra $count persone';
+  }
+
+  @override
   String get sectionsExpenseLinkError => 'Spesa creata, ma non collegata: collegala con «Collega spesa esistente».';
 
   @override

@@ -32,6 +32,18 @@ pannello comune (stessa finestra, modo embedded); (c) tocca solo l'aspetto
 delle Spese (modulo approvato, richiesta di Yato del 16/12), nessun calcolo;
 test: budget (335), check_all.
 
+### C - Ritocchi (v2/ritocchi, 1.155.0)
+Valutazione (regola 1): (a) esistevano la riga dei link delle sezioni, il
+riquadro dei buchi degli alloggi, la card dei popup e la riga della spesa
+collegata; (b) si modificano sul posto dietro amaterasuRitocchiEnabled:
+Shopping senza "Aggiungi all'itinerario" e con "Apri in Maps", link senza
+doppioni (tripSectionUniqueLinks), "Comprato" come interruttore, spesa
+collegata con "divisa fra N persone" (dato già presente, nessun calcolo),
+avviso degli alloggi solo in ambra e solo se manca un alloggio, titolo dei
+popup sotto Hikari; Novità 1.147-1.152 riscritte in frasi brevi; (c) tocca
+sezioni, alloggi (solo aspetto dell'avviso), popup comuni; test: sezioni,
+core, guardiani, shopping, alloggi, check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026
 ### A - Spazi e sfondo (v2/spazi, 1.147.0)
 Valutazione (regola 1): (a) esistevano già la cornice di pagina

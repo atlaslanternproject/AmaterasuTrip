@@ -162,7 +162,10 @@ class TripSectionDetail extends StatelessWidget {
             spacing: AmaterasuSpacing.sm,
             runSpacing: AmaterasuSpacing.sm,
             children: [
-              for (final (label, url) in entry.links)
+              for (final (label, url)
+                  in amaterasuRitocchiEnabled
+                      ? tripSectionUniqueLinks(entry.links)
+                      : entry.links)
                 AmaterasuLinkChip(link: url, label: label),
             ],
           ),

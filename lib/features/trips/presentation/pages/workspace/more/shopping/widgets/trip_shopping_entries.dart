@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
@@ -101,6 +102,10 @@ TripSectionEntry tripShoppingEntry(
         ),
     ],
     links: TripSectionLabels.usefulLinks(item.usefulLinks, l10n),
+    // Giro 2: "Apri in Maps" for the shop, in place of the itinerary.
+    maps: amaterasuRitocchiEnabled && (item.where ?? '').trim().isNotEmpty
+        ? AmaterasuWebLink.directionsTo(item.where!.trim())
+        : null,
   );
 }
 
@@ -151,20 +156,32 @@ class TripSectionDoneBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     type: MaterialType.transparency,
-    child: CheckboxListTile(
-      dense: true,
-      contentPadding: EdgeInsets.zero,
-      controlAffinity: ListTileControlAffinity.leading,
-      activeColor: AmaterasuColors.accentBudget,
-      value: value,
-      onChanged: (_) => onChanged(),
-      title: Text(
-        label,
-        style: const TextStyle(
-          color: AmaterasuColors.textPrimary,
-          fontSize: AmaterasuTextSize.body,
-        ),
-      ),
-    ),
+    // Giro 2: an aligned switch, not a loose check box.
+    child: amaterasuRitocchiEnabled
+        ? SwitchListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            value: value,
+            onChanged: (_) => onChanged(),
+            title: Text(
+              label,
+              style: const TextStyle(color: AmaterasuColors.textPrimary),
+            ),
+          )
+        : CheckboxListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            activeColor: AmaterasuColors.accentBudget,
+            value: value,
+            onChanged: (_) => onChanged(),
+            title: Text(
+              label,
+              style: const TextStyle(
+                color: AmaterasuColors.textPrimary,
+                fontSize: AmaterasuTextSize.body,
+              ),
+            ),
+          ),
   );
 }

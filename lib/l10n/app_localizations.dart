@@ -12743,6 +12743,12 @@ abstract class AppLocalizations {
   /// **'Expense linked.'**
   String get sectionsExpenseLinked;
 
+  /// No description provided for @sectionsExpenseSplitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'split among {count} people'**
+  String sectionsExpenseSplitCount(int count);
+
   /// No description provided for @sectionsExpenseLinkError.
   ///
   /// In en, this message translates to:

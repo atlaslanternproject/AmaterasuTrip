@@ -28,7 +28,12 @@ class TripSearchStart extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         Text(
           l10n.searchStart,

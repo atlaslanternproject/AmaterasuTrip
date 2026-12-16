@@ -30,7 +30,9 @@ class TripStaysGapsBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     if (nights.isEmpty) {
-      if (!amaterasuSectionsV2Enabled || totalNights <= 0) {
+      if (!amaterasuSectionsV2Enabled ||
+          amaterasuRitocchiEnabled ||
+          totalNights <= 0) {
         return const SizedBox.shrink();
       }
       return Padding(
@@ -67,9 +69,16 @@ class TripStaysGapsBanner extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
       padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
       decoration: BoxDecoration(
-        color: AmaterasuColors.surfaceRaised,
+        // Giro 2: avviso ambra (solo quando manca davvero un alloggio).
+        color: amaterasuRitocchiEnabled
+            ? AmaterasuColors.accentAmber.withValues(alpha: 0.12)
+            : AmaterasuColors.surfaceRaised,
         borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-        border: Border.all(color: AmaterasuColors.borderWarm),
+        border: Border.all(
+          color: amaterasuRitocchiEnabled
+              ? AmaterasuColors.accentAmber
+              : AmaterasuColors.borderWarm,
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +87,9 @@ class TripStaysGapsBanner extends StatelessWidget {
             (amaterasuRoundedIconsEnabled
                 ? Icons.bedtime_rounded
                 : Icons.bedtime_outlined),
-            color: AmaterasuColors.accentGold,
+            color: amaterasuRitocchiEnabled
+                ? AmaterasuColors.accentAmber
+                : AmaterasuColors.accentGold,
             size: 20,
           ),
           const SizedBox(width: AmaterasuSpacing.legacy10),

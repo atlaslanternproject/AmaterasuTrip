@@ -159,7 +159,12 @@ class _TripStayEditorState extends State<TripStayEditor> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy18, AmaterasuSpacing.legacy20, AmaterasuSpacing.sm),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.sm,
+          ),
           child: Text(
             _draft.isNew ? l10n.staysEditorNewTitle : l10n.staysEditorEditTitle,
             style: const TextStyle(
@@ -171,13 +176,20 @@ class _TripStayEditorState extends State<TripStayEditor> {
         ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+            ),
             child: Column(children: _sections(context)),
           ),
         ),
         for (final message in _messages)
           Padding(
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, 0),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.legacy20,
+              0,
+            ),
             child: Text(
               message,
               key: const Key('stay-editor-error'),
@@ -189,7 +201,12 @@ class _TripStayEditorState extends State<TripStayEditor> {
           ),
         if (_saving) const AmaterasuLoader(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.sm, AmaterasuSpacing.sm2, AmaterasuSpacing.sm2),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.sm,
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.sm2,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [

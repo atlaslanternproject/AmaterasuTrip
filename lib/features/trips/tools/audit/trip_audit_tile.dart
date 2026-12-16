@@ -71,7 +71,10 @@ class TripAuditTile extends StatelessWidget {
       _ => l10n.auditUpdate(who),
     };
     String value(String v) => v.isEmpty ? l10n.auditEmptyValue : v;
-    const small = TextStyle(color: AmaterasuColors.textMuted, fontSize: AmaterasuTextSize.label);
+    const small = TextStyle(
+      color: AmaterasuColors.textMuted,
+      fontSize: AmaterasuTextSize.label,
+    );
     return Container(
       key: Key('audit-entry-${entry.id}'),
       margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),

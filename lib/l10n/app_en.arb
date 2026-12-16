@@ -2405,6 +2405,8 @@
   "sectionsExpenseLinkExisting": "Link existing expense",
   "sectionsExpenseView": "View expense",
   "sectionsExpenseLinked": "Expense linked.",
+  "sectionsExpenseSplitCount": "split among {count} people",
+  "@sectionsExpenseSplitCount": {"placeholders":{"count":{"type":"int"}}},
   "sectionsExpenseLinkError": "Expense created but not linked: link it with “Link existing expense”.",
   "sectionsExpensePickTitle": "Choose a shared expense",
   "sectionsExpensePickEmpty": "There are no shared expenses to link.",

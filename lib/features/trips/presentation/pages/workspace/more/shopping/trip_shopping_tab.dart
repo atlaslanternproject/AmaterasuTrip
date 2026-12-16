@@ -2,6 +2,7 @@
 // comprare / comprati, per chi), tre viste ricordate, "comprato" dalla card,
 // editor, spesa collegata (categoria shopping) ed eliminazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
@@ -141,7 +142,10 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
             ),
             Expanded(
               child: TripSectionList<TripShoppingItem>(
-                itinerarySection: TripSearchSection.shopping,
+                // Giro 2: un acquisto non è una tappa (al suo posto Maps).
+                itinerarySection: amaterasuRitocchiEnabled
+                    ? null
+                    : TripSearchSection.shopping,
                 itineraryIf: (i) => (i.where ?? '').trim().isNotEmpty,
                 keyPrefix: 'shopping',
                 items: shown,

@@ -39,7 +39,9 @@ class TripStatsPlannedBlock extends StatelessWidget {
         for (final r in rows)
           Padding(
             key: Key('stats-planned-${r.section}'),
-            padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.legacy6),
+            padding: const EdgeInsets.symmetric(
+              vertical: AmaterasuSpacing.legacy6,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

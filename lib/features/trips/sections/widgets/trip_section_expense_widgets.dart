@@ -272,6 +272,11 @@ class _ExpenseLine extends StatelessWidget {
     final total = snapshot is Map ? snapshot['total'] : null;
     final minor = total is Map ? total['minorUnits'] : null;
     final currency = total is Map ? total['currency'] : null;
+    final shares = snapshot is Map ? snapshot['shares'] : null;
+    final n = shares is Map ? shares.length : 0;
+    final split = amaterasuRitocchiEnabled && n > 1
+        ? ' · ${AppLocalizations.of(context)!.sectionsExpenseSplitCount(n)}'
+        : '';
     if (minor is! int || currency is! String) {
       return Text(amount.isEmpty ? title : '$title · $amount', style: _style);
     }
@@ -279,7 +284,7 @@ class _ExpenseLine extends StatelessWidget {
       minorUnits: minor,
       currency: currency,
       expense: expense,
-      text: (a) => '$title · $a',
+      text: (a) => '$title · $a$split',
       style: _style,
     );
   }

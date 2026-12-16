@@ -21,9 +21,7 @@ TripSectionExpenseTarget tripShoppingExpenseTarget(
     id: item.id,
     title: item.name,
     category: 'shopping',
-    minorUnits: real
-        ? item.actualCostMinorUnits
-        : item.estimatedCostMinorUnits,
+    minorUnits: real ? item.actualCostMinorUnits : item.estimatedCostMinorUnits,
     currency: real ? item.actualCostCurrency : item.estimatedCostCurrency,
     expenseId: item.expenseId,
     link: (expenseId) => store.linkExpense(item, expenseId),
