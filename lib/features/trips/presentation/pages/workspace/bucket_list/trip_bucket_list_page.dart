@@ -12,6 +12,8 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_deletion_request.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail_actions.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,6 +71,7 @@ part 'bucket_total_count.dart';
 part 'bucket_method_preferences.dart';
 part 'bucket_focus_part.dart';
 part 'bucket_itinerary_new_part.dart';
+part 'bucket_info_panel_part.dart';
 
 class TripBucketListPage extends StatefulWidget {
   const TripBucketListPage({
@@ -102,6 +105,9 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   /// Activity just created when the editor opened from the itinerary.
   String? _createdForItinerary;
   bool _focusShown = false;
+
+  /// Activity in the info panel (giro 2); null: the first one.
+  String? _bucketPicked;
   final _focusKey = GlobalKey();
   String? _bucketOwnerUid;
   Future<List<_BucketPendingGroup>> _pendingDeletionFuture = Future.value([]);

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.153.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: sul computer, accanto a ogni elenco, un pannello con tutte le informazioni dell'elemento scelto.","Il pannello è già pieno quando apri la pagina: mostra il primo elemento.","Lo trovi anche in Alloggi, Bucket list, Itinerario, Mappa e Meteo.","Le date lunghe vanno a capo: partenza sopra, arrivo sotto.","I pulsanti stanno tutti in una riga, uguale in ogni sezione."],
+      "en": ["In preview: on computers, next to every list, a panel with all the details of the chosen item.","The panel is already filled when you open the page: it shows the first item.","You also find it in Stays, Bucket list, Itinerary, Map and Weather.","Long dates wrap: departure above, arrival below.","The buttons sit in one row, the same in every section."]
+    },
+    {
       "version": "1.152.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Incolla una conferma spiegato bene. Hikari mostra i cinque passi (apri la mail, seleziona tutto, copia, incolla, Controlla e salva) con un esempio di cosa leggiamo; il pulsante Incolla prende il testo dagli appunti quando il browser lo permette e \"Carica un PDF\" legge il testo del PDF solo sul tuo dispositivo, senza inviarlo da nessuna parte. Nella vista Linea dei Trasporti i blocchi si chiamano Andata e Ritorno."],

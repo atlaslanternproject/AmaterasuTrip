@@ -20,9 +20,14 @@ import 'trip_stay_details_row.dart';
 import 'trip_stay_quick_actions.dart';
 import 'trip_stays_gaps_banner.dart';
 import 'trip_stays_overlap_banner.dart';
+import 'trip_stays_info_panel.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+
+part 'trip_stays_list_entry.dart';
 
 class TripStaysList extends ConsumerStatefulWidget {
   const TripStaysList({
@@ -69,6 +74,9 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
   final _focusKey = GlobalKey();
   String? _lit;
 
+  /// Stay in the info panel (giro 2); null: the first one.
+  String? _picked;
+
   @override
   void dispose() {
     _scroll.dispose();
@@ -86,17 +94,36 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
     if (mounted && _lit == id) setState(() => _lit = null);
   }
 
-  Widget _marked(TripStay? stay, Widget child) => stay?.id != _lit
-      ? child
-      : DecoratedBox(
-          key: _focusKey,
-          position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-            border: Border.all(color: AmaterasuColors.primary, width: 2),
-          ),
-          child: child,
-        );
+  /// The stay shown in the panel: the chosen one or the first.
+  TripStay? get _shown =>
+      widget.stays.where((s) => s.id == _picked).firstOrNull ??
+      widget.stays.firstOrNull;
+
+  bool get _panel =>
+      amaterasuInfoPanelV2Enabled && AmaterasuInfoLayout.shows(context);
+
+  Widget _marked(TripStay? stay, Widget child) {
+    if (_panel && stay != null) {
+      child = GestureDetector(
+        key: Key('stays-pick-${stay.id}'),
+        onTap: () => setState(() => _picked = stay.id),
+        child: child,
+      );
+    }
+    final on =
+        stay != null && (stay.id == _lit || (_panel && stay.id == _shown?.id));
+    return !on
+        ? child
+        : DecoratedBox(
+            key: _focusKey,
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
+              border: Border.all(color: AmaterasuColors.primary, width: 2),
+            ),
+            child: child,
+          );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,19 +137,10 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
     }
     final w = widget;
     final stays = w.stays;
-    final onEdit = w.onEdit;
-    final onDelete = w.onDelete;
     final view = w.view;
-    final launch = w.launch;
-    final today = w.today;
-    final canDelete = w.canDelete;
-    final guestNameOf = w.guestNameOf;
-    final footerOf = w.footerOf;
-    final expenseOf = w.expenseOf;
-    final uncoveredNights = w.uncoveredNights;
     final overlaps = TripStayOverlaps.pairs(stays);
 
-    return Align(
+    final list = Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
@@ -149,57 +167,29 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
                   return Column(
                     children: [
                       TripStaysGapsBanner(
-                        nights: uncoveredNights,
+                        nights: w.uncoveredNights,
                         totalNights: w.totalNights,
                       ),
                       TripStaysOverlapBanner(pairs: overlaps),
                     ],
                   );
                 }
-                final stay = stays[index - 1];
-                final edit = onEdit == null ? null : () => onEdit(stay);
-                final remove = onDelete == null ? null : () => onDelete(stay);
-                final actions = TripStayQuickActions(
-                  stay: stay,
-                  expense: expenseOf?.call(stay),
-                  onEdit: edit,
-                  launch: launch,
-                  menu: TripSectionMenu(
-                    keyPrefix: 'stay',
-                    id: stay.id,
-                    onDelete: canDelete(stay) ? remove : null,
-                    dense: true,
-                  ),
-                );
-                if (view == TripStaysView.list) {
-                  return TripStayCompactCard(
-                    stay: stay,
-                    actions: actions,
-                    today: today,
-                  );
-                }
-                if (view == TripStaysView.details) {
-                  return TripStayDetailsRow(
-                    stay: stay,
-                    actions: actions,
-                    today: today,
-                  );
-                }
-                return TripStayCard(
-                  stay: stay,
-                  guestNames: stay.guestUids.map(guestNameOf).toList(),
-                  canDelete: canDelete(stay),
-                  onEdit: onEdit == null ? null : () => onEdit(stay),
-                  onDelete: onDelete == null ? null : () => onDelete(stay),
-                  footer: footerOf?.call(stay),
-                  launch: launch,
-                  today: today,
-                );
+                return _entry(stays[index - 1]);
               },
             ),
           ),
         ),
       ),
+    );
+    if (!_panel) return list;
+    return TripStaysInfoPanel(
+      list: list,
+      shown: _shown,
+      canDelete: w.canDelete,
+      onEdit: w.onEdit,
+      onDelete: w.onDelete,
+      footerOf: w.footerOf,
+      launch: w.launch,
     );
   }
 }

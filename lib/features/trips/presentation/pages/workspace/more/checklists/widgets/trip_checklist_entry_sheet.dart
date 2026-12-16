@@ -108,7 +108,12 @@ class _EntrySheetState extends State<_EntrySheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.sm, AmaterasuSpacing.legacy20, AmaterasuSpacing.legacy20),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.legacy20,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

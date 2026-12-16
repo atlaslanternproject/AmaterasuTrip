@@ -48,25 +48,54 @@ extension _TripSectionListDetail<T extends TripSectionItem>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ?w.extraOf?.call(item),
+          ?w.detailOf?.call(item),
           if (target != null && api != null)
             TripSectionExpenseFooter(target: target, api: api),
         ],
       ),
-      actions: [
-        ?itinerary?.asLabeled(),
-        TripSectionQuickActions(
-          keyPrefix: '${w.keyPrefix}-detail',
-          entry: entry,
-          launch: w.launch,
-          showDetail: false,
-          menu: TripSectionMenu(
-            keyPrefix: '${w.keyPrefix}-detail',
-            id: item.id,
-            onDelete: remove,
-            dense: true,
-          ),
-        ),
-      ],
+      actions: amaterasuInfoPanelV2Enabled
+          ? [_detailActions(item, page, entry, remove, itinerary)]
+          : [
+              ?itinerary?.asLabeled(),
+              TripSectionQuickActions(
+                keyPrefix: '${w.keyPrefix}-detail',
+                entry: entry,
+                launch: w.launch,
+                showDetail: false,
+                menu: TripSectionMenu(
+                  keyPrefix: '${w.keyPrefix}-detail',
+                  id: item.id,
+                  onDelete: remove,
+                  dense: true,
+                ),
+              ),
+            ],
+    );
+  }
+
+  /// Giro 2: the common row of actions (trip_section_detail_actions).
+  Widget _detailActions(
+    T item,
+    BuildContext? page,
+    TripSectionEntry entry,
+    VoidCallback? remove,
+    TripItineraryAddButton? itinerary,
+  ) {
+    final w = widget;
+    final open = w.onOpen;
+    VoidCallback closing(VoidCallback run) => () {
+      if (page != null) Navigator.of(page).pop();
+      run();
+    };
+    return tripSectionDetailActions(
+      context,
+      keyPrefix: w.keyPrefix,
+      entry: entry,
+      onEdit: closing(() => w.onEdit(item)),
+      onOpen: open == null ? null : closing(() => open(item)),
+      onDelete: remove,
+      itinerary: itinerary,
+      launch: w.launch,
     );
   }
 

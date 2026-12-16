@@ -19,7 +19,10 @@ class TripStayStatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = TripStayLabels.statusColor(status);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy10,
+        vertical: AmaterasuSpacing.xs,
+      ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(AmaterasuRadius.pill),

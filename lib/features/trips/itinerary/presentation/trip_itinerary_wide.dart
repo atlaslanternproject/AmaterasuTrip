@@ -12,6 +12,11 @@ import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_day_map.dart';
 import 'trip_itinerary_day_view.dart';
 import 'trip_itinerary_line.dart';
+import 'trip_itinerary_info_sheet.dart';
+import '../models/trip_itinerary_logic.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 
 /// Larghezza da cui il giorno ha accanto l'elenco dei giorni.
 const double tripItineraryWideMin = 1100;
@@ -19,7 +24,7 @@ const double tripItineraryWideMin = 1100;
 /// Larghezza da cui c'è anche la mappa del giorno.
 const double tripItineraryMapColumnMin = 1400;
 
-class TripItineraryWide extends StatelessWidget {
+class TripItineraryWide extends StatefulWidget {
   const TripItineraryWide({
     super.key,
     required this.tripId,
@@ -43,9 +48,37 @@ class TripItineraryWide extends StatelessWidget {
   final ValueChanged<DateTime> onOpenDay;
 
   @override
+  State<TripItineraryWide> createState() => _TripItineraryWideState();
+}
+
+class _TripItineraryWideState extends State<TripItineraryWide> {
+  /// Item in the info panel (giro 2); null: the first of the day.
+  String? _picked;
+
+  @override
   Widget build(BuildContext context) {
+    final w = widget;
+    final tripId = w.tripId;
+    final all = w.all;
+    final shown = w.shown;
+    final days = w.days;
+    final points = w.points;
+    final filtered = w.filtered;
+    final onReorder = w.onReorder;
+    final onOpenDay = w.onOpenDay;
     final day = TripItineraryDayMemory.pick(tripId, days, DateTime.now());
     final dayPoints = tripItineraryPointsOfDay(points, day);
+    final panel = amaterasuInfoPanelV2Enabled;
+    final ofDay = tripItineraryNumbered(TripItineraryLogic.ofDay(shown, day));
+    final picked =
+        ofDay.where((i) => i.id == _picked).firstOrNull ?? ofDay.firstOrNull;
+    final actions = panel
+        ? w.actions.withPick(picked?.id, (i) => setState(() => _picked = i.id))
+        : w.actions;
+    final width = MediaQuery.sizeOf(context).width;
+    final withMap = panel
+        ? width >= tripItineraryMapColumnMin + AmaterasuLayout.infoPanelWidth
+        : width >= tripItineraryMapColumnMin;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -71,7 +104,19 @@ class TripItineraryWide extends StatelessWidget {
             onReorder: onReorder,
           ),
         ),
-        if (MediaQuery.sizeOf(context).width >= tripItineraryMapColumnMin)
+        if (panel && picked != null)
+          AmaterasuInfoPanel(
+            key: const Key('itinerary-info-panel'),
+            child: TripItineraryInfoSheet(
+              tripId: tripId,
+              item: picked,
+              actions: actions,
+              previous: ofDay.indexOf(picked) > 0
+                  ? ofDay[ofDay.indexOf(picked) - 1]
+                  : null,
+            ),
+          ),
+        if (withMap)
           SizedBox(
             width: 380,
             child: TripMapView(

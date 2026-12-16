@@ -173,6 +173,7 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                           p.id,
                     },
                     withoutPosition: d.withoutPosition,
+                    infoPanel: true,
                   );
                 },
               ),

@@ -6063,6 +6063,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsOpenMap => 'Open in Google Maps';
 
   @override
+  String get sectionsOpen => 'Open';
+
+  @override
+  String get sectionsOpenMapShort => 'Open in Maps';
+
+  @override
   String get sectionsInfo => 'Info';
 
   @override

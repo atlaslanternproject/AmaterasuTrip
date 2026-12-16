@@ -27,6 +27,7 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_checklist_editor.dart';
 import 'widgets/trip_checklist_import.dart';
+import 'widgets/trip_checklist_sheet_entries.dart';
 import 'widgets/trip_checklist_progress.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -161,6 +162,7 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
                 view: view,
                 header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
                 entryOf: (l) => _entry(l, l10n),
+                detailOf: (l) => TripChecklistSheetEntries(list: l),
                 extraOf: (l) => Padding(
                   padding: const EdgeInsets.only(
                     top: AmaterasuSpacing.legacy10,

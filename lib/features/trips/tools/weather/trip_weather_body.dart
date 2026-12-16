@@ -10,6 +10,7 @@ import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_weather_data.dart';
 import 'trip_weather_info_blocks.dart';
 import 'trip_weather_labels.dart';
@@ -50,7 +51,17 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
       fontSize: AmaterasuTextSize.label,
     );
     final fetched = _w.fetchedAt;
-    return ListView(
+    // Giro 2: on the computer the chosen day goes in the info panel.
+    final panel =
+        amaterasuInfoPanelV2Enabled && AmaterasuInfoLayout.shows(context);
+    final details = day == null
+        ? const <Widget>[]
+        : [
+            TripWeatherHoursBlock(day: day, hours: _w.hoursOf(day.date)),
+            TripWeatherWearBlock(day: day),
+            TripWeatherAirBlock(air: _w.airOf(day.date)),
+          ];
+    final list = ListView(
       key: const Key('weather-page'),
       padding: const EdgeInsets.fromLTRB(
         AmaterasuSpacing.md,
@@ -114,11 +125,7 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
               ),
           ],
         ),
-        if (day != null) ...[
-          TripWeatherHoursBlock(day: day, hours: _w.hoursOf(day.date)),
-          TripWeatherWearBlock(day: day),
-          TripWeatherAirBlock(air: _w.airOf(day.date)),
-        ],
+        if (!panel) ...details,
         TripWeatherClimateBlock(climate: _w.climate),
         const SizedBox(height: AmaterasuSpacing.sm2),
         Text(
@@ -127,6 +134,18 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
           style: muted,
         ),
       ],
+    );
+    if (!panel) return list;
+    return AmaterasuInfoLayout(
+      keyPrefix: 'weather',
+      list: list,
+      panel: details.isEmpty
+          ? null
+          : Column(
+              key: Key('weather-info-$selected'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: details,
+            ),
     );
   }
 }

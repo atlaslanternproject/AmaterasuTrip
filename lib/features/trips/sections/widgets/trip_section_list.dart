@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.da
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -24,6 +25,7 @@ import '../models/trip_section_view.dart';
 import 'trip_section_card.dart';
 import 'trip_section_compact.dart';
 import 'trip_section_detail.dart';
+import 'trip_section_detail_actions.dart';
 import 'trip_section_detail_page.dart';
 import 'trip_section_entry.dart';
 import 'trip_section_expense_actions.dart';
@@ -66,6 +68,7 @@ class TripSectionList<T extends TripSectionItem>
     this.groupOf,
     this.itinerarySection,
     this.itineraryIf,
+    this.detailOf,
   });
 
   final String keyPrefix;
@@ -103,6 +106,9 @@ class TripSectionList<T extends TripSectionItem>
   final TripSearchSection? itinerarySection;
   final bool Function(T item)? itineraryIf;
 
+  /// Content only in the sheet (giro 2), e.g. every entry of a checklist.
+  final Widget? Function(T item)? detailOf;
+
   @override
   ConsumerState<TripSectionList<T>> createState() => _TripSectionListState<T>();
 }
@@ -117,6 +123,16 @@ class _TripSectionListState<T extends TripSectionItem>
   String? _selected;
 
   void _select(String id) => setState(() => _selected = id);
+
+  /// The item in the panel: with the giro 2 panel the first one until
+  /// another is chosen.
+  String? get _shownId {
+    if (!amaterasuInfoPanelV2Enabled) return _selected;
+    final items = widget.items;
+    return items.any((i) => i.id == _selected)
+        ? _selected
+        : items.firstOrNull?.id;
+  }
 
   @override
   void dispose() {
@@ -142,7 +158,11 @@ class _TripSectionListState<T extends TripSectionItem>
   /// The item, with an accent border while it is highlighted (or, blocco
   /// C, while its sheet is in the panel).
   Widget _marked(T item, Widget child) =>
-      item.id != _lit && !(amaterasuInfoSheetEnabled && item.id == _selected)
+      item.id != _lit &&
+          !(amaterasuInfoSheetEnabled &&
+              item.id == _shownId &&
+              (!amaterasuInfoPanelV2Enabled ||
+                  AmaterasuInfoLayout.shows(context)))
       ? child
       : DecoratedBox(
           key: item.id == _lit ? _focusKey : null,
@@ -170,7 +190,8 @@ class _TripSectionListState<T extends TripSectionItem>
     final header = widget.header;
     final onOpen = widget.onOpen;
     final groupOf = widget.groupOf;
-    if (amaterasuInfoPanelEnabled && onOpen == null) {
+    if (amaterasuInfoPanelEnabled &&
+        (onOpen == null || amaterasuInfoPanelV2Enabled)) {
       return _withInfoPanel(keyPrefix, items, view, header, groupOf);
     }
     return _body(keyPrefix, items, view, header, onOpen, groupOf);

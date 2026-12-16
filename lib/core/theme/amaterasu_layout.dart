@@ -3,6 +3,8 @@
 // tocco. Solo calcoli; nessuna soglia o larghezza va scritta nei file
 // (guardiano test/guardians/layout_tokens_test.dart).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 /// Screen format from the available width.
 enum AmaterasuFormat { phone, tablet, desktop }
 
@@ -54,7 +56,7 @@ abstract final class AmaterasuLayout {
   static const twoColumnsFrom = 480.0;
 
   /// Info panel beside the list on the computer (step 6w).
-  static const infoPanelWidth = 380.0;
+  static const infoPanelWidth = amaterasuInfoPanelV2Enabled ? 400.0 : 380.0;
 
   /// Card grids put 3 cards in a row from this width (2 from tabletFrom).
   static const gridThreeFrom = 960.0;

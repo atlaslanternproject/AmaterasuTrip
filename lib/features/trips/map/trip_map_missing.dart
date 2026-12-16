@@ -27,7 +27,12 @@ Future<void> showTripMapMissing(
   return showAmaterasuSheet<void>(
     context,
     builder: (sheet) => Padding(
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           key: const Key('map-missing'),

@@ -146,3 +146,8 @@ const bool amaterasuTripDataV2Enabled = amaterasuPreview;
 /// Hikari, un esempio, il pulsante Incolla (appunti) e "Carica un PDF" letto
 /// solo nel browser.
 const bool amaterasuPasteV2Enabled = amaterasuPreview;
+
+/// Correzioni del 16/12, giro 2 (blocco A): pannello info unico e mai vuoto
+/// (primo elemento già scelto), più largo, azioni in una riga, segnaposto
+/// grande, in tutte le sezioni a elenco.
+const bool amaterasuInfoPanelV2Enabled = amaterasuPreview;

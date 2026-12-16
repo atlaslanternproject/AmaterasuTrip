@@ -572,80 +572,87 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                 const SizedBox(height: AmaterasuSpacing.sm),
 
                 Expanded(
-                  child: RefreshIndicator(
-                    color: orange,
-                    onRefresh: _refresh,
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(
-                        AmaterasuSpacing.md,
-                        AmaterasuSpacing.legacy14,
-                        AmaterasuSpacing.md,
-                        AmaterasuSpacing.legacy30,
-                      ),
-                      children: [
-                        _pendingDeletionEntry(),
-                        FutureBuilder<int>(
-                          future: _totalCountFuture,
-                          builder: (context, snapshot) {
-                            final total = snapshot.data;
+                  child: _withBucketPanel(
+                    visible,
+                    RefreshIndicator(
+                      color: orange,
+                      onRefresh: _refresh,
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(
+                          AmaterasuSpacing.md,
+                          AmaterasuSpacing.legacy14,
+                          AmaterasuSpacing.md,
+                          AmaterasuSpacing.legacy30,
+                        ),
+                        children: [
+                          _pendingDeletionEntry(),
+                          FutureBuilder<int>(
+                            future: _totalCountFuture,
+                            builder: (context, snapshot) {
+                              final total = snapshot.data;
 
-                            return Padding(
-                              padding: const EdgeInsets.only(
-                                bottom: AmaterasuSpacing.sm2,
+                              return Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: AmaterasuSpacing.sm2,
+                                ),
+                                child: Text(
+                                  total == null
+                                      ? _l.bucketCountingActivities
+                                      : _l.bucketTotalLoaded(
+                                          total,
+                                          visible.length,
+                                        ),
+                                  style: const TextStyle(
+                                    color: muted,
+                                    fontSize: AmaterasuTextSize.label,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          if (_hasMore)
+                            Text(
+                              _l.bucketFiltersApplyToLoaded,
+                              style: const TextStyle(
+                                color: muted,
+                                fontSize: AmaterasuTextSize.label,
                               ),
-                              child: Text(
-                                total == null
-                                    ? _l.bucketCountingActivities
-                                    : _l.bucketTotalLoaded(
-                                        total,
-                                        visible.length,
-                                      ),
-                                style: const TextStyle(
-                                  color: muted,
-                                  fontSize: AmaterasuTextSize.label,
+                            ),
+                          if (_loading)
+                            const Center(child: AmaterasuLoader())
+                          else ...[
+                            if (_error != null)
+                              Text(
+                                _l.bucketLoadFailed,
+                                style: const TextStyle(color: orange),
+                              ),
+                            for (final item in visible)
+                              _focused(
+                                item,
+                                _bucketPickable(
+                                  visible,
+                                  item,
+                                  _viewMode == 'cards'
+                                      ? _buildActivityCard(item)
+                                      : brief(item, _viewMode == 'details'),
                                 ),
                               ),
-                            );
-                          },
-                        ),
-                        if (_hasMore)
-                          Text(
-                            _l.bucketFiltersApplyToLoaded,
-                            style: const TextStyle(
-                              color: muted,
-                              fontSize: AmaterasuTextSize.label,
-                            ),
-                          ),
-                        if (_loading)
-                          const Center(child: AmaterasuLoader())
-                        else ...[
-                          if (_error != null)
-                            Text(
-                              _l.bucketLoadFailed,
-                              style: const TextStyle(color: orange),
-                            ),
-                          for (final item in visible)
-                            _focused(
-                              item,
-                              _viewMode == 'cards'
-                                  ? _buildActivityCard(item)
-                                  : brief(item, _viewMode == 'details'),
-                            ),
-                          if (visible.isEmpty && _error == null)
-                            Text(
-                              _l.bucketNoResults,
-                              style: const TextStyle(color: muted),
-                            ),
-                          if (_hasMore)
-                            Center(
-                              child: OutlinedButton(
-                                onPressed: _busy ? null : _loadMore,
-                                child: Text(_l.bucketLoadMoreActivities),
+                            if (visible.isEmpty && _error == null)
+                              Text(
+                                _l.bucketNoResults,
+                                style: const TextStyle(color: muted),
                               ),
-                            ),
+                            if (_hasMore)
+                              Center(
+                                child: OutlinedButton(
+                                  onPressed: _busy ? null : _loadMore,
+                                  child: Text(_l.bucketLoadMoreActivities),
+                                ),
+                              ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ),

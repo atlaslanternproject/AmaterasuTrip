@@ -11219,6 +11219,18 @@ abstract class AppLocalizations {
   /// **'Open in Google Maps'**
   String get sectionsOpenMap;
 
+  /// No description provided for @sectionsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get sectionsOpen;
+
+  /// No description provided for @sectionsOpenMapShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get sectionsOpenMapShort;
+
   /// No description provided for @sectionsInfo.
   ///
   /// In en, this message translates to:

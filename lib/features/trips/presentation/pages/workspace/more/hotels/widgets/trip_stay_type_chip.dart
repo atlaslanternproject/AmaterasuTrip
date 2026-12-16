@@ -18,7 +18,10 @@ class TripStayTypeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.xs),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AmaterasuSpacing.legacy10,
+      vertical: AmaterasuSpacing.xs,
+    ),
     decoration: BoxDecoration(
       color: AmaterasuColors.accentBudget.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(AmaterasuRadius.pill),

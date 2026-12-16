@@ -4,6 +4,7 @@
 // pagine col pannello "info" sono larghe; il resto è un elenco; nuovo
 // viaggio e moduli brevi sono stretti.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
 
 /// Sections with card grids and the info panel on the right.
@@ -18,6 +19,8 @@ const _wideSections = {
   'saved-places',
   'shopping',
   'transport',
+  // Giro 2: il Meteo ha il pannello info con il giorno scelto.
+  if (amaterasuInfoPanelV2Enabled) 'weather',
 };
 
 AmaterasuPageKind amaterasuPageKindFor(String location) {

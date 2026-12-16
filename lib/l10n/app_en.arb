@@ -2109,6 +2109,8 @@
   "sectionsDeleted": "Deleted.",
   "sectionsDeleteError": "Could not delete: only its creator or the trip owner can delete it.",
   "sectionsOpenMap": "Open in Google Maps",
+  "sectionsOpen": "Open",
+  "sectionsOpenMapShort": "Open in Maps",
   "sectionsInfo": "Info",
   "sectionsAddDetails": "Add details",
   "sectionsStepBack": "Back",

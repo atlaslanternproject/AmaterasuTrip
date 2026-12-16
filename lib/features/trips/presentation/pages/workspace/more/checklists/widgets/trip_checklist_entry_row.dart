@@ -84,7 +84,9 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
             key: Key('checklist-entry-$id'),
             onTap: widget.onOpen,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
+              padding: const EdgeInsets.symmetric(
+                vertical: AmaterasuSpacing.sm,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

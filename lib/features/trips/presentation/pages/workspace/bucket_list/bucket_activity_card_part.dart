@@ -106,57 +106,27 @@ extension _BucketActivityCard on _TripBucketListPageState {
                   ),
                 ),
               ),
-              // "Info" (1.86.0): the shared card of the sections, read only.
-              IconButton(
-                key: Key('bucket-info-button-${item.id}'),
-                tooltip: AppLocalizations.of(context)!.sectionsInfo,
-                onPressed: () => showTripSectionInfo(
-                  context,
-                  keyPrefix: 'bucket',
-                  entry: TripSectionEntry(
-                    id: item.id,
-                    icon: Icons.favorite_rounded,
-                    title: item.name,
-                    subtitle: [
-                      item.city,
-                      item.country,
-                    ].where((v) => v.trim().isNotEmpty).join(', '),
-                    chips: [
-                      TripSectionChip(
-                        label: _typeLabel(item.type),
-                        color: amber,
+              // "Info" (1.86.0): the shared card of the sections, read only;
+              // on the computer the panel shows it (giro 2).
+              if (!_bucketPanel)
+                IconButton(
+                  key: Key('bucket-info-button-${item.id}'),
+                  tooltip: AppLocalizations.of(context)!.sectionsInfo,
+                  onPressed: () => showTripSectionInfo(
+                    context,
+                    keyPrefix: 'bucket',
+                    entry: _bucketEntry(item),
+                    actions: [
+                      TripItineraryAddButton(
+                        tripId: widget.tripId,
+                        section: TripSearchSection.bucketList,
+                        refId: item.id,
+                        labeled: true,
                       ),
-                      if (item.customCategory case final c?)
-                        TripSectionChip(label: c, color: amber),
                     ],
-                    lines: [
-                      if (item.address case final a?)
-                        TripSectionLine(
-                          (amaterasuRoundedIconsEnabled
-                              ? Icons.place_rounded
-                              : Icons.place_outlined),
-                          a,
-                        ),
-                      if (item.notes.trim().isNotEmpty)
-                        TripSectionLine(Icons.notes_rounded, item.notes),
-                    ],
-                    links: [
-                      for (final url in item.usefulLinks)
-                        (Uri.tryParse(url)?.host ?? url, url),
-                    ],
-                    photoPlaceId: item.googlePlaceId,
                   ),
-                  actions: [
-                    TripItineraryAddButton(
-                      tripId: widget.tripId,
-                      section: TripSearchSection.bucketList,
-                      refId: item.id,
-                      labeled: true,
-                    ),
-                  ],
+                  icon: Icon(tripSectionDetailIcon, color: muted),
                 ),
-                icon: Icon(tripSectionDetailIcon, color: muted),
-              ),
               // Same action as the cards of the new sections (1.84.0).
               TripItineraryAddButton(
                 tripId: widget.tripId,

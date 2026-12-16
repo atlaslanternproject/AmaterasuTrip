@@ -16,6 +16,7 @@ import 'trip_map_legend.dart';
 import 'trip_map_missing.dart';
 import 'trip_map_panel.dart';
 import 'trip_map_point.dart';
+import 'trip_map_with_panel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -59,6 +60,7 @@ class TripMapView extends ConsumerStatefulWidget {
     required this.routes,
     this.dimmed = const {},
     this.withoutPosition = const [],
+    this.infoPanel = false,
   });
 
   final String tripId;
@@ -70,6 +72,9 @@ class TripMapView extends ConsumerStatefulWidget {
 
   /// Elements with no position (not on the map: listed on a tap).
   final List<TripItineraryRef> withoutPosition;
+
+  /// Giro 2: on the computer the place goes in the info panel.
+  final bool infoPanel;
 
   @override
   ConsumerState<TripMapView> createState() => _TripMapViewState();
@@ -95,7 +100,8 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
     final canvas = ref.watch(tripMapCanvasProvider);
     final selected = _group.isEmpty ? null : _group[_index];
     final missing = widget.withoutPosition;
-    return Stack(
+    final panel = tripMapUsesPanel(context, widget.infoPanel);
+    final map = Stack(
       children: [
         Positioned.fill(
           child: canvas(
@@ -184,14 +190,16 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
             ],
           ),
         ),
-        if (selected != null)
+        if (selected != null && !panel)
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: AmaterasuLayout.popupMaxWidth),
+                constraints: const BoxConstraints(
+                  maxWidth: AmaterasuLayout.popupMaxWidth,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -199,7 +207,9 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                       Material(
                         key: const Key('map-same-place'),
                         color: AmaterasuColors.surfaceCard,
-                        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.sm2,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -238,6 +248,13 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
             ),
           ),
       ],
+    );
+    if (!panel) return map;
+    return TripMapWithPanel(
+      tripId: widget.tripId,
+      points: widget.points,
+      selected: selected,
+      map: map,
     );
   }
 }

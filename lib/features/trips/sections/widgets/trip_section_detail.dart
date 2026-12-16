@@ -15,7 +15,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_section_card_parts.dart';
+import 'trip_section_detail_when.dart';
 import 'trip_section_entry.dart';
 
 /// Height of the picture at the top of the sheet.
@@ -64,6 +66,11 @@ class TripSectionDetail extends StatelessWidget {
                       keyPrefix: '$keyPrefix-detail',
                       height: tripSectionDetailImageHeight,
                     )
+                  : amaterasuInfoPanelV2Enabled
+                  ? AmaterasuInfoPlaceholder(
+                      icon: entry.icon,
+                      height: tripSectionDetailImageHeight,
+                    )
                   : Container(
                       height: tripSectionDetailImageHeight,
                       color: AmaterasuColors.surfaceRaised,
@@ -75,7 +82,7 @@ class TripSectionDetail extends StatelessWidget {
                       ),
                     ),
             ),
-            if (corner != null)
+            if (corner != null && !amaterasuInfoPanelV2Enabled)
               Positioned(
                 top: AmaterasuSpacing.sm,
                 right: AmaterasuSpacing.sm,
@@ -101,7 +108,19 @@ class TripSectionDetail extends StatelessWidget {
             style: const TextStyle(color: AmaterasuColors.textSecondary),
           ),
         ],
-        if (when != null || entry.chips.isNotEmpty) ...[
+        if (amaterasuInfoPanelV2Enabled) ...[
+          if (when != null)
+            TripSectionDetailWhen(keyPrefix: keyPrefix, text: when),
+          if (entry.chips.isNotEmpty) ...[
+            const SizedBox(height: AmaterasuSpacing.sm),
+            Wrap(
+              key: Key('$keyPrefix-detail-stats'),
+              spacing: AmaterasuSpacing.sm,
+              runSpacing: AmaterasuSpacing.sm,
+              children: entry.chips,
+            ),
+          ],
+        ] else if (when != null || entry.chips.isNotEmpty) ...[
           const SizedBox(height: AmaterasuSpacing.sm2),
           Wrap(
             key: Key('$keyPrefix-detail-stats'),
@@ -158,7 +177,9 @@ class TripSectionDetail extends StatelessWidget {
             key: Key('$keyPrefix-detail-actions'),
             spacing: AmaterasuSpacing.sm,
             runSpacing: AmaterasuSpacing.sm,
-            alignment: WrapAlignment.end,
+            alignment: amaterasuInfoPanelV2Enabled
+                ? WrapAlignment.start
+                : WrapAlignment.end,
             children: actions,
           ),
         ],

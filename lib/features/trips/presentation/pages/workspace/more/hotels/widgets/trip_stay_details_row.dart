@@ -35,7 +35,12 @@ class TripStayDetailsRow extends StatelessWidget {
     final now = today ?? DateTime.now();
     return Container(
       key: Key('stay-row-${stay.id}'),
-      padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.legacy6, AmaterasuSpacing.xs, AmaterasuSpacing.legacy6),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.sm2,
+        AmaterasuSpacing.legacy6,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.legacy6,
+      ),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
         borderRadius: BorderRadius.circular(AmaterasuRadius.md),

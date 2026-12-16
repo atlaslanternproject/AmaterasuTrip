@@ -10,6 +10,18 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Correzioni dell'anteprima del 16/12/2026, giro 2
+### A - Pannello info unico (v2/pannello-info, 1.153.0)
+Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la
+scheda TripSectionDetail e le schede di alloggi, bucket e mappa; (b) si
+estrae UN componente in lib/core (AmaterasuInfoLayout, AmaterasuInfoPanel,
+AmaterasuInfoActions, AmaterasuInfoPlaceholder) e una riga d'azioni
+comune (tripSectionDetailActions), riusati identici in tutte le sezioni,
+più un guardiano (info_panel_test); (c) tocca sezioni, alloggi, bucket
+(solo aggancio, dati e funzioni invariati), itinerario, mappa, meteo;
+test: sezioni, alloggi, bucket, itinerario, mappa, strumenti, guardiani,
+check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026
 ### A - Spazi e sfondo (v2/spazi, 1.147.0)
 Valutazione (regola 1): (a) esistevano già la cornice di pagina

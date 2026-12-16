@@ -2010,6 +2010,8 @@
   "sectionsDeleted": "Eliminato.",
   "sectionsDeleteError": "Eliminazione non riuscita: può eliminare solo chi l'ha creato o il proprietario del viaggio.",
   "sectionsOpenMap": "Apri in Google Maps",
+  "sectionsOpen": "Apri",
+  "sectionsOpenMapShort": "Apri in Maps",
   "sectionsInfo": "Info",
   "sectionsAddDetails": "Aggiungi dettagli",
   "sectionsStepBack": "Indietro",
