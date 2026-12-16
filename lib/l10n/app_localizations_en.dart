@@ -4543,6 +4543,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportPdfCode => 'Code';
 
   @override
+  String get exportPdfCost => 'Cost';
+
+  @override
+  String exportPdfPlanned(String amount) {
+    return 'Planned $amount';
+  }
+
+  @override
+  String exportPdfSpent(String amount) {
+    return 'Expense $amount';
+  }
+
+  @override
+  String get exportPdfTotal => 'Total';
+
+  @override
   String get exportPdfRoute => 'Route';
 
   @override

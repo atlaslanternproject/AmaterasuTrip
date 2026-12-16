@@ -8531,6 +8531,30 @@ abstract class AppLocalizations {
   /// **'Code'**
   String get exportPdfCode;
 
+  /// No description provided for @exportPdfCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get exportPdfCost;
+
+  /// No description provided for @exportPdfPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned {amount}'**
+  String exportPdfPlanned(String amount);
+
+  /// No description provided for @exportPdfSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense {amount}'**
+  String exportPdfSpent(String amount);
+
+  /// No description provided for @exportPdfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get exportPdfTotal;
+
   /// No description provided for @exportPdfRoute.
   ///
   /// In en, this message translates to:

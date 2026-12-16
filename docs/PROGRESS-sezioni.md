@@ -36,6 +36,19 @@ dalla 1.114.0, Audit Trail costruito); riusati AmaterasuGroupLabel,
 AmaterasuCardSurface e AmaterasuStatusPill; (c) tocca solo la pagina
 Conformità; test: support, guardiani, check_all.
 
+### C - Costi nel report (v2/report-costi, 1.159.0)
+Valutazione (regola 1): (a) il report del viaggio (TripPdfSummary) aveva
+le tabelle senza costi; ogni voce ha già il costo previsto
+(estimatedCost*) e la spesa collegata (expenseId); (b) un modulo puro
+(TripPdfCosts) e la colonna comune (tripPdfWithCosts): previsto e spesa
+nella valuta originale con "≈" nella valuta del viaggio (cambio bloccato
+della spesa o uno per valuta, cache comune), totale per sezione diviso per
+valuta (valute mai sommate, regola 7); shopping con un costo in una tabella
+in più; dietro amaterasuReportCostiEnabled; aspetto del report invariato;
+(c) tocca solo l'esportazione; le spese si leggono una volta (spese
+condivise: le personali non compaiono); test: numeri (trip_pdf_costs),
+report, strumenti, check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026, giro 2
 ### A - Pannello info unico (v2/pannello-info, 1.153.0)
 Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la

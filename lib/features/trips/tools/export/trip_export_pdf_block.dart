@@ -26,6 +26,7 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_
 import 'trip_export_data.dart';
 import 'trip_pdf_parts.dart';
 import 'trip_pdf_summary.dart';
+import 'trip_pdf_cost_loader.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripExportPdfBlock extends ConsumerStatefulWidget {
@@ -79,8 +80,17 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
           TripExpensesExportButton.texts(l10n, it),
         ).section(title: l10n.exportExpensesTitle);
       }
+      // Blocco C (terzo giro): planned costs and linked expenses.
+      final costs = amaterasuReportCostiEnabled
+          ? await loadTripPdfCosts(
+              api: ref.read(tripStaysBudgetApiProvider(widget.tripId)),
+              data: data,
+              tripCurrency: trip.currency,
+            )
+          : null;
       if (!mounted) return;
       final html = TripPdfSummary.html(
+        costs: costs,
         trip: TripPdfTrip(
           name: trip.name,
           destination: trip.destination,

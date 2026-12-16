@@ -175,3 +175,8 @@ const bool amaterasuViaggiatoriV2Enabled = amaterasuPreview;
 /// Terzo giro (16/12, blocco B): Conformità come la tavola, tabella con
 /// Sì / In parte / Non serve e i dettagli con le fonti sotto.
 const bool amaterasuConformitaV2Enabled = amaterasuPreview;
+
+/// Terzo giro (16/12, blocco C): nel report del viaggio il costo previsto
+/// e la spesa collegata di ogni voce, con il totale per sezione (solo dati,
+/// aspetto del report invariato).
+const bool amaterasuReportCostiEnabled = amaterasuPreview;

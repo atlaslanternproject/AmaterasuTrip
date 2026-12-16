@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.159.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: il PDF del viaggio mostra anche i costi.","Per ogni voce vedi il costo previsto e la spesa collegata.","Ogni sezione ha il suo totale.","C'è anche lo Shopping con un costo."],
+      "en": ["In preview: the trip PDF also shows the costs.","For each item you see the planned cost and the linked expense.","Each section has its own total.","Shopping items with a cost are included too."]
+    },
+    {
       "version": "1.158.0",
       "date": "2026-12-16",
       "it": ["In anteprima: la pagina Conformità ha una tabella semplice.","Per ogni norma vedi Sì, In parte o Non serve, con il perché.","Sotto restano i dettagli e le fonti."],

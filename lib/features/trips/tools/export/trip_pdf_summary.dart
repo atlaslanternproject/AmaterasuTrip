@@ -10,34 +10,13 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart'
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_export_data.dart';
 import 'trip_pdf_parts.dart';
+import 'trip_pdf_cost_column.dart';
+import 'trip_pdf_costs.dart';
+import 'trip_pdf_trip.dart';
 
-/// Trip fields shown at the top.
-class TripPdfTrip {
-  const TripPdfTrip({
-    required this.name,
-    required this.destination,
-    required this.start,
-    required this.end,
-    this.folderUrl,
-  });
-
-  final String name, destination;
-  final DateTime start, end;
-
-  /// Google Drive folder of the trip (memories), if any.
-  final String? folderUrl;
-}
+export 'trip_pdf_trip.dart' show TripPdfTrip;
 
 abstract final class TripPdfSummary {
-  static const _esc = _Escape();
-
-  static String _link(String url, String label) {
-    final ok = url.startsWith('https://') || url.startsWith('http://');
-    return ok
-        ? '<a href="${_esc.convert(url)}">${_esc.convert(label)}</a>'
-        : _esc.convert(label);
-  }
-
   static String html({
     required TripPdfTrip trip,
     required TripExportData data,
@@ -49,6 +28,7 @@ abstract final class TripPdfSummary {
     Set<TripPdfPart>? parts,
     bool codes = true,
     String intro = '',
+    TripPdfCosts? costs,
   }) {
     bool want(TripPdfPart p) => parts == null || parts.contains(p);
     String when(DateTime? day, String? time) => day == null
@@ -56,15 +36,20 @@ abstract final class TripPdfSummary {
         : [dayOf(day), if (time != null) timeOf(time)].join(' ');
     final out = StringBuffer(intro);
     void table(
-      TripPdfPart part,
+      TripPdfPart? part,
       String title,
       List<String> header,
-      List<List<String>> rows,
-    ) {
-      if (rows.isEmpty || !want(part)) return;
-      out.write('<h2>${_esc.convert(title)}</h2>');
-      out.write(amaterasuPrintTable(header, rows));
+      List<List<String>> rows, [
+      List<TripPdfCostOf> of = const [],
+    ]) {
+      if (rows.isEmpty || (part != null && !want(part))) return;
+      final (h, r) = tripPdfWithCosts(costs, l10n, header, rows, of);
+      out.write('<h2>${amaterasuPrintEscape(title)}</h2>');
+      out.write(amaterasuPrintTable(h, r));
     }
+
+    TripPdfCostOf cost(int? minor, String? currency, String? expenseId) =>
+        (planned: TripPdfCosts.planned(minor, currency), expenseId: expenseId);
 
     final stays =
         data.stays.where((s) => s.status != TripStayStatus.cancelled).toList()
@@ -90,6 +75,10 @@ abstract final class TripPdfSummary {
             s.address ?? s.city ?? '',
             if (codes) s.confirmationCode ?? '',
           ],
+      ],
+      [
+        for (final s in stays)
+          cost(s.estimatedCostMinorUnits, s.estimatedCostCurrency, s.expenseId),
       ],
     );
     final transports =
@@ -117,6 +106,10 @@ abstract final class TripPdfSummary {
             if (codes) t.bookingCode ?? '',
           ],
       ],
+      [
+        for (final t in transports)
+          cost(t.estimatedCostMinorUnits, t.estimatedCostCurrency, t.expenseId),
+      ],
     );
     final reservations =
         data.reservations
@@ -141,6 +134,10 @@ abstract final class TripPdfSummary {
             if (codes) r.bookingCode ?? '',
           ],
       ],
+      [
+        for (final r in reservations)
+          cost(r.estimatedCostMinorUnits, r.estimatedCostCurrency, r.expenseId),
+      ],
     );
     final restaurants =
         data.restaurants.where((r) => r.reservationDate != null).toList()
@@ -157,24 +154,33 @@ abstract final class TripPdfSummary {
             r.place.name ?? r.place.address ?? '',
           ],
       ],
+      [
+        for (final r in restaurants)
+          cost(r.estimatedCostMinorUnits, r.estimatedCostCurrency, r.expenseId),
+      ],
     );
-    final albums = data.memories.where((m) => m.isAlbum && m.url != null);
-    final folder = trip.folderUrl;
-    if (want(TripPdfPart.memories) && (folder != null || albums.isNotEmpty)) {
-      out.write('<h2>${_esc.convert(l10n.tripMoreMemories)}</h2><ul>');
-      if (folder != null) {
-        out.write(
-          '<li>${_link(folder, l10n.exportPdfFolder)}: '
-          '${_esc.convert(folder)}</li>',
-        );
-      }
-      for (final a in albums) {
-        out.write(
-          '<li>${_link(a.url!, a.title ?? a.url!)}: '
-          '${_esc.convert(a.url!)}</li>',
-        );
-      }
-      out.write('</ul>');
+    // Blocco C: shopping with a cost (only with the costs).
+    final shopping = costs == null
+        ? const []
+        : data.shopping
+              .where(
+                (i) => i.estimatedCostMinorUnits != null || i.expenseId != null,
+              )
+              .toList();
+    table(
+      null,
+      l10n.tripMoreShopping,
+      [l10n.exportPdfName, l10n.exportPdfPlace],
+      [
+        for (final i in shopping) [i.name, i.where ?? ''],
+      ],
+      [
+        for (final i in shopping)
+          cost(i.estimatedCostMinorUnits, i.estimatedCostCurrency, i.expenseId),
+      ],
+    );
+    if (want(TripPdfPart.memories)) {
+      out.write(tripPdfMemories(trip, data.memories, l10n));
     }
     // Spese v2: il report spese in coda (HTML già protetto da chi lo scrive).
     out.write(extra);
@@ -186,11 +192,4 @@ abstract final class TripPdfSummary {
       body: out.toString(),
     );
   }
-}
-
-/// Escapes with the shared print module.
-class _Escape {
-  const _Escape();
-
-  String convert(String value) => amaterasuPrintEscape(value);
 }
