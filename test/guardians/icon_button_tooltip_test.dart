@@ -34,7 +34,7 @@ void main() {
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
       'lib/features/trips/budget/presentation/budget_expense_details_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_bar.dart', // da sistemare (modulo approvato: dopo il tuo ok)
     ];
     final result = guardianCheck(_missingTooltip, exceptions: exceptions);
     expect(
