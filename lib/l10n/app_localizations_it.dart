@@ -2512,6 +2512,63 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dataClearCacheSubtitle => 'Foto e mappe salvate su questo dispositivo. I tuoi dati restano sul server.';
 
   @override
+  String get dataClearCacheOfflineSubtitle => 'Foto, mappe e copia dei viaggi su questo dispositivo. I tuoi dati restano sul server.';
+
+  @override
+  String get dataClearCacheConfirmTitle => 'Eliminare la cache?';
+
+  @override
+  String get dataClearCacheConfirmBody => 'Si cancellano foto, mappe e la copia dei viaggi su questo dispositivo, poi la pagina si ricarica. I tuoi dati restano sul server.';
+
+  @override
+  String get dataClearCacheConfirm => 'Elimina';
+
+  @override
+  String get dataOfflineTrips => 'Viaggi sul dispositivo';
+
+  @override
+  String get dataOfflineNotDownloaded => 'Non scaricato';
+
+  @override
+  String dataOfflineDownloaded(String size, String date) {
+    return 'Sul dispositivo · $size · $date';
+  }
+
+  @override
+  String get dataOfflineDownload => 'Scarica per usarlo senza rete';
+
+  @override
+  String get dataOfflineRemove => 'Togli dal dispositivo';
+
+  @override
+  String dataOfflineDone(String trip) {
+    return '$trip è sul dispositivo.';
+  }
+
+  @override
+  String get dataOfflineFailed => 'Non sono riuscita a scaricarlo. Riprova con la rete.';
+
+  @override
+  String get dataOfflineRemoveTitle => 'Togliere il viaggio dal dispositivo?';
+
+  @override
+  String get dataOfflineRemoveBody => 'La copia sul dispositivo si cancella e la pagina si ricarica. Gli altri viaggi scaricati si riscaricano da soli.';
+
+  @override
+  String get dataOfflineLimits => 'Senza rete i viaggi scaricati si consultano tenendo la pagina aperta; le modifiche partono quando torna la rete, le spese hanno bisogno della rete. La mappa Google e le foto dei luoghi non funzionano senza rete.';
+
+  @override
+  String get dataOfflineSpace => 'Spazio occupato';
+
+  @override
+  String dataOfflineSpaceValue(String size) {
+    return '$size usati da Amaterasu Trip su questo dispositivo';
+  }
+
+  @override
+  String get dataOfflineSpaceUnknown => 'Questo browser non lo indica';
+
+  @override
   String get dataCacheCleared => 'Cache eliminata.';
 
   @override

@@ -72,6 +72,19 @@ dati e Supporto; test: FAQ, link, check_all.
 - App: SpeseV2SpentRow dietro amaterasuSpeseTotaleEnabled; senza riepilogo
   o con errore la riga non compare. "gruppo" = spese a cui partecipi.
 
+### F - Dati offline (v2/offline, 1.162.0)
+- Valutazione: la copia sul dispositivo non era attiva. Si accende solo
+  sul web e con amaterasuOfflineEnabled (OfflineCache.configure in main,
+  prima di ogni uso di Firestore, più schede insieme). Si cancella
+  all'uscita (signOut), con "Elimina cache" (conferma, poi la pagina si
+  ricarica) e all'avvio se nessuno è dentro.
+- "Scarica" riusa in modo identico la lettura dell'export dei propri dati
+  (PersonalDataExport.trip, estratta da collect: export invariato, test
+  verdi). "Togli": Firestore non cancella un viaggio solo, quindi si
+  cancella tutta la copia e si riscaricano gli altri dell'elenco.
+- Pagina: _StorageItem in un file part (con trailing), DataOfflineTrips in
+  un altro part. Nessuna regola e nessuna function toccate.
+
 ## Correzioni dell'anteprima del 16/12/2026, giro 2
 ### A - Pannello info unico (v2/pannello-info, 1.153.0)
 Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la

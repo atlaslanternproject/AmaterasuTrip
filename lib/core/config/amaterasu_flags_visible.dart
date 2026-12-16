@@ -194,3 +194,7 @@ const bool amaterasuSupportoFaqEnabled = false;
 /// dal riepilogo scritto dal server (function non ancora pubblicata: finché
 /// manca la riga non compare).
 const bool amaterasuSpeseTotaleEnabled = amaterasuPreview;
+
+/// Terzo giro (16/12, blocco F): copia dei dati sul dispositivo (solo web),
+/// cancellata all'uscita, e i viaggi scaricati in Dati offline.
+const bool amaterasuOfflineEnabled = amaterasuPreview;

@@ -2512,6 +2512,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataClearCacheSubtitle => 'Photos and maps saved on this device. Your data stays on the server.';
 
   @override
+  String get dataClearCacheOfflineSubtitle => 'Photos, maps and the copy of your trips on this device. Your data stays on the server.';
+
+  @override
+  String get dataClearCacheConfirmTitle => 'Clear the cache?';
+
+  @override
+  String get dataClearCacheConfirmBody => 'Photos, maps and the copy of your trips on this device are erased, then the page reloads. Your data stays on the server.';
+
+  @override
+  String get dataClearCacheConfirm => 'Clear';
+
+  @override
+  String get dataOfflineTrips => 'Trips on this device';
+
+  @override
+  String get dataOfflineNotDownloaded => 'Not downloaded';
+
+  @override
+  String dataOfflineDownloaded(String size, String date) {
+    return 'On this device · $size · $date';
+  }
+
+  @override
+  String get dataOfflineDownload => 'Download to use offline';
+
+  @override
+  String get dataOfflineRemove => 'Remove from device';
+
+  @override
+  String dataOfflineDone(String trip) {
+    return '$trip is on this device.';
+  }
+
+  @override
+  String get dataOfflineFailed => 'I could not download it. Try again with a connection.';
+
+  @override
+  String get dataOfflineRemoveTitle => 'Remove the trip from this device?';
+
+  @override
+  String get dataOfflineRemoveBody => 'The copy on this device is erased and the page reloads. The other downloaded trips download again by themselves.';
+
+  @override
+  String get dataOfflineLimits => 'Offline, downloaded trips can be viewed while the page stays open; changes are sent when the connection is back, expenses need a connection. Google Maps and place photos do not work offline.';
+
+  @override
+  String get dataOfflineSpace => 'Space used';
+
+  @override
+  String dataOfflineSpaceValue(String size) {
+    return '$size used by Amaterasu Trip on this device';
+  }
+
+  @override
+  String get dataOfflineSpaceUnknown => 'This browser does not say';
+
+  @override
   String get dataCacheCleared => 'Cache cleared.';
 
   @override

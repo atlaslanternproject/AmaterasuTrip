@@ -4739,6 +4739,108 @@ abstract class AppLocalizations {
   /// **'Photos and maps saved on this device. Your data stays on the server.'**
   String get dataClearCacheSubtitle;
 
+  /// No description provided for @dataClearCacheOfflineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, maps and the copy of your trips on this device. Your data stays on the server.'**
+  String get dataClearCacheOfflineSubtitle;
+
+  /// No description provided for @dataClearCacheConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the cache?'**
+  String get dataClearCacheConfirmTitle;
+
+  /// No description provided for @dataClearCacheConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, maps and the copy of your trips on this device are erased, then the page reloads. Your data stays on the server.'**
+  String get dataClearCacheConfirmBody;
+
+  /// No description provided for @dataClearCacheConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get dataClearCacheConfirm;
+
+  /// No description provided for @dataOfflineTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips on this device'**
+  String get dataOfflineTrips;
+
+  /// No description provided for @dataOfflineNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded'**
+  String get dataOfflineNotDownloaded;
+
+  /// No description provided for @dataOfflineDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device · {size} · {date}'**
+  String dataOfflineDownloaded(String size, String date);
+
+  /// No description provided for @dataOfflineDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to use offline'**
+  String get dataOfflineDownload;
+
+  /// No description provided for @dataOfflineRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from device'**
+  String get dataOfflineRemove;
+
+  /// No description provided for @dataOfflineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{trip} is on this device.'**
+  String dataOfflineDone(String trip);
+
+  /// No description provided for @dataOfflineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I could not download it. Try again with a connection.'**
+  String get dataOfflineFailed;
+
+  /// No description provided for @dataOfflineRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the trip from this device?'**
+  String get dataOfflineRemoveTitle;
+
+  /// No description provided for @dataOfflineRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy on this device is erased and the page reloads. The other downloaded trips download again by themselves.'**
+  String get dataOfflineRemoveBody;
+
+  /// No description provided for @dataOfflineLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, downloaded trips can be viewed while the page stays open; changes are sent when the connection is back, expenses need a connection. Google Maps and place photos do not work offline.'**
+  String get dataOfflineLimits;
+
+  /// No description provided for @dataOfflineSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space used'**
+  String get dataOfflineSpace;
+
+  /// No description provided for @dataOfflineSpaceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} used by Amaterasu Trip on this device'**
+  String dataOfflineSpaceValue(String size);
+
+  /// No description provided for @dataOfflineSpaceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser does not say'**
+  String get dataOfflineSpaceUnknown;
+
   /// No description provided for @dataCacheCleared.
   ///
   /// In en, this message translates to:

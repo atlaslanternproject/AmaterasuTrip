@@ -16,6 +16,7 @@ import 'core/security/firebase_app_check_bootstrap.dart';
 
 import 'core/maps/google_maps_loader.dart';
 import 'dart:async';
+import 'features/settings/data/services/offline_cache.dart';
 
 const bool _localFirebaseTest = bool.fromEnvironment(
   'AMATERASU_LOCAL_TEST',
@@ -71,6 +72,8 @@ void main() async {
   await AmaterasuAppCheckBootstrap.initialize(
     localFirebaseTest: _localFirebaseTest,
   );
+  // Copia dei dati sul dispositivo (blocco F): prima di ogni uso di Firestore.
+  if (!_localFirebaseTest) await OfflineCache.configure();
   if (!_localFirebaseTest) {
     // AMATERASU_WEB_MAPS_NONBLOCKING_V1
     // Maps must never block the initial Flutter screen.

@@ -1,10 +1,20 @@
 // Spazio occupato e dati disponibili offline (gestione e pulizia). Con
 // amaterasuSettingsTidyEnabled (passo 6y) un gruppo "Sul dispositivo" con
 // "Elimina cache": foto e mappe in memoria; i dati restano sul server.
+// Con amaterasuOfflineEnabled (blocco F) anche la copia dei viaggi.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
+import 'package:amaterasutrip/features/settings/data/services/offline_trips.dart';
+import 'package:amaterasutrip/features/settings/data/services/offline_trips_actions.dart';
+import 'package:amaterasutrip/features/trips/models/trip.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -12,6 +22,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+
+part 'data_offline_trips.dart';
+part 'data_storage_item.dart';
 
 class DataStoragePage extends StatelessWidget {
   const DataStoragePage({super.key});
@@ -84,95 +97,32 @@ class DataStoragePage extends StatelessWidget {
         key: const Key('data-clear-cache'),
         icon: Icons.cleaning_services_rounded,
         title: l10n.dataClearCache,
-        subtitle: l10n.dataClearCacheSubtitle,
+        subtitle: amaterasuOfflineEnabled
+            ? l10n.dataClearCacheOfflineSubtitle
+            : l10n.dataClearCacheSubtitle,
         enabled: true,
-        onTap: () {
+        onTap: () async {
           // Images and map tiles kept in memory; nothing on the server.
           PaintingBinding.instance.imageCache
             ..clear()
             ..clearLiveImages();
-          showAmaterasuMessage(context, l10n.dataCacheCleared);
+          if (!amaterasuOfflineEnabled) {
+            showAmaterasuMessage(context, l10n.dataCacheCleared);
+            return;
+          }
+          final container = ProviderScope.containerOf(context);
+          final ok = await confirmAmaterasuAction(
+            context,
+            title: l10n.dataClearCacheConfirmTitle,
+            body: l10n.dataClearCacheConfirmBody,
+            confirmLabel: l10n.dataClearCacheConfirm,
+            destructive: true,
+            keyPrefix: 'clear-cache',
+          );
+          if (ok) await container.read(offlineTripsActionsProvider).eraseAll();
         },
       ),
+      if (amaterasuOfflineEnabled) const DataOfflineTrips(),
     ],
   );
-}
-
-class _StorageItem extends StatelessWidget {
-  const _StorageItem({
-    super.key,
-    this.onTap,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.enabled,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final bool enabled;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = enabled
-        ? DataStoragePage._accentColor
-        : DataStoragePage._disabledColor;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: DataStoragePage._sectionColor,
-          borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
-          border: Border.all(color: DataStoragePage._borderColor),
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AmaterasuSpacing.legacy14,
-          vertical: AmaterasuSpacing.legacy13,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: color.withValues(alpha: 0.65)),
-              ),
-              child: Icon(icon, color: color, size: 20),
-            ),
-            const SizedBox(width: AmaterasuSpacing.legacy14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      color: color,
-                      fontSize: AmaterasuTextSize.legacy15,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(height: AmaterasuSpacing.xs),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      color: color,
-                      fontSize: AmaterasuTextSize.label,
-                      height: 1.25,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
