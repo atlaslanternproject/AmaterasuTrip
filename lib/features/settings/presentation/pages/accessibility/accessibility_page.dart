@@ -17,6 +17,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 
 class AccessibilityPage extends ConsumerWidget {
   const AccessibilityPage({super.key});
@@ -28,20 +29,7 @@ class AccessibilityPage extends ConsumerWidget {
     final look = ref.watch(amaterasuAppearanceProvider);
     void set(AmaterasuAccessibility v) =>
         ref.read(amaterasuAccessibilityProvider.notifier).update(v);
-    Widget group(String text) => Padding(
-      padding: const EdgeInsets.only(
-        top: AmaterasuSpacing.md,
-        bottom: AmaterasuSpacing.xs,
-      ),
-      child: Text(
-        amaterasuSpacesV2Enabled ? text.toUpperCase() : text,
-        style: TextStyle(
-          color: AmaterasuColors.accentGold,
-          fontWeight: FontWeight.w700,
-          letterSpacing: amaterasuSpacesV2Enabled ? 1.2 : null,
-        ),
-      ),
-    );
+    Widget group(String text) => AmaterasuGroupLabel(text);
     Widget toggle(
       String key,
       String title,

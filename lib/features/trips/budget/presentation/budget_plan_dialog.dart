@@ -15,6 +15,8 @@ import '../calculations/budget_money_formatter.dart';
 import '../models/budget_plan.dart';
 import 'budget_api.dart';
 import 'budget_money_input.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 Future<void> showBudgetPlanDialog(
   BuildContext context, {
@@ -122,7 +124,8 @@ class _BudgetPlanDialogState extends State<_BudgetPlanDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       title: Text(
         widget.personal
             ? l10n.budgetPlanPersonalTitle

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class BudgetVoidPaymentDialog extends StatefulWidget {
   const BudgetVoidPaymentDialog({super.key, required this.summary});
@@ -31,7 +33,8 @@ class _BudgetVoidPaymentDialogState extends State<BudgetVoidPaymentDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final valid = _reason.text.trim().length >= 3;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.confirmDelete,
       backgroundColor: AmaterasuColors.surfaceCard,
       title: Text(
         l10n.btPaidVoidTitle,

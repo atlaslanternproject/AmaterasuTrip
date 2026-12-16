@@ -143,17 +143,31 @@ extension _ItineraryScreenActions on _State {
         onChanged: _setFilters,
       ),
     ),
-    IconButton(
-      key: const Key('itinerary-add'),
-      tooltip: l10n.itineraryAdd,
-      icon: const Icon(
-        (amaterasuRoundedIconsEnabled
-            ? Icons.add_circle_rounded
-            : Icons.add_circle_outline),
-        color: AmaterasuColors.accentOrange,
+    // Giro 2, blocco D: on computers "Aggiungi voce" written, like the
+    // other sections; on phones the "+" stays.
+    if (amaterasuModuliApprovati2Enabled &&
+        !amaterasuAddIsFloating(context, adaptive: true))
+      amaterasuHeaderAdd(
+        context,
+        keyPrefix: 'itinerary',
+        label: l10n.itineraryAdd,
+        onAdd: () {
+          if (days.isNotEmpty) onAdd();
+        },
+        adaptive: true,
+      )!
+    else
+      IconButton(
+        key: const Key('itinerary-add'),
+        tooltip: l10n.itineraryAdd,
+        icon: const Icon(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.add_circle_rounded
+              : Icons.add_circle_outline),
+          color: AmaterasuColors.accentOrange,
+        ),
+        onPressed: days.isEmpty ? null : onAdd,
       ),
-      onPressed: days.isEmpty ? null : onAdd,
-    ),
   ];
 
   Widget _tabs(AppLocalizations l10n, TripItineraryView view) => Padding(

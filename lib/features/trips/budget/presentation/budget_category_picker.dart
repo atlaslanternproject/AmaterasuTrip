@@ -6,6 +6,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'budget_api.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class BudgetCategoryPicker extends StatelessWidget {
   const BudgetCategoryPicker({
@@ -168,7 +170,8 @@ class _NewBudgetCategoryDialogState extends State<_NewBudgetCategoryDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: AmaterasuColors.surfaceRaised,
       title: Text(l10n.b6CreateCategory),
       content: SizedBox(

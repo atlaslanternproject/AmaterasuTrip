@@ -27,6 +27,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class TripTravellersSettingsPage extends ConsumerStatefulWidget {
   const TripTravellersSettingsPage({super.key, required this.tripId});
@@ -158,7 +160,8 @@ class _TripTravellersSettingsPageState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.choice,
           title: Text(l10n.tripTravellersRevokeInviteTitle),
           content: Text(l10n.tripTravellersRevokeInviteBody),
           actions: [
@@ -340,7 +343,8 @@ class _TripTravellersSettingsPageState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.confirmDelete,
           title: Text(
             isCurrentUser
                 ? l10n.tripTravellersLeaveTitle

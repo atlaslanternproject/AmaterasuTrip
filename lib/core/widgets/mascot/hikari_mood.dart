@@ -37,4 +37,9 @@ abstract final class HikariMoods {
 
   /// Crea username: Hikari si presenta.
   static const welcome = HikariMood.saluta;
+
+  /// Finestre dei moduli approvati (giro 2, blocco D): un modulo da
+  /// compilare, una scelta da fare.
+  static const form = HikariMood.neutra;
+  static const choice = HikariMood.pensa;
 }

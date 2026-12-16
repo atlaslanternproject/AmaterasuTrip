@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.156.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: Hikari compare anche nelle finestre di Account, Spese, Bucket list e impostazioni del viaggio.","Per eliminare l'account scrivi ELIMINA.","Nell'Itinerario su computer c'è \"Aggiungi voce\" scritto.","La Privacy ha le voci divise in gruppi."],
+      "en": ["In preview: Hikari also shows in the windows of Account, Expenses, Bucket list and trip settings.","To delete your account, type DELETE.","In the Itinerary on computers \"Add item\" is written out.","Privacy has its options split into groups."]
+    },
+    {
       "version": "1.155.0",
       "date": "2026-12-16",
       "it": ["In anteprima: nello Shopping c'è \"Apri in Maps\" quando il negozio ha un indirizzo.","\"Comprato\" è un interruttore ben allineato.","La spesa collegata dice fra quante persone è divisa.","Negli Alloggi l'avviso compare solo quando manca davvero un alloggio.","Nei popup il titolo parte sotto Hikari."],

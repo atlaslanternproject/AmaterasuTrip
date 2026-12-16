@@ -4,6 +4,7 @@
 // viaggio), filtri, aggiungi, modifica; elimina solo autore o proprietario.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import '../models/trip_itinerary_walk.dart';

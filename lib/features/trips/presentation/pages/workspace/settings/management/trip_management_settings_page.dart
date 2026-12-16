@@ -25,6 +25,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class TripManagementSettingsPage extends ConsumerStatefulWidget {
   const TripManagementSettingsPage({super.key, required this.tripId});
@@ -212,7 +214,8 @@ class _TripManagementSettingsPageState
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) {
-          return AlertDialog(
+          return AmaterasuDialogFrame(
+            mood: HikariMoods.choice,
             backgroundColor: TripManagementSettingsPage._surfaceColor,
             surfaceTintColor: Colors.transparent,
             title: Text(
@@ -317,7 +320,8 @@ class _TripManagementSettingsPageState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.choice,
           backgroundColor: TripManagementSettingsPage._surfaceColor,
           surfaceTintColor: Colors.transparent,
           title: Text(
@@ -398,7 +402,8 @@ class _TripManagementSettingsPageState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.choice,
           backgroundColor: TripManagementSettingsPage._surfaceColor,
           surfaceTintColor: Colors.transparent,
           title: Text(
@@ -457,7 +462,8 @@ class _TripManagementSettingsPageState
       final openDuplicate = await showDialog<bool>(
         context: context,
         builder: (dialogContext) {
-          return AlertDialog(
+          return AmaterasuDialogFrame(
+            mood: HikariMoods.celebrate,
             backgroundColor: TripManagementSettingsPage._surfaceColor,
             surfaceTintColor: Colors.transparent,
             title: Text(

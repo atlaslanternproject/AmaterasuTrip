@@ -8,6 +8,8 @@ import 'budget_api.dart';
 import 'budget_category_picker.dart';
 import 'budget_dialog_chrome.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class BudgetCategoryEditDialog extends StatefulWidget {
   const BudgetCategoryEditDialog({
@@ -61,7 +63,8 @@ class _BudgetCategoryEditDialogState extends State<BudgetCategoryEditDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: BudgetDialogChrome.background,
       shape: BudgetDialogChrome.shape,
       insetPadding: BudgetDialogChrome.insetPadding,

@@ -44,6 +44,19 @@ popup sotto Hikari; Novità 1.147-1.152 riscritte in frasi brevi; (c) tocca
 sezioni, alloggi (solo aspetto dell'avviso), popup comuni; test: sezioni,
 core, guardiani, shopping, alloggi, check_all.
 
+### D - Moduli approvati, secondo passo (v2/moduli-approvati-2, 1.156.0)
+Valutazione (regola 1): (a) le finestre dei moduli approvati erano 37
+AlertDialog scritte a mano; Accessibilità aveva già il titolo dei gruppi;
+l'Itinerario aveva un "+" piccolo; (b) si estrae UNA cornice
+(AmaterasuDialogFrame: spenta è la stessa AlertDialog, accesa è la card
+dei popup con Hikari) e un titolo dei gruppi (AmaterasuGroupLabel, riusato
+identico in Accessibilità e Privacy); "Scrivi ELIMINA" in un file a parte;
+l'Itinerario riusa amaterasuHeaderAdd; (c) tocca account, spese, bucket,
+impostazioni del viaggio, Nuovo viaggio (solo la cornice delle finestre,
+nessun dato, calcolo o regola); test: guardiani (10 file tolti dalle
+eccezioni dei popup), impostazioni, budget, presentation, itinerario,
+check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026
 ### A - Spazi e sfondo (v2/spazi, 1.147.0)
 Valutazione (regola 1): (a) esistevano già la cornice di pagina

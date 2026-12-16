@@ -15,6 +15,8 @@ import 'budget_people.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_revision_rule.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'budget_revision_panel_actions.dart';
 part 'budget_revision_panel_edit.dart';

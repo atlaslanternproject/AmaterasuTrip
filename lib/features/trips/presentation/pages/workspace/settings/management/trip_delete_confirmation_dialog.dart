@@ -6,6 +6,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class TripDeleteConfirmationDialog extends StatefulWidget {
   const TripDeleteConfirmationDialog({super.key, required this.tripName});
@@ -71,7 +73,8 @@ class _TripDeleteConfirmationDialogState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.confirmDelete,
       backgroundColor: _surfaceColor,
       surfaceTintColor: Colors.transparent,
       title: Text(

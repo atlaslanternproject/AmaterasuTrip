@@ -9,6 +9,8 @@ import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class AccountDeleteReauthentication {
   const AccountDeleteReauthentication._();
@@ -97,7 +99,8 @@ class AccountDeleteReauthentication {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.form,
           title: Text(l10n.accountDeleteReauthenticationTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,

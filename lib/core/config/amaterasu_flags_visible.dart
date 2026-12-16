@@ -161,3 +161,8 @@ const bool amaterasuSpeseMockupEnabled = amaterasuPreview;
 /// all'itinerario" (Apri in Maps), niente riquadro "tutte le notti coperte",
 /// titolo dei popup sotto Hikari.
 const bool amaterasuRitocchiEnabled = amaterasuPreview;
+
+/// Correzioni del 16/12, giro 2 (blocco D): Hikari nelle finestre dei moduli
+/// approvati (AmaterasuDialogFrame), "Scrivi ELIMINA" per l'account, pagine
+/// delle impostazioni come le tavole.
+const bool amaterasuModuliApprovati2Enabled = amaterasuPreview;

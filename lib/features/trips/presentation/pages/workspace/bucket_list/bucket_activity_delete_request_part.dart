@@ -10,7 +10,8 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
   ) async {
     final first = await showDialog<bool>(
       context: dialogContext,
-      builder: (context) => AlertDialog(
+      builder: (context) => AmaterasuDialogFrame(
+        mood: HikariMoods.choice,
         backgroundColor: AmaterasuColors.surfaceSheet,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
@@ -38,7 +39,8 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
           await showDialog<bool>(
             context: dialogContext,
             builder: (context) => StatefulBuilder(
-              builder: (context, refresh) => AlertDialog(
+              builder: (context, refresh) => AmaterasuDialogFrame(
+                mood: HikariMoods.confirmDelete,
                 backgroundColor: AmaterasuColors.surfaceSheet,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),

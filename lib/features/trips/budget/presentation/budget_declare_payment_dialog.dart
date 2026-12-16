@@ -14,6 +14,8 @@ import 'budget_payment_method_picker.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class BudgetDeclarePaymentDialog extends StatefulWidget {
   const BudgetDeclarePaymentDialog({
@@ -104,7 +106,8 @@ class _BudgetDeclarePaymentDialogState
     final amountValid = _amountMinor != null;
     final valid = amountValid && _methodValid;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: AmaterasuColors.surfaceCard,
       title: Text(
         l10n.btPaidMarkAsPaid,

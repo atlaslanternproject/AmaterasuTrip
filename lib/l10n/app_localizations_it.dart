@@ -627,6 +627,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountDeleteDialogConfirmation => 'Ho compreso che l\'eliminazione è definitiva.';
 
   @override
+  String get accountDeleteTypeWord => 'ELIMINA';
+
+  @override
+  String accountDeleteTypeLabel(String word) {
+    return 'Scrivi $word per confermare';
+  }
+
+  @override
   String get accountDeleteLoading => 'Eliminazione account in corso...';
 
   @override
@@ -673,6 +681,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyIntro => 'Consulta come Amaterasu gestisce i tuoi dati, i permessi dell\'app e le tue scelte relative alla privacy.';
+
+  @override
+  String get privacyGroupConsents => 'Consensi e permessi';
+
+  @override
+  String get privacyGroupData => 'I tuoi dati';
+
+  @override
+  String get privacyGroupRules => 'Norme e informativa';
 
   @override
   String get privacyDataTitle => 'Privacy Policy';
@@ -1358,6 +1375,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripSettingsManagementSubtitle => 'Archivio cloud, stato, duplicazione ed eliminazione del viaggio';
+
+  @override
+  String get tripSettingsInformationShort => 'Nome, date, destinazione, copertina';
+
+  @override
+  String get tripSettingsTravellersShort => 'Persone, inviti e ruoli';
+
+  @override
+  String get tripSettingsPrivacyShort => 'Accesso, link di invito, archivio';
+
+  @override
+  String get tripSettingsManagementShort => 'Stato, archivio, duplica, elimina';
 
   @override
   String get tripPrivacyIntro => 'Controlla accesso, inviti e condivisione di questo viaggio.';

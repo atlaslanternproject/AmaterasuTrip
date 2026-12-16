@@ -1295,6 +1295,18 @@ abstract class AppLocalizations {
   /// **'I understand that the deletion is permanent.'**
   String get accountDeleteDialogConfirmation;
 
+  /// No description provided for @accountDeleteTypeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get accountDeleteTypeWord;
+
+  /// No description provided for @accountDeleteTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String accountDeleteTypeLabel(String word);
+
   /// No description provided for @accountDeleteLoading.
   ///
   /// In en, this message translates to:
@@ -1390,6 +1402,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learn how Amaterasu manages your data, app permissions and privacy choices.'**
   String get privacyIntro;
+
+  /// No description provided for @privacyGroupConsents.
+  ///
+  /// In en, this message translates to:
+  /// **'Consents and permissions'**
+  String get privacyGroupConsents;
+
+  /// No description provided for @privacyGroupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacyGroupData;
+
+  /// No description provided for @privacyGroupRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules and policy'**
+  String get privacyGroupRules;
 
   /// No description provided for @privacyDataTitle.
   ///
@@ -2650,6 +2680,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cloud storage, trip status, duplication and deletion'**
   String get tripSettingsManagementSubtitle;
+
+  /// No description provided for @tripSettingsInformationShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, dates, destination, cover'**
+  String get tripSettingsInformationShort;
+
+  /// No description provided for @tripSettingsTravellersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'People, invites and roles'**
+  String get tripSettingsTravellersShort;
+
+  /// No description provided for @tripSettingsPrivacyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Access, invite link, archive'**
+  String get tripSettingsPrivacyShort;
+
+  /// No description provided for @tripSettingsManagementShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Status, archive, duplicate, delete'**
+  String get tripSettingsManagementShort;
 
   /// No description provided for @tripPrivacyIntro.
   ///

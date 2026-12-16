@@ -25,6 +25,8 @@ import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'budget_create_dialog_currency.dart';
 part 'budget_create_dialog_kind.dart';
@@ -176,7 +178,8 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
       );
     }
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: BudgetDialogChrome.background,
       shape: BudgetDialogChrome.shape,
       insetPadding: const EdgeInsets.symmetric(

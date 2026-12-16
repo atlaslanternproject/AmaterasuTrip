@@ -40,7 +40,8 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
         builder: (dialogContext) {
           dialogRoute ??= ModalRoute.of(dialogContext);
           return StatefulBuilder(
-            builder: (dialogContext, refresh) => AlertDialog(
+            builder: (dialogContext, refresh) => AmaterasuDialogFrame(
+              mood: HikariMoods.form,
               backgroundColor: AmaterasuColors.surfaceRaised,
               title: Text(l10n.budgetRevisionEdit),
               content: SizedBox(

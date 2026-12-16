@@ -32,7 +32,8 @@ extension _BudgetReimbursementsPanelStateRequest
                 total > 0 &&
                 total <= maximumMinorUnits;
 
-            return AlertDialog(
+            return AmaterasuDialogFrame(
+              mood: HikariMoods.form,
               backgroundColor: AmaterasuColors.surfaceCard,
               title: Text(
                 budgetL10n(_it).btRefundsReportReimbursement,

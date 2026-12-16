@@ -44,6 +44,8 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_stepper.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'steps/trip_cover_preset_grid.dart';
 import 'steps/trip_cover_preset_image.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'create_trip_steps.dart';
 part 'create_trip_steps_more.dart';
@@ -254,7 +256,8 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
-          return AlertDialog(
+          return AmaterasuDialogFrame(
+            mood: HikariMoods.tip,
             backgroundColor: _surfaceColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),

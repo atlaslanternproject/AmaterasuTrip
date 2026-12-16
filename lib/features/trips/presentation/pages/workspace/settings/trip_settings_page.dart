@@ -33,14 +33,18 @@ class TripSettingsPage extends ConsumerWidget {
     final items = [
       _TripSettingsItem(
         title: l10n.tripSettingsInformation,
-        subtitle: l10n.tripSettingsInformationSubtitle,
+        subtitle: amaterasuModuliApprovati2Enabled
+            ? l10n.tripSettingsInformationShort
+            : l10n.tripSettingsInformationSubtitle,
         icon: Icons.info_outline_rounded,
         route: '/trips/$tripId/settings/information',
         permission: TripPermission.viewInformation,
       ),
       _TripSettingsItem(
         title: l10n.tripSettingsTravellers,
-        subtitle: l10n.tripSettingsTravellersSubtitle,
+        subtitle: amaterasuModuliApprovati2Enabled
+            ? l10n.tripSettingsTravellersShort
+            : l10n.tripSettingsTravellersSubtitle,
         icon: (amaterasuRoundedIconsEnabled
             ? Icons.group_rounded
             : Icons.group_outlined),
@@ -49,14 +53,18 @@ class TripSettingsPage extends ConsumerWidget {
       ),
       _TripSettingsItem(
         title: l10n.tripSettingsPrivacy,
-        subtitle: l10n.tripSettingsPrivacySubtitle,
+        subtitle: amaterasuModuliApprovati2Enabled
+            ? l10n.tripSettingsPrivacyShort
+            : l10n.tripSettingsPrivacySubtitle,
         icon: Icons.lock_outline_rounded,
         route: '/trips/$tripId/settings/privacy',
         permission: TripPermission.viewPrivacy,
       ),
       _TripSettingsItem(
         title: l10n.tripSettingsManagement,
-        subtitle: l10n.tripSettingsManagementSubtitle,
+        subtitle: amaterasuModuliApprovati2Enabled
+            ? l10n.tripSettingsManagementShort
+            : l10n.tripSettingsManagementSubtitle,
         icon: Icons.tune_rounded,
         route: '/trips/$tripId/settings/management',
         permission: TripPermission.viewManagement,

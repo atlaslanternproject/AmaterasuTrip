@@ -7,6 +7,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'budget_api.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 /// Manual provider correction. Audited by a callable; never edits any debt.
 class BudgetFxManualDialog extends StatefulWidget {
@@ -79,7 +81,8 @@ class _BudgetFxManualDialogState extends State<BudgetFxManualDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: AmaterasuColors.surfaceRaised,
       title: Text(l10n.b6ManualRate),
       content: SizedBox(

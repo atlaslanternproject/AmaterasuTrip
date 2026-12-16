@@ -236,7 +236,8 @@ extension _BucketDeletionReview on _TripBucketListPageState {
   }) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AmaterasuDialogFrame(
+        mood: HikariMoods.confirmDelete,
         backgroundColor: AmaterasuColors.surfaceSheet,
         title: Text(
           approve ? _l.bucketDeletePermanently : _l.bucketRejectTheRequest,

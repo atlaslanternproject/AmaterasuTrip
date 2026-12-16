@@ -36,7 +36,8 @@ extension _BudgetReimbursementsPanelStateMarkPaid
           : 0;
       final choice = await showDialog<_PendingChoice>(
         context: context,
-        builder: (dialogContext) => AlertDialog(
+        builder: (dialogContext) => AmaterasuDialogFrame(
+          mood: HikariMoods.form,
           backgroundColor: AmaterasuColors.surfaceCard,
           title: Text(
             l10n.btPaidPendingTitle,

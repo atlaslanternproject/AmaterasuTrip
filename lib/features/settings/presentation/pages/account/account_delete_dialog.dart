@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/account/account_delete_reauthentication.dart';
+import 'package:amaterasutrip/features/settings/presentation/pages/account/account_delete_type_confirm.dart';
 import 'package:amaterasutrip/features/settings/data/services/account_deletion_service.dart';
 import 'package:amaterasutrip/features/settings/domain/account_deletion_trip_guard.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -16,6 +18,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class AccountDeleteDialog extends ConsumerStatefulWidget {
   const AccountDeleteDialog({super.key});
@@ -131,7 +135,8 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
 
     return PopScope(
       canPop: !_isDeleting,
-      child: AlertDialog(
+      child: AmaterasuDialogFrame(
+        mood: HikariMoods.confirmDelete,
         backgroundColor: _backgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
@@ -190,53 +195,59 @@ class _AccountDeleteDialogState extends ConsumerState<AccountDeleteDialog> {
                 ),
               ),
               const SizedBox(height: AmaterasuSpacing.legacy18),
-              InkWell(
-                onTap: _isDeleting
-                    ? null
-                    : () {
-                        setState(() {
-                          _confirmed = !_confirmed;
-                        });
-                      },
-                borderRadius: BorderRadius.circular(AmaterasuRadius.sm),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AmaterasuSpacing.xs,
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Checkbox(
-                        value: _confirmed,
-                        onChanged: _isDeleting
-                            ? null
-                            : (value) {
-                                setState(() {
-                                  _confirmed = value ?? false;
-                                });
-                              },
-                        activeColor: _dangerColor,
-                      ),
-                      const SizedBox(width: AmaterasuSpacing.xs),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            top: AmaterasuSpacing.sm2,
-                          ),
-                          child: Text(
-                            l10n.accountDeleteDialogConfirmation,
-                            style: const TextStyle(
-                              color: _titleColor,
-                              fontSize: AmaterasuTextSize.bodySmall,
-                              height: 1.35,
+              if (amaterasuModuliApprovati2Enabled)
+                AccountDeleteTypeConfirm(
+                  enabled: !_isDeleting,
+                  onChanged: (ok) => setState(() => _confirmed = ok),
+                )
+              else
+                InkWell(
+                  onTap: _isDeleting
+                      ? null
+                      : () {
+                          setState(() {
+                            _confirmed = !_confirmed;
+                          });
+                        },
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.sm),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.xs,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Checkbox(
+                          value: _confirmed,
+                          onChanged: _isDeleting
+                              ? null
+                              : (value) {
+                                  setState(() {
+                                    _confirmed = value ?? false;
+                                  });
+                                },
+                          activeColor: _dangerColor,
+                        ),
+                        const SizedBox(width: AmaterasuSpacing.xs),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              top: AmaterasuSpacing.sm2,
+                            ),
+                            child: Text(
+                              l10n.accountDeleteDialogConfirmation,
+                              style: const TextStyle(
+                                color: _titleColor,
+                                fontSize: AmaterasuTextSize.bodySmall,
+                                height: 1.35,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
               if (_isDeleting) ...[
                 const SizedBox(height: AmaterasuSpacing.legacy18),
                 Center(

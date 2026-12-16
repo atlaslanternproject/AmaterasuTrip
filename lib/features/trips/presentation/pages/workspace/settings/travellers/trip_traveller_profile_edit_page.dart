@@ -19,6 +19,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
   const TripTravellerProfileEditPage({super.key, required this.tripId});
@@ -129,7 +131,8 @@ class _TripTravellerProfileEditPageState
 
     final result = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AmaterasuDialogFrame(
+        mood: HikariMoods.form,
         title: Text(
           AppLocalizations.of(context)!.tripTravellerQuizUnsavedTitle,
         ),

@@ -98,7 +98,8 @@ extension _BudgetCreateDialogStatePreview on _BudgetCreateDialogState {
   Future<bool> _confirmExpense(bool it) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AmaterasuDialogFrame(
+        mood: HikariMoods.form,
         backgroundColor: AmaterasuColors.surfaceCard,
         title: Text(
           budgetL10n(it).btCreateConfirmNewExpense,

@@ -627,6 +627,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteDialogConfirmation => 'I understand that the deletion is permanent.';
 
   @override
+  String get accountDeleteTypeWord => 'DELETE';
+
+  @override
+  String accountDeleteTypeLabel(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
   String get accountDeleteLoading => 'Deleting account...';
 
   @override
@@ -673,6 +681,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro => 'Learn how Amaterasu manages your data, app permissions and privacy choices.';
+
+  @override
+  String get privacyGroupConsents => 'Consents and permissions';
+
+  @override
+  String get privacyGroupData => 'Your data';
+
+  @override
+  String get privacyGroupRules => 'Rules and policy';
 
   @override
   String get privacyDataTitle => 'Privacy Policy';
@@ -1358,6 +1375,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripSettingsManagementSubtitle => 'Cloud storage, trip status, duplication and deletion';
+
+  @override
+  String get tripSettingsInformationShort => 'Name, dates, destination, cover';
+
+  @override
+  String get tripSettingsTravellersShort => 'People, invites and roles';
+
+  @override
+  String get tripSettingsPrivacyShort => 'Access, invite link, archive';
+
+  @override
+  String get tripSettingsManagementShort => 'Status, archive, duplicate, delete';
 
   @override
   String get tripPrivacyIntro => 'Control access, invitations and sharing for this trip.';

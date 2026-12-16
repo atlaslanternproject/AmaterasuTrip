@@ -19,7 +19,8 @@ extension _PersonalTripBudgetCardStateEdit on _PersonalTripBudgetCardState {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => StatefulBuilder(
-          builder: (dialogContext, update) => AlertDialog(
+          builder: (dialogContext, update) => AmaterasuDialogFrame(
+            mood: HikariMoods.form,
             backgroundColor: AmaterasuColors.surfaceCard,
             title: Text(
               budgetL10n(it).btPersonalMyTravelBudget,

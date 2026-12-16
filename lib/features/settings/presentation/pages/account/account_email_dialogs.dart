@@ -10,7 +10,8 @@ class _ChangeEmailWarningDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       title: Text(l10n.accountEmailChange),
       content: Text(l10n.accountEmailChangeLogoutWarning),
       actions: [
@@ -103,7 +104,8 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
   Widget build(BuildContext context) {
     final l10n = widget.l10n;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       title: Text(l10n.accountEmailChange),
       content: Column(
         mainAxisSize: MainAxisSize.min,

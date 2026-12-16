@@ -171,7 +171,8 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               );
             }
 
-            return AlertDialog(
+            return AmaterasuDialogFrame(
+              mood: HikariMoods.form,
               backgroundColor: AmaterasuColors.surfaceSheet,
               elevation: 16,
               insetPadding: const EdgeInsets.symmetric(
@@ -813,7 +814,8 @@ extension _BucketActivityEditor on _TripBucketListPageState {
 
                                         await showDialog<void>(
                                           context: dialogContext,
-                                          builder: (duplicateContext) => AlertDialog(
+                                          builder: (duplicateContext) => AmaterasuDialogFrame(
+                                            mood: HikariMoods.choice,
                                             backgroundColor: const Color(
                                               0xFF261C17,
                                             ),
