@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.143.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Impostazioni come le nuove tavole. Pagina a gruppi App / Privacy e aiuto con la card del profilo, Aspetto con anteprima dal vivo e Annulla / Conferma, nuova pagina Accessibilità (font per la dislessia Atkinson Hyperlegible, più spazio, grassetto, riduci animazioni, avvisi da 10 secondi), Lingua \"Come il sistema\", Informazioni con lo storico delle versioni, Licenze con la ricerca, forza della password e card \"Senza rete\" con Hikari."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Settings like the new boards. Page in App / Privacy and help groups with the profile card, Appearance with a live preview and Cancel / Confirm, new Accessibility page (Atkinson Hyperlegible dyslexia font, more spacing, bold, reduce animations, 10 second notices), Language \"Same as the system\", Information with the version history, Licenses with search, password strength and a \"No connection\" card with Hikari."]
+    },
+    {
       "version": "1.142.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Strumenti come le nuove tavole. Converti con \"Al volo\" (tre cambi pronti), Statistiche con quattro numeri, grafico della distanza tra le tappe e \"In breve\", Info paese divisa in Prima di partire / Sul posto / Se serve aiuto, Cerca con i risultati per sezione, Audit Trail con Tutto / Spese e i giorni, nuova pagina \"Aggiungi al calendario\" in Strumenti ed Esporta con la scelta a spunte del PDF, pacchetti pronti e codici di prenotazione spenti di serie."],
