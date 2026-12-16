@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.146.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): suggerimenti di Hikari. Alla prima apertura di ogni schermata principale Hikari spiega in poche frasi cosa si fa lì; ognuno si vede una volta sola e si spengono o si rivedono da Impostazioni > Aspetto."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Hikari's tips. The first time you open each main screen, Hikari explains in a few sentences what you can do there; each one shows only once and they can be switched off or shown again from Settings > Appearance."]
+    },
+    {
       "version": "1.145.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): una sola Hikari per schermata anche con gli avvisi brevi, avvisi con un pulsante (Copia, Apri), le ultime icone arrotondate e le spese raggruppate per giorno. Ordine nel codice: finestre comuni e pagine divise in file più piccoli, con aspetto identico."],
