@@ -4355,6 +4355,12 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get speseTableStatus;
 
+  /// No description provided for @speseTablePaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get speseTablePaidBy;
+
   /// No description provided for @speseViewTable.
   ///
   /// In en, this message translates to:

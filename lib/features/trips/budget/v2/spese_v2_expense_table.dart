@@ -1,21 +1,17 @@
-// Spese v2, passo 4b (computer): le spese in tabella (data, spesa,
-// categoria, importo, stato), con gli stessi filtri e lo stesso ordine
-// dell'elenco a schede. Solo lettura: modifiche e rimborsi restano nelle
-// schede. Blocco H: toccando un'intestazione la tabella si ordina per quella
-// colonna (di nuovo: al contrario).
+// Spese v2, passo 4b (computer): le spese in tabella (giorno, spesa,
+// categoria, pagato da, stato, totale), con gli stessi filtri e lo stesso
+// ordine dell'elenco a schede. Solo lettura: modifiche e rimborsi restano
+// nelle schede. Blocco H: toccando un'intestazione la tabella si ordina per
+// quella colonna (di nuovo: al contrario). I nomi sono quelli già letti per
+// i conti (nessuna lettura in più).
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
-import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_picker.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_day.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_filters.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_sort_header.dart';
@@ -44,56 +40,35 @@ class _TableState extends State<SpeseV2ExpenseTable> {
   // null = the order of the filters, as in the card list.
   SpeseV2Column? _sort;
   bool _ascending = true;
+  late final Future<Map<String, String>> _names = widget.api.travelerNameMap
+      .catchError((Object _) => const <String, String>{});
 
   void _tap(SpeseV2Column column) => setState(() {
     _ascending = _sort == column ? !_ascending : true;
     _sort = column;
   });
 
-  static const _head = TextStyle(
-    color: AmaterasuColors.textSecondary,
-    fontSize: AmaterasuTextSize.label,
-    fontWeight: FontWeight.w700,
-  );
-  static final _headOn = _head.copyWith(color: AmaterasuColors.textPrimary);
-  static const _cell = TextStyle(
-    color: AmaterasuColors.textPrimary,
-    fontSize: AmaterasuTextSize.bodySmall,
-  );
+  String _label(
+    SpeseV2Column c,
+    Map<String, dynamic> data,
+    bool it,
+    Map<String, String> names,
+  ) => switch (c) {
+    SpeseV2Column.title => (data['title']?.toString() ?? '').trim(),
+    SpeseV2Column.category => _category(data['category']?.toString(), it),
+    SpeseV2Column.payer => speseV2PayersOf(data, names),
+    SpeseV2Column.status => speseV2StatusLabel(data, it),
+    _ => '',
+  };
 
-  static Widget _pad(String text, TextStyle style, {bool end = false}) =>
-      Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: AmaterasuSpacing.sm,
-          horizontal: AmaterasuSpacing.sm,
-        ),
-        child: Text(
-          text,
-          style: style,
-          textAlign: end ? TextAlign.end : TextAlign.start,
-          overflow: TextOverflow.ellipsis,
-        ),
-      );
-
-  String _label(SpeseV2Column c, Map<String, dynamic> data, bool it) {
-    return switch (c) {
-      SpeseV2Column.title => (data['title']?.toString() ?? '').trim(),
-      SpeseV2Column.category => _category(data, it),
-      SpeseV2Column.status => speseV2StatusLabel(data, it),
-      _ => '',
-    };
-  }
-
-  String _category(Map<String, dynamic> data, bool it) {
-    final category = data['category']?.toString() ?? 'other';
-    return widget.categoryNames[category] ??
-        BudgetCategoryPicker.label(category, it);
-  }
+  String _category(String? id, bool it) =>
+      widget.categoryNames[id ?? 'other'] ??
+      BudgetCategoryPicker.label(id ?? 'other', it);
 
   Widget _header(String text, SpeseV2Column column, {bool end = false}) =>
       SpeseV2SortHeader(
         key: Key('spese-v2-sort-${column.name}'),
-        label: _pad(text, _sort == column ? _headOn : _head, end: end),
+        text: text,
         on: _sort == column,
         ascending: _ascending,
         onTap: () => _tap(column),
@@ -102,7 +77,6 @@ class _TableState extends State<SpeseV2ExpenseTable> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final it = Localizations.localeOf(context).languageCode == 'it';
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: widget.private
@@ -110,84 +84,92 @@ class _TableState extends State<SpeseV2ExpenseTable> {
           : widget.api.sharedExpenses(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _pad(budgetL10n(it).btUnableToLoadExpenses, _head);
+          return speseV2Cell(
+            budgetL10n(it).btUnableToLoadExpenses,
+            speseV2HeadStyle,
+          );
         }
         if (!snapshot.hasData) return const Center(child: AmaterasuLoader());
-        final filters = widget.filters;
-        final docs =
-            snapshot.data!.docs
-                .where((d) => filters.matches(d.data(), DateTime.now()))
-                .toList()
-              ..sort((a, b) => filters.compare(a.data(), b.data()));
-        final sort = _sort;
-        if (sort != null) {
-          // Ties keep the order of the filters.
-          final at = {for (var i = 0; i < docs.length; i++) docs[i].id: i};
-          docs.sort((a, b) {
-            final c = speseV2CompareBy(
-              sort,
-              a.data(),
-              b.data(),
-              ascending: _ascending,
-              labelOf: (col, d) => _label(col, d, it),
-            );
-            return c != 0 ? c : at[a.id]!.compareTo(at[b.id]!);
-          });
-        }
-        if (docs.isEmpty) {
-          return _pad(budgetL10n(it).btListNoExpensesToDisplay, _head);
-        }
-        const line = BoxDecoration(
-          border: Border(bottom: BorderSide(color: AmaterasuColors.border)),
-        );
-        return Table(
-          key: const Key('spese-v2-table'),
-          columnWidths: const {
-            0: IntrinsicColumnWidth(),
-            1: FlexColumnWidth(3),
-            2: FlexColumnWidth(2),
-            3: IntrinsicColumnWidth(),
-            4: IntrinsicColumnWidth(),
-          },
-          children: [
-            TableRow(
-              decoration: line,
-              children: [
-                _header(l10n.speseTableDate, SpeseV2Column.date),
-                _header(l10n.speseName, SpeseV2Column.title),
-                _header(l10n.speseCategory, SpeseV2Column.category),
-                _header(l10n.speseAmount, SpeseV2Column.amount, end: true),
-                _header(l10n.speseTableStatus, SpeseV2Column.status),
-              ],
-            ),
-            for (final doc in docs) _row(context, doc.data(), it, line),
-          ],
+        return FutureBuilder<Map<String, String>>(
+          future: _names,
+          builder: (context, names) =>
+              _table(context, snapshot.data!.docs, it, names.data ?? const {}),
         );
       },
     );
   }
 
-  TableRow _row(
+  Widget _table(
     BuildContext context,
-    Map<String, dynamic> data,
+    List<QueryDocumentSnapshot<Map<String, dynamic>>> all,
     bool it,
-    BoxDecoration line,
+    Map<String, String> names,
   ) {
-    final (currency, units) = speseV2TotalOf(data);
-    final day = budgetExpenseDay(data);
-    final title = (data['title']?.toString() ?? '').trim();
-    return TableRow(
-      decoration: line,
+    final l10n = AppLocalizations.of(context)!;
+    final filters = widget.filters;
+    final docs =
+        all.where((d) => filters.matches(d.data(), DateTime.now())).toList()
+          ..sort((a, b) => filters.compare(a.data(), b.data()));
+    final sort = _sort;
+    if (sort != null) {
+      // Ties keep the order of the filters.
+      final at = {for (var i = 0; i < docs.length; i++) docs[i].id: i};
+      docs.sort((a, b) {
+        final c = speseV2CompareBy(
+          sort,
+          a.data(),
+          b.data(),
+          ascending: _ascending,
+          labelOf: (col, d) => _label(col, d, it, names),
+        );
+        return c != 0 ? c : at[a.id]!.compareTo(at[b.id]!);
+      });
+    }
+    if (docs.isEmpty) {
+      return speseV2Cell(
+        budgetL10n(it).btListNoExpensesToDisplay,
+        speseV2HeadStyle,
+      );
+    }
+    const line = BoxDecoration(
+      border: Border(bottom: BorderSide(color: AmaterasuColors.border)),
+    );
+    String cell(SpeseV2Column c, Map<String, dynamic> d) =>
+        _label(c, d, it, names);
+    return Table(
+      key: const Key('spese-v2-table'),
+      columnWidths: const {
+        0: IntrinsicColumnWidth(),
+        1: FlexColumnWidth(3),
+        2: FlexColumnWidth(2),
+        3: FlexColumnWidth(2),
+        4: IntrinsicColumnWidth(),
+        5: IntrinsicColumnWidth(),
+      },
       children: [
-        _pad(day == null ? '—' : AmaterasuDates.day(context, day), _cell),
-        _pad(title.isEmpty ? budgetL10n(it).btUntitledExpense : title, _cell),
-        _pad(_category(data, it), _cell),
-        _pad(
-          units != null ? BudgetMoneyFormatter.format(units, currency) : '—',
-          _cell,
-          end: true,
+        TableRow(
+          decoration: line,
+          children: [
+            _header(l10n.speseTableDate, SpeseV2Column.date),
+            _header(l10n.speseName, SpeseV2Column.title),
+            _header(l10n.speseCategory, SpeseV2Column.category),
+            _header(l10n.speseTablePaidBy, SpeseV2Column.payer),
+            _header(l10n.speseTableStatus, SpeseV2Column.status),
+            _header(l10n.speseAmount, SpeseV2Column.amount, end: true),
+          ],
         ),
-        _pad(_label(SpeseV2Column.status, data, it), _cell),
+        for (final doc in docs)
+          TableRow(
+            decoration: line,
+            children: [
+              for (final c in SpeseV2Column.values)
+                speseV2Cell(
+                  speseV2Shown(context, c, doc.data(), cell(c, doc.data()), it),
+                  speseV2CellStyle,
+                  end: c == SpeseV2Column.amount,
+                ),
+            ],
+          ),
       ],
     );
   }

@@ -2280,6 +2280,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseTableStatus => 'Status';
 
   @override
+  String get speseTablePaidBy => 'Paid by';
+
+  @override
   String get speseViewTable => 'Table view';
 
   @override

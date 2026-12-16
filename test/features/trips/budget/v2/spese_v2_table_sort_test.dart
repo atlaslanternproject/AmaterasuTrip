@@ -37,6 +37,19 @@ FakeDoc _expense(String id, String title, int units) => FakeDoc(id, {
 void main() {
   String label(SpeseV2Column c, Map<String, dynamic> d) => d['title'] as String;
 
+  test('pagato da: username di chi ha anticipato', () {
+    final data = {
+      'snapshot': {
+        'advances': {
+          'A': {'currency': 'EUR', 'minorUnits': 500},
+          'B': {'currency': 'EUR', 'minorUnits': 0},
+        },
+      },
+    };
+    expect(speseV2PayersOf(data, const {'A': 'anna', 'B': 'leo'}), 'anna');
+    expect(speseV2PayersOf(const {}, const {}), '');
+  });
+
   test('importi: prima la valuta, poi il valore; vuoti in fondo', () {
     final rows = [
       _data('a', 'JPY', 100),
@@ -84,6 +97,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Pagato da'), findsOneWidget);
+    expect(find.text('anna'), findsNWidgets(3));
     double y(String t) => tester.getTopLeft(find.text(t)).dy;
     await tester.tap(find.byKey(const Key('spese-v2-sort-amount')));
     await tester.pumpAndSettle();

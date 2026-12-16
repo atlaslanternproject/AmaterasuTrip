@@ -836,6 +836,7 @@
   "@speseDailyDays": {"placeholders":{"count":{"type":"int"}}},
   "speseTableDate": "Data",
   "speseTableStatus": "Stato",
+  "speseTablePaidBy": "Pagato da",
   "speseViewTable": "Vista tabella",
   "speseViewCards": "Vista a schede",
   "speseNewTitle": "Nuova spesa",
