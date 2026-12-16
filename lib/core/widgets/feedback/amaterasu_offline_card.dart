@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/network/amaterasu_online_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
@@ -38,7 +39,9 @@ class AmaterasuOfflineCard extends ConsumerWidget {
             88,
           ),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
+            constraints: const BoxConstraints(
+              maxWidth: AmaterasuLayout.narrowMaxWidth,
+            ),
             child: Material(
               type: MaterialType.transparency,
               child: AmaterasuCardSurface(
