@@ -131,15 +131,19 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                 _pinLegacyRates(docs);
                 return Card(
                   color: _dark,
-                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  margin: const EdgeInsets.symmetric(
+                    vertical: AmaterasuSpacing.sm,
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (widget.personal == null) ...[
                           Container(
-                            padding: const EdgeInsets.all(5),
+                            padding: const EdgeInsets.all(
+                              AmaterasuSpacing.legacy5,
+                            ),
                             decoration: BoxDecoration(
                               color: AmaterasuColors.surfaceRaised,
                               borderRadius: BorderRadius.circular(16),
@@ -164,7 +168,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AmaterasuSpacing.legacy15),
                         ],
                         Text(
                           _chartPersonal
@@ -181,7 +185,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                           target,
                           style: const TextStyle(color: _gold, fontSize: 12),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                         FutureBuilder<Map<String, BudgetFxQuote?>>(
                           future: _quoteFuture(docs, target),
                           builder: (context, rates) {

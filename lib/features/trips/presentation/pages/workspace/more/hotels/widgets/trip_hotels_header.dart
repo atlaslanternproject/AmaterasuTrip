@@ -1,10 +1,12 @@
 // Intestazione della pagina Alloggi: indietro verso Altro, titolo grande e
 // "+". Con amaterasuSectionsV2Enabled sotto il titolo c'è la riga di
-// riepilogo "4 alloggi · 14 notti coperte" (tavola Alloggi).
+// riepilogo "4 alloggi · 14 notti coperte" (tavola Alloggi). Con
+// amaterasuSpacesV2Enabled "Aggiungi" è scritto su computer.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -75,7 +77,11 @@ class TripHotelsHeader extends StatelessWidget {
             keyPrefix: 'stays',
             label: l10n.staysAdd,
             onAdd: onAdd,
-            adaptive: false,
+            // Blocco A (16/12): "Aggiungi" scritto su computer e tablet,
+            // come le altre sezioni; sul telefono resta il "+" tondo.
+            adaptive:
+                amaterasuSpacesV2Enabled &&
+                !amaterasuAddIsFloating(context, adaptive: true),
           ),
         ],
       ),

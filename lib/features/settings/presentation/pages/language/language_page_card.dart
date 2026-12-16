@@ -40,7 +40,7 @@ class _LanguageCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AmaterasuSpacing.md,
-              vertical: 15,
+              vertical: AmaterasuSpacing.legacy15,
             ),
             child: Row(
               children: [

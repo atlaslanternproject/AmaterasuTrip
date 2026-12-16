@@ -76,9 +76,9 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     final saved = ref.watch(amaterasuAppearanceProvider);
     final a = _draft ?? saved;
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       appBar: AppBar(
-        backgroundColor: AmaterasuColors.surfaceDeep,
+        backgroundColor: AmaterasuColors.page,
         elevation: 0,
         title: Text(
           l10n.settingsAppearance,

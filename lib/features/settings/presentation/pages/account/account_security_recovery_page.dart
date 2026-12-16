@@ -19,9 +19,9 @@ class AccountSecurityRecoveryPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       appBar: AppBar(
-        backgroundColor: AmaterasuColors.surfaceDeep,
+        backgroundColor: AmaterasuColors.page,
         elevation: 0,
         title: Text(l10n.accountRecoveryTitle),
       ),
@@ -179,7 +179,7 @@ class _RecoveryInfoItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(13),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy13),
       decoration: BoxDecoration(
         color: AccountSecurityRecoveryContent._surface,
         borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),

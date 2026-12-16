@@ -1,6 +1,7 @@
 // Titolo di sezione con icona e colore di accento.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -32,7 +33,7 @@ class TripSectionTitle extends StatelessWidget {
           ),
           child: Icon(icon, size: 19, color: accentColor),
         ),
-        const SizedBox(width: 11),
+        const SizedBox(width: AmaterasuSpacing.legacy11),
         // Flexible: a long title wraps instead of overflowing.
         Flexible(
           child: Text(

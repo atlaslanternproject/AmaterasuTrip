@@ -66,7 +66,7 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560, maxHeight: 720),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AmaterasuSpacing.legacy20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +95,7 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       Text(
                         title.isEmpty
                             ? (budgetL10n(it).btUntitledExpense)
@@ -106,7 +106,7 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AmaterasuSpacing.legacy6),
                       // Spese v2, blocco H: una riga come la tavola
                       // SpesaDettaglio (categoria · giorno · tipo · pagato da).
                       if (amaterasuSpeseV2Enabled) ...[
@@ -122,7 +122,7 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                           ].join(' · '),
                           private: isPrivate,
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: AmaterasuSpacing.legacy18),
                       ] else ...[
                         Text(
                           _categoryLabel(category, it),
@@ -130,7 +130,7 @@ class BudgetExpenseDetailsDialog extends StatelessWidget {
                             color: AmaterasuColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: AmaterasuSpacing.legacy18),
                         if (day != null) Text(AmaterasuDates.day(context, day)),
                       ],
                       if (expense['createdByUid'] == api.currentUid)

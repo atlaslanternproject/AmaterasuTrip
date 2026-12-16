@@ -123,3 +123,7 @@ const bool amaterasuSettingsV2Enabled = amaterasuPreview;
 /// Blocco J: suggerimenti di Hikari alla prima apertura di ogni schermata
 /// (si spengono e si rivedono da Impostazioni > Aspetto).
 const bool amaterasuTipsEnabled = amaterasuPreview;
+
+/// Correzioni del 16/12 (blocco A): un solo fondo #1A0B08 da bordo a
+/// bordo, larghezze e spazi uguali per le pagine dello stesso tipo.
+const bool amaterasuSpacesV2Enabled = amaterasuPreview;

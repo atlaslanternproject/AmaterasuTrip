@@ -39,7 +39,7 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
     final sorted = [...?book?.countries.values]
       ..sort((a, b) => a.name(lang).compareTo(b.name(lang)));
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
@@ -59,12 +59,19 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: book == null
                       ? const Center(child: AmaterasuLoader())
                       : ListView(
                           key: const Key('country-info-page'),
-                          padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+                          padding: const EdgeInsets.fromLTRB(
+                            AmaterasuSpacing.md,
+                            AmaterasuSpacing.xs,
+                            AmaterasuSpacing.md,
+                            AmaterasuSpacing.xl,
+                          ),
                           children: [
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,

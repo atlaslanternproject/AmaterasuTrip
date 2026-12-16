@@ -145,7 +145,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
       ownerUid: trip?.ownerUid,
     );
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

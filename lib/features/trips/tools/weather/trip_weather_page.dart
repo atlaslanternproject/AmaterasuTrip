@@ -26,7 +26,7 @@ class TripWeatherPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final weather = ref.watch(tripWeatherProvider(tripId));
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

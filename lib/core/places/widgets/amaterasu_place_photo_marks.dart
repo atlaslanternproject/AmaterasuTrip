@@ -74,7 +74,7 @@ class AmaterasuGoogleMark extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AmaterasuSpacing.legacy5,
-        vertical: 1,
+        vertical: AmaterasuSpacing.legacy1,
       ),
       decoration: BoxDecoration(
         color: _veil,

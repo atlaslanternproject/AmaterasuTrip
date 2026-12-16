@@ -91,7 +91,7 @@ class BudgetExpenseList extends StatelessWidget {
 
         if (docs.isEmpty) {
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
+            padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.lg),
             child: Column(
               children: [
                 const Icon(
@@ -101,7 +101,7 @@ class BudgetExpenseList extends StatelessWidget {
                   size: 32,
                   color: _muted,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AmaterasuSpacing.legacy10),
                 Text(
                   budgetL10n(it).btListNoExpensesToDisplay,
                   textAlign: TextAlign.center,
@@ -158,7 +158,9 @@ class BudgetExpenseList extends StatelessWidget {
                   return Card(
                     color: const Color(0xFF211815),
                     elevation: 0,
-                    margin: const EdgeInsets.symmetric(vertical: 7),
+                    margin: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.legacy7,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(17),
                       side: const BorderSide(color: Color(0xFF543429)),
@@ -193,7 +195,7 @@ class BudgetExpenseList extends StatelessWidget {
                                 size: 23,
                               ),
                             ),
-                            const SizedBox(width: 13),
+                            const SizedBox(width: AmaterasuSpacing.legacy13),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +208,9 @@ class BudgetExpenseList extends StatelessWidget {
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
-                                  const SizedBox(height: 5),
+                                  const SizedBox(
+                                    height: AmaterasuSpacing.legacy5,
+                                  ),
                                   // Spese v2, blocco H: "pagato da" e "tua parte".
                                   if (amaterasuSpeseV2Enabled)
                                     SpeseV2CardLine(
@@ -226,7 +230,9 @@ class BudgetExpenseList extends StatelessWidget {
                                         fontSize: 13,
                                       ),
                                     ),
-                                  const SizedBox(height: 11),
+                                  const SizedBox(
+                                    height: AmaterasuSpacing.legacy11,
+                                  ),
                                   Wrap(
                                     spacing: 8,
                                     runSpacing: 7,
@@ -242,8 +248,8 @@ class BudgetExpenseList extends StatelessWidget {
                                       Container(
                                         key: Key('budget-kind-${doc.id}'),
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 9,
-                                          vertical: 5,
+                                          horizontal: AmaterasuSpacing.legacy9,
+                                          vertical: AmaterasuSpacing.legacy5,
                                         ),
                                         decoration: BoxDecoration(
                                           border: Border.all(
@@ -266,7 +272,9 @@ class BudgetExpenseList extends StatelessWidget {
                                               size: 14,
                                               color: _gold,
                                             ),
-                                            const SizedBox(width: 4),
+                                            const SizedBox(
+                                              width: AmaterasuSpacing.xs,
+                                            ),
                                             Text(
                                               private
                                                   ? AppLocalizations.of(
@@ -285,8 +293,8 @@ class BudgetExpenseList extends StatelessWidget {
                                       ),
                                       Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 9,
-                                          vertical: 5,
+                                          horizontal: AmaterasuSpacing.legacy9,
+                                          vertical: AmaterasuSpacing.legacy5,
                                         ),
                                         decoration: BoxDecoration(
                                           color: const Color(0xFF3A2C26),
@@ -328,7 +336,7 @@ class BudgetExpenseList extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: AmaterasuSpacing.legacy6),
                             const Icon(
                               Icons.chevron_right_rounded,
                               color: _gold,

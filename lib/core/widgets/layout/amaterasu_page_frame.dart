@@ -39,7 +39,11 @@ class AmaterasuPageFrame extends StatelessWidget {
   /// Largest width of a [kind] of page.
   static double maxWidthOf(AmaterasuPageKind kind) => switch (kind) {
     AmaterasuPageKind.form => AmaterasuLayout.pageFormMaxWidth,
-    AmaterasuPageKind.list => AmaterasuLayout.wideMaxWidth,
+    // Blocco A (16/12): elenchi e impostazioni tutti nella stessa colonna.
+    AmaterasuPageKind.list =>
+      amaterasuSpacesV2Enabled
+          ? AmaterasuLayout.listMaxWidth
+          : AmaterasuLayout.wideMaxWidth,
     AmaterasuPageKind.wide =>
       AmaterasuLayout.wideMaxWidth + AmaterasuLayout.infoPanelWidth,
     AmaterasuPageKind.full => double.infinity,

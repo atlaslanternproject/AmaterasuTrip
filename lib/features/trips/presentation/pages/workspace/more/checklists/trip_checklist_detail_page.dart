@@ -75,7 +75,7 @@ class _TripChecklistDetailPageState
     String? nameOf(String? uid) => null;
 
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

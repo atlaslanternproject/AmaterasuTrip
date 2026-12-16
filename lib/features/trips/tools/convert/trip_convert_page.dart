@@ -34,7 +34,7 @@ class TripConvertPage extends ConsumerWidget {
     final shown = ref.watch(amaterasuAppearanceProvider).shownCurrency;
     final to = shown == null || shown == trip ? 'EUR' : shown;
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
@@ -54,10 +54,17 @@ class TripConvertPage extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: ListView(
                     key: const Key('convert-page'),
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xs,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
                       TripConvertCurrencyBlock(
                         from: trip,

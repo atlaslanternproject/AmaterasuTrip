@@ -142,7 +142,7 @@ class TripStatsPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final stats = ref.watch(tripStatsProvider(tripId));
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

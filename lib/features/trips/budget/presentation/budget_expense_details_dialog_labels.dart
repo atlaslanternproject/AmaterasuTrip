@@ -82,7 +82,7 @@ extension _BudgetExpenseDetailsDialogLabels on BudgetExpenseDetailsDialog {
       children: [
         for (final entry in entries)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
             child: Row(
               children: [
                 Expanded(
@@ -111,7 +111,7 @@ extension _BudgetExpenseDetailsDialogLabels on BudgetExpenseDetailsDialog {
                     },
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AmaterasuSpacing.sm2),
                 if (shown?[entry.key] case (final amount, final original))
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,

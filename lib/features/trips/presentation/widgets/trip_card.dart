@@ -275,7 +275,7 @@ class TripCard extends StatelessWidget {
               shadows: const [Shadow(color: Colors.black87, blurRadius: 8)],
             ),
           ),
-          const SizedBox(height: 13),
+          const SizedBox(height: AmaterasuSpacing.legacy13),
           ClipRRect(
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy99),
             child: LinearProgressIndicator(
@@ -285,7 +285,7 @@ class TripCard extends StatelessWidget {
               valueColor: AlwaysStoppedAnimation<Color>(_statusColor),
             ),
           ),
-          const SizedBox(height: 9),
+          const SizedBox(height: AmaterasuSpacing.legacy9),
           Row(
             children: [
               Container(
@@ -339,7 +339,7 @@ class _StatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: 11,
+        horizontal: AmaterasuSpacing.legacy11,
         vertical: AmaterasuSpacing.legacy7,
       ),
       decoration: BoxDecoration(

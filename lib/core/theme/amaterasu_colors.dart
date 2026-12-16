@@ -38,6 +38,11 @@ class AmaterasuColors {
   // Sfondi e superfici
   static const surfaceBlack = Color(0xFF080605);
   static const surfaceDeep = Color(0xFF100C0A);
+
+  /// Page background (blocco A, 16/12): the shell colour, edge to edge,
+  /// when amaterasuSpacesV2Enabled is on; the old dark page otherwise.
+  static const page = amaterasuSpacesV2Enabled ? background : surfaceDeep;
+  static const pageBlack = amaterasuSpacesV2Enabled ? background : surfaceBlack;
   static const surfaceDeepOverlay = Color(0xE6100C0A);
   static const surface = Color(0xFF1A1512);
   static const surfaceNeutral = Color(0xFF1A1715);

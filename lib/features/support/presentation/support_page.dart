@@ -20,9 +20,9 @@ class SupportPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       appBar: AppBar(
-        backgroundColor: AmaterasuColors.surfaceDeep,
+        backgroundColor: AmaterasuColors.page,
         elevation: 0,
         title: Text(
           l10n.supportTitle,

@@ -27,7 +27,7 @@ class TripCloudArchivePage extends ConsumerStatefulWidget {
 }
 
 class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = AmaterasuColors.accentFlame;
@@ -247,7 +247,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
                 height: 1.45,
               ),
             ),
-            const SizedBox(height: 26),
+            const SizedBox(height: AmaterasuSpacing.legacy26),
             _ProviderCard(
               icon: (amaterasuRoundedIconsEnabled
                   ? Icons.add_to_drive_rounded
@@ -345,7 +345,7 @@ class _LocationOptionTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AmaterasuRadius.legacy15),
         child: Padding(
-          padding: const EdgeInsets.all(15),
+          padding: const EdgeInsets.all(AmaterasuSpacing.legacy15),
           child: Row(
             children: [
               const SizedBox(width: AmaterasuSpacing.legacy2),

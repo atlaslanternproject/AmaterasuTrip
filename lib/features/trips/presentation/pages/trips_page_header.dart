@@ -31,7 +31,7 @@ extension _TripsPageHeader on TripsPage {
             borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: 15,
+                horizontal: AmaterasuSpacing.legacy15,
                 vertical: AmaterasuSpacing.sm2,
               ),
               child: Row(

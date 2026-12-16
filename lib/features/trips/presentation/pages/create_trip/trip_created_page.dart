@@ -54,7 +54,7 @@ class TripCreatedPage extends ConsumerStatefulWidget {
 }
 
 class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _creamColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
 
@@ -176,7 +176,7 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             AmaterasuSpacing.legacy22,
-            34,
+            AmaterasuSpacing.legacy34,
             AmaterasuSpacing.legacy22,
             AmaterasuSpacing.xl,
           ),
@@ -430,7 +430,7 @@ class _SecondaryButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, color: TripCreatedPage._creamColor, size: 20),
-              const SizedBox(width: 9),
+              const SizedBox(width: AmaterasuSpacing.legacy9),
               Flexible(
                 child: Text(
                   label,

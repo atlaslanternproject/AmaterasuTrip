@@ -79,7 +79,7 @@ class TripHotelsPage extends ConsumerWidget {
     }
 
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

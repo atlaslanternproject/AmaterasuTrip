@@ -120,7 +120,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                   budgetL10n(it).btPersonalSetAnOptionalPersonal,
                   style: const TextStyle(color: _muted),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 OutlinedButton.icon(
                   onPressed: () => _edit(null),
                   icon: const Icon(Icons.add_rounded),
@@ -193,7 +193,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                                 Icons.lock_outline_rounded,
                                 color: _gold,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Expanded(
                                 child: Text(
                                   budgetL10n(it).btPersonalMyTravelBudget,
@@ -216,7 +216,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           BudgetDisplayAmount(
                             minorUnits: budget.amountMinor,
                             originalCurrency: budget.currency,
@@ -247,7 +247,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                             budgetL10n(it).btPersonalYourSharePaidAnd,
                             style: const TextStyle(color: _muted),
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: AmaterasuSpacing.legacy14),
                           if (incomplete)
                             Text(
                               budgetL10n(
@@ -268,7 +268,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               displayCurrency: widget.displayCurrency,
                               fontSize: 23,
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AmaterasuSpacing.sm2),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(999),
                               child: LinearProgressIndicator(
@@ -280,7 +280,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               ),
                             ),
                           ],
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           Text(
                             budgetL10n(it).btPersonalPlannedExpensesAreExcluded,
                             style: const TextStyle(color: _muted, fontSize: 12),

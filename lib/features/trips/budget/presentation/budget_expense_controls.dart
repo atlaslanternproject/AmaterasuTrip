@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'budget_api.dart';
 import 'budget_category_edit_dialog.dart';
@@ -71,13 +72,13 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 14),
+        const SizedBox(height: AmaterasuSpacing.legacy14),
         const Divider(),
         Text(
           budgetL10n(_it).btControlsExpenseManagement,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         if (data['createdByUid'] == widget.api.currentUid)
           OutlinedButton.icon(
             onPressed: _busy
@@ -101,7 +102,7 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
             ),
             label: Text(AppLocalizations.of(context)!.b6EditCategory),
           ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         AmaterasuButton.destructive(
           key: const Key('budget-cancel-expense'),
           onPressed: _busy
@@ -207,7 +208,7 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
         if (_busy) const AmaterasuLoader(),
         if (_message != null)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
             child: Text(
               _message!,
               style: const TextStyle(color: AmaterasuColors.accentGold),

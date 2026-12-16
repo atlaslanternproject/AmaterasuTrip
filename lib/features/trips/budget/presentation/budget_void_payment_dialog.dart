@@ -52,7 +52,7 @@ class _BudgetVoidPaymentDialogState extends State<BudgetVoidPaymentDialog> {
               l10n.btPaidVoidBody,
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               key: const Key('paid-void-reason'),
               controller: _reason,

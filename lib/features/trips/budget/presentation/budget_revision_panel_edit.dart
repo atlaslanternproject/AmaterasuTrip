@@ -83,7 +83,7 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                           labelText: '${l10n.budgetRevisionTotal} ($currency)',
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       DropdownButtonFormField<String>(
                         initialValue: status,
                         decoration: InputDecoration(
@@ -107,7 +107,7 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                           if (value != null) refresh(() => status = value);
                         },
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: AmaterasuSpacing.legacy18),
                       Text(
                         l10n.budgetMultiPayerHeading,
                         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -133,7 +133,7 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                           color: AmaterasuColors.textSecondary,
                         ),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: AmaterasuSpacing.legacy18),
                       Text(
                         l10n.budgetRevisionShares,
                         style: const TextStyle(fontWeight: FontWeight.w700),

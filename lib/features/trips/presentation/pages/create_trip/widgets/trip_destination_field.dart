@@ -39,7 +39,7 @@ class TripDestinationField extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.symmetric(
             horizontal: AmaterasuSpacing.md,
-            vertical: 13,
+            vertical: AmaterasuSpacing.legacy13,
           ),
           decoration: BoxDecoration(
             color: _surfaceColor,

@@ -10,6 +10,15 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Correzioni dell'anteprima del 16/12/2026
+### A - Spazi e sfondo (v2/spazi, 1.147.0)
+Valutazione (regola 1): (a) esistevano già la cornice di pagina
+(AmaterasuPageFrame), la scala AmaterasuSpacing con i token legacy e
+AmaterasuCardSurface; (b) si riusano identici: un token AmaterasuColors.page
+al posto del fondo scuro delle pagine, i numeri degli spazi diventano token
+(legacy = stesso valore da spento); (c) tocca 120 file solo nei valori;
+test: guardiani (nuovo spacing_scale_test), golden, check_all completo.
+
 ## Giro del 15/12/2026 (prompt "secondo giro lungo")
 ### B1 - Completamento UI (ui/completamento, 1.125.7)
 Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e

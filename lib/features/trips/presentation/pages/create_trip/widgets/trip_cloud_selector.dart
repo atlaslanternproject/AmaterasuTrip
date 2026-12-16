@@ -40,7 +40,10 @@ class TripCloudSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: AmaterasuSpacing.xs, bottom: 9),
+          padding: const EdgeInsets.only(
+            left: AmaterasuSpacing.xs,
+            bottom: AmaterasuSpacing.legacy9,
+          ),
           child: Text(
             sectionLabel,
             style: const TextStyle(

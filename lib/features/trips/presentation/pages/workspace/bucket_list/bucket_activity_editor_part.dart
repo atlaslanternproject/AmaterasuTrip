@@ -263,7 +263,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Text(
                                 _l.bucketFindAPlace,
                                 style: const TextStyle(
@@ -425,7 +425,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Text(
                                 _l.bucketActivityDetails,
                                 style: const TextStyle(
@@ -617,7 +617,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Text(
                                 _l.bucketNotesAndInformation,
                                 style: const TextStyle(

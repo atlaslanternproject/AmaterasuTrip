@@ -63,7 +63,9 @@ extension _TripsPageParts on TripsPage {
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(
                     AmaterasuSpacing.legacy20,
-                    inProgressTrips.isNotEmpty ? 32 : AmaterasuSpacing.lg,
+                    inProgressTrips.isNotEmpty
+                        ? AmaterasuSpacing.xl
+                        : AmaterasuSpacing.lg,
                     AmaterasuSpacing.legacy20,
                     0,
                   ),
@@ -88,7 +90,7 @@ extension _TripsPageParts on TripsPage {
                   padding: EdgeInsets.fromLTRB(
                     AmaterasuSpacing.legacy20,
                     inProgressTrips.isNotEmpty || upcomingTrips.isNotEmpty
-                        ? 32
+                        ? AmaterasuSpacing.xl
                         : AmaterasuSpacing.lg,
                     AmaterasuSpacing.legacy20,
                     0,
@@ -113,7 +115,9 @@ extension _TripsPageParts on TripsPage {
                 const SliverToBoxAdapter(
                   child: SizedBox(height: AmaterasuSpacing.xl),
                 ),
-              const SliverToBoxAdapter(child: SizedBox(height: 34)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AmaterasuSpacing.legacy34),
+              ),
             ],
           ),
         ),

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.147.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): spazi e sfondo. Un solo sfondo da bordo a bordo, senza bande ai lati; le pagine dello stesso tipo hanno la stessa larghezza; spazi solo dalla scala 4/8/12/16/24/32; Accessibilità con le voci raccolte in card; \"Amaterasu Trip\" scritto per intero nella barra laterale; negli Alloggi \"Aggiungi\" scritto su computer."],
+      "en": ["2.0.0 look (in preparation, not visible yet): spacing and background. One background from edge to edge, with no bands at the sides; pages of the same kind share the same width; spacing only from the 4/8/12/16/24/32 scale; Accessibility with its options grouped in cards; \"Amaterasu Trip\" written in full in the side bar; in Stays, \"Add\" written out on computers."]
+    },
+    {
       "version": "1.146.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): suggerimenti di Hikari. Alla prima apertura di ogni schermata principale Hikari spiega in poche frasi cosa si fa lì; ognuno si vede una volta sola e si spengono o si rivedono da Impostazioni > Aspetto."],

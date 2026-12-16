@@ -145,7 +145,10 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
             onTap: _saving ? null : onTap,
             borderRadius: BorderRadius.circular(11),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.legacy9,
+                vertical: AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -154,7 +157,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                     size: 17,
                     color: selected ? const Color(0xFF180F0B) : cream,
                   ),
-                  const SizedBox(width: 7),
+                  const SizedBox(width: AmaterasuSpacing.legacy7),
                   Flexible(
                     child: Text(
                       label,
@@ -176,7 +179,10 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
     return AlertDialog(
       backgroundColor: BudgetDialogChrome.background,
       shape: BudgetDialogChrome.shape,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.sm2,
+        vertical: AmaterasuSpacing.md,
+      ),
       titlePadding: BudgetDialogChrome.titlePadding,
       contentPadding: BudgetDialogChrome.contentPadding,
       actionsPadding: BudgetDialogChrome.actionsPadding,
@@ -226,7 +232,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AmaterasuSpacing.legacy18),
 
               if (_step == 0) ...[
                 BudgetCreateSection(
@@ -288,7 +294,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                       enabled: !_saving,
                       onChanged: (value) => setState(() => _category = value),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     TextField(
                       controller: _notes,
                       enabled: !_saving,
@@ -315,7 +321,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                       label: budgetL10n(it).btCurrencyLabel,
                       onPressed: _saving ? null : _pickCurrency,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     TextField(
                       controller: _amount,
                       enabled: !_saving,
@@ -341,7 +347,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                         border: const OutlineInputBorder(),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     DropdownButtonFormField<String>(
                       key: ValueKey('status-$_status'),
                       initialValue: _status,
@@ -428,9 +434,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                             _selected.contains(person['uid'])) ...[
                           Padding(
                             padding: const EdgeInsets.only(
-                              left: 12,
-                              right: 12,
-                              bottom: 14,
+                              left: AmaterasuSpacing.sm2,
+                              right: AmaterasuSpacing.sm2,
+                              bottom: AmaterasuSpacing.legacy14,
                             ),
                             child: TextField(
                               controller: _shareInputs.putIfAbsent(
@@ -496,7 +502,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
               ],
 
               if (_saving) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 const AmaterasuLoader(),
               ],
               const SizedBox(height: AmaterasuSpacing.xs),

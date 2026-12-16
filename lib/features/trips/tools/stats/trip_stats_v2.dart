@@ -109,7 +109,9 @@ class TripStatsTop extends ConsumerWidget {
                           children: [
                             Container(
                               height: most == 0 ? 2 : 2 + 90 * k / most,
-                              margin: const EdgeInsets.symmetric(horizontal: 2),
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: AmaterasuSpacing.legacy2,
+                              ),
                               decoration: BoxDecoration(
                                 color: AmaterasuColors.accentOrange,
                                 borderRadius: BorderRadius.circular(

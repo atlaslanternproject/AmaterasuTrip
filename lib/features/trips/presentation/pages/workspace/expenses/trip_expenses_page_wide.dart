@@ -13,7 +13,7 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
 
   Widget _kindTabs(bool it) {
     return Container(
-      padding: const EdgeInsets.all(5),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy5),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
         borderRadius: BorderRadius.circular(AmaterasuRadius.md2),

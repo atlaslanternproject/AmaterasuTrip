@@ -56,7 +56,7 @@ class CreateTripPage extends ConsumerStatefulWidget {
 }
 
 class _CreateTripPageState extends ConsumerState<CreateTripPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
@@ -629,7 +629,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
               Padding(
                 padding: const EdgeInsets.only(
                   left: AmaterasuSpacing.xs,
-                  bottom: 9,
+                  bottom: AmaterasuSpacing.legacy9,
                 ),
                 child: Text(
                   l10n.createTripDates,

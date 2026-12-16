@@ -18,7 +18,7 @@ class TripSettingsPage extends ConsumerWidget {
 
   final String tripId;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _surfaceColor = AmaterasuColors.surfaceWarm;
   static const Color _borderColor = AmaterasuColors.borderAccent;
   static const Color _accentColor = AmaterasuColors.accentBudget;

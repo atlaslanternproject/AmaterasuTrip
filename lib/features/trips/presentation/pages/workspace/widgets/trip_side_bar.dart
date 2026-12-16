@@ -50,7 +50,9 @@ class TripSideBar extends ConsumerWidget {
     return Container(
       key: const Key('trip-side-bar'),
       width: AmaterasuLayout.sideBarWidth,
-      color: AmaterasuColors.surfaceBlack,
+      color: amaterasuSpacesV2Enabled
+          ? AmaterasuColors.surfaceDeep
+          : AmaterasuColors.surfaceBlack,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

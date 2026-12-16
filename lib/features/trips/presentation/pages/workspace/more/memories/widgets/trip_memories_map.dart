@@ -46,9 +46,9 @@ Future<void> showTripMemoriesMap(
     MaterialPageRoute<void>(
       builder: (context) => Scaffold(
         key: const Key('memory-map-page'),
-        backgroundColor: AmaterasuColors.surfaceDeep,
+        backgroundColor: AmaterasuColors.page,
         appBar: AppBar(
-          backgroundColor: AmaterasuColors.surfaceDeep,
+          backgroundColor: AmaterasuColors.page,
           foregroundColor: AmaterasuColors.textPrimary,
           title: Text(AppLocalizations.of(context)!.memoryMap),
         ),

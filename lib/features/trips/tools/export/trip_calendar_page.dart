@@ -121,7 +121,7 @@ class _TripCalendarPageState extends ConsumerState<TripCalendarPage> {
     final l10n = AppLocalizations.of(context)!;
     final data = ref.watch(tripCalendarDataProvider(widget.tripId));
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

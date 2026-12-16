@@ -7,6 +7,7 @@
 // minime intere).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -135,7 +136,7 @@ class _BudgetPlanDialogState extends State<_BudgetPlanDialog> {
             Text(l10n.budgetPlanHint(widget.currency)),
             if (amaterasuSpeseV2Enabled)
               Padding(
-                padding: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
                 child: Text(
                   l10n.budgetPlanTotal(
                     BudgetMoneyFormatter.format(_total, widget.currency),
@@ -146,7 +147,7 @@ class _BudgetPlanDialogState extends State<_BudgetPlanDialog> {
               ),
             for (final c in widget.categories)
               Padding(
-                padding: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
                 child: TextField(
                   key: Key('budget-plan-field-$c'),
                   controller: _fields[c],
@@ -165,7 +166,7 @@ class _BudgetPlanDialogState extends State<_BudgetPlanDialog> {
               ),
             if (_error != null)
               Padding(
-                padding: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
                 child: Text(_error!),
               ),
           ],

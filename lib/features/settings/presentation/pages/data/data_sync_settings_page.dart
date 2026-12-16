@@ -140,7 +140,7 @@ class _SwitchItem extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AmaterasuSpacing.legacy14,
-        vertical: 11,
+        vertical: AmaterasuSpacing.legacy11,
       ),
       child: Row(
         children: [
@@ -214,7 +214,7 @@ class _InfoItem extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AmaterasuSpacing.legacy14,
-        vertical: 13,
+        vertical: AmaterasuSpacing.legacy13,
       ),
       child: Row(
         children: [

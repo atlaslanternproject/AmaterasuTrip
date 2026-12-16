@@ -35,7 +35,9 @@ class AmaterasuEmailVerificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(compact ? 16 : AmaterasuSpacing.lg),
+      padding: EdgeInsets.all(
+        compact ? AmaterasuSpacing.md : AmaterasuSpacing.lg,
+      ),
       decoration: BoxDecoration(
         color: AmaterasuLegacySurfaces.cFF1C1E26,
         borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),

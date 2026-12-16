@@ -131,7 +131,7 @@ class _BudgetDeclarePaymentDialogState
                 ),
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               TextField(
                 key: const Key('paid-amount'),
                 controller: _amount,
@@ -151,7 +151,7 @@ class _BudgetDeclarePaymentDialogState
                     fontSize: 12,
                   ),
                 ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               Text(
                 l10n.btPaidDate,
                 style: const TextStyle(color: AmaterasuColors.textSecondary),

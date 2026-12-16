@@ -117,7 +117,7 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 18),
+                    const SizedBox(height: AmaterasuSpacing.legacy18),
                     const Divider(),
                     Text(
                       l10n.budgetRevisionSection,
@@ -143,7 +143,9 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
 
                     if (canPropose && hasReimbursements)
                       Padding(
-                        padding: const EdgeInsets.only(top: 6),
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.legacy6,
+                        ),
                         child: Text(
                           l10n.budgetRevisionLocked,
                           style: const TextStyle(
@@ -182,7 +184,7 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                               ),
                               const SizedBox(height: AmaterasuSpacing.xs),
                               Text('${approved.length}/${required.length}'),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: AmaterasuSpacing.legacy6),
                               for (final person in required)
                                 Text(
                                   '${names[person] ?? BudgetPeople.recorded(widget.expense)[person] ?? l10n.b86FormerTraveler}: '
@@ -222,7 +224,7 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                                             _settle(doc.id, decision),
                                       ),
                                 ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: AmaterasuSpacing.sm2),
                             ],
                           );
                         },
@@ -233,7 +235,9 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
 
                     if (_feedback != null)
                       Padding(
-                        padding: const EdgeInsets.only(top: 8),
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.sm,
+                        ),
                         child: Text(
                           _feedback!,
                           style: const TextStyle(

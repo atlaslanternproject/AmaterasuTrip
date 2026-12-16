@@ -39,7 +39,9 @@ class AmaterasuSideBar extends StatelessWidget {
     key: Key(wide ? 'amaterasu-side-bar' : 'amaterasu-rail'),
     width: wide ? AmaterasuLayout.sideBarWidth : AmaterasuLayout.railWidth,
     decoration: const BoxDecoration(
-      color: AmaterasuColors.surfaceBlack,
+      color: amaterasuSpacesV2Enabled
+          ? AmaterasuColors.surfaceDeep
+          : AmaterasuColors.surfaceBlack,
       border: Border(
         right: BorderSide(color: AmaterasuLegacySurfaces.cFF3A211B),
       ),

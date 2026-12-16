@@ -53,7 +53,7 @@ class _TripStatusChip extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: 11,
+        horizontal: AmaterasuSpacing.legacy11,
         vertical: AmaterasuSpacing.legacy6,
       ),
       decoration: BoxDecoration(

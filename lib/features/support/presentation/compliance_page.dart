@@ -45,9 +45,9 @@ class CompliancePage extends StatelessWidget {
       _ => AmaterasuColors.accentGold,
     };
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       appBar: AppBar(
-        backgroundColor: AmaterasuColors.surfaceDeep,
+        backgroundColor: AmaterasuColors.page,
         elevation: 0,
         title: Text(l10n.supportCompliance),
       ),
@@ -62,20 +62,25 @@ class CompliancePage extends StatelessWidget {
           final checked = DateTime.tryParse('${data['checkedOn']}');
           return ListView(
             key: const Key('compliance-page'),
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.legacy20, AmaterasuSpacing.xs, AmaterasuSpacing.legacy20, AmaterasuSpacing.xl),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xl,
+            ),
             children: [
               Text(
                 l10n.supportComplianceDisclaimer(
-                  checked == null
-                      ? '—'
-                      : AmaterasuDates.day(context, checked),
+                  checked == null ? '—' : AmaterasuDates.day(context, checked),
                 ),
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
               const SizedBox(height: AmaterasuSpacing.sm2),
               for (final row in rows)
                 Container(
-                  margin: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
+                  margin: const EdgeInsets.only(
+                    bottom: AmaterasuSpacing.legacy10,
+                  ),
                   padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
                   decoration: BoxDecoration(
                     color: AmaterasuColors.surface,
@@ -107,7 +112,9 @@ class CompliancePage extends StatelessWidget {
                       ),
                       if ('${row['ref']}'.startsWith('http'))
                         Padding(
-                          padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy6),
+                          padding: const EdgeInsets.only(
+                            top: AmaterasuSpacing.legacy6,
+                          ),
                           child: AmaterasuLinkChip(link: '${row['ref']}'),
                         ),
                     ],

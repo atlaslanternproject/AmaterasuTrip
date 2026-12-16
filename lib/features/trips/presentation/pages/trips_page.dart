@@ -30,7 +30,7 @@ part 'trips_page_parts.dart';
 class TripsPage extends ConsumerWidget {
   const TripsPage({super.key});
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceBlack;
+  static const Color _backgroundColor = AmaterasuColors.pageBlack;
   static const Color _accentColor = AmaterasuColors.accentOrangeSoft;
   static const Color _titleColor = AmaterasuLegacyTones.cFFF4E9D8;
   static const Color _secondaryTextColor = AmaterasuLegacyTones.cFFB9AA9C;

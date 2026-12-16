@@ -89,7 +89,7 @@ class _DateBox extends StatelessWidget {
           height: 76,
           padding: const EdgeInsets.symmetric(
             horizontal: AmaterasuSpacing.legacy14,
-            vertical: 11,
+            vertical: AmaterasuSpacing.legacy11,
           ),
           decoration: BoxDecoration(
             color: TripDateSelector._surfaceColor,

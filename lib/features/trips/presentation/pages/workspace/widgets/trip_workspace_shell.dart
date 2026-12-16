@@ -40,7 +40,7 @@ class TripWorkspaceShell extends ConsumerWidget {
   final String location;
   final Widget child;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

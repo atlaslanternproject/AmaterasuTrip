@@ -30,7 +30,7 @@ class ProfilePage extends ConsumerStatefulWidget {
 }
 
 class _ProfilePageState extends ConsumerState<ProfilePage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _accentColor = AmaterasuColors.accentSettings;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _subtitleColor = AmaterasuColors.textMuted;

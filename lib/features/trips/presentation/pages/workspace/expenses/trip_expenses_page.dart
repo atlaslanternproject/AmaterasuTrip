@@ -64,7 +64,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
     _api.syncParticipantNames;
   }
 
-  static const _background = AmaterasuColors.surfaceDeep;
+  static const _background = AmaterasuColors.page;
   static const _cream = AmaterasuColors.textPrimary;
   static const _muted = AmaterasuColors.textSecondary;
   static const _orange = AmaterasuColors.accentBudget;
@@ -103,7 +103,12 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1050),
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 40),
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.md,
+                  AmaterasuSpacing.legacy14,
+                  AmaterasuSpacing.md,
+                  AmaterasuSpacing.legacy40,
+                ),
                 children: [
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -120,7 +125,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                         return Column(
                           children: [
                             personal,
-                            const SizedBox(height: 20),
+                            const SizedBox(height: AmaterasuSpacing.legacy20),
                             balances,
                           ],
                         );
@@ -129,18 +134,18 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(child: personal),
-                          const SizedBox(width: 20),
+                          const SizedBox(width: AmaterasuSpacing.legacy20),
                           Expanded(child: balances),
                         ],
                       );
                     },
                   ),
 
-                  const SizedBox(height: 26),
+                  const SizedBox(height: AmaterasuSpacing.legacy26),
 
                   _kindTabs(it),
 
-                  const SizedBox(height: 14),
+                  const SizedBox(height: AmaterasuSpacing.legacy14),
 
                   BudgetCategoryDashboard(
                     personal: _showPersonal,
@@ -152,7 +157,7 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                         setState(() => _filters = value),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: AmaterasuSpacing.legacy28),
 
                   _sectionHeading(
                     budgetL10n(it).btPageTripExpenseList,

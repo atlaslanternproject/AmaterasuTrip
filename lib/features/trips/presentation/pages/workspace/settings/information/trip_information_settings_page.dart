@@ -42,7 +42,7 @@ class TripInformationSettingsPage extends ConsumerStatefulWidget {
 
 class _TripInformationSettingsPageState
     extends ConsumerState<TripInformationSettingsPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _surfaceColor = AmaterasuColors.surfaceWarm;
   static const Color _borderColor = AmaterasuColors.borderAccent;
   static const Color _accentColor = AmaterasuColors.accentOrangeBright;
@@ -1070,7 +1070,7 @@ class _InformationRow extends StatelessWidget {
         ),
         if (showDivider)
           const Padding(
-            padding: EdgeInsets.only(left: 54),
+            padding: EdgeInsets.only(left: AmaterasuSpacing.legacy54),
             child: Divider(height: 1, color: AmaterasuColors.borderWarm),
           ),
       ],

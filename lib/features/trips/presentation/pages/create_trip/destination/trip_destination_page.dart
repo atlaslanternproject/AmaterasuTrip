@@ -29,7 +29,7 @@ class TripDestinationPage extends StatefulWidget {
 }
 
 class _TripDestinationPageState extends State<TripDestinationPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _creamColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = AmaterasuColors.accentFlame;

@@ -43,7 +43,10 @@ class DestinationResultCard extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: 15),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: AmaterasuSpacing.legacy15,
+          ),
           decoration: BoxDecoration(
             color: isSelected ? _selectedSurfaceColor : _surfaceColor,
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
@@ -71,10 +74,15 @@ class DestinationResultCard extends StatelessWidget {
                   color: AmaterasuLegacySurfaces.cFF120E0C,
                   borderRadius: BorderRadius.circular(AmaterasuRadius.md),
                   border: Border.all(
-                    color: isSelected ? AmaterasuLegacyTones.cFF653322 : _borderColor,
+                    color: isSelected
+                        ? AmaterasuLegacyTones.cFF653322
+                        : _borderColor,
                   ),
                 ),
-                child: Text(flag, style: const TextStyle(fontSize: AmaterasuTextSize.legacy25)),
+                child: Text(
+                  flag,
+                  style: const TextStyle(fontSize: AmaterasuTextSize.legacy25),
+                ),
               ),
               const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(

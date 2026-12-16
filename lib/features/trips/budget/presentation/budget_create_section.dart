@@ -28,7 +28,7 @@ class BudgetCreateSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
       padding: const EdgeInsets.all(AmaterasuSpacing.md),
       decoration: BoxDecoration(
         color: accent ? const Color(0xFF34241D) : const Color(0xFF2B201B),
@@ -53,7 +53,7 @@ class BudgetCreateSection extends StatelessWidget {
                 ),
                 child: Icon(icon, color: gold, size: 19),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +67,7 @@ class BudgetCreateSection extends StatelessWidget {
                       ),
                     ),
                     if (subtitle != null) ...[
-                      const SizedBox(height: 3),
+                      const SizedBox(height: AmaterasuSpacing.legacy3),
                       Text(
                         subtitle!,
                         style: const TextStyle(color: muted, fontSize: 12),

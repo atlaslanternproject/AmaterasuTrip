@@ -47,7 +47,7 @@ class _CloseDebtDialogState extends State<_CloseDebtDialog> {
               l10n.b86CloseDebtExplain,
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               key: const Key('b86-close-reason'),
               controller: _controller,

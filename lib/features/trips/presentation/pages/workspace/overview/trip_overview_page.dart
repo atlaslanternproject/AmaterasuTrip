@@ -42,7 +42,7 @@ class TripOverviewPage extends ConsumerWidget {
   /// "Now" for the phase; tests set it.
   final DateTime? now;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -40,7 +40,7 @@ extension _PersonalTripBudgetCardStateEdit on _PersonalTripBudgetCardState {
                         color: _PersonalTripBudgetCardState._muted,
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: AmaterasuSpacing.legacy18),
                     TextField(
                       controller: input,
                       enabled: !saving,
@@ -53,7 +53,7 @@ extension _PersonalTripBudgetCardStateEdit on _PersonalTripBudgetCardState {
                         border: const OutlineInputBorder(),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AmaterasuSpacing.legacy14),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
@@ -84,7 +84,7 @@ extension _PersonalTripBudgetCardStateEdit on _PersonalTripBudgetCardState {
                       ),
                     ),
                     if (error != null) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       Text(
                         error!,
                         style: const TextStyle(

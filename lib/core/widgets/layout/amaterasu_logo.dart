@@ -53,6 +53,27 @@ class AmaterasuLogo extends StatelessWidget {
         semanticLabel: name,
       );
     }
+    final text = Text(
+      name,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        fontFamily: 'NotoSerif',
+        color: AmaterasuColors.accentAmber,
+        fontSize: AmaterasuTextSize.title,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    // Blocco A (16/12): il nome intero come nella tavola, senza icona;
+    // si rimpicciolisce un poco invece di troncarsi.
+    if (amaterasuSpacesV2Enabled) {
+      return FittedBox(
+        key: const Key('amaterasu-logo-mark'),
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: text,
+      );
+    }
     return Row(
       key: const Key('amaterasu-logo-mark'),
       children: [
@@ -64,19 +85,7 @@ class AmaterasuLogo extends StatelessWidget {
           excludeFromSemantics: true,
         ),
         const SizedBox(width: AmaterasuSpacing.sm2),
-        Expanded(
-          child: Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontFamily: 'NotoSerif',
-              color: AmaterasuColors.accentAmber,
-              fontSize: AmaterasuTextSize.title,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
+        Expanded(child: text),
       ],
     );
   }

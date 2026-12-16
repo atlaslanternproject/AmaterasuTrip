@@ -58,7 +58,7 @@ extension _BudgetCategoryDashboardStateSummary
       children: [
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
           decoration: BoxDecoration(
             color: AmaterasuColors.surfaceTooltip,
             borderRadius: BorderRadius.circular(16),
@@ -75,7 +75,7 @@ extension _BudgetCategoryDashboardStateSummary
                   fontSize: 13,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AmaterasuSpacing.legacy6),
               Text(
                 visiblePrimary,
                 style: const TextStyle(
@@ -86,7 +86,7 @@ extension _BudgetCategoryDashboardStateSummary
               ),
               if (partial)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
                   child: Text(
                     l10n.b6PartialTotal,
                     style: const TextStyle(
@@ -106,7 +106,7 @@ extension _BudgetCategoryDashboardStateSummary
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -134,7 +134,7 @@ extension _BudgetCategoryDashboardStateSummary
         ),
         if (mostRecentTitle != null && mostRecentTitle.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
             child: Text(
               '${l10n.b6LatestExpense}: $mostRecentTitle',
               style: const TextStyle(
@@ -174,7 +174,7 @@ extension _BudgetCategoryDashboardStateSummary
             labels: [for (final entry in ordered) categoryLabel(entry.key)],
             currency: target,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AmaterasuSpacing.legacy14),
         ],
         for (final (index, entry) in ordered.indexed) ...[
           Row(
@@ -182,7 +182,7 @@ extension _BudgetCategoryDashboardStateSummary
               Container(
                 width: 10,
                 height: 10,
-                margin: const EdgeInsets.only(right: 8),
+                margin: const EdgeInsets.only(right: AmaterasuSpacing.sm),
                 decoration: BoxDecoration(
                   color: BudgetChartPalette.at(index),
                   shape: BoxShape.circle,
@@ -205,7 +205,7 @@ extension _BudgetCategoryDashboardStateSummary
               ),
             ],
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: AmaterasuSpacing.legacy7),
           ClipRRect(
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
@@ -215,7 +215,7 @@ extension _BudgetCategoryDashboardStateSummary
               color: BudgetChartPalette.at(index),
             ),
           ),
-          const SizedBox(height: 13),
+          const SizedBox(height: AmaterasuSpacing.legacy13),
         ],
         BudgetPlanBlock(
           api: widget.api,
@@ -227,7 +227,7 @@ extension _BudgetCategoryDashboardStateSummary
           categories: [...BudgetCategoryPicker.builtIn, ...custom.keys],
         ),
         if (trend.points.isNotEmpty && total > 0) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           Text(
             l10n.b85TrendChart,
             style: const TextStyle(
@@ -253,7 +253,7 @@ extension _BudgetCategoryDashboardStateSummary
                 ),
               ),
             ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           BudgetTrendChart(
             key: const Key('b85-trend-chart'),
             trend: trend,
@@ -262,7 +262,7 @@ extension _BudgetCategoryDashboardStateSummary
         ],
         if (partial && ordered.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
             child: Text(
               l10n.b85ChartsExcludeMissingRates,
               style: const TextStyle(
@@ -297,7 +297,7 @@ extension _BudgetCategoryDashboardStateSummary
                     ),
                   ),
                 ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AmaterasuSpacing.legacy6),
               Text(
                 l10n.b6RateDoesNotChangeDebts,
                 style: const TextStyle(

@@ -36,7 +36,7 @@ class AmaterasuOfflineCard extends ConsumerWidget {
             AmaterasuSpacing.md,
             0,
             AmaterasuSpacing.md,
-            88,
+            AmaterasuSpacing.aboveBottomBar,
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(

@@ -31,7 +31,7 @@ class TripManagementSettingsPage extends ConsumerStatefulWidget {
 
   final String tripId;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
 
   static const Color _surfaceColor = AmaterasuColors.surface;
 
@@ -757,7 +757,7 @@ class _TripManagementSettingsPageState
                         body: l10n.tripManagementFinalArchiveOwnershipBody,
                       ),
 
-                      const SizedBox(height: 26),
+                      const SizedBox(height: AmaterasuSpacing.legacy26),
 
                       _SectionTitle(l10n.tripManagementFinalStatusSection),
 
@@ -797,7 +797,7 @@ class _TripManagementSettingsPageState
                         enabled: !_working && canManageStatus,
                       ),
 
-                      const SizedBox(height: 26),
+                      const SizedBox(height: AmaterasuSpacing.legacy26),
 
                       _SectionTitle(l10n.tripManagementFinalOperationsSection),
 
@@ -813,7 +813,7 @@ class _TripManagementSettingsPageState
                         enabled: !_working && canDuplicate,
                       ),
 
-                      const SizedBox(height: 26),
+                      const SizedBox(height: AmaterasuSpacing.legacy26),
 
                       _SectionTitle(l10n.tripManagementFinalDangerSection),
 

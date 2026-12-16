@@ -33,7 +33,9 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
     barrierDismissible: false,
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(narrow ? 8 : AmaterasuSpacing.lg),
+      insetPadding: EdgeInsets.all(
+        narrow ? AmaterasuSpacing.sm : AmaterasuSpacing.lg,
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: AmaterasuLayout.formMaxWidth,

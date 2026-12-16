@@ -42,7 +42,7 @@ enum _InviteAction { copy, share, regenerate, revoke }
 
 class _TripTravellersSettingsPageState
     extends ConsumerState<TripTravellersSettingsPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _surfaceColor = AmaterasuColors.surfaceWarm;
   static const Color _surfaceRaisedColor = AmaterasuLegacySurfaces.cFF221915;
   static const Color _borderColor = AmaterasuColors.borderAccent;

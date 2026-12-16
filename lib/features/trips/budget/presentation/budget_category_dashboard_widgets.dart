@@ -18,7 +18,10 @@ extension _BudgetCategoryDashboardStateWidgets
           borderRadius: BorderRadius.circular(12),
           onTap: () => setState(() => _ownPersonal = personal),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 7),
+            padding: const EdgeInsets.symmetric(
+              vertical: AmaterasuSpacing.legacy13,
+              horizontal: AmaterasuSpacing.legacy7,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -29,7 +32,7 @@ extension _BudgetCategoryDashboardStateWidgets
                       ? _BudgetCategoryDashboardState._dark
                       : _BudgetCategoryDashboardState._muted,
                 ),
-                const SizedBox(width: 7),
+                const SizedBox(width: AmaterasuSpacing.legacy7),
                 Flexible(
                   child: Text(
                     label,
@@ -58,7 +61,7 @@ extension _BudgetCategoryDashboardStateWidgets
   }) {
     return Container(
       width: 220,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceTooltip,
         borderRadius: BorderRadius.circular(13),
@@ -75,7 +78,7 @@ extension _BudgetCategoryDashboardStateWidgets
               fontSize: 12,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AmaterasuSpacing.legacy6),
           Text(
             value,
             style: TextStyle(

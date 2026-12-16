@@ -23,7 +23,7 @@ class TripPlaceholderPage extends StatelessWidget {
   final Widget? bottomNavigationBar;
   final VoidCallback? onBack;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _surfaceColor = AmaterasuColors.surfaceWarm;
   static const Color _borderColor = AmaterasuColors.borderAccent;
   static const Color _accentColor = AmaterasuColors.accentBudget;

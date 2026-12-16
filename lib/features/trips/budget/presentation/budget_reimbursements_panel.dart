@@ -78,7 +78,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
 
     if (snapshot['status'] != 'paid') {
       return Padding(
-        padding: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
         child: Text(
           budgetL10n(_it).btRefundsDebtsBetweenTravelersBecome,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
@@ -125,7 +125,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 18),
+                const SizedBox(height: AmaterasuSpacing.legacy18),
                 const Divider(),
                 Text(
                   budgetL10n(_it).btRefundsDebtsAndReimbursements,
@@ -134,7 +134,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                     fontSize: 17,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AmaterasuSpacing.legacy6),
                 Text(
                   budgetL10n(_it).btRefundsWhoOwesMoneyCan,
                   style: const TextStyle(
@@ -142,7 +142,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                     fontSize: 12,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
 
                 if (pendingForCurrentUser.isNotEmpty) ...[
                   Text(
@@ -162,7 +162,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                             : 0;
 
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(
+                            bottom: AmaterasuSpacing.legacy10,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -179,7 +181,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                 displayCurrency: widget.displayCurrency,
                                 fontSize: 16,
                               ),
-                              const SizedBox(height: 5),
+                              const SizedBox(height: AmaterasuSpacing.legacy5),
                               for (final field in ['createdAt', 'decidedAt'])
                                 if (data[field] is Timestamp)
                                   Text(
@@ -264,7 +266,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                           BudgetPeople.isFormer(debt.creditorUid, active);
 
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
+                        padding: const EdgeInsets.only(
+                          bottom: AmaterasuSpacing.legacy14,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -275,7 +279,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                               ),
                             ),
                             Text(budgetL10n(_it).btRefundsOutstanding),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: AmaterasuSpacing.legacy3),
                             BudgetDisplayAmount(
                               expense: widget.expense,
                               minorUnits: remaining,
@@ -320,7 +324,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                             ],
                             if (involvesFormer && remaining > 0)
                               Padding(
-                                padding: const EdgeInsets.only(top: 6),
+                                padding: const EdgeInsets.only(
+                                  top: AmaterasuSpacing.legacy6,
+                                ),
                                 child: Text(
                                   l10n.b86ReadOnlyFormer,
                                   style: const TextStyle(
@@ -433,7 +439,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                         }
 
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.only(
+                            bottom: AmaterasuSpacing.sm,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -451,7 +459,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                 displayCurrency: widget.displayCurrency,
                                 fontSize: 15,
                               ),
-                              const SizedBox(height: 5),
+                              const SizedBox(height: AmaterasuSpacing.legacy5),
                               if (status == BudgetSnapshotDebts.writtenOff) ...[
                                 if (data['decidedByUid'] is String)
                                   Text(
@@ -486,7 +494,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                 if (_busy) const AmaterasuLoader(),
                 if (_message != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 8),
+                    padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
                     child: Text(
                       _message!,
                       style: const TextStyle(color: AmaterasuColors.accentGold),

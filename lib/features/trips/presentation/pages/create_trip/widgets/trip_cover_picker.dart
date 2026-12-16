@@ -85,7 +85,7 @@ class TripCoverPicker extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AmaterasuSpacing.legacy18,
-                      vertical: 11,
+                      vertical: AmaterasuSpacing.legacy11,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -97,7 +97,7 @@ class TripCoverPicker extends StatelessWidget {
                           size: 20,
                           color: _creamColor,
                         ),
-                        const SizedBox(width: 9),
+                        const SizedBox(width: AmaterasuSpacing.legacy9),
                         Text(
                           changePhotoLabel,
                           style: const TextStyle(

@@ -108,7 +108,7 @@ class _BudgetUserSettlementSummaryState
 
     if (_loading || !_expenses.keys.every(_loadedRefundIds.contains)) {
       return const Padding(
-        padding: EdgeInsets.all(14),
+        padding: EdgeInsets.all(AmaterasuSpacing.legacy14),
         child: AmaterasuLoader(),
       );
     }
@@ -216,7 +216,7 @@ class _BudgetUserSettlementSummaryState
                       ),
                       child: Icon(icon, color: accent, size: 21),
                     ),
-                    const SizedBox(width: 11),
+                    const SizedBox(width: AmaterasuSpacing.legacy11),
                     Expanded(child: _heading(title)),
                     Text(
                       '${rows.length}',
@@ -224,10 +224,12 @@ class _BudgetUserSettlementSummaryState
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: AmaterasuSpacing.legacy15),
                 if (rows.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.sm2,
+                    ),
                     child: Row(
                       children: [
                         const Icon(
@@ -247,7 +249,9 @@ class _BudgetUserSettlementSummaryState
                   ),
                 for (final row in rows) ...[
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.sm,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -276,7 +280,9 @@ class _BudgetUserSettlementSummaryState
                         ),
                         if ((pending[row.currency]?[row.person] ?? 0) > 0)
                           Padding(
-                            padding: const EdgeInsets.only(top: 5),
+                            padding: const EdgeInsets.only(
+                              top: AmaterasuSpacing.legacy5,
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -326,13 +332,13 @@ class _BudgetUserSettlementSummaryState
         return Card(
           color: AmaterasuColors.surfaceRaised,
           elevation: 0,
-          margin: const EdgeInsets.symmetric(vertical: 8),
+          margin: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
             side: const BorderSide(color: AmaterasuColors.borderStrong),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -360,7 +366,7 @@ class _BudgetUserSettlementSummaryState
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AmaterasuSpacing.legacy20),
                 if (BudgetUserBalances.rows(incoming).isEmpty &&
                     BudgetUserBalances.rows(outgoing).isEmpty)
                   Row(
@@ -429,7 +435,9 @@ class _BudgetUserSettlementSummaryState
                       setState(() => _showMovements = !_showMovements);
                     },
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.xs,
+                      ),
                       child: Row(
                         children: [
                           const Icon(
@@ -437,7 +445,7 @@ class _BudgetUserSettlementSummaryState
                             color: _gold,
                             size: 22,
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: AmaterasuSpacing.legacy10),
                           Expanded(
                             child: Text(
                               l10n.budgetMovementHistory,
@@ -462,7 +470,7 @@ class _BudgetUserSettlementSummaryState
                     ),
                   ),
                   if (_showMovements) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     if (movements.isEmpty)
                       Text(
                         l10n.budgetNoMovements,

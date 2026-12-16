@@ -131,12 +131,12 @@ class _BudgetPaymentMethodsEditorState
           budgetL10n(it).btMethodsRecordHowYouPaid,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         for (final row in _rows)
           Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
             child: Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
               decoration: BoxDecoration(
                 color: const Color(0xFF2C211C),
                 borderRadius: BorderRadius.circular(12),
@@ -166,7 +166,7 @@ class _BudgetPaymentMethodsEditorState
                           }
                         : null,
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: AmaterasuSpacing.legacy10),
                   TextField(
                     controller: row.amount,
                     enabled: widget.enabled,
@@ -204,7 +204,7 @@ class _BudgetPaymentMethodsEditorState
                     ),
                   ],
                   if (row.method == BudgetPaymentMethod.other) ...[
-                    const SizedBox(height: 10),
+                    const SizedBox(height: AmaterasuSpacing.legacy10),
                     TextField(
                       controller: row.other,
                       enabled: widget.enabled,

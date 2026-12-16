@@ -28,7 +28,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
   bool _consentExpanded = false;
   bool _exportExpanded = false;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _subtitleColor = AmaterasuColors.textMuted;
 

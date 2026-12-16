@@ -5,6 +5,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import '../calculations/budget_money_formatter.dart';
@@ -78,7 +79,7 @@ class _BudgetHistoryListState extends State<BudgetHistoryList> {
       builder: (context, result) {
         if (result.hasError) {
           return Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
             child: Text(
               l10n.b86HistoryError,
               style: const TextStyle(color: BudgetDialogChrome.muted),
@@ -89,7 +90,7 @@ class _BudgetHistoryListState extends State<BudgetHistoryList> {
         final (data, live) = result.data!;
         if (data.events.isEmpty) {
           return Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
             child: Text(
               l10n.b86HistoryEmpty,
               style: const TextStyle(color: BudgetDialogChrome.muted),

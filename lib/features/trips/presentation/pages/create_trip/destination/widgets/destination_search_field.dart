@@ -67,7 +67,7 @@ class DestinationSearchField extends StatelessWidget {
         fillColor: _surfaceColor,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AmaterasuSpacing.md,
-          vertical: 17,
+          vertical: AmaterasuSpacing.legacy17,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),

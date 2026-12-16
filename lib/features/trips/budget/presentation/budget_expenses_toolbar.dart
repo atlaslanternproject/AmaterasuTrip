@@ -94,12 +94,12 @@ abstract final class BudgetExpensesToolbar {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AmaterasuSpacing.legacy6),
                     Text(
                       budgetL10n(it).btToolbarCustomizeHowYouView,
                       style: const TextStyle(color: _muted),
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: AmaterasuSpacing.legacy22),
                     Text(
                       budgetL10n(it).btToolbarDisplayCurrency,
                       style: const TextStyle(
@@ -122,12 +122,12 @@ abstract final class BudgetExpensesToolbar {
                       },
                       label: Text(currency),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AmaterasuSpacing.legacy6),
                     Text(
                       budgetL10n(it).btToolbarOriginalAmountsRemainUnchanged,
                       style: const TextStyle(color: _muted, fontSize: 12),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AmaterasuSpacing.legacy20),
                     _field(
                       label: budgetL10n(it).btToolbarSortExpenses,
                       value: draft.sort,
@@ -140,7 +140,7 @@ abstract final class BudgetExpensesToolbar {
                       onChanged: (value) =>
                           update(() => draft = draft.copyWith(sort: value)),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AmaterasuSpacing.legacy14),
                     _field(
                       label: budgetL10n(it).btCategoryLabel,
                       value: draft.category,
@@ -148,7 +148,7 @@ abstract final class BudgetExpensesToolbar {
                       onChanged: (value) =>
                           update(() => draft = draft.copyWith(category: value)),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AmaterasuSpacing.legacy14),
                     _field(
                       label: budgetL10n(it).btStatusLabel,
                       value: draft.status,
@@ -161,7 +161,7 @@ abstract final class BudgetExpensesToolbar {
                       onChanged: (value) =>
                           update(() => draft = draft.copyWith(status: value)),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AmaterasuSpacing.legacy14),
                     _field(
                       label: budgetL10n(it).btToolbarPeriod,
                       value: draft.days.toString(),
@@ -174,7 +174,7 @@ abstract final class BudgetExpensesToolbar {
                         () => draft = draft.copyWith(days: int.parse(value)),
                       ),
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: AmaterasuSpacing.legacy22),
                     Row(
                       children: [
                         TextButton(
@@ -206,7 +206,9 @@ abstract final class BudgetExpensesToolbar {
                     ),
                     if (draft.sort.startsWith('amount-'))
                       Padding(
-                        padding: const EdgeInsets.only(top: 8),
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.sm,
+                        ),
                         child: Text(
                           budgetL10n(it).btToolbarAmountsSortedWithinEach,
                           style: const TextStyle(color: _muted, fontSize: 12),

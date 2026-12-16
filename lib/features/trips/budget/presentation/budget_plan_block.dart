@@ -6,6 +6,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -139,8 +140,13 @@ class BudgetPlanBlock extends StatelessWidget {
                       Container(
                         key: const Key('budget-plan-alert'),
                         width: double.infinity,
-                        margin: const EdgeInsets.only(top: 6, bottom: 6),
-                        padding: const EdgeInsets.all(10),
+                        margin: const EdgeInsets.only(
+                          top: AmaterasuSpacing.legacy6,
+                          bottom: AmaterasuSpacing.legacy6,
+                        ),
+                        padding: const EdgeInsets.all(
+                          AmaterasuSpacing.legacy10,
+                        ),
                         decoration: BoxDecoration(
                           color: AmaterasuColors.error.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(12),
@@ -159,7 +165,7 @@ class BudgetPlanBlock extends StatelessWidget {
                         ),
                       ),
                     for (final row in rows) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AmaterasuSpacing.sm),
                       Text(
                         '${labelOf(row.category)} · '
                         '${l10n.budgetPlanLine(money(row.spent), money(row.planned))}',
@@ -178,7 +184,7 @@ class BudgetPlanBlock extends StatelessWidget {
                             fontSize: 12,
                           ),
                         ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AmaterasuSpacing.xs),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(999),
                         child: LinearProgressIndicator(
@@ -193,7 +199,7 @@ class BudgetPlanBlock extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 14),
+                    const SizedBox(height: AmaterasuSpacing.legacy14),
                   ],
                 );
               },

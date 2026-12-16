@@ -28,7 +28,7 @@ class GoogleDriveFolderBrowserPage extends ConsumerStatefulWidget {
 
 class _GoogleDriveFolderBrowserPageState
     extends ConsumerState<GoogleDriveFolderBrowserPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
   static const Color _surfaceStrongColor = AmaterasuColors.surfaceRaised;
   static const Color _borderColor = AmaterasuColors.surfaceHigh;
@@ -344,7 +344,7 @@ class _GoogleDriveFolderBrowserPageState
               size: 24,
             ),
           ),
-          const SizedBox(width: 13),
+          const SizedBox(width: AmaterasuSpacing.legacy13),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,7 +479,7 @@ class _GoogleDriveFolderBrowserPageState
             child: Ink(
               padding: const EdgeInsets.symmetric(
                 horizontal: AmaterasuSpacing.legacy14,
-                vertical: 13,
+                vertical: AmaterasuSpacing.legacy13,
               ),
               decoration: BoxDecoration(
                 color: _surfaceColor,
@@ -493,7 +493,7 @@ class _GoogleDriveFolderBrowserPageState
                     color: _accentColor,
                     size: 25,
                   ),
-                  const SizedBox(width: 13),
+                  const SizedBox(width: AmaterasuSpacing.legacy13),
                   Expanded(
                     child: Text(
                       folder.name,
@@ -599,7 +599,9 @@ class _GoogleDriveFolderBrowserPageState
               backgroundColor: _accentColor,
               foregroundColor: AmaterasuColors.white,
               disabledBackgroundColor: _accentColor.withValues(alpha: 0.35),
-              padding: const EdgeInsets.symmetric(vertical: 15),
+              padding: const EdgeInsets.symmetric(
+                vertical: AmaterasuSpacing.legacy15,
+              ),
             ),
             icon: _creatingTripFolder
                 ? const SizedBox(

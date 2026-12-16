@@ -2,6 +2,7 @@
 // (registrato e verificato dal server).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'budget_api.dart';
@@ -88,7 +89,7 @@ class _BudgetFxManualDialogState extends State<BudgetFxManualDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('1 ${widget.from} → ${widget.to}'),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               controller: _rate,
               keyboardType: const TextInputType.numberWithOptions(
@@ -99,7 +100,7 @@ class _BudgetFxManualDialogState extends State<BudgetFxManualDialog> {
                 border: const OutlineInputBorder(),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               controller: _reason,
               maxLength: 400,

@@ -94,7 +94,7 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
     final members = ref.watch(tripAuditMembersProvider(widget.tripId));
     const muted = TextStyle(color: AmaterasuColors.textSecondary);
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
@@ -109,15 +109,25 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: ListView(
                     key: const Key('audit-page'),
-                    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.xs, AmaterasuSpacing.md, AmaterasuSpacing.xl),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xs,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
                       Text(l10n.auditIntro, style: muted),
                       if (amaterasuToolsV2Enabled) ...[
                         const SizedBox(height: AmaterasuSpacing.sm),
-                        TripAuditViews(filters: _filters.value, onChanged: _apply),
+                        TripAuditViews(
+                          filters: _filters.value,
+                          onChanged: _apply,
+                        ),
                       ],
                       const SizedBox(height: AmaterasuSpacing.sm),
                       ValueListenableBuilder(
@@ -132,7 +142,9 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                             onChanged: _apply,
                           ),
                           onClear: () => _apply(const TripAuditFilters()),
-                          padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AmaterasuSpacing.sm,
+                          ),
                         ),
                       ),
                       if (_expenses)

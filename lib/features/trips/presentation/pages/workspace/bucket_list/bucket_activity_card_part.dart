@@ -254,7 +254,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
             ],
           ),
           if (item.usefulLinks.isNotEmpty) ...[
-            const SizedBox(height: 9),
+            const SizedBox(height: AmaterasuSpacing.legacy9),
             Wrap(
               spacing: 8,
               runSpacing: 5,
@@ -296,7 +296,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
               ),
             ),
           ],
-          const SizedBox(height: 15),
+          const SizedBox(height: AmaterasuSpacing.legacy15),
           Row(
             children: [
               Expanded(
@@ -321,7 +321,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
               ),
             ],
           ),
-          const SizedBox(height: 9),
+          const SizedBox(height: AmaterasuSpacing.legacy9),
           Row(
             children: BucketPriority.values.map((priority) {
               final selected = priority == myVote;
@@ -390,7 +390,7 @@ extension _BucketActivityCard on _TripBucketListPageState {
               ),
             ],
           ),
-          const SizedBox(height: 13),
+          const SizedBox(height: AmaterasuSpacing.legacy13),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(

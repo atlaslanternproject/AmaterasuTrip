@@ -108,7 +108,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
           : body(list),
     );
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       floatingActionButton: amaterasuFloatingAdd(
         context,
         keyPrefix: keyPrefix,

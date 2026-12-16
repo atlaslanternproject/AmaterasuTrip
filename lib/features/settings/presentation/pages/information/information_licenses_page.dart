@@ -24,7 +24,7 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
   final List<LicenseEntry> _licenses = [];
   bool _loading = true;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _sectionColor = AmaterasuColors.surface;
   static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _accentColor = AmaterasuColors.accentSettings;

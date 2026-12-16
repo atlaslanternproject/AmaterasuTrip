@@ -29,7 +29,7 @@ class TripPrivacySettingsPage extends ConsumerWidget {
 
   final String tripId;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
 
   static const Color _accentColor = AmaterasuColors.accentSettings;
 

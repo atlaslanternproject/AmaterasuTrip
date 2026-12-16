@@ -21,7 +21,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
 
   static const Color _titleColor = AmaterasuColors.textPrimary;
 

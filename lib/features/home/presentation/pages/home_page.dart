@@ -57,7 +57,7 @@ class HomePage extends ConsumerWidget {
     final trips = ref.watch(userTripsProvider);
     void create() => context.push('/trips/create');
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,

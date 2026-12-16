@@ -39,7 +39,10 @@ class TripCurrencySelector extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: AmaterasuSpacing.legacy13,
+          ),
           decoration: BoxDecoration(
             color: _surfaceColor,
             borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
@@ -59,7 +62,9 @@ class TripCurrencySelector extends StatelessWidget {
                     ? FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Padding(
-                          padding: const EdgeInsets.all(AmaterasuSpacing.legacy5),
+                          padding: const EdgeInsets.all(
+                            AmaterasuSpacing.legacy5,
+                          ),
                           child: Text(
                             symbol!,
                             style: const TextStyle(

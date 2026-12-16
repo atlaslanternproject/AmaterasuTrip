@@ -58,7 +58,7 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
     final names = ref.watch(tripStaysMemberNamesProvider(widget.tripId));
     final f = _filters.value;
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [

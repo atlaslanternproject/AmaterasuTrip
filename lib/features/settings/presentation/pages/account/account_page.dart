@@ -27,7 +27,7 @@ class _AccountPageState extends State<AccountPage> {
   bool _passwordExpanded = false;
   bool _deleteExpanded = false;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _titleColor = AmaterasuColors.textPrimary;
 
   @override

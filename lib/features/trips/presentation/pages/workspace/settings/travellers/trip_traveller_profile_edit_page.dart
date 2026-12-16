@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/features/trips/models/trip_member.dart';
 import 'package:amaterasutrip/features/trips/models/trip_organizational_profile.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_member_provider.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -31,7 +32,9 @@ class TripTravellerProfileEditPage extends ConsumerStatefulWidget {
 
 class _TripTravellerProfileEditPageState
     extends ConsumerState<TripTravellerProfileEditPage> {
-  static const _background = AmaterasuLegacySurfaces.cFF120E0B;
+  static const _background = amaterasuSpacesV2Enabled
+      ? AmaterasuColors.background
+      : AmaterasuLegacySurfaces.cFF120E0B;
   static const _surface = AmaterasuLegacySurfaces.cFF211812;
   static const _cream = AmaterasuLegacyTones.cFFF4E7D3;
   static const _muted = AmaterasuLegacyTones.cFFCDBDA8;
@@ -401,7 +404,9 @@ class _TripTravellerProfileEditPageState
                           style: FilledButton.styleFrom(
                             backgroundColor: _vermilion,
                             foregroundColor: _cream,
-                            padding: const EdgeInsets.symmetric(vertical: 17),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AmaterasuSpacing.legacy17,
+                            ),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),

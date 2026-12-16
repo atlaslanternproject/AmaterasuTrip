@@ -1,6 +1,7 @@
 // Stile comune dei dialoghi del budget (sfondo, bordi, titoli).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
@@ -22,13 +23,28 @@ abstract final class BudgetDialogChrome {
   );
 
   static const insetPadding = EdgeInsets.symmetric(
-    horizontal: 16,
-    vertical: 20,
+    horizontal: AmaterasuSpacing.md,
+    vertical: AmaterasuSpacing.legacy20,
   );
 
-  static const titlePadding = EdgeInsets.fromLTRB(22, 20, 22, 10);
-  static const contentPadding = EdgeInsets.fromLTRB(22, 8, 22, 12);
-  static const actionsPadding = EdgeInsets.fromLTRB(18, 4, 18, 16);
+  static const titlePadding = EdgeInsets.fromLTRB(
+    AmaterasuSpacing.legacy22,
+    AmaterasuSpacing.legacy20,
+    AmaterasuSpacing.legacy22,
+    AmaterasuSpacing.legacy10,
+  );
+  static const contentPadding = EdgeInsets.fromLTRB(
+    AmaterasuSpacing.legacy22,
+    AmaterasuSpacing.sm,
+    AmaterasuSpacing.legacy22,
+    AmaterasuSpacing.sm2,
+  );
+  static const actionsPadding = EdgeInsets.fromLTRB(
+    AmaterasuSpacing.legacy18,
+    AmaterasuSpacing.xs,
+    AmaterasuSpacing.legacy18,
+    AmaterasuSpacing.md,
+  );
 
   static Widget header({
     required String title,
@@ -48,7 +64,7 @@ abstract final class BudgetDialogChrome {
           ),
           child: Icon(icon, size: 21, color: gold),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AmaterasuSpacing.sm2),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +78,7 @@ abstract final class BudgetDialogChrome {
                 ),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 3),
+                const SizedBox(height: AmaterasuSpacing.legacy3),
                 Text(
                   subtitle,
                   style: const TextStyle(color: muted, fontSize: 12),
@@ -82,7 +98,7 @@ abstract final class BudgetDialogChrome {
     bool initiallyExpanded = false,
   }) {
     return Container(
-      margin: const EdgeInsets.only(top: 10),
+      margin: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
       decoration: BoxDecoration(
         color: surface,
         borderRadius: BorderRadius.circular(AmaterasuRadius.md),
@@ -101,10 +117,15 @@ abstract final class BudgetDialogChrome {
             iconColor: gold,
             collapsedIconColor: muted,
             tilePadding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 2,
+              horizontal: AmaterasuSpacing.legacy14,
+              vertical: AmaterasuSpacing.legacy2,
             ),
-            childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 16),
+            childrenPadding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy14,
+              0,
+              AmaterasuSpacing.legacy14,
+              AmaterasuSpacing.md,
+            ),
             leading: Icon(icon, size: 19, color: gold),
             title: Text(
               title,

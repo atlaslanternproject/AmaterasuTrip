@@ -78,7 +78,7 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
     final l10n = AppLocalizations.of(context)!;
     final query = _field.text.trim();
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
@@ -105,9 +105,16 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.md,
+                0,
+                AmaterasuSpacing.md,
+                AmaterasuSpacing.sm,
+              ),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                constraints: const BoxConstraints(
+                  maxWidth: AmaterasuLayout.listMaxWidth,
+                ),
                 child: TextField(
                   key: const Key('search-field'),
                   controller: _field,
@@ -134,7 +141,9 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: query.isEmpty
                       ? TripSearchStart(
                           recent: _recent,

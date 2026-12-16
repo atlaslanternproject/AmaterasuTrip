@@ -133,8 +133,11 @@ extension _PersonalTripBudgetCardStateSpending on _PersonalTripBudgetCardState {
   Widget _panel(Widget content) {
     return Card(
       color: _PersonalTripBudgetCardState._background,
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      child: Padding(padding: const EdgeInsets.all(18), child: content),
+      margin: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
+      child: Padding(
+        padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
+        child: content,
+      ),
     );
   }
 }

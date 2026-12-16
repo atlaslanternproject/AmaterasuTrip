@@ -131,7 +131,7 @@ extension _BudgetReimbursementsPanelStateActions
         ),
         for (final entry in entries)
           Padding(
-            padding: const EdgeInsets.only(top: 3),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy3),
             child: Text(
               '${_methodLabel(entry.method)}'
               '${entry.otherLabel == null ? "" : " (${entry.otherLabel})"}'

@@ -68,7 +68,7 @@ class _InformationCreditsSubItem extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AmaterasuSpacing.legacy14,
-        vertical: 13,
+        vertical: AmaterasuSpacing.legacy13,
       ),
       child: Row(
         children: [

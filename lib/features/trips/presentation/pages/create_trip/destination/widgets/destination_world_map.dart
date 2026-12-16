@@ -242,12 +242,14 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                     child: Center(
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 13,
+                          horizontal: AmaterasuSpacing.legacy13,
                           vertical: AmaterasuSpacing.sm,
                         ),
                         decoration: BoxDecoration(
                           color: AmaterasuColors.surfaceDeepOverlay,
-                          borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
+                          borderRadius: BorderRadius.circular(
+                            AmaterasuRadius.pill,
+                          ),
                           border: Border.all(
                             color: _accentColor.withValues(alpha: 0.35),
                           ),
@@ -288,7 +290,9 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                       ),
                       decoration: BoxDecoration(
                         color: AmaterasuColors.surfaceDeepOverlay,
-                        borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.pill,
+                        ),
                         border: Border.all(
                           color: _accentColor.withValues(alpha: 0.45),
                         ),

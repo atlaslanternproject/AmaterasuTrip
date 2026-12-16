@@ -141,7 +141,7 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
                 fillColor: _fieldColor,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: AmaterasuSpacing.md,
-                  vertical: 15,
+                  vertical: AmaterasuSpacing.legacy15,
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
