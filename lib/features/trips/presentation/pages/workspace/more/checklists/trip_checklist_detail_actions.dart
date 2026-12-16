@@ -54,30 +54,27 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
 
   Future<void> _addCategory(TripChecklist list, AppLocalizations l10n) async {
     final controller = TextEditingController();
-    final name = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AmaterasuColors.surfaceCard,
-        title: Text(l10n.checklistAddCategory),
-        content: TextField(
-          key: const Key('checklist-category-name'),
-          controller: controller,
-          autofocus: true,
-          maxLength: 60,
-        ),
-        actions: [
-          AmaterasuButton.tertiary(
-            onPressed: () => Navigator.pop(dialogContext),
-            label: l10n.sectionsCancel,
-          ),
-          AmaterasuButton.primary(
-            key: const Key('checklist-category-save'),
-            onPressed: () =>
-                Navigator.pop(dialogContext, controller.text.trim()),
-            label: l10n.sectionsSave,
-          ),
-        ],
+    final name = await showAmaterasuFormDialog<String>(
+      context,
+      backgroundColor: AmaterasuColors.surfaceCard,
+      title: (dialogContext) => Text(l10n.checklistAddCategory),
+      content: (dialogContext) => TextField(
+        key: const Key('checklist-category-name'),
+        controller: controller,
+        autofocus: true,
+        maxLength: 60,
       ),
+      actions: (dialogContext) => [
+        AmaterasuButton.tertiary(
+          onPressed: () => Navigator.pop(dialogContext),
+          label: l10n.sectionsCancel,
+        ),
+        AmaterasuButton.primary(
+          key: const Key('checklist-category-save'),
+          onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
+          label: l10n.sectionsSave,
+        ),
+      ],
     );
     controller.dispose();
     if (name == null || name.isEmpty || list.shownCategories.contains(name)) {

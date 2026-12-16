@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_form_dialog.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -51,85 +52,83 @@ Future<void> showAmaterasuContactDialog(
 
   final site = website;
 
-  return showDialog<void>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      key: Key('$keyPrefix-dialog'),
-      backgroundColor: AmaterasuColors.surfaceCard,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
-      ),
-      title: Text(
-        title,
-        style: const TextStyle(
-          color: AmaterasuColors.textPrimary,
-          fontSize: AmaterasuTextSize.legacy18,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      content: SizedBox(
-        width: 420,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (phone != null)
-              AmaterasuContactRow(
-                keyPrefix: keyPrefix,
-                id: 'phone',
-                icon: (amaterasuRoundedIconsEnabled
-                    ? Icons.phone_rounded
-                    : Icons.phone_outlined),
-                label: l10n.placesContactPhone,
-                value: phone,
-                actionLabel: l10n.placesContactCall,
-                onAction: () => launchApp(
-                  Uri(
-                    scheme: 'tel',
-                    path: phone.replaceAll(RegExp(r'[^0-9+]'), ''),
-                  ),
-                ),
-                onCopy: () => copy(phone),
-              ),
-            if (email != null)
-              AmaterasuContactRow(
-                keyPrefix: keyPrefix,
-                id: 'email',
-                icon: (amaterasuRoundedIconsEnabled
-                    ? Icons.mail_rounded
-                    : Icons.mail_outline),
-                label: l10n.placesContactEmail,
-                value: email,
-                actionLabel: l10n.placesContactWrite,
-                onAction: () => launchApp(Uri(scheme: 'mailto', path: email)),
-                onCopy: () => copy(email),
-              ),
-            if (site != null)
-              AmaterasuContactRow(
-                keyPrefix: keyPrefix,
-                id: 'site',
-                icon: Icons.language_rounded,
-                label: l10n.placesContactWebsite,
-                value: site,
-                actionLabel: l10n.placesContactOpen,
-                onAction: () => AmaterasuLinkOpener.openWebLink(
-                  context,
-                  site,
-                  invalidMessage: l10n.commonLinkInvalid,
-                  failedMessage: l10n.commonLinkOpenFailed,
-                  copyLabel: l10n.commonLinkCopy,
-                  launch: open,
-                ),
-                onCopy: () => copy(site),
-              ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: Text(l10n.placesContactClose),
-        ),
-      ],
+  return showAmaterasuFormDialog<void>(
+    context,
+    key: Key('$keyPrefix-dialog'),
+    backgroundColor: AmaterasuColors.surfaceCard,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
     ),
+    title: (dialogContext) => Text(
+      title,
+      style: const TextStyle(
+        color: AmaterasuColors.textPrimary,
+        fontSize: AmaterasuTextSize.legacy18,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+    content: (dialogContext) => SizedBox(
+      width: 420,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (phone != null)
+            AmaterasuContactRow(
+              keyPrefix: keyPrefix,
+              id: 'phone',
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.phone_rounded
+                  : Icons.phone_outlined),
+              label: l10n.placesContactPhone,
+              value: phone,
+              actionLabel: l10n.placesContactCall,
+              onAction: () => launchApp(
+                Uri(
+                  scheme: 'tel',
+                  path: phone.replaceAll(RegExp(r'[^0-9+]'), ''),
+                ),
+              ),
+              onCopy: () => copy(phone),
+            ),
+          if (email != null)
+            AmaterasuContactRow(
+              keyPrefix: keyPrefix,
+              id: 'email',
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.mail_rounded
+                  : Icons.mail_outline),
+              label: l10n.placesContactEmail,
+              value: email,
+              actionLabel: l10n.placesContactWrite,
+              onAction: () => launchApp(Uri(scheme: 'mailto', path: email)),
+              onCopy: () => copy(email),
+            ),
+          if (site != null)
+            AmaterasuContactRow(
+              keyPrefix: keyPrefix,
+              id: 'site',
+              icon: Icons.language_rounded,
+              label: l10n.placesContactWebsite,
+              value: site,
+              actionLabel: l10n.placesContactOpen,
+              onAction: () => AmaterasuLinkOpener.openWebLink(
+                context,
+                site,
+                invalidMessage: l10n.commonLinkInvalid,
+                failedMessage: l10n.commonLinkOpenFailed,
+                copyLabel: l10n.commonLinkCopy,
+                launch: open,
+              ),
+              onCopy: () => copy(site),
+            ),
+        ],
+      ),
+    ),
+    actions: (dialogContext) => [
+      TextButton(
+        onPressed: () => Navigator.pop(dialogContext),
+        child: Text(l10n.placesContactClose),
+      ),
+    ],
   );
 }

@@ -8,6 +8,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_form_dialog.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -119,56 +120,54 @@ Future<(String, bool)?> pickTripSectionExpense(
         ),
         onTap: () => Navigator.pop(dialog, (doc.id, personal)),
       );
-  return showDialog<(String, bool)>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      title: Text(
-        l10n.sectionsExpensePickAnyTitle,
-        style: const TextStyle(color: AmaterasuColors.textPrimary),
-      ),
-      content: SizedBox(
-        width: 460,
-        child: StreamBuilder(
-          stream: api.sharedExpenses(),
-          builder: (context, shared) => StreamBuilder(
-            stream: api.privateExpenses(),
-            builder: (context, mine) {
-              if (shared.hasError && mine.hasError) {
-                return Text(l10n.sectionsExpenseLoadError);
-              }
-              if (!shared.hasData && !mine.hasData) {
-                return const AmaterasuLoader();
-              }
-              final group = [
-                for (final d in shared.data?.docs ?? const <TripExpenseDoc>[])
-                  if (_active(d.data())) d,
-              ];
-              final personal = [
-                for (final d in mine.data?.docs ?? const <TripExpenseDoc>[])
-                  if (_active(d.data())) d,
-              ];
-              if (group.isEmpty && personal.isEmpty) {
-                return Text(l10n.sectionsExpensePickEmpty);
-              }
-              return ListView(
-                shrinkWrap: true,
-                children: [
-                  for (final d in group) tile(dialog, d, false),
-                  for (final d in personal) tile(dialog, d, true),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-      actions: [
-        AmaterasuButton.tertiary(
-          onPressed: () => Navigator.pop(dialog),
-          label: l10n.sectionsCancel,
-        ),
-      ],
+  return showAmaterasuFormDialog<(String, bool)>(
+    context,
+    backgroundColor: AmaterasuColors.surfaceCard,
+    title: (dialog) => Text(
+      l10n.sectionsExpensePickAnyTitle,
+      style: const TextStyle(color: AmaterasuColors.textPrimary),
     ),
+    content: (dialog) => SizedBox(
+      width: 460,
+      child: StreamBuilder(
+        stream: api.sharedExpenses(),
+        builder: (context, shared) => StreamBuilder(
+          stream: api.privateExpenses(),
+          builder: (context, mine) {
+            if (shared.hasError && mine.hasError) {
+              return Text(l10n.sectionsExpenseLoadError);
+            }
+            if (!shared.hasData && !mine.hasData) {
+              return const AmaterasuLoader();
+            }
+            final group = [
+              for (final d in shared.data?.docs ?? const <TripExpenseDoc>[])
+                if (_active(d.data())) d,
+            ];
+            final personal = [
+              for (final d in mine.data?.docs ?? const <TripExpenseDoc>[])
+                if (_active(d.data())) d,
+            ];
+            if (group.isEmpty && personal.isEmpty) {
+              return Text(l10n.sectionsExpensePickEmpty);
+            }
+            return ListView(
+              shrinkWrap: true,
+              children: [
+                for (final d in group) tile(dialog, d, false),
+                for (final d in personal) tile(dialog, d, true),
+              ],
+            );
+          },
+        ),
+      ),
+    ),
+    actions: (dialog) => [
+      AmaterasuButton.tertiary(
+        onPressed: () => Navigator.pop(dialog),
+        label: l10n.sectionsCancel,
+      ),
+    ],
   );
 }
 

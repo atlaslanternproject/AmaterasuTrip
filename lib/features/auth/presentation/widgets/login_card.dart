@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_form_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -55,44 +56,37 @@ class _LoginCardState extends ConsumerState<LoginCard> {
 
   void _forgotPassword() {
     final l10n = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text(l10n.authForgotPassword),
-          content: TextField(
-            controller: resetEmailController,
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(hintText: l10n.authInsertEmail),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: Text(l10n.authCancel),
-            ),
-            TextButton(
-              onPressed: () async {
-                try {
-                  await FirebaseAuth.instance.sendPasswordResetEmail(
-                    email: resetEmailController.text.trim(),
-                  );
-                  if (!context.mounted) return;
-                  Navigator.pop(context);
-                  showAmaterasuMessage(
-                    context,
-                    l10n.authPasswordResetEmailSent,
-                  );
-                } on FirebaseAuthException catch (e) {
-                  debugPrint("RESET PASSWORD ERRORE: ${e.code}");
-                }
-              },
-              child: Text(l10n.authContinue),
-            ),
-          ],
-        );
-      },
+    showAmaterasuFormDialog(
+      context,
+      title: (context) => Text(l10n.authForgotPassword),
+      content: (context) => TextField(
+        controller: resetEmailController,
+        keyboardType: TextInputType.emailAddress,
+        decoration: InputDecoration(hintText: l10n.authInsertEmail),
+      ),
+      actions: (context) => [
+        TextButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: Text(l10n.authCancel),
+        ),
+        TextButton(
+          onPressed: () async {
+            try {
+              await FirebaseAuth.instance.sendPasswordResetEmail(
+                email: resetEmailController.text.trim(),
+              );
+              if (!context.mounted) return;
+              Navigator.pop(context);
+              showAmaterasuMessage(context, l10n.authPasswordResetEmailSent);
+            } on FirebaseAuthException catch (e) {
+              debugPrint("RESET PASSWORD ERRORE: ${e.code}");
+            }
+          },
+          child: Text(l10n.authContinue),
+        ),
+      ],
     );
   }
 
