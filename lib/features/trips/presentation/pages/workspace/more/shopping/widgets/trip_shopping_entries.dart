@@ -1,6 +1,7 @@
 // Shopping e valigia nelle viste: come appare una voce da comprare (per
 // chi, dove, budget stimato, prezzo reale, comprato) e una voce della
-// valigia (per chi, quantità, messa in valigia), più la casella da spuntare.
+// valigia (per chi, quantità, messa in valigia); la casella "Comprato" sta in
+// trip_section_done_box.dart.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -14,8 +15,9 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_label
 import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
+
+export 'trip_section_done_box.dart';
 
 TripSectionEntry tripShoppingEntry(
   BuildContext context,
@@ -38,6 +40,10 @@ TripSectionEntry tripShoppingEntry(
     ?item.forText,
   ].join(', ');
   final boughtBy = item.boughtByUid;
+  // Sesto giro (G13): a linked expense means bought (only shown, the saved
+  // data do not change).
+  final bought =
+      item.bought || (amaterasuShoppingV2Enabled && item.expenseId != null);
   return TripSectionEntry(
     id: item.id,
     icon: (amaterasuRoundedIconsEnabled
@@ -46,13 +52,11 @@ TripSectionEntry tripShoppingEntry(
     title: item.name,
     subtitle: item.where,
     highlight: recipients.isEmpty ? null : l10n.shoppingForValue(recipients),
-    inactive: item.bought,
+    inactive: bought,
     chips: [
       TripSectionChip(
-        label: item.bought ? l10n.shoppingBought : l10n.shoppingToBuy,
-        color: item.bought
-            ? AmaterasuColors.success
-            : AmaterasuColors.accentGold,
+        label: bought ? l10n.shoppingBought : l10n.shoppingToBuy,
+        color: bought ? AmaterasuColors.success : AmaterasuColors.accentGold,
       ),
       if (item.priority case final priority?)
         amaterasuCardAzioniEnabled
@@ -143,51 +147,5 @@ TripSectionEntry tripPackingEntry(
             : AmaterasuColors.accentGold,
       ),
     ],
-  );
-}
-
-/// "Comprato" / "In valigia" box in the big card.
-class TripSectionDoneBox extends StatelessWidget {
-  const TripSectionDoneBox({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final bool value;
-  final VoidCallback onChanged;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    type: MaterialType.transparency,
-    // Giro 2: an aligned switch, not a loose check box.
-    child: amaterasuRitocchiEnabled
-        ? SwitchListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            value: value,
-            onChanged: (_) => onChanged(),
-            title: Text(
-              label,
-              style: const TextStyle(color: AmaterasuColors.textPrimary),
-            ),
-          )
-        : CheckboxListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            activeColor: AmaterasuColors.accentBudget,
-            value: value,
-            onChanged: (_) => onChanged(),
-            title: Text(
-              label,
-              style: const TextStyle(
-                color: AmaterasuColors.textPrimary,
-                fontSize: AmaterasuTextSize.body,
-              ),
-            ),
-          ),
   );
 }

@@ -4331,6 +4331,12 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get authPrivacyPolicy;
 
+  /// No description provided for @shoppingMarkBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as bought'**
+  String get shoppingMarkBought;
+
   /// No description provided for @authCreateAccountButton.
   ///
   /// In en, this message translates to:

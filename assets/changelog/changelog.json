@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.176.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima, Shopping: lo stesso link compare una volta sola.","La spesa collegata mostra il conto, come \"4 × 28,47 € = 113,88 €\".","\"Comprato\" è un pulsante; con una spesa collegata l'acquisto risulta già comprato."],
+      "en": ["In preview, Shopping: the same link shows only once.","The linked expense shows the sum, like \"4 × 28.47 € = 113.88 €\".","\"Bought\" is a button; with a linked expense the item already shows as bought."]
+    },
+    {
       "version": "1.175.0",
       "date": "2026-12-16",
       "it": ["In anteprima: Registrati chiede la spunta sull'informativa privacy e dice quali campi mancano.","Indicatore della forza della password e link all'informativa anche in Accedi.","Font per la dislessia: ora è Lexend.","La copertina del viaggio scorre con la pagina; le note automatiche si vedono anche senza note.","Testi più chiari in Bucket list, Trasporti e Itinerario."],

@@ -829,6 +829,7 @@
   "memoryPlace": "Place (optional)",
   "memoryMap": "Map of memories",
   "authPrivacyPolicy": "Privacy policy",
+  "shoppingMarkBought": "Mark as bought",
   "authCreateAccountButton": "Create account",
   "authConsent": "I have read the privacy policy and accept the terms.",
   "authConsentRead": "Read the policy",

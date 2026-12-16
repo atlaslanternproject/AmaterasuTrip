@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -52,10 +54,39 @@ abstract final class TripSectionLabels {
   static List<(String, String)> usefulLinks(
     List<String> links,
     AppLocalizations l10n,
-  ) => [
-    for (final link in links)
-      (AmaterasuWebLink.label(link, l10n.commonLinkOpen), link),
-  ];
+  ) {
+    if (!amaterasuShoppingV2Enabled) {
+      return [
+        for (final link in links)
+          (AmaterasuWebLink.label(link, l10n.commonLinkOpen), link),
+      ];
+    }
+    return uniqueLinks(links, l10n.commonLinkOpen);
+  }
+
+  /// Links without doubles (sesto giro, G13): the same address once; two
+  /// different addresses of the same site are told apart with a number.
+  static List<(String, String)> uniqueLinks(
+    List<String> links,
+    String fallback,
+  ) {
+    String key(String raw) => raw
+        .trim()
+        .toLowerCase()
+        .replaceFirst(RegExp(r'^https?://'), '')
+        .replaceFirst(RegExp(r'^www\.'), '')
+        .replaceFirst(RegExp(r'/+$'), '');
+    final seen = <String>{};
+    final labels = <String, int>{};
+    final result = <(String, String)>[];
+    for (final link in links) {
+      if (link.trim().isEmpty || !seen.add(key(link))) continue;
+      final label = AmaterasuWebLink.label(link, fallback);
+      final n = labels[label] = (labels[label] ?? 0) + 1;
+      result.add((n == 1 ? label : '$label ($n)', link));
+    }
+    return result;
+  }
 
   /// Message for [problem]; [fieldLabel] names the field, [other] gives
   /// the text of section-specific problems.

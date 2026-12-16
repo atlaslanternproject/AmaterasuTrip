@@ -267,3 +267,8 @@ const bool amaterasuLexendEnabled = amaterasuPreview;
 const String amaterasuDyslexiaFont = amaterasuLexendEnabled
     ? 'Lexend'
     : 'AtkinsonHyperlegible';
+
+/// Sesto giro, blocco B (G13): Shopping con i link uguali una volta sola,
+/// il conto "4 × 28,47 € = 113,88 €" sulla spesa collegata, "Comprato"
+/// come pulsante e stato "Comprato" quando c'è una spesa collegata.
+const bool amaterasuShoppingV2Enabled = amaterasuPreview;

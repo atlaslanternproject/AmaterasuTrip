@@ -12,6 +12,16 @@ interruttore spento).
 
 ## Sesto giro (16/12/2026): verifica dei 130 punti
 
+### B - Shopping (v2/shopping, 1.176.0)
+G13 con amaterasuShoppingV2Enabled: link uguali una volta sola
+(TripSectionLabels.uniqueLinks, vale per tutte le sezioni), siti uguali con
+un numero; spesa collegata "4 × 28,47 € = 113,88 €" quando è un multiplo
+intero del prezzo (tripSectionTimesText, solo visualizzazione: nessun
+collegamento sbagliato trovato, il prezzo reale è per pezzo o per persona);
+"Comprato" pulsante (TripSectionDoneBox spostato in un file suo); stato
+"Comprato" con una spesa collegata, solo in vista. Itinerario già tolto e
+"Apri in Maps" già presenti dal giro 2. Test shopping_v2_test (2).
+
 ### A - Verifica dei 130 (v2/verifica-130, 1.175.0)
 Verifica scritta in docs/v2.0.0/VERIFICA-130.md (31 risolti nel giro 5,
 16 ora, 77 da fare, 6 non veri). Corretti ora, con amaterasuVerificaEnabled

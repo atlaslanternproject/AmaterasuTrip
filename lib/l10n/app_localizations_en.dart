@@ -2250,6 +2250,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPrivacyPolicy => 'Privacy policy';
 
   @override
+  String get shoppingMarkBought => 'Mark as bought';
+
+  @override
   String get authCreateAccountButton => 'Create account';
 
   @override

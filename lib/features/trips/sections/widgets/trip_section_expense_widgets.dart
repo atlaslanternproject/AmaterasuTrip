@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_shown_amount_text.dart';
+import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
@@ -163,6 +164,7 @@ class TripSectionExpenseFooter extends StatelessWidget {
               ),
               expense: data,
               amount: amount,
+              unit: target.keyPrefix == 'shopping' ? target : null,
             ),
             TextButton(
               key: Key('$p-expense-view-$id'),
@@ -253,7 +255,11 @@ class _ExpenseLine extends StatelessWidget {
     required this.title,
     required this.expense,
     required this.amount,
+    this.unit,
   });
+
+  /// The item price (shopping), to write "4 × 28,47 € = 113,88 €".
+  final TripSectionExpenseTarget? unit;
 
   final String title;
   final Map<String, dynamic> expense;
@@ -280,12 +286,35 @@ class _ExpenseLine extends StatelessWidget {
     if (minor is! int || currency is! String) {
       return Text(amount.isEmpty ? title : '$title · $amount', style: _style);
     }
+    // Sesto giro (G13): the expense is a whole number of item prices.
+    final price = unit?.minorUnits;
+    final times = amaterasuShoppingV2Enabled
+        ? tripSectionTimesText(
+            minor,
+            price,
+            unit?.currency == currency,
+            currency,
+          )
+        : '';
     return BudgetShownAmountText(
       minorUnits: minor,
       currency: currency,
       expense: expense,
-      text: (a) => '$title · $a$split',
+      text: (a) => '$title · $times$a$split',
       style: _style,
     );
   }
+}
+
+/// "4 × 28,47 € = " when [total] is a whole number (more than one) of
+/// [price] in the same currency; '' otherwise (sesto giro, G13).
+String tripSectionTimesText(
+  int total,
+  int? price,
+  bool sameCurrency,
+  String currency,
+) {
+  if (price == null || price <= 0 || !sameCurrency) return '';
+  if (total % price != 0 || total ~/ price < 2) return '';
+  return '${total ~/ price} × ${BudgetMoneyFormatter.format(price, currency)} = ';
 }
