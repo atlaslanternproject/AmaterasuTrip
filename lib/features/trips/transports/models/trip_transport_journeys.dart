@@ -47,3 +47,20 @@ List<List<TripTransport>> tripTransportJourneys(List<TripTransport> legs) {
   }
   return result;
 }
+
+/// 0 (outbound) or 1 (return) when [group] is one of exactly two journeys
+/// with the same booking code; null otherwise (one journey or a tour).
+int? tripTransportJourneyPart(
+  List<List<TripTransport>> groups,
+  List<TripTransport> group,
+) {
+  if (!amaterasuTripDataV2Enabled) return null;
+  final code = group.first.bookingCode?.trim();
+  if (code == null || code.isEmpty) return null;
+  final same = [
+    for (final g in groups)
+      if (g.first.bookingCode?.trim() == code) g,
+  ];
+  if (same.length != 2) return null;
+  return identical(same.first, group) ? 0 : 1;
+}

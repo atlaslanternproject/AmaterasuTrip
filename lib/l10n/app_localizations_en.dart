@@ -7322,6 +7322,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteSave => 'Check and save';
 
   @override
+  String get pasteHikari => 'Let me show you how: five steps and you\'re done.';
+
+  @override
+  String get pasteIntroV2 => 'Paste the confirmation email or load the PDF. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
+
+  @override
+  String get pasteStep1 => 'Open the confirmation email (Booking, airline, etc.).';
+
+  @override
+  String get pasteStep2 => 'Select all the text of the email (computer: Ctrl+A; phone: press and hold > Select all).';
+
+  @override
+  String get pasteStep3 => 'Copy (Ctrl+C or Copy).';
+
+  @override
+  String get pasteStep4 => 'Come back here and paste into the box (Ctrl+V, press and hold > Paste, or the Paste button).';
+
+  @override
+  String get pasteStep5 => 'Tap \"Check and save\": you see the fields found and fix them before saving.';
+
+  @override
+  String get pasteExampleTitle => 'Example of what we read';
+
+  @override
+  String get pasteExample => 'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1';
+
+  @override
+  String get pasteFromClipboard => 'Paste';
+
+  @override
+  String get pasteClipboardEmpty => 'The browser won\'t let me read the clipboard: use Ctrl+V or press and hold > Paste.';
+
+  @override
+  String get pastePdf => 'Load a PDF';
+
+  @override
+  String get pastePdfNothing => 'I can\'t read the text of this PDF: open it, copy the text and paste it here.';
+
+  @override
   String get noteAutoBadge => 'Automatic';
 
   @override
@@ -7367,6 +7406,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String transportLineCode(String code) {
     return 'Code $code';
   }
+
+  @override
+  String get transportLineOutbound => 'Outbound';
+
+  @override
+  String get transportLineReturn => 'Return';
 
   @override
   String get pasteHintShort => 'From the email: dates, times and codes, no AI';

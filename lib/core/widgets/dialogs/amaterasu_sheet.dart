@@ -22,6 +22,7 @@ Future<T?> showAmaterasuSheet<T>(
   bool bare = false,
   bool dismissible = true,
   bool lucien = amaterasuLucienPopupsEnabled,
+  String? line,
 }) {
   if (lucien) {
     return showDialog<T>(
@@ -43,6 +44,7 @@ Future<T?> showAmaterasuSheet<T>(
               ? builder(dialogContext)
               : AmaterasuPopupCard(
                   mood: mood,
+                  line: line,
                   padding: EdgeInsets.zero,
                   content: Flexible(child: builder(dialogContext)),
                 ),

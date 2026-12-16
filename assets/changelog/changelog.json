@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.152.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Incolla una conferma spiegato bene. Hikari mostra i cinque passi (apri la mail, seleziona tutto, copia, incolla, Controlla e salva) con un esempio di cosa leggiamo; il pulsante Incolla prende il testo dagli appunti quando il browser lo permette e \"Carica un PDF\" legge il testo del PDF solo sul tuo dispositivo, senza inviarlo da nessuna parte. Nella vista Linea dei Trasporti i blocchi si chiamano Andata e Ritorno."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Paste a confirmation, explained. Hikari shows the five steps (open the email, select all, copy, paste, Check and save) with an example of what we read; the Paste button takes the text from the clipboard when the browser allows it and \"Load a PDF\" reads the PDF text only on your device, without sending it anywhere. In the Transport Line view the blocks are called Outbound and Return."]
+    },
+    {
       "version": "1.151.0",
       "date": "2026-12-16",
       "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): dati del viaggio più giusti. Le notti passate in volo non sono più \"senza alloggio\" e nell'Itinerario compaiono come \"In viaggio · nome del volo\"; il tratto \"a piedi\" solo tra luoghi vicini (fino a 3 km) e mai da o verso un trasporto; il check-in che apre fra più di due giorni mostra la data (\"Check-in dal 12 ago, 15:35\"); lo scalo vale solo dentro la stessa tratta e nella vista Linea dei Trasporti andata e ritorno sono blocchi separati; \"Giorni senza voci\" è una riga corta che si apre e si chiude."],

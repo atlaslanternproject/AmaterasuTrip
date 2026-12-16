@@ -7322,6 +7322,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pasteSave => 'Controlla e salva';
 
   @override
+  String get pasteHikari => 'Ti spiego come si fa: cinque passi e hai finito.';
+
+  @override
+  String get pasteIntroV2 => 'Incolla la mail di conferma o carica il PDF. Leggiamo date, orari e codici: tu controlli e salvi. Niente AI, niente invii esterni.';
+
+  @override
+  String get pasteStep1 => 'Apri la mail di conferma (Booking, compagnia aerea, ecc.).';
+
+  @override
+  String get pasteStep2 => 'Seleziona tutto il testo della mail (computer: Ctrl+A; telefono: tieni premuto > Seleziona tutto).';
+
+  @override
+  String get pasteStep3 => 'Copia (Ctrl+C oppure Copia).';
+
+  @override
+  String get pasteStep4 => 'Torna qui e incolla nel riquadro (Ctrl+V, tieni premuto > Incolla, oppure il pulsante Incolla).';
+
+  @override
+  String get pasteStep5 => 'Tocca \"Controlla e salva\": vedi i campi trovati e li correggi prima di salvare.';
+
+  @override
+  String get pasteExampleTitle => 'Esempio di cosa leggiamo';
+
+  @override
+  String get pasteExample => 'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1';
+
+  @override
+  String get pasteFromClipboard => 'Incolla';
+
+  @override
+  String get pasteClipboardEmpty => 'Il browser non mi fa leggere gli appunti: usa Ctrl+V o tieni premuto > Incolla.';
+
+  @override
+  String get pastePdf => 'Carica un PDF';
+
+  @override
+  String get pastePdfNothing => 'Non riesco a leggere il testo di questo PDF: aprilo, copia il testo e incollalo qui.';
+
+  @override
   String get noteAutoBadge => 'Automatica';
 
   @override
@@ -7367,6 +7406,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String transportLineCode(String code) {
     return 'Codice $code';
   }
+
+  @override
+  String get transportLineOutbound => 'Andata';
+
+  @override
+  String get transportLineReturn => 'Ritorno';
 
   @override
   String get pasteHintShort => 'Dalla mail: date, orari e codici, senza AI';

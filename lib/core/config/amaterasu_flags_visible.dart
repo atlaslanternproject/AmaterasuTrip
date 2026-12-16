@@ -141,3 +141,8 @@ const bool amaterasuInfoSheetEnabled = amaterasuPreview;
 /// volo, avviso "a piedi" solo tra luoghi vicini, check-in con la data,
 /// scali nella stessa tratta, andata e ritorno separati).
 const bool amaterasuTripDataV2Enabled = amaterasuPreview;
+
+/// Correzioni del 16/12 (blocco F): "Incolla una conferma" con i 5 passi di
+/// Hikari, un esempio, il pulsante Incolla (appunti) e "Carica un PDF" letto
+/// solo nel browser.
+const bool amaterasuPasteV2Enabled = amaterasuPreview;

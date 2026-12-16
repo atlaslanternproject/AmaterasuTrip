@@ -13259,6 +13259,84 @@ abstract class AppLocalizations {
   /// **'Check and save'**
   String get pasteSave;
 
+  /// No description provided for @pasteHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me show you how: five steps and you\'re done.'**
+  String get pasteHikari;
+
+  /// No description provided for @pasteIntroV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the confirmation email or load the PDF. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.'**
+  String get pasteIntroV2;
+
+  /// No description provided for @pasteStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the confirmation email (Booking, airline, etc.).'**
+  String get pasteStep1;
+
+  /// No description provided for @pasteStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all the text of the email (computer: Ctrl+A; phone: press and hold > Select all).'**
+  String get pasteStep2;
+
+  /// No description provided for @pasteStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy (Ctrl+C or Copy).'**
+  String get pasteStep3;
+
+  /// No description provided for @pasteStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back here and paste into the box (Ctrl+V, press and hold > Paste, or the Paste button).'**
+  String get pasteStep4;
+
+  /// No description provided for @pasteStep5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Check and save\": you see the fields found and fix them before saving.'**
+  String get pasteStep5;
+
+  /// No description provided for @pasteExampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Example of what we read'**
+  String get pasteExampleTitle;
+
+  /// No description provided for @pasteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1'**
+  String get pasteExample;
+
+  /// No description provided for @pasteFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get pasteFromClipboard;
+
+  /// No description provided for @pasteClipboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser won\'t let me read the clipboard: use Ctrl+V or press and hold > Paste.'**
+  String get pasteClipboardEmpty;
+
+  /// No description provided for @pastePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Load a PDF'**
+  String get pastePdf;
+
+  /// No description provided for @pastePdfNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t read the text of this PDF: open it, copy the text and paste it here.'**
+  String get pastePdfNothing;
+
   /// No description provided for @noteAutoBadge.
   ///
   /// In en, this message translates to:
@@ -13330,6 +13408,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Code {code}'**
   String transportLineCode(String code);
+
+  /// No description provided for @transportLineOutbound.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound'**
+  String get transportLineOutbound;
+
+  /// No description provided for @transportLineReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get transportLineReturn;
 
   /// No description provided for @pasteHintShort.
   ///

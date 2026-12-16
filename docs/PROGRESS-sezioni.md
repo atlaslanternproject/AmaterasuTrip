@@ -50,6 +50,16 @@ dietro amaterasuTripDataV2Enabled; nessun dato nuovo; (c) tocca Alloggi
 (solo il conteggio delle notti), Home Prima, Itinerario, Trasporti; test:
 nuovo trip_transport_journeys_test, sezioni, check_all.
 
+### F - Incolla una conferma (v2/incolla-conferma, 1.152.0)
+Valutazione (regola 1): (a) esistevano il pannello e il lettore fisso delle
+conferme (trip_confirmation_parser), showAmaterasuSheet con Hikari e
+web/amaterasu_files.js; (b) si riusano identici: i passi e l'esempio in un
+file nuovo, il fumetto di Hikari con un parametro line in più nel popup
+comune, il PDF letto nel browser nello stesso file JS (nessun pacchetto,
+nessun invio, CSP invariata); in più "Andata / Ritorno" nella Linea dei
+Trasporti; (c) tocca Incolla una conferma, popup comune, file web; test:
+nuovo trip_paste_confirmation_help_test, trasporti, check_all.
+
 ## Giro del 15/12/2026 (prompt "secondo giro lungo")
 ### B1 - Completamento UI (ui/completamento, 1.125.7)
 Valutazione (regola 1): (a) esistevano già token (passo 1), AmaterasuButton e

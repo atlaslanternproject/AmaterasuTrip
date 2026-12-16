@@ -43,7 +43,11 @@ class TripTransportLineView extends StatelessWidget {
           children: [
             ...header,
             for (final g in groups) ...[
-              _Group(legs: g, onOpen: onOpen),
+              _Group(
+                legs: g,
+                onOpen: onOpen,
+                part: tripTransportJourneyPart(groups, g),
+              ),
               const SizedBox(height: AmaterasuSpacing.sm2),
             ],
           ],
@@ -54,9 +58,12 @@ class TripTransportLineView extends StatelessWidget {
 }
 
 class _Group extends StatelessWidget {
-  const _Group({required this.legs, required this.onOpen});
+  const _Group({required this.legs, required this.onOpen, this.part});
 
   final List<TripTransport> legs;
+
+  /// 0 = outbound, 1 = return (two journeys with the same code), else null.
+  final int? part;
   final ValueChanged<TripTransport> onOpen;
 
   @override
@@ -67,6 +74,11 @@ class _Group extends StatelessWidget {
     final day = MaterialLocalizations.of(
       context,
     ).formatMediumDate(first.departureDate);
+    final title = switch (part) {
+      0 => '${l10n.transportLineOutbound} · $day',
+      1 => '${l10n.transportLineReturn} · $day',
+      _ => day,
+    };
     final code = first.bookingCode?.trim();
     final meta = [
       if (code != null && code.isNotEmpty) l10n.transportLineCode(code),
@@ -82,7 +94,7 @@ class _Group extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(day, style: secondary)),
+              Expanded(child: Text(title, style: secondary)),
               Text(
                 TripSectionLabels.status(first.status, l10n),
                 style: TextStyle(
