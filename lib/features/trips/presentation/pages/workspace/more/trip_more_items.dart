@@ -1,9 +1,13 @@
 // Voci della pagina "Altro" scritte una volta: l'elenco di oggi e i tre gruppi
-// della griglia (Organizza, Strumenti, Viaggio); nessuna voce sparisce.
+// della griglia (Organizza, Strumenti, Viaggio, in trip_more_groups.dart);
+// nessuna voce sparisce.
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+
+// Icone arrotondate con il loro interruttore.
+const _round = amaterasuRoundedIconsEnabled;
 
 class TripMoreItem {
   const TripMoreItem({
@@ -28,14 +32,14 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
   TripMoreItem(
     title: l10n.tripMapTitle,
     subtitle: l10n.tripMapSubtitle,
-    icon: Icons.map_outlined,
+    icon: _round ? Icons.map_rounded : Icons.map_outlined,
     id: 'map',
     route: '/trips/$tripId/more/map',
   ),
   TripMoreItem(
     title: l10n.tripExpensesTitle,
     subtitle: l10n.tripExpensesSubtitle,
-    icon: Icons.receipt_long_outlined,
+    icon: _round ? Icons.receipt_long_rounded : Icons.receipt_long_outlined,
     id: 'expenses',
     route: '/trips/$tripId/more/expenses',
   ),
@@ -160,41 +164,3 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
     route: '/trips/$tripId/settings',
   ),
 ];
-
-/// The three groups of the grid (step 6h): title and voices.
-List<(String, List<TripMoreItem>)> tripMoreGroups(
-  AppLocalizations l10n,
-  String tripId,
-) {
-  final all = {for (final i in tripMoreItems(l10n, tripId)) i.id: i};
-  List<TripMoreItem> pick(List<String> ids) => [for (final id in ids) all[id]!];
-  return [
-    (
-      l10n.tripMoreGroupOrganize,
-      pick([
-        'hotels',
-        'transport',
-        'bookings',
-        'restaurants',
-        'saved-places',
-        'shopping',
-        'checklists',
-        'notes',
-        'memories',
-        'expenses',
-      ]),
-    ),
-    (
-      l10n.tripMoreGroupTools,
-      pick([
-        'convert',
-        'weather',
-        'country-info',
-        'stats',
-        'export',
-        if (amaterasuToolsV2Enabled) 'calendar',
-      ]),
-    ),
-    (l10n.tripMoreGroupTrip, pick(['map', 'audit', 'settings'])),
-  ];
-}

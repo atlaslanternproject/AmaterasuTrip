@@ -11,7 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_more_card.dart';
-import 'trip_more_items.dart';
+import 'trip_more_groups.dart';
 
 class TripMoreGrid extends StatelessWidget {
   const TripMoreGrid({super.key, required this.tripId});

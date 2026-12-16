@@ -157,7 +157,9 @@ class TripCloudSelector extends StatelessWidget {
                   const SizedBox(width: AmaterasuSpacing.sm2),
                   Icon(
                     hasProvider
-                        ? Icons.edit_outlined
+                        ? (amaterasuRoundedIconsEnabled
+                              ? Icons.edit_rounded
+                              : Icons.edit_outlined)
                         : Icons.chevron_right_rounded,
                     color: hasProvider ? _accentColor : _secondaryTextColor,
                     size: hasProvider ? 20 : 24,

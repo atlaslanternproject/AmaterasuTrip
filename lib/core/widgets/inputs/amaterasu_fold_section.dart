@@ -98,7 +98,9 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
                   ),
                   Icon(
                     _shown
-                        ? Icons.expand_less
+                        ? (amaterasuRoundedIconsEnabled
+                              ? Icons.expand_less_rounded
+                              : Icons.expand_less)
                         : (amaterasuRoundedIconsEnabled
                               ? Icons.expand_more_rounded
                               : Icons.expand_more),

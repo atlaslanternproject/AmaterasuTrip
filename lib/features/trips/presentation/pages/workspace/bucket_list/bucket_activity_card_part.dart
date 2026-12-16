@@ -367,7 +367,9 @@ extension _BucketActivityCard on _TripBucketListPageState {
             children: [
               Icon(
                 allVoted
-                    ? Icons.check_circle_outline
+                    ? (amaterasuRoundedIconsEnabled
+                          ? Icons.check_circle_outline_rounded
+                          : Icons.check_circle_outline)
                     : (amaterasuRoundedIconsEnabled
                           ? Icons.hourglass_empty_rounded
                           : Icons.hourglass_empty),

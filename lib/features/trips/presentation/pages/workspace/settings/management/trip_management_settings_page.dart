@@ -659,7 +659,9 @@ class _TripManagementSettingsPageState
 
                       _InfoCard(
                         icon: hasArchive
-                            ? Icons.cloud_done_outlined
+                            ? (amaterasuRoundedIconsEnabled
+                                  ? Icons.cloud_done_rounded
+                                  : Icons.cloud_done_outlined)
                             : (amaterasuRoundedIconsEnabled
                                   ? Icons.cloud_off_rounded
                                   : Icons.cloud_off_outlined),
@@ -779,7 +781,9 @@ class _TripManagementSettingsPageState
 
                       AmaterasuSettingsCard(
                         icon: trip.status == TripStatus.active
-                            ? Icons.archive_outlined
+                            ? (amaterasuRoundedIconsEnabled
+                                  ? Icons.archive_rounded
+                                  : Icons.archive_outlined)
                             : (amaterasuRoundedIconsEnabled
                                   ? Icons.unarchive_rounded
                                   : Icons.unarchive_outlined),

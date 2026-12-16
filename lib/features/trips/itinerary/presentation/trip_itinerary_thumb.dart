@@ -3,6 +3,7 @@
 // sezione o del tipo di voce.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -12,7 +13,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 IconData tripItineraryIcon(TripItineraryItem i) =>
     i.section?.icon ??
     (i.kind == TripItineraryKind.freeDay
-        ? Icons.wb_sunny_outlined
+        ? (amaterasuRoundedIconsEnabled
+              ? Icons.wb_sunny_rounded
+              : Icons.wb_sunny_outlined)
         : Icons.edit_note_rounded);
 
 String tripItinerarySectionLabel(AppLocalizations l10n, TripItineraryItem i) =>

@@ -46,7 +46,9 @@ class _AmaterasuPasswordFieldState extends State<AmaterasuPasswordField> {
           },
           icon: Icon(
             _obscure
-                ? Icons.visibility_off
+                ? (amaterasuRoundedIconsEnabled
+                      ? Icons.visibility_off_rounded
+                      : Icons.visibility_off)
                 : (amaterasuRoundedIconsEnabled
                       ? Icons.visibility_rounded
                       : Icons.visibility),

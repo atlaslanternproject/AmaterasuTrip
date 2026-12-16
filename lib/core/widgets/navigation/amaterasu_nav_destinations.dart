@@ -3,6 +3,7 @@
 // nella shell globale (Home, Viaggi, Impostazioni) sia in quella del viaggio.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -24,17 +25,23 @@ List<AmaterasuNavDestination> amaterasuGlobalDestinations(
 ) => [
   AmaterasuNavDestination(
     icon: Icons.home_outlined,
-    selectedIcon: Icons.home,
+    selectedIcon: (amaterasuRoundedIconsEnabled
+        ? Icons.home_rounded
+        : Icons.home),
     label: l10n.bottomBarHome,
   ),
   AmaterasuNavDestination(
     icon: Icons.alt_route_outlined,
-    selectedIcon: Icons.alt_route,
+    selectedIcon: (amaterasuRoundedIconsEnabled
+        ? Icons.alt_route_rounded
+        : Icons.alt_route),
     label: l10n.bottomBarTrips,
   ),
   AmaterasuNavDestination(
     icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
+    selectedIcon: (amaterasuRoundedIconsEnabled
+        ? Icons.settings_rounded
+        : Icons.settings),
     label: l10n.bottomBarSettings,
   ),
 ];

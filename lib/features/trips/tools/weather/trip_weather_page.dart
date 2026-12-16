@@ -75,7 +75,9 @@ class _TripWeatherError extends StatelessWidget {
           children: [
             Icon(
               noPlace
-                  ? Icons.location_off_outlined
+                  ? (amaterasuRoundedIconsEnabled
+                        ? Icons.location_off_rounded
+                        : Icons.location_off_outlined)
                   : (amaterasuRoundedIconsEnabled
                         ? Icons.cloud_off_rounded
                         : Icons.cloud_off_outlined),

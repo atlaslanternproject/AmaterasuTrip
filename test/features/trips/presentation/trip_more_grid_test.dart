@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_card.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_grid.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_items.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_groups.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/l10n/app_localizations_it.dart';
 

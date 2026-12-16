@@ -138,7 +138,9 @@ class AmaterasuSettingsCard extends StatelessWidget {
                       const SizedBox(width: AmaterasuSpacing.legacy10),
                       Icon(
                         enabled && isExpanded
-                            ? Icons.keyboard_arrow_down
+                            ? (amaterasuRoundedIconsEnabled
+                                  ? Icons.keyboard_arrow_down_rounded
+                                  : Icons.keyboard_arrow_down)
                             : (amaterasuRoundedIconsEnabled
                                   ? Icons.chevron_right_rounded
                                   : Icons.chevron_right),

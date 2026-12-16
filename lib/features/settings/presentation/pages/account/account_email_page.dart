@@ -50,7 +50,9 @@ class _AccountEmailPageState extends ConsumerState<AccountEmailPage>
         ),
         _AccountSubItem(
           icon: _verified
-              ? Icons.verified_outlined
+              ? (amaterasuRoundedIconsEnabled
+                    ? Icons.verified_rounded
+                    : Icons.verified_outlined)
               : (amaterasuRoundedIconsEnabled
                     ? Icons.mark_email_unread_rounded
                     : Icons.mark_email_unread_outlined),

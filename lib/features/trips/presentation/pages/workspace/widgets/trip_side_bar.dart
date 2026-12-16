@@ -19,7 +19,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_nav_destinations.dart';
 import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
-import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_items.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_groups.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_side_bar_header.dart';
