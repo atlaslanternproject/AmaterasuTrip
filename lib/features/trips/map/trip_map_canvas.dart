@@ -19,6 +19,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_markers.dart';
 import 'trip_map_point.dart';
 
+part 'trip_map_canvas_map.dart';
+
 typedef TripMapCanvasBuilder =
     Widget Function(
       List<TripMapPoint> points,
@@ -163,51 +165,5 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
         ),
       ),
     ],
-  );
-
-  Widget _map() => GoogleMap(
-    initialCameraPosition: CameraPosition(
-      target: widget.points.isEmpty
-          ? const LatLng(0, 0)
-          : _at(widget.points.first),
-      zoom: _zoom,
-    ),
-    style: amaterasuCleanMapStyle,
-    markers: _markers,
-    polylines: {
-      for (final (n, route) in widget.routes.indexed)
-        Polyline(
-          polylineId: PolylineId('day-$n'),
-          points: [for (final i in route) _at(i)],
-          color: AmaterasuColors.accentGold,
-          width: 3,
-          patterns: [PatternItem.dash(16), PatternItem.gap(10)],
-        ),
-    },
-    mapToolbarEnabled: false,
-    zoomControlsEnabled: true,
-    myLocationButtonEnabled: false,
-    // Same gestures as the destination map: two fingers move, zoom and
-    // rotate (also tilt).
-    gestureRecognizers: {
-      Factory<AmaterasuTwoFingerMapGestureRecognizer>(
-        AmaterasuTwoFingerMapGestureRecognizer.new,
-      ),
-    },
-    rotateGesturesEnabled: true,
-    scrollGesturesEnabled: true,
-    zoomGesturesEnabled: true,
-    tiltGesturesEnabled: true,
-    compassEnabled: true,
-    onMapCreated: (c) {
-      _controller = c;
-      _fit();
-      _rebuild();
-    },
-    onCameraMove: (p) {
-      _zoom = p.zoom;
-      _camera = p;
-    },
-    onCameraIdle: _rebuild,
   );
 }
