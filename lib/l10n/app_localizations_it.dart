@@ -2249,6 +2249,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get speseEven => 'Sei in pari';
 
   @override
+  String get speseOweYouLabel => 'Ti devono';
+
+  @override
+  String get speseYouOweLabel => 'Devi restituire';
+
+  @override
+  String get speseContiTitle => 'Conti';
+
+  @override
+  String get speseContiSubtitle => 'Chi deve a chi';
+
+  @override
+  String get speseContiOpen => 'Conti';
+
+  @override
+  String get speseTitle => 'Spese';
+
+  @override
   String get speseShortest => 'Conti più corti';
 
   @override

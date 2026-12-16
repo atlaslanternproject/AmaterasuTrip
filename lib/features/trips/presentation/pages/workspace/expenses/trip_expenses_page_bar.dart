@@ -12,7 +12,7 @@ extension _TripExpensesPageBar on _TripExpensesPageState {
     elevation: 0,
     foregroundColor: _TripExpensesPageState._cream,
     title: Text(
-      l10n.budgetScreenTitle,
+      amaterasuSpeseMockupEnabled ? l10n.speseTitle : l10n.budgetScreenTitle,
       style: const TextStyle(
         color: _TripExpensesPageState._cream,
         fontWeight: FontWeight.w700,

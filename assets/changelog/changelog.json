@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.154.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: le Spese con l'ordine dei disegni.","In alto \"La tua situazione\" in due riquadri: Ti devono e Devi restituire.","Il pulsante Conti apre una pagina a parte con chi deve a chi.","Sul computer le spese stanno in tabella e a destra vedi i dettagli della spesa scelta."],
+      "en": ["In preview: Expenses in the order of the designs.","At the top \"Your situation\" in two boxes: They owe you and You owe.","The Balances button opens a separate page with who owes whom.","On computers the expenses are in a table and on the right you see the details of the chosen expense."]
+    },
+    {
       "version": "1.153.0",
       "date": "2026-12-16",
       "it": ["In anteprima: sul computer, accanto a ogni elenco, un pannello con tutte le informazioni dell'elemento scelto.","Il pannello è già pieno quando apri la pagina: mostra il primo elemento.","Lo trovi anche in Alloggi, Bucket list, Itinerario, Mappa e Meteo.","Le date lunghe vanno a capo: partenza sopra, arrivo sotto.","I pulsanti stanno tutti in una riga, uguale in ogni sezione."],

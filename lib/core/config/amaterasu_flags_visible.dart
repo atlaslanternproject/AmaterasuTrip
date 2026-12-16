@@ -151,3 +151,8 @@ const bool amaterasuPasteV2Enabled = amaterasuPreview;
 /// (primo elemento già scelto), più largo, azioni in una riga, segnaposto
 /// grande, in tutte le sezioni a elenco.
 const bool amaterasuInfoPanelV2Enabled = amaterasuPreview;
+
+/// Correzioni del 16/12, giro 2 (blocco B): Spese come le tavole (SpeseHome,
+/// SpeseConti, SpeseComputer): situazione in due riquadri, Conti in una
+/// pagina a parte, budget per categoria, spese per giorno.
+const bool amaterasuSpeseMockupEnabled = amaterasuPreview;

@@ -1,0 +1,92 @@
+// Parte di trip_expenses_page.dart (giro 2 del 16/12, tavole SpeseHome e
+// SpeseComputer): l'ordine dei blocchi delle tavole. Gruppo / Personali in
+// cima, "La tua situazione" in due riquadri con il pulsante Conti (pagina a
+// parte), il budget per categoria, il mio budget e le spese per giorno.
+// Stessi componenti e stessi calcoli di prima.
+
+// ignore_for_file: invalid_use_of_protected_member
+part of 'trip_expenses_page.dart';
+
+extension _TripExpensesPageMockup on _TripExpensesPageState {
+  void _openConti(String shown) =>
+      openSpeseConti(context, api: _api, displayCurrency: shown);
+
+  void _pickExpense(String id, Map<String, dynamic> data) => setState(() {
+    _pickedId = id;
+    _pickedData = data;
+  });
+
+  /// The chosen expense in the common info panel (table on the computer).
+  Widget? _expenseSheet(String shown) {
+    final id = _pickedId;
+    final data = _pickedData;
+    if (!_table || id == null || data == null) return null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
+      child: AmaterasuInfoPanel(
+        key: Key('spese-info-$id'),
+        child: BudgetExpenseDetailsDialog(
+          expense: data,
+          expenseId: id,
+          api: _api,
+          isPrivate: _showPersonal,
+          displayCurrency: shown,
+          embedded: true,
+        ),
+      ),
+    );
+  }
+
+  /// "La tua situazione" in two tiles with the Conti button.
+  Widget _situationTiles(String shown) => BudgetUserSettlementSummary(
+    api: _api,
+    displayCurrency: shown,
+    onConti: () => _openConti(shown),
+  );
+
+  /// Budget per categoria and, under it, my budget.
+  List<Widget> _budgetBlocks(String currency, String shown) => [
+    BudgetCategoryDashboard(
+      personal: _showPersonal,
+      api: _api,
+      mainCurrency: currency,
+      displayCurrency: shown,
+      filters: _filters,
+      onFiltersChanged: (value) => setState(() => _filters = value),
+    ),
+    const SizedBox(height: AmaterasuSpacing.md),
+    PersonalTripBudgetCard(
+      api: _api,
+      defaultCurrency: currency,
+      displayCurrency: shown,
+    ),
+  ];
+
+  /// The phone page in the order of SpeseHome.
+  List<Widget> _mockupPhone(bool it, String currency) {
+    final shown = _displayCurrency ?? currency;
+    return [
+      _kindTabs(it),
+      const SizedBox(height: AmaterasuSpacing.md),
+      _situationTiles(shown),
+      const SizedBox(height: AmaterasuSpacing.lg),
+      ..._budgetBlocks(currency, shown),
+      const SizedBox(height: AmaterasuSpacing.lg),
+      _sectionHeading(
+        budgetL10n(it).btPageTripExpenseList,
+        Icons.receipt_long_rounded,
+      ),
+      StreamBuilder<Map<String, String>>(
+        stream: _api.budgetCategories(),
+        builder: (context, categories) => BudgetExpenseList(
+          api: _api,
+          private: _showPersonal,
+          displayCurrency: shown,
+          filters: _filters,
+          categoryNames: categories.data ?? const {},
+          onAdd: () => _addExpense(currency),
+        ),
+      ),
+    ];
+  }
+}

@@ -66,9 +66,13 @@ class AmaterasuInfoPanel extends StatelessWidget {
         border: Border.all(color: AmaterasuColors.borderWarm),
         borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
       ),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AmaterasuSpacing.md),
-        child: child,
+      // Rows and buttons draw their tap effects on this Material.
+      child: Material(
+        type: MaterialType.transparency,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AmaterasuSpacing.md),
+          child: child,
+        ),
       ),
     ),
   );
@@ -95,10 +99,7 @@ class AmaterasuInfoPlaceholder extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [
-          color.withValues(alpha: 0.22),
-          AmaterasuColors.surfaceRaised,
-        ],
+        colors: [color.withValues(alpha: 0.22), AmaterasuColors.surfaceRaised],
       ),
     ),
     alignment: Alignment.center,

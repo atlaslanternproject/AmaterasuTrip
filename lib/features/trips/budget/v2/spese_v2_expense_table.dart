@@ -8,7 +8,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_picker.dart';
@@ -25,12 +24,19 @@ class SpeseV2ExpenseTable extends StatefulWidget {
     required this.private,
     required this.filters,
     this.categoryNames = const {},
+    this.onPick,
+    this.pickedId,
   });
 
   final BudgetApi api;
   final bool private;
   final BudgetExpenseFilters filters;
   final Map<String, String> categoryNames;
+
+  /// Giro 2 (computer): a tap on a row shows the expense in the info
+  /// panel; with nothing chosen yet the first row is chosen.
+  final void Function(String id, Map<String, dynamic> data)? onPick;
+  final String? pickedId;
 
   @override
   State<SpeseV2ExpenseTable> createState() => _TableState();
@@ -131,9 +137,14 @@ class _TableState extends State<SpeseV2ExpenseTable> {
         speseV2HeadStyle,
       );
     }
-    const line = BoxDecoration(
-      border: Border(bottom: BorderSide(color: AmaterasuColors.border)),
-    );
+    final line = speseV2RowLine();
+    final pick = widget.onPick;
+    if (pick != null && widget.pickedId == null) {
+      final first = docs.first;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.pickedId == null) pick(first.id, first.data());
+      });
+    }
     String cell(SpeseV2Column c, Map<String, dynamic> d) =>
         _label(c, d, it, names);
     return Table(
@@ -160,13 +171,24 @@ class _TableState extends State<SpeseV2ExpenseTable> {
         ),
         for (final doc in docs)
           TableRow(
-            decoration: line,
+            key: ValueKey('spese-v2-row-${doc.id}'),
+            decoration: speseV2RowLine(picked: doc.id == widget.pickedId),
             children: [
               for (final c in SpeseV2Column.values)
-                speseV2Cell(
-                  speseV2Shown(context, c, doc.data(), cell(c, doc.data()), it),
-                  speseV2CellStyle,
-                  end: c == SpeseV2Column.amount,
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: pick == null ? null : () => pick(doc.id, doc.data()),
+                  child: speseV2Cell(
+                    speseV2Shown(
+                      context,
+                      c,
+                      doc.data(),
+                      cell(c, doc.data()),
+                      it,
+                    ),
+                    speseV2CellStyle,
+                    end: c == SpeseV2Column.amount,
+                  ),
                 ),
             ],
           ),

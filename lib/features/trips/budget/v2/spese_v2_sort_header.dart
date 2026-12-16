@@ -75,3 +75,14 @@ class SpeseV2SortHeader extends StatelessWidget {
     ),
   );
 }
+
+/// Bottom line of a table row; the expense in the info panel (giro 2) is
+/// lit with the accent line.
+BoxDecoration speseV2RowLine({bool picked = false}) => BoxDecoration(
+  color: picked ? AmaterasuColors.surfaceRaised : null,
+  border: Border(
+    bottom: BorderSide(
+      color: picked ? AmaterasuColors.primary : AmaterasuColors.border,
+    ),
+  ),
+);

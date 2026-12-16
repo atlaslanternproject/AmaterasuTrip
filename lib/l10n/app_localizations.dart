@@ -4325,6 +4325,42 @@ abstract class AppLocalizations {
   /// **'You are even'**
   String get speseEven;
 
+  /// No description provided for @speseOweYouLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'They owe you'**
+  String get speseOweYouLabel;
+
+  /// No description provided for @speseYouOweLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get speseYouOweLabel;
+
+  /// No description provided for @speseContiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get speseContiTitle;
+
+  /// No description provided for @speseContiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes whom'**
+  String get speseContiSubtitle;
+
+  /// No description provided for @speseContiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get speseContiOpen;
+
+  /// No description provided for @speseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get speseTitle;
+
   /// No description provided for @speseShortest.
   ///
   /// In en, this message translates to:

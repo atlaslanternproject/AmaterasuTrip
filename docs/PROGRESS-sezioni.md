@@ -22,6 +22,16 @@ più un guardiano (info_panel_test); (c) tocca sezioni, alloggi, bucket
 test: sezioni, alloggi, bucket, itinerario, mappa, strumenti, guardiani,
 check_all.
 
+### B - Spese come le tavole (v2/spese-mockup, 1.154.0)
+Valutazione (regola 1): (a) esistevano situazione, conti, budget per
+categoria, tabella e dettaglio della spesa; (b) si riordinano gli stessi
+componenti come le tavole (SpeseHome, SpeseConti, SpeseComputer): due
+riquadri della situazione (SpeseV2SituationTiles, stessi calcoli), Conti in
+una pagina a parte (lo stesso riepilogo), dettaglio della spesa scelta nel
+pannello comune (stessa finestra, modo embedded); (c) tocca solo l'aspetto
+delle Spese (modulo approvato, richiesta di Yato del 16/12), nessun calcolo;
+test: budget (335), check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026
 ### A - Spazi e sfondo (v2/spazi, 1.147.0)
 Valutazione (regola 1): (a) esistevano già la cornice di pagina

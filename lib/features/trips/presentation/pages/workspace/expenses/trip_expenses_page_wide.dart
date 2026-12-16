@@ -62,17 +62,19 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                   AmaterasuSpacing.xl,
                 ),
                 children: [
-                  PersonalTripBudgetCard(
-                    api: _api,
-                    defaultCurrency: currency,
-                    displayCurrency: shown,
-                  ),
-                  const SizedBox(height: AmaterasuSpacing.md),
-                  BudgetUserSettlementSummary(
-                    api: _api,
-                    displayCurrency: shown,
-                  ),
-                  const SizedBox(height: AmaterasuSpacing.lg),
+                  if (!amaterasuSpeseMockupEnabled) ...[
+                    PersonalTripBudgetCard(
+                      api: _api,
+                      defaultCurrency: currency,
+                      displayCurrency: shown,
+                    ),
+                    const SizedBox(height: AmaterasuSpacing.md),
+                    BudgetUserSettlementSummary(
+                      api: _api,
+                      displayCurrency: shown,
+                    ),
+                    const SizedBox(height: AmaterasuSpacing.lg),
+                  ],
                   _kindTabs(it),
                   const SizedBox(height: AmaterasuSpacing.lg),
                   Row(
@@ -103,6 +105,10 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                             private: _showPersonal,
                             filters: _filters,
                             categoryNames: categories.data ?? const {},
+                            onPick: amaterasuSpeseMockupEnabled
+                                ? _pickExpense
+                                : null,
+                            pickedId: _pickedId,
                           )
                         : BudgetExpenseList(
                             api: _api,
@@ -127,17 +133,24 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                   AmaterasuSpacing.lg,
                   AmaterasuSpacing.xl,
                 ),
-                children: [
-                  BudgetCategoryDashboard(
-                    personal: _showPersonal,
-                    api: _api,
-                    mainCurrency: currency,
-                    displayCurrency: shown,
-                    filters: _filters,
-                    onFiltersChanged: (value) =>
-                        setState(() => _filters = value),
-                  ),
-                ],
+                children: amaterasuSpeseMockupEnabled
+                    ? [
+                        ?_expenseSheet(shown),
+                        _situationTiles(shown),
+                        const SizedBox(height: AmaterasuSpacing.md),
+                        ..._budgetBlocks(currency, shown),
+                      ]
+                    : [
+                        BudgetCategoryDashboard(
+                          personal: _showPersonal,
+                          api: _api,
+                          mainCurrency: currency,
+                          displayCurrency: shown,
+                          filters: _filters,
+                          onFiltersChanged: (value) =>
+                              setState(() => _filters = value),
+                        ),
+                      ],
               ),
             ),
           ],

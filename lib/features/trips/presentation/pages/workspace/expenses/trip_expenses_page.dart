@@ -25,12 +25,16 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_expense_table.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_conti_page.dart';
+import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_expenses_export_button.dart';
 
 part 'trip_expenses_page_actions.dart';
 part 'trip_expenses_page_widgets.dart';
 part 'trip_expenses_page_wide.dart';
 part 'trip_expenses_page_bar.dart';
+part 'trip_expenses_page_mockup.dart';
 
 class TripExpensesPage extends StatefulWidget {
   const TripExpensesPage({super.key, required this.tripId, this.api});
@@ -50,7 +54,10 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
   int _refreshTick = 0;
 
   bool _showPersonal = false;
-  bool _table = false;
+  bool _table = amaterasuSpeseMockupEnabled;
+
+  String? _pickedId; // giro 2: expense in the info panel (computer)
+  Map<String, dynamic>? _pickedData;
   BudgetExpenseFilters _filters = const BudgetExpenseFilters();
   String? _displayCurrency;
 
@@ -74,7 +81,6 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
   Widget build(BuildContext context) {
     final it = Localizations.localeOf(context).languageCode == 'it';
     final l10n = AppLocalizations.of(context)!;
-
     return Scaffold(
       backgroundColor: _background,
       appBar: _appBar(l10n, it),
@@ -94,7 +100,6 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
           if (!result.hasData) {
             return const Center(child: AmaterasuLoader());
           }
-
           final currency = result.data!;
           if (_wide(context)) return _wideBody(it, currency);
 
@@ -109,75 +114,81 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
                   AmaterasuSpacing.md,
                   AmaterasuSpacing.legacy40,
                 ),
-                children: [
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final personal = PersonalTripBudgetCard(
-                        api: _api,
-                        defaultCurrency: currency,
-                        displayCurrency: _displayCurrency ?? currency,
-                      );
-                      final balances = BudgetUserSettlementSummary(
-                        api: _api,
-                        displayCurrency: _displayCurrency ?? currency,
-                      );
-                      if (constraints.maxWidth < 900) {
-                        return Column(
-                          children: [
-                            personal,
-                            const SizedBox(height: AmaterasuSpacing.legacy20),
-                            balances,
-                          ],
-                        );
-                      }
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: personal),
-                          const SizedBox(width: AmaterasuSpacing.legacy20),
-                          Expanded(child: balances),
-                        ],
-                      );
-                    },
-                  ),
+                children: amaterasuSpeseMockupEnabled
+                    ? _mockupPhone(it, currency)
+                    : [
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final personal = PersonalTripBudgetCard(
+                              api: _api,
+                              defaultCurrency: currency,
+                              displayCurrency: _displayCurrency ?? currency,
+                            );
+                            final balances = BudgetUserSettlementSummary(
+                              api: _api,
+                              displayCurrency: _displayCurrency ?? currency,
+                            );
+                            if (constraints.maxWidth < 900) {
+                              return Column(
+                                children: [
+                                  personal,
+                                  const SizedBox(
+                                    height: AmaterasuSpacing.legacy20,
+                                  ),
+                                  balances,
+                                ],
+                              );
+                            }
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: personal),
+                                const SizedBox(
+                                  width: AmaterasuSpacing.legacy20,
+                                ),
+                                Expanded(child: balances),
+                              ],
+                            );
+                          },
+                        ),
 
-                  const SizedBox(height: AmaterasuSpacing.legacy26),
+                        const SizedBox(height: AmaterasuSpacing.legacy26),
 
-                  _kindTabs(it),
+                        _kindTabs(it),
 
-                  const SizedBox(height: AmaterasuSpacing.legacy14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
 
-                  BudgetCategoryDashboard(
-                    personal: _showPersonal,
-                    api: _api,
-                    mainCurrency: currency,
-                    displayCurrency: _displayCurrency ?? currency,
-                    filters: _filters,
-                    onFiltersChanged: (value) =>
-                        setState(() => _filters = value),
-                  ),
+                        BudgetCategoryDashboard(
+                          personal: _showPersonal,
+                          api: _api,
+                          mainCurrency: currency,
+                          displayCurrency: _displayCurrency ?? currency,
+                          filters: _filters,
+                          onFiltersChanged: (value) =>
+                              setState(() => _filters = value),
+                        ),
 
-                  const SizedBox(height: AmaterasuSpacing.legacy28),
+                        const SizedBox(height: AmaterasuSpacing.legacy28),
 
-                  _sectionHeading(
-                    budgetL10n(it).btPageTripExpenseList,
-                    (amaterasuRoundedIconsEnabled
-                        ? Icons.receipt_long_rounded
-                        : Icons.receipt_long_outlined),
-                  ),
+                        _sectionHeading(
+                          budgetL10n(it).btPageTripExpenseList,
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.receipt_long_rounded
+                              : Icons.receipt_long_outlined),
+                        ),
 
-                  StreamBuilder<Map<String, String>>(
-                    stream: _api.budgetCategories(),
-                    builder: (context, categories) => BudgetExpenseList(
-                      api: _api,
-                      private: _showPersonal,
-                      displayCurrency: _displayCurrency ?? currency,
-                      filters: _filters,
-                      categoryNames: categories.data ?? const {},
-                      onAdd: () => _addExpense(currency),
-                    ),
-                  ),
-                ],
+                        StreamBuilder<Map<String, String>>(
+                          stream: _api.budgetCategories(),
+                          builder: (context, categories) => BudgetExpenseList(
+                            api: _api,
+                            private: _showPersonal,
+                            displayCurrency: _displayCurrency ?? currency,
+                            filters: _filters,
+                            categoryNames: categories.data ?? const {},
+                            onAdd: () => _addExpense(currency),
+                          ),
+                        ),
+                      ],
               ),
             ),
           );

@@ -16,6 +16,7 @@ import '../calculations/budget_snapshot_debts.dart';
 import '../calculations/budget_user_balances.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_settle_up.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_situation.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_situation_tiles.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -27,10 +28,15 @@ class BudgetUserSettlementSummary extends StatefulWidget {
     super.key,
     required this.api,
     required this.displayCurrency,
+    this.onConti,
   });
 
   final BudgetApi api;
   final String displayCurrency;
+
+  /// Giro 2 (tavola SpeseHome): when set, only the two tiles of "La tua
+  /// situazione" and the Conti button, which calls it.
+  final VoidCallback? onConti;
 
   @override
   State<BudgetUserSettlementSummary> createState() =>
@@ -135,6 +141,10 @@ class _BudgetUserSettlementSummaryState
           refunds: _refunds,
           uid: uid,
         );
+        final onConti = widget.onConti;
+        if (onConti != null) {
+          return SpeseV2SituationTiles(balances: balances, onConti: onConti);
+        }
         final incoming = balances.incoming;
         final outgoing = balances.outgoing;
         final incomingPending = balances.incomingPending;
