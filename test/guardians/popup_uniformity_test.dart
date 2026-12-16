@@ -12,7 +12,6 @@ void main() {
     // Eccezioni: file che oggi non rispettano la regola. Ognuno è
     // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
     const exceptions = <String>[
-      'lib/core/links/amaterasu_link_opener.dart', // da sistemare
       'lib/core/media/web_media_consent_dialog.dart', // da sistemare
       'lib/core/places/widgets/amaterasu_contact_dialog.dart', // da sistemare
       'lib/core/places/widgets/amaterasu_place_photo_viewer.dart', // da sistemare
@@ -42,7 +41,6 @@ void main() {
       'lib/features/trips/budget/presentation/budget_revision_panel_edit.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/budget_void_payment_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/budget/presentation/personal_trip_budget_card_edit.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/itinerary/presentation/trip_itinerary_add_element.dart', // da sistemare
       'lib/features/trips/presentation/pages/create_trip/cloud_archive/google_drive_folder_browser_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/create_trip/create_trip_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_delete_request_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)

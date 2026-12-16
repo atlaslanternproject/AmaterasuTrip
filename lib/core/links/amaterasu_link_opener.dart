@@ -55,16 +55,13 @@ abstract final class AmaterasuLinkOpener {
     }
     if (opened || !context.mounted) return;
 
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(failedMessage),
-        action: SnackBarAction(
-          label: copyLabel,
-          onPressed: () {
-            Clipboard.setData(ClipboardData(text: uri.toString()));
-          },
-        ),
-      ),
+    showAmaterasuMessageOn(
+      messenger,
+      failedMessage,
+      actionLabel: copyLabel,
+      onAction: () {
+        Clipboard.setData(ClipboardData(text: uri.toString()));
+      },
     );
   }
 

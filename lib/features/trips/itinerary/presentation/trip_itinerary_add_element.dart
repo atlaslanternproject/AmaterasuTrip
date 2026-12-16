@@ -6,6 +6,7 @@
 // Una sola lettura, al tocco.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,16 +30,13 @@ Future<void> addElementToTripItinerary(
   final messenger = ScaffoldMessenger.of(context);
   final router = GoRouter.maybeOf(context);
   final container = ProviderScope.containerOf(context, listen: false);
-  void say(String text, {bool open = false}) => messenger.showSnackBar(
-    SnackBar(
-      content: Text(text),
-      action: open && router != null
-          ? SnackBarAction(
-              label: l10n.itineraryOpen,
-              onPressed: () => router.go('/trips/$tripId/itinerary'),
-            )
-          : null,
-    ),
+  void say(String text, {bool open = false}) => showAmaterasuMessageOn(
+    messenger,
+    text,
+    actionLabel: open && router != null ? l10n.itineraryOpen : null,
+    onAction: open && router != null
+        ? () => router.go('/trips/$tripId/itinerary')
+        : null,
   );
   try {
     // A short listening while reading: unlistened providers stay paused.

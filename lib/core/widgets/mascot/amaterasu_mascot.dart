@@ -20,12 +20,25 @@ bool amaterasuMascotAnimation = true;
 /// le altre Hikari si nascondono (al massimo una per schermata).
 final amaterasuOfflineCardShown = ValueNotifier<bool>(false);
 
+/// Blocco I: true mentre c'è un avviso breve con la sua Hikari; tutte le
+/// altre Hikari (anche quella della card "Senza rete") si nascondono finché
+/// l'avviso resta: al massimo una per schermata.
+final amaterasuToastHikariShown = ValueNotifier<bool>(false);
+
+/// Whether a Hikari must hide because another one owns the screen.
+bool amaterasuMascotHidden({bool inToast = false, bool keepOffline = false}) {
+  if (inToast) return false;
+  if (amaterasuToastHikariShown.value) return true;
+  return amaterasuOfflineCardShown.value && !keepOffline;
+}
+
 class AmaterasuMascot extends StatefulWidget {
   const AmaterasuMascot({
     super.key,
     this.mood = HikariMood.neutra,
     this.size = 96,
     this.keepOffline = false,
+    this.inToast = false,
   });
 
   final HikariMood mood;
@@ -33,6 +46,9 @@ class AmaterasuMascot extends StatefulWidget {
 
   /// The Hikari of the "Senza rete" card (stays when the others hide).
   final bool keepOffline;
+
+  /// The Hikari of a short notice (the only one while the notice stays).
+  final bool inToast;
 
   @override
   State<AmaterasuMascot> createState() => _AmaterasuMascotState();
@@ -123,10 +139,18 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
         ),
       ),
     );
-    return ValueListenableBuilder<bool>(
-      valueListenable: amaterasuOfflineCardShown,
-      builder: (_, hidden, child) =>
-          hidden && !widget.keepOffline ? const SizedBox.shrink() : child!,
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        amaterasuOfflineCardShown,
+        amaterasuToastHikariShown,
+      ]),
+      builder: (_, child) =>
+          amaterasuMascotHidden(
+            inToast: widget.inToast,
+            keepOffline: widget.keepOffline,
+          )
+          ? const SizedBox.shrink()
+          : child!,
       child: hikari,
     );
   }

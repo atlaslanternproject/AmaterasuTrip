@@ -1,7 +1,8 @@
 // Avviso breve unico dell'app (successo, informazione, avviso): piccola
 // card al CENTRO dello schermo, mai in basso (decisione dell'11/12/2026).
 // Resta 6 secondi e si chiude prima con un tocco, anche fuori dalla card.
-// Gli errori non sono avvisi brevi: usano il popup di errore.
+// Gli errori non sono avvisi brevi: usano il popup di errore. Blocco I:
+// mentre l'avviso con Hikari resta, le altre Hikari si nascondono.
 
 import 'dart:async';
 import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
@@ -13,6 +14,7 @@ import '../../theme/amaterasu_radius.dart';
 import '../../theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/feedback/amaterasu_toast_hikari.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
@@ -29,6 +31,8 @@ void showAmaterasuToast(
   String message, {
   AmaterasuToastKind kind = AmaterasuToastKind.info,
   Duration duration = amaterasuToastDuration,
+  String? actionLabel,
+  VoidCallback? onAction,
 }) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
@@ -41,7 +45,10 @@ void showAmaterasuToast(
   late final OverlayEntry entry;
   void close() {
     timer?.cancel();
-    if (_current == entry) _current = null;
+    if (_current == entry) {
+      _current = null;
+      amaterasuToastHikariShown.value = false;
+    }
     if (entry.mounted) entry.remove();
   }
 
@@ -51,9 +58,17 @@ void showAmaterasuToast(
       kind: kind,
       onClose: close,
       duration: duration,
+      actionLabel: actionLabel,
+      onAction: onAction == null
+          ? null
+          : () {
+              close();
+              onAction();
+            },
     ),
   );
   _current = entry;
+  amaterasuToastHikariShown.value = amaterasuHikariToastEnabled;
   overlay.insert(entry);
   timer = Timer(duration, close);
 }
@@ -62,6 +77,7 @@ void showAmaterasuToast(
 void hideAmaterasuToast() {
   final entry = _current;
   _current = null;
+  amaterasuToastHikariShown.value = false;
   if (entry != null && entry.mounted) entry.remove();
 }
 
@@ -71,7 +87,12 @@ class _ToastLayer extends StatelessWidget {
     required this.kind,
     required this.onClose,
     required this.duration,
+    this.actionLabel,
+    this.onAction,
   });
+
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   final Duration duration;
   final String message;
@@ -157,6 +178,12 @@ class _ToastLayer extends StatelessWidget {
             ),
           ),
         ),
+        if (actionLabel != null && onAction != null)
+          TextButton(
+            key: const Key('amaterasu-toast-action'),
+            onPressed: onAction,
+            child: Text(actionLabel!),
+          ),
       ],
     ),
   );

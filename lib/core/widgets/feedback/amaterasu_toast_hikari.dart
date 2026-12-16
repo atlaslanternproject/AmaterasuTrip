@@ -33,6 +33,7 @@ class AmaterasuToastHikari extends StatelessWidget {
             key: Key('amaterasu-toast-hikari'),
             mood: HikariMoods.toast,
             size: 72,
+            inToast: true,
           ),
         ),
         child,
