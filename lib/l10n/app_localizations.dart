@@ -773,6 +773,24 @@ abstract class AppLocalizations {
   /// **'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.'**
   String get offlineBody;
 
+  /// No description provided for @infoHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Here you find what is new in every version. When a new one comes out, I will show it to you.'**
+  String get infoHikari;
+
+  /// No description provided for @infoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get infoHistory;
+
+  /// No description provided for @infoReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'See what is new again'**
+  String get infoReplay;
+
   /// No description provided for @accessReading.
   ///
   /// In en, this message translates to:

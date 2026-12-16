@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'information_history.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
 
 import 'information_app_page.dart';
@@ -56,6 +57,7 @@ class _InformationPageState extends State<InformationPage> {
           AmaterasuSpacing.xl,
         ),
         children: [
+          if (amaterasuSettingsV2Enabled) const InformationHistory(),
           AmaterasuSettingsCard(
             key: const Key('information-app'),
             icon: (amaterasuRoundedIconsEnabled

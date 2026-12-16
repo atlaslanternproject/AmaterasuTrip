@@ -364,6 +364,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBody => 'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.';
 
   @override
+  String get infoHikari => 'Hi! Here you find what is new in every version. When a new one comes out, I will show it to you.';
+
+  @override
+  String get infoHistory => 'Version history';
+
+  @override
+  String get infoReplay => 'See what is new again';
+
+  @override
   String get accessReading => 'Reading';
 
   @override
