@@ -45,7 +45,8 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_during_tiles.dart', // resta: apre la finestra Nuova spesa del modulo Spese approvato
       'lib/features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_invite_manage.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_member_actions.dart',
       'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/sections/editor/trip_section_editor_frame.dart', // resta: cornice degli editor delle sezioni (finestra grande, non titolo e pulsanti)
       'lib/features/trips/sections/widgets/trip_section_expense_actions.dart', // resta: apre la finestra Nuova spesa del modulo Spese approvato

@@ -45,7 +45,9 @@ void main() {
       'lib/features/trips/presentation/pages/create_trip/destination/widgets/destination_result_card.dart',
       'lib/features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart',
       'lib/features/trips/presentation/pages/workspace/settings/privacy/trip_privacy_settings_page.dart',
-      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart',
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_info_rows.dart',
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_invite_card.dart',
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_member_card.dart',
       'lib/features/trips/presentation/pages/workspace/settings/trip_settings_page.dart',
       'lib/features/trips/presentation/widgets/trip_card.dart',
     ];

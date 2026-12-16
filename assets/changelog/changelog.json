@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.157.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima: la pagina Viaggiatori è più chiara.","In alto vedi quanti siete nel viaggio.","Il pulsante per invitare sta in fondo all'elenco.","Sul computer, a destra, vedi la scheda della persona scelta."],
+      "en": ["In preview: the Travellers page is clearer.","At the top you see how many of you are in the trip.","The invite button is at the end of the list.","On computers, on the right, you see the card of the chosen person."]
+    },
+    {
       "version": "1.156.0",
       "date": "2026-12-16",
       "it": ["In anteprima: Hikari compare anche nelle finestre di Account, Spese, Bucket list e impostazioni del viaggio.","Per eliminare l'account scrivi ELIMINA.","Nell'Itinerario su computer c'è \"Aggiungi voce\" scritto.","La Privacy ha le voci divise in gruppi."],

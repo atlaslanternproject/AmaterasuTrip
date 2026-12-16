@@ -10,6 +10,21 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Terzo giro dell'anteprima (16/12/2026)
+### A - Viaggiatori (v2/viaggiatori, 1.157.0)
+Valutazione (regola 1): (a) trip_travellers_settings_page aveva 1281
+righe; la scheda del membro esisteva già (avatar, ruolo, data, azioni);
+(b) divisione in 11 file part (stesso codice, colori come costanti del
+file, setState tramite _set): foto prima/dopo identiche pixel per pixel a
+390, 1440 e 1920; poi, dietro amaterasuViaggiatoriV2Enabled, "N nel
+viaggio", invito in fondo, niente "· Tu" doppio e su computer la STESSA
+scheda del membro nel pannello comune (AmaterasuInfoLayout), con le azioni
+nella riga comune; (c) tocca solo la pagina Viaggiatori (modulo approvato,
+richiesta di Yato) e la larghezza della pagina; l'utente si legge da
+firebaseAuthProvider (stesso FirebaseAuth.instance); test: guardiani
+(eccezioni spostate sui file nuovi, pagina aggiunta al guardiano del
+pannello), check_all.
+
 ## Correzioni dell'anteprima del 16/12/2026, giro 2
 ### A - Pannello info unico (v2/pannello-info, 1.153.0)
 Valutazione (regola 1): (a) esistevano il pannello di TripSectionList, la

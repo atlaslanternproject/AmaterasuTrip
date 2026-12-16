@@ -24,6 +24,7 @@ const _pages = {
   'itinerary/presentation/trip_itinerary_wide.dart',
   'map/trip_map_view.dart',
   'tools/weather/trip_weather_body.dart',
+  'presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart',
 };
 
 void main() {

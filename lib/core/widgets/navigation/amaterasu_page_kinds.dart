@@ -23,6 +23,9 @@ const _wideSections = {
   if (amaterasuInfoPanelV2Enabled) 'weather',
 };
 
+/// Trip settings pages with the info panel (terzo giro, blocco A).
+const _wideSettings = {if (amaterasuViaggiatoriV2Enabled) 'travellers'};
+
 AmaterasuPageKind amaterasuPageKindFor(String location) {
   final path = Uri.parse(location).path;
   final parts = path.split('/').where((p) => p.isNotEmpty).toList();
@@ -39,6 +42,11 @@ AmaterasuPageKind amaterasuPageKindFor(String location) {
   final area = parts[2];
   if (area == 'itinerary') return AmaterasuPageKind.full;
   if (area == 'bucket-list') return AmaterasuPageKind.wide;
+  if (area == 'settings' &&
+      parts.length == 4 &&
+      _wideSettings.contains(parts[3])) {
+    return AmaterasuPageKind.wide;
+  }
   if (area == 'more' && parts.length > 3) {
     final section = parts[3];
     if (section == 'map') return AmaterasuPageKind.full;

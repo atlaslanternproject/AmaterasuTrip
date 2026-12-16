@@ -166,3 +166,8 @@ const bool amaterasuRitocchiEnabled = amaterasuPreview;
 /// approvati (AmaterasuDialogFrame), "Scrivi ELIMINA" per l'account, pagine
 /// delle impostazioni come le tavole.
 const bool amaterasuModuliApprovati2Enabled = amaterasuPreview;
+
+/// Terzo giro (16/12, blocco A): Viaggiatori come la tavola
+/// ImpViaggioViaggiatori ("N nel viaggio", invito in fondo) con il pannello
+/// info su computer.
+const bool amaterasuViaggiatoriV2Enabled = amaterasuPreview;

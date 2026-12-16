@@ -3425,6 +3425,12 @@ abstract class AppLocalizations {
   /// **'Participants'**
   String get tripTravellersParticipants;
 
+  /// No description provided for @tripTravellersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 in the trip} other{{count} in the trip}}'**
+  String tripTravellersCount(int count);
+
   /// No description provided for @tripTravellersEmpty.
   ///
   /// In en, this message translates to:
@@ -3700,6 +3706,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The OWNER cannot be removed from the trip. Any ownership change must use a dedicated transfer procedure.'**
   String get tripTravellersOwnerProtected;
+
+  /// No description provided for @tripTravellersOwnerProtectedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer cannot be removed from the trip.'**
+  String get tripTravellersOwnerProtectedShort;
 
   /// No description provided for @tripPrivacyAccessSection.
   ///

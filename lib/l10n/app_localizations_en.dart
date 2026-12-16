@@ -1753,6 +1753,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersParticipants => 'Participants';
 
   @override
+  String tripTravellersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in the trip',
+      one: '1 in the trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tripTravellersEmpty => 'There are no participants in this trip yet.';
 
   @override
@@ -1893,6 +1904,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripTravellersOwnerProtected => 'The OWNER cannot be removed from the trip. Any ownership change must use a dedicated transfer procedure.';
+
+  @override
+  String get tripTravellersOwnerProtectedShort => 'The organizer cannot be removed from the trip.';
 
   @override
   String get tripPrivacyAccessSection => 'Access and invitations';
