@@ -1797,6 +1797,7 @@
   "itineraryLineNights": "{name} · {count, plural, =1{1 night} other{{count} nights}}",
   "@itineraryLineNights": {"placeholders":{"name":{"type":"String"},"count":{"type":"int"}}},
   "itineraryLineHint": "Choose a day to open it.",
+  "itineraryBackToMap": "Back to the map",
   "itineraryLineNoStay": "No place to stay",
   "itineraryLineInTransit": "Travelling · {name}",
   "@itineraryLineInTransit": {"placeholders":{"name":{"type":"String"}}},

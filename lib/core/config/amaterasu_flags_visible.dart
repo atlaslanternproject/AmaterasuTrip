@@ -272,3 +272,8 @@ const String amaterasuDyslexiaFont = amaterasuLexendEnabled
 /// il conto "4 × 28,47 € = 113,88 €" sulla spesa collegata, "Comprato"
 /// come pulsante e stato "Comprato" quando c'è una spesa collegata.
 const bool amaterasuShoppingV2Enabled = amaterasuPreview;
+
+/// Sesto giro, blocco C (G16): Itinerario su computer come la tavola
+/// ItinComputer (giorni, giorno scelto, mappa del giorno; la scheda della
+/// tappa prende il posto della mappa, con "Torna alla mappa").
+const bool amaterasuItinerarioComputerEnabled = amaterasuPreview;

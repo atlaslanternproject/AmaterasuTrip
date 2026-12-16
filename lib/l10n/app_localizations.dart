@@ -9521,6 +9521,12 @@ abstract class AppLocalizations {
   /// **'Choose a day to open it.'**
   String get itineraryLineHint;
 
+  /// No description provided for @itineraryBackToMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the map'**
+  String get itineraryBackToMap;
+
   /// No description provided for @itineraryLineNoStay.
   ///
   /// In en, this message translates to:

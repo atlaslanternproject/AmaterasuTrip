@@ -5136,6 +5136,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get itineraryLineHint => 'Scegli un giorno per aprirlo.';
 
   @override
+  String get itineraryBackToMap => 'Torna alla mappa';
+
+  @override
   String get itineraryLineNoStay => 'Senza alloggio';
 
   @override

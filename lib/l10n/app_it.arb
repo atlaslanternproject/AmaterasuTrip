@@ -1730,6 +1730,7 @@
   "itineraryLineNights": "{name} · {count, plural, =1{1 notte} other{{count} notti}}",
   "@itineraryLineNights": {"placeholders":{"name":{"type":"String"},"count":{"type":"int"}}},
   "itineraryLineHint": "Scegli un giorno per aprirlo.",
+  "itineraryBackToMap": "Torna alla mappa",
   "itineraryLineNoStay": "Senza alloggio",
   "itineraryLineInTransit": "In viaggio · {name}",
   "@itineraryLineInTransit": {"placeholders":{"name":{"type":"String"}}},

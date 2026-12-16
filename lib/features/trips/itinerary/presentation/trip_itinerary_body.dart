@@ -96,17 +96,34 @@ class TripItineraryBody extends StatelessWidget {
         onOpenDay != null &&
         view == TripItineraryView.day &&
         MediaQuery.sizeOf(context).width >= tripItineraryWideMin;
+    final wideBoard =
+        amaterasuItinerarioComputerEnabled &&
+        amaterasuItineraryV2Enabled &&
+        onOpenDay != null &&
+        MediaQuery.sizeOf(context).width >= tripItineraryWideMin;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: view == TripItineraryView.map
               ? double.infinity
-              : wide
+              : wide || wideBoard
               ? 1600
               : 820,
         ),
         child: switch (view) {
+          // Sesto giro (G16): on a computer the line is the board too.
+          TripItineraryView.timeline when wideBoard => TripItineraryWide(
+            tripId: tripId,
+            all: all,
+            shown: shown,
+            days: days,
+            points: points,
+            actions: actions,
+            filtered: filtered,
+            onReorder: onReorder,
+            onOpenDay: onOpenDay!,
+          ),
           TripItineraryView.timeline
               when amaterasuItineraryV2Enabled && onOpenDay != null =>
             TripItineraryLine(

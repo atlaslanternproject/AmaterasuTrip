@@ -1,6 +1,7 @@
 // Itinerario sul computer (tavola ItinComputer, blocco E): elenco dei
 // giorni a sinistra, il giorno scelto al centro e, se c'è spazio, la mappa
-// di quel giorno a destra.
+// di quel giorno a destra. Sesto giro (G16): a destra sempre la mappa del
+// giorno; toccando una tappa la sua scheda ne prende il posto.
 
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,10 @@ import 'trip_itinerary_info_sheet.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 /// Larghezza da cui il giorno ha accanto l'elenco dei giorni.
 const double tripItineraryWideMin = 1100;
@@ -70,9 +74,11 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
     final dayPoints = tripItineraryPointsOfDay(points, day);
     final panel = amaterasuInfoPanelV2Enabled;
     final ofDay = tripItineraryNumbered(TripItineraryLogic.ofDay(shown, day));
-    final picked =
-        ofDay.where((i) => i.id == _picked).firstOrNull ?? ofDay.firstOrNull;
-    final actions = panel
+    // Sesto giro (G16): the map of the day until a stop is chosen.
+    final board = amaterasuItinerarioComputerEnabled;
+    final chosen = ofDay.where((i) => i.id == _picked).firstOrNull;
+    final picked = board ? chosen : chosen ?? ofDay.firstOrNull;
+    final actions = panel || board
         ? w.actions.withPick(picked?.id, (i) => setState(() => _picked = i.id))
         : w.actions;
     final width = MediaQuery.sizeOf(context).width;
@@ -104,7 +110,51 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
             onReorder: onReorder,
           ),
         ),
-        if (panel && picked != null)
+        if (board)
+          picked == null
+              ? Padding(
+                  // Same edge as the info panel that takes its place.
+                  padding: const EdgeInsets.symmetric(
+                    vertical: AmaterasuSpacing.sm2,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+                    child: SizedBox(
+                      width: AmaterasuLayout.infoPanelWidth,
+                      child: TripMapView(
+                        key: const Key('itinerary-wide-map'),
+                        tripId: tripId,
+                        points: dayPoints,
+                        routes: tripMapRoutes(dayPoints),
+                      ),
+                    ),
+                  ),
+                )
+              : AmaterasuInfoPanel(
+                  key: const Key('itinerary-info-panel'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextButton.icon(
+                        key: const Key('itinerary-back-to-map'),
+                        onPressed: () => setState(() => _picked = null),
+                        icon: const Icon(Icons.map_rounded),
+                        label: Text(
+                          AppLocalizations.of(context)!.itineraryBackToMap,
+                        ),
+                      ),
+                      TripItineraryInfoSheet(
+                        tripId: tripId,
+                        item: picked,
+                        actions: actions,
+                        previous: ofDay.indexOf(picked) > 0
+                            ? ofDay[ofDay.indexOf(picked) - 1]
+                            : null,
+                      ),
+                    ],
+                  ),
+                )
+        else if (panel && picked != null)
           AmaterasuInfoPanel(
             key: const Key('itinerary-info-panel'),
             child: TripItineraryInfoSheet(
@@ -116,7 +166,7 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
                   : null,
             ),
           ),
-        if (withMap)
+        if (withMap && !board)
           SizedBox(
             width: 380,
             child: TripMapView(

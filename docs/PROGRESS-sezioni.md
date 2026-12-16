@@ -12,6 +12,17 @@ interruttore spento).
 
 ## Sesto giro (16/12/2026): verifica dei 130 punti
 
+### C - Itinerario su computer (v2/itinerario-computer, 1.177.0)
+Esiste già? Sì, TripItineraryWide (tavola ItinComputer), ma a 1440 la mappa
+non c'era mai (serviva 1400 + il pannello). Con
+amaterasuItinerarioComputerEnabled (≥1100 px, viste Giorni e Linea):
+giorni a sinistra, giorno al centro, a destra sempre la mappa del giorno
+con i numeri; toccando una tappa la scheda (pannello comune) prende il
+posto della mappa con "Torna alla mappa". Mappa che non si carica: il
+riquadro comune del giro 5. Telefono invariato. Foto
+test/screenshots/itinerario_screenshots_test.dart (sectionsTestOverrides
+estratto dal supporto dei test).
+
 ### B - Shopping (v2/shopping, 1.176.0)
 G13 con amaterasuShoppingV2Enabled: link uguali una volta sola
 (TripSectionLabels.uniqueLinks, vale per tutte le sezioni), siti uguali con

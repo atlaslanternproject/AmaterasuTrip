@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.177.0",
+      "date": "2026-12-16",
+      "it": ["In anteprima, Itinerario sul computer: a sinistra i giorni, al centro il giorno scelto, a destra la mappa del giorno con le tappe numerate.","Tocca una tappa per vederne la scheda al posto della mappa; \"Torna alla mappa\" la richiude."],
+      "en": ["In preview, Itinerary on a computer: days on the left, the chosen day in the middle, the map of the day with numbered stops on the right.","Tap a stop to see its card in place of the map; \"Back to the map\" closes it."]
+    },
+    {
       "version": "1.176.0",
       "date": "2026-12-16",
       "it": ["In anteprima, Shopping: lo stesso link compare una volta sola.","La spesa collegata mostra il conto, come \"4 × 28,47 € = 113,88 €\".","\"Comprato\" è un pulsante; con una spesa collegata l'acquisto risulta già comprato."],

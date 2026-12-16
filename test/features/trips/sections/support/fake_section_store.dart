@@ -79,36 +79,13 @@ Widget sectionsTestApp(
   FakePlaceInfo? placeInfo,
   FakeCategoriesStore? categories,
 }) => ProviderScope(
-  overrides: [
-    tripStaysOwnerUidProvider('t1').overrideWith((ref) => ownerUid),
-    tripStaysMemberNamesProvider(
-      't1',
-    ).overrideWith((ref) => const {'anna': 'Anna', 'bruno': 'Bruno'}),
-    tripStaysBudgetApiProvider('t1').overrideWith(
-      (ref) =>
-          budget ??
-          FakeBudgetApi(
-            uid: 'anna',
-            members: [
-              {'uid': 'anna', 'name': 'Anna'},
-              {'uid': 'bruno', 'name': 'Bruno'},
-            ],
-          ),
-    ),
-    tripStaysTripInfoProvider('t1').overrideWith(
-      (ref) => (
-        currency: 'EUR',
-        start: DateTime(2027, 4, 10),
-        end: DateTime(2027, 4, 20),
-      ),
-    ),
-    amaterasuPlaceSearchProvider.overrideWithValue(FakePlaces()),
-    amaterasuPlaceInfoProvider.overrideWithValue(placeInfo ?? FakePlaceInfo()),
-    tripSectionCategoriesStoreProvider.overrideWithValue(
-      categories ?? FakeCategoriesStore(const ['Da non perdere']),
-    ),
-    ...overrides,
-  ],
+  overrides: sectionsTestOverrides(
+    overrides: overrides,
+    ownerUid: ownerUid,
+    budget: budget,
+    placeInfo: placeInfo,
+    categories: categories,
+  ),
   child: MaterialApp(
     locale: Locale(locale),
     localizationsDelegates: const [
@@ -121,6 +98,44 @@ Widget sectionsTestApp(
     home: child,
   ),
 );
+
+/// The overrides of [sectionsTestApp], also for the preview pictures.
+List<Override> sectionsTestOverrides({
+  List<Override> overrides = const [],
+  String ownerUid = 'anna',
+  FakeBudgetApi? budget,
+  FakePlaceInfo? placeInfo,
+  FakeCategoriesStore? categories,
+}) => [
+  tripStaysOwnerUidProvider('t1').overrideWith((ref) => ownerUid),
+  tripStaysMemberNamesProvider(
+    't1',
+  ).overrideWith((ref) => const {'anna': 'Anna', 'bruno': 'Bruno'}),
+  tripStaysBudgetApiProvider('t1').overrideWith(
+    (ref) =>
+        budget ??
+        FakeBudgetApi(
+          uid: 'anna',
+          members: [
+            {'uid': 'anna', 'name': 'Anna'},
+            {'uid': 'bruno', 'name': 'Bruno'},
+          ],
+        ),
+  ),
+  tripStaysTripInfoProvider('t1').overrideWith(
+    (ref) => (
+      currency: 'EUR',
+      start: DateTime(2027, 4, 10),
+      end: DateTime(2027, 4, 20),
+    ),
+  ),
+  amaterasuPlaceSearchProvider.overrideWithValue(FakePlaces()),
+  amaterasuPlaceInfoProvider.overrideWithValue(placeInfo ?? FakePlaceInfo()),
+  tripSectionCategoriesStoreProvider.overrideWithValue(
+    categories ?? FakeCategoriesStore(const ['Da non perdere']),
+  ),
+  ...overrides,
+];
 
 /// Large window so that every card and editor field can be reached.
 void bigWindow(WidgetTester tester, {double width = 1000}) {
