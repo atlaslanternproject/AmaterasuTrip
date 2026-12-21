@@ -18,13 +18,16 @@ extension _CreateTripStepsMore on _CreateTripPageState {
         Text(l10n.createTripCoverHint, style: _stepHintStyle),
         const SizedBox(height: AmaterasuSpacing.sm2),
         TripCoverPresetGrid(selected: _coverPreset, onSelect: _usePreset),
-        const SizedBox(height: AmaterasuSpacing.md),
-        AmaterasuButton.secondary(
-          key: const Key('create-trip-cover-own'),
-          label: l10n.createTripCoverOwn,
-          icon: Icons.upload_rounded,
-          onPressed: _pickOwnCover,
-        ),
+        // Ottavo giro: "Carica una tua foto" once (the picker has it).
+        if (!amaterasuNuovoViaggioEnabled) ...[
+          const SizedBox(height: AmaterasuSpacing.md),
+          AmaterasuButton.secondary(
+            key: const Key('create-trip-cover-own'),
+            label: l10n.createTripCoverOwn,
+            icon: Icons.upload_rounded,
+            onPressed: _pickOwnCover,
+          ),
+        ],
       ],
     );
   }
@@ -53,9 +56,13 @@ extension _CreateTripStepsMore on _CreateTripPageState {
         AmaterasuHikariNote(text: l10n.createTripFolderHikari),
         const SizedBox(height: AmaterasuSpacing.md),
         TripCloudSelector(
-          sectionLabel: l10n.createTripStorageSection,
+          sectionLabel: amaterasuNuovoViaggioEnabled
+              ? l10n.createTripStorageSectionV2
+              : l10n.createTripStorageSection,
           title: l10n.createTripFolderChoose,
-          subtitle: l10n.createTripStorageSubtitle,
+          subtitle: amaterasuNuovoViaggioEnabled
+              ? l10n.createTripStorageSubtitleV2
+              : l10n.createTripStorageSubtitle,
           configuredLabel: l10n.createTripStorageConfigured,
           selectedProvider: switch (_cloudArchiveSelection?.provider) {
             TripCloudProvider.googleDrive => l10n.tripCloudGoogleDrive,

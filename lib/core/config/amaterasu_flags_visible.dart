@@ -324,3 +324,9 @@ const bool amaterasuTitoliNomiEnabled = amaterasuPreview;
 /// Settimo giro, blocco F: i piccoli punti rimasti di VERIFICA-130 (barra
 /// laterale, Statistiche, Meteo, cambi, ricerca di Altro, testi e stili).
 const bool amaterasuPiccoliEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco A (G1): Nuovo viaggio nel popup al centro con
+/// Hikari, un solo calendario per partenza e ritorno, destinazione cercata
+/// dentro i passi (o scritta a mano se Google non risponde) e una riga che
+/// dice cosa manca sotto "Avanti".
+const bool amaterasuNuovoViaggioEnabled = amaterasuPreview;

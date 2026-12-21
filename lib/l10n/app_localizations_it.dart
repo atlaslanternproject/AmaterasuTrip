@@ -9279,4 +9279,52 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get staysExpenseLoadError => 'Impossibile caricare le spese.';
+
+  @override
+  String get createTripDatesV2 => 'Date del viaggio';
+
+  @override
+  String get createTripDatesPickV2 => 'Scegli partenza e ritorno';
+
+  @override
+  String get createTripMissingName => 'Manca il nome del viaggio.';
+
+  @override
+  String get createTripMissingDates => 'Mancano le date di partenza e ritorno.';
+
+  @override
+  String get createTripMissingDestination => 'Manca la destinazione.';
+
+  @override
+  String get createTripMissingCurrency => 'Manca la valuta.';
+
+  @override
+  String get createTripSearchPlace => 'Cerca una città o un paese';
+
+  @override
+  String get createTripManualHikari => 'Google non risponde in questo momento. Scrivi la destinazione a mano: il viaggio si crea lo stesso.';
+
+  @override
+  String get createTripManualField => 'Scrivi la destinazione a mano';
+
+  @override
+  String get createTripManualUse => 'Usa questa destinazione';
+
+  @override
+  String get createTripManualOpen => 'Non la trovi? Scrivila a mano';
+
+  @override
+  String get createTripChangePlace => 'Cambia';
+
+  @override
+  String get createTripReadyHikari => 'Il viaggio è pronto! Da qui puoi invitare i compagni o aggiungere il primo alloggio.';
+
+  @override
+  String get pasteHintShortV2 => 'Dalla mail: date, orari e codici';
+
+  @override
+  String get createTripStorageSectionV2 => 'Archivio del viaggio';
+
+  @override
+  String get createTripStorageSubtitleV2 => 'Per ora si collega Google Drive.';
 }

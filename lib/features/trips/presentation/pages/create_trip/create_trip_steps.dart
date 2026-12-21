@@ -27,12 +27,17 @@ extension _CreateTripSteps on _CreateTripPageState {
       ],
       saveLabel: l10n.createTripCreateSteps,
       steps: [
-        _stepNameDates(l10n),
-        _stepPlaces(l10n),
+        amaterasuNuovoViaggioEnabled
+            ? _stepNameDatesV2(l10n)
+            : _stepNameDates(l10n),
+        amaterasuNuovoViaggioEnabled ? _stepPlacesV2(l10n) : _stepPlaces(l10n),
         _stepCover(l10n),
         _stepFolder(l10n),
       ],
       messages: const [],
+      missingOf: amaterasuNuovoViaggioEnabled
+          ? (step) => _missingOf(l10n, step)
+          : null,
       saving: _creating,
       canAdvance: (step) => switch (step) {
         0 => hasName && hasDates,
@@ -45,19 +50,21 @@ extension _CreateTripSteps on _CreateTripPageState {
     return Scaffold(
       backgroundColor: AmaterasuColors.background,
       body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.all(wide ? AmaterasuSpacing.xl : 0),
-            child: wide
-                ? AmaterasuCardSurface(
-                    common: true,
-                    today: AmaterasuCardLook.common(),
-                    child: stepper,
-                  )
-                : stepper,
-          ),
-        ),
+        child: amaterasuNuovoViaggioEnabled
+            ? _popupFrame(stepper)
+            : Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: EdgeInsets.all(wide ? AmaterasuSpacing.xl : 0),
+                  child: wide
+                      ? AmaterasuCardSurface(
+                          common: true,
+                          today: AmaterasuCardLook.common(),
+                          child: stepper,
+                        )
+                      : stepper,
+                ),
+              ),
       ),
     );
   }

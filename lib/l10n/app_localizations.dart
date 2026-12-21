@@ -16768,6 +16768,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load the expenses.'**
   String get staysExpenseLoadError;
+
+  /// No description provided for @createTripDatesV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip dates'**
+  String get createTripDatesV2;
+
+  /// No description provided for @createTripDatesPickV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose departure and return'**
+  String get createTripDatesPickV2;
+
+  /// No description provided for @createTripMissingName.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip name is missing.'**
+  String get createTripMissingName;
+
+  /// No description provided for @createTripMissingDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure and return dates are missing.'**
+  String get createTripMissingDates;
+
+  /// No description provided for @createTripMissingDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'The destination is missing.'**
+  String get createTripMissingDestination;
+
+  /// No description provided for @createTripMissingCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency is missing.'**
+  String get createTripMissingCurrency;
+
+  /// No description provided for @createTripSearchPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city or a country'**
+  String get createTripSearchPlace;
+
+  /// No description provided for @createTripManualHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Google is not answering right now. Write the destination by hand: the trip is created all the same.'**
+  String get createTripManualHikari;
+
+  /// No description provided for @createTripManualField.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the destination by hand'**
+  String get createTripManualField;
+
+  /// No description provided for @createTripManualUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this destination'**
+  String get createTripManualUse;
+
+  /// No description provided for @createTripManualOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find it? Write it by hand'**
+  String get createTripManualOpen;
+
+  /// No description provided for @createTripChangePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get createTripChangePlace;
+
+  /// No description provided for @createTripReadyHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip is ready! From here you can invite your companions or add the first stay.'**
+  String get createTripReadyHikari;
+
+  /// No description provided for @pasteHintShortV2.
+  ///
+  /// In en, this message translates to:
+  /// **'From the email: dates, times and codes'**
+  String get pasteHintShortV2;
+
+  /// No description provided for @createTripStorageSectionV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip archive'**
+  String get createTripStorageSectionV2;
+
+  /// No description provided for @createTripStorageSubtitleV2.
+  ///
+  /// In en, this message translates to:
+  /// **'For now you can connect Google Drive.'**
+  String get createTripStorageSubtitleV2;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

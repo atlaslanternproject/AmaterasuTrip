@@ -3157,5 +3157,21 @@
   "staysExpenseLinkError": "The expense was created but not linked to the accommodation. Use \"Link an existing expense\" to link it.",
   "staysExpensePickTitle": "Choose a shared expense",
   "staysExpensePickEmpty": "No shared expense available.",
-  "staysExpenseLoadError": "Unable to load the expenses."
+  "staysExpenseLoadError": "Unable to load the expenses.",
+  "createTripDatesV2": "Trip dates",
+  "createTripDatesPickV2": "Choose departure and return",
+  "createTripMissingName": "The trip name is missing.",
+  "createTripMissingDates": "Departure and return dates are missing.",
+  "createTripMissingDestination": "The destination is missing.",
+  "createTripMissingCurrency": "The currency is missing.",
+  "createTripSearchPlace": "Search a city or a country",
+  "createTripManualHikari": "Google is not answering right now. Write the destination by hand: the trip is created all the same.",
+  "createTripManualField": "Write the destination by hand",
+  "createTripManualUse": "Use this destination",
+  "createTripManualOpen": "Can't find it? Write it by hand",
+  "createTripChangePlace": "Change",
+  "createTripReadyHikari": "The trip is ready! From here you can invite your companions or add the first stay.",
+  "pasteHintShortV2": "From the email: dates, times and codes",
+  "createTripStorageSectionV2": "Trip archive",
+  "createTripStorageSubtitleV2": "For now you can connect Google Drive."
 }

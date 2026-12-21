@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'amaterasu_stepper_progress.dart';
 
 class AmaterasuStepper extends StatefulWidget {
   const AmaterasuStepper({
@@ -29,6 +30,7 @@ class AmaterasuStepper extends StatefulWidget {
     this.canAdvance,
     this.onCancel,
     this.titleStyle,
+    this.missingOf,
   });
 
   final String keyPrefix;
@@ -50,6 +52,9 @@ class AmaterasuStepper extends StatefulWidget {
   /// Annulla al primo passo ed Esc; di serie chiude con false.
   final VoidCallback? onCancel;
   final TextStyle? titleStyle;
+
+  /// What is still missing on [step] (shown under a grey "Avanti").
+  final String? Function(int step)? missingOf;
 
   @override
   State<AmaterasuStepper> createState() => _AmaterasuStepperState();
@@ -79,6 +84,7 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
     final stepText = labels == null || labels[_step].isEmpty
         ? l10n.sectionsStepOf(_step + 1, total)
         : '${l10n.sectionsStepOf(_step + 1, total)} · ${labels[_step]}';
+    final missing = _ready ? null : widget.missingOf?.call(_step);
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.enter): () {
@@ -114,29 +120,10 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
                       ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AmaterasuSpacing.lg,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      stepText,
-                      key: Key('${widget.keyPrefix}-step'),
-                      style: const TextStyle(
-                        color: AmaterasuColors.textSecondary,
-                        fontSize: AmaterasuTextSize.label,
-                      ),
-                    ),
-                    const SizedBox(height: AmaterasuSpacing.xs),
-                    LinearProgressIndicator(
-                      value: (_step + 1) / total,
-                      color: AmaterasuColors.accentBudget,
-                      backgroundColor: AmaterasuColors.surfaceWarm,
-                    ),
-                  ],
-                ),
+              AmaterasuStepperProgress(
+                keyPrefix: widget.keyPrefix,
+                text: stepText,
+                value: (_step + 1) / total,
               ),
               Flexible(
                 child: SingleChildScrollView(
@@ -189,6 +176,11 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
                   ],
                 ),
               ),
+              if (missing != null)
+                AmaterasuStepperMissing(
+                  keyPrefix: widget.keyPrefix,
+                  text: missing,
+                ),
             ],
           ),
         ),

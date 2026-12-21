@@ -3009,5 +3009,21 @@
   "staysExpenseLinkError": "La spesa è stata creata ma non è stata collegata all'alloggio. Usa \"Collega spesa esistente\" per collegarla.",
   "staysExpensePickTitle": "Scegli una spesa condivisa",
   "staysExpensePickEmpty": "Nessuna spesa condivisa disponibile.",
-  "staysExpenseLoadError": "Impossibile caricare le spese."
+  "staysExpenseLoadError": "Impossibile caricare le spese.",
+  "createTripDatesV2": "Date del viaggio",
+  "createTripDatesPickV2": "Scegli partenza e ritorno",
+  "createTripMissingName": "Manca il nome del viaggio.",
+  "createTripMissingDates": "Mancano le date di partenza e ritorno.",
+  "createTripMissingDestination": "Manca la destinazione.",
+  "createTripMissingCurrency": "Manca la valuta.",
+  "createTripSearchPlace": "Cerca una città o un paese",
+  "createTripManualHikari": "Google non risponde in questo momento. Scrivi la destinazione a mano: il viaggio si crea lo stesso.",
+  "createTripManualField": "Scrivi la destinazione a mano",
+  "createTripManualUse": "Usa questa destinazione",
+  "createTripManualOpen": "Non la trovi? Scrivila a mano",
+  "createTripChangePlace": "Cambia",
+  "createTripReadyHikari": "Il viaggio è pronto! Da qui puoi invitare i compagni o aggiungere il primo alloggio.",
+  "pasteHintShortV2": "Dalla mail: date, orari e codici",
+  "createTripStorageSectionV2": "Archivio del viaggio",
+  "createTripStorageSubtitleV2": "Per ora si collega Google Drive."
 }

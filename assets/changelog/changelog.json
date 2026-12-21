@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.187.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, il Nuovo viaggio si apre in un popup al centro con Hikari.","Partenza e ritorno si scelgono insieme in un solo calendario.","Sotto \"Avanti\" grigio una riga dice cosa manca.","La destinazione si cerca dentro i passi. Se Google non risponde, la scrivi a mano e il viaggio si crea lo stesso.","\"Aggiungi un'altra città\" compare dopo la prima; \"Carica una tua foto\" una volta sola; Hikari ti accoglie nella pagina \"pronto!\"."],
+      "en": ["In preview, New trip opens in a centred popup with Hikari.","Departure and return are chosen together in one calendar.","Under a grey \"Next\" a line says what is missing.","The destination is searched inside the steps. If Google does not answer, you write it by hand and the trip is created all the same.","\"Add another city\" appears after the first one; \"Upload your own photo\" only once; Hikari welcomes you on the \"ready!\" page."]
+    },
+    {
       "version": "1.186.0",
       "date": "2026-12-21",
       "it": ["In anteprima, sul computer la barra laterale del viaggio accende una sola voce e la prima si chiama \"Viaggio\".","Statistiche: i numeri dei giorni stanno su una riga. Meteo: dice di quale città sono le previsioni.","Altro ha \"Viaggiatori\" nel gruppo Viaggio e la voce degli alloggi si chiama \"Alloggi\".","\"Collega spesa esistente\" ha lo stesso stile di \"Crea spesa\". L'ordinamento accanto a Filtri è un pulsante.","I pulsanti disattivati si leggono meglio. Hikari è più grande nelle pagine vuote.","Itinerario: lo stesso sottotitolo in tutte le viste, su una riga, e i giorni della mappa hanno le frecce.","Home del viaggio: le tessere stanno su una riga; nella prontezza ci sono le città e una freccia su quello che manca.","Info paese: la fonte compare una volta sola e il fuso orario dice la città."],

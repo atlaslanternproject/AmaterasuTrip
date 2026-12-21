@@ -18,6 +18,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'destination/models/trip_destination.dart';
 import 'destination/services/destination_places_service.dart';
 import 'destination/trip_destination_page.dart';
+import 'destination/widgets/trip_destination_inline.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_popup_card.dart';
 import 'trip_created_page.dart';
 import 'package:amaterasutrip/features/trips/data/models/trip_cloud_archive.dart';
 import 'package:amaterasutrip/features/trips/data/models/trip_cloud_archive_selection.dart';
@@ -27,6 +29,7 @@ import 'widgets/create_trip_button.dart';
 import 'widgets/trip_cloud_selector.dart';
 import 'widgets/trip_cover_picker.dart';
 import 'widgets/trip_currency_selector.dart';
+import 'widgets/trip_date_range_field.dart';
 import 'widgets/trip_date_selector.dart';
 import 'widgets/trip_destination_field.dart';
 import 'widgets/trip_name_field.dart';
@@ -49,6 +52,7 @@ import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'create_trip_steps.dart';
 part 'create_trip_steps_more.dart';
+part 'create_trip_steps_v2.dart';
 
 class CreateTripPage extends ConsumerStatefulWidget {
   const CreateTripPage({super.key});
@@ -89,6 +93,9 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
   // Nuovo viaggio a passi: città in più, copertina pronta, salvataggio.
   final List<TripDestination> _otherPlaces = [];
   AmaterasuCoverPreset? _coverPreset;
+
+  /// Ottavo giro: the search for one more city is open in the step.
+  bool _addingCity = false;
   bool _creating = false;
 
   void _set(VoidCallback change) => setState(change);
@@ -176,6 +183,11 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
       return;
     }
 
+    _useDestination(selectedDestination);
+  }
+
+  /// The chosen destination, with its currency when Google suggests one.
+  void _useDestination(TripDestination selectedDestination) {
     setState(() {
       _selectedDestination = selectedDestination;
 
@@ -501,8 +513,12 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
             destinationPlaceId: destination.placeId,
             destinationDisplayName: destination.displayName,
             destinationFormattedAddress: destination.formattedAddress,
-            destinationLatitude: destination.latitude,
-            destinationLongitude: destination.longitude,
+            destinationLatitude: destination.manual
+                ? null
+                : destination.latitude,
+            destinationLongitude: destination.manual
+                ? null
+                : destination.longitude,
             destinationCountry: destination.country,
             destinationCountryCode: destination.countryCode,
             destinationAdministrativeArea: destination.administrativeArea,

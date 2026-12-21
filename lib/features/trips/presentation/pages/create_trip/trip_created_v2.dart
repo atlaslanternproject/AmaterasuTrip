@@ -35,7 +35,15 @@ extension _TripCreatedV2 on _TripCreatedPageState {
                 children: [
                   const SizedBox(height: AmaterasuSpacing.xl),
                   Text(
-                    l10n.tripCreatedTitle(widget.tripName),
+                    // Ottavo giro: the last word never alone on a line.
+                    amaterasuNuovoViaggioEnabled
+                        ? l10n
+                              .tripCreatedTitle(widget.tripName)
+                              .replaceFirstMapped(
+                                RegExp(r' (\S+)$'),
+                                (m) => '\u00A0${m[1]}',
+                              )
+                        : l10n.tripCreatedTitle(widget.tripName),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: AmaterasuColors.textPrimary,
@@ -54,6 +62,13 @@ extension _TripCreatedV2 on _TripCreatedPageState {
                       fontSize: AmaterasuTextSize.body,
                     ),
                   ),
+                  if (amaterasuNuovoViaggioEnabled) ...[
+                    const SizedBox(height: AmaterasuSpacing.md),
+                    AmaterasuHikariNote(
+                      text: l10n.createTripReadyHikari,
+                      mood: HikariMoods.celebrate,
+                    ),
+                  ],
                   const SizedBox(height: AmaterasuSpacing.lg),
                   _firstStep(
                     key: 'trip-created-invite',
@@ -75,7 +90,9 @@ extension _TripCreatedV2 on _TripCreatedPageState {
                       key: 'trip-created-paste',
                       icon: Icons.content_paste_rounded,
                       title: l10n.pasteTitle,
-                      subtitle: l10n.pasteHintShort,
+                      subtitle: amaterasuNuovoViaggioEnabled
+                          ? l10n.pasteHintShortV2
+                          : l10n.pasteHintShort,
                       onTap: () => tripPasteConfirmationFlow(
                         context,
                         ref,
