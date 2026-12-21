@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import '../models/trip_itinerary_walk.dart';
 import 'trip_itinerary_tabs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'trip_itinerary_fab.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
@@ -147,6 +147,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
     );
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
+      floatingActionButton: tripItineraryFab(context, days, add),
       body: SafeArea(
         child: Column(
           children: [

@@ -60,6 +60,7 @@ class TripItineraryBody extends StatelessWidget {
     if (days.isEmpty) {
       return TripSectionEmpty(
         keyPrefix: 'itinerary-dates',
+        keepButton: true,
         icon: Icons.event_rounded,
         text: l10n.itineraryNoDates,
         addLabel: l10n.itineraryNoDatesAction,

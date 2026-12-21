@@ -300,3 +300,8 @@ const bool amaterasuAncoraDaFareEnabled = amaterasuPreview;
 /// vista sulla stessa riga, card corta con le azioni in fondo, Elimina solo
 /// nella scheda, voto comune). Calcoli, dati e funzioni non cambiano.
 const bool amaterasuModuliAllineatiEnabled = amaterasuPreview;
+
+/// Settimo giro, blocco B: "+" e Filtri uguali in tutte le pagine a elenco
+/// (Spese, Mappa, Meteo, Alloggi nel kit; un solo "Aggiungi" negli stati
+/// vuoti: resta il "+" comune).
+const bool amaterasuPiuFiltriEnabled = amaterasuPreview;

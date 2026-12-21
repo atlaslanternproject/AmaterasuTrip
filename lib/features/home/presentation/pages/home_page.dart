@@ -167,6 +167,7 @@ class HomePage extends ConsumerWidget {
         const SizedBox(height: AmaterasuSpacing.legacy20),
         TripSectionEmpty(
           keyPrefix: 'home',
+          keepButton: true,
           icon: Icons.flight_takeoff_rounded,
           text: l10n.homeNoTrips,
           addLabel: l10n.tripsNewTrip,

@@ -22,6 +22,7 @@ class TripSectionEmpty extends StatelessWidget {
     required this.text,
     required this.addLabel,
     required this.onAdd,
+    this.keepButton = false,
   });
 
   final String keyPrefix;
@@ -29,6 +30,9 @@ class TripSectionEmpty extends StatelessWidget {
   final String text;
   final String addLabel;
   final VoidCallback onAdd;
+
+  /// True where the button is not the page "+" (no trips, set the dates).
+  final bool keepButton;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -70,14 +74,18 @@ class TripSectionEmpty extends StatelessWidget {
                 fontSize: AmaterasuTextSize.body,
               ),
             ),
-            const SizedBox(height: AmaterasuSpacing.md),
-            AmaterasuButton.primary(
-              onPressed: onAdd,
-              icon: (amaterasuRoundedIconsEnabled
-                  ? Icons.add_rounded
-                  : Icons.add),
-              label: addLabel,
-            ),
+            // Settimo giro, blocco B (P39): one way to add, the common
+            // "+" of the page; no second button here.
+            if (keepButton || !amaterasuPiuFiltriEnabled) ...[
+              const SizedBox(height: AmaterasuSpacing.md),
+              AmaterasuButton.primary(
+                onPressed: onAdd,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.add_rounded
+                    : Icons.add),
+                label: addLabel,
+              ),
+            ],
           ],
         ),
       ),

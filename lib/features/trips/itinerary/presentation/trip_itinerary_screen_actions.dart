@@ -145,7 +145,11 @@ extension _ItineraryScreenActions on _State {
     ),
     // Giro 2, blocco D: on computers "Aggiungi voce" written, like the
     // other sections; on phones the "+" stays.
-    if (amaterasuModuliApprovati2Enabled &&
+    // Settimo giro, blocco B: on the phone the "+" is at the bottom.
+    if (amaterasuPiuFiltriEnabled &&
+        amaterasuAddIsFloating(context, adaptive: true))
+      const SizedBox.shrink()
+    else if (amaterasuModuliApprovati2Enabled &&
         !amaterasuAddIsFloating(context, adaptive: true))
       amaterasuHeaderAdd(
         context,
