@@ -294,3 +294,9 @@ const bool amaterasuViaggiCardEnabled = amaterasuPreview;
 /// (nome del viaggio in Altro, Continua pieno, cambio della BCE con la data
 /// leggibile, nomi degli hotel non in maiuscolo, voce attiva della barra).
 const bool amaterasuAncoraDaFareEnabled = amaterasuPreview;
+
+/// Settimo giro, blocco A (decisioni 1 e 2 del 16/12): Bucket list, Alloggi
+/// e Spese allineati alle tavole nuove (intestazione e "+" comuni, Filtri e
+/// vista sulla stessa riga, card corta con le azioni in fondo, Elimina solo
+/// nella scheda, voto comune). Calcoli, dati e funzioni non cambiano.
+const bool amaterasuModuliAllineatiEnabled = amaterasuPreview;
