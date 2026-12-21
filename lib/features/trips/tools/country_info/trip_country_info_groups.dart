@@ -3,6 +3,7 @@
 // Sul posto, Se serve aiuto (le voci senza dati non compaiono).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -44,10 +45,20 @@ List<Widget> tripCountryInfoGroups(
               icon: icon,
               title: title,
               value: value,
-              source: source,
+              // P46: the source once, under the last block.
+              source: amaterasuPiccoliEnabled ? '' : source,
             ),
         ],
       ),
+  if (amaterasuPiccoliEnabled)
+    Text(
+      source,
+      key: const Key('country-info-source'),
+      style: const TextStyle(
+        color: AmaterasuColors.textMuted,
+        fontSize: AmaterasuTextSize.label,
+      ),
+    ),
 ];
 
 class TripCountryInfoEntry extends StatelessWidget {
@@ -89,13 +100,14 @@ class TripCountryInfoEntry extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              Text(
-                source,
-                style: const TextStyle(
-                  color: AmaterasuColors.textMuted,
-                  fontSize: AmaterasuTextSize.label,
+              if (source.isNotEmpty)
+                Text(
+                  source,
+                  style: const TextStyle(
+                    color: AmaterasuColors.textMuted,
+                    fontSize: AmaterasuTextSize.label,
+                  ),
                 ),
-              ),
             ],
           ),
         ),

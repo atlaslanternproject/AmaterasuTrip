@@ -120,7 +120,12 @@ class TripCountryInfoEntries extends StatelessWidget {
               ? Icons.schedule_rounded
               : Icons.schedule_outlined),
           l10n.countryInfoTimeZones,
-          c.timeZones.join(', '),
+          // P46: "Tokyo" instead of the technical "Asia/Tokyo".
+          amaterasuPiccoliEnabled
+              ? c.timeZones
+                    .map((z) => z.split('/').last.replaceAll('_', ' '))
+                    .join(', ')
+              : c.timeZones.join(', '),
         ),
     ];
     return Column(

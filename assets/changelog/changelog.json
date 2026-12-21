@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.186.0",
+      "date": "2026-12-21",
+      "it": ["In anteprima, sul computer la barra laterale del viaggio accende una sola voce e la prima si chiama \"Viaggio\".","Statistiche: i numeri dei giorni stanno su una riga. Meteo: dice di quale città sono le previsioni.","Altro ha \"Viaggiatori\" nel gruppo Viaggio e la voce degli alloggi si chiama \"Alloggi\".","\"Collega spesa esistente\" ha lo stesso stile di \"Crea spesa\". L'ordinamento accanto a Filtri è un pulsante.","I pulsanti disattivati si leggono meglio. Hikari è più grande nelle pagine vuote.","Itinerario: lo stesso sottotitolo in tutte le viste, su una riga, e i giorni della mappa hanno le frecce.","Home del viaggio: le tessere stanno su una riga; nella prontezza ci sono le città e una freccia su quello che manca.","Info paese: la fonte compare una volta sola e il fuso orario dice la città."],
+      "en": ["In preview, on the computer the trip side bar lights one voice only and the first one is called \"Trip\".","Statistics: the day numbers fit on one line. Weather: it says which city the forecast is for.","More has \"Travellers\" in the Trip group and the stays voice is called \"Stays\".","\"Link existing expense\" looks like \"Create expense\". The order next to Filters is a button.","Disabled buttons are easier to read. Hikari is bigger on empty pages.","Itinerary: the same subtitle in every view, on one line, and the map days have arrows.","Trip Home: the tiles fit on one line; readiness shows the cities and an arrow on what is missing.","Country info: the source appears once and the time zone names the city."]
+    },
+    {
       "version": "1.185.0",
       "date": "2026-12-21",
       "it": ["In anteprima, i titoli dei gruppi sono in maiuscolo con lo stesso stile ovunque: Home, Altro, Impostazioni del viaggio e FAQ.","I nomi degli hotel scritti tutti in maiuscolo si leggono con le iniziali maiuscole in ogni pagina. I dati salvati non cambiano."],

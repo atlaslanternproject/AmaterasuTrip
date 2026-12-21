@@ -17,6 +17,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/c
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_before_data.dart';
 import 'trip_home_before_ready.dart';
+import 'trip_home_ready_row.dart';
 import 'trip_home_tile.dart';
 import 'trip_home_display_name.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -37,8 +38,18 @@ class TripHomeBeforeTiles extends ConsumerWidget {
     final outbound = data.outbound(trip);
     final back = data.returnLeg(trip);
     // Which element counted: route (or carrier) and day.
+    // M21: cities ("Venezia → Tokyo") instead of whole airport names.
+    String cities(TripTransport t) => [
+      t.extras.departureCity ?? t.from.name,
+      t.extras.arrivalCity ?? t.to.name,
+    ].whereType<String>().join(' → ');
     String leg(TripTransport t) => [
-      if (t.route.isNotEmpty) t.route else ?t.carrier,
+      if (amaterasuPiccoliEnabled && cities(t).isNotEmpty)
+        cities(t)
+      else if (t.route.isNotEmpty)
+        t.route
+      else
+        ?t.carrier,
       AmaterasuDates.day(context, t.departureDate),
     ].join(' · ');
     final (done, total) = data.packing;
@@ -48,8 +59,10 @@ class TripHomeBeforeTiles extends ConsumerWidget {
       String text,
       String page, {
       String? focusId,
-    }) => InkWell(
-      key: Key('trip-home-ready-$key'),
+    }) => TripHomeReadyRow(
+      rowKey: key,
+      ok: ok,
+      text: text,
       onTap: () => focusId == null
           ? open(page)
           : tripSectionGoTo(
@@ -57,25 +70,6 @@ class TripHomeBeforeTiles extends ConsumerWidget {
               route: '/trips/${trip.id}/more/$page',
               id: focusId,
             ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
-        child: Row(
-          children: [
-            Icon(
-              ok ? Icons.check_circle_rounded : Icons.cancel_rounded,
-              size: 18,
-              color: ok ? AmaterasuColors.success : AmaterasuColors.error,
-            ),
-            const SizedBox(width: AmaterasuSpacing.sm),
-            Expanded(
-              child: Text(
-                text,
-                style: const TextStyle(color: AmaterasuColors.textPrimary),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
     final deadlines = data.deadlines(now);
     String deadline(TripHomeDeadline d) => switch (d.kind) {

@@ -31,10 +31,15 @@ List<AmaterasuNavDestination> amaterasuGlobalDestinations(
     label: l10n.bottomBarHome,
   ),
   AmaterasuNavDestination(
-    icon: Icons.alt_route_outlined,
-    selectedIcon: (amaterasuRoundedIconsEnabled
-        ? Icons.alt_route_rounded
-        : Icons.alt_route),
+    // P10: a suitcase says "trips" better than the splitting arrows.
+    icon: amaterasuPiccoliEnabled
+        ? Icons.luggage_outlined
+        : Icons.alt_route_outlined,
+    selectedIcon: amaterasuPiccoliEnabled
+        ? Icons.luggage_rounded
+        : (amaterasuRoundedIconsEnabled
+              ? Icons.alt_route_rounded
+              : Icons.alt_route),
     label: l10n.bottomBarTrips,
   ),
   AmaterasuNavDestination(

@@ -80,11 +80,15 @@ TripSectionEntry tripReservationEntry(
     inactive: !item.isActive,
     chips: [
       TripSectionLabels.statusChip(item.status, l10n),
-      TripSectionChip(
-        label: TripReservationLabels.category(item.category, l10n),
-        color: AmaterasuColors.accentGold,
-        icon: TripReservationLabels.icon(item.category),
-      ),
+      // P36: "Altro" is not shown next to a label of your own.
+      if (!amaterasuPiccoliEnabled ||
+          item.category != TripReservationCategory.other ||
+          item.customCategories.isEmpty)
+        TripSectionChip(
+          label: TripReservationLabels.category(item.category, l10n),
+          color: AmaterasuColors.accentGold,
+          icon: TripReservationLabels.icon(item.category),
+        ),
       if (bookBy != null)
         TripSectionChip(
           key: Key('reservation-book-by-${item.id}'),
