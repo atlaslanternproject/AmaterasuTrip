@@ -16,6 +16,14 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_priority.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
+/// The look of the bucket cards when the common card is off.
+const bucketCardLook = AmaterasuCardLook(
+  color: AmaterasuColors.surfaceSheet,
+  radius: AmaterasuRadius.lg2,
+  border: AmaterasuColors.borderAccent,
+  borderWidth: 1.6,
+);
+
 class BucketCardV2 extends StatelessWidget {
   const BucketCardV2({
     super.key,
@@ -60,12 +68,7 @@ class BucketCardV2 extends StatelessWidget {
       key: Key('bucket-card-$id'),
       padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       photo: true,
-      today: const AmaterasuCardLook(
-        color: AmaterasuColors.surfaceSheet,
-        radius: AmaterasuRadius.lg2,
-        border: AmaterasuColors.borderAccent,
-        borderWidth: 1.6,
-      ),
+      today: bucketCardLook,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

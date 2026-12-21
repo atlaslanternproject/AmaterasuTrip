@@ -7322,6 +7322,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketNewActivity => 'New activity';
 
   @override
+  String get bucketAddV2 => 'Add activity';
+
+  @override
+  String get bucketEmptyV2 => 'No ideas yet. Add the first activity you would like to do.';
+
+  @override
+  String get bucketMyVoteV2 => 'My vote';
+
+  @override
+  String get bucketGroupPriorityV2 => 'Group priority';
+
+  @override
+  String bucketPanelMyVote(String level) {
+    return 'Your vote: $level';
+  }
+
+  @override
+  String bucketPanelGroup(String level) {
+    return 'Group priority: $level';
+  }
+
+  @override
+  String sectionsSummaryBucketV2(int count, int members, int toVote) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0 · $_temp1 · $toVote for you to vote';
+  }
+
+  @override
   String get bucketFindAPlace => 'Find a place';
 
   @override

@@ -62,6 +62,7 @@ extension _BucketInfoPanel on _TripBucketListPageState {
               key: Key('bucket-info-${shown.id}'),
               keyPrefix: 'bucket',
               entry: _bucketEntry(shown),
+              extra: _bucketPanelVotes(shown),
               actions: [
                 tripSectionDetailActions(
                   context,

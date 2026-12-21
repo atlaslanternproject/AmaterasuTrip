@@ -50,6 +50,19 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+// Settimo giro, blocco A: the page with the common kit.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_list_page.dart';
+import 'package:amaterasutrip/features/trips/bucket_list/presentation/widgets/bucket_card_v2.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_quick_actions.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 
 part 'bucket_activity_editor_part.dart';
 part 'bucket_activity_delete_request_part.dart';
@@ -75,6 +88,10 @@ part 'bucket_method_preferences.dart';
 part 'bucket_focus_part.dart';
 part 'bucket_itinerary_new_part.dart';
 part 'bucket_info_panel_part.dart';
+part 'bucket_v2_page_part.dart';
+part 'bucket_v2_filters_part.dart';
+part 'bucket_v2_card_part.dart';
+part 'bucket_v2_panel_part.dart';
 
 class TripBucketListPage extends StatefulWidget {
   const TripBucketListPage({
@@ -128,6 +145,9 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   String _filterSearch = '';
   bool _searchLoading = false;
 
+  /// The search field under the header is open (settimo giro, blocco A).
+  bool _bucketSearchOpen = false;
+
   DocumentSnapshot<Map<String, dynamic>>? _cursor;
 
   List<String> _members = [];
@@ -158,5 +178,7 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   }
 
   @override
-  Widget build(BuildContext context) => _renderBucketPage(context);
+  Widget build(BuildContext context) => amaterasuModuliAllineatiEnabled
+      ? _renderBucketPageV2(context)
+      : _renderBucketPage(context);
 }

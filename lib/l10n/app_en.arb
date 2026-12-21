@@ -2502,6 +2502,7 @@
   "bucketUnableToLoadThis": "Unable to load this place.",
   "bucketNewActivity": "New activity",
   "bucketAddV2": "Add activity",
+  "bucketEmptyV2": "No ideas yet. Add the first activity you would like to do.",
   "bucketMyVoteV2": "My vote",
   "bucketGroupPriorityV2": "Group priority",
   "bucketPanelMyVote": "Your vote: {level}",

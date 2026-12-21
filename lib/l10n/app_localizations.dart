@@ -13235,6 +13235,48 @@ abstract class AppLocalizations {
   /// **'New activity'**
   String get bucketNewActivity;
 
+  /// No description provided for @bucketAddV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity'**
+  String get bucketAddV2;
+
+  /// No description provided for @bucketEmptyV2.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas yet. Add the first activity you would like to do.'**
+  String get bucketEmptyV2;
+
+  /// No description provided for @bucketMyVoteV2.
+  ///
+  /// In en, this message translates to:
+  /// **'My vote'**
+  String get bucketMyVoteV2;
+
+  /// No description provided for @bucketGroupPriorityV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Group priority'**
+  String get bucketGroupPriorityV2;
+
+  /// No description provided for @bucketPanelMyVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote: {level}'**
+  String bucketPanelMyVote(String level);
+
+  /// No description provided for @bucketPanelGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group priority: {level}'**
+  String bucketPanelGroup(String level);
+
+  /// No description provided for @sectionsSummaryBucketV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}} · {toVote} for you to vote'**
+  String sectionsSummaryBucketV2(int count, int members, int toVote);
+
   /// No description provided for @bucketFindAPlace.
   ///
   /// In en, this message translates to:
