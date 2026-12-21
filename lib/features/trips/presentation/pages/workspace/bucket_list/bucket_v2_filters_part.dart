@@ -46,7 +46,10 @@ extension _BucketV2Filters on _TripBucketListPageState {
       TripSectionFilterGroup(
         id: 'priority',
         title: _l.bucketPriority,
-        options: [all, for (final p in ['SS', 'S', 'A', 'B', '-']) (p, p)],
+        options: [
+          all,
+          for (final p in ['SS', 'S', 'A', 'B', '-']) (p, p),
+        ],
         selected: _filterPriority,
         onSelected: (v) => _bucketPick(() => _filterPriority = v),
       ),
@@ -64,11 +67,7 @@ extension _BucketV2Filters on _TripBucketListPageState {
       TripSectionFilterGroup(
         id: 'mine',
         title: _l.bucketMyVote,
-        options: [
-          all,
-          ('voted', _l.bucketVoted),
-          ('pending', _l.bucketToVote),
-        ],
+        options: [all, ('voted', _l.bucketVoted), ('pending', _l.bucketToVote)],
         selected: _filterMine,
         onSelected: (v) => _bucketPick(() => _filterMine = v),
       ),
@@ -91,10 +90,7 @@ extension _BucketV2Filters on _TripBucketListPageState {
         id: 'direction',
         title: _l.bucketSortDirection,
         isSort: true,
-        options: [
-          ('desc', _l.bucketDescending),
-          ('asc', _l.bucketAscending),
-        ],
+        options: [('desc', _l.bucketDescending), ('asc', _l.bucketAscending)],
         selected: _sortAscending ? 'asc' : 'desc',
         onSelected: (v) => _bucketPick(() => _sortAscending = v == 'asc'),
       ),

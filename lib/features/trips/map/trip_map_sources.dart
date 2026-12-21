@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.
 import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
@@ -63,7 +64,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
             'stay-${x.id}',
             TripSearchSection.stays,
             x.id,
-            x.name,
+            x.shownName,
             x.latitude,
             x.longitude,
             zone: x.city,

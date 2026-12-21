@@ -280,8 +280,7 @@ extension _BudgetCategoryDashboardStateSummary
               padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
               child: BudgetTrendSwitchV2(
                 monthly: !_trendDaily,
-                onChanged: (monthly) =>
-                    setState(() => _trendDaily = !monthly),
+                onChanged: (monthly) => setState(() => _trendDaily = !monthly),
               ),
             )
           else

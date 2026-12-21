@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'trip_stay_cancellation_chip.dart';
 import 'trip_stay_labels.dart';
 import 'trip_stay_status_chip.dart';
@@ -72,7 +73,7 @@ class TripStayCompactCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      stay.name,
+                      stay.shownName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

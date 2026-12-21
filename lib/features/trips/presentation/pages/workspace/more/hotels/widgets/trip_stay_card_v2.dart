@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_cancellation_chip.dart';
 import 'trip_stay_labels.dart';
@@ -82,7 +83,7 @@ class TripStayCardV2 extends StatelessWidget {
             const SizedBox(height: AmaterasuSpacing.sm2),
           ],
           Text(
-            stay.name,
+            stay.shownName,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(

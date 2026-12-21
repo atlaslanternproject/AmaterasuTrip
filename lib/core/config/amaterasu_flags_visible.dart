@@ -315,3 +315,8 @@ const bool amaterasuMarginiEnabled = amaterasuPreview;
 /// viaggio e altri viaggi a sinistra, "Cosa manca" a destra) e una riga di
 /// Hikari quando non ci sono altri viaggi.
 const bool amaterasuHomeComputerEnabled = amaterasuPreview;
+
+/// Settimo giro, blocco E: titoli dei gruppi in MAIUSCOLO con lo stesso
+/// stile ovunque (Altro, Impostazioni del viaggio, FAQ) e nomi degli hotel
+/// con le iniziali maiuscole a schermo (i dati salvati non cambiano).
+const bool amaterasuTitoliNomiEnabled = amaterasuPreview;

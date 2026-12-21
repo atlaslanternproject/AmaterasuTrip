@@ -15,6 +15,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_v2/trip_list_row.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_v2/trips_v2_groups.dart';
@@ -128,14 +129,16 @@ List<Widget> homeV2Children(
   ];
 }
 
-Widget _title(String text) => Padding(
-  padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
-  child: Text(
-    text,
-    style: const TextStyle(
-      color: AmaterasuColors.textPrimary,
-      fontSize: AmaterasuTextSize.section,
-      fontWeight: FontWeight.w700,
-    ),
-  ),
-);
+Widget _title(String text) => amaterasuTitoliNomiEnabled
+    ? AmaterasuGroupLabel(text)
+    : Padding(
+        padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+        child: Text(
+          text,
+          style: const TextStyle(
+            color: AmaterasuColors.textPrimary,
+            fontSize: AmaterasuTextSize.section,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      );

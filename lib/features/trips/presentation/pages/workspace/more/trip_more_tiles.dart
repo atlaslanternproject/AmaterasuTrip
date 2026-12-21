@@ -4,6 +4,8 @@
 // riga sul telefono, fino a 6 sul computer. Stesse voci e stesse rotte.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -41,20 +43,23 @@ class TripMoreTiles extends StatelessWidget {
           ),
           children: [
             for (final (title, items) in groups) ...[
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: AmaterasuSpacing.sm2,
-                  bottom: AmaterasuSpacing.sm,
-                ),
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    color: AmaterasuColors.accentGold,
-                    fontSize: AmaterasuTextSize.section,
-                    fontWeight: FontWeight.w700,
+              if (amaterasuTitoliNomiEnabled)
+                AmaterasuGroupLabel(title)
+              else
+                Padding(
+                  padding: const EdgeInsets.only(
+                    top: AmaterasuSpacing.sm2,
+                    bottom: AmaterasuSpacing.sm,
+                  ),
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      color: AmaterasuColors.accentGold,
+                      fontSize: AmaterasuTextSize.section,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
-              ),
               GridView(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

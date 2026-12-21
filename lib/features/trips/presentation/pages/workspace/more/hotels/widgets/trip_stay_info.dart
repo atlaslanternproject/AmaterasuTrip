@@ -14,6 +14,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_labels.dart';
 
@@ -27,7 +28,7 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
   return TripSectionEntry(
     id: stay.id,
     icon: TripStayLabels.typeIcon(stay.type),
-    title: stay.name,
+    title: stay.shownName,
     subtitle: [
       ?stay.address,
       if (stay.address == null) ?stay.city,

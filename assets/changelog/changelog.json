@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.185.0",
+      "date": "2026-12-21",
+      "it": ["In anteprima, i titoli dei gruppi sono in maiuscolo con lo stesso stile ovunque: Home, Altro, Impostazioni del viaggio e FAQ.","I nomi degli hotel scritti tutti in maiuscolo si leggono con le iniziali maiuscole in ogni pagina. I dati salvati non cambiano."],
+      "en": ["In preview, group titles are in capitals with the same style everywhere: Home, More, Trip settings and FAQ.","Hotel names written all in capitals read with capital initials on every page. Saved data does not change."]
+    },
+    {
       "version": "1.184.0",
       "date": "2026-12-21",
       "it": ["In anteprima, sul computer la Home ha due colonne: a sinistra il prossimo viaggio e gli altri, a destra \"Cosa manca\" con prontezza e prossime scadenze.","Se hai un solo viaggio, al posto della sezione vuota c'è una riga di Hikari."],

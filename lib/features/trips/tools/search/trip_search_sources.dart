@@ -29,6 +29,7 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_codec.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'trip_search_approved.dart';
 import 'trip_search_text.dart';
 
@@ -131,7 +132,7 @@ final tripSearchLoaderProvider = Provider<TripSearchLoader>((ref) {
             TripSearchDoc(
               section: TripSearchSection.stays,
               id: s.id,
-              title: s.name,
+              title: s.shownName,
               texts: tripSearchTexts(TripStayCodec.toMap(s)),
             ),
         ],

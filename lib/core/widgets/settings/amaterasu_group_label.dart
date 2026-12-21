@@ -1,6 +1,7 @@
 // Titolo di un gruppo di voci nelle pagine delle impostazioni (nato in
 // Accessibilità, giro 2 blocco D anche in Privacy): oro, in maiuscolo e
-// spaziato con amaterasuSpacesV2Enabled.
+// spaziato con amaterasuSpacesV2Enabled; dal settimo giro (blocco E) lo
+// stesso titolo anche in Altro e nelle Impostazioni del viaggio.
 
 import 'package:flutter/material.dart';
 
@@ -20,11 +21,15 @@ class AmaterasuGroupLabel extends StatelessWidget {
       bottom: AmaterasuSpacing.xs,
     ),
     child: Text(
-      amaterasuSpacesV2Enabled ? text.toUpperCase() : text,
+      amaterasuSpacesV2Enabled || amaterasuTitoliNomiEnabled
+          ? text.toUpperCase()
+          : text,
       style: TextStyle(
         color: AmaterasuColors.accentGold,
         fontWeight: FontWeight.w700,
-        letterSpacing: amaterasuSpacesV2Enabled ? 1.2 : null,
+        letterSpacing: amaterasuSpacesV2Enabled || amaterasuTitoliNomiEnabled
+            ? 1.2
+            : null,
       ),
     ),
   );

@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_cancellation.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_labels.dart';
@@ -59,7 +60,7 @@ class TripStayDetailsRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  stay.name,
+                  stay.shownName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

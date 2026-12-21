@@ -79,7 +79,9 @@ class BucketCardV2 extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.sm2),
           AmaterasuStatusPill.tone(
             key: Key('bucket-vote-status-$id'),
-            icon: allVoted ? Icons.check_circle_rounded : Icons.schedule_rounded,
+            icon: allVoted
+                ? Icons.check_circle_rounded
+                : Icons.schedule_rounded,
             tone: allVoted
                 ? AmaterasuStatusTone.success
                 : AmaterasuStatusTone.warning,
@@ -101,7 +103,12 @@ class BucketCardV2 extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.xs),
-          Text(line, maxLines: 1, overflow: TextOverflow.ellipsis, style: label),
+          Text(
+            line,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: label,
+          ),
           const SizedBox(height: AmaterasuSpacing.sm2),
           Text(l10n.bucketMyVoteV2, style: label),
           const SizedBox(height: AmaterasuSpacing.xs),
