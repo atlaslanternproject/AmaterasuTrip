@@ -12,6 +12,7 @@ import 'budget_expense_filters.dart';
 import 'budget_expense_details_dialog.dart';
 import 'budget_display_amount.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_card_line.dart';
@@ -205,6 +206,12 @@ class BudgetExpenseList extends StatelessWidget {
                                     style: const TextStyle(
                                       color: _cream,
                                       fontSize: 17,
+                                      // Settimo giro (M6): serif like the
+                                      // titles of every other card.
+                                      fontFamily:
+                                          amaterasuModuliAllineatiEnabled
+                                          ? AmaterasuFonts.title
+                                          : null,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),

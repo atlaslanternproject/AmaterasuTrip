@@ -4646,6 +4646,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get budgetTrendByDay => 'Per giorno';
 
   @override
+  String budgetTrendPeak(String amount, String period) {
+    return 'Il più alto: $amount ($period)';
+  }
+
+  @override
   String get budgetTrendByMonth => 'Per mese';
 
   @override

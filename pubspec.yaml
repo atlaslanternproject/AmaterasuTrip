@@ -1,7 +1,7 @@
 name: amaterasutrip
 description: "Amaterasu Trip - organizzazione e gestione dei viaggi"
 publish_to: 'none'
-version: 1.180.0+204
+version: 1.181.0+205
 environment:
   sdk: ^3.12.2
 dependencies:

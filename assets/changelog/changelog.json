@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.181.0",
+      "date": "2026-12-21",
+      "it": ["In anteprima, Bucket list, Alloggi e Spese hanno l'aspetto delle altre sezioni.","Bucket list: niente freccia indietro, Filtri e vista sulla stessa riga, card corta con il voto del gruppo e senza media in decimi.","Sul computer il pannello della Bucket list mostra i voti e permette di votare.","Alloggi: card corta con le azioni in fondo; Elimina sta nella scheda dell'alloggio.","Spese: titoli in serif, colori caldi nei grafici, scelta Per mese / Per giorno e il valore più alto sotto l'andamento."],
+      "en": ["In preview, Bucket list, Stays and Expenses look like the other sections.","Bucket list: no back arrow, Filters and view on one row, short card with the group vote and no average out of ten.","On a computer the Bucket list panel shows the votes and lets you vote.","Stays: short card with the actions at the bottom; Delete is in the stay's sheet.","Expenses: serif titles, warm colours in the charts, By month / By day choice and the highest value under the trend."]
+    },
+    {
       "version": "1.180.0",
       "date": "2026-12-16",
       "it": ["In anteprima, Altro mostra il nome del viaggio sotto il titolo.","Recupera password: Continua è un pulsante pieno.","Converti scrive \"Cambio della Banca centrale europea\" con la data leggibile.","Nelle scadenze i nomi scritti tutti in maiuscolo si leggono con le iniziali maiuscole.","Nella barra in basso solo la voce attiva è arancione; l'Itinerario non ha più la freccia indietro."],

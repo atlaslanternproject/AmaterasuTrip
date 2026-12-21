@@ -1635,6 +1635,8 @@
   "statsPlannedPartial": "Partial: some amounts have no exchange rate.",
   "statsPlannedNote": "Planned: expected cost of the items. Spent: total of the linked expenses. Cancelled items excluded.",
   "budgetTrendByDay": "By day",
+  "budgetTrendPeak": "Highest: {amount} ({period})",
+  "@budgetTrendPeak": {"placeholders":{"amount":{"type":"String"},"period":{"type":"String"}}},
   "budgetTrendByMonth": "By month",
   "statsByCategory": "Expenses by category",
   "statsByPerson": "Expenses by person",

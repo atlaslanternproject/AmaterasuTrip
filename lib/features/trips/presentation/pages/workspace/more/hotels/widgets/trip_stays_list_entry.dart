@@ -2,6 +2,7 @@
 // (card grande, compatta o riga), con le azioni rapide comuni. Settimo
 // giro, blocco A: card corta comune, › verso la scheda, niente cestino.
 
+// ignore_for_file: invalid_use_of_protected_member
 part of 'trip_stays_list.dart';
 
 extension _TripStaysListEntry on _TripStaysListState {
@@ -64,8 +65,9 @@ extension _TripStaysListEntryV2 on _TripStaysListState {
       expense: w.expenseOf?.call(stay),
       onEdit: edit,
       launch: w.launch,
+      // On the computer the › shows the stay in the panel on the right.
       onDetail: _panel
-          ? null
+          ? () => setState(() => _picked = stay.id)
           : () => showTripStaySheetV2(
               context,
               stay,

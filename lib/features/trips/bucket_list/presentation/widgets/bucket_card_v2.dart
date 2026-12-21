@@ -94,7 +94,7 @@ class BucketCardV2 extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: AmaterasuColors.textCream,
-              fontSize: 18,
+              fontSize: AmaterasuTextSize.title,
               fontFamily: AmaterasuFonts.title,
               fontWeight: FontWeight.w700,
               height: 1.15,

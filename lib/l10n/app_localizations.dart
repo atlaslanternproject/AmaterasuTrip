@@ -8693,6 +8693,12 @@ abstract class AppLocalizations {
   /// **'By day'**
   String get budgetTrendByDay;
 
+  /// No description provided for @budgetTrendPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest: {amount} ({period})'**
+  String budgetTrendPeak(String amount, String period);
+
   /// No description provided for @budgetTrendByMonth.
   ///
   /// In en, this message translates to:

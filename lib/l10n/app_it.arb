@@ -1582,6 +1582,8 @@
   "statsPlannedPartial": "Parziale: alcuni importi non hanno un tasso di cambio.",
   "statsPlannedNote": "Previsto: costo previsto degli elementi. Speso: totale delle spese collegate. Elementi annullati esclusi.",
   "budgetTrendByDay": "Per giorno",
+  "budgetTrendPeak": "Il più alto: {amount} ({period})",
+  "@budgetTrendPeak": {"placeholders":{"amount":{"type":"String"},"period":{"type":"String"}}},
   "budgetTrendByMonth": "Per mese",
   "statsByCategory": "Spese per categoria",
   "statsByPerson": "Spese per persona",

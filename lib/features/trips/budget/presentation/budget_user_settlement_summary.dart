@@ -368,15 +368,20 @@ class _BudgetUserSettlementSummaryState
                     height: 30,
                   ),
                 ],
-                Text(
-                  l10n.budgetYourBalance,
-                  style: const TextStyle(
-                    color: _cream,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                // Settimo giro (SpeseConti): no second "La tua situazione"
+                // under the one of the summary above.
+                if (!(amaterasuModuliAllineatiEnabled &&
+                    amaterasuSpeseV2Enabled)) ...[
+                  Text(
+                    l10n.budgetYourBalance,
+                    style: const TextStyle(
+                      color: _cream,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy20),
+                  const SizedBox(height: AmaterasuSpacing.legacy20),
+                ],
                 if (BudgetUserBalances.rows(incoming).isEmpty &&
                     BudgetUserBalances.rows(outgoing).isEmpty)
                   Row(

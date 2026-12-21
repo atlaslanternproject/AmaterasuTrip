@@ -274,14 +274,25 @@ extension _BudgetCategoryDashboardStateSummary
               fontWeight: FontWeight.w700,
             ),
           ),
-          Text(
-            trend.monthly ? l10n.b85TrendByMonth : l10n.b85TrendByDay,
-            style: const TextStyle(
-              color: _BudgetCategoryDashboardState._muted,
-              fontSize: 12,
+          // Settimo giro (P42): one switch that says what is shown.
+          if (amaterasuModuliAllineatiEnabled && long)
+            Padding(
+              padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
+              child: BudgetTrendSwitchV2(
+                monthly: !_trendDaily,
+                onChanged: (monthly) =>
+                    setState(() => _trendDaily = !monthly),
+              ),
+            )
+          else
+            Text(
+              trend.monthly ? l10n.b85TrendByMonth : l10n.b85TrendByDay,
+              style: const TextStyle(
+                color: _BudgetCategoryDashboardState._muted,
+                fontSize: 12,
+              ),
             ),
-          ),
-          if (long)
+          if (long && !amaterasuModuliAllineatiEnabled)
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
@@ -298,6 +309,8 @@ extension _BudgetCategoryDashboardStateSummary
             trend: trend,
             currency: target,
           ),
+          if (amaterasuModuliAllineatiEnabled)
+            BudgetTrendPeak(trend: trend, currency: target),
         ],
         if (partial && ordered.isNotEmpty)
           Padding(
