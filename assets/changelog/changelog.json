@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.182.0",
+      "date": "2026-12-21",
+      "it": ["In anteprima, Spese, Alloggi e Mappa usano la stessa intestazione e gli stessi Filtri delle altre sezioni.","Sul telefono il \"+\" per aggiungere sta sempre in basso a destra, anche nell'Itinerario e nelle Spese.","Spese: Filtri a sinistra e Condivise / Personali a destra sulla stessa riga.","Nelle sezioni vuote resta un solo modo per aggiungere: il \"+\" della pagina.","Meteo: se le previsioni non arrivano compare il riquadro comune con Riprova."],
+      "en": ["In preview, Expenses, Stays and Map use the same header and Filters as the other sections.","On the phone the \"+\" to add is always at the bottom right, also in the Itinerary and in Expenses.","Expenses: Filters on the left and Shared / Personal on the right in one row.","Empty sections keep a single way to add: the page \"+\".","Weather: when the forecast does not arrive, the common box with Retry appears."]
+    },
+    {
       "version": "1.181.0",
       "date": "2026-12-21",
       "it": ["In anteprima, Bucket list, Alloggi e Spese hanno l'aspetto delle altre sezioni.","Bucket list: niente freccia indietro, Filtri e vista sulla stessa riga, card corta con il voto del gruppo e senza media in decimi.","Sul computer il pannello della Bucket list mostra i voti e permette di votare.","Alloggi: card corta con le azioni in fondo; Elimina sta nella scheda dell'alloggio.","Spese: titoli in serif, colori caldi nei grafici, scelta Per mese / Per giorno e il valore più alto sotto l'andamento."],

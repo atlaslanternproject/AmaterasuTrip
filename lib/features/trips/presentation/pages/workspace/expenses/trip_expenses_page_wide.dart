@@ -12,6 +12,8 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
       MediaQuery.sizeOf(context).width >= AmaterasuLayout.desktopFrom;
 
   Widget _kindTabs(bool it) {
+    // Settimo giro, blocco B: the switch is in the Filtri row at the top.
+    if (amaterasuPiuFiltriEnabled) return const SizedBox.shrink();
     return Container(
       padding: const EdgeInsets.all(AmaterasuSpacing.legacy5),
       decoration: BoxDecoration(

@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_error_box.dart';
 import 'trip_weather_body.dart';
 import 'trip_weather_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -67,6 +68,19 @@ class _TripWeatherError extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final noPlace = error == TripWeatherError.noDestination;
+    // Settimo giro, blocco B: the common error box of the list pages.
+    if (amaterasuPiuFiltriEnabled && !noPlace) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AmaterasuSpacing.lg),
+          child: AmaterasuErrorBox(
+            key: const Key('weather-error'),
+            message: l10n.weatherUnavailable,
+            onRetry: onRetry,
+          ),
+        ),
+      );
+    }
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),

@@ -1,8 +1,6 @@
-// Pagina Mappa (solo lettura): TUTTI gli elementi con posizione di ogni
-// sezione del viaggio, letti una volta all'apertura ("Aggiorna" rilegge);
-// filtri condivisi (sezione, giorno, stato, persona): con un giorno scelto
-// gli elementi senza giorno restano visibili ma attenuati. Con
-// amaterasuPhasesV2Enabled anche "Vicino a me" (trip_map_near_sheet.dart).
+// Pagina Mappa (solo lettura): tutti gli elementi con posizione, letti
+// all'apertura ("Aggiorna" rilegge), filtri condivisi e ricerca locale;
+// "Vicino a me" con amaterasuPhasesV2Enabled (trip_map_near_sheet.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +18,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_heade
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
-import 'package:amaterasutrip/core/widgets/inputs/amaterasu_text_field.dart';
+import 'trip_map_search_row.dart';
 import 'trip_map_point.dart';
 import 'trip_map_sources.dart';
 import 'trip_map_near_sheet.dart';
@@ -58,6 +56,14 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
         : TripItineraryLogic.days(trip.startDate, trip.endDate);
     final names = ref.watch(tripStaysMemberNamesProvider(widget.tripId));
     final f = _filters.value;
+    void openFilters() => showTripItineraryFilters(
+      context,
+      filters: _filters,
+      names: names,
+      days: days,
+      inItineraryFilter: true,
+      onChanged: (v) => setState(() => _filters.value = v),
+    );
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
       body: SafeArea(
@@ -100,18 +106,12 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                   onPressed: () =>
                       ref.invalidate(tripMapDataProvider(widget.tripId)),
                 ),
-                AmaterasuFilterIconButton(
-                  keyPrefix: 'itinerary',
-                  activeCount: f.count,
-                  onPressed: () => showTripItineraryFilters(
-                    context,
-                    filters: _filters,
-                    names: names,
-                    days: days,
-                    inItineraryFilter: true,
-                    onChanged: (v) => setState(() => _filters.value = v),
+                if (!amaterasuPiuFiltriEnabled)
+                  AmaterasuFilterIconButton(
+                    keyPrefix: 'itinerary',
+                    activeCount: f.count,
+                    onPressed: openFilters,
                   ),
-                ),
               ],
             ),
             if (amaterasuItineraryV2Enabled)
@@ -120,11 +120,13 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                   horizontal: AmaterasuSpacing.md,
                   vertical: AmaterasuSpacing.xs,
                 ),
-                child: AmaterasuTextField(
-                  key: const Key('map-search'),
-                  hintText: l10n.mapSearchHint,
-                  prefixIcon: Icons.search_rounded,
-                  onChanged: (v) => setState(() => _query = v),
+                child: TripMapSearchRow(
+                  activeFilters: f.count,
+                  onFilters: openFilters,
+                  onClear: () => setState(
+                    () => _filters.value = const TripItineraryFilters(),
+                  ),
+                  onQuery: (v) => setState(() => _query = v),
                 ),
               ),
             Expanded(

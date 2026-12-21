@@ -27,6 +27,9 @@ import 'widgets/trip_stays_empty.dart';
 import 'widgets/trip_stays_filtered_view.dart';
 import 'widgets/trip_stays_list.dart';
 import 'widgets/trip_hotels_header.dart';
+import 'trip_hotels_summary.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_list_page.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
@@ -87,6 +90,66 @@ class TripHotelsPage extends ConsumerWidget {
       }
     }
 
+    Widget filtered(List<TripStay> items) => TripStaysFilteredView(
+      stays: items,
+      today: today ?? DateTime.now(),
+      tripId: tripId,
+      uid: uid,
+      listOf: (shown, view) => TripStaysList(
+        stays: shown,
+        view: view,
+        guestNameOf: (guestUid) => names[guestUid] ?? l10n.staysFormerGuest,
+        canDelete: canDelete,
+        onEdit: openEditor,
+        onDelete: (stay) => confirmAndDeleteTripStay(context, repository, stay),
+        footerOf: (stay) => TripStayExpenseFooter(
+          stay: stay,
+          api: ref.watch(tripStaysBudgetApiProvider(tripId)),
+          repository: repository,
+        ),
+        expenseOf: (stay) => TripStayExpenseButton(
+          stay: stay,
+          api: ref.watch(tripStaysBudgetApiProvider(tripId)),
+          repository: repository,
+        ),
+        launch: launch,
+        today: today,
+        totalNights: trip == null
+            ? 0
+            : TripStayDates.nights(trip.start, trip.end),
+        uncoveredNights: trip == null
+            ? const []
+            : TripStaysGaps.uncoveredNights(
+                items,
+                trip.start,
+                trip.end,
+                inTransit: transit,
+              ),
+      ),
+    );
+    final header = TripHotelsHeader(
+      tripId: tripId,
+      onAdd: () => openEditor(),
+      summary: tripHotelsSummary(l10n, stays.value, trip, transit),
+    );
+    // Settimo giro, blocco B: the common list page, like every section.
+    if (amaterasuPiuFiltriEnabled) {
+      return AmaterasuListPage<TripStay>(
+        header: header,
+        items: stays,
+        errorText: l10n.staysLoadError,
+        onAdd: () => openEditor(),
+        floatingAdd: amaterasuFloatingAdd(
+          context,
+          keyPrefix: 'stays',
+          label: l10n.staysAdd,
+          onAdd: () => openEditor(),
+        ),
+        maxWidth: AmaterasuLayout.wideMaxWidth,
+        empty: TripStaysEmpty(onAdd: () => openEditor()),
+        body: filtered,
+      );
+    }
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
       // Settimo giro, blocco A: the common "+" at the bottom on the phone.
@@ -101,11 +164,7 @@ class TripHotelsPage extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            TripHotelsHeader(
-              tripId: tripId,
-              onAdd: () => openEditor(),
-              summary: _summary(l10n, stays.value, trip, transit),
-            ),
+            header,
             Expanded(
               child: stays.when(
                 loading: () => const Center(child: AmaterasuLoader()),
@@ -119,48 +178,7 @@ class TripHotelsPage extends ConsumerWidget {
                 ),
                 data: (items) => items.isEmpty
                     ? TripStaysEmpty(onAdd: () => openEditor())
-                    : TripStaysFilteredView(
-                        stays: items,
-                        today: today ?? DateTime.now(),
-                        tripId: tripId,
-                        uid: uid,
-                        listOf: (shown, view) => TripStaysList(
-                          stays: shown,
-                          view: view,
-                          guestNameOf: (guestUid) =>
-                              names[guestUid] ?? l10n.staysFormerGuest,
-                          canDelete: canDelete,
-                          onEdit: openEditor,
-                          onDelete: (stay) => confirmAndDeleteTripStay(
-                            context,
-                            repository,
-                            stay,
-                          ),
-                          footerOf: (stay) => TripStayExpenseFooter(
-                            stay: stay,
-                            api: ref.watch(tripStaysBudgetApiProvider(tripId)),
-                            repository: repository,
-                          ),
-                          expenseOf: (stay) => TripStayExpenseButton(
-                            stay: stay,
-                            api: ref.watch(tripStaysBudgetApiProvider(tripId)),
-                            repository: repository,
-                          ),
-                          launch: launch,
-                          today: today,
-                          totalNights: trip == null
-                              ? 0
-                              : TripStayDates.nights(trip.start, trip.end),
-                          uncoveredNights: trip == null
-                              ? const []
-                              : TripStaysGaps.uncoveredNights(
-                                  items,
-                                  trip.start,
-                                  trip.end,
-                                  inTransit: transit,
-                                ),
-                        ),
-                      ),
+                    : filtered(items),
               ),
             ),
           ],
@@ -168,27 +186,4 @@ class TripHotelsPage extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// "4 alloggi · 14 notti coperte" (solo con amaterasuSectionsV2Enabled).
-String? _summary(
-  AppLocalizations l10n,
-  List<TripStay>? stays,
-  TripStaysTripInfo? trip,
-  Set<DateTime> transit,
-) {
-  if (!amaterasuSectionsV2Enabled || stays == null || stays.isEmpty) {
-    return null;
-  }
-  final active = stays.where((s) => s.isActive).length;
-  if (trip == null) return l10n.sectionsSummaryStays(active, 0);
-  final total = TripStayDates.nights(trip.start, trip.end);
-  final gaps = TripStaysGaps.uncoveredNights(
-    stays,
-    trip.start,
-    trip.end,
-    inTransit: transit,
-  );
-  final covered = (total - gaps.length).clamp(0, total);
-  return l10n.sectionsSummaryStays(active, covered);
 }

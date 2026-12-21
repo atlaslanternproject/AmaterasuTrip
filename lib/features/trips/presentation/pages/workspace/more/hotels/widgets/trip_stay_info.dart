@@ -62,7 +62,10 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
       if (stay.bookingUrl case final url?) (l10n.staysInfoBooking, url),
       // Settimo giro (P51): the same name as on the card.
       if (stay.propertyUrl case final url?)
-        (amaterasuModuliAllineatiEnabled ? l10n.staysLinkProperty : stay.name, url),
+        (
+          amaterasuModuliAllineatiEnabled ? l10n.staysLinkProperty : stay.name,
+          url,
+        ),
     ],
     photoPlaceId: stay.googlePlaceId,
   );

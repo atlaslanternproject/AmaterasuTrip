@@ -83,49 +83,54 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
     final shown = _filter.apply(widget.stays, widget.today);
     return Column(
       children: [
-        if (amaterasuModuliAllineatiEnabled) _oneRow(shown) else ...[
-        Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AmaterasuLayout.listMaxWidth,
-            ),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: TripStaysFilterBar(
-                filter: _filter,
-                shown: shown.length,
-                total: widget.stays.length,
-                onOpen: () => showTripStaysFilterSheet(
-                  context,
-                  initial: _filter,
-                  onChanged: _set,
-                ),
-                onClear: () => _set(_filter.cleared()),
-              ),
-            ),
-          ),
-        ),
-        Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AmaterasuLayout.listMaxWidth,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.md,
-                0,
-                AmaterasuSpacing.md,
-                AmaterasuSpacing.legacy10,
+        if (amaterasuModuliAllineatiEnabled)
+          _oneRow(shown)
+        else ...[
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AmaterasuLayout.listMaxWidth,
               ),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: TripStaysViewSelector(view: _view, onChanged: _setView),
+                child: TripStaysFilterBar(
+                  filter: _filter,
+                  shown: shown.length,
+                  total: widget.stays.length,
+                  onOpen: () => showTripStaysFilterSheet(
+                    context,
+                    initial: _filter,
+                    onChanged: _set,
+                  ),
+                  onClear: () => _set(_filter.cleared()),
+                ),
               ),
             ),
           ),
-        ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AmaterasuLayout.listMaxWidth,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.md,
+                  0,
+                  AmaterasuSpacing.md,
+                  AmaterasuSpacing.legacy10,
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TripStaysViewSelector(
+                    view: _view,
+                    onChanged: _setView,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
         Expanded(
           child: shown.isEmpty

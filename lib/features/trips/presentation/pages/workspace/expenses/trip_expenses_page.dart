@@ -29,12 +29,18 @@ import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_spent_row.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_expenses_export_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_bar.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_segments.dart';
 
 part 'trip_expenses_page_actions.dart';
 part 'trip_expenses_page_widgets.dart';
 part 'trip_expenses_page_wide.dart';
 part 'trip_expenses_page_bar.dart';
 part 'trip_expenses_page_mockup.dart';
+part 'trip_expenses_page_phone.dart';
+part 'trip_expenses_page_header_v2.dart';
 
 class TripExpensesPage extends StatefulWidget {
   const TripExpensesPage({super.key, required this.tripId, this.api});
@@ -83,116 +89,33 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: _background,
-      appBar: _appBar(l10n, it),
-      body: FutureBuilder<String>(
-        key: ValueKey<int>(_refreshTick),
-        future: _currency,
-        builder: (context, result) {
-          if (result.hasError) {
-            return Center(
-              child: Text(
-                budgetL10n(it).btPageUnableToLoadTrip,
-                style: const TextStyle(color: _cream),
-              ),
-            );
-          }
-
-          if (!result.hasData) {
-            return const Center(child: AmaterasuLoader());
-          }
-          final currency = result.data!;
-          if (_wide(context)) return _wideBody(it, currency);
-
-          return Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1050),
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  AmaterasuSpacing.md,
-                  AmaterasuSpacing.legacy14,
-                  AmaterasuSpacing.md,
-                  AmaterasuSpacing.legacy40,
+      appBar: amaterasuPiuFiltriEnabled ? null : _appBar(l10n, it),
+      floatingActionButton: _fabV2(l10n),
+      body: _withHeaderV2(
+        l10n,
+        it,
+        FutureBuilder<String>(
+          key: ValueKey<int>(_refreshTick),
+          future: _currency,
+          builder: (context, result) {
+            if (result.hasError) {
+              return Center(
+                child: Text(
+                  budgetL10n(it).btPageUnableToLoadTrip,
+                  style: const TextStyle(color: _cream),
                 ),
-                children: amaterasuSpeseMockupEnabled
-                    ? _mockupPhone(it, currency)
-                    : [
-                        LayoutBuilder(
-                          builder: (context, constraints) {
-                            final personal = PersonalTripBudgetCard(
-                              api: _api,
-                              defaultCurrency: currency,
-                              displayCurrency: _displayCurrency ?? currency,
-                            );
-                            final balances = BudgetUserSettlementSummary(
-                              api: _api,
-                              displayCurrency: _displayCurrency ?? currency,
-                            );
-                            if (constraints.maxWidth < 900) {
-                              return Column(
-                                children: [
-                                  personal,
-                                  const SizedBox(
-                                    height: AmaterasuSpacing.legacy20,
-                                  ),
-                                  balances,
-                                ],
-                              );
-                            }
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(child: personal),
-                                const SizedBox(
-                                  width: AmaterasuSpacing.legacy20,
-                                ),
-                                Expanded(child: balances),
-                              ],
-                            );
-                          },
-                        ),
+              );
+            }
 
-                        const SizedBox(height: AmaterasuSpacing.legacy26),
+            if (!result.hasData) {
+              return const Center(child: AmaterasuLoader());
+            }
+            final currency = result.data!;
+            if (_wide(context)) return _wideBody(it, currency);
 
-                        _kindTabs(it),
-
-                        const SizedBox(height: AmaterasuSpacing.legacy14),
-
-                        BudgetCategoryDashboard(
-                          personal: _showPersonal,
-                          api: _api,
-                          mainCurrency: currency,
-                          displayCurrency: _displayCurrency ?? currency,
-                          filters: _filters,
-                          onFiltersChanged: (value) =>
-                              setState(() => _filters = value),
-                        ),
-
-                        const SizedBox(height: AmaterasuSpacing.legacy28),
-
-                        _sectionHeading(
-                          budgetL10n(it).btPageTripExpenseList,
-                          (amaterasuRoundedIconsEnabled
-                              ? Icons.receipt_long_rounded
-                              : Icons.receipt_long_outlined),
-                        ),
-
-                        StreamBuilder<Map<String, String>>(
-                          stream: _api.budgetCategories(),
-                          builder: (context, categories) => BudgetExpenseList(
-                            api: _api,
-                            private: _showPersonal,
-                            displayCurrency: _displayCurrency ?? currency,
-                            filters: _filters,
-                            categoryNames: categories.data ?? const {},
-                            onAdd: () => _addExpense(currency),
-                          ),
-                        ),
-                      ],
-              ),
-            ),
-          );
-        },
+            return _phoneBody(it, currency);
+          },
+        ),
       ),
     );
   }

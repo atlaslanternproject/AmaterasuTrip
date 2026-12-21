@@ -55,12 +55,12 @@ class TripStayQuickActions extends StatelessWidget {
       alignment: WrapAlignment.end,
       children: [
         if (onDetail == null)
-        TripStayQuickButton(
-          key: Key('stay-quick-info-${stay.id}'),
-          icon: tripSectionDetailIcon,
-          tooltip: l10n.sectionsInfo,
-          onPressed: () => showTripStayInfo(context, stay),
-        ),
+          TripStayQuickButton(
+            key: Key('stay-quick-info-${stay.id}'),
+            icon: tripSectionDetailIcon,
+            tooltip: l10n.sectionsInfo,
+            onPressed: () => showTripStayInfo(context, stay),
+          ),
         if (maps != null)
           TripStayQuickButton(
             key: Key('stay-quick-map-${stay.id}'),
