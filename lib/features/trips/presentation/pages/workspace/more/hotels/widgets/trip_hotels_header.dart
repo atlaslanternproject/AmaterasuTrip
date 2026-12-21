@@ -1,7 +1,8 @@
 // Intestazione della pagina Alloggi: indietro verso Altro, titolo grande e
 // "+". Con amaterasuSectionsV2Enabled sotto il titolo c'è la riga di
 // riepilogo "4 alloggi · 14 notti coperte" (tavola Alloggi). Con
-// amaterasuSpacesV2Enabled "Aggiungi" è scritto su computer.
+// amaterasuSpacesV2Enabled "Aggiungi" è scritto su computer. Settimo giro
+// (amaterasuModuliAllineatiEnabled): l'intestazione comune delle sezioni.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 
 class TripHotelsHeader extends StatelessWidget {
   const TripHotelsHeader({
@@ -28,6 +30,26 @@ class TripHotelsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuModuliAllineatiEnabled) {
+      final line = summary;
+      return TripSectionHeader(
+        tripId: tripId,
+        title: l10n.tripHotelsTitle,
+        subtitle: line == null
+            ? null
+            : Text(
+                line,
+                key: const Key('stays-summary'),
+                style: const TextStyle(color: AmaterasuColors.textSecondary),
+              ),
+        action: amaterasuHeaderAdd(
+          context,
+          keyPrefix: 'stays',
+          label: l10n.staysAdd,
+          onAdd: onAdd,
+        ),
+      );
+    }
     final title = Text(
       l10n.tripHotelsTitle,
       style: const TextStyle(

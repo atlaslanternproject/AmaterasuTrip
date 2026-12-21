@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_bar.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stays_filter.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -16,6 +17,7 @@ class TripStaysFilterBar extends StatelessWidget {
     required this.total,
     required this.onOpen,
     required this.onClear,
+    this.padding,
   });
 
   final TripStaysFilter filter;
@@ -23,6 +25,9 @@ class TripStaysFilterBar extends StatelessWidget {
   final int total;
   final VoidCallback onOpen;
   final VoidCallback onClear;
+
+  /// Settimo giro, blocco A: none when it shares the row with the view.
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +39,14 @@ class TripStaysFilterBar extends StatelessWidget {
       total: total,
       onOpen: onOpen,
       onClear: onClear,
+      padding:
+          padding ??
+          const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            0,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.legacy10,
+          ),
       sortLabel: filter.sort == TripStaysSort.checkInAsc
           ? l10n.staysSortAsc
           : l10n.staysSortDesc,

@@ -3,9 +3,11 @@
 // (AmaterasuLayout.infoPanelWidth), alto quanto la pagina, mai vuoto: la
 // sezione passa sempre un contenuto (il primo elemento o quello scelto).
 // Sul telefono e sul tablet resta solo l'elenco.
+// Settimo giro: Elimina in una riga sua, a destra.
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -125,13 +127,31 @@ class AmaterasuInfoActions extends StatelessWidget {
   final Widget? delete;
 
   @override
-  Widget build(BuildContext context) => Wrap(
+  Widget build(BuildContext context) {
+    final remove = delete;
+    // Settimo giro (P51): Elimina always on its own line at the right,
+    // instead of wrapping alone by chance.
+    if (amaterasuModuliAllineatiEnabled && remove != null) {
+      return Column(
+        key: key,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _wrap([?primary, ...secondary]),
+          const SizedBox(height: AmaterasuSpacing.sm2),
+          Align(
+            alignment: Alignment.centerRight,
+            child: SizedBox(height: height, child: remove),
+          ),
+        ],
+      );
+    }
+    return _wrap([?primary, ...secondary, ?delete], key: key);
+  }
+
+  Widget _wrap(List<Widget> buttons, {Key? key}) => Wrap(
     key: key,
     spacing: AmaterasuSpacing.sm,
     runSpacing: AmaterasuSpacing.sm,
-    children: [
-      for (final b in [?primary, ...secondary, ?delete])
-        SizedBox(height: height, child: b),
-    ],
+    children: [for (final b in buttons) SizedBox(height: height, child: b)],
   );
 }

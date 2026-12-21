@@ -27,6 +27,7 @@ import 'widgets/trip_stays_empty.dart';
 import 'widgets/trip_stays_filtered_view.dart';
 import 'widgets/trip_stays_list.dart';
 import 'widgets/trip_hotels_header.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
@@ -88,6 +89,15 @@ class TripHotelsPage extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
+      // Settimo giro, blocco A: the common "+" at the bottom on the phone.
+      floatingActionButton: amaterasuModuliAllineatiEnabled
+          ? amaterasuFloatingAdd(
+              context,
+              keyPrefix: 'stays',
+              label: l10n.staysAdd,
+              onAdd: () => openEditor(),
+            )
+          : null,
       body: SafeArea(
         child: Column(
           children: [

@@ -14,6 +14,8 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_overlaps.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stays_view.dart';
 import 'trip_stay_card.dart';
+import 'trip_stay_card_v2.dart';
+import 'trip_stay_sheet_v2.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_menu.dart';
 import 'trip_stay_compact_card.dart';
 import 'trip_stay_details_row.dart';

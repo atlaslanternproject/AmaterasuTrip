@@ -1,5 +1,6 @@
 // Parte di TripStaysList: la card di un alloggio nella vista scelta
-// (card grande, compatta o riga), con le azioni rapide comuni.
+// (card grande, compatta o riga), con le azioni rapide comuni. Settimo
+// giro, blocco A: card corta comune, › verso la scheda, niente cestino.
 
 part of 'trip_stays_list.dart';
 
@@ -29,6 +30,7 @@ extension _TripStaysListEntry on _TripStaysListState {
         dense: true,
       ),
     );
+    if (amaterasuModuliAllineatiEnabled) return _entryV2(stay);
     if (view == TripStaysView.list) {
       return TripStayCompactCard(stay: stay, actions: actions, today: today);
     }
@@ -44,6 +46,39 @@ extension _TripStaysListEntry on _TripStaysListState {
       footer: footerOf?.call(stay),
       launch: launch,
       today: today,
+    );
+  }
+}
+
+extension _TripStaysListEntryV2 on _TripStaysListState {
+  Widget _entryV2(TripStay stay) {
+    final w = widget;
+    final onEdit = w.onEdit;
+    final onDelete = w.onDelete;
+    final edit = onEdit == null ? null : () => onEdit(stay);
+    final remove = onDelete == null || !w.canDelete(stay)
+        ? null
+        : () => onDelete(stay);
+    final actions = TripStayQuickActions(
+      stay: stay,
+      expense: w.expenseOf?.call(stay),
+      onEdit: edit,
+      launch: w.launch,
+      onDetail: _panel
+          ? null
+          : () => showTripStaySheetV2(
+              context,
+              stay,
+              onEdit: edit,
+              onDelete: remove,
+              launch: w.launch,
+            ),
+    );
+    return TripStayCardV2(
+      stay: stay,
+      actions: actions,
+      today: w.today,
+      photo: w.view == TripStaysView.cards,
     );
   }
 }

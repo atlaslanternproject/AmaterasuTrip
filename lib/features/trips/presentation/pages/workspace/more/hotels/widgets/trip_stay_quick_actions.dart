@@ -22,6 +22,7 @@ class TripStayQuickActions extends StatelessWidget {
     this.onEdit,
     this.menu,
     this.launch,
+    this.onDetail,
   });
 
   static const iconSize = 20.0;
@@ -36,6 +37,10 @@ class TripStayQuickActions extends StatelessWidget {
   final Widget? menu;
   final AmaterasuLaunch? launch;
 
+  /// Settimo giro, blocco A: the › at the end opens the sheet instead of
+  /// the Info icon at the start (null: as before).
+  final VoidCallback? onDetail;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -49,6 +54,7 @@ class TripStayQuickActions extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.end,
       children: [
+        if (onDetail == null)
         TripStayQuickButton(
           key: Key('stay-quick-info-${stay.id}'),
           icon: tripSectionDetailIcon,
@@ -91,6 +97,13 @@ class TripStayQuickActions extends StatelessWidget {
             onPressed: onEdit,
           ),
         ?menu,
+        if (onDetail != null)
+          TripStayQuickButton(
+            key: Key('stay-quick-detail-${stay.id}'),
+            icon: Icons.chevron_right_rounded,
+            tooltip: l10n.sectionsInfo,
+            onPressed: onDetail,
+          ),
       ],
     );
   }
