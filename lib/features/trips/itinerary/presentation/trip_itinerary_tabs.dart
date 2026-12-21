@@ -36,14 +36,19 @@ Widget? tripItinerarySubtitle(
   required int days,
 }) {
   if (!amaterasuItineraryV2Enabled) return null;
-  final text = switch (view) {
-    TripItineraryView.day => l10n.itinerarySubDays(tripName ?? '', days),
-    TripItineraryView.timeline => l10n.itinerarySubLine,
-    TripItineraryView.map => l10n.itinerarySubMap,
-  };
+  // M25, P21: the same line in every view, on one line.
+  final text = amaterasuPiccoliEnabled
+      ? l10n.itinerarySubDays(tripName ?? '', days)
+      : switch (view) {
+          TripItineraryView.day => l10n.itinerarySubDays(tripName ?? '', days),
+          TripItineraryView.timeline => l10n.itinerarySubLine,
+          TripItineraryView.map => l10n.itinerarySubMap,
+        };
   return Text(
     text,
     key: const Key('itinerary-subtitle'),
+    maxLines: amaterasuPiccoliEnabled ? 1 : null,
+    overflow: amaterasuPiccoliEnabled ? TextOverflow.ellipsis : null,
     style: const TextStyle(color: AmaterasuColors.textSecondary),
   );
 }

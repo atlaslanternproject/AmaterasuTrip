@@ -4,6 +4,7 @@
 // barrata e sotto c'è cosa si è fatto davvero.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -85,7 +86,10 @@ class TripItineraryTile extends StatelessWidget {
       i.zone ?? l10n.itineraryNoZone,
       if (i.endDay != null)
         l10n.itineraryUntil(AmaterasuDates.day(context, i.endDay!)),
-      tripItinerarySectionLabel(l10n, i),
+      // P23: the section name never breaks in two lines.
+      amaterasuPiccoliEnabled
+          ? tripItinerarySectionLabel(l10n, i).replaceAll(' ', '\u00A0')
+          : tripItinerarySectionLabel(l10n, i),
     ].join(' · ');
     final title = tripItineraryTitle(l10n, i);
     return Container(

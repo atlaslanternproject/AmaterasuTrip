@@ -50,6 +50,8 @@ class TripSectionEmpty extends StatelessWidget {
               AmaterasuMascot(
                 key: Key('$keyPrefix-empty-hikari'),
                 mood: HikariMoods.emptySection,
+                // P41: larger in empty pages (settimo giro).
+                size: amaterasuPiccoliEnabled ? 144 : 96,
               )
             else
               Container(

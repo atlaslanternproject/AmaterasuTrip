@@ -3,6 +3,8 @@
 // riepilogo "Giorno N · zone · N tappe · km" con le sole sue tappe.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_horizontal_strip.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -70,24 +72,36 @@ class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
     final points = day == null
         ? widget.points
         : tripItineraryPointsOfDay(widget.points, day);
+    final choices = TripSectionChoices<int>(
+      keyPrefix: 'itinerary-map-day',
+      values: [-1, for (var i = 0; i < widget.days.length; i++) i],
+      codeOf: (i) => '$i',
+      labelOf: (i) => i < 0 ? l10n.itineraryMapAll : '${i + 1}',
+      selected: day == null ? -1 : _day,
+      onChanged: (i) => setState(() => _day = i ?? -1),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AmaterasuSpacing.md,
-            vertical: AmaterasuSpacing.xs,
-          ),
-          child: TripSectionChoices<int>(
+        // P22: with the switch, the common strip with arrows (the days
+        // cut at the edge show that there is more).
+        if (amaterasuPiccoliEnabled)
+          AmaterasuHorizontalStrip(
             keyPrefix: 'itinerary-map-day',
-            values: [-1, for (var i = 0; i < widget.days.length; i++) i],
-            codeOf: (i) => '$i',
-            labelOf: (i) => i < 0 ? l10n.itineraryMapAll : '${i + 1}',
-            selected: day == null ? -1 : _day,
-            onChanged: (i) => setState(() => _day = i ?? -1),
+            height: 48,
+            previousLabel: l10n.stripPrevious,
+            nextLabel: l10n.stripNext,
+            children: [choices],
+          )
+        else
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+              vertical: AmaterasuSpacing.xs,
+            ),
+            child: choices,
           ),
-        ),
         if (day != null)
           Padding(
             padding: const EdgeInsets.symmetric(

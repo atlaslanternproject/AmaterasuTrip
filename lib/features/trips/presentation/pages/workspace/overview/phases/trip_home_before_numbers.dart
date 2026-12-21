@@ -5,6 +5,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -29,6 +30,11 @@ final tripHomeBucketCountProvider = FutureProvider.autoDispose
     });
 
 class TripHomeBeforeNumbers extends ConsumerWidget {
+  static const _label = TextStyle(
+    color: AmaterasuColors.textSecondary,
+    fontSize: AmaterasuTextSize.label,
+  );
+
   const TripHomeBeforeNumbers({
     super.key,
     required this.trip,
@@ -68,14 +74,14 @@ class TripHomeBeforeNumbers extends ConsumerWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AmaterasuColors.textSecondary,
-                fontSize: AmaterasuTextSize.label,
-              ),
-            ),
+            // P16: every label on one line (smaller if it does not fit).
+            if (amaterasuPiccoliEnabled)
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label, style: _label),
+              )
+            else
+              Text(label, textAlign: TextAlign.center, style: _label),
           ],
         ),
       ),
