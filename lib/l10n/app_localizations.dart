@@ -12581,6 +12581,18 @@ abstract class AppLocalizations {
   /// **'No other trips for now. New and finished trips will appear here.'**
   String get homeOtherTripsNone;
 
+  /// No description provided for @homeMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing'**
+  String get homeMissingTitle;
+
+  /// No description provided for @homeOtherTripsHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'For now there is only this trip. When you create another one, you will find it here.'**
+  String get homeOtherTripsHikari;
+
   /// No description provided for @homeTripsError.
   ///
   /// In en, this message translates to:

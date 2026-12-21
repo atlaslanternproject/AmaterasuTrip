@@ -2,7 +2,8 @@
 // del giorno e "Ciao, username" in serif, la card "Prossimo viaggio", poi
 // "Gli altri viaggi" (righe di "I miei viaggi", anche i conclusi) con
 // "Nuovo viaggio" a destra e "Tutti i miei viaggi" in fondo (dal sesto giro
-// solo se ci sono altri viaggi da vedere; elenco vuoto con una frase).
+// solo se ci sono altri viaggi da vedere; elenco vuoto con una frase, dal
+// settimo giro una riga di Hikari).
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_v2/trip_list_row.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_v2/trips_v2_groups.dart';
@@ -26,6 +28,14 @@ String homeGreetingOf(AppLocalizations l10n, DateTime now) => now.hour < 12
     : now.hour < 18
     ? l10n.homeGoodAfternoon
     : l10n.homeGoodEvening;
+
+/// The trip in progress or the next one (null while loading or without).
+Trip? homeNextTripOf(List<Trip>? trips, DateTime now) => trips == null
+    ? null
+    : tripsV2Groups(
+        trips,
+        DateTime(now.year, now.month, now.day),
+      )[TripsV2Group.now]!.firstOrNull;
 
 List<Widget> homeV2Children(
   BuildContext context, {
@@ -92,7 +102,12 @@ List<Widget> homeV2Children(
       TripListRow(trip: trip, today: today),
       const SizedBox(height: AmaterasuSpacing.sm),
     ],
-    if (amaterasuViaggiCardEnabled && trips != null && others.isEmpty)
+    if (amaterasuHomeComputerEnabled && next != null && others.isEmpty)
+      KeyedSubtree(
+        key: const Key('home-others-none'),
+        child: AmaterasuHikariNote(text: l10n.homeOtherTripsHikari),
+      )
+    else if (amaterasuViaggiCardEnabled && trips != null && others.isEmpty)
       Text(
         l10n.homeOtherTripsNone,
         key: const Key('home-others-none'),

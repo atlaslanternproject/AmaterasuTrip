@@ -2270,6 +2270,8 @@
   "@homeDaysToGo": {"placeholders":{"count":{"type":"int"}}},
   "homeOtherTripsTitle": "Gli altri viaggi",
   "homeOtherTripsNone": "Nessun altro viaggio per ora. Quelli nuovi e quelli conclusi compariranno qui.",
+  "homeMissingTitle": "Cosa manca",
+  "homeOtherTripsHikari": "Per ora c'è solo questo viaggio. Quando ne crei un altro, lo ritrovi qui.",
   "homeTripsError": "Impossibile caricare i viaggi. Riprova più tardi.",
   "tripHomeBefore": "Prima del viaggio",
   "tripHomeDuring": "Durante il viaggio",

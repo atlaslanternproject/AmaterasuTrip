@@ -310,3 +310,8 @@ const bool amaterasuPiuFiltriEnabled = amaterasuPreview;
 /// dallo stesso bordo (16 px dalla colonna della pagina) su telefono e
 /// computer; un solo sfondo.
 const bool amaterasuMarginiEnabled = amaterasuPreview;
+
+/// Settimo giro, blocco D: Home sul computer a due colonne (prossimo
+/// viaggio e altri viaggi a sinistra, "Cosa manca" a destra) e una riga di
+/// Hikari quando non ci sono altri viaggi.
+const bool amaterasuHomeComputerEnabled = amaterasuPreview;

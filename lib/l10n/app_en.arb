@@ -2369,6 +2369,8 @@
   "@homeDaysToGo": {"placeholders":{"count":{"type":"int"}}},
   "homeOtherTripsTitle": "Other trips",
   "homeOtherTripsNone": "No other trips for now. New and finished trips will appear here.",
+  "homeMissingTitle": "What is missing",
+  "homeOtherTripsHikari": "For now there is only this trip. When you create another one, you will find it here.",
   "homeTripsError": "Could not load the trips. Try again later.",
   "tripHomeBefore": "Before the trip",
   "tripHomeDuring": "During the trip",

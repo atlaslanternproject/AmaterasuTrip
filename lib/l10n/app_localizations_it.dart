@@ -6917,6 +6917,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeOtherTripsNone => 'Nessun altro viaggio per ora. Quelli nuovi e quelli conclusi compariranno qui.';
 
   @override
+  String get homeMissingTitle => 'Cosa manca';
+
+  @override
+  String get homeOtherTripsHikari => 'Per ora c\'è solo questo viaggio. Quando ne crei un altro, lo ritrovi qui.';
+
+  @override
   String get homeTripsError => 'Impossibile caricare i viaggi. Riprova più tardi.';
 
   @override

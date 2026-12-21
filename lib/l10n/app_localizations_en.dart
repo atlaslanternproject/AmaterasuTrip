@@ -6917,6 +6917,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeOtherTripsNone => 'No other trips for now. New and finished trips will appear here.';
 
   @override
+  String get homeMissingTitle => 'What is missing';
+
+  @override
+  String get homeOtherTripsHikari => 'For now there is only this trip. When you create another one, you will find it here.';
+
+  @override
   String get homeTripsError => 'Could not load the trips. Try again later.';
 
   @override
