@@ -47,6 +47,13 @@ class TripSideBar extends ConsumerWidget {
     final trip = ref.watch(tripProvider(tripId)).asData?.value;
     final username = ref.watch(currentUserProfileProvider).value?.username;
     final settings = '/trips/$tripId/settings';
+    final groups = tripMoreGroups(l10n, tripId);
+    // Settimo giro (M46): a page of Altro or the settings lights only its
+    // own voice, and the first voice is "Viaggio".
+    final inMore =
+        amaterasuPiccoliEnabled &&
+        (location.startsWith(settings) ||
+            groups.any((g) => g.$2.any((it) => location.startsWith(it.route))));
     return Container(
       key: const Key('trip-side-bar'),
       width: AmaterasuLayout.sideBarWidth,
@@ -79,9 +86,11 @@ class TripSideBar extends ConsumerWidget {
             ),
             for (final (i, d) in destinations.indexed)
               AmaterasuSideBarTile(
-                icon: i == selectedIndex ? d.selectedIcon : d.icon,
-                label: d.label,
-                selected: i == selectedIndex,
+                icon: i == selectedIndex && !inMore ? d.selectedIcon : d.icon,
+                label: amaterasuPiccoliEnabled && i == 0
+                    ? l10n.tripSideBarTrip
+                    : d.label,
+                selected: i == selectedIndex && !inMore,
                 onTap: () => onSelected(i),
               ),
             AmaterasuSideBarTile(
@@ -110,10 +119,7 @@ class TripSideBar extends ConsumerWidget {
                   vertical: AmaterasuSpacing.sm,
                 ),
                 children: [
-                  for (final (title, items) in tripMoreGroups(
-                    l10n,
-                    tripId,
-                  )) ...[
+                  for (final (title, items) in groups) ...[
                     AmaterasuSideBarGroupTitle(title),
                     for (final item in items)
                       AmaterasuSideBarTile(

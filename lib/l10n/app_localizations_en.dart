@@ -1266,6 +1266,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripNavMore => 'More';
 
   @override
+  String get tripSideBarTrip => 'Trip';
+
+  @override
   String get tripMoreTitle => 'More';
 
   @override
@@ -1330,6 +1333,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripHotelsTitle => 'Hotels and accommodation';
+
+  @override
+  String get tripStaysShort => 'Stays';
 
   @override
   String get tripShoppingTitle => 'Shopping';
@@ -3160,6 +3166,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b6RateSource => 'FX observations and sources:';
 
   @override
+  String b6RateSourceCount(int count) {
+    return 'Source and date of the applied rates ($count): tap to see them';
+  }
+
+  @override
   String get b6RateDoesNotChangeDebts => 'FX is for information only: shares, debts and repayments remain in the original currency.';
 
   @override
@@ -4230,6 +4241,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weatherNoDestination => 'The trip has no destination on the map: add it in the trip settings.';
+
+  @override
+  String weatherForCity(String city) {
+    return 'Forecast for $city';
+  }
 
   @override
   String get weatherRetry => 'Try again';

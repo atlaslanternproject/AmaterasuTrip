@@ -116,13 +116,19 @@ class TripSectionExpenseFooter extends StatelessWidget {
                 ),
                 label: Text(l10n.sectionsExpenseCreate, style: accent),
               ),
-              TextButton(
+              TextButton.icon(
                 key: Key('$p-expense-link-$id'),
                 onPressed: () =>
                     linkExistingTripSectionExpense(context, api, target),
-                child: Text(
+                // P37: same look as "Crea spesa" (icon and accent).
+                icon: amaterasuPiccoliEnabled
+                    ? const Icon(Icons.link_rounded, size: 18)
+                    : null,
+                label: Text(
                   l10n.sectionsExpenseLinkExisting,
-                  style: const TextStyle(color: AmaterasuColors.textSecondary),
+                  style: amaterasuPiccoliEnabled
+                      ? accent
+                      : const TextStyle(color: AmaterasuColors.textSecondary),
                 ),
               ),
             ],

@@ -92,13 +92,19 @@ class TripStayExpenseFooter extends StatelessWidget {
                 ),
                 label: Text(l10n.staysExpenseCreate, style: accent),
               ),
-              TextButton(
+              TextButton.icon(
                 key: Key('stay-expense-link-${stay.id}'),
                 onPressed: () =>
                     linkExistingExpenseToStay(context, api, repository, stay),
-                child: Text(
+                // P37: same look as "Crea spesa" (icon and accent).
+                icon: amaterasuPiccoliEnabled
+                    ? const Icon(Icons.link_rounded, size: 18)
+                    : null,
+                label: Text(
                   l10n.staysExpenseLinkExisting,
-                  style: const TextStyle(color: AmaterasuColors.textSecondary),
+                  style: amaterasuPiccoliEnabled
+                      ? accent
+                      : const TextStyle(color: AmaterasuColors.textSecondary),
                 ),
               ),
             ],

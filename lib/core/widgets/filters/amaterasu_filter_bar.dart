@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -20,7 +22,12 @@ class AmaterasuFilterBar extends StatelessWidget {
     required this.onOpen,
     required this.onClear,
     this.sortLabel,
-    this.padding = const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.legacy10),
+    this.padding = const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.md,
+      0,
+      AmaterasuSpacing.md,
+      AmaterasuSpacing.legacy10,
+    ),
   });
 
   final String keyPrefix;
@@ -70,7 +77,16 @@ class AmaterasuFilterBar extends StatelessWidget {
               active ? l10n.filtersActive(activeCount) : l10n.filtersTitle,
             ),
           ),
-          if (sort != null)
+          // P38: the order is a button with its icon (it opens the same
+          // popup), not a grey label.
+          if (sort != null && amaterasuPiccoliEnabled)
+            TextButton.icon(
+              key: Key('$keyPrefix-sort'),
+              onPressed: onOpen,
+              icon: const Icon(Icons.swap_vert_rounded, size: 18),
+              label: Text(sort),
+            )
+          else if (sort != null)
             Text(
               sort,
               style: const TextStyle(

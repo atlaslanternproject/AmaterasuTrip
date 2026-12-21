@@ -51,7 +51,7 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
     route: '/trips/$tripId/more/restaurants',
   ),
   TripMoreItem(
-    title: l10n.tripMoreHotels,
+    title: amaterasuPiccoliEnabled ? l10n.tripStaysShort : l10n.tripMoreHotels,
     subtitle: l10n.tripMoreHotelsSubtitle,
     icon: Icons.hotel_rounded,
     id: 'hotels',
@@ -157,6 +157,15 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
     id: 'audit',
     route: '/trips/$tripId/more/audit',
   ),
+  // Settimo giro (M33): "Viaggiatori" in the group "Viaggio", as the board.
+  if (amaterasuPiccoliEnabled)
+    TripMoreItem(
+      title: l10n.tripSettingsTravellers,
+      subtitle: l10n.tripSettingsTravellersShort,
+      icon: _round ? Icons.group_rounded : Icons.group_outlined,
+      id: 'travellers',
+      route: '/trips/$tripId/settings/travellers',
+    ),
   TripMoreItem(
     title: l10n.tripMoreSettings,
     subtitle: l10n.tripMoreSettingsSubtitle,

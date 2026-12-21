@@ -2459,6 +2459,12 @@ abstract class AppLocalizations {
   /// **'More'**
   String get tripNavMore;
 
+  /// No description provided for @tripSideBarTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get tripSideBarTrip;
+
   /// No description provided for @tripMoreTitle.
   ///
   /// In en, this message translates to:
@@ -2590,6 +2596,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hotels and accommodation'**
   String get tripHotelsTitle;
+
+  /// No description provided for @tripStaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays'**
+  String get tripStaysShort;
 
   /// No description provided for @tripShoppingTitle.
   ///
@@ -5987,6 +5999,12 @@ abstract class AppLocalizations {
   /// **'FX observations and sources:'**
   String get b6RateSource;
 
+  /// No description provided for @b6RateSourceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Source and date of the applied rates ({count}): tap to see them'**
+  String b6RateSourceCount(int count);
+
   /// No description provided for @b6RateDoesNotChangeDebts.
   ///
   /// In en, this message translates to:
@@ -7954,6 +7972,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trip has no destination on the map: add it in the trip settings.'**
   String get weatherNoDestination;
+
+  /// No description provided for @weatherForCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for {city}'**
+  String weatherForCity(String city);
 
   /// No description provided for @weatherRetry.
   ///

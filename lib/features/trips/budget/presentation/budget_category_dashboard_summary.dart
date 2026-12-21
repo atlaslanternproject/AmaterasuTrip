@@ -330,7 +330,9 @@ extension _BudgetCategoryDashboardStateSummary
             collapsedIconColor: _BudgetCategoryDashboardState._gold,
             iconColor: _BudgetCategoryDashboardState._gold,
             title: Text(
-              l10n.b6RateSource,
+              amaterasuPiccoliEnabled
+                  ? l10n.b6RateSourceCount(observations.length)
+                  : l10n.b6RateSource,
               style: const TextStyle(
                 color: _BudgetCategoryDashboardState._muted,
                 fontSize: 12,

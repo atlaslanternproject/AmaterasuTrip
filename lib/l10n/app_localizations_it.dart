@@ -1266,6 +1266,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripNavMore => 'Altro';
 
   @override
+  String get tripSideBarTrip => 'Viaggio';
+
+  @override
   String get tripMoreTitle => 'Altro';
 
   @override
@@ -1330,6 +1333,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripHotelsTitle => 'Hotel e alloggi';
+
+  @override
+  String get tripStaysShort => 'Alloggi';
 
   @override
   String get tripShoppingTitle => 'Shopping';
@@ -3160,6 +3166,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get b6RateSource => 'Fonte e data dei cambi applicati:';
 
   @override
+  String b6RateSourceCount(int count) {
+    return 'Fonte e data dei cambi applicati ($count): tocca per vederli';
+  }
+
+  @override
   String get b6RateDoesNotChangeDebts => 'La conversione è informativa: quote, debiti e rimborsi restano nella valuta originale.';
 
   @override
@@ -4230,6 +4241,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get weatherNoDestination => 'Il viaggio non ha una destinazione sulla mappa: aggiungila nelle impostazioni del viaggio.';
+
+  @override
+  String weatherForCity(String city) {
+    return 'Previsioni per $city';
+  }
 
   @override
   String get weatherRetry => 'Riprova';

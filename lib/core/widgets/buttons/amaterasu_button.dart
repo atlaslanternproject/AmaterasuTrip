@@ -107,6 +107,13 @@ class AmaterasuButton extends StatelessWidget {
                   kind == AmaterasuButtonKind.primary
               ? AmaterasuColors.onAccent
               : null,
+          // P27: a disabled button stays readable (raised block, muted text).
+          disabledBackgroundColor: amaterasuPiccoliEnabled
+              ? AmaterasuColors.surfaceRaised
+              : null,
+          disabledForegroundColor: amaterasuPiccoliEnabled
+              ? AmaterasuColors.textMuted
+              : null,
         );
         return iconWidget == null
             ? FilledButton(style: style, onPressed: onPressed, child: text)

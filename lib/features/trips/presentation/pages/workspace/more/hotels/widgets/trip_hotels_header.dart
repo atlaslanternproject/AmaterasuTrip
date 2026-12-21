@@ -34,7 +34,9 @@ class TripHotelsHeader extends StatelessWidget {
       final line = summary;
       return TripSectionHeader(
         tripId: tripId,
-        title: l10n.tripHotelsTitle,
+        title: amaterasuPiccoliEnabled
+            ? l10n.tripStaysShort
+            : l10n.tripHotelsTitle,
         subtitle: line == null
             ? null
             : Text(
@@ -51,7 +53,7 @@ class TripHotelsHeader extends StatelessWidget {
       );
     }
     final title = Text(
-      l10n.tripHotelsTitle,
+      amaterasuPiccoliEnabled ? l10n.tripStaysShort : l10n.tripHotelsTitle,
       style: const TextStyle(
         color: AmaterasuColors.textPrimary,
         fontSize: AmaterasuTextSize.display,

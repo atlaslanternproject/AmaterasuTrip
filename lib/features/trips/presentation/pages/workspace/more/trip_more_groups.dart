@@ -41,6 +41,14 @@ List<(String, List<TripMoreItem>)> tripMoreGroups(
           'calendar',
       ]),
     ),
-    (l10n.tripMoreGroupTrip, pick(['map', 'audit', 'settings'])),
+    (
+      l10n.tripMoreGroupTrip,
+      pick([
+        'map',
+        'audit',
+        'settings',
+        if (amaterasuPiccoliEnabled) 'travellers',
+      ]),
+    ),
   ];
 }

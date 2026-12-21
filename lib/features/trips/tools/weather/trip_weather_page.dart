@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -26,12 +27,28 @@ class TripWeatherPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final weather = ref.watch(tripWeatherProvider(tripId));
+    // M41: which city the forecast is for (the trip destination).
+    final city = amaterasuPiccoliEnabled
+        ? ref.watch(tripProvider(tripId)).asData?.value?.destination.trim()
+        : null;
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
-            TripSectionHeader(tripId: tripId, title: l10n.weatherTitle),
+            TripSectionHeader(
+              tripId: tripId,
+              title: l10n.weatherTitle,
+              subtitle: city == null || city.isEmpty
+                  ? null
+                  : Text(
+                      l10n.weatherForCity(city),
+                      key: const Key('weather-city'),
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    ),
+            ),
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,

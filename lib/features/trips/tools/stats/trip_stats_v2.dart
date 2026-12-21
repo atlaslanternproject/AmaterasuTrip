@@ -2,6 +2,7 @@
 // (giorni, città, luoghi visitati, distanza tra le tappe), grafico della
 // distanza per giorno e "In breve" (ristoranti e spese, con Vedi Spese).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -119,7 +120,20 @@ class TripStatsTop extends ConsumerWidget {
                                 ),
                               ),
                             ),
-                            Text('${n + 1}', style: _muted),
+                            // M42: the day number on one line, smaller if
+                            // the bar is narrow (no digits one under another).
+                            if (amaterasuPiccoliEnabled)
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '${n + 1}',
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: _muted,
+                                ),
+                              )
+                            else
+                              Text('${n + 1}', style: _muted),
                           ],
                         ),
                       ),

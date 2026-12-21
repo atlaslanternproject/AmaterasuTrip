@@ -320,3 +320,7 @@ const bool amaterasuHomeComputerEnabled = amaterasuPreview;
 /// stile ovunque (Altro, Impostazioni del viaggio, FAQ) e nomi degli hotel
 /// con le iniziali maiuscole a schermo (i dati salvati non cambiano).
 const bool amaterasuTitoliNomiEnabled = amaterasuPreview;
+
+/// Settimo giro, blocco F: i piccoli punti rimasti di VERIFICA-130 (barra
+/// laterale, Statistiche, Meteo, cambi, ricerca di Altro, testi e stili).
+const bool amaterasuPiccoliEnabled = amaterasuPreview;
