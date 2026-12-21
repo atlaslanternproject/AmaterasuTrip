@@ -16,7 +16,7 @@ void main() {
       'lib/features/trips/budget/presentation/budget_expense_details_dialog.dart', // spese: escluse dalla migrazione
       'lib/features/trips/budget/presentation/budget_expenses_toolbar.dart', // spese: escluse dalla migrazione
       'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // spese: escluse dalla migrazione
-      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page.dart', // spese: escluse dalla migrazione
+      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_phone.dart', // spese: escluse dalla migrazione (corpo spostato qui nel settimo giro)
     ];
     final pattern = RegExp(
       r'maxWidth:\s*\d|(maxWidth|[wW]idth)\s*[<>]=?\s*\d{3}',
