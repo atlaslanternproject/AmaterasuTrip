@@ -43,6 +43,7 @@ class AmaterasuColors {
   /// when amaterasuSpacesV2Enabled is on; the old dark page otherwise.
   static const page = amaterasuSpacesV2Enabled ? background : surfaceDeep;
   static const pageBlack = amaterasuSpacesV2Enabled ? background : surfaceBlack;
+
   /// Popups of block B (tavola PopElimina): border, Hikari's bubble, the
   /// veil behind and the shadow.
   static const popupBorder = Color(0xFF68402B);

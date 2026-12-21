@@ -27,9 +27,9 @@ class TripMoreGrid extends StatelessWidget {
         return ListView(
           key: const Key('more-grid'),
           padding: const EdgeInsets.fromLTRB(
-            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.pageEdge,
             AmaterasuSpacing.sm2,
-            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.pageEdge,
             AmaterasuSpacing.lg,
           ),
           children: [

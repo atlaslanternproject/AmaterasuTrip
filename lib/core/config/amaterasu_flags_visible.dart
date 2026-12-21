@@ -305,3 +305,8 @@ const bool amaterasuModuliAllineatiEnabled = amaterasuPreview;
 /// (Spese, Mappa, Meteo, Alloggi nel kit; un solo "Aggiungi" negli stati
 /// vuoti: resta il "+" comune).
 const bool amaterasuPiuFiltriEnabled = amaterasuPreview;
+
+/// Settimo giro, blocco C: freccia indietro, titolo, Filtri e card partono
+/// dallo stesso bordo (16 px dalla colonna della pagina) su telefono e
+/// computer; un solo sfondo.
+const bool amaterasuMarginiEnabled = amaterasuPreview;

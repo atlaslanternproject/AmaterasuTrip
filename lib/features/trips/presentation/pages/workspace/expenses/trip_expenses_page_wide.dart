@@ -57,8 +57,11 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
             Expanded(
               child: ListView(
                 key: const Key('spese-v2-wide-list'),
+                // Settimo giro, blocco C: the 16 px edge of the header.
                 padding: const EdgeInsets.fromLTRB(
-                  AmaterasuSpacing.lg,
+                  amaterasuMarginiEnabled
+                      ? AmaterasuSpacing.md
+                      : AmaterasuSpacing.lg,
                   AmaterasuSpacing.sm2,
                   0,
                   AmaterasuSpacing.xl,

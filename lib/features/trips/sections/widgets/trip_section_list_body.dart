@@ -62,7 +62,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
   ) {
     final rows = (items.length / columns).ceil();
     return Align(
-      alignment: Alignment.topCenter,
+      alignment: AmaterasuLayout.listAlignment,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: AmaterasuLayout.wideMaxWidth,
@@ -113,7 +113,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
     void Function(T item)? onOpen,
     String Function(T item)? groupOf,
   ) => Align(
-    alignment: Alignment.topCenter,
+    alignment: AmaterasuLayout.listAlignment,
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
       child: ListView.separated(

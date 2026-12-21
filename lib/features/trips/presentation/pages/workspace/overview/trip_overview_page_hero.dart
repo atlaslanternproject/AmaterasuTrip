@@ -76,9 +76,10 @@ class _TripHero extends StatelessWidget {
             ),
           ),
 
+          // Settimo giro, blocco C: the 16 px edge of the cards below.
           Positioned(
-            left: 20,
-            right: 20,
+            left: AmaterasuSpacing.pageEdge,
+            right: AmaterasuSpacing.pageEdge,
             bottom: amaterasuCopertinaCompattaEnabled ? 16 : 26,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

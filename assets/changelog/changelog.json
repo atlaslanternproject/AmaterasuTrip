@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.183.0",
+      "date": "2026-12-21",
+      "it": ["In anteprima, in ogni pagina freccia indietro, titolo, Filtri e card partono dallo stesso bordo, sul telefono e sul computer.","Altro e la Home del viaggio usano lo stesso margine delle altre pagine.","Sul computer i Filtri e gli elenchi stanno allineati al titolo invece che al centro."],
+      "en": ["In preview, on every page the back arrow, title, Filters and cards start from the same edge, on the phone and on the computer.","More and the trip Home use the same margin as the other pages.","On the computer Filters and lists line up with the title instead of the centre."]
+    },
+    {
       "version": "1.182.0",
       "date": "2026-12-21",
       "it": ["In anteprima, Spese, Alloggi e Mappa usano la stessa intestazione e gli stessi Filtri delle altre sezioni.","Sul telefono il \"+\" per aggiungere sta sempre in basso a destra, anche nell'Itinerario e nelle Spese.","Spese: Filtri a sinistra e Condivise / Personali a destra sulla stessa riga.","Nelle sezioni vuote resta un solo modo per aggiungere: il \"+\" della pagina.","Meteo: se le previsioni non arrivano compare il riquadro comune con Riprova."],

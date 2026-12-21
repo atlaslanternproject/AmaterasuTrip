@@ -29,14 +29,14 @@ class TripMoreTiles extends StatelessWidget {
     final groups = tripMoreGroups(AppLocalizations.of(context)!, tripId);
     return LayoutBuilder(
       builder: (context, box) {
-        final inner = box.maxWidth - 2 * AmaterasuSpacing.legacy20;
+        final inner = box.maxWidth - 2 * AmaterasuSpacing.pageEdge;
         final columns = (inner / _tileWidth).floor().clamp(3, 6);
         return ListView(
           key: const Key('more-tiles'),
           padding: const EdgeInsets.fromLTRB(
-            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.pageEdge,
             AmaterasuSpacing.sm2,
-            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.pageEdge,
             AmaterasuSpacing.lg,
           ),
           children: [

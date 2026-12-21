@@ -4,6 +4,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -42,66 +43,88 @@ class TripMorePage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.legacy20,
-                AmaterasuSpacing.sm2,
-              ),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
-                    onPressed: () => context.go('/trips/$tripId'),
-                    icon: const Icon(
-                      Icons.arrow_back_rounded,
-                      color: _titleColor,
+            if (amaterasuMarginiEnabled)
+              AmaterasuPageHeader(
+                title: l10n.tripMoreTitle,
+                onBack: () => context.go('/trips/$tripId'),
+                subtitle: Consumer(
+                  builder: (context, ref, _) => Text(
+                    amaterasuAncoraDaFareEnabled
+                        ? ref.watch(tripProvider(tripId)).value?.name ??
+                              l10n.tripMoreSubtitle
+                        : l10n.tripMoreSubtitle,
+                    key: const Key('more-subtitle'),
+                    style: const TextStyle(
+                      color: _secondaryTextColor,
+                      fontSize: AmaterasuTextSize.bodySmall,
                     ),
                   ),
-                  const SizedBox(width: AmaterasuSpacing.xs),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.tripMoreTitle,
-                          style: const TextStyle(
-                            color: _titleColor,
-                            fontSize: AmaterasuTextSize.display,
-                            fontFamily: AmaterasuFonts.title,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: AmaterasuSpacing.legacy2),
-                        // Sesto giro, blocco F: il nome del viaggio, come
-                        // la tavola Altro.
-                        Consumer(
-                          builder: (context, ref, _) => Text(
-                            amaterasuAncoraDaFareEnabled
-                                ? ref.watch(tripProvider(tripId)).value?.name ??
-                                      l10n.tripMoreSubtitle
-                                : l10n.tripMoreSubtitle,
-                            key: const Key('more-subtitle'),
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.sm2,
+                  AmaterasuSpacing.sm2,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.sm2,
+                ),
+                child: Row(
+                  children: [
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
+                      onPressed: () => context.go('/trips/$tripId'),
+                      icon: const Icon(
+                        Icons.arrow_back_rounded,
+                        color: _titleColor,
+                      ),
+                    ),
+                    const SizedBox(width: AmaterasuSpacing.xs),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.tripMoreTitle,
                             style: const TextStyle(
-                              color: _secondaryTextColor,
-                              fontSize: AmaterasuTextSize.bodySmall,
+                              color: _titleColor,
+                              fontSize: AmaterasuTextSize.display,
+                              fontFamily: AmaterasuFonts.title,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: AmaterasuSpacing.legacy2),
+                          // Sesto giro, blocco F: il nome del viaggio, come
+                          // la tavola Altro.
+                          Consumer(
+                            builder: (context, ref, _) => Text(
+                              amaterasuAncoraDaFareEnabled
+                                  ? ref
+                                            .watch(tripProvider(tripId))
+                                            .value
+                                            ?.name ??
+                                        l10n.tripMoreSubtitle
+                                  : l10n.tripMoreSubtitle,
+                              key: const Key('more-subtitle'),
+                              style: const TextStyle(
+                                color: _secondaryTextColor,
+                                fontSize: AmaterasuTextSize.bodySmall,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.pageEdge,
                 0,
-                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.pageEdge,
                 AmaterasuSpacing.xs,
               ),
               child: Material(
@@ -147,9 +170,9 @@ class TripMorePage extends StatelessWidget {
                   ? TripMoreGrid(tripId: tripId)
                   : ListView.separated(
                       padding: const EdgeInsets.fromLTRB(
-                        AmaterasuSpacing.legacy20,
+                        AmaterasuSpacing.pageEdge,
                         AmaterasuSpacing.sm2,
-                        AmaterasuSpacing.legacy20,
+                        AmaterasuSpacing.pageEdge,
                         AmaterasuSpacing.lg,
                       ),
                       itemCount: items.length,

@@ -20,6 +20,10 @@ class AmaterasuSpacing {
   /// Room above the bottom bar for cards floating at the bottom (88 today).
   static const aboveBottomBar = 88.0;
 
+  /// Side margin of the pages that still used 24 (Altro): 16 like every
+  /// other page with amaterasuMarginiEnabled (settimo giro, blocco C).
+  static const pageEdge = amaterasuMarginiEnabled ? md : legacy20;
+
   // Fuori scala (oggi -> col tema nuovo).
   static const legacy1 = amaterasuNewThemeEnabled ? xs : 1.0;
   static const legacy2 = amaterasuNewThemeEnabled ? xs : 2.0;

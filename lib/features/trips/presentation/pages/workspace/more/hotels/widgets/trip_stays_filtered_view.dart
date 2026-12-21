@@ -155,7 +155,7 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
   /// Settimo giro, blocco A (M35): Filtri on the left and Card / Elenco
   /// on the right in one row, as in every other section.
   Widget _oneRow(List<TripStay> shown) => Align(
-    alignment: Alignment.topCenter,
+    alignment: AmaterasuLayout.listAlignment,
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
       child: Padding(

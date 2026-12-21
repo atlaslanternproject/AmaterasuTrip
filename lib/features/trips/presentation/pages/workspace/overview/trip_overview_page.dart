@@ -141,9 +141,9 @@ class _TripOverviewContent extends StatelessWidget {
             hero,
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.pageEdge,
                 AmaterasuSpacing.lg,
-                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.pageEdge,
                 0,
               ),
               child: Column(
@@ -168,9 +168,9 @@ class _TripOverviewContent extends StatelessWidget {
             child: ListView(
               physics: const ClampingScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.pageEdge,
                 AmaterasuSpacing.lg,
-                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.pageEdge,
                 AmaterasuSpacing.xl,
               ),
               children: content,

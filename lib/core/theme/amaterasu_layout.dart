@@ -3,6 +3,7 @@
 // tocco. Solo calcoli; nessuna soglia o larghezza va scritta nei file
 // (guardiano test/guardians/layout_tokens_test.dart).
 
+import 'package:flutter/painting.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 /// Screen format from the available width.
@@ -57,6 +58,12 @@ abstract final class AmaterasuLayout {
 
   /// Info panel beside the list on the computer (step 6w).
   static const infoPanelWidth = amaterasuInfoPanelV2Enabled ? 400.0 : 380.0;
+
+  /// Settimo giro, blocco C: lists and Filtri rows start at the left edge
+  /// of the page column (same edge as the title), not centred in it.
+  static const listAlignment = amaterasuMarginiEnabled
+      ? Alignment.topLeft
+      : Alignment.topCenter;
 
   /// Card grids put 3 cards in a row from this width (2 from tabletFrom).
   static const gridThreeFrom = 960.0;

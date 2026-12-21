@@ -143,7 +143,7 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
     final overlaps = TripStayOverlaps.pairs(stays);
 
     final list = Align(
-      alignment: Alignment.topCenter,
+      alignment: AmaterasuLayout.listAlignment,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: AmaterasuLayout.listMaxWidth,
