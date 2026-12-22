@@ -57,7 +57,8 @@ void main() {
       HikariMood.saluta,
     );
     expect(amaterasuConfirmMood(enabled: false, destructive: true), isNull);
-    expect(amaterasuMascotEnabled, isFalse);
+    // Lancio 2.0.0: Hikari segue l'interfaccia 2.0.0.
+    expect(amaterasuMascotEnabled, amaterasuPreview);
   });
 
   test('le battute non cambiano il testo', () {

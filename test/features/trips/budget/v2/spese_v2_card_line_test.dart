@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_card_line.dart';
 
 import '../support/fake_budget_api.dart';
+import '../../../../support/soldi_v2.dart';
 
 final _data = <String, dynamic>{
   'snapshot': {
@@ -42,7 +43,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Cibo · pagato da yato'), findsOneWidget);
-    expect(find.textContaining('tua parte 14,00'), findsOneWidget);
+    expect(
+      find.textContaining(soldi('tua parte 14,00', 'tua parte 14$nb€')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('spesa personale: solo la categoria', (tester) async {

@@ -22,7 +22,9 @@ void main() {
     expect(prefs.getKeys(), {'app_language', 'whatsNew.lastSeenVersion'});
   });
 
-  test('pulizia spenta finché non arriva l\'ok', () {
-    expect(amaterasuDeviceWipeEnabled, isFalse);
+  // Lancio 2.0.0: l'ok è arrivato; la pulizia segue l'interfaccia 2.0.0
+  // (accesa di serie, spenta con AMATERASU_ANTEPRIMA=false).
+  test('pulizia accesa solo con l\'interfaccia 2.0.0', () {
+    expect(amaterasuDeviceWipeEnabled, amaterasuPreview);
   });
 }

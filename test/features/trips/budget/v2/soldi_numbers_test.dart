@@ -3,6 +3,7 @@
 // "Ho pagato" e "Pagato ai fornitori" sono numeri diversi quando devono,
 // la media al giorno usa i giorni del viaggio, il popup mostra le voci.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,6 +13,7 @@ import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_daily_average.da
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import '../support/fake_budget_api.dart' show FakeDoc;
+import '../../../../support/soldi_v2.dart';
 
 FakeDoc paid(String id, String payer, Map<String, int> shares) {
   final total = shares.values.fold(0, (a, b) => a + b);
@@ -87,8 +89,14 @@ void main() {
         ),
       ),
     );
-    // Flags are off in the tests: the old rule (1 day) stays.
-    expect(find.textContaining('su 1 giorno'), findsOneWidget);
+    // Old rule (1 day) with the flags off; with the 2.0.0 interface the
+    // average is over the 10 days of the trip (amaterasuSoldiEnabled).
+    expect(
+      find.textContaining(
+        amaterasuSoldiEnabled ? 'su 10 giorni di viaggio' : 'su 1 giorno',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('il popup mostra le voci e il totale', (tester) async {
@@ -110,6 +118,6 @@ void main() {
     expect(find.text('Come si arriva a questo numero'), findsOneWidget);
     expect(find.text('cena'), findsOneWidget);
     expect(find.text('Spesa senza titolo'), findsOneWidget);
-    expect(find.textContaining('75,00'), findsOneWidget);
+    expect(find.textContaining(soldi('75,00', '75$nb€')), findsOneWidget);
   });
 }

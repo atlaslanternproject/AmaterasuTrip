@@ -2,6 +2,7 @@
 // anno solo se diverso, periodi, soldi con i decimali solo se servono,
 // fuso senza "UTC" e viaggiatori sempre nello stesso ordine.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -63,21 +64,28 @@ void main() {
   });
 
   test('soldi', () {
-    expect(amaterasuFormatSoldi(1639922, 'JPY'), '1.639.922 ¥');
-    expect(amaterasuFormatSoldi(612000, 'EUR'), '6.120 €');
-    expect(amaterasuFormatSoldi(1250, 'EUR'), '12,50 €');
-    expect(amaterasuFormatSoldi(-500, 'USD'), '-5 \$');
-    expect(amaterasuFormatSoldi(1000, 'CHF'), '10 CHF');
+    // Lancio 2.0.0: with the 2.0.0 interface the space before the symbol
+    // never breaks (ottavo giro, blocco E).
+    final s = amaterasuCardStretteEnabled ? ' ' : ' ';
+    expect(amaterasuFormatSoldi(1639922, 'JPY'), '1.639.922$s¥');
+    expect(amaterasuFormatSoldi(612000, 'EUR'), '6.120$s€');
+    expect(amaterasuFormatSoldi(1250, 'EUR'), '12,50$s€');
+    expect(amaterasuFormatSoldi(-500, 'USD'), '-5$s\$');
+    expect(amaterasuFormatSoldi(1000, 'CHF'), '10${s}CHF');
     expect(
       amaterasuFormatSoldi(612000, 'EUR', decimalSeparator: '.'),
-      '6,120 €',
+      '6,120$s€',
     );
   });
 
   test('fuso senza UTC', () {
     final l = lookupAppLocalizations(const Locale('it'));
-    // Flags are off in the tests: the old label stays.
-    expect(TripTransportLabels.offset('+09:00', l), 'UTC+09:00');
+    // Old label with the flags off; "fuso +9" with the 2.0.0 interface
+    // (glossario: niente "UTC").
+    expect(
+      TripTransportLabels.offset('+09:00', l),
+      amaterasuFormattatoriEnabled ? 'fuso +9' : 'UTC+09:00',
+    );
     expect(l.formatZone('+9'), 'fuso +9');
   });
 

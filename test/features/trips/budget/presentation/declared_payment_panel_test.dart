@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_budget_api.dart';
+import '../../../../support/soldi_v2.dart';
 
 /// Anna (A) paid 100 EUR for Anna and Bruno (B): Bruno owes Anna 50 EUR.
 Map<String, dynamic> expense() => {
@@ -193,7 +194,7 @@ void main() {
     expect(find.text('Registrato da Anna'), findsOneWidget);
     expect(find.text('Nota: Contanti al bar'), findsOneWidget);
     expect(find.byKey(const Key('paid-void-p1')), findsNothing);
-    expect(find.textContaining('30,00'), findsWidgets);
+    expect(find.textContaining(soldi('30,00', '30$nb€')), findsWidgets);
   });
 
   testWidgets('creditor cancels a recorded payment with a reason', (
@@ -243,7 +244,7 @@ void main() {
     expect(find.text('Annullato da Anna'), findsOneWidget);
     expect(find.text('Motivo: Importo sbagliato'), findsOneWidget);
     expect(find.byKey(const Key('paid-void-p1')), findsNothing);
-    expect(find.textContaining('50,00'), findsWidgets);
+    expect(find.textContaining(soldi('50,00', '50$nb€')), findsWidgets);
     expect(find.byKey(const Key('paid-mark-B')), findsOneWidget);
   });
 

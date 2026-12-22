@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_spent_row.dart';
+import '../../../../support/soldi_v2.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 Future<void> _open(
@@ -44,8 +45,8 @@ void main() {
         )
         .data!;
     expect(text, startsWith('Hai speso'));
-    expect(text, contains('1080,00'));
-    expect(text, contains('3240,00'));
+    expect(text, contains(soldi('1080,00', '1.080$nb€')));
+    expect(text, contains(soldi('3240,00', '3.240$nb€')));
     expect(find.textContaining('manca il cambio'), findsNothing);
   });
 

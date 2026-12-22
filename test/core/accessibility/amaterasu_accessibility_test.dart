@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,7 +34,11 @@ void main() {
       reduceMotion: true,
     );
     final body = a.themeOf(ThemeData.dark()).textTheme.bodyMedium!;
-    expect(body.fontFamily, 'AtkinsonHyperlegible');
+    // Lexend with the 2.0.0 interface (sesto giro), Atkinson before.
+    expect(
+      body.fontFamily,
+      amaterasuLexendEnabled ? 'Lexend' : 'AtkinsonHyperlegible',
+    );
     expect(body.height, 1.6);
     final m = a.mediaOf(const MediaQueryData());
     expect(m.boldText, isTrue);

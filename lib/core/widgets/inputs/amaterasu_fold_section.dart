@@ -50,80 +50,85 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
         borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
-            onTap: () => setState(() => _open = !_shown),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy14,
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.sm,
-                AmaterasuSpacing.sm2,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    widget.icon,
-                    size: 18,
-                    color: AmaterasuColors.accentBudget,
-                  ),
-                  const SizedBox(width: AmaterasuSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.title,
-                          style: const TextStyle(
-                            color: AmaterasuColors.textPrimary,
-                            fontSize: AmaterasuTextSize.legacy16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        if (!_shown && summary != null && summary.isNotEmpty)
+      // Lancio 2.0.0: the taps (header and rows inside) paint their ink on
+      // the box instead of under it.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
+              onTap: () => setState(() => _open = !_shown),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy14,
+                  AmaterasuSpacing.sm2,
+                  AmaterasuSpacing.sm,
+                  AmaterasuSpacing.sm2,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 18,
+                      color: AmaterasuColors.accentBudget,
+                    ),
+                    const SizedBox(width: AmaterasuSpacing.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            summary,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            widget.title,
                             style: const TextStyle(
-                              color: AmaterasuColors.textSecondary,
-                              fontSize: AmaterasuTextSize.bodySmall,
+                              color: AmaterasuColors.textPrimary,
+                              fontSize: AmaterasuTextSize.legacy16,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                      ],
+                          if (!_shown && summary != null && summary.isNotEmpty)
+                            Text(
+                              summary,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AmaterasuColors.textSecondary,
+                                fontSize: AmaterasuTextSize.bodySmall,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Icon(
-                    _shown
-                        ? (amaterasuRoundedIconsEnabled
-                              ? Icons.expand_less_rounded
-                              : Icons.expand_less)
-                        : (amaterasuRoundedIconsEnabled
-                              ? Icons.expand_more_rounded
-                              : Icons.expand_more),
-                    color: AmaterasuColors.textSecondary,
-                  ),
-                ],
+                    Icon(
+                      _shown
+                          ? (amaterasuRoundedIconsEnabled
+                                ? Icons.expand_less_rounded
+                                : Icons.expand_less)
+                          : (amaterasuRoundedIconsEnabled
+                                ? Icons.expand_more_rounded
+                                : Icons.expand_more),
+                      color: AmaterasuColors.textSecondary,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          if (_shown)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy14,
-                0,
-                AmaterasuSpacing.legacy14,
-                AmaterasuSpacing.legacy14,
+            if (_shown)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy14,
+                  0,
+                  AmaterasuSpacing.legacy14,
+                  AmaterasuSpacing.legacy14,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: widget.children,
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: widget.children,
-              ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

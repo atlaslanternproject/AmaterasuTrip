@@ -11,29 +11,38 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport_jo
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
-TripTransport _t(String id, String from, String to, {String? code}) =>
-    TripTransport(
-      id: id,
-      tripId: 't',
-      createdByUid: 'u',
-      type: TripTransportType.flight,
-      departureDate: DateTime(2027, 4, 12),
-      from: TripSectionPlace(name: from),
-      to: TripSectionPlace(name: to),
-      bookingCode: code,
-      departureTime: '10:40',
-      departureOffset: '+01:00',
-      arrivalTime: '14:45',
-      arrivalOffset: '+02:00',
-      carrier: 'AY',
-      number: '1772',
-      seats: '12A 12B',
-    );
+TripTransport _t(
+  String id,
+  String from,
+  String to, {
+  String? code,
+  String leaves = '10:40',
+  String lands = '14:45',
+}) => TripTransport(
+  id: id,
+  tripId: 't',
+  createdByUid: 'u',
+  type: TripTransportType.flight,
+  departureDate: DateTime(2027, 4, 12),
+  from: TripSectionPlace(name: from),
+  to: TripSectionPlace(name: to),
+  bookingCode: code,
+  departureTime: leaves,
+  departureOffset: '+01:00',
+  arrivalTime: lands,
+  arrivalOffset: '+02:00',
+  carrier: 'AY',
+  number: '1772',
+  seats: '12A 12B',
+);
 
 void main() {
   final items = [
     _t('a', 'VCE', 'HEL', code: 'XK7P2Q'),
-    _t('b', 'HEL', 'HND', code: 'XK7P2Q'),
+    // Lancio 2.0.0: the second leg leaves after the first lands (a real
+    // connection), so it stays in the same journey with the rule that
+    // splits outward and return (amaterasuTripDataV2Enabled).
+    _t('b', 'HEL', 'HND', code: 'XK7P2Q', leaves: '16:00', lands: '20:05'),
     _t('c', 'TYO', 'KYO'),
   ];
 
@@ -50,10 +59,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: TripTransportLineView(
-            items: items,
-            onOpen: (t) => opened = t,
-          ),
+          body: TripTransportLineView(items: items, onOpen: (t) => opened = t),
         ),
       ),
     );

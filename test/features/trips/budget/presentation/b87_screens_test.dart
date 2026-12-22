@@ -156,17 +156,29 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(tester.takeException(), isNull);
+          // The vertical page (with the 2.0.0 interface the first
+          // scrollable is a horizontal row).
           await tester.scrollUntilVisible(
             find.byKey(const Key('b85-category-chart')),
             300,
-            scrollable: find.byType(Scrollable).first,
+            scrollable: find
+                .byWidgetPredicate(
+                  (w) =>
+                      w is Scrollable && w.axisDirection == AxisDirection.down,
+                )
+                .first,
           );
           expect(find.byKey(const Key('b85-category-chart')), findsOneWidget);
           expect(tester.takeException(), isNull);
           await tester.scrollUntilVisible(
             find.text('Hotel vecchio formato'),
             300,
-            scrollable: find.byType(Scrollable).first,
+            scrollable: find
+                .byWidgetPredicate(
+                  (w) =>
+                      w is Scrollable && w.axisDirection == AxisDirection.down,
+                )
+                .first,
           );
           expect(find.text('Hotel vecchio formato'), findsWidgets);
         },

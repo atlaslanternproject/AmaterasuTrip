@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_budget_api.dart';
+import '../../../../support/soldi_v2.dart';
 
 final rate = BudgetFxQuote(
   base: 'JPY',
@@ -117,6 +118,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('75,86'), findsOneWidget);
     expect(find.textContaining('75,85'), findsNWidgets(3));
-    expect(find.textContaining('Originale: 13232 JPY'), findsOneWidget);
+    expect(
+      find.textContaining(
+        soldi('Originale: 13232 JPY', 'Originale: 13.232$nb¥'),
+      ),
+      findsOneWidget,
+    );
   });
 }

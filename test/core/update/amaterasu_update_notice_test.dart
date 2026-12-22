@@ -29,7 +29,9 @@ void main() {
     expect(shouldCheckNow(t, t.add(const Duration(minutes: 30))), isTrue);
   });
 
-  test('interruttore spento finché non arriva l\'ok', () {
-    expect(amaterasuUpdateNoticeEnabled, isFalse);
+  // Lancio 2.0.0: l'ok è arrivato; l'avviso segue l'interfaccia 2.0.0
+  // (acceso di serie, spento con AMATERASU_ANTEPRIMA=false).
+  test('avviso acceso solo con l\'interfaccia 2.0.0', () {
+    expect(amaterasuUpdateNoticeEnabled, amaterasuPreview);
   });
 }

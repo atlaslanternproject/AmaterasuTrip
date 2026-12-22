@@ -60,20 +60,18 @@ extension _TripExpensesPageHeaderV2 on _TripExpensesPageState {
               AmaterasuSpacing.md,
               AmaterasuSpacing.sm2,
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: AmaterasuFilterBar(
-                    keyPrefix: 'expenses',
-                    activeCount: _activeFilters,
-                    onOpen: _openExpenseFilters,
-                    onClear: () =>
-                        setState(() => _filters = const BudgetExpenseFilters()),
-                    padding: EdgeInsets.zero,
-                  ),
-                ),
-                _kindSwitchV2(it),
-              ],
+            // Lancio 2.0.0: the switch goes below only when "Filtri"
+            // would not fit next to it (same row as the sections).
+            child: AmaterasuFitRow(
+              start: AmaterasuFilterBar(
+                keyPrefix: 'expenses',
+                activeCount: _activeFilters,
+                onOpen: _openExpenseFilters,
+                onClear: () =>
+                    setState(() => _filters = const BudgetExpenseFilters()),
+                padding: EdgeInsets.zero,
+              ),
+              end: _kindSwitchV2(it),
             ),
           ),
           Expanded(child: body),
