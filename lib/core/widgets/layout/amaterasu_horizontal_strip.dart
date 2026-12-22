@@ -40,6 +40,10 @@ class AmaterasuHorizontalStrip extends StatefulWidget {
 class _StripState extends State<AmaterasuHorizontalStrip> {
   final _scroll = ScrollController();
   final _keys = <int, GlobalKey>{};
+
+  /// Lancio 2.0.0: the scroll view keeps its state (and its position) when
+  /// the fade wraps it or goes away.
+  final _viewKey = GlobalKey();
   bool _canBack = false, _canForward = false;
 
   GlobalKey _keyOf(int i) => _keys.putIfAbsent(i, GlobalKey.new);
@@ -186,16 +190,19 @@ class _StripState extends State<AmaterasuHorizontalStrip> {
                   return false;
                 },
                 child: _fade(
-                  SingleChildScrollView(
-                    key: Key('${widget.keyPrefix}-strip'),
-                    controller: _scroll,
-                    scrollDirection: Axis.horizontal,
-                    padding: widget.padding,
-                    child: Row(
-                      children: [
-                        for (final (i, c) in widget.children.indexed)
-                          KeyedSubtree(key: _keyOf(i), child: c),
-                      ],
+                  KeyedSubtree(
+                    key: _viewKey,
+                    child: SingleChildScrollView(
+                      key: Key('${widget.keyPrefix}-strip'),
+                      controller: _scroll,
+                      scrollDirection: Axis.horizontal,
+                      padding: widget.padding,
+                      child: Row(
+                        children: [
+                          for (final (i, c) in widget.children.indexed)
+                            KeyedSubtree(key: _keyOf(i), child: c),
+                        ],
+                      ),
                     ),
                   ),
                 ),

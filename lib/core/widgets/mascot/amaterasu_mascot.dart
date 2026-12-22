@@ -133,7 +133,8 @@ class _AmaterasuMascotState extends State<AmaterasuMascot>
     );
     final hikari = Semantics(
       image: true,
-      label: AppLocalizations.of(context)!.mascotLabel,
+      // Without the texts (some tests) no label instead of an error.
+      label: AppLocalizations.of(context)?.mascotLabel,
       child: ExcludeSemantics(
         child: RepaintBoundary(
           child: SizedBox.square(

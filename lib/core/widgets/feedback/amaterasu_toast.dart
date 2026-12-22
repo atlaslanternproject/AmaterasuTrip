@@ -131,7 +131,11 @@ class _ToastLayer extends StatelessWidget {
               child: Material(
                 key: const Key('amaterasu-toast'),
                 color: AmaterasuColors.surfaceCard,
-                borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
+                // With the coloured border the radius comes from the shape:
+                // Flutter does not allow both (lancio 2.0.0).
+                borderRadius: amaterasuHikariToastEnabled
+                    ? null
+                    : BorderRadius.circular(AmaterasuRadius.md2),
                 elevation: 8,
                 // Step 6q: coloured border, Hikari above, a bar that empties.
                 shape: amaterasuHikariToastEnabled

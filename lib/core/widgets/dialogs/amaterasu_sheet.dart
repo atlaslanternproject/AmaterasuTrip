@@ -40,8 +40,14 @@ Future<T?> showAmaterasuSheet<T>(
           constraints: const BoxConstraints(
             maxWidth: AmaterasuLayout.popupMaxWidth,
           ),
+          // Lancio 2.0.0: with big text the card can be taller than the
+          // screen, so it scrolls; when it fits nothing changes (no clip,
+          // the shadow stays whole).
           child: bare
-              ? builder(dialogContext)
+              ? SingleChildScrollView(
+                  clipBehavior: Clip.none,
+                  child: builder(dialogContext),
+                )
               : AmaterasuPopupCard(
                   mood: mood,
                   line: line,
