@@ -3258,5 +3258,9 @@
   "itineraryEmptyDaysShortG": "{count, plural, =1{1 day still free} other{{count} days still free}}",
   "@itineraryEmptyDaysShortG": {"placeholders":{"count":{"type":"int"}}},
   "tripsEmptyGroupG": "No trips in this group.",
-  "tripsEmptyGroupAllG": "Show all"
+  "tripsEmptyGroupAllG": "Show all",
+  "mapZoomInL": "Zoom in",
+  "mapZoomOutL": "Zoom out",
+  "sectionsLinkNthL": "{n, select, 1{first link} 2{second link} 3{third link} 4{fourth link} other{another link}}",
+  "@sectionsLinkNthL": {"placeholders":{"n":{"type":"String"}}}
 }

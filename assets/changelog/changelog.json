@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.206.0",
+      "date": "2026-12-22",
+      "it": ["Se apri il link di un altro viaggio, ogni sezione mostra subito i dati del viaggio giusto, anche Spese.","Sul telefono i pulsanti dello zoom della mappa stanno in alto a destra e non finiscono sotto il \"+\".","I link mostrano solo il sito, per esempio \"amazon.it\". Più link dello stesso sito si distinguono con parole chiare."],
+      "en": ["If you open the link of another trip, every section shows the right trip's data at once, Expenses too.","On the phone the map zoom buttons sit at the top right and no longer end up under the \"+\".","Links show only the site, for example \"amazon.it\". Several links of the same site are told apart with clear words."]
+    },
+    {
       "version": "1.205.0",
       "date": "2026-12-22",
       "it": ["Il calendario delle date del Nuovo viaggio si apre in un popup al centro, non a tutto schermo.","Nei Ristoranti si vota con gli stessi quattro pulsanti della Bucket list e si vede la priorità del gruppo.","Due link dello stesso sito mostrano la pagina, per esempio \"amazon.it · taccuino\".","Nella Home \"idee salvate\"; nell'Itinerario \"Scalo: Dubai\", niente \"Senza zona\" e \"giorni ancora liberi\".","In Viaggi un gruppo senza viaggi lo dice e offre \"Mostra tutti\". Alloggi vuoto ha Hikari, e la copertina di partenza ha una valigia al posto della pagoda."],

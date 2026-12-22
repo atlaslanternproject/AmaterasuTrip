@@ -48,6 +48,7 @@ gruppo, test di regressione dei moduli toccati, un rilascio per gruppo.
 | D3 | Al 130 % su telefono escono dallo spazio i titoli dei blocchi e la tendina "Prenotato su" | trip_stay_editor_section.dart:34, trip_stay_booking_section.dart:39 | Testo flessibile (risolto anche da D2) |
 | D4 | Elimina con una sola conferma | conferma degli alloggi | Distruttivo rosso con doppia conferma (vale anche per le sezioni nuove: confirmTripSectionDelete) |
 | D5 | Formato di data e ora di Aspetto non applicato | card ed editor | AmaterasuDates |
+| D6 | Alloggi vuoto: icona al posto di Hikari e "Aggiungi alloggio" doppio (pulsante + il "+" della pagina) | trip_stays_empty.dart | **OK di Yato il 22/12/2026.** Hikari "indica" al posto dell'icona e un solo "+" (quello della pagina). Dietro amaterasuAlloggiVuotoEnabled, acceso solo nell'anteprima come gli altri interruttori (giro 9 blocco G, giro 10). |
 
 ## Gruppo E - Bucket list
 | # | Cosa | Dove | Proposta |

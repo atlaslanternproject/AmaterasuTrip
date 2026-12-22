@@ -3,6 +3,7 @@
 // dettaglio, link, foto Google facoltativa, mappa e contatti.
 
 import 'package:flutter/material.dart';
+import 'trip_section_link_names.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 class TripSectionLine {
@@ -86,9 +87,19 @@ String tripSectionLinkPage(String label, String url) {
 
 /// Links without repeats (giro 2): the same address once; two addresses
 /// with the same label get a number ("www.amazon.it (2)").
-List<(String, String)> tripSectionUniqueLinks(List<(String, String)> links) {
+List<(String, String)> tripSectionUniqueLinks(
+  List<(String, String)> links, {
+  String Function(int n)? nth,
+}) {
   final seen = <String>{};
   final labels = <String, int>{};
+  if (amaterasuLinkChiariEnabled && nth != null) {
+    // Decimo giro, punto 3: only the site, clear words when repeated.
+    return tripSectionClearLinks([
+      for (final (label, url) in links)
+        if (seen.add(url.trim())) (label, url),
+    ], nth);
+  }
   if (amaterasuAncoraVeriEnabled) {
     // Ottavo giro, blocco I: "amazon.it · taccuino-moleskine", not "(2)".
     final unique = [

@@ -15,6 +15,7 @@ import '../models/trip_booking_status.dart';
 import '../models/trip_section_problem.dart';
 import 'trip_section_chip.dart';
 import 'trip_section_entry.dart' show tripSectionLinkPage;
+import 'trip_section_link_names.dart';
 
 abstract final class TripSectionLabels {
   static String status(TripBookingStatus status, AppLocalizations l10n) =>
@@ -62,15 +63,20 @@ abstract final class TripSectionLabels {
           (AmaterasuWebLink.label(link, l10n.commonLinkOpen), link),
       ];
     }
-    return uniqueLinks(links, l10n.commonLinkOpen);
+    return uniqueLinks(
+      links,
+      l10n.commonLinkOpen,
+      nth: (n) => l10n.sectionsLinkNthL('$n'),
+    );
   }
 
   /// Links without doubles (sesto giro, G13): the same address once; two
   /// different addresses of the same site are told apart with a number.
   static List<(String, String)> uniqueLinks(
     List<String> links,
-    String fallback,
-  ) {
+    String fallback, {
+    String Function(int n)? nth,
+  }) {
     String key(String raw) => raw
         .trim()
         .toLowerCase()
@@ -78,6 +84,14 @@ abstract final class TripSectionLabels {
         .replaceFirst(RegExp(r'^www\.'), '')
         .replaceFirst(RegExp(r'/+$'), '');
     final seen = <String>{};
+    if (amaterasuLinkChiariEnabled && nth != null) {
+      // Decimo giro, punto 3: only the site, clear words when repeated.
+      return tripSectionClearLinks([
+        for (final link in links)
+          if (link.trim().isNotEmpty && seen.add(key(link)))
+            (AmaterasuWebLink.label(link, fallback), link),
+      ], nth);
+    }
     if (amaterasuLinkPaginaEnabled) {
       // Nono giro, blocco G: "amazon.it · taccuino", like the entries.
       final unique = [

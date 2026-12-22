@@ -35,6 +35,7 @@ void main() {
       'https://www.amazon.it/penna',
       'https://www.amazon.it/taccuino/',
     ], 'Apri');
+    // Giro 10: senza nth resta la regola del giro 9 (la pagina).
     expect(links.map((l) => l.$1), [
       'amazon.it · taccuino',
       'amazon.it · penna',

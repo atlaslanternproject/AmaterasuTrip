@@ -442,7 +442,22 @@ const bool amaterasuParoleItinerarioEnabled = amaterasuPreview;
 const bool amaterasuViaggiGruppoVuotoEnabled = amaterasuPreview;
 
 /// Alloggi vuoto: Hikari al posto dell'icona e un solo "+" per aggiungere.
+/// OK di Yato il 22/12/2026 (docs/audit/COERENZA.md, D6).
 const bool amaterasuAlloggiVuotoEnabled = amaterasuPreview;
 
 /// Copertina di partenza senza pagoda: una valigia, buona per ogni paese.
 const bool amaterasuCopertinaNeutraEnabled = amaterasuPreview;
+
+/// Decimo giro, punto 1: passando da un viaggio a un altro senza ricaricare,
+/// ogni sezione riparte con i dati del viaggio nuovo (chiave del viaggio
+/// sulla pagina).
+const bool amaterasuCambioViaggioEnabled = amaterasuPreview;
+
+/// Decimo giro, punto 2: sul telefono la mappa ha le sue +/- in alto a
+/// destra, sotto "Nord in alto", e non finiscono sotto il "+" arancione.
+const bool amaterasuZoomMappaEnabled = amaterasuPreview;
+
+/// Decimo giro, punto 3: i link mostrano solo il sito ("amazon.it"), mai
+/// codici come "ref=ox_sc..."; più link dello stesso sito si distinguono
+/// con parole chiare. L'indirizzo che si apre non cambia.
+const bool amaterasuLinkChiariEnabled = amaterasuPreview;

@@ -9647,4 +9647,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripsEmptyGroupAllG => 'Mostra tutti';
+
+  @override
+  String get mapZoomInL => 'Avvicina';
+
+  @override
+  String get mapZoomOutL => 'Allontana';
+
+  @override
+  String sectionsLinkNthL(String n) {
+    String _temp0 = intl.Intl.selectLogic(
+      n,
+      {
+        '1': 'primo link',
+        '2': 'secondo link',
+        '3': 'terzo link',
+        '4': 'quarto link',
+        'other': 'altro link',
+      },
+    );
+    return '$_temp0';
+  }
 }

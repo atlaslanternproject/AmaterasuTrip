@@ -9641,4 +9641,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripsEmptyGroupAllG => 'Show all';
+
+  @override
+  String get mapZoomInL => 'Zoom in';
+
+  @override
+  String get mapZoomOutL => 'Zoom out';
+
+  @override
+  String sectionsLinkNthL(String n) {
+    String _temp0 = intl.Intl.selectLogic(
+      n,
+      {
+        '1': 'first link',
+        '2': 'second link',
+        '3': 'third link',
+        '4': 'fourth link',
+        'other': 'another link',
+      },
+    );
+    return '$_temp0';
+  }
 }

@@ -3091,5 +3091,8 @@
   "itineraryPartStopG": "Scalo: {place}",
   "itineraryEmptyDaysShortG": "{count, plural, =1{1 giorno ancora libero} other{{count} giorni ancora liberi}}",
   "tripsEmptyGroupG": "Nessun viaggio in questo gruppo.",
-  "tripsEmptyGroupAllG": "Mostra tutti"
+  "tripsEmptyGroupAllG": "Mostra tutti",
+  "mapZoomInL": "Avvicina",
+  "mapZoomOutL": "Allontana",
+  "sectionsLinkNthL": "{n, select, 1{primo link} 2{secondo link} 3{terzo link} 4{quarto link} other{altro link}}"
 }

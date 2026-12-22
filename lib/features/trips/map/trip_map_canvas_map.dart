@@ -24,7 +24,8 @@ extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
         ),
     },
     mapToolbarEnabled: false,
-    zoomControlsEnabled: true,
+    // Decimo giro, punto 2: on the phone our buttons, up on the right.
+    zoomControlsEnabled: !tripMapOwnZoom(MediaQuery.sizeOf(context).width),
     myLocationButtonEnabled: false,
     // Same gestures as the destination map: two fingers move, zoom and
     // rotate (also tilt).

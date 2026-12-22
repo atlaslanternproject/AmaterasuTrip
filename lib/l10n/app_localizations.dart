@@ -17260,6 +17260,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all'**
   String get tripsEmptyGroupAllG;
+
+  /// No description provided for @mapZoomInL.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomInL;
+
+  /// No description provided for @mapZoomOutL.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOutL;
+
+  /// No description provided for @sectionsLinkNthL.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 1{first link} 2{second link} 3{third link} 4{fourth link} other{another link}}'**
+  String sectionsLinkNthL(String n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

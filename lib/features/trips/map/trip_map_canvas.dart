@@ -20,6 +20,7 @@ import 'trip_map_markers.dart';
 import 'trip_map_point.dart';
 import 'package:amaterasutrip/core/maps/amaterasu_map_problem.dart';
 import 'trip_map_fallback_center.dart';
+import 'trip_map_zoom_buttons.dart';
 
 part 'trip_map_canvas_map.dart';
 
@@ -172,6 +173,15 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
           ),
         ),
       ),
+      if (tripMapOwnZoom(MediaQuery.sizeOf(context).width))
+        Positioned(
+          right: 8,
+          top: 64,
+          child: TripMapZoomButtons(
+            onZoomIn: () => _controller?.animateCamera(CameraUpdate.zoomIn()),
+            onZoomOut: () => _controller?.animateCamera(CameraUpdate.zoomOut()),
+          ),
+        ),
       // Common error box over the grey map (quinto giro, blocco H).
       const Positioned.fill(child: AmaterasuMapProblem()),
     ],

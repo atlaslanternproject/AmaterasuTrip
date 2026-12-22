@@ -19,6 +19,7 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_section_card_parts.dart';
 import 'trip_section_detail_when.dart';
 import 'trip_section_entry.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 /// Height of the picture at the top of the sheet.
@@ -165,7 +166,12 @@ class TripSectionDetail extends StatelessWidget {
             children: [
               for (final (label, url)
                   in amaterasuRitocchiEnabled
-                      ? tripSectionUniqueLinks(entry.links)
+                      ? tripSectionUniqueLinks(
+                          entry.links,
+                          nth: (n) => AppLocalizations.of(
+                            context,
+                          )!.sectionsLinkNthL('$n'),
+                        )
                       : entry.links)
                 AmaterasuLinkChip(link: url, label: label),
             ],
