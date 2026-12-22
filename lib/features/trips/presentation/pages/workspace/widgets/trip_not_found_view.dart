@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -29,7 +30,9 @@ class TripNotFoundView extends StatelessWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AmaterasuSpacing.lg),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+              constraints: const BoxConstraints(
+                maxWidth: AmaterasuLayout.messageMaxWidth,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
