@@ -303,7 +303,9 @@ class _SuccessHero extends StatelessWidget {
             const Positioned(
               bottom: 31,
               child: Icon(
-                Icons.temple_buddhist_rounded,
+                amaterasuCopertinaNeutraEnabled
+                    ? Icons.luggage_rounded
+                    : Icons.temple_buddhist_rounded,
                 color: TripCreatedPage._creamColor,
                 size: 92,
               ),

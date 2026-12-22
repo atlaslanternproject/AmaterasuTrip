@@ -419,3 +419,30 @@ const bool amaterasuDoppioniEnabled = amaterasuPreview;
 /// Informazioni, nomi in maiuscolo leggibili anche in Note e nei giorni
 /// dell'Itinerario, distanze dei tratti a piedi con la virgola.
 const bool amaterasuTestiLancioEnabled = amaterasuPreview;
+
+/// Nono giro, blocco G (punti piccoli per la 2.0.1), un interruttore per
+/// punto. Calendario a intervallo in un popup al centro, non a tutto
+/// schermo.
+const bool amaterasuCalendarioPopupEnabled = amaterasuPreview;
+
+/// Ristoranti: il voto con i quattro pulsanti comuni della Bucket list e
+/// la priorità del gruppo, al posto dei chip "SS · 0".
+const bool amaterasuVotoRistorantiEnabled = amaterasuPreview;
+
+/// Due link dello stesso sito: "amazon.it · pagina", non "(2)".
+const bool amaterasuLinkPaginaEnabled = amaterasuPreview;
+
+/// Home Prima: "idee salvate" invece di "idee in bucket".
+const bool amaterasuIdeeBucketEnabled = amaterasuPreview;
+
+/// Itinerario: niente "Senza zona", "Scalo: Dubai", "giorni ancora liberi".
+const bool amaterasuParoleItinerarioEnabled = amaterasuPreview;
+
+/// Viaggi: un gruppo filtrato senza viaggi dice perché, non resta vuoto.
+const bool amaterasuViaggiGruppoVuotoEnabled = amaterasuPreview;
+
+/// Alloggi vuoto: Hikari al posto dell'icona e un solo "+" per aggiungere.
+const bool amaterasuAlloggiVuotoEnabled = amaterasuPreview;
+
+/// Copertina di partenza senza pagoda: una valigia, buona per ogni paese.
+const bool amaterasuCopertinaNeutraEnabled = amaterasuPreview;

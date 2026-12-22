@@ -5,6 +5,8 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -69,22 +71,31 @@ class TripStaysEmpty extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(
-                  color: AmaterasuColors.accentBudget.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AmaterasuColors.accentBudget.withValues(alpha: 0.5),
+              if (amaterasuAlloggiVuotoEnabled)
+                const AmaterasuMascot(
+                  key: Key('stays-empty-hikari'),
+                  mood: HikariMoods.emptySection,
+                  size: 144,
+                )
+              else
+                Container(
+                  width: 68,
+                  height: 68,
+                  decoration: BoxDecoration(
+                    color: AmaterasuColors.accentBudget.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: AmaterasuColors.accentBudget.withValues(
+                        alpha: 0.5,
+                      ),
+                    ),
+                  ),
+                  child: Icon(
+                    icon,
+                    color: AmaterasuColors.accentBudget,
+                    size: 32,
                   ),
                 ),
-                child: Icon(
-                  icon,
-                  color: AmaterasuColors.accentBudget,
-                  size: 32,
-                ),
-              ),
               const SizedBox(height: AmaterasuSpacing.legacy20),
               Text(
                 title ?? l10n.staysEmptyTitle,
@@ -104,7 +115,9 @@ class TripStaysEmpty extends StatelessWidget {
                   fontSize: AmaterasuTextSize.body,
                 ),
               ),
-              if (action != null) ...[
+              // Nono giro, blocco G: the page "+" adds the first stay.
+              if (action != null &&
+                  !(amaterasuAlloggiVuotoEnabled && onAction == null)) ...[
                 const SizedBox(height: AmaterasuSpacing.legacy20),
                 FilledButton.icon(
                   key: actionKey,

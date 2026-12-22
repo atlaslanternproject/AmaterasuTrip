@@ -3251,5 +3251,12 @@
   "tripNotFoundTitleB": "This trip no longer exists",
   "tripNotFoundBodyB": "It may have been deleted, or you are no longer part of the group.",
   "tripNotFoundBackB": "Back to trips",
-  "mapEmptyAddC": "Add a place"
+  "mapEmptyAddC": "Add a place",
+  "tripHomeBucketIdeasG": "saved ideas",
+  "itineraryPartStopG": "Stopover: {place}",
+  "@itineraryPartStopG": {"placeholders":{"place":{"type":"String"}}},
+  "itineraryEmptyDaysShortG": "{count, plural, =1{1 day still free} other{{count} days still free}}",
+  "@itineraryEmptyDaysShortG": {"placeholders":{"count":{"type":"int"}}},
+  "tripsEmptyGroupG": "No trips in this group.",
+  "tripsEmptyGroupAllG": "Show all"
 }

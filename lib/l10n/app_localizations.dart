@@ -17230,6 +17230,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a place'**
   String get mapEmptyAddC;
+
+  /// No description provided for @tripHomeBucketIdeasG.
+  ///
+  /// In en, this message translates to:
+  /// **'saved ideas'**
+  String get tripHomeBucketIdeasG;
+
+  /// No description provided for @itineraryPartStopG.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopover: {place}'**
+  String itineraryPartStopG(String place);
+
+  /// No description provided for @itineraryEmptyDaysShortG.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day still free} other{{count} days still free}}'**
+  String itineraryEmptyDaysShortG(int count);
+
+  /// No description provided for @tripsEmptyGroupG.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips in this group.'**
+  String get tripsEmptyGroupG;
+
+  /// No description provided for @tripsEmptyGroupAllG.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get tripsEmptyGroupAllG;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

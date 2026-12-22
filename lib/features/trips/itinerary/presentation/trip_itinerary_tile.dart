@@ -28,7 +28,10 @@ String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) {
   final name = amaterasuShownName(i.title);
   return switch (i.part) {
     TripItineraryPart.departure => l10n.itineraryPartDeparture(name),
-    TripItineraryPart.stop => l10n.itineraryPartStop(name),
+    TripItineraryPart.stop =>
+      amaterasuParoleItinerarioEnabled
+          ? l10n.itineraryPartStopG(name)
+          : l10n.itineraryPartStop(name),
     TripItineraryPart.arrival => l10n.itineraryPartArrival(name),
     TripItineraryPart.checkIn => l10n.itineraryPartCheckIn(name),
     TripItineraryPart.checkOut => l10n.itineraryPartCheckOut(name),
@@ -86,7 +89,9 @@ class TripItineraryTile extends StatelessWidget {
     final changed = i.actual != null;
     final meta = [
       if (i.time != null) AmaterasuDates.time(context, i.time!),
-      i.zone ?? l10n.itineraryNoZone,
+      // Nono giro, blocco G: no "Senza zona" when there is no zone.
+      if (i.zone != null || !amaterasuParoleItinerarioEnabled)
+        i.zone ?? l10n.itineraryNoZone,
       if (i.endDay != null)
         l10n.itineraryUntil(AmaterasuDates.day(context, i.endDay!)),
       // P23: the section name never breaks in two lines.

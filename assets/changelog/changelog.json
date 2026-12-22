@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.205.0",
+      "date": "2026-12-22",
+      "it": ["Il calendario delle date del Nuovo viaggio si apre in un popup al centro, non a tutto schermo.","Nei Ristoranti si vota con gli stessi quattro pulsanti della Bucket list e si vede la priorità del gruppo.","Due link dello stesso sito mostrano la pagina, per esempio \"amazon.it · taccuino\".","Nella Home \"idee salvate\"; nell'Itinerario \"Scalo: Dubai\", niente \"Senza zona\" e \"giorni ancora liberi\".","In Viaggi un gruppo senza viaggi lo dice e offre \"Mostra tutti\". Alloggi vuoto ha Hikari, e la copertina di partenza ha una valigia al posto della pagoda."],
+      "en": ["The New trip date calendar opens in a centred popup, not on the whole screen.","In Restaurants you vote with the same four buttons as the Bucket list and see the group priority.","Two links of the same site show the page, for example \"amazon.it · notebook\".","On Home \"saved ideas\"; in the Itinerary \"Stopover: Dubai\", no \"No area\" and \"days still free\".","In Trips a group without trips says so and offers \"Show all\". Empty Stays has Hikari, and the starting cover has a suitcase instead of the pagoda."]
+    },
+    {
       "version": "1.204.0",
       "date": "2026-12-22",
       "it": ["In Informazioni del viaggio la valuta si legge \"EUR · euro\".","I nomi scritti tutti in maiuscolo si leggono bene anche nelle Note e nei giorni dell'Itinerario: \"Hotel Nikko Himeji\".","Nei tratti a piedi la distanza ha la virgola: \"0,3 km\".","In Giappone il 119 chiama vigili del fuoco e ambulanza: Info paese e Note ora lo dicono.","Le Novità parlano a chi usa l'app, con frasi più chiare."],

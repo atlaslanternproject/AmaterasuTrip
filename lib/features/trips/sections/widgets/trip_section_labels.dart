@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_booking_status.dart';
 import '../models/trip_section_problem.dart';
 import 'trip_section_chip.dart';
+import 'trip_section_entry.dart' show tripSectionLinkPage;
 
 abstract final class TripSectionLabels {
   static String status(TripBookingStatus status, AppLocalizations l10n) =>
@@ -77,6 +78,22 @@ abstract final class TripSectionLabels {
         .replaceFirst(RegExp(r'^www\.'), '')
         .replaceFirst(RegExp(r'/+$'), '');
     final seen = <String>{};
+    if (amaterasuLinkPaginaEnabled) {
+      // Nono giro, blocco G: "amazon.it · taccuino", like the entries.
+      final unique = [
+        for (final link in links)
+          if (link.trim().isNotEmpty && seen.add(key(link)))
+            (AmaterasuWebLink.label(link, fallback), link),
+      ];
+      final count = <String, int>{};
+      for (final (label, _) in unique) {
+        count[label] = (count[label] ?? 0) + 1;
+      }
+      return [
+        for (final (label, url) in unique)
+          (count[label]! > 1 ? tripSectionLinkPage(label, url) : label, url),
+      ];
+    }
     final labels = <String, int>{};
     final result = <(String, String)>[];
     for (final link in links) {

@@ -3086,5 +3086,10 @@
   "tripNotFoundTitleB": "Questo viaggio non esiste più",
   "tripNotFoundBodyB": "Forse è stato cancellato, oppure non fai più parte del gruppo.",
   "tripNotFoundBackB": "Torna ai viaggi",
-  "mapEmptyAddC": "Aggiungi un posto"
+  "mapEmptyAddC": "Aggiungi un posto",
+  "tripHomeBucketIdeasG": "idee salvate",
+  "itineraryPartStopG": "Scalo: {place}",
+  "itineraryEmptyDaysShortG": "{count, plural, =1{1 giorno ancora libero} other{{count} giorni ancora liberi}}",
+  "tripsEmptyGroupG": "Nessun viaggio in questo gruppo.",
+  "tripsEmptyGroupAllG": "Mostra tutti"
 }

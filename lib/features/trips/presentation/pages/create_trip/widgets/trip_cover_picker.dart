@@ -200,7 +200,9 @@ class _TripCoverFallback extends StatelessWidget {
           right: 24,
           top: 24,
           child: Icon(
-            Icons.temple_buddhist_rounded,
+            amaterasuCopertinaNeutraEnabled
+                ? Icons.luggage_rounded
+                : Icons.temple_buddhist_rounded,
             size: 92,
             color: AmaterasuLegacyVeils.c22F59A5B,
           ),

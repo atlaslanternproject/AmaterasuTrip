@@ -125,7 +125,9 @@ class TripHomeBeforeNumbers extends ConsumerWidget {
               number(
                 'ideas',
                 ideas == null ? '–' : '$ideas',
-                l10n.tripHomeBucketIdeas,
+                amaterasuIdeeBucketEnabled
+                    ? l10n.tripHomeBucketIdeasG
+                    : l10n.tripHomeBucketIdeas,
               ),
               // Ottavo giro, blocco H: the readiness card below has it.
               if (!amaterasuUnaVoltaEnabled) ...[

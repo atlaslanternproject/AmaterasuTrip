@@ -9616,4 +9616,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapEmptyAddC => 'Add a place';
+
+  @override
+  String get tripHomeBucketIdeasG => 'saved ideas';
+
+  @override
+  String itineraryPartStopG(String place) {
+    return 'Stopover: $place';
+  }
+
+  @override
+  String itineraryEmptyDaysShortG(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days still free',
+      one: '1 day still free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsEmptyGroupG => 'No trips in this group.';
+
+  @override
+  String get tripsEmptyGroupAllG => 'Show all';
 }

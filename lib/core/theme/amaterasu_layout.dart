@@ -28,6 +28,9 @@ abstract final class AmaterasuLayout {
   /// Popups and centred windows (560 today).
   static const popupMaxWidth = 560.0;
 
+  /// Height of the range calendar popup (nono giro, blocco G).
+  static const calendarMaxHeight = 640.0;
+
   /// Forms and editors (640 today).
   static const formMaxWidth = 640.0;
 

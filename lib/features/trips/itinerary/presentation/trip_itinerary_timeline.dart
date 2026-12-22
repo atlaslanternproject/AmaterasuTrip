@@ -78,7 +78,12 @@ class _EmptyDaysState extends State<TripItineraryEmptyDays> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(l10n.itineraryEmptyDaysShort(empty.length), style: gold),
+                Text(
+                  amaterasuParoleItinerarioEnabled
+                      ? l10n.itineraryEmptyDaysShortG(empty.length)
+                      : l10n.itineraryEmptyDaysShort(empty.length),
+                  style: gold,
+                ),
                 Icon(
                   _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
                   color: AmaterasuColors.accentGold,

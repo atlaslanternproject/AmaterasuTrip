@@ -9622,4 +9622,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mapEmptyAddC => 'Aggiungi un posto';
+
+  @override
+  String get tripHomeBucketIdeasG => 'idee salvate';
+
+  @override
+  String itineraryPartStopG(String place) {
+    return 'Scalo: $place';
+  }
+
+  @override
+  String itineraryEmptyDaysShortG(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni ancora liberi',
+      one: '1 giorno ancora libero',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsEmptyGroupG => 'Nessun viaggio in questo gruppo.';
+
+  @override
+  String get tripsEmptyGroupAllG => 'Mostra tutti';
 }

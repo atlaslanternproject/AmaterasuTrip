@@ -5,6 +5,9 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+
 import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -35,6 +38,25 @@ class TripDateRangeField extends StatelessWidget {
           ? null
           : DateTimeRange(start: from, end: to),
       initialEntryMode: DatePickerEntryMode.calendarOnly,
+      // Nono giro, blocco G: a centred popup, not the whole screen.
+      builder: amaterasuCalendarioPopupEnabled
+          ? (context, child) => Center(
+              child: ConstrainedBox(
+                key: const Key('create-trip-dates-popup'),
+                constraints: const BoxConstraints(
+                  maxWidth: AmaterasuLayout.messageMaxWidth,
+                  maxHeight: AmaterasuLayout.calendarMaxHeight,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(AmaterasuSpacing.md),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+                    child: child,
+                  ),
+                ),
+              ),
+            )
+          : null,
     );
     if (range != null) onPicked(range.start, range.end);
   }

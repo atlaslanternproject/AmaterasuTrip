@@ -22,6 +22,7 @@ import '../../widgets/trip_cover_card.dart';
 import '../../widgets/trip_section_title.dart';
 import 'trip_list_row.dart';
 import 'trips_v2_groups.dart';
+import 'trips_v2_empty_group.dart';
 import 'trips_v2_toolbar.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 
@@ -87,6 +88,14 @@ class _TripsV2ViewState extends State<TripsV2View> {
               sliver: _trips(groups[group]!, group, today),
             ),
           ],
+        if (amaterasuViaggiGruppoVuotoEnabled &&
+            _show != null &&
+            groups[_show]!.isEmpty)
+          SliverToBoxAdapter(
+            child: TripsV2EmptyGroup(
+              onShowAll: () => setState(() => _show = null),
+            ),
+          ),
         const SliverToBoxAdapter(child: SizedBox(height: AmaterasuSpacing.xl)),
       ],
     );
