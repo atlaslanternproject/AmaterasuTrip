@@ -9330,4 +9330,116 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mapProblemHikariV2 => 'La mappa ora non si apre. Il resto del viaggio funziona e Indicazioni apre comunque Google Maps.';
+
+  @override
+  String get auditFieldZoneV2 => 'Zona';
+
+  @override
+  String get auditFieldQuantityV2 => 'Quantità';
+
+  @override
+  String get auditFieldCategoryV2 => 'Tipo';
+
+  @override
+  String get auditFieldPlaceV2 => 'Luogo';
+
+  @override
+  String get auditFieldPhoneV2 => 'Telefono';
+
+  @override
+  String get auditFieldLinkV2 => 'Sito';
+
+  @override
+  String get auditFieldDescriptionV2 => 'Descrizione';
+
+  @override
+  String get auditFieldDayV2 => 'Giorno';
+
+  @override
+  String get auditFieldRatingV2 => 'Voto';
+
+  @override
+  String get auditFieldPaidByV2 => 'Pagato da';
+
+  @override
+  String get auditFieldAssignedV2 => 'Affidato a';
+
+  @override
+  String get auditNobodyV2 => 'nessuno';
+
+  @override
+  String get auditBoughtV2 => 'Segnato come comprato';
+
+  @override
+  String get auditNotBoughtV2 => 'Tolto il segno di comprato';
+
+  @override
+  String get auditDoneV2 => 'Segnato come fatto';
+
+  @override
+  String get auditNotDoneV2 => 'Tolto il segno di fatto';
+
+  @override
+  String get auditVisitedV2 => 'Segnato come visitato';
+
+  @override
+  String get auditNotVisitedV2 => 'Tolto il segno di visitato';
+
+  @override
+  String get auditChangedV2 => 'cambiato';
+
+  @override
+  String get auditRemovedV2 => 'tolto';
+
+  @override
+  String auditChangeSetV2(String field, String value) {
+    return '$field: $value';
+  }
+
+  @override
+  String auditChangeFromToV2(String field, String before, String after) {
+    return '$field: da $before a $after';
+  }
+
+  @override
+  String get auditRevertedV2 => 'Cambiato e subito rimesso com\'era.';
+
+  @override
+  String get auditOtherDetailsV2 => 'Cambiati altri dettagli.';
+
+  @override
+  String auditKindV2(String section) {
+    String _temp0 = intl.Intl.selectLogic(
+      section,
+      {
+        'transports': 'il trasporto',
+        'reservations': 'la prenotazione',
+        'restaurants': 'il ristorante',
+        'savedPlaces': 'il luogo',
+        'notes': 'la nota',
+        'shoppingItems': 'l\'acquisto',
+        'checklists': 'la checklist',
+        'memories': 'il ricordo',
+        'itinerary': 'la tappa',
+        'other': 'l\'elemento',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String auditSentenceV2(String action, String name, String kind, String item) {
+    String _temp0 = intl.Intl.selectLogic(
+      action,
+      {
+        'create': '$name ha aggiunto $kind «$item»',
+        'delete': '$name ha eliminato $kind «$item»',
+        'other': '$name ha modificato $kind «$item»',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auditIntroV2 => 'Note e checklist private non compaiono mai.';
 }

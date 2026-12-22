@@ -2,7 +2,8 @@
 // spiegazione, filtri con il componente condiviso (sezione, persona,
 // azione, periodo) e voci a pagine da 30, lette solo all'apertura, al
 // cambio dei filtri o con "Mostra altre". Il filtro "Spese" mostra lo
-// Storico del budget (trip_audit_expenses.dart). Sola lettura.
+// Storico del budget (trip_audit_expenses.dart). Sola lettura. Ottavo
+// giro, blocco C: voci in frasi e solo la pillola Filtri (trip_audit_tile_v2).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ import 'trip_audit_data.dart';
 import 'trip_audit_expenses.dart';
 import 'trip_audit_filters.dart';
 import 'trip_audit_names.dart';
-import 'trip_audit_tile.dart';
+import 'trip_audit_tile_v2.dart';
 import 'trip_audit_v2.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
@@ -123,8 +124,14 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                       AmaterasuSpacing.xl,
                     ),
                     children: [
-                      Text(l10n.auditIntro, style: muted),
-                      if (amaterasuToolsV2Enabled) ...[
+                      Text(
+                        amaterasuRegistroLeggibileEnabled
+                            ? l10n.auditIntroV2
+                            : l10n.auditIntro,
+                        style: muted,
+                      ),
+                      if (amaterasuToolsV2Enabled &&
+                          !amaterasuRegistroLeggibileEnabled) ...[
                         const SizedBox(height: AmaterasuSpacing.sm),
                         TripAuditViews(
                           filters: _filters.value,
@@ -157,15 +164,7 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                               tripAuditActiveCount(_filters.value) > 1,
                         )
                       else ...[
-                        for (final (n, e) in _entries.indexed) ...[
-                          if (amaterasuToolsV2Enabled &&
-                              tripAuditNewDay(_entries, n))
-                            TripAuditDayHeader(at: e.at),
-                          TripAuditTile(
-                            entry: e,
-                            who: tripAuditName(l10n, members, e.actorUid),
-                          ),
-                        ],
+                        ...tripAuditEntryList(context, _entries, members),
                         if (_loading)
                           const Padding(
                             padding: EdgeInsets.all(AmaterasuSpacing.md),

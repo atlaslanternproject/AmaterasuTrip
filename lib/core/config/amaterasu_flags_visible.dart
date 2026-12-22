@@ -335,3 +335,9 @@ const bool amaterasuNuovoViaggioEnabled = amaterasuPreview;
 /// la chiave rifiutata per l'indirizzo) al posto della mappa compare
 /// sempre lo stato con Hikari, in Itinerario, Mappa e Scegli destinazione.
 const bool amaterasuMappaRipiegoEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco C (G3): Registro modifiche in frasi italiane, mai
+/// identificativi né nomi dei campi; modifiche avanti e indietro dello
+/// stesso minuto unite; dice cosa era l'elemento; data una volta sola;
+/// solo la pillola Filtri.
+const bool amaterasuRegistroLeggibileEnabled = amaterasuPreview;

@@ -16870,6 +16870,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.'**
   String get mapProblemHikariV2;
+
+  /// No description provided for @auditFieldZoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get auditFieldZoneV2;
+
+  /// No description provided for @auditFieldQuantityV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get auditFieldQuantityV2;
+
+  /// No description provided for @auditFieldCategoryV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get auditFieldCategoryV2;
+
+  /// No description provided for @auditFieldPlaceV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get auditFieldPlaceV2;
+
+  /// No description provided for @auditFieldPhoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get auditFieldPhoneV2;
+
+  /// No description provided for @auditFieldLinkV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get auditFieldLinkV2;
+
+  /// No description provided for @auditFieldDescriptionV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get auditFieldDescriptionV2;
+
+  /// No description provided for @auditFieldDayV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get auditFieldDayV2;
+
+  /// No description provided for @auditFieldRatingV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get auditFieldRatingV2;
+
+  /// No description provided for @auditFieldPaidByV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get auditFieldPaidByV2;
+
+  /// No description provided for @auditFieldAssignedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get auditFieldAssignedV2;
+
+  /// No description provided for @auditNobodyV2.
+  ///
+  /// In en, this message translates to:
+  /// **'nobody'**
+  String get auditNobodyV2;
+
+  /// No description provided for @auditBoughtV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as bought'**
+  String get auditBoughtV2;
+
+  /// No description provided for @auditNotBoughtV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmarked as bought'**
+  String get auditNotBoughtV2;
+
+  /// No description provided for @auditDoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done'**
+  String get auditDoneV2;
+
+  /// No description provided for @auditNotDoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmarked as done'**
+  String get auditNotDoneV2;
+
+  /// No description provided for @auditVisitedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as visited'**
+  String get auditVisitedV2;
+
+  /// No description provided for @auditNotVisitedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmarked as visited'**
+  String get auditNotVisitedV2;
+
+  /// No description provided for @auditChangedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'changed'**
+  String get auditChangedV2;
+
+  /// No description provided for @auditRemovedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'removed'**
+  String get auditRemovedV2;
+
+  /// No description provided for @auditChangeSetV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: {value}'**
+  String auditChangeSetV2(String field, String value);
+
+  /// No description provided for @auditChangeFromToV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: from {before} to {after}'**
+  String auditChangeFromToV2(String field, String before, String after);
+
+  /// No description provided for @auditRevertedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed and put back right away.'**
+  String get auditRevertedV2;
+
+  /// No description provided for @auditOtherDetailsV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Other details changed.'**
+  String get auditOtherDetailsV2;
+
+  /// No description provided for @auditKindV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{section, select, transports{the transport} reservations{the booking} restaurants{the restaurant} savedPlaces{the place} notes{the note} shoppingItems{the purchase} checklists{the checklist} memories{the memory} itinerary{the stop} other{the item}}'**
+  String auditKindV2(String section);
+
+  /// No description provided for @auditSentenceV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{action, select, create{{name} added {kind} “{item}”} delete{{name} deleted {kind} “{item}”} other{{name} changed {kind} “{item}”}}'**
+  String auditSentenceV2(String action, String name, String kind, String item);
+
+  /// No description provided for @auditIntroV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Private notes and checklists never appear.'**
+  String get auditIntroV2;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
