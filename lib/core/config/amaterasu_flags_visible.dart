@@ -346,3 +346,8 @@ const bool amaterasuRegistroLeggibileEnabled = amaterasuPreview;
 /// Tipo e stato > Dettagli) con Hikari, date proposte dalla prima notte
 /// senza alloggio, un solo campo per il posto e niente contatori "0/200".
 const bool amaterasuNuovoAlloggioEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco E (G4, G5, R3): card delle sezioni larghe almeno
+/// 360 px sul computer (sotto, una colonna), testi lunghi con i puntini
+/// dopo 2 righe e "¥" (o "€") mai da solo a capo.
+const bool amaterasuCardStretteEnabled = amaterasuPreview;

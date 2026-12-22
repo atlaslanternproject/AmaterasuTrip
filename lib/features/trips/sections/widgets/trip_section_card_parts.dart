@@ -3,6 +3,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_shown_amount_text.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -73,8 +75,19 @@ class TripSectionCardLine extends StatelessWidget {
                       );
                     },
                   ),
+                  maxLines: amaterasuCardStretteEnabled ? 2 : null,
+                  overflow: amaterasuCardStretteEnabled
+                      ? TextOverflow.ellipsis
+                      : null,
                 )
-              : Text(line.text, style: _lineStyle),
+              : Text(
+                  line.text,
+                  style: _lineStyle,
+                  maxLines: amaterasuCardStretteEnabled ? 2 : null,
+                  overflow: amaterasuCardStretteEnabled
+                      ? TextOverflow.ellipsis
+                      : null,
+                ),
         ),
       ],
     ),

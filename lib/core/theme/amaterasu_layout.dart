@@ -75,6 +75,12 @@ abstract final class AmaterasuLayout {
       ? 2
       : 1;
 
+  /// Ottavo giro, blocco E (R3): as many cards as fit at least
+  /// [cardMinWidth] wide each, from 1 to 3.
+  static const cardMinWidth = 360.0;
+  static int cardColumnsMin(double width, {double gap = 16}) =>
+      ((width + gap) / (cardMinWidth + gap)).floor().clamp(1, 3);
+
   static AmaterasuFormat formatOf(double width) => width >= desktopFrom
       ? AmaterasuFormat.desktop
       : width >= tabletFrom

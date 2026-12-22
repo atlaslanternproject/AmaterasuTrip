@@ -22,9 +22,11 @@ extension _TripSectionListBody<T extends TripSectionItem>
     }
     return LayoutBuilder(
       builder: (context, box) {
-        final columns = AmaterasuLayout.cardColumns(
-          math.min(box.maxWidth, AmaterasuLayout.wideMaxWidth),
-        );
+        final width = math.min(box.maxWidth, AmaterasuLayout.wideMaxWidth);
+        // Ottavo giro, blocco E: cards at least 360 px wide.
+        final columns = amaterasuCardStretteEnabled
+            ? AmaterasuLayout.cardColumnsMin(width)
+            : AmaterasuLayout.cardColumns(width);
         return columns == 1
             ? _list(keyPrefix, items, view, header, onOpen, groupOf)
             : _grid(keyPrefix, items, header, onOpen, columns);

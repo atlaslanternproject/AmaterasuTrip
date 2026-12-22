@@ -35,9 +35,14 @@ class AmaterasuCardGridSliver extends StatelessWidget {
     if (!enabled) return list;
     return SliverLayoutBuilder(
       builder: (context, box) {
-        final columns = AmaterasuLayout.cardColumns(
-          math.min(box.crossAxisExtent, AmaterasuLayout.wideMaxWidth),
+        final width = math.min(
+          box.crossAxisExtent,
+          AmaterasuLayout.wideMaxWidth,
         );
+        // Ottavo giro, blocco E: cards at least 360 px wide.
+        final columns = amaterasuCardStretteEnabled
+            ? AmaterasuLayout.cardColumnsMin(width, gap: spacing)
+            : AmaterasuLayout.cardColumns(width);
         if (columns == 1) return list;
         return SliverList.separated(
           itemCount: (itemCount / columns).ceil(),

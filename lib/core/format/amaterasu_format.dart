@@ -5,6 +5,8 @@
 
 import 'package:intl/intl.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/features/trips/budget/calculations/currency_minor_units.dart';
 
 /// Symbols written after the number; the other currencies keep the code.
@@ -63,7 +65,9 @@ String amaterasuFormatSoldi(
   final decimals = digits == 0 || fraction == 0
       ? ''
       : '$decimalSeparator${fraction.toString().padLeft(digits, '0')}';
-  return '$sign$grouped$decimals ${_symbols[currency] ?? currency}';
+  // Ottavo giro, blocco E: a space that never breaks before the symbol.
+  final gap = amaterasuCardStretteEnabled ? '\u00A0' : ' ';
+  return '$sign$grouped$decimals$gap${_symbols[currency] ?? currency}';
 }
 
 /// The travellers always in the same order (alphabetical, ignoring case).

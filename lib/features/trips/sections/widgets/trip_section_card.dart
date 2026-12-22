@@ -142,6 +142,8 @@ class _Titles extends StatelessWidget {
       children: [
         Text(
           entry.title,
+          maxLines: amaterasuCardStretteEnabled ? 2 : null,
+          overflow: amaterasuCardStretteEnabled ? TextOverflow.ellipsis : null,
           style: TextStyle(
             color: muted
                 ? AmaterasuColors.textMuted
@@ -157,6 +159,10 @@ class _Titles extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             subtitle,
+            maxLines: amaterasuCardStretteEnabled ? 2 : null,
+            overflow: amaterasuCardStretteEnabled
+                ? TextOverflow.ellipsis
+                : null,
             style: const TextStyle(
               color: AmaterasuColors.textSecondary,
               fontSize: AmaterasuTextSize.bodySmall,
@@ -167,6 +173,10 @@ class _Titles extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             highlight,
+            maxLines: amaterasuCardStretteEnabled ? 2 : null,
+            overflow: amaterasuCardStretteEnabled
+                ? TextOverflow.ellipsis
+                : null,
             style: const TextStyle(
               color: AmaterasuColors.accentGold,
               fontSize: AmaterasuTextSize.bodySmall,

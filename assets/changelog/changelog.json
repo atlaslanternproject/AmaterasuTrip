@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.191.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, sul computer le card di Trasporti, Ristoranti e Shopping sono larghe almeno 360 punti: se non c'è spazio, vanno in una colonna.","I testi lunghi nelle card si fermano a due righe con i puntini.","Il simbolo della valuta, come \"¥\", non va più a capo da solo."],
+      "en": ["In preview, on a computer the Transport, Restaurants and Shopping cards are at least 360 points wide: without room, they go in one column.","Long texts in the cards stop at two lines with an ellipsis.","The currency symbol, such as \"¥\", no longer wraps alone."]
+    },
+    {
       "version": "1.190.0",
       "date": "2026-12-22",
       "it": ["In anteprima, il Nuovo alloggio va a passi: Luogo, Date, Tipo e stato, Dettagli, con Hikari sul primo.","Le date proposte partono dalla prima notte del viaggio senza alloggio, non da oggi.","Un solo campo per il posto e niente più contatori \"0/200\" sotto i campi.","Arrivo e partenza si leggono subito: \"Arrivo: 15 apr 2027\", \"Aggiungi l'ora\"."],
