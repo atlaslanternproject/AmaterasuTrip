@@ -388,3 +388,8 @@ const bool amaterasuPiccoli2Enabled = amaterasuPreview;
 /// mostrano "mer 18 ago" (nel formato di Aspetto), "Tutti" resta, il
 /// titolo del giorno ha la data intera e i km a 0 non compaiono.
 const bool amaterasuGiorniDataEnabled = amaterasuPreview;
+
+/// Nono giro, blocco A (G8, G14, G15, G18): dati giusti. "Comprato" con una
+/// sola regola in Shopping, una sola fonte per i totali di Home, Statistiche
+/// e Spese, e le spese fuori dalle date contate con un avviso.
+const bool amaterasuDatiGiustiEnabled = amaterasuPreview;

@@ -25,6 +25,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_shopping_editors.dart';
 import 'widgets/trip_shopping_bought.dart';
 import 'widgets/trip_shopping_entries.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_bought_state.dart';
 
 class TripShoppingTab extends ConsumerStatefulWidget {
   const TripShoppingTab({super.key, required this.tripId});
@@ -103,7 +104,13 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
               items,
               today: DateTime.now(),
               dayOf: (_) => null,
-              statusOf: (i) => i.bought ? 'done' : 'todo',
+              // Nono giro, blocco A (G8): the same rule as the card.
+              statusOf: (i) =>
+                  (amaterasuDatiGiustiEnabled
+                      ? tripShoppingBoughtShown(i)
+                      : i.bought)
+                  ? 'done'
+                  : 'todo',
               kindOf: (i) => i.forUid ?? '',
               categoriesOf: (i) => i.customCategories,
             )..sort((a, b) {
@@ -155,15 +162,19 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
                 extraOf: (i) => TripSectionDoneBox(
                   key: Key('shopping-done-${i.id}'),
                   label: l10n.shoppingBought,
-                  value: i.bought,
-                  onChanged: () => tripShoppingToggleBought(
-                    context,
-                    store: store,
-                    api: ref.read(tripStaysBudgetApiProvider(tripId)),
-                    item: i,
-                    uid: uid,
-                    onFailed: _saveFailed,
-                  ),
+                  value: amaterasuDatiGiustiEnabled
+                      ? tripShoppingBoughtShown(i)
+                      : i.bought,
+                  onChanged: tripShoppingBoughtLocked(i)
+                      ? null
+                      : () => tripShoppingToggleBought(
+                          context,
+                          store: store,
+                          api: ref.read(tripStaysBudgetApiProvider(tripId)),
+                          item: i,
+                          uid: uid,
+                          onFailed: _saveFailed,
+                        ),
                 ),
                 onEdit: _edit,
                 canDelete: (i) =>

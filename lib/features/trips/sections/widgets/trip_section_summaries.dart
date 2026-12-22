@@ -14,6 +14,7 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_bought_state.dart';
 
 /// Giorni entro cui una prenotazione da fare è "in scadenza".
 const tripBookingDueDays = 7;
@@ -72,7 +73,14 @@ abstract final class TripSectionSummaries {
       amaterasuBugStatiEnabled
       ? l10n.sectionsSummaryShoppingV2(
           l.length,
-          l.where((s) => s.bought).length,
+          // Nono giro, blocco A (G8): counted like the card shows it.
+          l
+              .where(
+                (s) => amaterasuDatiGiustiEnabled
+                    ? tripShoppingBoughtShown(s)
+                    : s.bought,
+              )
+              .length,
         )
       : l10n.sectionsSummaryShopping(l.length, l.where((s) => s.bought).length);
 }

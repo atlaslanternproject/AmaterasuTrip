@@ -21,7 +21,9 @@ class TripSectionDoneBox extends StatelessWidget {
 
   final String label;
   final bool value;
-  final VoidCallback onChanged;
+
+  /// Null: "Comprato" cannot be taken back (nono giro, blocco A).
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -48,7 +50,7 @@ class TripSectionDoneBox extends StatelessWidget {
             dense: true,
             contentPadding: EdgeInsets.zero,
             value: value,
-            onChanged: (_) => onChanged(),
+            onChanged: onChanged == null ? null : (_) => onChanged!(),
             title: Text(
               label,
               style: const TextStyle(color: AmaterasuColors.textPrimary),
@@ -60,7 +62,7 @@ class TripSectionDoneBox extends StatelessWidget {
             controlAffinity: ListTileControlAffinity.leading,
             activeColor: AmaterasuColors.accentBudget,
             value: value,
-            onChanged: (_) => onChanged(),
+            onChanged: onChanged == null ? null : (_) => onChanged!(),
             title: Text(
               label,
               style: const TextStyle(

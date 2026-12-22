@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.d
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_bought_state.dart';
 
 export 'trip_section_done_box.dart';
 
@@ -42,8 +43,7 @@ TripSectionEntry tripShoppingEntry(
   final boughtBy = item.boughtByUid;
   // Sesto giro (G13): a linked expense means bought (only shown, the saved
   // data do not change).
-  final bought =
-      item.bought || (amaterasuShoppingV2Enabled && item.expenseId != null);
+  final bought = tripShoppingBoughtShown(item);
   return TripSectionEntry(
     id: item.id,
     icon: (amaterasuRoundedIconsEnabled
