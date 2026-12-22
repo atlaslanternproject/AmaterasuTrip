@@ -17074,6 +17074,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add the time'**
   String get staysTimeAddV2;
+
+  /// No description provided for @noteEmptyAutoV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Above are the ready-made notes of the trip. The notes you write appear here.'**
+  String get noteEmptyAutoV2;
+
+  /// No description provided for @speseEvenGroupV2.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all square with each other'**
+  String get speseEvenGroupV2;
+
+  /// No description provided for @b6OutstandingSuppliersV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay to suppliers'**
+  String get b6OutstandingSuppliersV2;
+
+  /// No description provided for @sectionsSummaryShoppingV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}} · {other} bought'**
+  String sectionsSummaryShoppingV2(int count, int other);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

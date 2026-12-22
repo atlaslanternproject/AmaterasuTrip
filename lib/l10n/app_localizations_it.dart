@@ -9463,4 +9463,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get staysTimeAddV2 => 'Aggiungi l\'ora';
+
+  @override
+  String get noteEmptyAutoV2 => 'Qui sopra ci sono le note pronte del viaggio. Le note che scrivi tu compaiono qui.';
+
+  @override
+  String get speseEvenGroupV2 => 'Tra voi siete in pari';
+
+  @override
+  String get b6OutstandingSuppliersV2 => 'Ai fornitori restano da pagare';
+
+  @override
+  String sectionsSummaryShoppingV2(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cose',
+      one: '1 cosa',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      other,
+      locale: localeName,
+      other: '$other comprate',
+      one: '1 comprata',
+    );
+    return '$_temp0 · $_temp1';
+  }
 }

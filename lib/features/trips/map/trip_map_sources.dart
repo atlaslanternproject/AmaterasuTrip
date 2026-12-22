@@ -157,6 +157,7 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
         ],
         TripItineraryRef(
           section: TripSearchSection.transports,
+          category: t.type.code,
           refId: t.id,
           title: title,
           zone: t.extras.departureCity,

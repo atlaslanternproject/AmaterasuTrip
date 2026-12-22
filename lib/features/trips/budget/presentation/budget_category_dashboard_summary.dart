@@ -162,7 +162,9 @@ extension _BudgetCategoryDashboardStateSummary
             onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
           ),
           _overviewMetric(
-            l10n.b6OutstandingSuppliers,
+            amaterasuBugStatiEnabled
+                ? l10n.b6OutstandingSuppliersV2
+                : l10n.b6OutstandingSuppliers,
             visibleRemaining,
             accent: true,
           ),

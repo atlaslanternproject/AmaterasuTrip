@@ -2,6 +2,7 @@
 // Sezione): conteggi calcolati dagli elementi già letti, nessuna lettura in
 // più. "In scadenza" = da prenotare con scadenza entro 7 giorni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
 import 'package:amaterasutrip/features/trips/memories/models/trip_memory.dart';
 import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
@@ -67,5 +68,11 @@ abstract final class TripSectionSummaries {
   }
 
   static String shopping(AppLocalizations l10n, List<TripShoppingItem> l) =>
-      l10n.sectionsSummaryShopping(l.length, l.where((s) => s.bought).length);
+      // Ottavo giro, blocco G: "1 comprata" in the singular.
+      amaterasuBugStatiEnabled
+      ? l10n.sectionsSummaryShoppingV2(
+          l.length,
+          l.where((s) => s.bought).length,
+        )
+      : l10n.sectionsSummaryShopping(l.length, l.where((s) => s.bought).length);
 }

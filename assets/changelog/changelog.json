@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.193.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, le Note non dicono più \"Nessuna nota\" sotto le note pronte del viaggio.","In Spese: \"Tra voi siete in pari\" e \"Ai fornitori restano da pagare\", così le due righe non si contraddicono.","Nell'Itinerario un volo ha l'aereo, un traghetto la nave: l'icona segue il tipo di trasporto.","In Shopping \"1 comprata\" al singolare."],
+      "en": ["In preview, Notes no longer say \"No notes\" under the ready-made notes of the trip.","In Expenses: \"You are all square with each other\" and \"Still to pay to suppliers\", so the two lines no longer contradict each other.","In the Itinerary a flight has the plane, a ferry the boat: the icon follows the type of transport.","In Shopping, the bought count reads right in the singular."]
+    },
+    {
       "version": "1.192.0",
       "date": "2026-12-22",
       "it": ["In anteprima, sul computer con il pannello a destra la card riassume: nome, date, stato e una riga. Il resto lo aggiunge il pannello.","Alloggi e Bucket list non ripetono sulla card i pulsanti e i voti del pannello.","In Spese il pannello mostra solo la spesa scelta; i totali restano nella pagina."],

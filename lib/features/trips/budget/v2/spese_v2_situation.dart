@@ -7,6 +7,8 @@
 // Hikari dice quanti rimborsi bastano (tavola SpeseConti).
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -108,7 +110,9 @@ class _SituationState extends State<SpeseV2Situation> {
           children: [
             if (currencies.isEmpty)
               AmaterasuStatusPill.tone(
-                label: l10n.speseEven,
+                label: amaterasuBugStatiEnabled
+                    ? l10n.speseEvenGroupV2
+                    : l10n.speseEven,
                 tone: AmaterasuStatusTone.success,
               ),
             for (final c in currencies) ...[

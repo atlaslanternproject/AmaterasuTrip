@@ -8,9 +8,19 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/widgets/trip_transport_labels.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 IconData tripItineraryIcon(TripItineraryItem i) =>
+    // Ottavo giro, blocco G (G11): a flight has the plane, not the train.
+    (amaterasuBugStatiEnabled && i.section == TripSearchSection.transports
+        ? switch (TripTransportType.fromCode(i.category)) {
+            final type? => TripTransportLabels.icon(type),
+            null => null,
+          }
+        : null) ??
     i.section?.icon ??
     (i.kind == TripItineraryKind.freeDay
         ? (amaterasuRoundedIconsEnabled

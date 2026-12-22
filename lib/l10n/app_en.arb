@@ -3212,5 +3212,10 @@
   "staysStepsHikariV2": "Search the place on Google or just write its name: add the rest whenever you like.",
   "staysArriveV2": "Arrival",
   "staysLeaveV2": "Departure",
-  "staysTimeAddV2": "Add the time"
+  "staysTimeAddV2": "Add the time",
+  "noteEmptyAutoV2": "Above are the ready-made notes of the trip. The notes you write appear here.",
+  "speseEvenGroupV2": "You are all square with each other",
+  "b6OutstandingSuppliersV2": "Still to pay to suppliers",
+  "sectionsSummaryShoppingV2": "{count, plural, =1{1 thing} other{{count} things}} · {other} bought",
+  "@sectionsSummaryShoppingV2": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}}
 }

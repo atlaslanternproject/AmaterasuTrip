@@ -71,7 +71,9 @@ class SpeseV2SituationTiles extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.sm2),
           if (even)
             _Tile(
-              label: l10n.speseEven,
+              label: amaterasuBugStatiEnabled
+                  ? l10n.speseEvenGroupV2
+                  : l10n.speseEven,
               amount: '',
               color: AmaterasuColors.success,
             )

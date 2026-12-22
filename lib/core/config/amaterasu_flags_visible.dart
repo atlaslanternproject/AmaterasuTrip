@@ -357,3 +357,9 @@ const bool amaterasuCardStretteEnabled = amaterasuPreview;
 /// in Spese il pannello mostra solo la spesa scelta e i totali restano
 /// nella pagina.
 const bool amaterasuPannelloAggiungeEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco G (G8-G11): stati coerenti. Note automatiche senza
+/// "Nessuna nota", Spese "Tra voi siete in pari" e "Ai fornitori restano
+/// da pagare", l'icona giusta per ogni tipo di trasporto nell'Itinerario e
+/// "1 comprata" al singolare in Shopping.
+const bool amaterasuBugStatiEnabled = amaterasuPreview;

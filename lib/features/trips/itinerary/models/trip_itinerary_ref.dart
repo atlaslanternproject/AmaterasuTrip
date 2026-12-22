@@ -39,7 +39,11 @@ class TripItineraryRef {
     this.endDay,
     this.time,
     this.legs = const [],
+    this.category,
   });
+
+  /// Kind of the element (e.g. the transport type code), for its icon.
+  final String? category;
 
   final TripSearchSection section;
   final String refId, title;
@@ -68,6 +72,7 @@ class TripItineraryRef {
     endDay: endDay,
     time: time,
     legs: legs,
+    category: category,
     place: found == null
         ? (zone == null ? null : TripItineraryPlace(name: title, zone: zone))
         : TripItineraryPlace(
@@ -127,8 +132,11 @@ class TripItineraryRef {
       final leg = legs
           .where((l) => l.part == item.part && l.stopIndex == item.stopIndex)
           .firstOrNull;
-      if (leg == null) return item.copyWith(status: () => status);
+      if (leg == null) {
+        return item.copyWith(status: () => status, category: () => category);
+      }
       return item.copyWith(
+        category: () => category,
         title: leg.placeName,
         place: () => leg.place ?? item.place,
         status: () => status,
@@ -137,6 +145,7 @@ class TripItineraryRef {
       );
     }
     return item.copyWith(
+      category: () => category,
       title: title,
       place: () => place ?? item.place,
       status: () => status,

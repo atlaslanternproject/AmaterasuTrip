@@ -116,7 +116,11 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
           : null,
       summary: (l) => TripSectionSummaries.notes(l10n, l),
       emptyIcon: Icons.sticky_note_2_rounded,
-      emptyText: l10n.noteEmpty,
+      // Ottavo giro, blocco G (G9): with the automatic notes above, never
+      // "Nessuna nota".
+      emptyText: amaterasuBugStatiEnabled && amaterasuToApproveEnabled
+          ? l10n.noteEmptyAutoV2
+          : l10n.noteEmpty,
       body: (items) {
         final shown =
             _filter.apply(
