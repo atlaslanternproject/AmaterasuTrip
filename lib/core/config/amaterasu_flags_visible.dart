@@ -341,3 +341,8 @@ const bool amaterasuMappaRipiegoEnabled = amaterasuPreview;
 /// stesso minuto unite; dice cosa era l'elemento; data una volta sola;
 /// solo la pillola Filtri.
 const bool amaterasuRegistroLeggibileEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco D (G6, G7): Nuovo alloggio a passi (Luogo > Date >
+/// Tipo e stato > Dettagli) con Hikari, date proposte dalla prima notte
+/// senza alloggio, un solo campo per il posto e niente contatori "0/200".
+const bool amaterasuNuovoAlloggioEnabled = amaterasuPreview;

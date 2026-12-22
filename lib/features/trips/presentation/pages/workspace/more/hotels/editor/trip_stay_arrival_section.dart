@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayExtrasDraft {
   TripStayExtrasDraft(TripStayExtras? initial, String currency)
@@ -77,7 +78,7 @@ class TripStayArrivalSection extends StatelessWidget {
         key: Key('stay-$key'),
         controller: c,
         maxLength: max,
-        decoration: InputDecoration(labelText: label),
+        decoration: InputDecoration(labelText: label).noCounterV2,
       );
 
   @override
@@ -115,7 +116,9 @@ class TripStayArrivalSection extends StatelessWidget {
           minLines: 2,
           maxLines: 5,
           maxLength: TripStayExtras.notesMax,
-          decoration: InputDecoration(labelText: l10n.staysAccessNotes),
+          decoration: InputDecoration(
+            labelText: l10n.staysAccessNotes,
+          ).noCounterV2,
         ),
         TripSectionCostField(
           keyPrefix: 'stay-tax',
@@ -133,7 +136,7 @@ class TripStayArrivalSection extends StatelessWidget {
           decoration: InputDecoration(
             labelText: l10n.staysCityTaxPersons,
             helperText: l10n.staysCityTaxPersonsHint,
-          ),
+          ).noCounterV2,
         ),
       ],
     );

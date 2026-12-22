@@ -2,6 +2,8 @@
 // massimo 640 punti (aperto da showTripStayEditor): sezioni luogo, tipo,
 // contatti, date, stato, prenotazione, costo e cancellazione, servizi,
 // ospiti e note; al salvataggio mostra i problemi trovati con messaggi chiari.
+// Ottavo giro, blocco D: il nuovo alloggio va a passi e parte dalla prima
+// notte del viaggio senza alloggio ([suggested]).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
@@ -27,6 +29,8 @@ import 'trip_stay_problem_text.dart';
 import 'trip_stay_services_section.dart';
 import 'trip_stay_status_section.dart';
 import 'trip_stay_type_section.dart';
+import 'trip_stay_editor_steps.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -41,7 +45,11 @@ class TripStayEditor extends StatefulWidget {
     required this.onSave,
     this.initial,
     this.defaultCurrency = 'EUR',
+    this.suggested,
   });
+
+  /// First and last+1 day of the first night without a stay.
+  final (DateTime, DateTime)? suggested;
 
   final String tripId;
   final String authorUid;
@@ -61,7 +69,8 @@ class TripStayEditor extends StatefulWidget {
 class _TripStayEditorState extends State<TripStayEditor> {
   late final _draft = TripStayDraft(
     initial: widget.initial,
-    today: DateTime.now(),
+    today: widget.suggested?.$1 ?? DateTime.now(),
+    checkOut: widget.suggested?.$2,
     defaultCurrency: widget.defaultCurrency,
   );
   List<String> _messages = const [];
@@ -134,6 +143,9 @@ class _TripStayEditorState extends State<TripStayEditor> {
       TripStayNotesSection(draft: _draft),
     ];
     if (!_draft.isNew) return [place, type, contacts, dates, status, ...rest];
+    if (amaterasuNuovoAlloggioEnabled) {
+      return [place, dates, type, status, contacts, ...rest];
+    }
     return [
       place,
       type,
@@ -154,6 +166,19 @@ class _TripStayEditorState extends State<TripStayEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuNuovoAlloggioEnabled && _draft.isNew) {
+      final s = _sections(context);
+      return TripStayEditorStepsV2(
+        place: s[0],
+        dates: s[1],
+        typeAndStatus: s.sublist(2, 4),
+        details: s.sublist(4),
+        messages: _messages,
+        saving: _saving,
+        onSave: _save,
+        hasPlace: () => _draft.name.text.trim().isNotEmpty,
+      );
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,

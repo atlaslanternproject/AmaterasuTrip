@@ -17032,6 +17032,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Private notes and checklists never appear.'**
   String get auditIntroV2;
+
+  /// No description provided for @staysStepDatesV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get staysStepDatesV2;
+
+  /// No description provided for @staysStepTypeV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type and status'**
+  String get staysStepTypeV2;
+
+  /// No description provided for @staysMissingPlaceV2.
+  ///
+  /// In en, this message translates to:
+  /// **'The name of the stay is missing.'**
+  String get staysMissingPlaceV2;
+
+  /// No description provided for @staysStepsHikariV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the place on Google or just write its name: add the rest whenever you like.'**
+  String get staysStepsHikariV2;
+
+  /// No description provided for @staysArriveV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival'**
+  String get staysArriveV2;
+
+  /// No description provided for @staysLeaveV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure'**
+  String get staysLeaveV2;
+
+  /// No description provided for @staysTimeAddV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the time'**
+  String get staysTimeAddV2;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

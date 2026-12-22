@@ -19,6 +19,7 @@ class TripStayDraft {
     TripStay? initial,
     required DateTime today,
     String defaultCurrency = 'EUR',
+    DateTime? checkOut,
   }) : _initial = initial,
        costCurrency = initial?.estimatedCostCurrency ?? defaultCurrency,
        cost = TextEditingController(text: _costText(initial)),
@@ -44,6 +45,7 @@ class TripStayDraft {
        checkInDate = initial?.checkInDate ?? DateUtils.dateOnly(today),
        checkOutDate =
            initial?.checkOutDate ??
+           checkOut ??
            DateUtils.dateOnly(today).add(const Duration(days: 1)),
        checkInTime = initial?.checkInTime,
        checkOutTime = initial?.checkOutTime,

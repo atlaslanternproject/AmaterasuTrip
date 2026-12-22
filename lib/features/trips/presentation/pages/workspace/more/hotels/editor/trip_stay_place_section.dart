@@ -1,7 +1,8 @@
 // Sezione "Luogo" dell'editor: nome, ricerca su Google con il modulo Luogo
 // condiviso (scegliendo un risultato si compilano nome, indirizzo, città,
 // paese e coordinate; telefono e sito con AmaterasuContactsAutofill) e
-// campi modificabili a mano.
+// campi modificabili a mano. Ottavo giro, blocco D: nel nuovo alloggio un
+// solo campo per il posto (città e paese arrivano da Google).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayPlaceSection extends StatefulWidget {
   const TripStayPlaceSection({
@@ -83,7 +85,7 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
           controller: draft.name,
           maxLength: TripStayValidator.nameMax,
           onChanged: (_) => widget.onChanged(),
-          decoration: InputDecoration(labelText: l10n.staysName),
+          decoration: InputDecoration(labelText: l10n.staysName).noCounterV2,
         ),
         AmaterasuPlaceSearchField(
           places: widget.places,
@@ -110,21 +112,27 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
               TextButton(onPressed: _unlink, child: Text(l10n.placesUnlink)),
             ],
           ),
+        if (amaterasuNuovoAlloggioEnabled)
+          const SizedBox(height: AmaterasuSpacing.md),
         TextField(
           controller: draft.address,
           maxLength: TripStayValidator.addressMax,
-          decoration: InputDecoration(labelText: l10n.staysAddress),
+          decoration: InputDecoration(labelText: l10n.staysAddress).noCounterV2,
         ),
-        TextField(
-          controller: draft.city,
-          maxLength: TripStayValidator.placeMax,
-          decoration: InputDecoration(labelText: l10n.staysCity),
-        ),
-        TextField(
-          controller: draft.country,
-          maxLength: TripStayValidator.placeMax,
-          decoration: InputDecoration(labelText: l10n.staysCountry),
-        ),
+        if (!amaterasuNuovoAlloggioEnabled || !draft.isNew) ...[
+          TextField(
+            controller: draft.city,
+            maxLength: TripStayValidator.placeMax,
+            decoration: InputDecoration(labelText: l10n.staysCity).noCounterV2,
+          ),
+          TextField(
+            controller: draft.country,
+            maxLength: TripStayValidator.placeMax,
+            decoration: InputDecoration(
+              labelText: l10n.staysCountry,
+            ).noCounterV2,
+          ),
+        ],
       ],
     );
   }

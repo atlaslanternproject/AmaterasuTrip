@@ -90,7 +90,9 @@ class TripStayDatesSection extends StatelessWidget {
               size: 18,
             ),
             label: Text(
-              '${checkIn ? l10n.staysCheckInDay : l10n.staysCheckOutDay}: ${format(day)}',
+              amaterasuNuovoAlloggioEnabled
+                  ? '${checkIn ? l10n.staysArriveV2 : l10n.staysLeaveV2}: ${format(day)}'
+                  : '${checkIn ? l10n.staysCheckInDay : l10n.staysCheckOutDay}: ${format(day)}',
             ),
           ),
           TextButton.icon(
@@ -103,7 +105,9 @@ class TripStayDatesSection extends StatelessWidget {
               size: 18,
             ),
             label: Text(
-              time == null
+              amaterasuNuovoAlloggioEnabled
+                  ? time ?? l10n.staysTimeAddV2
+                  : time == null
                   ? '${checkIn ? l10n.staysCheckInTime : l10n.staysCheckOutTime}: ${l10n.staysTimeNone}'
                   : '${checkIn ? l10n.staysCheckInTime : l10n.staysCheckOutTime}: $time',
             ),

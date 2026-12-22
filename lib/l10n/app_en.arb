@@ -3205,5 +3205,12 @@
   "@auditKindV2": {"placeholders":{"section":{"type":"String"}}},
   "auditSentenceV2": "{action, select, create{{name} added {kind} “{item}”} delete{{name} deleted {kind} “{item}”} other{{name} changed {kind} “{item}”}}",
   "@auditSentenceV2": {"placeholders":{"action":{"type":"String"},"name":{"type":"String"},"kind":{"type":"String"},"item":{"type":"String"}}},
-  "auditIntroV2": "Private notes and checklists never appear."
+  "auditIntroV2": "Private notes and checklists never appear.",
+  "staysStepDatesV2": "Dates",
+  "staysStepTypeV2": "Type and status",
+  "staysMissingPlaceV2": "The name of the stay is missing.",
+  "staysStepsHikariV2": "Search the place on Google or just write its name: add the rest whenever you like.",
+  "staysArriveV2": "Arrival",
+  "staysLeaveV2": "Departure",
+  "staysTimeAddV2": "Add the time"
 }

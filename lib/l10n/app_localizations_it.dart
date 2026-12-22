@@ -9442,4 +9442,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get auditIntroV2 => 'Note e checklist private non compaiono mai.';
+
+  @override
+  String get staysStepDatesV2 => 'Date';
+
+  @override
+  String get staysStepTypeV2 => 'Tipo e stato';
+
+  @override
+  String get staysMissingPlaceV2 => 'Manca il nome dell\'alloggio.';
+
+  @override
+  String get staysStepsHikariV2 => 'Cerca il posto su Google oppure scrivi solo il nome: il resto lo aggiungi quando vuoi.';
+
+  @override
+  String get staysArriveV2 => 'Arrivo';
+
+  @override
+  String get staysLeaveV2 => 'Partenza';
+
+  @override
+  String get staysTimeAddV2 => 'Aggiungi l\'ora';
 }

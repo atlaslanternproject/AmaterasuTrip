@@ -13,6 +13,7 @@ import '../widgets/trip_stay_labels.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayServicesSection extends StatelessWidget {
   const TripStayServicesSection({
@@ -67,7 +68,9 @@ class TripStayServicesSection extends StatelessWidget {
           minLines: 2,
           maxLines: 5,
           maxLength: TripStayValidator.directionsMax,
-          decoration: InputDecoration(labelText: l10n.staysDirections),
+          decoration: InputDecoration(
+            labelText: l10n.staysDirections,
+          ).noCounterV2,
         ),
       ],
     );

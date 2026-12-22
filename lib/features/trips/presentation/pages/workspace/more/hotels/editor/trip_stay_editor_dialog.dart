@@ -22,6 +22,7 @@ Future<bool> showTripStayEditor(
   required Future<void> Function(TripStay stay) onSave,
   TripStay? initial,
   String defaultCurrency = 'EUR',
+  (DateTime, DateTime)? suggested,
 }) async {
   final narrow = MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
   final saved = await showDialog<bool>(
@@ -45,6 +46,7 @@ Future<bool> showTripStayEditor(
           onSave: onSave,
           initial: initial,
           defaultCurrency: defaultCurrency,
+          suggested: suggested,
         ),
       ),
     ),

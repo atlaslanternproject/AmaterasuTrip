@@ -80,6 +80,16 @@ class TripHotelsPage extends ConsumerWidget {
         places: ref.read(amaterasuPlaceSearchProvider),
         placeInfo: ref.read(amaterasuPlaceInfoProvider),
         initial: initial,
+        // Ottavo giro, blocco D: la prima notte senza alloggio.
+        suggested:
+            amaterasuNuovoAlloggioEnabled && initial == null && trip != null
+            ? TripStaysGaps.firstGap(
+                stays.value ?? const [],
+                trip.start,
+                trip.end,
+                inTransit: transit,
+              )
+            : null,
         defaultCurrency:
             amaterasuDefaultEntryCurrency(context) ?? trip?.currency ?? 'EUR',
         onSave: (stay) =>

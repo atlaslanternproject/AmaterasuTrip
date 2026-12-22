@@ -10,6 +10,7 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay_validator.da
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayContactsSection extends StatelessWidget {
   const TripStayContactsSection({
@@ -53,7 +54,7 @@ class TripStayContactsSection extends StatelessWidget {
               l10n.staysErrPhone,
             ),
             counterText: '',
-          ),
+          ).noCounterV2,
         ),
         TextField(
           key: const Key('stay-email'),
@@ -69,7 +70,7 @@ class TripStayContactsSection extends StatelessWidget {
               l10n.staysErrEmail,
             ),
             counterText: '',
-          ),
+          ).noCounterV2,
         ),
         TextField(
           key: const Key('stay-property-url'),
@@ -85,7 +86,7 @@ class TripStayContactsSection extends StatelessWidget {
               l10n.staysErrLink,
             ),
             counterText: '',
-          ),
+          ).noCounterV2,
         ),
       ],
     );

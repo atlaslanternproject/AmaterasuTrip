@@ -12,6 +12,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_stay_labels.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayBookingSection extends StatelessWidget {
   const TripStayBookingSection({
@@ -44,7 +45,9 @@ class TripStayBookingSection extends StatelessWidget {
           // Long names at 130 % stay inside (COERENZA D3).
           isExpanded: true,
           initialValue: draft.bookedVia,
-          decoration: InputDecoration(labelText: l10n.staysBookedViaLabel),
+          decoration: InputDecoration(
+            labelText: l10n.staysBookedViaLabel,
+          ).noCounterV2,
           items: [
             DropdownMenuItem(value: null, child: Text(l10n.staysBookedViaNone)),
             for (final platform in TripStayBookingPlatform.values)
@@ -64,7 +67,9 @@ class TripStayBookingSection extends StatelessWidget {
             controller: draft.bookedViaOther,
             maxLength: TripStayBookingPlatform.otherMaxLength,
             onChanged: (_) => onChanged(),
-            decoration: InputDecoration(labelText: l10n.staysBookedViaOther),
+            decoration: InputDecoration(
+              labelText: l10n.staysBookedViaOther,
+            ).noCounterV2,
           ),
         TextField(
           key: const Key('stay-booking-url'),
@@ -76,13 +81,13 @@ class TripStayBookingSection extends StatelessWidget {
             labelText: l10n.staysBookingUrl,
             errorText: linkError(draft.bookingUrl),
             counterText: '',
-          ),
+          ).noCounterV2,
         ),
         TextField(
           key: const Key('stay-code'),
           controller: draft.confirmationCode,
           maxLength: TripStayValidator.codeMax,
-          decoration: InputDecoration(labelText: l10n.staysCode),
+          decoration: InputDecoration(labelText: l10n.staysCode).noCounterV2,
         ),
       ],
     );

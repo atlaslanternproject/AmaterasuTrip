@@ -6,6 +6,9 @@
 // il suo editor, che poi aggiunge l'attività e torna qui (1.106.0).
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stays_gaps.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -64,6 +67,14 @@ Future<String?> createTripSectionElement(
       places: places,
       placeInfo: placeInfo,
       defaultCurrency: currency,
+      suggested: switch (ref.read(tripStaysTripInfoProvider(tripId))) {
+        final t? when amaterasuNuovoAlloggioEnabled => TripStaysGaps.firstGap(
+          ref.read(tripStaysProvider(tripId)).value ?? const [],
+          t.start,
+          t.end,
+        ),
+        _ => null,
+      },
       onSave: (s) async =>
           id = await ref.read(tripStaysRepositoryProvider).create(s),
     ),

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.190.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, il Nuovo alloggio va a passi: Luogo, Date, Tipo e stato, Dettagli, con Hikari sul primo.","Le date proposte partono dalla prima notte del viaggio senza alloggio, non da oggi.","Un solo campo per il posto e niente più contatori \"0/200\" sotto i campi.","Arrivo e partenza si leggono subito: \"Arrivo: 15 apr 2027\", \"Aggiungi l'ora\"."],
+      "en": ["In preview, New stay goes in steps: Place, Dates, Type and status, Details, with Hikari on the first one.","The proposed dates start from the first night of the trip without a stay, not from today.","One field for the place and no more \"0/200\" counters under the fields.","Arrival and departure read at once: \"Arrival: 15 Apr 2027\", \"Add the time\"."]
+    },
+    {
       "version": "1.189.0",
       "date": "2026-12-22",
       "it": ["In anteprima, il Registro delle modifiche parla in frasi: \"Yato ha eliminato il ristorante «Kamakura»\".","Niente più codici o nomi tecnici: \"Segnato come comprato\", \"Zona: Dubai\".","Le modifiche fatte e subito annullate nello stesso minuto diventano una voce sola.","La data compare una volta, nel titolo del giorno; resta solo la pillola Filtri."],
