@@ -9505,4 +9505,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String sectionsBookedThroughH(String name) {
     return 'Through $name';
   }
+
+  @override
+  String get tripCoverEndedJ => 'Finished';
+
+  @override
+  String get mapEmptyHikariJ => 'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.';
 }

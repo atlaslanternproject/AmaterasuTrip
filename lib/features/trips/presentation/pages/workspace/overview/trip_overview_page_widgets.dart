@@ -44,6 +44,13 @@ class _TripStatusChip extends StatelessWidget {
     } else if (today.isBefore(start)) {
       label = l10n.tripsUpcoming;
       icon = Icons.schedule_rounded;
+    } else if (amaterasuDuranteDopoEnabled &&
+        today.isAfter(
+          DateTime(trip.endDate.year, trip.endDate.month, trip.endDate.day),
+        )) {
+      // Ottavo giro, blocco J (G13): a finished trip is not "In corso".
+      label = l10n.tripCoverEndedJ;
+      icon = Icons.check_circle_outline_rounded;
     } else {
       label = l10n.tripsInProgress;
       icon = (amaterasuRoundedIconsEnabled

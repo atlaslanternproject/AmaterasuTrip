@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.196.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, finito il viaggio, la copertina dice \"Concluso\".","Le Statistiche contano notti e città anche senza alloggi salvati, dalle date e dalla meta del viaggio.","Dopo una Spesa veloce la Home si aggiorna subito e un messaggio conferma il salvataggio.","Una mappa senza luoghi mostra Hikari con un consiglio, non un riquadro vuoto."],
+      "en": ["In preview, once the trip is over, the cover says \"Ended\".","Stats count nights and cities even without saved stays, from the trip dates and destination.","After a Quick expense the Home updates at once and a message confirms it was saved.","A map without places shows Hikari with a tip, not an empty box."]
+    },
+    {
       "version": "1.195.0",
       "date": "2026-12-22",
       "it": ["In anteprima il verde di \"fatto\" diventa un oro caldo, come il resto dei colori.","I nomi scritti tutti in maiuscolo si leggono con le iniziali maiuscole in ogni sezione; le sigle brevi restano.","Un link che porta alla stessa pagina compare una volta sola.","In Viaggi, sul telefono, il \"+\" è lo stesso pulsante delle altre pagine."],

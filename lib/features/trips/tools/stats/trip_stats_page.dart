@@ -23,6 +23,7 @@ import 'trip_stats_v2.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
 const _muted = TextStyle(
@@ -37,7 +38,12 @@ class TripStatsPage extends ConsumerWidget {
 
   Widget _body(BuildContext context, TripStatsData data) {
     final l10n = AppLocalizations.of(context)!;
-    final s = TripStats.from(data);
+    final s = TripStats.from(data).withTrip(
+      ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(tripProvider(tripId)).asData?.value,
+    );
     final e = data.expenses;
     String list(Set<String> values) =>
         values.isEmpty ? l10n.statsNone : (values.toList()..sort()).join(', ');

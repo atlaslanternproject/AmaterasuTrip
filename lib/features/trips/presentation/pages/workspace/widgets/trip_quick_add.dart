@@ -22,6 +22,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'trip_quick_add_v2.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_money_tiles.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 Future<void> showTripQuickAdd(BuildContext context, String tripId) async {
   final l10n = AppLocalizations.of(context)!;
@@ -120,7 +122,20 @@ Future<void> showTripQuickAdd(BuildContext context, String tripId) async {
     final currency =
         amaterasuDefaultEntryCurrency(context) ?? await api.tripCurrency();
     if (context.mounted) {
-      await showSpeseV2Quick(context, api: api, currency: currency);
+      final saved = await showSpeseV2Quick(
+        context,
+        api: api,
+        currency: currency,
+      );
+      // Ottavo giro, blocco J (G15): the Home reads the totals again and
+      // says that the expense is saved.
+      if (amaterasuDuranteDopoEnabled && saved && context.mounted) {
+        ProviderScope.containerOf(
+          context,
+          listen: false,
+        ).invalidate(tripHomeExpensesProvider(tripId));
+        showAmaterasuMessage(context, AppLocalizations.of(context)!.speseSaved);
+      }
     }
     return;
   }

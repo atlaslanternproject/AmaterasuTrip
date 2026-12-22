@@ -9511,4 +9511,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String sectionsBookedThroughH(String name) {
     return 'Tramite $name';
   }
+
+  @override
+  String get tripCoverEndedJ => 'Concluso';
+
+  @override
+  String get mapEmptyHikariJ => 'Sulla mappa non c\'è ancora nessun luogo. Aggiungi un alloggio, un ristorante o un posto da vedere e compare qui.';
 }

@@ -86,7 +86,7 @@ class TripHomeAfterTiles extends ConsumerWidget {
             children: [
               Builder(
                 builder: (context) {
-                  final s = TripStats.from(data);
+                  final s = TripStats.from(data).withTrip(trip);
                   final e = data.expenses;
                   return Wrap(
                     runSpacing: 8,

@@ -373,3 +373,8 @@ const bool amaterasuUnaVoltaEnabled = amaterasuPreview;
 /// riuscita caldo della palette, sempre e solo lo username (mai l'email),
 /// un link per pagina e il "+" di Viaggi uguale alle altre pagine.
 const bool amaterasuAncoraVeriEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco J (G13-G16): Durante e Dopo. Copertina "Concluso"
+/// dopo la fine, statistiche con le notti e le città del viaggio, Home
+/// aggiornata dopo la Spesa veloce e mappa vuota con Hikari.
+const bool amaterasuDuranteDopoEnabled = amaterasuPreview;

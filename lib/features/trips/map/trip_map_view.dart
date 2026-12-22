@@ -21,6 +21,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 
 int _minutes(String? t) => t == null || t.length < 5
     ? 24 * 60
@@ -101,6 +102,18 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
     final selected = _group.isEmpty ? null : _group[_index];
     final missing = widget.withoutPosition;
     final panel = tripMapUsesPanel(context, widget.infoPanel);
+    // Ottavo giro, blocco J (G16): no places, no black map.
+    if (amaterasuDuranteDopoEnabled &&
+        widget.points.isEmpty &&
+        missing.isEmpty) {
+      return Center(
+        key: const Key('map-empty'),
+        child: Padding(
+          padding: const EdgeInsets.all(AmaterasuSpacing.lg),
+          child: AmaterasuHikariNote(text: l10n.mapEmptyHikariJ),
+        ),
+      );
+    }
     final map = Stack(
       children: [
         Positioned.fill(

@@ -3221,5 +3221,7 @@
   "sectionsSummaryBucketH": "{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}}",
   "@sectionsSummaryBucketH": {"placeholders":{"count":{"type":"int"},"members":{"type":"int"}}},
   "sectionsBookedThroughH": "Through {name}",
-  "@sectionsBookedThroughH": {"placeholders":{"name":{"type":"String"}}}
+  "@sectionsBookedThroughH": {"placeholders":{"name":{"type":"String"}}},
+  "tripCoverEndedJ": "Finished",
+  "mapEmptyHikariJ": "There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here."
 }

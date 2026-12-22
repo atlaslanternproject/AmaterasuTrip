@@ -17110,6 +17110,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Through {name}'**
   String sectionsBookedThroughH(String name);
+
+  /// No description provided for @tripCoverEndedJ.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get tripCoverEndedJ;
+
+  /// No description provided for @mapEmptyHikariJ.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.'**
+  String get mapEmptyHikariJ;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

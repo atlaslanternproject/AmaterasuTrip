@@ -3066,5 +3066,7 @@
   "b6OutstandingSuppliersV2": "Ai fornitori restano da pagare",
   "sectionsSummaryShoppingV2": "{count, plural, =1{1 cosa} other{{count} cose}} · {other, plural, =1{1 comprata} other{{other} comprate}}",
   "sectionsSummaryBucketH": "{count, plural, =1{1 idea} other{{count} idee}} · {members, plural, =1{1 viaggiatore} other{{members} viaggiatori}}",
-  "sectionsBookedThroughH": "Tramite {name}"
+  "sectionsBookedThroughH": "Tramite {name}",
+  "tripCoverEndedJ": "Concluso",
+  "mapEmptyHikariJ": "Sulla mappa non c'è ancora nessun luogo. Aggiungi un alloggio, un ristorante o un posto da vedere e compare qui."
 }
