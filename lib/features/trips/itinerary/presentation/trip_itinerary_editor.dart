@@ -17,6 +17,7 @@ import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_ref.dart';
 import 'trip_itinerary_actual_pick.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_day_pills.dart';
 
 Future<TripItineraryItem?> editTripItineraryItem(
   BuildContext context, {
@@ -166,14 +167,22 @@ class _EditorState extends State<_Editor> {
                     key: const Key('itinerary-edit-dates-from-element'),
                   )
                 else ...[
-                  TripSectionChoices<DateTime>(
-                    keyPrefix: 'itinerary-edit-day',
-                    values: widget.days,
-                    codeOf: (d) => '${widget.days.indexOf(d) + 1}',
-                    labelOf: (d) => AmaterasuDates.day(context, d),
-                    selected: _day,
-                    onChanged: (d) => setState(() => _day = d ?? _day),
-                  ),
+                  if (amaterasuGiorniDataEnabled)
+                    TripDayPills(
+                      keyPrefix: 'itinerary-edit-day',
+                      days: widget.days,
+                      selected: _day,
+                      onSelected: (d) => setState(() => _day = d ?? _day),
+                    )
+                  else
+                    TripSectionChoices<DateTime>(
+                      keyPrefix: 'itinerary-edit-day',
+                      values: widget.days,
+                      codeOf: (d) => '${widget.days.indexOf(d) + 1}',
+                      labelOf: (d) => AmaterasuDates.day(context, d),
+                      selected: _day,
+                      onChanged: (d) => setState(() => _day = d ?? _day),
+                    ),
                   if (!freeDay)
                     TextField(
                       key: const Key('itinerary-edit-time'),

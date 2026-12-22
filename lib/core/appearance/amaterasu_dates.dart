@@ -45,6 +45,23 @@ abstract final class AmaterasuDates {
         : '$weekday $text';
   }
 
+  /// Ottavo giro, blocco K2: the day of a pill with its weekday and
+  /// without the year ("mer 18 ago"), in the format chosen in Appearance
+  /// ("mer 18/08", "mer 08/18", "mer 18 agosto").
+  static String dayPill(BuildContext context, DateTime d) {
+    final tag = Localizations.localeOf(context).toLanguageTag();
+    final weekday = DateFormat.E(tag).format(d).replaceAll('.', '');
+    final dd = _two(d.day), mm = _two(d.month);
+    final rest = switch (_appearance(context).dateFormat) {
+      'dmy' => '$dd/$mm',
+      'mdy' || 'ymdSlash' => '$mm/$dd',
+      'ymd' => '$mm-$dd',
+      'long' => DateFormat.MMMMd(tag).format(d),
+      _ => DateFormat.MMMd(tag).format(d).replaceAll('.', ''),
+    };
+    return '$weekday $rest';
+  }
+
   /// [d] written with one of AmaterasuAppearance.dateFormats (also the
   /// example of each choice in Appearance).
   static String withFormat(

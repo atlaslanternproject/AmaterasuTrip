@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.198.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima le pillole dei giorni mostrano la data, per esempio \"mer 18 ago\", nel formato scelto in Aspetto; \"Tutti\" resta.","Itinerario, mappa, editor e filtri usano la stessa riga dei giorni, che scorre e tiene in vista il giorno scelto.","Sotto si legge \"Giorno 6 · mercoledì 18 agosto 2027\" con il luogo e le tappe; i km a zero non compaiono."],
+      "en": ["In preview the day pills show the date, for example \"Wed, Aug 18\", in the format chosen in Appearance; \"All\" stays.","Itinerary, map, editor and filters use the same row of days, which scrolls and keeps the chosen day in view.","Below it reads \"Day 6 · Wednesday, August 18, 2027\" with the place and the stops; zero km are not shown."]
+    },
+    {
       "version": "1.197.0",
       "date": "2026-12-22",
       "it": ["In anteprima, quando c'è un solo passo, sparisce \"Passo 1 di 1\" con la sua barra.","Nei trasporti l'arrivo dice \"5 ore avanti\" rispetto alla partenza, invece del fuso orario.","Nell'Itinerario l'ora non chiede più \"HH:MM\".","In Aspetto la distanza si scrive con la virgola: 1,2 km."],

@@ -16,6 +16,7 @@ import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_line.dart';
 import 'trip_itinerary_timeline.dart';
+import 'trip_day_pills.dart';
 
 /// Kilometres along the pins of one day, in their order.
 double tripItineraryRouteKm(List<TripMapPoint> points) {
@@ -85,7 +86,17 @@ class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
       children: [
         // P22: with the switch, the common strip with arrows (the days
         // cut at the edge show that there is more).
-        if (amaterasuPiccoliEnabled)
+        // Ottavo giro, blocco K2: the common pills with the dates.
+        if (amaterasuGiorniDataEnabled)
+          TripDayPills(
+            keyPrefix: 'itinerary-map-day',
+            days: widget.days,
+            selected: day,
+            allLabel: l10n.itineraryMapAll,
+            onSelected: (d) =>
+                setState(() => _day = d == null ? -1 : widget.days.indexOf(d)),
+          )
+        else if (amaterasuPiccoliEnabled)
           AmaterasuHorizontalStrip(
             keyPrefix: 'itinerary-map-day',
             height: 48,
@@ -112,13 +123,23 @@ class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
               [
                 tripItineraryDayTitle(context, widget.days, day),
                 ...tripItineraryDayZones(widget.all, day),
-                l10n.itineraryMapDaySummary(
-                  points.length,
-                  TripItineraryLogic.distanceLabel(
-                    tripItineraryRouteKm(points),
-                    widget.units,
+                if (amaterasuGiorniDataEnabled &&
+                    tripItineraryRouteKm(points) == 0)
+                  l10n.itineraryMapDayCountK2(points.length)
+                else
+                  l10n.itineraryMapDaySummary(
+                    points.length,
+                    amaterasuGiorniDataEnabled
+                        ? TripItineraryLogic.distanceLabelIn(
+                            tripItineraryRouteKm(points),
+                            widget.units,
+                            Localizations.localeOf(context).toLanguageTag(),
+                          )
+                        : TripItineraryLogic.distanceLabel(
+                            tripItineraryRouteKm(points),
+                            widget.units,
+                          ),
                   ),
-                ),
               ].join(' · '),
               key: const Key('itinerary-map-day-summary'),
               style: const TextStyle(color: AmaterasuColors.textSecondary),

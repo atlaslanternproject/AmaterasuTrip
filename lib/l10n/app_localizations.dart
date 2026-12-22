@@ -17152,6 +17152,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End (optional)'**
   String get itineraryFieldEndTimeK;
+
+  /// No description provided for @itineraryDayNumberK2.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {number}'**
+  String itineraryDayNumberK2(int number);
+
+  /// No description provided for @itineraryMapDayCountK2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no stops} =1{1 stop} other{{count} stops}}'**
+  String itineraryMapDayCountK2(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -24,7 +24,7 @@ String tripItineraryDayTitle(
   final l10n = AppLocalizations.of(context)!;
   final title = l10n.itineraryDayTitle(
     days.indexOf(day) + 1,
-    AmaterasuDates.day(context, day),
+    AmaterasuDates.day(context, day, full: amaterasuGiorniDataEnabled),
   );
   final today = TripItineraryLogic.dateOnly(DateTime.now());
   return day == today ? '$title · ${l10n.itineraryToday}' : title;

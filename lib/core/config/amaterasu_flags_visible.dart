@@ -383,3 +383,8 @@ const bool amaterasuDuranteDopoEnabled = amaterasuPreview;
 /// solo passo, il fuso dell'arrivo in "2 ore avanti", l'ora senza "HH:MM"
 /// e "1,2 km" con la virgola in Aspetto.
 const bool amaterasuPiccoli2Enabled = amaterasuPreview;
+
+/// Ottavo giro, blocco K2: giorni con la data. Le pillole dei giorni
+/// mostrano "mer 18 ago" (nel formato di Aspetto), "Tutti" resta, il
+/// titolo del giorno ha la data intera e i km a 0 non compaiono.
+const bool amaterasuGiorniDataEnabled = amaterasuPreview;

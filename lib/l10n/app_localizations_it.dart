@@ -9544,4 +9544,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itineraryFieldEndTimeK => 'Fine (facoltativa)';
+
+  @override
+  String itineraryDayNumberK2(int number) {
+    return 'Giorno $number';
+  }
+
+  @override
+  String itineraryMapDayCountK2(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tappe',
+      one: '1 tappa',
+      zero: 'nessuna tappa',
+    );
+    return '$_temp0';
+  }
 }

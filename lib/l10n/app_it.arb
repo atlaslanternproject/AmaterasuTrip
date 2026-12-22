@@ -3073,5 +3073,7 @@
   "transportZoneBehindK": "{value} indietro",
   "transportZoneHoursK": "{hours, plural, =1{1 ora} other{{hours} ore}}",
   "itineraryFieldTimeK": "Ora (facoltativa)",
-  "itineraryFieldEndTimeK": "Fine (facoltativa)"
+  "itineraryFieldEndTimeK": "Fine (facoltativa)",
+  "itineraryDayNumberK2": "Giorno {number}",
+  "itineraryMapDayCountK2": "{count, plural, =0{nessuna tappa} =1{1 tappa} other{{count} tappe}}"
 }
