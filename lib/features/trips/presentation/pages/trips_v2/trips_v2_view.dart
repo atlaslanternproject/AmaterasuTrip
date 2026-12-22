@@ -171,6 +171,7 @@ class _TripsV2ViewState extends State<TripsV2View> {
             today: today,
           );
     return AmaterasuCardGridSliver(
+      alignStart: amaterasuBordiLancioEnabled,
       itemCount: trips.length,
       itemBuilder: card,
       list: SliverList.separated(

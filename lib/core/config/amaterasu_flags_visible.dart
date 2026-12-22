@@ -403,3 +403,9 @@ const bool amaterasuViaggioNonTrovatoEnabled = amaterasuPreview;
 /// riquadro vuoto (solo "Mostra foto"), la card riassunto senza indirizzo
 /// e la mappa vuota con Hikari al centro e la destinazione sotto.
 const bool amaterasuPannelliMappaEnabled = amaterasuPreview;
+
+/// Nono giro, blocco D: cose che uscivano dai bordi. Date della barra
+/// laterale su due righe, riga dei giorni che sfuma, risultati del Nuovo
+/// viaggio che non coprono la valuta, importi mai a capo da soli, Viaggi
+/// allineati al titolo e niente alone scuro sotto il popup.
+const bool amaterasuBordiLancioEnabled = amaterasuPreview;

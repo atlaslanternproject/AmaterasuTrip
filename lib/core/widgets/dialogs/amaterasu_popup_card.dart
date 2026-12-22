@@ -33,6 +33,7 @@ class AmaterasuPopupCard extends StatelessWidget {
     this.actions = const [],
     this.padding = const EdgeInsets.all(AmaterasuSpacing.lg),
     this.keyPrefix = 'popup',
+    this.shadow = true,
   });
 
   /// Hikari's expression; none when null.
@@ -43,6 +44,9 @@ class AmaterasuPopupCard extends StatelessWidget {
   final String? title;
   final String? message;
   final Widget? content;
+
+  /// False on a plain page (Nuovo viaggio): no dark halo under the card.
+  final bool shadow;
   final List<Widget> actions;
   final EdgeInsetsGeometry padding;
   final String keyPrefix;
@@ -59,13 +63,15 @@ class AmaterasuPopupCard extends StatelessWidget {
         color: AmaterasuColors.surfaceSheet,
         borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
         border: Border.all(color: AmaterasuColors.popupBorder),
-        boxShadow: const [
-          BoxShadow(
-            color: AmaterasuColors.popupShadow,
-            blurRadius: 60,
-            offset: Offset(0, 24),
-          ),
-        ],
+        boxShadow: shadow
+            ? const [
+                BoxShadow(
+                  color: AmaterasuColors.popupShadow,
+                  blurRadius: 60,
+                  offset: Offset(0, 24),
+                ),
+              ]
+            : null,
       ),
       // Tiles and buttons inside paint their ink on the card.
       child: Material(

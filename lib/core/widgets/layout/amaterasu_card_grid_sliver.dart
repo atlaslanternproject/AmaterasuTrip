@@ -20,7 +20,11 @@ class AmaterasuCardGridSliver extends StatelessWidget {
     required this.list,
     this.spacing = AmaterasuSpacing.md,
     this.enabled = amaterasuCardGridEnabled,
+    this.alignStart = false,
   });
+
+  /// Nono giro, blocco D: rows on the left, under the title (Viaggi).
+  final bool alignStart;
 
   final int itemCount;
   final IndexedWidgetBuilder itemBuilder;
@@ -47,7 +51,8 @@ class AmaterasuCardGridSliver extends StatelessWidget {
         return SliverList.separated(
           itemCount: (itemCount / columns).ceil(),
           separatorBuilder: (_, _) => SizedBox(height: spacing),
-          itemBuilder: (context, row) => Center(
+          itemBuilder: (context, row) => Align(
+            alignment: alignStart ? Alignment.centerLeft : Alignment.center,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
                 maxWidth: AmaterasuLayout.wideMaxWidth,

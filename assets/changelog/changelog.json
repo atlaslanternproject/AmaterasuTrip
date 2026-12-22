@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.202.0",
+      "date": "2026-12-22",
+      "it": ["Nella barra laterale le date del viaggio vanno su due righe e non si tagliano più.","La riga dei giorni sfuma sul lato dove ce ne sono altri: si capisce che scorre.","Nel Nuovo viaggio i risultati della ricerca non coprono più la valuta, e il popup non ha più un riquadro scuro dietro.","Gli importi non vanno più a capo da soli, e in Viaggi le card sono allineate al titolo."],
+      "en": ["In the side bar the trip dates go on two lines and are no longer cut.","The row of days fades on the side where there are more: you can tell it scrolls.","In New trip the search results no longer cover the currency, and the popup no longer has a dark box behind it.","Amounts no longer wrap alone onto a new line, and in Trips the cards are aligned with the title."]
+    },
+    {
       "version": "1.201.0",
       "date": "2026-12-22",
       "it": ["Niente più riquadri vuoti con \"Mostra foto\": se la foto non c'è resta solo il pulsante, e il riquadro compare con la foto vera.","Su computer, con il pannello aperto, le card di Ristoranti e Alloggi sono corte: l'indirizzo e la foto stanno nel pannello.","Una mappa senza luoghi mostra Hikari al centro con \"Aggiungi un posto\" e, sotto, la mappa della destinazione."],

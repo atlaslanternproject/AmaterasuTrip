@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 class TripSideBarTripPicker extends StatelessWidget {
   const TripSideBarTripPicker({
@@ -27,7 +28,9 @@ class TripSideBarTripPicker extends StatelessWidget {
     final t = trip;
     final dates = t == null
         ? ''
-        : '${AmaterasuDates.day(context, t.startDate)} – '
+        // Nono giro, blocco D: on two lines when long, never cut.
+        : '${AmaterasuDates.day(context, t.startDate)} –'
+              '${amaterasuBordiLancioEnabled ? '\n' : ' '}'
               '${AmaterasuDates.day(context, t.endDate)}';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.sm),
@@ -75,7 +78,7 @@ class TripSideBarTripPicker extends StatelessWidget {
                       ),
                       Text(
                         dates,
-                        maxLines: 1,
+                        maxLines: amaterasuBordiLancioEnabled ? 2 : 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: AmaterasuColors.textSecondary,

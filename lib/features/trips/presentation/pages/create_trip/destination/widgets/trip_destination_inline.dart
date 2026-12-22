@@ -17,6 +17,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_destination.dart';
 import '../services/destination_places_service.dart';
 import 'destination_search_field.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 class TripDestinationInline extends StatefulWidget {
   const TripDestinationInline({
@@ -91,6 +92,20 @@ class _TripDestinationInlineState extends State<TripDestinationInline> {
     }
   }
 
+  Widget _result(String p, DestinationPrediction r) => ListTile(
+    key: Key('$p-result-${r.placeId}'),
+    contentPadding: EdgeInsets.zero,
+    leading: const Icon(
+      Icons.place_rounded,
+      color: AmaterasuColors.accentBudget,
+    ),
+    title: Text(r.primaryText, maxLines: 1),
+    subtitle: r.secondaryText.isEmpty
+        ? null
+        : Text(r.secondaryText, maxLines: 1, overflow: TextOverflow.ellipsis),
+    onTap: () => _pick(r),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -106,24 +121,36 @@ class _TripDestinationInlineState extends State<TripDestinationInline> {
             onChanged: _changed,
           ),
           if (_busy) const LinearProgressIndicator(minHeight: 2),
-          for (final r in _results.take(6))
-            ListTile(
-              key: Key('$p-result-${r.placeId}'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(
-                Icons.place_rounded,
-                color: AmaterasuColors.accentBudget,
+          // Nono giro, blocco D: at most about four rows, the rest scrolls.
+          if (amaterasuBordiLancioEnabled && _results.isNotEmpty)
+            ConstrainedBox(
+              key: Key('$p-results'),
+              constraints: const BoxConstraints(maxHeight: 4 * 60),
+              child: ListView(
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                children: [for (final r in _results.take(6)) _result(p, r)],
               ),
-              title: Text(r.primaryText, maxLines: 1),
-              subtitle: r.secondaryText.isEmpty
-                  ? null
-                  : Text(
-                      r.secondaryText,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-              onTap: () => _pick(r),
-            ),
+            )
+          else
+            for (final r in _results.take(6))
+              ListTile(
+                key: Key('$p-result-${r.placeId}'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(
+                  Icons.place_rounded,
+                  color: AmaterasuColors.accentBudget,
+                ),
+                title: Text(r.primaryText, maxLines: 1),
+                subtitle: r.secondaryText.isEmpty
+                    ? null
+                    : Text(
+                        r.secondaryText,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                onTap: () => _pick(r),
+              ),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(

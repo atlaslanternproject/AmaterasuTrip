@@ -20,6 +20,8 @@ extension _CreateTripStepsV2 on _CreateTripPageState {
           ),
           child: AmaterasuPopupCard(
             keyPrefix: 'create-trip-popup',
+            // Nono giro, blocco D: one background only.
+            shadow: !amaterasuBordiLancioEnabled,
             mood: HikariMoods.form,
             padding: EdgeInsets.zero,
             // As tall as the step, at most the screen allows.

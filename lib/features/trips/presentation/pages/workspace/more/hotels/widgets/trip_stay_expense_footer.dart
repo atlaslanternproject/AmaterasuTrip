@@ -185,13 +185,20 @@ Widget _linkedLine(String title, Map<String, dynamic> expense, String amount) {
   final minor = total is Map ? total['minorUnits'] : null;
   final currency = total is Map ? total['currency'] : null;
   if (minor is! int || currency is! String) {
-    return Text(amount.isEmpty ? title : '$title · $amount', style: style);
+    return Text(
+      amount.isEmpty ? title : '$title${_dot()}$amount',
+      style: style,
+    );
   }
   return BudgetShownAmountText(
     minorUnits: minor,
     currency: currency,
     expense: expense,
-    text: (a) => '$title · $a',
+    text: (a) => '$title${_dot()}$a',
     style: style,
   );
 }
+
+/// Nono giro, blocco D: " · " that does not break, so the amount never
+/// goes alone on a new line.
+String _dot() => amaterasuBordiLancioEnabled ? '\u00A0·\u00A0' : ' · ';
