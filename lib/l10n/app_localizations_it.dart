@@ -9561,4 +9561,53 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String speseOutsideDatesA(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spese sono fuori dalle date del viaggio: contano lo stesso nei totali.',
+      one: '1 spesa è fuori dalle date del viaggio: conta lo stesso nei totali.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideA(String what) {
+    return 'Con le nuove date restano fuori $what. Non si perde niente: puoi spostarle quando vuoi.';
+  }
+
+  @override
+  String tripDatesOutsideStopsA(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tappe',
+      one: '1 tappa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideExpensesA(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spese',
+      one: '1 spesa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideAndA(String a, String b) {
+    return '$a e $b';
+  }
+
+  @override
+  String get tripDatesOutsideTitleA => 'Qualcosa resta fuori dalle date';
+
+  @override
+  String get tripDatesOutsideSaveA => 'Salva le date';
 }

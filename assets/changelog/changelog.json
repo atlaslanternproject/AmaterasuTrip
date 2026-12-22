@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.199.0",
+      "date": "2026-12-22",
+      "it": ["In Shopping un acquisto con la spesa collegata è \"Comprato\" ovunque: niente più \"Segna comprato\" e il contatore in alto lo conta.","La Home e le Statistiche mostrano le stesse spese della pagina Spese, anche subito dopo una Spesa veloce.","Se una spesa cade fuori dalle date del viaggio, conta lo stesso e in Spese una riga lo dice.","Quando cambi le date del viaggio, Hikari ti avvisa se qualche tappa o spesa resta fuori."],
+      "en": ["In Shopping an item with a linked expense is \"Bought\" everywhere: no more \"Mark as bought\" and the counter at the top counts it.","Home and Stats show the same expenses as the Expenses page, even right after a Quick expense.","If an expense falls outside the trip dates, it still counts and a line in Expenses says so.","When you change the trip dates, Hikari warns you if some stops or expenses stay outside."]
+    },
+    {
       "version": "1.198.0",
       "date": "2026-12-22",
       "it": ["In anteprima le pillole dei giorni mostrano la data, per esempio \"mer 18 ago\", nel formato scelto in Aspetto; \"Tutti\" resta.","Itinerario, mappa, editor e filtri usano la stessa riga dei giorni, che scorre e tiene in vista il giorno scelto.","Sotto si legge \"Giorno 6 · mercoledì 18 agosto 2027\" con il luogo e le tappe; i km a zero non compaiono."],

@@ -184,6 +184,9 @@ extension _BudgetCategoryDashboardStateSummary
             ),
           ),
         const Divider(height: 30),
+        // Nono giro, blocco A (G18): expenses outside the trip dates.
+        if (amaterasuDatiGiustiEnabled)
+          SpeseV2OutsideDates(docs: docs, range: widget.api.tripRange),
         // Spese v2: media al giorno ("Il mio" o "Del gruppo").
         if (amaterasuSpeseV2Enabled && converted > 0)
           FutureBuilder<int?>(

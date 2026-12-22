@@ -87,6 +87,20 @@ class BudgetApi {
     }
   }();
 
+  /// Nono giro, blocco A (G18): first and last day of the trip, to say
+  /// which expenses are outside the dates (only shown, nothing changes).
+  late final Future<(DateTime, DateTime)?> tripRange = () async {
+    try {
+      final data = (await _db.collection('trips').doc(tripId).get()).data();
+      final start = (data?['startDate'] as Timestamp?)?.toDate();
+      final end = (data?['endDate'] as Timestamp?)?.toDate();
+      if (start == null || end == null || end.isBefore(start)) return null;
+      return (start, end);
+    } catch (_) {
+      return null;
+    }
+  }();
+
   Future<String> tripCurrency() async {
     final doc = await _db.collection('trips').doc(tripId).get();
     if (!doc.exists) {

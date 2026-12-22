@@ -17164,6 +17164,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{no stops} =1{1 stop} other{{count} stops}}'**
   String itineraryMapDayCountK2(int count);
+
+  /// No description provided for @speseOutsideDatesA.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense is outside the trip dates: it still counts in the totals.} other{{count} expenses are outside the trip dates: they still count in the totals.}}'**
+  String speseOutsideDatesA(int count);
+
+  /// No description provided for @tripDatesOutsideA.
+  ///
+  /// In en, this message translates to:
+  /// **'With the new dates {what} stay outside. Nothing is lost: you can move them whenever you like.'**
+  String tripDatesOutsideA(String what);
+
+  /// No description provided for @tripDatesOutsideStopsA.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop} other{{count} stops}}'**
+  String tripDatesOutsideStopsA(int count);
+
+  /// No description provided for @tripDatesOutsideExpensesA.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense} other{{count} expenses}}'**
+  String tripDatesOutsideExpensesA(int count);
+
+  /// No description provided for @tripDatesOutsideAndA.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b}'**
+  String tripDatesOutsideAndA(String a, String b);
+
+  /// No description provided for @tripDatesOutsideTitleA.
+  ///
+  /// In en, this message translates to:
+  /// **'Something stays outside the dates'**
+  String get tripDatesOutsideTitleA;
+
+  /// No description provided for @tripDatesOutsideSaveA.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the dates'**
+  String get tripDatesOutsideSaveA;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

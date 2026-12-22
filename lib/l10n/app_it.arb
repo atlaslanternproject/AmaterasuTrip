@@ -3075,5 +3075,12 @@
   "itineraryFieldTimeK": "Ora (facoltativa)",
   "itineraryFieldEndTimeK": "Fine (facoltativa)",
   "itineraryDayNumberK2": "Giorno {number}",
-  "itineraryMapDayCountK2": "{count, plural, =0{nessuna tappa} =1{1 tappa} other{{count} tappe}}"
+  "itineraryMapDayCountK2": "{count, plural, =0{nessuna tappa} =1{1 tappa} other{{count} tappe}}",
+  "speseOutsideDatesA": "{count, plural, =1{1 spesa è fuori dalle date del viaggio: conta lo stesso nei totali.} other{{count} spese sono fuori dalle date del viaggio: contano lo stesso nei totali.}}",
+  "tripDatesOutsideA": "Con le nuove date restano fuori {what}. Non si perde niente: puoi spostarle quando vuoi.",
+  "tripDatesOutsideStopsA": "{count, plural, =1{1 tappa} other{{count} tappe}}",
+  "tripDatesOutsideExpensesA": "{count, plural, =1{1 spesa} other{{count} spese}}",
+  "tripDatesOutsideAndA": "{a} e {b}",
+  "tripDatesOutsideTitleA": "Qualcosa resta fuori dalle date",
+  "tripDatesOutsideSaveA": "Salva le date"
 }

@@ -3235,5 +3235,17 @@
   "itineraryDayNumberK2": "Day {number}",
   "@itineraryDayNumberK2": {"placeholders":{"number":{"type":"int"}}},
   "itineraryMapDayCountK2": "{count, plural, =0{no stops} =1{1 stop} other{{count} stops}}",
-  "@itineraryMapDayCountK2": {"placeholders":{"count":{"type":"int"}}}
+  "@itineraryMapDayCountK2": {"placeholders":{"count":{"type":"int"}}},
+  "speseOutsideDatesA": "{count, plural, =1{1 expense is outside the trip dates: it still counts in the totals.} other{{count} expenses are outside the trip dates: they still count in the totals.}}",
+  "@speseOutsideDatesA": {"placeholders":{"count":{"type":"int"}}},
+  "tripDatesOutsideA": "With the new dates {what} stay outside. Nothing is lost: you can move them whenever you like.",
+  "@tripDatesOutsideA": {"placeholders":{"what":{"type":"String"}}},
+  "tripDatesOutsideStopsA": "{count, plural, =1{1 stop} other{{count} stops}}",
+  "@tripDatesOutsideStopsA": {"placeholders":{"count":{"type":"int"}}},
+  "tripDatesOutsideExpensesA": "{count, plural, =1{1 expense} other{{count} expenses}}",
+  "@tripDatesOutsideExpensesA": {"placeholders":{"count":{"type":"int"}}},
+  "tripDatesOutsideAndA": "{a} and {b}",
+  "@tripDatesOutsideAndA": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "tripDatesOutsideTitleA": "Something stays outside the dates",
+  "tripDatesOutsideSaveA": "Save the dates"
 }

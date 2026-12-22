@@ -31,6 +31,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+import 'trip_dates_outside_check.dart';
 
 class TripInformationSettingsPage extends ConsumerStatefulWidget {
   const TripInformationSettingsPage({super.key, required this.tripId});
@@ -594,6 +595,18 @@ class _TripInformationSettingsPageState
     final l10n = AppLocalizations.of(context)!;
 
     final destinationData = destination == null ? trip.destinationData : null;
+
+    // Nono giro, blocco A (G18): Hikari says what stays outside the dates.
+    if (amaterasuDatiGiustiEnabled && (startDate != null || endDate != null)) {
+      final go = await tripDatesOutsideConfirm(
+        context,
+        ref,
+        trip.id,
+        startDate ?? trip.startDate,
+        endDate ?? trip.endDate,
+      );
+      if (!go || !mounted) return;
+    }
 
     if (destination == null && destinationData == null) {
       _showMessage(l10n.tripInformationUpdateError);
