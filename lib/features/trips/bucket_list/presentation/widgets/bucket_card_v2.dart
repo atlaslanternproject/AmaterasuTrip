@@ -126,9 +126,12 @@ class BucketCardV2 extends StatelessWidget {
               const SizedBox(width: AmaterasuSpacing.sm),
               AmaterasuVoto(level: groupLevel ?? '-'),
               const SizedBox(width: AmaterasuSpacing.sm),
+              // Ottavo giro, blocco H: the pill above already says it.
               Expanded(
                 child: Text(
-                  l10n.bucketVotedOf(voted, members),
+                  amaterasuUnaVoltaEnabled
+                      ? ''
+                      : l10n.bucketVotedOf(voted, members),
                   key: Key('bucket-voted-$id'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -363,3 +363,8 @@ const bool amaterasuPannelloAggiungeEnabled = amaterasuPreview;
 /// da pagare", l'icona giusta per ogni tipo di trasporto nell'Itinerario e
 /// "1 comprata" al singolare in Shopping.
 const bool amaterasuBugStatiEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco H (R1): una cosa si dice una volta per schermata.
+/// Via i conteggi doppi dei voti, "Tramite" al posto di "Prenotato tramite",
+/// l'ordine solo nei Filtri, niente doppioni in Spese, Home e Cerca.
+const bool amaterasuUnaVoltaEnabled = amaterasuPreview;

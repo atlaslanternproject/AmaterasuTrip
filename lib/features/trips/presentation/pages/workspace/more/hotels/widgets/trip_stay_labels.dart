@@ -88,7 +88,10 @@ abstract final class TripStayLabels {
     final name = via == TripStayBookingPlatform.other
         ? (stay.bookedViaOther ?? platform(via, l10n))
         : platform(via, l10n);
-    return l10n.staysBookedVia(name);
+    // Ottavo giro, blocco H: the status already says "Prenotato".
+    return amaterasuUnaVoltaEnabled
+        ? l10n.sectionsBookedThroughH(name)
+        : l10n.staysBookedVia(name);
   }
 
   /// Short period with nights, e.g. "12 apr – 15 apr 2027 · 3 notti".

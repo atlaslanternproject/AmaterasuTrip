@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.194.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima ogni cosa si dice una volta sola per schermata.","Nella Bucket list i voti mancanti si leggono sulla card, senza contarli due volte.","Trasporti e alloggi dicono \"Tramite\" accanto allo stato \"Prenotato\".","L'ordine degli alloggi resta nei Filtri; Home, Spese e Cerca non ripetono le stesse righe."],
+      "en": ["In preview each thing is said only once per screen.","In the Bucket list the missing votes are on the card, not counted twice.","Transports and stays say \"Through\" next to the \"Booked\" status.","The stays order stays in Filters; Home, Expenses and Search no longer repeat the same lines."]
+    },
+    {
       "version": "1.193.0",
       "date": "2026-12-22",
       "it": ["In anteprima, le Note non dicono più \"Nessuna nota\" sotto le note pronte del viaggio.","In Spese: \"Tra voi siete in pari\" e \"Ai fornitori restano da pagare\", così le due righe non si contraddicono.","Nell'Itinerario un volo ha l'aereo, un traghetto la nave: l'icona segue il tipo di trasporto.","In Shopping \"1 comprata\" al singolare."],

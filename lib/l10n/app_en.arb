@@ -3217,5 +3217,9 @@
   "speseEvenGroupV2": "You are all square with each other",
   "b6OutstandingSuppliersV2": "Still to pay to suppliers",
   "sectionsSummaryShoppingV2": "{count, plural, =1{1 thing} other{{count} things}} · {other} bought",
-  "@sectionsSummaryShoppingV2": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}}
+  "@sectionsSummaryShoppingV2": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}},
+  "sectionsSummaryBucketH": "{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}}",
+  "@sectionsSummaryBucketH": {"placeholders":{"count":{"type":"int"},"members":{"type":"int"}}},
+  "sectionsBookedThroughH": "Through {name}",
+  "@sectionsBookedThroughH": {"placeholders":{"name":{"type":"String"}}}
 }

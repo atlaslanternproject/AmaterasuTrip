@@ -156,11 +156,14 @@ extension _BudgetCategoryDashboardStateSummary
                   )
                 : null,
           ),
-          _overviewMetric(
-            l10n.b6PaidToSuppliers,
-            visiblePaid,
-            onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
-          ),
+          // Ottavo giro, blocco H: not twice the same amount in a row.
+          if (!amaterasuUnaVoltaEnabled ||
+              visiblePaid != _money(myAdvances, target))
+            _overviewMetric(
+              l10n.b6PaidToSuppliers,
+              visiblePaid,
+              onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
+            ),
           _overviewMetric(
             amaterasuBugStatiEnabled
                 ? l10n.b6OutstandingSuppliersV2

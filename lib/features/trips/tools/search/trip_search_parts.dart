@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -124,13 +126,16 @@ class TripSearchResultTile extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text(
-                        doc.section.label(l10n),
-                        style: const TextStyle(
-                          color: AmaterasuColors.textMuted,
-                          fontSize: AmaterasuTextSize.label,
+                      // Ottavo giro, blocco H: the group title says it.
+                      if (!(amaterasuUnaVoltaEnabled &&
+                          amaterasuToolsV2Enabled))
+                        Text(
+                          doc.section.label(l10n),
+                          style: const TextStyle(
+                            color: AmaterasuColors.textMuted,
+                            fontSize: AmaterasuTextSize.label,
+                          ),
                         ),
-                      ),
                       if (snippet != doc.title)
                         Text(
                           snippet,

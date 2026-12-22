@@ -85,7 +85,9 @@ TripSectionEntry tripTransportEntry(
           (amaterasuRoundedIconsEnabled
               ? Icons.storefront_rounded
               : Icons.storefront_outlined),
-          l10n.transportBookedViaValue(via),
+          amaterasuUnaVoltaEnabled
+              ? l10n.sectionsBookedThroughH(via)
+              : l10n.transportBookedViaValue(via),
         ),
       if (item.passengerUids.isNotEmpty)
         TripSectionLine(

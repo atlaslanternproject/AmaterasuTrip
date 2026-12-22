@@ -18,11 +18,17 @@ extension _BucketV2Page on _TripBucketListPageState {
     return FutureBuilder<int>(
       future: _totalCountFuture,
       builder: (context, snap) => Text(
-        _l.sectionsSummaryBucketV2(
-          snap.data ?? _items.length,
-          _members.length,
-          toVote,
-        ),
+        // Ottavo giro, blocco H: the votes are said on the cards.
+        amaterasuUnaVoltaEnabled
+            ? _l.sectionsSummaryBucketH(
+                snap.data ?? _items.length,
+                _members.length,
+              )
+            : _l.sectionsSummaryBucketV2(
+                snap.data ?? _items.length,
+                _members.length,
+                toVote,
+              ),
         key: const Key('bucket-summary'),
         style: const TextStyle(color: AmaterasuColors.textSecondary),
       ),

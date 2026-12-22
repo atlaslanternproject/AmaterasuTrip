@@ -9483,4 +9483,26 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 · $other bought';
   }
+
+  @override
+  String sectionsSummaryBucketH(int count, int members) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String sectionsBookedThroughH(String name) {
+    return 'Through $name';
+  }
 }

@@ -17098,6 +17098,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 thing} other{{count} things}} · {other} bought'**
   String sectionsSummaryShoppingV2(int count, int other);
+
+  /// No description provided for @sectionsSummaryBucketH.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}}'**
+  String sectionsSummaryBucketH(int count, int members);
+
+  /// No description provided for @sectionsBookedThroughH.
+  ///
+  /// In en, this message translates to:
+  /// **'Through {name}'**
+  String sectionsBookedThroughH(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

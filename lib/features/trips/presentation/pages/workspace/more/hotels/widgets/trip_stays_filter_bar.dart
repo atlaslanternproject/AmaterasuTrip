@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_bar.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stays_filter.dart';
@@ -47,7 +49,10 @@ class TripStaysFilterBar extends StatelessWidget {
             AmaterasuSpacing.md,
             AmaterasuSpacing.legacy10,
           ),
-      sortLabel: filter.sort == TripStaysSort.checkInAsc
+      // Ottavo giro, blocco H: the order is already in Filtri.
+      sortLabel: amaterasuUnaVoltaEnabled
+          ? null
+          : filter.sort == TripStaysSort.checkInAsc
           ? l10n.staysSortAsc
           : l10n.staysSortDesc,
     );

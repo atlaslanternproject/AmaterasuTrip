@@ -3064,5 +3064,7 @@
   "noteEmptyAutoV2": "Qui sopra ci sono le note pronte del viaggio. Le note che scrivi tu compaiono qui.",
   "speseEvenGroupV2": "Tra voi siete in pari",
   "b6OutstandingSuppliersV2": "Ai fornitori restano da pagare",
-  "sectionsSummaryShoppingV2": "{count, plural, =1{1 cosa} other{{count} cose}} · {other, plural, =1{1 comprata} other{{other} comprate}}"
+  "sectionsSummaryShoppingV2": "{count, plural, =1{1 cosa} other{{count} cose}} · {other, plural, =1{1 comprata} other{{other} comprate}}",
+  "sectionsSummaryBucketH": "{count, plural, =1{1 idea} other{{count} idee}} · {members, plural, =1{1 viaggiatore} other{{members} viaggiatori}}",
+  "sectionsBookedThroughH": "Tramite {name}"
 }

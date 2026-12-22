@@ -91,26 +91,29 @@ class TripHomeBeforeNumbers extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text.rich(
-            key: const Key('trip-home-phase-pill'),
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: l10n.tripHomePreparing,
-                  style: const TextStyle(
-                    color: AmaterasuColors.accentAmber,
-                    fontWeight: FontWeight.w700,
+          // Ottavo giro, blocco H: the title already says the phase.
+          if (!amaterasuUnaVoltaEnabled) ...[
+            Text.rich(
+              key: const Key('trip-home-phase-pill'),
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: l10n.tripHomePreparing,
+                    style: const TextStyle(
+                      color: AmaterasuColors.accentAmber,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                TextSpan(text: ' · ${l10n.tripHomePhaseByDates}'),
-              ],
+                  TextSpan(text: ' · ${l10n.tripHomePhaseByDates}'),
+                ],
+              ),
+              style: const TextStyle(
+                color: AmaterasuColors.textSecondary,
+                fontSize: AmaterasuTextSize.bodySmall,
+              ),
             ),
-            style: const TextStyle(
-              color: AmaterasuColors.textSecondary,
-              fontSize: AmaterasuTextSize.bodySmall,
-            ),
-          ),
-          const SizedBox(height: AmaterasuSpacing.sm2),
+            const SizedBox(height: AmaterasuSpacing.sm2),
+          ],
           Row(
             children: [
               number(
@@ -124,12 +127,15 @@ class TripHomeBeforeNumbers extends ConsumerWidget {
                 ideas == null ? '–' : '$ideas',
                 l10n.tripHomeBucketIdeas,
               ),
-              const SizedBox(width: AmaterasuSpacing.sm),
-              number(
-                'ready',
-                ready == null ? '–' : '$ready%',
-                l10n.tripHomeReadyPercent,
-              ),
+              // Ottavo giro, blocco H: the readiness card below has it.
+              if (!amaterasuUnaVoltaEnabled) ...[
+                const SizedBox(width: AmaterasuSpacing.sm),
+                number(
+                  'ready',
+                  ready == null ? '–' : '$ready%',
+                  l10n.tripHomeReadyPercent,
+                ),
+              ],
             ],
           ),
         ],
