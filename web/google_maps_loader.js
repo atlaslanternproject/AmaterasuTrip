@@ -1,6 +1,26 @@
 (() => {
   let loadPromise = null;
 
+  // Google calls gm_authFailure when it refuses the key (for example
+  // RefererNotAllowedMapError): the app reads amaterasuMapsAuthFailed and
+  // shows its own state with Hikari instead of Google's raw error.
+  globalThis.amaterasuMapsAuthFailed = false;
+  globalThis.gm_authFailure = () => {
+    globalThis.amaterasuMapsAuthFailed = true;
+  };
+
+  // Any other "Google Maps JavaScript API error" written to the console
+  // counts the same way (only the flag is set, nothing is sent anywhere).
+  const consoleError = console.error.bind(console);
+  console.error = (...args) => {
+    try {
+      if (/Google Maps JavaScript API error/.test(String(args[0]))) {
+        globalThis.amaterasuMapsAuthFailed = true;
+      }
+    } catch (_) {}
+    consoleError(...args);
+  };
+
   globalThis.amaterasuLoadGoogleMaps = (apiKey) => {
     const key = String(apiKey || '').trim();
 

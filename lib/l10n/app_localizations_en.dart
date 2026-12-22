@@ -9327,4 +9327,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createTripStorageSubtitleV2 => 'For now you can connect Google Drive.';
+
+  @override
+  String get mapProblemHikariV2 => 'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.';
 }

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.188.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, se Google Maps non si apre compare Hikari con una frase chiara, al posto dell'errore di Google.","Vale per Itinerario, Mappa e scelta della destinazione."],
+      "en": ["In preview, when Google Maps does not open, Hikari appears with a clear sentence instead of Google's error.","This works in Itinerary, Map and the destination picker."]
+    },
+    {
       "version": "1.187.0",
       "date": "2026-12-22",
       "it": ["In anteprima, il Nuovo viaggio si apre in un popup al centro con Hikari.","Partenza e ritorno si scelgono insieme in un solo calendario.","Sotto \"Avanti\" grigio una riga dice cosa manca.","La destinazione si cerca dentro i passi. Se Google non risponde, la scrivi a mano e il viaggio si crea lo stesso.","\"Aggiungi un'altra città\" compare dopo la prima; \"Carica una tua foto\" una volta sola; Hikari ti accoglie nella pagina \"pronto!\"."],

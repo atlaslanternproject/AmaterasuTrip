@@ -16864,6 +16864,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For now you can connect Google Drive.'**
   String get createTripStorageSubtitleV2;
+
+  /// No description provided for @mapProblemHikariV2.
+  ///
+  /// In en, this message translates to:
+  /// **'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.'**
+  String get mapProblemHikariV2;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

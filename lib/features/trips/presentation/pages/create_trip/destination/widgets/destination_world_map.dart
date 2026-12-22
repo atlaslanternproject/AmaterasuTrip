@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/maps/amaterasu_map_problem.dart';
 import 'package:amaterasutrip/core/maps/amaterasu_map_style.dart';
 import 'package:amaterasutrip/core/maps/amaterasu_two_finger_gesture.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -353,6 +355,9 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                   ],
                 ),
               ),
+              // Ottavo giro, blocco B: stato con Hikari al posto dell'errore di Google.
+              if (amaterasuMappaRipiegoEnabled)
+                const Positioned.fill(child: AmaterasuMapProblem()),
             ],
           ),
         ),

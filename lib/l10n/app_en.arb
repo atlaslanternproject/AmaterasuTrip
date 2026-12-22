@@ -3173,5 +3173,6 @@
   "createTripReadyHikari": "The trip is ready! From here you can invite your companions or add the first stay.",
   "pasteHintShortV2": "From the email: dates, times and codes",
   "createTripStorageSectionV2": "Trip archive",
-  "createTripStorageSubtitleV2": "For now you can connect Google Drive."
+  "createTripStorageSubtitleV2": "For now you can connect Google Drive.",
+  "mapProblemHikariV2": "The map does not open right now. The rest of the trip works and Directions still opens Google Maps."
 }

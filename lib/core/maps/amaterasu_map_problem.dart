@@ -2,6 +2,7 @@
 // script di Google Maps non si carica (con Riprova) o se Google rifiuta la
 // chiave per questo indirizzo, al posto della mappa grigia di Google.
 // Controlla il rifiuto ogni secondo per i primi 30 secondi, poi smette.
+// Ottavo giro, blocco B: con qualsiasi errore, sempre Hikari e un testo solo.
 
 import 'dart:async';
 
@@ -32,12 +33,14 @@ class _AmaterasuMapProblemState extends State<AmaterasuMapProblem> {
   Timer? _timer;
   bool _refused = false;
 
+  bool get _on => amaterasuKitPaginaEnabled || amaterasuMappaRipiegoEnabled;
+
   bool _check() => (widget.authFailed ?? () => googleMapsAuthFailed)();
 
   @override
   void initState() {
     super.initState();
-    if (!amaterasuKitPaginaEnabled) return;
+    if (!_on) return;
     _refused = _check();
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (_check()) {
@@ -63,9 +66,13 @@ class _AmaterasuMapProblemState extends State<AmaterasuMapProblem> {
           child: Padding(
             padding: const EdgeInsets.all(AmaterasuSpacing.lg),
             child: AmaterasuErrorBox(
-              message: message,
+              message: amaterasuMappaRipiegoEnabled
+                  ? AppLocalizations.of(context)!.mapProblemHikariV2
+                  : message,
               code: code,
               onRetry: onRetry,
+              hikari: amaterasuMappaRipiegoEnabled,
+              codeClosed: amaterasuMappaRipiegoEnabled,
             ),
           ),
         ),
@@ -73,7 +80,7 @@ class _AmaterasuMapProblemState extends State<AmaterasuMapProblem> {
 
   @override
   Widget build(BuildContext context) {
-    if (!amaterasuKitPaginaEnabled) return const SizedBox.shrink();
+    if (!_on) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
     if (_refused) return _box(l10n.mapProblemKey, 'maps-auth');
     return ValueListenableBuilder<String?>(

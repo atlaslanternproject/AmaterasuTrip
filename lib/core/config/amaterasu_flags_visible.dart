@@ -330,3 +330,8 @@ const bool amaterasuPiccoliEnabled = amaterasuPreview;
 /// dentro i passi (o scritta a mano se Google non risponde) e una riga che
 /// dice cosa manca sotto "Avanti".
 const bool amaterasuNuovoViaggioEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco B (G2): con qualsiasi errore di Google Maps (anche
+/// la chiave rifiutata per l'indirizzo) al posto della mappa compare
+/// sempre lo stato con Hikari, in Itinerario, Mappa e Scegli destinazione.
+const bool amaterasuMappaRipiegoEnabled = amaterasuPreview;
