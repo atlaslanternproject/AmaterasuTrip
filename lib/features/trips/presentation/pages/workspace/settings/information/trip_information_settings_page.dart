@@ -2,6 +2,7 @@
 // valuta e copertina.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_currency_shown.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -232,7 +233,9 @@ class _TripInformationSettingsPageState
             icon: Icons.currency_exchange_rounded,
             label: l10n.tripInformationCurrency,
             onTap: () => _editCurrency(trip),
-            value: trip.currency.toUpperCase(),
+            value: amaterasuTestiLancioEnabled
+                ? amaterasuCurrencyShown(trip.currency)
+                : trip.currency.toUpperCase(),
             showDivider: false,
           ),
         ],

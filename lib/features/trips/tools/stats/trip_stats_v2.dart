@@ -3,6 +3,7 @@
 // distanza per giorno e "In breve" (ristoranti e spese, con Vedi Spese).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_distance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,7 +87,7 @@ class TripStatsTop extends ConsumerWidget {
             tripStatsNumber('visited', '${s.visited}', l10n.statsVisitedPlaces),
             tripStatsNumber(
               'km',
-              TripItineraryLogic.distanceLabel(total, units),
+              tripItineraryDistance(context, total, units),
               l10n.statsKm,
             ),
           ],

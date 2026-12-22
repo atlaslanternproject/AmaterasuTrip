@@ -3,6 +3,7 @@
 // gli elementi del viaggio letti su richiesta. Si può anche togliere.
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,7 +56,7 @@ class TripNoteLinkField extends StatelessWidget {
                       color: AmaterasuColors.accentGold,
                     ),
                     const SizedBox(width: AmaterasuSpacing.sm),
-                    Expanded(child: Text(current.name)),
+                    Expanded(child: Text(amaterasuShownName(current.name))),
                   ],
                 ),
         ),
@@ -104,7 +105,7 @@ class _TargetsSheet extends ConsumerWidget {
                           TripNoteLabels.sectionIcon(target.section),
                           color: AmaterasuColors.accentGold,
                         ),
-                        title: Text(target.name),
+                        title: Text(amaterasuShownName(target.name)),
                         subtitle: Text(
                           TripNoteLabels.section(target.section, l10n),
                         ),

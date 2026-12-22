@@ -7,6 +7,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_distance.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -59,7 +60,7 @@ class TripItineraryLeg extends StatelessWidget {
     if (!tripItineraryShowsLeg(from, to)) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
     final km = TripItineraryLogic.distanceKm(from.place, to.place)!;
-    final distance = TripItineraryLogic.distanceLabel(km, actions.units);
+    final distance = tripItineraryDistance(context, km, actions.units);
     final walk = tripItineraryWalkMinutes(km);
     final gap = tripItineraryGapMinutes(from, to);
     final v2 = amaterasuItineraryV2Enabled;

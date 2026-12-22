@@ -79,7 +79,10 @@ extension _ItineraryScreenActions on _State {
         ),
       ),
       canDelete: (i) => i.createdByUid == _uid || ownerUid == _uid,
-      sleepOf: (d) => tripItinerarySleepAt(catalog, d),
+      sleepOf: (d) => switch (tripItinerarySleepAt(catalog, d)) {
+        final s? => amaterasuShownName(s),
+        null => null,
+      },
       transitOf: amaterasuTripDataV2Enabled
           ? (d) => tripItineraryTransitAt(catalog, d)
           : null,

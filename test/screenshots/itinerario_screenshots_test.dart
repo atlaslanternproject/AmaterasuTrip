@@ -15,6 +15,7 @@ import 'package:amaterasutrip/features/trips/map/trip_map_sources.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dart';
+import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,7 +63,17 @@ void main() {
             (id) async => (
               points: const <TripMapPoint>[],
               withoutPosition: const <TripItineraryRef>[],
-              catalog: itineraryCatalog,
+              catalog: [
+                ...itineraryCatalog,
+                // Nono giro, blocco F: un nome tutto maiuscolo nei giorni.
+                TripItineraryRef(
+                  section: TripSearchSection.stays,
+                  refId: 'nikko',
+                  title: 'HOTEL NIKKO HIMEJI',
+                  day: itineraryStart,
+                  endDay: itineraryDay(2),
+                ),
+              ],
             ),
           ),
           tripMapCanvasProvider.overrideWithValue(_mapStandIn),

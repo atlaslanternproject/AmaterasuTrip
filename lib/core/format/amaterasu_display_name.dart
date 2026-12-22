@@ -9,8 +9,11 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 /// name does not change).
 String amaterasuShownName(String name) => amaterasuDisplayName(
   name,
-  soften: amaterasuTitoliNomiEnabled || amaterasuAncoraVeriEnabled,
-  mixed: amaterasuAncoraVeriEnabled,
+  soften:
+      amaterasuTitoliNomiEnabled ||
+      amaterasuAncoraVeriEnabled ||
+      amaterasuTestiLancioEnabled,
+  mixed: amaterasuAncoraVeriEnabled || amaterasuTestiLancioEnabled,
 );
 
 String amaterasuDisplayName(

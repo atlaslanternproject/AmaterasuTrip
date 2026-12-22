@@ -4,6 +4,7 @@
 // si spuntano direttamente. Qui anche nomi e icone delle sezioni collegabili.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -90,7 +91,7 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
         TripSectionLine(
           TripNoteLabels.sectionIcon(link.section),
           l10n.noteLinkedTo(
-            link.name,
+            amaterasuShownName(link.name),
             TripNoteLabels.section(link.section, l10n),
           ),
           key: Key('note-linked-${note.id}'),

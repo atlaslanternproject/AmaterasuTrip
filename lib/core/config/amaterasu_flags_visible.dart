@@ -414,3 +414,8 @@ const bool amaterasuBordiLancioEnabled = amaterasuPreview;
 /// "Oggi", un solo nome "Conti" e, sul computer, una sola fila dei giorni
 /// nell'Itinerario (la colonna a sinistra, senza le pillole).
 const bool amaterasuDoppioniEnabled = amaterasuPreview;
+
+/// Nono giro, blocco F: testi pronti per il lancio. "EUR · euro" in
+/// Informazioni, nomi in maiuscolo leggibili anche in Note e nei giorni
+/// dell'Itinerario, distanze dei tratti a piedi con la virgola.
+const bool amaterasuTestiLancioEnabled = amaterasuPreview;

@@ -4,6 +4,7 @@
 // notte e il tempo a piedi dalla voce prima (solo tra luoghi vicini).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_distance.dart';
 
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_point_sheet.dart';
@@ -65,7 +66,7 @@ class TripItineraryInfoSheet extends StatelessWidget {
             Icons.directions_walk_rounded,
             l10n.itineraryWalkMinutes(
               tripItineraryWalkMinutes(km),
-              TripItineraryLogic.distanceLabel(km, actions.units),
+              tripItineraryDistance(context, km, actions.units),
             ),
           ),
       ],

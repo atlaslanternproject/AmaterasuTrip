@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -23,7 +24,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 String tripNoteTaxiText(List<TripStay> stays) => {
   for (final s in stays)
     if (s.isActive && (s.address?.trim().isNotEmpty ?? false))
-      '${s.name}: ${s.address!.trim()}',
+      '${amaterasuShownName(s.name)}: ${s.address!.trim()}',
 }.join('\n');
 
 class TripNoteAutoCards extends ConsumerWidget {
