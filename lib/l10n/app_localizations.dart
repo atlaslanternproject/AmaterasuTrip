@@ -17206,6 +17206,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save the dates'**
   String get tripDatesOutsideSaveA;
+
+  /// No description provided for @tripNotFoundTitleB.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip no longer exists'**
+  String get tripNotFoundTitleB;
+
+  /// No description provided for @tripNotFoundBodyB.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or you are no longer part of the group.'**
+  String get tripNotFoundBodyB;
+
+  /// No description provided for @tripNotFoundBackB.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to trips'**
+  String get tripNotFoundBackB;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

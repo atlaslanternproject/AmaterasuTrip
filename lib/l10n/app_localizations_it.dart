@@ -9610,4 +9610,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripDatesOutsideSaveA => 'Salva le date';
+
+  @override
+  String get tripNotFoundTitleB => 'Questo viaggio non esiste più';
+
+  @override
+  String get tripNotFoundBodyB => 'Forse è stato cancellato, oppure non fai più parte del gruppo.';
+
+  @override
+  String get tripNotFoundBackB => 'Torna ai viaggi';
 }

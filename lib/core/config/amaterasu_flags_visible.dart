@@ -393,3 +393,8 @@ const bool amaterasuGiorniDataEnabled = amaterasuPreview;
 /// sola regola in Shopping, una sola fonte per i totali di Home, Statistiche
 /// e Spese, e le spese fuori dalle date contate con un avviso.
 const bool amaterasuDatiGiustiEnabled = amaterasuPreview;
+
+/// Nono giro, blocco B (G17): un viaggio cancellato o senza permesso mostra
+/// Hikari con "Questo viaggio non esiste più" e "Torna ai viaggi", anche
+/// dai link alle sezioni, mai il sole che gira per sempre.
+const bool amaterasuViaggioNonTrovatoEnabled = amaterasuPreview;

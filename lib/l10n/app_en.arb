@@ -3247,5 +3247,8 @@
   "tripDatesOutsideAndA": "{a} and {b}",
   "@tripDatesOutsideAndA": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
   "tripDatesOutsideTitleA": "Something stays outside the dates",
-  "tripDatesOutsideSaveA": "Save the dates"
+  "tripDatesOutsideSaveA": "Save the dates",
+  "tripNotFoundTitleB": "This trip no longer exists",
+  "tripNotFoundBodyB": "It may have been deleted, or you are no longer part of the group.",
+  "tripNotFoundBackB": "Back to trips"
 }

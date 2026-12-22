@@ -10,7 +10,9 @@ import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_bottom_bar.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_phase.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_missing_provider.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
+import 'trip_not_found_view.dart';
 import 'trip_phase_destinations.dart';
 import 'trip_quick_add.dart';
 import 'trip_side_bar.dart';
@@ -46,6 +48,11 @@ class TripWorkspaceShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // A trip opened from a link is also a first real page (Extra G).
     WidgetsBinding.instance.addPostFrameCallback((_) => amaterasuAppReady());
+    // Nono giro, blocco B (G17): a trip that is gone, never the endless sun.
+    if (amaterasuViaggioNonTrovatoEnabled &&
+        ref.watch(tripMissingProvider(tripId)).asData?.value == true) {
+      return const TripNotFoundView();
+    }
     final section = _currentSection;
     final voices = amaterasuPhaseNavigationEnabled
         ? _phaseVoices(context, ref)

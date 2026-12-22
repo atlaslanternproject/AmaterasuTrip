@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.200.0",
+      "date": "2026-12-22",
+      "it": ["Se apri il link di un viaggio cancellato, o di cui non fai più parte, Hikari te lo dice e ti riporta ai Viaggi. Non resti più ad aspettare.","Vale anche per i link alle sezioni del viaggio."],
+      "en": ["If you open the link of a deleted trip, or one you are no longer part of, Hikari tells you and takes you back to Trips. No more endless waiting.","The same goes for links to the trip sections."]
+    },
+    {
       "version": "1.199.0",
       "date": "2026-12-22",
       "it": ["In Shopping un acquisto con la spesa collegata è \"Comprato\" ovunque: niente più \"Segna comprato\" e il contatore in alto lo conta.","La Home e le Statistiche mostrano le stesse spese della pagina Spese, anche subito dopo una Spesa veloce.","Se una spesa cade fuori dalle date del viaggio, conta lo stesso e in Spese una riga lo dice.","Quando cambi le date del viaggio, Hikari ti avvisa se qualche tappa o spesa resta fuori."],
