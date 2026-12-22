@@ -409,3 +409,8 @@ const bool amaterasuPannelliMappaEnabled = amaterasuPreview;
 /// viaggio che non coprono la valuta, importi mai a capo da soli, Viaggi
 /// allineati al titolo e niente alone scuro sotto il popup.
 const bool amaterasuBordiLancioEnabled = amaterasuPreview;
+
+/// Nono giro, blocco E: doppioni che confondono. Durante una sola card
+/// "Oggi", un solo nome "Conti" e, sul computer, una sola fila dei giorni
+/// nell'Itinerario (la colonna a sinistra, senza le pillole).
+const bool amaterasuDoppioniEnabled = amaterasuPreview;

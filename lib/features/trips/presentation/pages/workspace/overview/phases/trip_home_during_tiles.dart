@@ -33,10 +33,14 @@ class TripHomeDuringTiles extends ConsumerWidget {
     super.key,
     required this.tripId,
     required this.now,
+    this.dayText,
   });
 
   final String tripId;
   final DateTime now;
+
+  /// Nono giro, blocco E: "Giorno 3 di 10" inside the card "Oggi".
+  final String? dayText;
 
   Future<void> _addExpense(BuildContext context, WidgetRef ref) async {
     final api = ref.read(tripStaysBudgetApiProvider(tripId));
@@ -90,8 +94,13 @@ class TripHomeDuringTiles extends ConsumerWidget {
     const style = TextStyle(color: AmaterasuColors.textPrimary);
     return Column(
       children: [
-        if (data != null)
-          TripHomeTodayTile(tripId: tripId, data: data, now: now),
+        if (data != null || dayText != null)
+          TripHomeTodayTile(
+            tripId: tripId,
+            data: data ?? const TripHomeDuring(),
+            now: now,
+            dayText: dayText,
+          ),
         if (time != null || (country?.emergency.isNotEmpty ?? false))
           TripHomeTile(
             key: const Key('trip-home-place'),

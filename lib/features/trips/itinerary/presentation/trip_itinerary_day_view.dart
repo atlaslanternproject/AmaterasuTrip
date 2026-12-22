@@ -39,7 +39,11 @@ class TripItineraryDayView extends StatefulWidget {
     required this.filtered,
     required this.onReorder,
     this.tripId = '',
+    this.strip = true,
   });
+
+  /// Nono giro, blocco E: false next to the column of days (computer).
+  final bool strip;
 
   final List<TripItineraryItem> all, shown;
   final List<DateTime> days;
@@ -77,8 +81,12 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
         : TripItineraryLogic.ofDay(widget.shown, _day);
     return Column(
       children: [
+        // Nono giro, blocco E: the column of days is enough (the strip
+        // stays only for the elements outside the dates).
+        if (!widget.strip && outside.isEmpty)
+          const SizedBox.shrink()
         // Ottavo giro, blocco K2: the common pills with the dates.
-        if (amaterasuGiorniDataEnabled)
+        else if (amaterasuGiorniDataEnabled)
           TripDayPills(
             keyPrefix: 'itinerary-strip',
             days: widget.days,

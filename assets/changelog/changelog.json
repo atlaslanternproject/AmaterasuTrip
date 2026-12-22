@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.203.0",
+      "date": "2026-12-22",
+      "it": ["Durante il viaggio la Home ha una sola card \"Oggi\", con il giorno del viaggio e gli impegni.","I conti si chiamano \"Conti\" ovunque.","Sul computer l'Itinerario ha una sola fila di giorni: la colonna a sinistra."],
+      "en": ["During the trip the Home has one \"Today\" card, with the day of the trip and the plans.","Accounts are called \"Accounts\" everywhere.","On the computer the Itinerary has one row of days: the column on the left."]
+    },
+    {
       "version": "1.202.0",
       "date": "2026-12-22",
       "it": ["Nella barra laterale le date del viaggio vanno su due righe e non si tagliano più.","La riga dei giorni sfuma sul lato dove ce ne sono altri: si capisce che scorre.","Nel Nuovo viaggio i risultati della ricerca non coprono più la valuta, e il popup non ha più un riquadro scuro dietro.","Gli importi non vanno più a capo da soli, e in Viaggi le card sono allineate al titolo."],

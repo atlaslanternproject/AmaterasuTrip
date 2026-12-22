@@ -108,6 +108,7 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
             actions: actions,
             filtered: filtered,
             onReorder: onReorder,
+            strip: !amaterasuDoppioniEnabled,
           ),
         ),
         if (board)

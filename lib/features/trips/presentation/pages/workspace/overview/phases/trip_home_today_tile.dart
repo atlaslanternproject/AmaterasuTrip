@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'trip_home_during_data.dart';
 import 'trip_home_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class TripHomeTodayTile extends StatelessWidget {
   const TripHomeTodayTile({
@@ -21,7 +22,11 @@ class TripHomeTodayTile extends StatelessWidget {
     required this.tripId,
     required this.data,
     required this.now,
+    this.dayText,
   });
+
+  /// Nono giro, blocco E: "Giorno 3 di 10" on top (one card "Oggi").
+  final String? dayText;
 
   final String tripId;
   final TripHomeDuring data;
@@ -70,6 +75,19 @@ class TripHomeTodayTile extends StatelessWidget {
           : Icons.today_outlined),
       title: l10n.tripHomeTodayTitle,
       children: [
+        if (dayText case final text?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.xs),
+            child: Text(
+              text,
+              key: const Key('trip-home-day'),
+              style: const TextStyle(
+                color: AmaterasuColors.accentGold,
+                fontSize: AmaterasuTextSize.number,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
         if (today.isEmpty)
           Text(
             l10n.tripHomeTodayEmpty,

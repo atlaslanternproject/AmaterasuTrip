@@ -137,9 +137,14 @@ class TripHomeDebtsTile extends ConsumerWidget {
           ? Icons.handshake_rounded
           : Icons.handshake_outlined),
       title: after
-          ? l10n.tripHomeDebtsAfter
+          // Nono giro, blocco E: one name for the accounts everywhere.
+          ? (amaterasuDoppioniEnabled
+                ? l10n.speseContiTitle
+                : l10n.tripHomeDebtsAfter)
           : (amaterasuFormattatoriEnabled
-                ? l10n.glossDebtsTitle
+                ? (amaterasuDoppioniEnabled
+                      ? l10n.speseContiTitle
+                      : l10n.glossDebtsTitle)
                 : l10n.tripHomeDebtsTitle),
       onTap: () => context.go('/trips/$tripId/more/expenses'),
       children: [

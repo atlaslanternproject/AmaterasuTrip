@@ -114,12 +114,22 @@ class _TripOverviewContent extends StatelessWidget {
       const SizedBox(height: AmaterasuSpacing.md),
       if (amaterasuPhasesV2Enabled && phase == TripHomePhase.before)
         TripHomeBeforeNumbers(trip: trip, now: now)
-      else
+      // Nono giro, blocco E: during the trip one card "Oggi" only.
+      else if (!(amaterasuDoppioniEnabled && phase == TripHomePhase.during))
         TripHomeCountdown(trip: trip, phase: phase, now: now),
       if (phase == TripHomePhase.before)
         TripHomeBeforeTiles(trip: trip, now: now),
       if (phase == TripHomePhase.during)
-        TripHomeDuringTiles(tripId: trip.id, now: now),
+        TripHomeDuringTiles(
+          tripId: trip.id,
+          now: now,
+          dayText: amaterasuDoppioniEnabled
+              ? AppLocalizations.of(context)!.tripsDayProgress(
+                  tripHomeDayOf(trip, now).$1,
+                  tripHomeDayOf(trip, now).$2,
+                )
+              : null,
+        ),
       if (phase == TripHomePhase.after) TripHomeAfterTiles(trip: trip),
       TripHomeDebtsTile(tripId: trip.id, after: phase == TripHomePhase.after),
       if (phase != TripHomePhase.after)
