@@ -28,4 +28,23 @@ void main() {
       expect(find.byKey(const Key('create-trip-popup-hikari')), findsOneWidget);
     }, skip: !amaterasuPreview);
   }
+
+  // Nono giro, blocco G: il calendario a intervallo in un popup al centro.
+  testWidgets('calendario 1440', (tester) async {
+    await screenshot(
+      tester,
+      const CreateTripPage(),
+      const Size(1440, 900),
+      'nuovo_viaggio_1440x900',
+    );
+    await tester.tap(find.byKey(const Key('create-trip-dates')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.byKey(const Key('create-trip-dates-popup')), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../docs/v2.0.0/screenshot/calendario_1440x900.png'),
+    );
+  }, skip: !amaterasuPreview);
 }

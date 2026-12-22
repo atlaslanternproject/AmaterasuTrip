@@ -44,7 +44,7 @@ class TripDateRangeField extends StatelessWidget {
               child: ConstrainedBox(
                 key: const Key('create-trip-dates-popup'),
                 constraints: const BoxConstraints(
-                  maxWidth: AmaterasuLayout.messageMaxWidth,
+                  maxWidth: AmaterasuLayout.popupMaxWidth,
                   maxHeight: AmaterasuLayout.calendarMaxHeight,
                 ),
                 child: Padding(
