@@ -12,6 +12,7 @@ import 'trip_section_view_selector.dart';
 
 export 'trip_section_view_memory.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_fit_row.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// One group of choices; [selected] is the code of the chosen option and
@@ -144,35 +145,49 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
             AmaterasuSpacing.md,
             AmaterasuSpacing.legacy10,
           ),
-          child: Flex(
-            // Step 6g: "Filtri" on the left and Card / Elenco on the right,
-            // in one row (amaterasuHeaderViewSwitchEnabled).
-            direction: amaterasuHeaderViewSwitchEnabled
-                ? Axis.horizontal
-                : Axis.vertical,
-            crossAxisAlignment: amaterasuHeaderViewSwitchEnabled
-                ? CrossAxisAlignment.center
-                : CrossAxisAlignment.start,
-            children: [
-              if (groups.isNotEmpty)
-                amaterasuHeaderViewSwitchEnabled
-                    ? Expanded(child: _filterBar(sortLabel))
-                    : _filterBar(sortLabel)
-              else if (amaterasuHeaderViewSwitchEnabled)
-                const Spacer(),
-              widget.views ??
-                  TripSectionViewSelector(
-                    keyPrefix: widget.keyPrefix,
-                    view: widget.view,
-                    onChanged: widget.onView,
-                    listLabel: widget.listLabel,
-                  ),
-            ],
-          ),
+          child: amaterasuHeaderViewSwitchEnabled
+              ? _oneRow(sortLabel)
+              : Flex(
+                  // Step 6g: "Filtri" on the left and Card / Elenco on the right,
+                  // in one row (amaterasuHeaderViewSwitchEnabled).
+                  direction: amaterasuHeaderViewSwitchEnabled
+                      ? Axis.horizontal
+                      : Axis.vertical,
+                  crossAxisAlignment: amaterasuHeaderViewSwitchEnabled
+                      ? CrossAxisAlignment.center
+                      : CrossAxisAlignment.start,
+                  children: [
+                    if (groups.isNotEmpty)
+                      amaterasuHeaderViewSwitchEnabled
+                          ? Expanded(child: _filterBar(sortLabel))
+                          : _filterBar(sortLabel)
+                    else if (amaterasuHeaderViewSwitchEnabled)
+                      const Spacer(),
+                    _views,
+                  ],
+                ),
         ),
       ),
     );
   }
+
+  Widget get _views =>
+      widget.views ??
+      TripSectionViewSelector(
+        keyPrefix: widget.keyPrefix,
+        view: widget.view,
+        onChanged: widget.onView,
+        listLabel: widget.listLabel,
+      );
+
+  /// Step 6g: "Filtri" on the left and Card / Elenco on the right, in one
+  /// row; lancio 2.0.0: Card / Elenco go below when "Filtri" would not fit.
+  Widget _oneRow(String? sortLabel) => AmaterasuFitRow(
+    start: widget.groups.isNotEmpty
+        ? _filterBar(sortLabel)
+        : const SizedBox.shrink(),
+    end: _views,
+  );
 
   Widget _filterBar(String? sortLabel) {
     final groups = widget.groups;

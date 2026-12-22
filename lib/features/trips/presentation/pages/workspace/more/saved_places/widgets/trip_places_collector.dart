@@ -43,7 +43,12 @@ class TripPlacesCollector extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final data = ref.watch(tripMapDataProvider(tripId));
     final catalog = data.asData?.value.catalog;
-    if (catalog == null) return const Center(child: AmaterasuLoader());
+    if (catalog == null) {
+      // Lancio 2.0.0: if the other sections cannot be read, the saved
+      // places of always (their own data) instead of a sun that never stops.
+      if (data.hasError) return savedList;
+      return const Center(child: AmaterasuLoader());
+    }
     final places = tripCollectPlaces(catalog);
     final sections = [
       for (final s in TripSearchSection.values)
