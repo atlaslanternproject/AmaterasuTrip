@@ -91,8 +91,9 @@ Prossimo: fase 1 di docs/v2.0.0/LANCIO.md (fondamenta invisibili).
 
 ## Mascotte Hikari
 - Immagini in assets/mascot/hikari_<espressione>.webp (512 px, fondo
-  trasparente). Generate con AI per conto di Yato: da sostituire con immagini
-  con diritti chiari prima della 2.0.0.
+  trasparente). Generate con AI per conto di Yato. Decisione di Yato del
+  22/12/2026: la 2.0.0 esce con queste immagini; vanno sostituite con
+  immagini dai diritti chiari prima di vendere l'app.
 - Un solo componente (AmaterasuMascot) e un solo posto per gli abbinamenti
   argomento -> espressione (hikari_mood.dart). Hikari non scrive mai da sola:
   tutto quello che dice sta in app_it.arb / app_en.arb, scritto a mano.

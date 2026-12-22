@@ -6,13 +6,17 @@
 export 'amaterasu_flags_ui.dart';
 export 'amaterasu_flags_visible.dart';
 
-/// Anteprima della 2.0.0 (15/12/2026): spenta di serie. Con
+/// Interfaccia della 2.0.0: nata come anteprima (15/12/2026), accesa per
+/// tutti con il lancio del 22/12/2026. Con
+/// `--dart-define=AMATERASU_ANTEPRIMA=false` torna l'interfaccia di prima
+/// (piano B di docs/v2.0.0/PIANO-LANCIO.md). Prima, con
 /// `flutter run -d chrome --dart-define=AMATERASU_ANTEPRIMA=true` si
 /// accendono insieme tutti gli interruttori nuovi della 2.0.0 (grafica,
 /// Hikari, Spese v2, avviso di versione, pulizia del dispositivo). Non
 /// accende i Collegamenti (servono le regole pubblicate) né Discord.
 /// Elenco completo in docs/v2.0.0/ANTEPRIMA.md (file locale).
-const bool amaterasuPreview = bool.fromEnvironment('AMATERASU_ANTEPRIMA');
+const bool amaterasuPreview =
+    bool.fromEnvironment('AMATERASU_ANTEPRIMA', defaultValue: true);
 
 /// Avviso "Nuova versione disponibile" sul sito (14/12/2026).
 /// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero

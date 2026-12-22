@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "2.0.0",
+      "date": "2026-12-22",
+      "it": ["Amaterasu Trip 2.0: una grafica nuova, più chiara sul telefono e sul computer.","Ti accoglie Hikari, che ti aiuta nelle sezioni vuote, negli errori e nel giro di benvenuto.","Home del viaggio divisa in Prima, Durante e Dopo, con Itinerario, mappa e sezioni rinnovate.","Spese nuove: quanto hai speso tu e il gruppo, conti più chiari e modifiche di gruppo che valgono da sole dopo 3 giorni senza rifiuti.","Se la rete cade mentre usi il sito, i viaggi scaricati restano consultabili.","Un avviso ti dice quando c'è una versione nuova del sito."],
+      "en": ["Amaterasu Trip 2.0: a new look, clearer on phone and computer.","Hikari welcomes you and helps in empty sections, errors and the welcome tour.","The trip Home is split into Before, During and After, with a renewed Itinerary, map and sections.","New Expenses: how much you and the group spent, clearer balances, and group changes that apply by themselves after 3 days without objections.","If the connection drops while you use the site, downloaded trips stay readable.","A notice tells you when a new version of the site is out."]
+    },
+    {
       "version": "1.206.0",
       "date": "2026-12-22",
       "it": ["Se apri il link di un altro viaggio, ogni sezione mostra subito i dati del viaggio giusto, anche Spese.","Sul telefono i pulsanti dello zoom della mappa stanno in alto a destra e non finiscono sotto il \"+\".","I link mostrano solo il sito, per esempio \"amazon.it\". Più link dello stesso sito si distinguono con parole chiare."],
