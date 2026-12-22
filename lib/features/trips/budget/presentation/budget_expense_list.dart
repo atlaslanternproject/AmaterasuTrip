@@ -17,6 +17,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_card_line.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_day_groups.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 part 'budget_expense_list_labels.dart';
 
@@ -144,7 +145,9 @@ class BudgetExpenseList extends StatelessWidget {
 
                   final category = data['category']?.toString() ?? 'other';
 
-                  final rawTitle = (data['title']?.toString() ?? '').trim();
+                  final rawTitle = amaterasuShownName(
+                    (data['title']?.toString() ?? '').trim(),
+                  );
 
                   final title = rawTitle.isNotEmpty
                       ? rawTitle

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.195.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima il verde di \"fatto\" diventa un oro caldo, come il resto dei colori.","I nomi scritti tutti in maiuscolo si leggono con le iniziali maiuscole in ogni sezione; le sigle brevi restano.","Un link che porta alla stessa pagina compare una volta sola.","In Viaggi, sul telefono, il \"+\" è lo stesso pulsante delle altre pagine."],
+      "en": ["In preview the green of \"done\" becomes a warm gold, like the other colours.","Names written all in capitals read with capital initials in every section; short codes stay.","A link to the same page appears only once.","In Trips, on the phone, the \"+\" is the same button as on the other pages."]
+    },
+    {
       "version": "1.194.0",
       "date": "2026-12-22",
       "it": ["In anteprima ogni cosa si dice una volta sola per schermata.","Nella Bucket list i voti mancanti si leggono sulla card, senza contarli due volte.","Trasporti e alloggi dicono \"Tramite\" accanto allo stato \"Prenotato\".","L'ordine degli alloggi resta nei Filtri; Home, Spese e Cerca non ripetono le stesse righe."],

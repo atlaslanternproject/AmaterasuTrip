@@ -24,6 +24,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 
 part 'trips_page_header.dart';
 part 'trips_page_parts.dart';
@@ -46,6 +47,16 @@ class TripsPage extends ConsumerWidget {
         if (amaterasuTripsListV2Enabled) {
           return Scaffold(
             backgroundColor: AmaterasuColors.background,
+            // Ottavo giro, blocco I: the common 60x60 "+" on the phone.
+            floatingActionButton: amaterasuAncoraVeriEnabled
+                ? amaterasuFloatingAdd(
+                    context,
+                    keyPrefix: 'trips',
+                    label: l10n.tripsNewTrip,
+                    onAdd: () => context.push('/trips/create'),
+                    adaptive: true,
+                  )
+                : null,
             body: SafeArea(bottom: false, child: TripsV2View(trips: trips)),
           );
         }

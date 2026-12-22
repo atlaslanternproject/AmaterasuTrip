@@ -15,7 +15,11 @@ class AmaterasuColors {
   static const border = Color(0x26FFFFFF);
   static const white = Colors.white;
   static const white54 = Colors.white54;
-  static const success = Color(0xFF3DBE6C);
+  // Ottavo giro, blocco I (P35, R5): "done" and "booked" in a warm
+  // Amaterasu tone, no green outside the palette.
+  static const success = amaterasuAncoraVeriEnabled
+      ? Color(0xFFF2B45C)
+      : Color(0xFF3DBE6C);
   static const error = Color(0xFFE25555);
 
   // ---------------------------------------------------------------

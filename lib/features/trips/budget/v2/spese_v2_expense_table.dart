@@ -16,6 +16,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dar
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_sort_header.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_table_sort.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 class SpeseV2ExpenseTable extends StatefulWidget {
   const SpeseV2ExpenseTable({
@@ -60,7 +61,9 @@ class _TableState extends State<SpeseV2ExpenseTable> {
     bool it,
     Map<String, String> names,
   ) => switch (c) {
-    SpeseV2Column.title => (data['title']?.toString() ?? '').trim(),
+    SpeseV2Column.title => amaterasuShownName(
+      (data['title']?.toString() ?? '').trim(),
+    ),
     SpeseV2Column.category => _category(data['category']?.toString(), it),
     SpeseV2Column.payer => speseV2PayersOf(data, names),
     SpeseV2Column.status => speseV2StatusLabel(data, it),

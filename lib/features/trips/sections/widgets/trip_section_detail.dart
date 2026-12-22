@@ -19,6 +19,7 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_section_card_parts.dart';
 import 'trip_section_detail_when.dart';
 import 'trip_section_entry.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 /// Height of the picture at the top of the sheet.
 const double tripSectionDetailImageHeight = 200;
@@ -92,7 +93,7 @@ class TripSectionDetail extends StatelessWidget {
         ),
         const SizedBox(height: AmaterasuSpacing.md),
         Text(
-          entry.title,
+          amaterasuShownName(entry.title),
           style: TextStyle(
             color: AmaterasuColors.textPrimary,
             fontFamily: AmaterasuFonts.title,

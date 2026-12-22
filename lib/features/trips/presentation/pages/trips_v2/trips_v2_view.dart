@@ -23,6 +23,7 @@ import '../../widgets/trip_section_title.dart';
 import 'trip_list_row.dart';
 import 'trips_v2_groups.dart';
 import 'trips_v2_toolbar.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 
 class TripsV2View extends StatefulWidget {
   const TripsV2View({super.key, required this.trips});
@@ -117,12 +118,22 @@ class _TripsV2ViewState extends State<TripsV2View> {
           ],
         ),
       ),
-      AmaterasuButton.primary(
-        key: const Key('trips-new'),
-        label: l10n.tripsNewTrip,
-        icon: Icons.add_rounded,
-        onPressed: () => context.push('/trips/create'),
-      ),
+      // Ottavo giro, blocco I: on the phone the common "+" at the bottom.
+      if (!amaterasuAncoraVeriEnabled)
+        AmaterasuButton.primary(
+          key: const Key('trips-new'),
+          label: l10n.tripsNewTrip,
+          icon: Icons.add_rounded,
+          onPressed: () => context.push('/trips/create'),
+        )
+      else
+        ?amaterasuHeaderAdd(
+          context,
+          keyPrefix: 'trips',
+          label: l10n.tripsNewTrip,
+          onAdd: () => context.push('/trips/create'),
+          adaptive: true,
+        ),
     ],
   );
 

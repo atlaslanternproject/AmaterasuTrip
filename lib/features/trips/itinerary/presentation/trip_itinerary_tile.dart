@@ -19,19 +19,22 @@ import 'trip_itinerary_thumb.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 export 'trip_itinerary_thumb.dart';
 
 /// Title of an item as shown: "Partenza da Venezia" for a transport part.
-String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) =>
-    switch (i.part) {
-      TripItineraryPart.departure => l10n.itineraryPartDeparture(i.title),
-      TripItineraryPart.stop => l10n.itineraryPartStop(i.title),
-      TripItineraryPart.arrival => l10n.itineraryPartArrival(i.title),
-      TripItineraryPart.checkIn => l10n.itineraryPartCheckIn(i.title),
-      TripItineraryPart.checkOut => l10n.itineraryPartCheckOut(i.title),
-      null => i.title,
-    };
+String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) {
+  final name = amaterasuShownName(i.title);
+  return switch (i.part) {
+    TripItineraryPart.departure => l10n.itineraryPartDeparture(name),
+    TripItineraryPart.stop => l10n.itineraryPartStop(name),
+    TripItineraryPart.arrival => l10n.itineraryPartArrival(name),
+    TripItineraryPart.checkIn => l10n.itineraryPartCheckIn(name),
+    TripItineraryPart.checkOut => l10n.itineraryPartCheckOut(name),
+    null => name,
+  };
+}
 
 class TripItineraryTile extends StatelessWidget {
   const TripItineraryTile({

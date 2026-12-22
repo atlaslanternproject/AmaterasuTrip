@@ -25,4 +25,19 @@ void main() {
       'HOTEL GRACERY',
     );
   });
+
+  test('mixed: long words in capitals soften, short codes stay', () {
+    expect(
+      amaterasuDisplayName(
+        'HUNTERS BAR in Akihabara TOKYO',
+        soften: true,
+        mixed: true,
+      ),
+      'Hunters BAR in Akihabara Tokyo',
+    );
+    expect(
+      amaterasuDisplayName('Volo JAL', soften: true, mixed: true),
+      'Volo JAL',
+    );
+  });
 }

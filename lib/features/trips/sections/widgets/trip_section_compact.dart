@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 class TripSectionCompactCard extends StatelessWidget {
   const TripSectionCompactCard({
@@ -164,7 +165,7 @@ class TripSectionDetailsRow extends StatelessWidget {
 }
 
 Widget _title(TripSectionEntry entry, double size, int lines) => Text(
-  entry.title,
+  amaterasuShownName(entry.title),
   maxLines: lines,
   overflow: TextOverflow.ellipsis,
   style: TextStyle(

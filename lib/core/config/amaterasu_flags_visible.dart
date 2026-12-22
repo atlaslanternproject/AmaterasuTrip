@@ -368,3 +368,8 @@ const bool amaterasuBugStatiEnabled = amaterasuPreview;
 /// Via i conteggi doppi dei voti, "Tramite" al posto di "Prenotato tramite",
 /// l'ordine solo nei Filtri, niente doppioni in Spese, Home e Cerca.
 const bool amaterasuUnaVoltaEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco I: le cose ancora vere della valutazione. Verde di
+/// riuscita caldo della palette, sempre e solo lo username (mai l'email),
+/// un link per pagina e il "+" di Viaggi uguale alle altre pagine.
+const bool amaterasuAncoraVeriEnabled = amaterasuPreview;

@@ -21,6 +21,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 class TripSectionCard extends StatelessWidget {
   const TripSectionCard({
@@ -160,7 +161,7 @@ class _Titles extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          entry.title,
+          amaterasuShownName(entry.title),
           maxLines: amaterasuCardStretteEnabled ? 2 : null,
           overflow: amaterasuCardStretteEnabled ? TextOverflow.ellipsis : null,
           style: TextStyle(
