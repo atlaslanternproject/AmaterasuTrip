@@ -78,7 +78,10 @@ extension _TripStaysListEntryV2 on _TripStaysListState {
     );
     return TripStayCardV2(
       stay: stay,
-      actions: actions,
+      // Ottavo giro, blocco F: the panel has the actions.
+      actions: amaterasuPannelloAggiungeEnabled && _panel
+          ? const SizedBox.shrink()
+          : actions,
       today: w.today,
       photo: w.view == TripStaysView.cards,
     );

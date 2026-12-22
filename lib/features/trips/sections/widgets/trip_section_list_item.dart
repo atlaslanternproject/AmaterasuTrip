@@ -67,6 +67,12 @@ extension _TripSectionListItem<T extends TripSectionItem>
         actions: actions,
         launch: launch,
         onEdit: () => onEdit(item),
+        // Ottavo giro, blocco F: the panel on the right adds the rest.
+        summary:
+            amaterasuPannelloAggiungeEnabled &&
+            amaterasuInfoPanelEnabled &&
+            AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+                AmaterasuFormat.desktop,
         footer: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

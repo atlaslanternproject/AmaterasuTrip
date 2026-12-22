@@ -36,6 +36,7 @@ class BucketCardV2 extends StatelessWidget {
     required this.voted,
     required this.members,
     required this.onVote,
+    this.showVotes = true,
     required this.actions,
   });
 
@@ -52,6 +53,9 @@ class BucketCardV2 extends StatelessWidget {
   final int voted;
   final int members;
   final ValueChanged<BucketPriority> onVote;
+
+  /// False when the panel on the right has the vote buttons.
+  final bool showVotes;
 
   /// The common row of actions (itinerary, edit, details).
   final Widget actions;
@@ -110,9 +114,11 @@ class BucketCardV2 extends StatelessWidget {
             style: label,
           ),
           const SizedBox(height: AmaterasuSpacing.sm2),
-          Text(l10n.bucketMyVoteV2, style: label),
-          const SizedBox(height: AmaterasuSpacing.xs),
-          BucketVoteButtons(id: id, myVote: myVote, onVote: onVote),
+          if (showVotes) ...[
+            Text(l10n.bucketMyVoteV2, style: label),
+            const SizedBox(height: AmaterasuSpacing.xs),
+            BucketVoteButtons(id: id, myVote: myVote, onVote: onVote),
+          ],
           const SizedBox(height: AmaterasuSpacing.sm2),
           Row(
             children: [

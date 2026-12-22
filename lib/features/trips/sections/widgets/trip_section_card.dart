@@ -1,6 +1,8 @@
 // Card grande di un elemento di una sezione, nello stile delle card degli
 // alloggi e della bucket list: foto Google facoltativa, icona, titolo,
 // sottotitolo, date evidenziate, etichette, dettagli, link e azioni.
+// Ottavo giro, blocco F: con [summary] (pannello a destra sul computer) solo
+// nome, date, stato e una riga; il resto lo aggiunge il pannello.
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
@@ -29,7 +31,11 @@ class TripSectionCard extends StatelessWidget {
     this.footer,
     this.launch,
     this.onEdit,
+    this.summary = false,
   });
+
+  /// Only name, dates, status and one line: the panel adds the rest.
+  final bool summary;
 
   final String keyPrefix;
   final TripSectionEntry entry;
@@ -85,9 +91,9 @@ class TripSectionCard extends StatelessWidget {
                   TripSectionCardBadge(icon: entry.icon),
                   const SizedBox(width: AmaterasuSpacing.legacy10),
                   Expanded(
-                    child: _Titles(entry: entry, wide: wide),
+                    child: _Titles(entry: entry, wide: wide, summary: summary),
                   ),
-                  if (onEdit != null)
+                  if (onEdit != null && !summary)
                     AmaterasuEditButton(
                       key: Key('$keyPrefix-edit-${entry.id}'),
                       onPressed: onEdit,
@@ -96,30 +102,38 @@ class TripSectionCard extends StatelessWidget {
               ),
               if (entry.chips.isNotEmpty) ...[
                 const SizedBox(height: AmaterasuSpacing.legacy10),
-                Wrap(spacing: 7, runSpacing: 7, children: entry.chips),
-              ],
-              // Short lines as pills (step 6f, behind a switch).
-              if (amaterasuCardPillsEnabled)
-                ...tripSectionPillsAndLines(entry.lines)
-              else
-                for (final line in entry.lines) TripSectionCardLine(line),
-              if (entry.links.isNotEmpty) ...[
-                const SizedBox(height: AmaterasuSpacing.legacy10),
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    for (final (label, url) in entry.links)
-                      AmaterasuLinkChip(
-                        link: url,
-                        label: label,
-                        launch: launch,
-                      ),
-                  ],
+                  spacing: 7,
+                  runSpacing: 7,
+                  children: summary
+                      ? entry.chips.take(1).toList()
+                      : entry.chips,
                 ),
               ],
-              ?footer,
-              Align(alignment: Alignment.centerRight, child: actions),
+              if (!summary) ...[
+                // Short lines as pills (step 6f, behind a switch).
+                if (amaterasuCardPillsEnabled)
+                  ...tripSectionPillsAndLines(entry.lines)
+                else
+                  for (final line in entry.lines) TripSectionCardLine(line),
+                if (entry.links.isNotEmpty) ...[
+                  const SizedBox(height: AmaterasuSpacing.legacy10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final (label, url) in entry.links)
+                        AmaterasuLinkChip(
+                          link: url,
+                          label: label,
+                          launch: launch,
+                        ),
+                    ],
+                  ),
+                ],
+                ?footer,
+                Align(alignment: Alignment.centerRight, child: actions),
+              ],
             ],
           );
         },
@@ -129,10 +143,15 @@ class TripSectionCard extends StatelessWidget {
 }
 
 class _Titles extends StatelessWidget {
-  const _Titles({required this.entry, required this.wide});
+  const _Titles({
+    required this.entry,
+    required this.wide,
+    this.summary = false,
+  });
 
   final TripSectionEntry entry;
   final bool wide;
+  final bool summary;
 
   @override
   Widget build(BuildContext context) {
@@ -159,8 +178,8 @@ class _Titles extends StatelessWidget {
           const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             subtitle,
-            maxLines: amaterasuCardStretteEnabled ? 2 : null,
-            overflow: amaterasuCardStretteEnabled
+            maxLines: summary ? 1 : (amaterasuCardStretteEnabled ? 2 : null),
+            overflow: summary || amaterasuCardStretteEnabled
                 ? TextOverflow.ellipsis
                 : null,
             style: const TextStyle(

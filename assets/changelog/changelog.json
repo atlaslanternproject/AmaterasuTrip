@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.192.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, sul computer con il pannello a destra la card riassume: nome, date, stato e una riga. Il resto lo aggiunge il pannello.","Alloggi e Bucket list non ripetono sulla card i pulsanti e i voti del pannello.","In Spese il pannello mostra solo la spesa scelta; i totali restano nella pagina."],
+      "en": ["In preview, on a computer with the panel on the right the card sums up: name, dates, status and one line. The panel adds the rest.","Stays and Bucket list no longer repeat the panel's buttons and votes on the card.","In Expenses the panel shows only the chosen expense; the totals stay on the page."]
+    },
+    {
       "version": "1.191.0",
       "date": "2026-12-22",
       "it": ["In anteprima, sul computer le card di Trasporti, Ristoranti e Shopping sono larghe almeno 360 punti: se non c'è spazio, vanno in una colonna.","I testi lunghi nelle card si fermano a due righe con i puntini.","Il simbolo della valuta, come \"¥\", non va più a capo da solo."],

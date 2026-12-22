@@ -351,3 +351,9 @@ const bool amaterasuNuovoAlloggioEnabled = amaterasuPreview;
 /// 360 px sul computer (sotto, una colonna), testi lunghi con i puntini
 /// dopo 2 righe e "¥" (o "€") mai da solo a capo.
 const bool amaterasuCardStretteEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco F (G12, R2): con il pannello a destra sul computer
+/// la card riassume (nome, date, stato, una riga) e il pannello aggiunge;
+/// in Spese il pannello mostra solo la spesa scelta e i totali restano
+/// nella pagina.
+const bool amaterasuPannelloAggiungeEnabled = amaterasuPreview;

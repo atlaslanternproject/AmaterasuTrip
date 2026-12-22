@@ -70,7 +70,11 @@ extension _BucketV2Card on _TripBucketListPageState {
         voted: _bucketVoted(item),
         members: _members.length,
         onVote: (p) => _vote(item, p),
-        actions: _bucketActions(item),
+        // Ottavo giro, blocco F: votes and actions are in the panel.
+        showVotes: !(amaterasuPannelloAggiungeEnabled && _bucketPanel),
+        actions: amaterasuPannelloAggiungeEnabled && _bucketPanel
+            ? const SizedBox.shrink()
+            : _bucketActions(item),
       ),
     );
   }

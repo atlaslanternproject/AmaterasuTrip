@@ -1,6 +1,8 @@
 // Parte di trip_expenses_page.dart: le schede Gruppo / Personali e, con le
 // Spese v2 sul computer, la pagina su due colonne (spese a sinistra, a
-// schede o in tabella; budget e grafici nel pannello a destra).
+// schede o in tabella; budget e grafici nel pannello a destra). Ottavo
+// giro, blocco F: i totali restano nella pagina e il pannello mostra solo
+// la spesa scelta (senza spesa scelta, niente pannello).
 
 // ignore_for_file: invalid_use_of_protected_member
 part of 'trip_expenses_page.dart';
@@ -44,6 +46,9 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
   Widget _wideBody(bool it, String currency) {
     final l10n = AppLocalizations.of(context)!;
     final shown = _displayCurrency ?? currency;
+    final only =
+        amaterasuPannelloAggiungeEnabled && amaterasuSpeseMockupEnabled;
+    final sheet = only ? _expenseSheet(shown) : null;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -82,6 +87,12 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                   ],
                   _kindTabs(it),
                   const SizedBox(height: AmaterasuSpacing.lg),
+                  if (only) ...[
+                    _situationTiles(shown),
+                    const SizedBox(height: AmaterasuSpacing.md),
+                    ..._budgetBlocks(currency, shown),
+                    const SizedBox(height: AmaterasuSpacing.lg),
+                  ],
                   Row(
                     children: [
                       Expanded(
@@ -127,37 +138,41 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                 ],
               ),
             ),
-            const SizedBox(width: AmaterasuSpacing.lg),
-            SizedBox(
-              width: AmaterasuLayout.infoPanelWidth,
-              child: ListView(
-                key: const Key('spese-v2-wide-charts'),
-                padding: const EdgeInsets.fromLTRB(
-                  0,
-                  AmaterasuSpacing.sm2,
-                  AmaterasuSpacing.lg,
-                  AmaterasuSpacing.xl,
+            if (!only || sheet != null) ...[
+              const SizedBox(width: AmaterasuSpacing.lg),
+              SizedBox(
+                width: AmaterasuLayout.infoPanelWidth,
+                child: ListView(
+                  key: const Key('spese-v2-wide-charts'),
+                  padding: const EdgeInsets.fromLTRB(
+                    0,
+                    AmaterasuSpacing.sm2,
+                    AmaterasuSpacing.lg,
+                    AmaterasuSpacing.xl,
+                  ),
+                  children: only
+                      ? [?sheet]
+                      : amaterasuSpeseMockupEnabled
+                      ? [
+                          ?_expenseSheet(shown),
+                          _situationTiles(shown),
+                          const SizedBox(height: AmaterasuSpacing.md),
+                          ..._budgetBlocks(currency, shown),
+                        ]
+                      : [
+                          BudgetCategoryDashboard(
+                            personal: _showPersonal,
+                            api: _api,
+                            mainCurrency: currency,
+                            displayCurrency: shown,
+                            filters: _filters,
+                            onFiltersChanged: (value) =>
+                                setState(() => _filters = value),
+                          ),
+                        ],
                 ),
-                children: amaterasuSpeseMockupEnabled
-                    ? [
-                        ?_expenseSheet(shown),
-                        _situationTiles(shown),
-                        const SizedBox(height: AmaterasuSpacing.md),
-                        ..._budgetBlocks(currency, shown),
-                      ]
-                    : [
-                        BudgetCategoryDashboard(
-                          personal: _showPersonal,
-                          api: _api,
-                          mainCurrency: currency,
-                          displayCurrency: shown,
-                          filters: _filters,
-                          onFiltersChanged: (value) =>
-                              setState(() => _filters = value),
-                        ),
-                      ],
               ),
-            ),
+            ],
           ],
         ),
       ),
