@@ -4,6 +4,7 @@
 // Invio va avanti (non mentre si scrive) ed Esc annulla.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/services.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -120,11 +121,13 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
                       ),
                 ),
               ),
-              AmaterasuStepperProgress(
-                keyPrefix: widget.keyPrefix,
-                text: stepText,
-                value: (_step + 1) / total,
-              ),
+              // Ottavo giro, blocco K: con un solo passo la barra non serve.
+              if (!amaterasuPiccoli2Enabled || total > 1)
+                AmaterasuStepperProgress(
+                  keyPrefix: widget.keyPrefix,
+                  text: stepText,
+                  value: (_step + 1) / total,
+                ),
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AmaterasuSpacing.md),

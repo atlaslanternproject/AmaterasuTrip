@@ -179,7 +179,9 @@ class _EditorState extends State<_Editor> {
                       key: const Key('itinerary-edit-time'),
                       controller: _time,
                       decoration: InputDecoration(
-                        labelText: l10n.itineraryFieldTime,
+                        labelText: amaterasuPiccoli2Enabled
+                            ? l10n.itineraryFieldTimeK
+                            : l10n.itineraryFieldTime,
                       ),
                     ),
                   if (!freeDay)
@@ -187,7 +189,9 @@ class _EditorState extends State<_Editor> {
                       key: const Key('itinerary-edit-end'),
                       controller: _end,
                       decoration: InputDecoration(
-                        labelText: l10n.itineraryFieldEndTime,
+                        labelText: amaterasuPiccoli2Enabled
+                            ? l10n.itineraryFieldEndTimeK
+                            : l10n.itineraryFieldEndTime,
                       ),
                     ),
                 ],

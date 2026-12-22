@@ -9511,4 +9511,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapEmptyHikariJ => 'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.';
+
+  @override
+  String transportZoneAheadK(String value) {
+    return '$value ahead';
+  }
+
+  @override
+  String transportZoneBehindK(String value) {
+    return '$value behind';
+  }
+
+  @override
+  String transportZoneHoursK(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itineraryFieldTimeK => 'Time (optional)';
+
+  @override
+  String get itineraryFieldEndTimeK => 'End (optional)';
 }

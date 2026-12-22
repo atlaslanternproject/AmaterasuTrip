@@ -3,6 +3,7 @@
 // pulsanti Annulla / Conferma (le scelte valgono solo dopo Conferma).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -36,7 +37,13 @@ class AppearancePreview extends StatelessWidget {
         DateTime(2027, 4, 14),
       ),
       AmaterasuDates.timeWith(draft.timeFormat, '20:30'),
-      TripItineraryLogic.distanceLabel(1.2, draft.units),
+      amaterasuPiccoli2Enabled
+          ? TripItineraryLogic.distanceLabelIn(
+              1.2,
+              draft.units,
+              Localizations.localeOf(context).toLanguageTag(),
+            )
+          : TripItineraryLogic.distanceLabel(1.2, draft.units),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

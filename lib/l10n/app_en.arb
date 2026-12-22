@@ -3223,5 +3223,13 @@
   "sectionsBookedThroughH": "Through {name}",
   "@sectionsBookedThroughH": {"placeholders":{"name":{"type":"String"}}},
   "tripCoverEndedJ": "Finished",
-  "mapEmptyHikariJ": "There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here."
+  "mapEmptyHikariJ": "There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.",
+  "transportZoneAheadK": "{value} ahead",
+  "@transportZoneAheadK": {"placeholders":{"value":{"type":"String"}}},
+  "transportZoneBehindK": "{value} behind",
+  "@transportZoneBehindK": {"placeholders":{"value":{"type":"String"}}},
+  "transportZoneHoursK": "{hours, plural, =1{1 hour} other{{hours} hours}}",
+  "@transportZoneHoursK": {"placeholders":{"hours":{"type":"int"}}},
+  "itineraryFieldTimeK": "Time (optional)",
+  "itineraryFieldEndTimeK": "End (optional)"
 }

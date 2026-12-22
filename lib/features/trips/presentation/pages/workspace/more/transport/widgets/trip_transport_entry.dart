@@ -25,9 +25,21 @@ TripSectionEntry tripTransportEntry(
 }) {
   final l10n = AppLocalizations.of(context)!;
   // Without a city (older transports) the text is the same as before.
-  String when(DateTime? day, String? time, String? offset, String? city) {
+  String when(
+    DateTime? day,
+    String? time,
+    String? offset,
+    String? city, [
+    String? from,
+  ]) {
     final text = tripSectionWhen(context, day, time);
     if (offset == null || time == null) return text;
+    // Ottavo giro, blocco K: the city, and on arrival "2 ore avanti".
+    if (amaterasuPiccoli2Enabled) {
+      final gap = TripTransportLabels.gap(from, offset, l10n);
+      final place = [?city, ?gap].join(', ');
+      return place.isEmpty ? text : '$text ($place)';
+    }
     final zone = TripTransportLabels.offset(offset, l10n);
     return '$text (${city == null ? zone : '$city, $zone'})';
   }
@@ -44,6 +56,7 @@ TripSectionEntry tripTransportEntry(
     item.arrivalTime,
     item.arrivalOffset,
     item.extras.arrivalCity,
+    item.departureOffset,
   );
   final minutes = TripTransportTimeline.durationMinutes(item);
   final cost = TripSectionLabels.cost(

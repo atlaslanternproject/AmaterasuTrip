@@ -378,3 +378,8 @@ const bool amaterasuAncoraVeriEnabled = amaterasuPreview;
 /// dopo la fine, statistiche con le notti e le città del viaggio, Home
 /// aggiornata dopo la Spesa veloce e mappa vuota con Hikari.
 const bool amaterasuDuranteDopoEnabled = amaterasuPreview;
+
+/// Ottavo giro, blocco K: altri piccoli punti. Niente "Passo 1 di 1" con un
+/// solo passo, il fuso dell'arrivo in "2 ore avanti", l'ora senza "HH:MM"
+/// e "1,2 km" con la virgola in Aspetto.
+const bool amaterasuPiccoli2Enabled = amaterasuPreview;

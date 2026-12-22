@@ -3068,5 +3068,10 @@
   "sectionsSummaryBucketH": "{count, plural, =1{1 idea} other{{count} idee}} · {members, plural, =1{1 viaggiatore} other{{members} viaggiatori}}",
   "sectionsBookedThroughH": "Tramite {name}",
   "tripCoverEndedJ": "Concluso",
-  "mapEmptyHikariJ": "Sulla mappa non c'è ancora nessun luogo. Aggiungi un alloggio, un ristorante o un posto da vedere e compare qui."
+  "mapEmptyHikariJ": "Sulla mappa non c'è ancora nessun luogo. Aggiungi un alloggio, un ristorante o un posto da vedere e compare qui.",
+  "transportZoneAheadK": "{value} avanti",
+  "transportZoneBehindK": "{value} indietro",
+  "transportZoneHoursK": "{hours, plural, =1{1 ora} other{{hours} ore}}",
+  "itineraryFieldTimeK": "Ora (facoltativa)",
+  "itineraryFieldEndTimeK": "Fine (facoltativa)"
 }

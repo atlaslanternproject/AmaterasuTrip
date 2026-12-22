@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.197.0",
+      "date": "2026-12-22",
+      "it": ["In anteprima, quando c'è un solo passo, sparisce \"Passo 1 di 1\" con la sua barra.","Nei trasporti l'arrivo dice \"5 ore avanti\" rispetto alla partenza, invece del fuso orario.","Nell'Itinerario l'ora non chiede più \"HH:MM\".","In Aspetto la distanza si scrive con la virgola: 1,2 km."],
+      "en": ["In preview, with a single step, \"Step 1 of 1\" and its bar disappear.","In transports the arrival says \"5 hours ahead\" of the departure, instead of the time zone.","In the Itinerary the time no longer asks for \"HH:MM\".","In Appearance the distance uses the local decimal mark."]
+    },
+    {
       "version": "1.196.0",
       "date": "2026-12-22",
       "it": ["In anteprima, finito il viaggio, la copertina dice \"Concluso\".","Le Statistiche contano notti e città anche senza alloggi salvati, dalle date e dalla meta del viaggio.","Dopo una Spesa veloce la Home si aggiorna subito e un messaggio conferma il salvataggio.","Una mappa senza luoghi mostra Hikari con un consiglio, non un riquadro vuoto."],

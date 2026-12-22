@@ -51,6 +51,26 @@ abstract final class TripTransportLabels {
     return l10n.formatZone('${m[1]}$hours$minutes');
   }
 
+  /// Ottavo giro, blocco K: "2 ore avanti" from [from] to [to]; null
+  /// when one is missing or they are the same.
+  static String? gap(String? from, String? to, AppLocalizations l10n) {
+    int? minutes(String? o) {
+      final m = RegExp(r'^([+-])(\d{2}):(\d{2})$').firstMatch(o ?? '');
+      if (m == null) return null;
+      final v = int.parse(m[2]!) * 60 + int.parse(m[3]!);
+      return m[1] == '-' ? -v : v;
+    }
+
+    final a = minutes(from);
+    final b = minutes(to);
+    if (a == null || b == null || a == b) return null;
+    final d = (b - a).abs();
+    final value = d % 60 == 0 ? l10n.transportZoneHoursK(d ~/ 60) : duration(d);
+    return b > a
+        ? l10n.transportZoneAheadK(value)
+        : l10n.transportZoneBehindK(value);
+  }
+
   /// "2 h 05 min".
   static String duration(int minutes) {
     final hours = minutes ~/ 60;

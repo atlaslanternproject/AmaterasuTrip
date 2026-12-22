@@ -17122,6 +17122,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.'**
   String get mapEmptyHikariJ;
+
+  /// No description provided for @transportZoneAheadK.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ahead'**
+  String transportZoneAheadK(String value);
+
+  /// No description provided for @transportZoneBehindK.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} behind'**
+  String transportZoneBehindK(String value);
+
+  /// No description provided for @transportZoneHoursK.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String transportZoneHoursK(int hours);
+
+  /// No description provided for @itineraryFieldTimeK.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (optional)'**
+  String get itineraryFieldTimeK;
+
+  /// No description provided for @itineraryFieldEndTimeK.
+  ///
+  /// In en, this message translates to:
+  /// **'End (optional)'**
+  String get itineraryFieldEndTimeK;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
