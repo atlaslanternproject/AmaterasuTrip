@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "1.201.0",
+      "date": "2026-12-22",
+      "it": ["Niente più riquadri vuoti con \"Mostra foto\": se la foto non c'è resta solo il pulsante, e il riquadro compare con la foto vera.","Su computer, con il pannello aperto, le card di Ristoranti e Alloggi sono corte: l'indirizzo e la foto stanno nel pannello.","Una mappa senza luoghi mostra Hikari al centro con \"Aggiungi un posto\" e, sotto, la mappa della destinazione."],
+      "en": ["No more empty boxes with \"Show photo\": without a photo only the button stays, and the box appears with the real photo.","On the computer, with the panel open, the Restaurants and Stays cards are short: the address and the photo are in the panel.","A map without places shows Hikari in the middle with \"Add a place\" and, below, the map of the destination."]
+    },
+    {
       "version": "1.200.0",
       "date": "2026-12-22",
       "it": ["Se apri il link di un viaggio cancellato, o di cui non fai più parte, Hikari te lo dice e ti riporta ai Viaggi. Non resti più ad aspettare.","Vale anche per i link alle sezioni del viaggio."],

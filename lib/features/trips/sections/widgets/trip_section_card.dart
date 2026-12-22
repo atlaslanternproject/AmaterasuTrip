@@ -81,6 +81,8 @@ class TripSectionCard extends StatelessWidget {
                       placeholderIcon: entry.icon,
                       keyPrefix: keyPrefix,
                       height: wide ? 200 : 150,
+                      // Nono giro, blocco C: the panel shows the photo.
+                      controls: !(summary && amaterasuPannelliMappaEnabled),
                     ),
                   ),
                 ),
@@ -175,7 +177,9 @@ class _Titles extends StatelessWidget {
             decoration: muted ? TextDecoration.lineThrough : null,
           ),
         ),
-        if (entry.subtitle case final subtitle?) ...[
+        // Nono giro, blocco C: the address is in the panel.
+        if (entry.subtitle case final subtitle?
+            when !(summary && amaterasuPannelliMappaEnabled)) ...[
           const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             subtitle,

@@ -3250,5 +3250,6 @@
   "tripDatesOutsideSaveA": "Save the dates",
   "tripNotFoundTitleB": "This trip no longer exists",
   "tripNotFoundBodyB": "It may have been deleted, or you are no longer part of the group.",
-  "tripNotFoundBackB": "Back to trips"
+  "tripNotFoundBackB": "Back to trips",
+  "mapEmptyAddC": "Add a place"
 }

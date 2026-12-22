@@ -398,3 +398,8 @@ const bool amaterasuDatiGiustiEnabled = amaterasuPreview;
 /// Hikari con "Questo viaggio non esiste più" e "Torna ai viaggi", anche
 /// dai link alle sezioni, mai il sole che gira per sempre.
 const bool amaterasuViaggioNonTrovatoEnabled = amaterasuPreview;
+
+/// Nono giro, blocco C (G12, G16): pannelli e mappa. Senza foto niente
+/// riquadro vuoto (solo "Mostra foto"), la card riassunto senza indirizzo
+/// e la mappa vuota con Hikari al centro e la destinazione sotto.
+const bool amaterasuPannelliMappaEnabled = amaterasuPreview;

@@ -19,6 +19,7 @@ import 'amaterasu_place_photo_marks.dart';
 import 'amaterasu_place_photo_parts.dart';
 import 'amaterasu_place_photo_viewer.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'amaterasu_place_photo_show.dart';
 
 class AmaterasuPlacePhotoCarousel extends ConsumerStatefulWidget {
   const AmaterasuPlacePhotoCarousel({
@@ -98,6 +99,15 @@ class _CarouselState extends ConsumerState<AmaterasuPlacePhotoCarousel> {
         id.isNotEmpty &&
         !AmaterasuPhotoBudget.known(id) &&
         AmaterasuPhotoBudget.canAsk;
+    // Nono giro, blocco C: no photo, no empty box (only "Mostra foto").
+    if (amaterasuPannelliMappaEnabled && url == null && !_loading) {
+      return canAsk
+          ? AmaterasuPlacePhotoShow(
+              key: Key('$prefix-photo-load'),
+              onPressed: _ask,
+            )
+          : const SizedBox.shrink();
+    }
     return SizedBox(
       height: widget.height,
       width: double.infinity,

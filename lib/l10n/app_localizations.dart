@@ -17224,6 +17224,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to trips'**
   String get tripNotFoundBackB;
+
+  /// No description provided for @mapEmptyAddC.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get mapEmptyAddC;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

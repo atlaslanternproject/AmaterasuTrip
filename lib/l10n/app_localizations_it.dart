@@ -9619,4 +9619,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripNotFoundBackB => 'Torna ai viaggi';
+
+  @override
+  String get mapEmptyAddC => 'Aggiungi un posto';
 }

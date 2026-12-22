@@ -9613,4 +9613,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripNotFoundBackB => 'Back to trips';
+
+  @override
+  String get mapEmptyAddC => 'Add a place';
 }

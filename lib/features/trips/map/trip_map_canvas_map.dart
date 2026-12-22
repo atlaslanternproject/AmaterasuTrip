@@ -7,9 +7,9 @@ extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
   Widget _map() => GoogleMap(
     initialCameraPosition: CameraPosition(
       target: widget.points.isEmpty
-          ? const LatLng(0, 0)
+          ? _fallback ?? const LatLng(0, 0)
           : _at(widget.points.first),
-      zoom: _zoom,
+      zoom: widget.points.isEmpty && _fallback != null ? 11 : _zoom,
     ),
     style: amaterasuCleanMapStyle,
     markers: _markers,

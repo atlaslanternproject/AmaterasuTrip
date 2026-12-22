@@ -37,7 +37,12 @@ class AmaterasuContactRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
-    padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.sm2, AmaterasuSpacing.legacy10, AmaterasuSpacing.sm, AmaterasuSpacing.sm),
+    padding: const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.sm2,
+      AmaterasuSpacing.legacy10,
+      AmaterasuSpacing.sm,
+      AmaterasuSpacing.sm,
+    ),
     decoration: BoxDecoration(
       color: AmaterasuColors.surfaceRaised,
       borderRadius: BorderRadius.circular(AmaterasuRadius.md),

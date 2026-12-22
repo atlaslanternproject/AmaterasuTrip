@@ -138,7 +138,10 @@ class AmaterasuPhotoAuthors extends StatelessWidget {
     child: Align(
       alignment: Alignment.bottomLeft,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy6, vertical: AmaterasuSpacing.legacy2),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AmaterasuSpacing.legacy6,
+          vertical: AmaterasuSpacing.legacy2,
+        ),
         decoration: BoxDecoration(
           color: _veil,
           borderRadius: BorderRadius.circular(AmaterasuRadius.sm),

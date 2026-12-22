@@ -3085,5 +3085,6 @@
   "tripDatesOutsideSaveA": "Salva le date",
   "tripNotFoundTitleB": "Questo viaggio non esiste più",
   "tripNotFoundBodyB": "Forse è stato cancellato, oppure non fai più parte del gruppo.",
-  "tripNotFoundBackB": "Torna ai viaggi"
+  "tripNotFoundBackB": "Torna ai viaggi",
+  "mapEmptyAddC": "Aggiungi un posto"
 }

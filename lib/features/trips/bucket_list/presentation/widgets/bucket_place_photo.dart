@@ -18,6 +18,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_show.dart';
 
 class BucketPhotoAuthor {
   const BucketPhotoAuthor({required this.name, this.uri});
@@ -130,6 +131,17 @@ class _BucketPlacePhotoState extends State<BucketPlacePhoto> {
 
   @override
   Widget build(BuildContext context) {
+    // Nono giro, blocco C: no photo, no empty box (only "Mostra foto").
+    if (amaterasuPannelliMappaEnabled && _photo == null) {
+      return _id.isNotEmpty &&
+              !AmaterasuPhotoBudget.known(_id) &&
+              AmaterasuPhotoBudget.canAsk
+          ? AmaterasuPlacePhotoShow(
+              key: const Key('bucket-photo-load'),
+              onPressed: _ask,
+            )
+          : const SizedBox.shrink();
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
       child: SizedBox(
