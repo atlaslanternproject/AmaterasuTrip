@@ -7,6 +7,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/budget/data/budget_fresh_snapshot.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_totals.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_filters.dart';
@@ -87,9 +89,15 @@ final tripStatsExpensesLoaderProvider = Provider<TripStatsExpensesLoader>(
           await api.tripCurrency();
       final now = DateTime.now();
       const filters = BudgetExpenseFilters();
-      final docs = (await api.sharedExpenses().first).docs
-          .where((doc) => filters.matches(doc.data(), now))
-          .toList();
+      // Nono giro, blocco A (G14, G15): the server answer, not the copy
+      // on the device (it misses the expense just created).
+      final docs =
+          (amaterasuDatiGiustiEnabled
+                  ? await budgetFreshSnapshot(api.sharedExpenses())
+                  : await api.sharedExpenses().first)
+              .docs
+              .where((doc) => filters.matches(doc.data(), now))
+              .toList();
       final quotes = await budgetCategoryQuotes(
         docs,
         currency,

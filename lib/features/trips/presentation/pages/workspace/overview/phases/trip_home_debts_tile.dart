@@ -19,6 +19,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/budget/data/budget_fresh_snapshot.dart';
 
 class TripHomeDebts {
   const TripHomeDebts({
@@ -46,7 +47,12 @@ final tripHomeDebtsLoaderProvider = Provider<TripHomeDebtsLoader>(
           await api.tripCurrency();
       // Same expenses as the budget summary: shared, not cancelled.
       final expenses = <String, Map<String, dynamic>>{
-        for (final doc in (await api.sharedExpenses().first).docs)
+        // Nono giro, blocco A: the server answer, like the totals.
+        for (final doc
+            in (amaterasuDatiGiustiEnabled
+                    ? await budgetFreshSnapshot(api.sharedExpenses())
+                    : await api.sharedExpenses().first)
+                .docs)
           if (doc.data()['lifecycle'] != 'cancelled') doc.id: doc.data(),
       };
       final refunds = <String, List<Map<String, dynamic>>>{
