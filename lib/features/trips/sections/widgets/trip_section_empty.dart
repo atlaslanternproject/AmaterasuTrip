@@ -23,6 +23,7 @@ class TripSectionEmpty extends StatelessWidget {
     required this.addLabel,
     required this.onAdd,
     this.keepButton = false,
+    this.inline = false,
   });
 
   final String keyPrefix;
@@ -34,9 +35,13 @@ class TripSectionEmpty extends StatelessWidget {
   /// True where the button is not the page "+" (no trips, set the dates).
   final bool keepButton;
 
+  /// Giro 11 (A2): under other content in the same scrolling area (no
+  /// centring, no scroll view of its own, a smaller Hikari).
+  final bool inline;
+
   @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
+  Widget build(BuildContext context) {
+    final box = Padding(
       padding: const EdgeInsets.all(AmaterasuSpacing.lg),
       child: ConstrainedBox(
         constraints: const BoxConstraints(
@@ -51,7 +56,7 @@ class TripSectionEmpty extends StatelessWidget {
                 key: Key('$keyPrefix-empty-hikari'),
                 mood: HikariMoods.emptySection,
                 // P41: larger in empty pages (settimo giro).
-                size: amaterasuPiccoliEnabled ? 144 : 96,
+                size: inline ? 96 : (amaterasuPiccoliEnabled ? 144 : 96),
               )
             else
               Container(
@@ -91,6 +96,8 @@ class TripSectionEmpty extends StatelessWidget {
           ],
         ),
       ),
-    ),
-  );
+    );
+    if (inline) return Center(child: box);
+    return Center(child: SingleChildScrollView(child: box));
+  }
 }

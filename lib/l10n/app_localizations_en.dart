@@ -2259,6 +2259,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingMarkBought => 'Mark as bought';
 
   @override
+  String get shoppingUnmarkBought => 'Mark as to buy';
+
+  @override
   String get authCreateAccountButton => 'Create account';
 
   @override
@@ -6829,6 +6832,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placesOther => 'Other places';
+
+  @override
+  String get placesNoZone => 'No area';
 
   @override
   String get placesOnce => 'Each place appears once, even if it is in more sections. Tap it to open it where it is saved.';

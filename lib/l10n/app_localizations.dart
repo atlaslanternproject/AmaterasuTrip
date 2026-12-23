@@ -4349,6 +4349,12 @@ abstract class AppLocalizations {
   /// **'Mark as bought'**
   String get shoppingMarkBought;
 
+  /// No description provided for @shoppingUnmarkBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as to buy'**
+  String get shoppingUnmarkBought;
+
   /// No description provided for @authCreateAccountButton.
   ///
   /// In en, this message translates to:
@@ -12466,6 +12472,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other places'**
   String get placesOther;
+
+  /// No description provided for @placesNoZone.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get placesNoZone;
 
   /// No description provided for @placesOnce.
   ///

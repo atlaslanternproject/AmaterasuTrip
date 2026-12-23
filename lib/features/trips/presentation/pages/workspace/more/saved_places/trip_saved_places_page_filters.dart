@@ -104,12 +104,21 @@ extension _TripSavedPlacesFilters on _TripSavedPlacesPageState {
   ];
 
   /// Blocco D (tavola LuoghiSalvati): il raccoglitore attorno all'elenco.
-  Widget _collect(Widget list) => amaterasuSectionsV2Enabled
+  /// Giro 11 (A3): with [_always] the collector also shows the toolbar
+  /// and decides about the empty state (no place anywhere).
+  Widget _collect(Widget list, {Widget? toolbar, Widget? empty}) =>
+      amaterasuSectionsV2Enabled
       ? TripPlacesCollector(
           tripId: widget.tripId,
           pill: _pill,
           onPill: (p) => setState(() => _pill = p),
           savedList: list,
+          toolbar: _always ? toolbar : null,
+          empty: _always ? empty : null,
         )
       : list;
+
+  /// Giro 11 (A3): the page always shows the places of the trip.
+  bool get _always =>
+      amaterasuDatiScorrimentoEnabled && amaterasuSectionsV2Enabled;
 }

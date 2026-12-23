@@ -35,7 +35,6 @@ class TripChecklistsPage extends ConsumerStatefulWidget {
   const TripChecklistsPage({super.key, required this.tripId});
 
   final String tripId;
-
   @override
   ConsumerState<TripChecklistsPage> createState() => _TripChecklistsPageState();
 }
@@ -44,7 +43,6 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
     with TripSectionViewMemory {
   var _filter = const TripSectionFilter();
   var _after = false;
-
   @override
   String get viewSection => 'checklists';
   @override
@@ -105,13 +103,17 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
     void open(TripChecklist list) =>
         context.go('/trips/$tripId/more/checklists/${list.id}');
 
+    final import = TripChecklistImport(tripId: tripId);
+    const fixed = !amaterasuDatiScorrimentoEnabled;
     return TripSectionScaffold<TripChecklist>(
       tripId: tripId,
       keyPrefix: 'checklist',
       title: l10n.checklistTitle,
       addLabel: l10n.checklistAdd,
       onAdd: _edit,
-      top: TripChecklistImport(tripId: tripId),
+      // Giro 11 (A2): the old packing import scrolls with the content.
+      top: fixed ? import : null,
+      lead: fixed ? null : import,
       items: ref.watch(tripChecklistsProvider(tripId)),
       summary: (l) => TripSectionSummaries.checklists(l10n, l),
       emptyIcon: Icons.checklist_rounded,
@@ -160,7 +162,10 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
                 keyPrefix: 'checklist',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  if (!fixed) import,
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (l) => _entry(l, l10n),
                 detailOf: (l) => TripChecklistSheetEntries(list: l),
                 extraOf: (l) => Padding(

@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "2.0.1",
+      "date": "2026-12-23",
+      "it": ["Shopping: un acquisto è comprato solo quando lo segni, anche se ha già una spesa collegata; il pulsante lo segna e lo toglie.","Note: sul telefono la pagina scorre sempre, anche con le note automatiche.","Luoghi salvati mostra sempre tutti i luoghi del viaggio, anche se non ne hai salvato nessuno a mano."],
+      "en": ["Shopping: an item is bought only when you mark it, even if it already has a linked expense; the button marks and unmarks it.","Notes: on the phone the page always scrolls, also with the automatic notes.","Saved places always shows every place of the trip, even if you saved none by hand."]
+    },
+    {
       "version": "2.0.0",
       "date": "2026-12-22",
       "it": ["Amaterasu Trip 2.0: una grafica nuova, più chiara sul telefono e sul computer.","Ti accoglie Hikari, che ti aiuta nelle sezioni vuote, negli errori e nel giro di benvenuto.","Home del viaggio divisa in Prima, Durante e Dopo, con Itinerario, mappa e sezioni rinnovate.","Spese nuove: quanto hai speso tu e il gruppo, conti più chiari e modifiche di gruppo che valgono da sole dopo 3 giorni senza rifiuti.","Se la rete cade mentre usi il sito, i viaggi scaricati restano consultabili.","Un avviso ti dice quando c'è una versione nuova del sito."],

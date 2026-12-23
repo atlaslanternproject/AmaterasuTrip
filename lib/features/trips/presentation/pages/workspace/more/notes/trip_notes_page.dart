@@ -103,8 +103,18 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
       items: notes,
       // Sesto giro (G14): automatic notes also when there is no note yet
       // (the list header is not shown then).
+      // Giro 11 (A2): they scroll with the empty state, never fixed above.
+      lead: amaterasuDatiScorrimentoEnabled && amaterasuToApproveEnabled
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.md,
+              ),
+              child: TripNoteAutoCards(tripId: tripId),
+            )
+          : null,
       top:
-          amaterasuVerificaEnabled &&
+          !amaterasuDatiScorrimentoEnabled &&
+              amaterasuVerificaEnabled &&
               amaterasuToApproveEnabled &&
               (notes.asData?.value.isEmpty ?? false)
           ? Padding(

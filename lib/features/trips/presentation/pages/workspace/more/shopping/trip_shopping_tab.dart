@@ -161,7 +161,11 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
                 entryOf: (i) => tripShoppingEntry(context, i, nameOf),
                 extraOf: (i) => TripSectionDoneBox(
                   key: Key('shopping-done-${i.id}'),
-                  label: l10n.shoppingBought,
+                  // Giro 11 (A1): the pill says "Comprato", the button
+                  // offers the way back (no second "Comprato").
+                  label: amaterasuDatiScorrimentoEnabled
+                      ? l10n.shoppingUnmarkBought
+                      : l10n.shoppingBought,
                   value: amaterasuDatiGiustiEnabled
                       ? tripShoppingBoughtShown(i)
                       : i.bought,

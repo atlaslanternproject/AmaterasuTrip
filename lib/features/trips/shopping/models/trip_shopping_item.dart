@@ -95,5 +95,7 @@ class TripShoppingItem implements TripSectionItem {
     expenseId: expenseId,
     usefulLinks: usefulLinks,
     customCategories: customCategories,
+    // Giro 11 (A1): the link to the checklist survives "Comprato".
+    origin: origin,
   );
 }
