@@ -18,7 +18,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 abstract final class TripNoteLabels {
   static String section(String code, AppLocalizations l10n) => switch (code) {
-    'stays' => l10n.tripHotelsTitle,
+    'stays' =>
+      amaterasuPiccoli210Enabled ? l10n.tripStaysShort : l10n.tripHotelsTitle,
     'transports' => l10n.tripTransportTitle,
     'reservations' => l10n.tripBookingsTitle,
     'restaurants' => l10n.tripRestaurantsTitle,

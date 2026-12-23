@@ -7,6 +7,10 @@
 part of 'trip_bucket_list_page.dart';
 
 extension _BucketV2Page on _TripBucketListPageState {
+  /// Giro 11 (L, S48): the page talks about ideas.
+  String get _add =>
+      amaterasuPiccoli210Enabled ? _l.bucketAdd210 : _l.bucketAddV2;
+
   TripSectionView get _bucketView =>
       _viewMode == 'list' ? TripSectionView.list : TripSectionView.cards;
 
@@ -121,7 +125,7 @@ extension _BucketV2Page on _TripBucketListPageState {
         amaterasuHeaderAdd(
           context,
           keyPrefix: 'bucket',
-          label: _l.bucketAddV2,
+          label: _add,
           onAdd: add,
         ),
       ),
@@ -169,7 +173,7 @@ extension _BucketV2Page on _TripBucketListPageState {
         amaterasuFloatingAdd(
           context,
           keyPrefix: 'bucket',
-          label: _l.bucketAddV2,
+          label: _add,
           onAdd: add,
         ),
       ),
@@ -178,7 +182,7 @@ extension _BucketV2Page on _TripBucketListPageState {
         keyPrefix: 'bucket',
         icon: Icons.favorite_rounded,
         text: _l.bucketEmptyV2,
-        addLabel: _l.bucketAddV2,
+        addLabel: _add,
         onAdd: add,
       ),
       body: (list) => _withBucketPanel(list, _bucketListV2(list)),

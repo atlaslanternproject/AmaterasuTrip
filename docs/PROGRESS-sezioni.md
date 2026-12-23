@@ -12,6 +12,13 @@ interruttore spento).
 
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
+### L - Piccoli (v21/piccoli, 2.1.0+244)
+Esiste già? Molti punti di VERIFICA-168 risultavano già fatti (parte 1,
+giro 8, K): segnati nel file. Nuovo dietro amaterasuPiccoli210Enabled:
+saluto dopo mezzanotte, "Alloggi" in Cerca/PDF/note, "Aggiungi idea",
+testi di Checklist vuota, Shopping e aeroporto, niente card dei conti con
+un solo viaggiatore. Test: piccoli_210_test e i 3 test con i testi vecchi.
+
 ### K - Cose saltate (v21/cose-saltate, 2.1.0+243)
 Esiste già? Info paese già divisa in Prima di partire / Sul posto / Aiuto;
 note automatiche (taxi, emergenze) già fatte. Nuovo dietro

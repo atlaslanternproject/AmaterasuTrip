@@ -22,7 +22,7 @@ import 'screenshot_kit.dart';
 Future<void> _home(WidgetTester tester, Size size, List<Trip> trips) =>
     screenshot(
       tester,
-      HomePage(today: home.today),
+      HomePage(today: home.today.add(const Duration(hours: 10))),
       size,
       'home_${trips.length}_${size.width.toInt()}x${size.height.toInt()}',
       overrides: [

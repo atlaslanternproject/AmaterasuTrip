@@ -3361,5 +3361,11 @@
   "noteAutoTaxiJapanese": "この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)",
   "noteAutoPhrasesJpTitle": "Useful Japanese phrases",
   "noteAutoPhrasesJpBody": "こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!",
-  "noteAutoPhrasesJpSource": "Shown on trips to Japan · written by hand"
+  "noteAutoPhrasesJpSource": "Shown on trips to Japan · written by hand",
+  "checklistEmpty210": "No checklists yet: tap + and pick a ready template, like Packing.",
+  "bucketAdd210": "Add idea",
+  "transportAirportBy210": "Be at the airport by {time}",
+  "@transportAirportBy210": {"placeholders":{"time":{"type":"String"}}},
+  "sectionsSummaryShopping210": "{count, plural, =1{1 item} other{{count} items}} · {other} bought",
+  "@sectionsSummaryShopping210": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}}
 }

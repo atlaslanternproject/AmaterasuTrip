@@ -9958,4 +9958,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noteAutoPhrasesJpSource => 'Si vede nei viaggi in Giappone · scritte a mano';
+
+  @override
+  String get checklistEmpty210 => 'Nessuna checklist: tocca + e scegli un modello pronto, come la Valigia.';
+
+  @override
+  String get bucketAdd210 => 'Aggiungi idea';
+
+  @override
+  String transportAirportBy210(String time) {
+    return 'Essere in aeroporto entro le $time';
+  }
+
+  @override
+  String sectionsSummaryShopping210(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count acquisti',
+      one: '1 acquisto',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      other,
+      locale: localeName,
+      other: '$other comprati',
+      one: '1 comprato',
+    );
+    return '$_temp0 · $_temp1';
+  }
 }

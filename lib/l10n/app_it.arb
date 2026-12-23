@@ -3191,5 +3191,9 @@
   "noteAutoTaxiJapanese": "この住所までお願いします。\n(Kono jūsho made onegaishimasu: mi porti a questo indirizzo, per favore)",
   "noteAutoPhrasesJpTitle": "Frasi utili in giapponese",
   "noteAutoPhrasesJpBody": "こんにちは (Konnichiwa): Ciao, buongiorno\nありがとうございます (Arigatō gozaimasu): Grazie\nすみません (Sumimasen): Scusi / Mi scusi\nいくらですか？ (Ikura desu ka?): Quanto costa?\nトイレはどこですか？ (Toire wa doko desu ka?): Dov’è il bagno?\nお会計お願いします (Okaikei onegaishimasu): Il conto, per favore\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Avete il menù in inglese?\n助けてください！ (Tasukete kudasai!): Aiuto!",
-  "noteAutoPhrasesJpSource": "Si vede nei viaggi in Giappone · scritte a mano"
+  "noteAutoPhrasesJpSource": "Si vede nei viaggi in Giappone · scritte a mano",
+  "checklistEmpty210": "Nessuna checklist: tocca + e scegli un modello pronto, come la Valigia.",
+  "bucketAdd210": "Aggiungi idea",
+  "transportAirportBy210": "Essere in aeroporto entro le {time}",
+  "sectionsSummaryShopping210": "{count, plural, =1{1 acquisto} other{{count} acquisti}} · {other, plural, =1{1 comprato} other{{other} comprati}}"
 }

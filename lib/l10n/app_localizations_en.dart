@@ -9952,4 +9952,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteAutoPhrasesJpSource => 'Shown on trips to Japan · written by hand';
+
+  @override
+  String get checklistEmpty210 => 'No checklists yet: tap + and pick a ready template, like Packing.';
+
+  @override
+  String get bucketAdd210 => 'Add idea';
+
+  @override
+  String transportAirportBy210(String time) {
+    return 'Be at the airport by $time';
+  }
+
+  @override
+  String sectionsSummaryShopping210(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 · $other bought';
+  }
 }

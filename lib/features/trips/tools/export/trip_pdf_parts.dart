@@ -29,7 +29,8 @@ List<TripPdfPart> get tripPdfVisibleParts => [
 
 /// Title of a part in the choices and in "Contiene".
 String tripPdfPartName(AppLocalizations l10n, TripPdfPart p) => switch (p) {
-  TripPdfPart.stays => l10n.tripMoreHotels,
+  TripPdfPart.stays =>
+    amaterasuPiccoli210Enabled ? l10n.tripStaysShort : l10n.tripMoreHotels,
   TripPdfPart.transports => l10n.tripMoreTransport,
   TripPdfPart.reservations => l10n.tripMoreBookings,
   TripPdfPart.restaurants => l10n.tripMoreRestaurants,

@@ -55,7 +55,8 @@ class _TripExportPageState extends ConsumerState<TripExportPage> {
   bool _busy = false;
 
   String _label(AppLocalizations l10n, TripIcsCategory c) => switch (c) {
-    TripIcsCategory.stays => l10n.tripMoreHotels,
+    TripIcsCategory.stays =>
+      amaterasuPiccoli210Enabled ? l10n.tripStaysShort : l10n.tripMoreHotels,
     TripIcsCategory.transports => l10n.tripMoreTransport,
     TripIcsCategory.reservations => l10n.tripMoreBookings,
     TripIcsCategory.restaurants => l10n.tripMoreRestaurants,

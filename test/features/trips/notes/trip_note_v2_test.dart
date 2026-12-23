@@ -3,6 +3,7 @@
 // di formattazione, collegamento a un elemento del viaggio e salvataggio.
 // Casi, ad esempio: "formatted body in the card", "note linked to a stay".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
 import 'package:amaterasutrip/features/trips/notes/models/trip_note_codec.dart';
 import 'package:amaterasutrip/features/trips/notes/providers/trip_note_link_targets.dart';
@@ -117,7 +118,14 @@ void main() {
         link: ryokan,
       ),
     ]);
-    expect(find.text('Collegata a Ryokan (Hotel e alloggi)'), findsOneWidget);
+    expect(
+      find.text(
+        amaterasuPiccoli210Enabled
+            ? 'Collegata a Ryokan (Alloggi)'
+            : 'Collegata a Ryokan (Hotel e alloggi)',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('• Chiavi\nCodice 12', findRichText: true), findsOne);
   });
 

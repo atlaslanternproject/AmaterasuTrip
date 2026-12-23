@@ -79,7 +79,7 @@ void main() {
       _scale(tester, scale);
       await _page(
         tester,
-        HomePage(today: home.today),
+        HomePage(today: home.today.add(const Duration(hours: 10))),
         overrides: [
           userTripsProvider.overrideWith(
             (ref) => Stream.value([home.trip('a', 'Giappone', 12, 10)]),

@@ -26,3 +26,8 @@ const bool amaterasuLinkLeggibiliEnabled = amaterasu210;
 /// K: cose saltate (voce Cartella Drive nelle impostazioni del viaggio,
 /// Bucket list / Checklist / Note nel PDF, frasi utili e taxi in giapponese).
 const bool amaterasuCoseSaltateEnabled = amaterasu210;
+
+/// L: piccoli punti di VERIFICA-168 (saluto dopo mezzanotte, "Alloggi" in
+/// Cerca e PDF, "Aggiungi idea", testi di Checklist, Shopping e Trasporti,
+/// niente card dei conti con un solo viaggiatore).
+const bool amaterasuPiccoli210Enabled = amaterasu210;

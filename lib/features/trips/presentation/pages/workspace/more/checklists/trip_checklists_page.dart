@@ -117,7 +117,9 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
       items: ref.watch(tripChecklistsProvider(tripId)),
       summary: (l) => TripSectionSummaries.checklists(l10n, l),
       emptyIcon: Icons.checklist_rounded,
-      emptyText: l10n.checklistEmpty,
+      emptyText: amaterasuPiccoli210Enabled
+          ? l10n.checklistEmpty210
+          : l10n.checklistEmpty,
       body: (items) {
         final shown =
             _filter.apply(

@@ -17830,6 +17830,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shown on trips to Japan · written by hand'**
   String get noteAutoPhrasesJpSource;
+
+  /// No description provided for @checklistEmpty210.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet: tap + and pick a ready template, like Packing.'**
+  String get checklistEmpty210;
+
+  /// No description provided for @bucketAdd210.
+  ///
+  /// In en, this message translates to:
+  /// **'Add idea'**
+  String get bucketAdd210;
+
+  /// No description provided for @transportAirportBy210.
+  ///
+  /// In en, this message translates to:
+  /// **'Be at the airport by {time}'**
+  String transportAirportBy210(String time);
+
+  /// No description provided for @sectionsSummaryShopping210.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}} · {other} bought'**
+  String sectionsSummaryShopping210(int count, int other);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
