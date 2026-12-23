@@ -3351,5 +3351,15 @@
   "tripViewTitle": "Read-only trip",
   "tripViewNotFound": "This link does not exist or was turned off.",
   "tripViewEmpty": "Nothing to show.",
-  "@readableInviteSent": {"placeholders":{"name":{"type":"String"}}}
+  "@readableInviteSent": {"placeholders":{"name":{"type":"String"}}},
+  "tripSettingsDrive": "Drive folder",
+  "tripSettingsDriveShort": "Open, link or change the trip folder",
+  "exportPartBucket": "Things to do, with the city",
+  "exportPartChecklists": "Shared lists, with the items already done",
+  "exportPartNotes": "Shared notes (not the private ones)",
+  "exportPdfBucketTitle": "Bucket list",
+  "noteAutoTaxiJapanese": "この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)",
+  "noteAutoPhrasesJpTitle": "Useful Japanese phrases",
+  "noteAutoPhrasesJpBody": "こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!",
+  "noteAutoPhrasesJpSource": "Shown on trips to Japan · written by hand"
 }

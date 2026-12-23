@@ -22,3 +22,7 @@ const bool amaterasuDriveCaricaEnabled = amaterasu210;
 /// Prima di accenderlo nel sito vero vanno pubblicate le functions del
 /// blocco J (docs/v2.0.0/GIRO11-PARTE2-FATTO.md).
 const bool amaterasuLinkLeggibiliEnabled = amaterasu210;
+
+/// K: cose saltate (voce Cartella Drive nelle impostazioni del viaggio,
+/// Bucket list / Checklist / Note nel PDF, frasi utili e taxi in giapponese).
+const bool amaterasuCoseSaltateEnabled = amaterasu210;

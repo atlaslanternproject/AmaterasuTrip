@@ -114,7 +114,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Viaggiatori'), findsNothing);
-    expect(find.byType(AmaterasuSettingsTile), findsNWidgets(3));
+    // Giro 11 (K): con la 2.1.0 c'è anche "Cartella Drive".
+    expect(
+      find.byType(AmaterasuSettingsTile),
+      findsNWidgets(amaterasuCoseSaltateEnabled ? 4 : 3),
+    );
   });
 
   testWidgets(

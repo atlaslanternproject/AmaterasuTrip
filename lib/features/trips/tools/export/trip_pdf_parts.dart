@@ -4,17 +4,46 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
-enum TripPdfPart { stays, transports, reservations, restaurants, memories }
+enum TripPdfPart {
+  stays,
+  transports,
+  reservations,
+  restaurants,
+  memories,
+  bucket,
+  checklists,
+  notes,
+}
+
+/// The parts offered: Bucket list, Checklist and Note only with the
+/// 2.1.0 switch (giro 11, K).
+List<TripPdfPart> get tripPdfVisibleParts => [
+  for (final p in TripPdfPart.values)
+    if (amaterasuCoseSaltateEnabled || p.index <= TripPdfPart.memories.index) p,
+];
+
+/// Title of a part in the choices and in "Contiene".
+String tripPdfPartName(AppLocalizations l10n, TripPdfPart p) => switch (p) {
+  TripPdfPart.stays => l10n.tripMoreHotels,
+  TripPdfPart.transports => l10n.tripMoreTransport,
+  TripPdfPart.reservations => l10n.tripMoreBookings,
+  TripPdfPart.restaurants => l10n.tripMoreRestaurants,
+  TripPdfPart.memories => l10n.tripMoreMemories,
+  TripPdfPart.bucket => l10n.exportPdfBucketTitle,
+  TripPdfPart.checklists => l10n.tripMoreChecklists,
+  TripPdfPart.notes => l10n.tripMoreNotes,
+};
 
 enum TripPdfPack { all, expenses, departure }
 
 /// What a pack ticks: parts and the expenses report.
 (Set<TripPdfPart>, bool) tripPdfPackOf(TripPdfPack p) => switch (p) {
-  TripPdfPack.all => ({...TripPdfPart.values}, true),
+  TripPdfPack.all => ({...tripPdfVisibleParts}, true),
   TripPdfPack.expenses => (<TripPdfPart>{}, true),
   TripPdfPack.departure => (
     {
@@ -55,19 +84,16 @@ class TripPdfChoices extends StatelessWidget {
         if (withExpenses == null || e == expenses) pack = p;
       }
     }
-    String label(TripPdfPart p) => switch (p) {
-      TripPdfPart.stays => l10n.tripMoreHotels,
-      TripPdfPart.transports => l10n.tripMoreTransport,
-      TripPdfPart.reservations => l10n.tripMoreBookings,
-      TripPdfPart.restaurants => l10n.tripMoreRestaurants,
-      TripPdfPart.memories => l10n.tripMoreMemories,
-    };
+    String label(TripPdfPart p) => tripPdfPartName(l10n, p);
     String detail(TripPdfPart p) => switch (p) {
       TripPdfPart.stays => l10n.exportPartStays,
       TripPdfPart.transports => l10n.exportPartTransports,
       TripPdfPart.reservations => l10n.exportPartReservations,
       TripPdfPart.restaurants => l10n.exportPartRestaurants,
       TripPdfPart.memories => l10n.exportPartMemories,
+      TripPdfPart.bucket => l10n.exportPartBucket,
+      TripPdfPart.checklists => l10n.exportPartChecklists,
+      TripPdfPart.notes => l10n.exportPartNotes,
     };
     const text = TextStyle(color: AmaterasuColors.textPrimary);
     const muted = TextStyle(color: AmaterasuColors.textSecondary);
@@ -95,7 +121,7 @@ class TripPdfChoices extends StatelessWidget {
             onChanged(ps, codes, e);
           },
         ),
-        for (final p in TripPdfPart.values)
+        for (final p in tripPdfVisibleParts)
           CheckboxListTile(
             key: Key('export-part-${p.name}'),
             contentPadding: EdgeInsets.zero,
@@ -140,15 +166,8 @@ String tripPdfIntro(
   required String Function(String) escape,
 }) {
   final names = [
-    for (final p in TripPdfPart.values)
-      if (parts.contains(p))
-        switch (p) {
-          TripPdfPart.stays => l10n.tripMoreHotels,
-          TripPdfPart.transports => l10n.tripMoreTransport,
-          TripPdfPart.reservations => l10n.tripMoreBookings,
-          TripPdfPart.restaurants => l10n.tripMoreRestaurants,
-          TripPdfPart.memories => l10n.tripMoreMemories,
-        },
+    for (final p in tripPdfVisibleParts)
+      if (parts.contains(p)) tripPdfPartName(l10n, p),
     if (expenses) l10n.exportExpensesTitle,
   ];
   return '<p><strong>${escape(l10n.exportPdfDays(days))}</strong></p>'

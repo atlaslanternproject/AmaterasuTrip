@@ -58,7 +58,7 @@ class _TripExportPdfBlockState extends ConsumerState<TripExportPdfBlock> {
   bool _withExpenses = false;
 
   /// Blocco F: parti scelte e codici (spenti di serie).
-  Set<TripPdfPart> _parts = {...TripPdfPart.values};
+  Set<TripPdfPart> _parts = {...tripPdfVisibleParts};
   bool _codes = false;
 
   Future<void> _open() async {

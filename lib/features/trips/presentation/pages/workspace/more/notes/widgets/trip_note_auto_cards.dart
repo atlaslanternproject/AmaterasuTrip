@@ -2,6 +2,8 @@
 // interruttore "Da approvare"): "Indirizzi per il taxi" dagli Alloggi e
 // "Numeri di emergenza" dal paese del viaggio. Calcolate dai dati già letti
 // (alloggi e file locale di Info paese): nessuna scrittura, nessuna rete.
+// Giro 11, K: in Giappone la frase per il taxi in giapponese sopra gli
+// indirizzi e le "Frasi utili in giapponese" (testi scritti a mano).
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -39,7 +41,11 @@ class TripNoteAutoCards extends ConsumerWidget {
     final code = ref.watch(tripCountryCodeProvider(tripId));
     final book = ref.watch(tripCountryInfoBookProvider).asData?.value;
     final country = code == null ? null : book?.countries[code];
-    final taxi = stays == null ? '' : tripNoteTaxiText(stays);
+    final japan = amaterasuCoseSaltateEnabled && code == 'JP';
+    final addresses = stays == null ? '' : tripNoteTaxiText(stays);
+    final taxi = japan && addresses.isNotEmpty
+        ? '${l10n.noteAutoTaxiJapanese}\n\n$addresses'
+        : addresses;
     final emergency = country == null
         ? ''
         : tripCountryEmergencyText(l10n, country);
@@ -58,6 +64,13 @@ class TripNoteAutoCards extends ConsumerWidget {
             title: l10n.noteAutoEmergencyTitle,
             body: emergency,
             source: l10n.noteAutoEmergencySource,
+          ),
+        if (japan)
+          _AutoCard(
+            keyName: 'note-auto-phrases-jp',
+            title: l10n.noteAutoPhrasesJpTitle,
+            body: l10n.noteAutoPhrasesJpBody,
+            source: l10n.noteAutoPhrasesJpSource,
           ),
       ],
     );

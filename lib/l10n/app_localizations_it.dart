@@ -9928,4 +9928,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripViewEmpty => 'Niente da mostrare.';
+
+  @override
+  String get tripSettingsDrive => 'Cartella Drive';
+
+  @override
+  String get tripSettingsDriveShort => 'Apri, collega o cambia la cartella del viaggio';
+
+  @override
+  String get exportPartBucket => 'Attività da fare, con la città';
+
+  @override
+  String get exportPartChecklists => 'Liste condivise, con le voci già fatte';
+
+  @override
+  String get exportPartNotes => 'Note condivise (quelle private no)';
+
+  @override
+  String get exportPdfBucketTitle => 'Bucket list';
+
+  @override
+  String get noteAutoTaxiJapanese => 'この住所までお願いします。\n(Kono jūsho made onegaishimasu: mi porti a questo indirizzo, per favore)';
+
+  @override
+  String get noteAutoPhrasesJpTitle => 'Frasi utili in giapponese';
+
+  @override
+  String get noteAutoPhrasesJpBody => 'こんにちは (Konnichiwa): Ciao, buongiorno\nありがとうございます (Arigatō gozaimasu): Grazie\nすみません (Sumimasen): Scusi / Mi scusi\nいくらですか？ (Ikura desu ka?): Quanto costa?\nトイレはどこですか？ (Toire wa doko desu ka?): Dov’è il bagno?\nお会計お願いします (Okaikei onegaishimasu): Il conto, per favore\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Avete il menù in inglese?\n助けてください！ (Tasukete kudasai!): Aiuto!';
+
+  @override
+  String get noteAutoPhrasesJpSource => 'Si vede nei viaggi in Giappone · scritte a mano';
 }

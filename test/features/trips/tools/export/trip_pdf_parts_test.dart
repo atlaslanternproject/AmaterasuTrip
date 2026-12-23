@@ -29,7 +29,7 @@ String _html({Set<TripPdfPart>? parts, bool codes = true}) =>
 
 void main() {
   test('pacchetti', () {
-    expect(tripPdfPackOf(TripPdfPack.all).$1, TripPdfPart.values.toSet());
+    expect(tripPdfPackOf(TripPdfPack.all).$1, tripPdfVisibleParts.toSet());
     final (parts, expenses) = tripPdfPackOf(TripPdfPack.expenses);
     expect(parts, isEmpty);
     expect(expenses, isTrue);

@@ -17770,6 +17770,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to show.'**
   String get tripViewEmpty;
+
+  /// No description provided for @tripSettingsDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get tripSettingsDrive;
+
+  /// No description provided for @tripSettingsDriveShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Open, link or change the trip folder'**
+  String get tripSettingsDriveShort;
+
+  /// No description provided for @exportPartBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to do, with the city'**
+  String get exportPartBucket;
+
+  /// No description provided for @exportPartChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared lists, with the items already done'**
+  String get exportPartChecklists;
+
+  /// No description provided for @exportPartNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared notes (not the private ones)'**
+  String get exportPartNotes;
+
+  /// No description provided for @exportPdfBucketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list'**
+  String get exportPdfBucketTitle;
+
+  /// No description provided for @noteAutoTaxiJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)'**
+  String get noteAutoTaxiJapanese;
+
+  /// No description provided for @noteAutoPhrasesJpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful Japanese phrases'**
+  String get noteAutoPhrasesJpTitle;
+
+  /// No description provided for @noteAutoPhrasesJpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!'**
+  String get noteAutoPhrasesJpBody;
+
+  /// No description provided for @noteAutoPhrasesJpSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on trips to Japan · written by hand'**
+  String get noteAutoPhrasesJpSource;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

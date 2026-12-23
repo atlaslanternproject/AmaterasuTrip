@@ -12,6 +12,13 @@ interruttore spento).
 
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
+### K - Cose saltate (v21/cose-saltate, 2.1.0+243)
+Esiste già? Info paese già divisa in Prima di partire / Sul posto / Aiuto;
+note automatiche (taxi, emergenze) già fatte. Nuovo dietro
+amaterasuCoseSaltateEnabled: voce Cartella Drive, Bucket/Checklist/Note
+nel PDF (solo condivise), frase del taxi e frasi utili in giapponese.
+Test: cose_saltate_test, trip_pdf_parts_test.
+
 ### J - Link leggibili (v21/link-leggibili, 2.1.0+242)
 Esiste già? Invito con codice lungo (/invite/, resta com'è). Nuovo:
 functions in functions/src/trip-links (non pubblicate), pagine /invito,
