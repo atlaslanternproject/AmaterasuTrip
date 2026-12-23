@@ -8,6 +8,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import 'trip_itinerary_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripItineraryReorderList extends StatefulWidget {
   const TripItineraryReorderList({
@@ -37,19 +39,27 @@ class _TripItineraryReorderListState extends State<TripItineraryReorderList> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: AmaterasuSpacing.xs,
+          ),
           child: Text(
             l10n.itineraryReorderHint,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
         ),
         Expanded(
           child: ReorderableListView(
             key: const Key('itinerary-reorder-list'),
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.md,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.md,
+              AmaterasuSpacing.xl,
+            ),
             // The new index already accounts for the removed item.
             onReorderItem: (from, to) {
               setState(() => _order.insert(to, _order.removeAt(from)));

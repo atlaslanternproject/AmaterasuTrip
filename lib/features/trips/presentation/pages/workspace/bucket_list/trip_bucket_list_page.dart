@@ -1,6 +1,8 @@
 // Pagina Bucket List del viaggio: attività condivise, voti, filtri,
 // ricerca e richieste di cancellazione. Il codice è diviso in file "part".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -9,6 +11,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_deletion_request.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail_actions.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,8 +38,31 @@ import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinera
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_status.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+// Settimo giro, blocco A: the page with the common kit.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_list_page.dart';
+import 'package:amaterasutrip/features/trips/bucket_list/presentation/widgets/bucket_card_v2.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_quick_actions.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 
 part 'bucket_activity_editor_part.dart';
 part 'bucket_activity_delete_request_part.dart';
@@ -50,6 +79,7 @@ part 'bucket_method_register_category.dart';
 part 'bucket_method_priority.dart';
 part 'bucket_method_average.dart';
 part 'bucket_method_visible_items.dart';
+part 'bucket_summary_line.dart';
 part 'bucket_method_save_activity.dart';
 part 'bucket_method_vote.dart';
 part 'bucket_method_page_view.dart';
@@ -57,6 +87,11 @@ part 'bucket_total_count.dart';
 part 'bucket_method_preferences.dart';
 part 'bucket_focus_part.dart';
 part 'bucket_itinerary_new_part.dart';
+part 'bucket_info_panel_part.dart';
+part 'bucket_v2_page_part.dart';
+part 'bucket_v2_filters_part.dart';
+part 'bucket_v2_card_part.dart';
+part 'bucket_v2_panel_part.dart';
 
 class TripBucketListPage extends StatefulWidget {
   const TripBucketListPage({
@@ -90,6 +125,9 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   /// Activity just created when the editor opened from the itinerary.
   String? _createdForItinerary;
   bool _focusShown = false;
+
+  /// Activity in the info panel (giro 2); null: the first one.
+  String? _bucketPicked;
   final _focusKey = GlobalKey();
   String? _bucketOwnerUid;
   Future<List<_BucketPendingGroup>> _pendingDeletionFuture = Future.value([]);
@@ -106,6 +144,9 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   String _filterMine = '';
   String _filterSearch = '';
   bool _searchLoading = false;
+
+  /// The search field under the header is open (settimo giro, blocco A).
+  bool _bucketSearchOpen = false;
 
   DocumentSnapshot<Map<String, dynamic>>? _cursor;
 
@@ -137,5 +178,7 @@ class _TripBucketListPageState extends State<TripBucketListPage> {
   }
 
   @override
-  Widget build(BuildContext context) => _renderBucketPage(context);
+  Widget build(BuildContext context) => amaterasuModuliAllineatiEnabled
+      ? _renderBucketPageV2(context)
+      : _renderBucketPage(context);
 }

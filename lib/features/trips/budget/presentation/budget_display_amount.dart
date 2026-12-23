@@ -5,6 +5,7 @@
 
 import 'budget_expense_day.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 import '../calculations/budget_money_formatter.dart';
 import '../data/budget_fx_service.dart';
@@ -135,7 +136,7 @@ class _BudgetDisplayAmountState extends State<BudgetDisplayAmount> {
               fontWeight: FontWeight.w800,
             ),
           ),
-          if (showOriginal) const SizedBox(height: 3),
+          if (showOriginal) const SizedBox(height: AmaterasuSpacing.legacy3),
           if (showOriginal)
             Text(
               '${budgetL10n(it).btAmountOriginal}: $original',

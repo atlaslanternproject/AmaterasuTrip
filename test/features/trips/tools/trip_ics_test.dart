@@ -5,7 +5,7 @@
 
 import 'dart:convert';
 
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation_category.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant.dart';
@@ -188,15 +188,16 @@ void main() {
     expect(text, isNot(contains('Hotel Kyoto')));
     expect(text, contains('SUMMARY:teamLab'));
     expect(text, contains('DTSTART:20270412T090000Z'));
+    // The toast in the middle closes by itself before the next taps.
+    await tester.pump(const Duration(seconds: 11));
+    await tester.pumpAndSettle();
 
     for (final c in ['transports', 'reservations', 'restaurants']) {
       await tapKey(tester, 'export-ics-$c');
     }
     expect(
       tester
-          .widget<AmaterasuPrimaryButton>(
-            find.byKey(const Key('export-ics-download')),
-          )
+          .widget<AmaterasuButton>(find.byKey(const Key('export-ics-download')))
           .onPressed,
       isNull,
     );

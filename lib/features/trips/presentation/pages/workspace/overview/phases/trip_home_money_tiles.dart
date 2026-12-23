@@ -4,6 +4,7 @@
 // oggi o della partenza. Spese: totali del modulo condiviso del budget come
 // nelle Statistiche (stessa valuta, stessi tassi), finora e di oggi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,7 @@ import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_rules.da
 import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_tiles.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Shared expenses read once when the home opens.
 final tripHomeExpensesProvider = FutureProvider.autoDispose
@@ -60,7 +62,9 @@ class TripHomeMoneyTiles extends ConsumerWidget {
         if (forecast != null)
           TripHomeTile(
             key: const Key('trip-home-weather'),
-            icon: Icons.wb_sunny_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.wb_sunny_rounded
+                : Icons.wb_sunny_outlined),
             title: during
                 ? l10n.tripHomeWeatherToday
                 : l10n.tripHomeWeatherStart(
@@ -74,7 +78,7 @@ class TripHomeMoneyTiles extends ConsumerWidget {
                     tripWeatherSkyIcon(tripWeatherSkyOf(forecast.code)),
                     color: AmaterasuColors.accentGold,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AmaterasuSpacing.sm),
                   Expanded(
                     child: Text(
                       '${tripWeatherSkyLabel(l10n, tripWeatherSkyOf(forecast.code))}'
@@ -90,7 +94,9 @@ class TripHomeMoneyTiles extends ConsumerWidget {
         if (e != null)
           TripHomeTile(
             key: const Key('trip-home-spent'),
-            icon: Icons.account_balance_wallet_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.account_balance_wallet_rounded
+                : Icons.account_balance_wallet_outlined),
             title: l10n.tripHomeSpentTitle,
             onTap: () => open('expenses'),
             children: [

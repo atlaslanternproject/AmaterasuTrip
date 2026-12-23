@@ -2,7 +2,9 @@
 // HOME-VIAGGIO passo 5): tre numeri delle Statistiche (notti, città, spese
 // condivise; stessa lettura della pagina, tocco = Statistiche) e "Ricordi"
 // (diario e album, Esporta in PDF, cartella del viaggio su Drive se c'è).
+// Con amaterasuPhasesV2Enabled in cima "Chiudi il viaggio" (DopoChiusura).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +17,10 @@ import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/tools/stats/trip_stats.dart';
 import 'package:amaterasutrip/features/trips/tools/stats/trip_stats_data.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_close_steps_page.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeAfterTiles extends ConsumerWidget {
   const TripHomeAfterTiles({super.key, required this.trip});
@@ -24,7 +29,7 @@ class TripHomeAfterTiles extends ConsumerWidget {
 
   static Widget _number(String key, String value, String label) => Padding(
     key: Key('trip-home-stat-$key'),
-    padding: const EdgeInsets.only(right: 16),
+    padding: const EdgeInsets.only(right: AmaterasuSpacing.md),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,7 +37,7 @@ class TripHomeAfterTiles extends ConsumerWidget {
           value,
           style: const TextStyle(
             color: AmaterasuColors.textPrimary,
-            fontSize: 20,
+            fontSize: AmaterasuTextSize.title,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -52,16 +57,36 @@ class TripHomeAfterTiles extends ConsumerWidget {
     final folder = trip.cloudArchive?.folderUrl;
     return Column(
       children: [
+        if (amaterasuPhasesV2Enabled && trip.status == TripStatus.active)
+          TripHomeTile(
+            key: const Key('trip-home-close'),
+            icon: Icons.inventory_2_rounded,
+            title: l10n.tripCloseTitle,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    TripCloseStepsPage(trip: trip, now: DateTime.now()),
+              ),
+            ),
+            children: [
+              Text(
+                l10n.tripCloseOpenHint,
+                style: const TextStyle(color: AmaterasuColors.textSecondary),
+              ),
+            ],
+          ),
         if (data != null)
           TripHomeTile(
             key: const Key('trip-home-stats'),
-            icon: Icons.insights_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.insights_rounded
+                : Icons.insights_outlined),
             title: l10n.statsTitle,
             onTap: () => open('stats'),
             children: [
               Builder(
                 builder: (context) {
-                  final s = TripStats.from(data);
+                  final s = TripStats.from(data).withTrip(trip);
                   final e = data.expenses;
                   return Wrap(
                     runSpacing: 8,
@@ -86,7 +111,9 @@ class TripHomeAfterTiles extends ConsumerWidget {
           ),
         TripHomeTile(
           key: const Key('trip-home-memories'),
-          icon: Icons.photo_album_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.photo_album_rounded
+              : Icons.photo_album_outlined),
           title: l10n.tripMoreMemories,
           children: [
             Wrap(
@@ -95,20 +122,26 @@ class TripHomeAfterTiles extends ConsumerWidget {
               children: [
                 AmaterasuButton.secondary(
                   key: const Key('trip-home-open-memories'),
-                  icon: Icons.auto_stories_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.auto_stories_rounded
+                      : Icons.auto_stories_outlined),
                   label: l10n.tripMoreMemories,
                   onPressed: () => open('memories'),
                 ),
                 AmaterasuButton.secondary(
                   key: const Key('trip-home-open-export'),
-                  icon: Icons.picture_as_pdf_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.picture_as_pdf_rounded
+                      : Icons.picture_as_pdf_outlined),
                   label: l10n.exportTitle,
                   onPressed: () => open('export'),
                 ),
                 if (folder != null)
                   AmaterasuButton.secondary(
                     key: const Key('trip-home-open-folder'),
-                    icon: Icons.folder_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.folder_rounded
+                        : Icons.folder_outlined),
                     label: l10n.exportPdfFolder,
                     onPressed: () => AmaterasuLinkOpener.openWebLink(
                       context,

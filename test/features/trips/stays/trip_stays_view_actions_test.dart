@@ -3,6 +3,7 @@
 // come icone con suggerimento nelle viste Elenco e Dettagli.
 // Casi, ad esempio: "Elenco: every action is reachable", "Dettagli: linked expense opens Vedi spesa".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
 import 'package:flutter/material.dart';
@@ -61,21 +62,27 @@ Future<void> tap(WidgetTester tester, String key) async {
 }
 
 void main() {
-  testWidgets('Card: Mappa, Spesa, Contatta and Modifica are visible', (
-    tester,
-  ) async {
-    await openIn(tester, 'cards');
-    for (final key in [
-      'stay-map',
-      'stay-contact',
-      'stay-expense-create-s1',
-      'stay-edit-s1',
-      'stay-edit-s2',
-      'stay-expense-view-s2',
-    ]) {
-      expect(find.byKey(Key(key)), findsWidgets, reason: key);
-    }
-  });
+  // Solo interfaccia di prima (card grande degli Alloggi): con
+  // amaterasuModuliAllineatiEnabled la card è quella corta. Sulla card
+  // corta le stesse azioni sono icone: controllate dal test 'every action
+  // is reachable' qui sotto.
+  testWidgets(
+    'Card: Mappa, Spesa, Contatta and Modifica are visible',
+    (tester) async {
+      await openIn(tester, 'cards');
+      for (final key in [
+        'stay-map',
+        'stay-contact',
+        'stay-expense-create-s1',
+        'stay-edit-s1',
+        'stay-edit-s2',
+        'stay-expense-view-s2',
+      ]) {
+        expect(find.byKey(Key(key)), findsWidgets, reason: key);
+      }
+    },
+    skip: amaterasuModuliAllineatiEnabled,
+  );
 
   for (final view in ['list', 'details']) {
     testWidgets('$view: every action is reachable as an icon with tooltip', (
@@ -105,6 +112,9 @@ void main() {
       await tap(tester, 'stay-quick-contact-s1');
       expect(find.text('Contatta Hotel Kyoto'), findsOneWidget);
       await tap(tester, 'stay-contact-phone-copy');
+      // The "Copiato" toast in the middle (over the popup) closes by itself.
+      await tester.pump(const Duration(seconds: 11));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Chiudi'));
       await tester.pumpAndSettle();
 

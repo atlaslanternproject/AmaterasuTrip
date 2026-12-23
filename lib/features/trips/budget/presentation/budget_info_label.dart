@@ -2,6 +2,7 @@
 // piccolo "i" accanto al nome, il testo appare toccando o passando sopra.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
@@ -15,7 +16,7 @@ Widget budgetInfoLabel(String label, String? info, TextStyle style) {
       mainAxisSize: MainAxisSize.min,
       children: [
         Flexible(child: text),
-        const SizedBox(width: 4),
+        const SizedBox(width: AmaterasuSpacing.xs),
         const Icon(
           Icons.info_outline_rounded,
           size: 14,

@@ -1,5 +1,6 @@
 // Nuovo accesso (password o Google) richiesto prima di cancellare l'account.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class AccountDeleteReauthentication {
   const AccountDeleteReauthentication._();
@@ -95,7 +99,8 @@ class AccountDeleteReauthentication {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.form,
           title: Text(l10n.accountDeleteReauthenticationTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -109,7 +114,11 @@ class AccountDeleteReauthentication {
                 textInputAction: TextInputAction.done,
                 decoration: InputDecoration(
                   labelText: l10n.accountDeleteReauthenticationPasswordLabel,
-                  prefixIcon: const Icon(Icons.lock_outline),
+                  prefixIcon: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.lock_rounded
+                        : Icons.lock_outline),
+                  ),
                 ),
                 onChanged: (value) {
                   password = value;
@@ -146,8 +155,6 @@ class AccountDeleteReauthentication {
   }
 
   static void _showError(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 }

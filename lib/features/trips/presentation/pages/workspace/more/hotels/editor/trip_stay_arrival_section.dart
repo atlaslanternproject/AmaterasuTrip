@@ -3,6 +3,7 @@
 // codice della porta, Wi-Fi, istruzioni di accesso e tassa di soggiorno a
 // persona per notte. Contiene anche il suo stato modificabile.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -12,6 +13,8 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay_extras.dart'
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayExtrasDraft {
   TripStayExtrasDraft(TripStayExtras? initial, String currency)
@@ -75,7 +78,7 @@ class TripStayArrivalSection extends StatelessWidget {
         key: Key('stay-$key'),
         controller: c,
         maxLength: max,
-        decoration: InputDecoration(labelText: label),
+        decoration: InputDecoration(labelText: label).noCounterV2,
       );
 
   @override
@@ -84,7 +87,9 @@ class TripStayArrivalSection extends StatelessWidget {
     final e = draft.extras;
     return TripStayEditorSection(
       title: l10n.staysSectionArrival,
-      icon: Icons.vpn_key_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.vpn_key_rounded
+          : Icons.vpn_key_outlined),
       children: [
         TripSectionTimeButton(
           fieldKey: 'stay-late-arrival',
@@ -95,7 +100,7 @@ class TripStayArrivalSection extends StatelessWidget {
             onChanged();
           },
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         _text(
           'reception',
           e.reception,
@@ -111,7 +116,9 @@ class TripStayArrivalSection extends StatelessWidget {
           minLines: 2,
           maxLines: 5,
           maxLength: TripStayExtras.notesMax,
-          decoration: InputDecoration(labelText: l10n.staysAccessNotes),
+          decoration: InputDecoration(
+            labelText: l10n.staysAccessNotes,
+          ).noCounterV2,
         ),
         TripSectionCostField(
           keyPrefix: 'stay-tax',
@@ -119,7 +126,7 @@ class TripStayArrivalSection extends StatelessWidget {
           label: l10n.staysCityTax,
           onChanged: onChanged,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: const Key('stay-tax-persons'),
           controller: e.persons,
@@ -129,7 +136,7 @@ class TripStayArrivalSection extends StatelessWidget {
           decoration: InputDecoration(
             labelText: l10n.staysCityTaxPersons,
             helperText: l10n.staysCityTaxPersonsHint,
-          ),
+          ).noCounterV2,
         ),
       ],
     );

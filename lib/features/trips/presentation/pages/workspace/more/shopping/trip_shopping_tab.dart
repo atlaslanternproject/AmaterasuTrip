@@ -2,6 +2,8 @@
 // comprare / comprati, per chi), tre viste ricordate, "comprato" dalla card,
 // editor, spesa collegata (categoria shopping) ed eliminazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,17 +13,19 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_filter.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_priority.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_delete.dart';
-import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_expense_actions.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_shopping_editors.dart';
+import 'widgets/trip_shopping_bought.dart';
 import 'widgets/trip_shopping_entries.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_bought_state.dart';
 
 class TripShoppingTab extends ConsumerStatefulWidget {
   const TripShoppingTab({super.key, required this.tripId});
@@ -65,12 +69,13 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
-  void _saveFailed() => ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(AppLocalizations.of(context)!.sectionsSaveError)),
+  void _saveFailed() => showAmaterasuMessage(
+    context,
+    AppLocalizations.of(context)!.sectionsSaveError,
   );
 
   @override
@@ -90,6 +95,7 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
       addLabel: l10n.shoppingAdd,
       onAdd: _edit,
       items: ref.watch(tripShoppingProvider(tripId)),
+      summary: (l) => TripSectionSummaries.shopping(l10n, l),
       emptyIcon: Icons.shopping_bag_rounded,
       emptyText: l10n.shoppingEmpty,
       body: (items) {
@@ -98,7 +104,13 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
               items,
               today: DateTime.now(),
               dayOf: (_) => null,
-              statusOf: (i) => i.bought ? 'done' : 'todo',
+              // Nono giro, blocco A (G8): the same rule as the card.
+              statusOf: (i) =>
+                  (amaterasuDatiGiustiEnabled
+                      ? tripShoppingBoughtShown(i)
+                      : i.bought)
+                  ? 'done'
+                  : 'todo',
               kindOf: (i) => i.forUid ?? '',
               categoriesOf: (i) => i.customCategories,
             )..sort((a, b) {
@@ -137,7 +149,10 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
             ),
             Expanded(
               child: TripSectionList<TripShoppingItem>(
-                itinerarySection: TripSearchSection.shopping,
+                // Giro 2: un acquisto non è una tappa (al suo posto Maps).
+                itinerarySection: amaterasuRitocchiEnabled
+                    ? null
+                    : TripSearchSection.shopping,
                 itineraryIf: (i) => (i.where ?? '').trim().isNotEmpty,
                 keyPrefix: 'shopping',
                 items: shown,
@@ -147,10 +162,19 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
                 extraOf: (i) => TripSectionDoneBox(
                   key: Key('shopping-done-${i.id}'),
                   label: l10n.shoppingBought,
-                  value: i.bought,
-                  onChanged: () => store
-                      .update(i.toggled(uid))
-                      .catchError((Object _) => _saveFailed()),
+                  value: amaterasuDatiGiustiEnabled
+                      ? tripShoppingBoughtShown(i)
+                      : i.bought,
+                  onChanged: tripShoppingBoughtLocked(i)
+                      ? null
+                      : () => tripShoppingToggleBought(
+                          context,
+                          store: store,
+                          api: ref.read(tripStaysBudgetApiProvider(tripId)),
+                          item: i,
+                          uid: uid,
+                          onFailed: _saveFailed,
+                        ),
                 ),
                 onEdit: _edit,
                 canDelete: (i) =>
@@ -162,23 +186,7 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
                   delete: () => store.delete(i),
                 ),
                 api: ref.watch(tripStaysBudgetApiProvider(tripId)),
-                expenseOf: (i) {
-                  final real = i.actualCostMinorUnits != null;
-                  return TripSectionExpenseTarget(
-                    keyPrefix: 'shopping',
-                    id: i.id,
-                    title: i.name,
-                    category: 'shopping',
-                    minorUnits: real
-                        ? i.actualCostMinorUnits
-                        : i.estimatedCostMinorUnits,
-                    currency: real
-                        ? i.actualCostCurrency
-                        : i.estimatedCostCurrency,
-                    expenseId: i.expenseId,
-                    link: (expenseId) => store.linkExpense(i, expenseId),
-                  );
-                },
+                expenseOf: (i) => tripShoppingExpenseTarget(store, i),
               ),
             ),
           ],

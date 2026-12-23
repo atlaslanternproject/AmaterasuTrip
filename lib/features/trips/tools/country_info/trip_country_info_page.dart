@@ -5,6 +5,7 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -12,6 +13,8 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_heade
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_country_info_data.dart';
 import 'trip_country_info_entries.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripCountryInfoPage extends ConsumerStatefulWidget {
   const TripCountryInfoPage({super.key, required this.tripId});
@@ -36,24 +39,39 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
     final sorted = [...?book?.countries.values]
       ..sort((a, b) => a.name(lang).compareTo(b.name(lang)));
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.countryInfoTitle,
+              subtitle: amaterasuToolsV2Enabled && country != null
+                  ? Text(
+                      l10n.countryInfoSubtitle(country.name(lang)),
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
             ),
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: book == null
                       ? const Center(child: AmaterasuLoader())
                       : ListView(
                           key: const Key('country-info-page'),
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                          padding: const EdgeInsets.fromLTRB(
+                            AmaterasuSpacing.md,
+                            AmaterasuSpacing.xs,
+                            AmaterasuSpacing.md,
+                            AmaterasuSpacing.xl,
+                          ),
                           children: [
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +80,7 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
                                   Icons.warning_amber_rounded,
                                   color: AmaterasuColors.accentGold,
                                 ),
-                                const SizedBox(width: 8),
+                                const SizedBox(width: AmaterasuSpacing.sm),
                                 Expanded(
                                   child: Text(
                                     l10n.countryInfoVerify,
@@ -74,7 +92,7 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AmaterasuSpacing.sm2),
                             DropdownButtonFormField<String>(
                               key: const Key('country-info-select'),
                               initialValue: country?.code,
@@ -94,7 +112,7 @@ class _TripCountryInfoPageState extends ConsumerState<TripCountryInfoPage> {
                               ],
                               onChanged: (v) => setState(() => _picked = v),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AmaterasuSpacing.sm2),
                             if (country == null)
                               Text(
                                 l10n.countryInfoPick,

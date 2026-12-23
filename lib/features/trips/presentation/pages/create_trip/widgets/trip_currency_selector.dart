@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripCurrencySelector extends StatelessWidget {
   const TripCurrencySelector({
@@ -35,12 +37,15 @@ class TripCurrencySelector extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(17),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.md,
+            vertical: AmaterasuSpacing.legacy13,
+          ),
           decoration: BoxDecoration(
             color: _surfaceColor,
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
             border: Border.all(color: _borderColor),
           ),
           child: Row(
@@ -50,19 +55,21 @@ class TripCurrencySelector extends StatelessWidget {
                 height: 38,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AmaterasuColors.surfaceRaisedAlt,
-                  borderRadius: BorderRadius.circular(12),
+                  color: AmaterasuColors.surfaceRaised,
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 ),
                 child: hasCurrency && hasSymbol
                     ? FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Padding(
-                          padding: const EdgeInsets.all(5),
+                          padding: const EdgeInsets.all(
+                            AmaterasuSpacing.legacy5,
+                          ),
                           child: Text(
                             symbol!,
                             style: const TextStyle(
                               color: _accentColor,
-                              fontSize: 20,
+                              fontSize: AmaterasuTextSize.title,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -74,7 +81,7 @@ class TripCurrencySelector extends StatelessWidget {
                         size: 21,
                       ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +90,7 @@ class TripCurrencySelector extends StatelessWidget {
                       label,
                       style: const TextStyle(
                         color: _secondaryTextColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -96,14 +103,14 @@ class TripCurrencySelector extends StatelessWidget {
                         color: hasCurrency
                             ? _creamColor
                             : _secondaryTextColor.withValues(alpha: 0.55),
-                        fontSize: 16,
+                        fontSize: AmaterasuTextSize.legacy16,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AmaterasuSpacing.sm2),
               const Icon(
                 Icons.chevron_right_rounded,
                 color: _secondaryTextColor,

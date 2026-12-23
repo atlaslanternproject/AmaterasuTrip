@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_card.dart';
@@ -29,7 +30,6 @@ TripCard tripCardFor(
   required DateTime today,
 }) {
   final l10n = AppLocalizations.of(context)!;
-  final localizations = MaterialLocalizations.of(context);
   final start = _dateOnly(trip.startDate);
   final totalDays = _dateOnly(trip.endDate).difference(start).inDays + 1;
   final currentDay = today.difference(start).inDays + 1;
@@ -43,8 +43,8 @@ TripCard tripCardFor(
     },
     title: trip.name,
     date:
-        '${localizations.formatMediumDate(trip.startDate)} — '
-        '${localizations.formatMediumDate(trip.endDate)}',
+        '${AmaterasuDates.day(context, trip.startDate)} — '
+        '${AmaterasuDates.day(context, trip.endDate)}',
     destination: trip.destination,
     footer: switch (status) {
       TripCardStatus.inProgress => l10n.tripsDayProgress(

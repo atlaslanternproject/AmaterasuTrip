@@ -18,7 +18,10 @@ extension _BudgetCategoryDashboardStateWidgets
           borderRadius: BorderRadius.circular(12),
           onTap: () => setState(() => _ownPersonal = personal),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 7),
+            padding: const EdgeInsets.symmetric(
+              vertical: AmaterasuSpacing.legacy13,
+              horizontal: AmaterasuSpacing.legacy7,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -29,7 +32,7 @@ extension _BudgetCategoryDashboardStateWidgets
                       ? _BudgetCategoryDashboardState._dark
                       : _BudgetCategoryDashboardState._muted,
                 ),
-                const SizedBox(width: 7),
+                const SizedBox(width: AmaterasuSpacing.legacy7),
                 Flexible(
                   child: Text(
                     label,
@@ -50,15 +53,34 @@ extension _BudgetCategoryDashboardStateWidgets
     );
   }
 
+  /// The number tiles: 220 wide; on a phone (two do not fit) each one is as
+  /// wide as the card (quinto giro, blocco G, amaterasuSpeseTavoleEnabled).
+  Widget _metricsWrap(List<Widget> children) {
+    Widget wrap(List<Widget> items) =>
+        Wrap(spacing: 10, runSpacing: 10, children: items);
+    if (!amaterasuSpeseTavoleEnabled) return wrap(children);
+    return LayoutBuilder(
+      builder: (context, box) => box.maxWidth >= 2 * 220 + 10
+          ? wrap(children)
+          : wrap([
+              for (final child in children)
+                SizedBox(width: box.maxWidth, child: child),
+            ]),
+    );
+  }
+
   Widget _overviewMetric(
     String label,
     String value, {
     bool accent = false,
     String? info,
+    VoidCallback? onTap,
+    Widget? below,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: 220,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceTooltip,
         borderRadius: BorderRadius.circular(13),
@@ -75,19 +97,47 @@ extension _BudgetCategoryDashboardStateWidgets
               fontSize: 12,
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            value,
-            style: TextStyle(
-              color: accent
-                  ? _BudgetCategoryDashboardState._gold
-                  : _BudgetCategoryDashboardState._cream,
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
+          const SizedBox(height: AmaterasuSpacing.legacy6),
+          _tappable(
+            onTap,
+            Text(
+              value,
+              style: TextStyle(
+                color: accent
+                    ? _BudgetCategoryDashboardState._gold
+                    : _BudgetCategoryDashboardState._cream,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+              ),
             ),
+            l10n,
           ),
+          ?below,
         ],
       ),
     );
   }
+
+  /// A number that opens "come si arriva a questo numero" (quinto giro).
+  Widget _tappable(VoidCallback? onTap, Widget number, AppLocalizations l10n) =>
+      onTap == null
+      ? number
+      : Tooltip(
+          message: l10n.soldiExplainHint,
+          child: InkWell(
+            onTap: onTap,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: number),
+                const SizedBox(width: AmaterasuSpacing.xs),
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: 16,
+                  color: _BudgetCategoryDashboardState._muted,
+                ),
+              ],
+            ),
+          ),
+        );
 }

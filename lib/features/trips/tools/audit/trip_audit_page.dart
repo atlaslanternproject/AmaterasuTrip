@@ -2,10 +2,12 @@
 // spiegazione, filtri con il componente condiviso (sezione, persona,
 // azione, periodo) e voci a pagine da 30, lette solo all'apertura, al
 // cambio dei filtri o con "Mostra altre". Il filtro "Spese" mostra lo
-// Storico del budget (trip_audit_expenses.dart). Sola lettura.
+// Storico del budget (trip_audit_expenses.dart). Sola lettura. Ottavo
+// giro, blocco C: voci in frasi e solo la pillola Filtri (trip_audit_tile_v2).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -17,7 +19,10 @@ import 'trip_audit_data.dart';
 import 'trip_audit_expenses.dart';
 import 'trip_audit_filters.dart';
 import 'trip_audit_names.dart';
-import 'trip_audit_tile.dart';
+import 'trip_audit_tile_v2.dart';
+import 'trip_audit_v2.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripAuditPage extends ConsumerStatefulWidget {
   const TripAuditPage({super.key, required this.tripId});
@@ -90,22 +95,50 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
     final members = ref.watch(tripAuditMembersProvider(widget.tripId));
     const muted = TextStyle(color: AmaterasuColors.textSecondary);
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
-            TripSectionHeader(tripId: widget.tripId, title: l10n.auditTitle),
+            TripSectionHeader(
+              tripId: widget.tripId,
+              title: amaterasuFormattatoriEnabled
+                  ? l10n.glossAudit
+                  : l10n.auditTitle,
+              subtitle: amaterasuToolsV2Enabled
+                  ? Text(l10n.auditSubtitle, style: muted)
+                  : null,
+            ),
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: ListView(
                     key: const Key('audit-page'),
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xs,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.xl,
+                    ),
                     children: [
-                      Text(l10n.auditIntro, style: muted),
-                      const SizedBox(height: 8),
+                      Text(
+                        amaterasuRegistroLeggibileEnabled
+                            ? l10n.auditIntroV2
+                            : l10n.auditIntro,
+                        style: muted,
+                      ),
+                      if (amaterasuToolsV2Enabled &&
+                          !amaterasuRegistroLeggibileEnabled) ...[
+                        const SizedBox(height: AmaterasuSpacing.sm),
+                        TripAuditViews(
+                          filters: _filters.value,
+                          onChanged: _apply,
+                        ),
+                      ],
+                      const SizedBox(height: AmaterasuSpacing.sm),
                       ValueListenableBuilder(
                         valueListenable: _filters,
                         builder: (context, f, _) => AmaterasuFilterBar(
@@ -118,7 +151,9 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                             onChanged: _apply,
                           ),
                           onClear: () => _apply(const TripAuditFilters()),
-                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AmaterasuSpacing.sm,
+                          ),
                         ),
                       ),
                       if (_expenses)
@@ -129,14 +164,10 @@ class _TripAuditPageState extends ConsumerState<TripAuditPage> {
                               tripAuditActiveCount(_filters.value) > 1,
                         )
                       else ...[
-                        for (final e in _entries)
-                          TripAuditTile(
-                            entry: e,
-                            who: tripAuditName(l10n, members, e.actorUid),
-                          ),
+                        ...tripAuditEntryList(context, _entries, members),
                         if (_loading)
                           const Padding(
-                            padding: EdgeInsets.all(16),
+                            padding: EdgeInsets.all(AmaterasuSpacing.md),
                             child: Center(child: AmaterasuLoader()),
                           )
                         else if (_failed)

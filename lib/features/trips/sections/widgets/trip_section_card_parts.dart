@@ -3,6 +3,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_shown_amount_text.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -10,6 +12,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'trip_section_entry.dart';
 import 'trip_section_rich_text.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripSectionCardBadge extends StatelessWidget {
   const TripSectionCardBadge({super.key, required this.icon});
@@ -22,7 +26,7 @@ class TripSectionCardBadge extends StatelessWidget {
     height: 40,
     decoration: BoxDecoration(
       color: AmaterasuColors.accentBudget.withValues(alpha: 0.16),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
     ),
     child: Icon(icon, color: AmaterasuColors.accentBudget, size: 22),
   );
@@ -30,7 +34,7 @@ class TripSectionCardBadge extends StatelessWidget {
 
 const _lineStyle = TextStyle(
   color: AmaterasuColors.textSecondary,
-  fontSize: 13,
+  fontSize: AmaterasuTextSize.bodySmall,
 );
 
 class TripSectionCardLine extends StatelessWidget {
@@ -41,7 +45,7 @@ class TripSectionCardLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     key: line.key,
-    padding: const EdgeInsets.only(top: 10),
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -71,8 +75,19 @@ class TripSectionCardLine extends StatelessWidget {
                       );
                     },
                   ),
+                  maxLines: amaterasuCardStretteEnabled ? 2 : null,
+                  overflow: amaterasuCardStretteEnabled
+                      ? TextOverflow.ellipsis
+                      : null,
                 )
-              : Text(line.text, style: _lineStyle),
+              : Text(
+                  line.text,
+                  style: _lineStyle,
+                  maxLines: amaterasuCardStretteEnabled ? 2 : null,
+                  overflow: amaterasuCardStretteEnabled
+                      ? TextOverflow.ellipsis
+                      : null,
+                ),
         ),
       ],
     ),

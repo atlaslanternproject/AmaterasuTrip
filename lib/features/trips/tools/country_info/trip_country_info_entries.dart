@@ -2,6 +2,7 @@
 // data del file (numeri di emergenza con il loro significato); le voci senza dati non compaiono. Sotto, le schede
 // ufficiali (Viaggiare Sicuri, consolati, Wikidata) per tutto il resto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -10,6 +11,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_country_info_data.dart';
+import 'trip_country_info_groups.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Viaggiare Sicuri country page: the site opens "Codice-3" (ISO alpha-3).
 String tripCountryViaggiareSicuri(String iso3) =>
@@ -63,21 +66,27 @@ class TripCountryInfoEntries extends StatelessWidget {
       if (c.callingCode.isNotEmpty)
         (
           'calling',
-          Icons.call_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.call_rounded
+              : Icons.call_outlined),
           l10n.countryInfoCallingCode,
           c.callingCode.join(', '),
         ),
       if (c.emergency.isNotEmpty)
         (
           'emergency',
-          Icons.emergency_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.emergency_rounded
+              : Icons.emergency_outlined),
           l10n.countryInfoEmergency,
           tripCountryEmergencyText(l10n, c),
         ),
       if (c.plugs.isNotEmpty)
         (
           'plugs',
-          Icons.power_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.power_rounded
+              : Icons.power_outlined),
           l10n.countryInfoPlugs,
           [
             if (plugs.isNotEmpty) l10n.countryInfoPlugType(plugs.join(', ')),
@@ -87,14 +96,18 @@ class TripCountryInfoEntries extends StatelessWidget {
       if (c.voltage.isNotEmpty)
         (
           'voltage',
-          Icons.bolt_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.bolt_rounded
+              : Icons.bolt_outlined),
           l10n.countryInfoVoltage,
           c.voltage.map((v) => '$v V').join(', '),
         ),
       if (c.driving != null)
         (
           'driving',
-          Icons.directions_car_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.directions_car_rounded
+              : Icons.directions_car_outlined),
           l10n.countryInfoDriving,
           c.driving == 'left'
               ? l10n.countryInfoDrivingLeft
@@ -103,20 +116,31 @@ class TripCountryInfoEntries extends StatelessWidget {
       if (c.timeZones.isNotEmpty)
         (
           'zones',
-          Icons.schedule_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.schedule_rounded
+              : Icons.schedule_outlined),
           l10n.countryInfoTimeZones,
-          c.timeZones.join(', '),
+          // P46: "Tokyo" instead of the technical "Asia/Tokyo".
+          amaterasuPiccoliEnabled
+              ? c.timeZones
+                    .map((z) => z.split('/').last.replaceAll('_', ' '))
+                    .join(', ')
+              : c.timeZones.join(', '),
         ),
     ];
     return Column(
       children: [
-        if (entries.isNotEmpty)
+        if (amaterasuToolsV2Enabled)
+          ...tripCountryInfoGroups(l10n, entries, source)
+        else if (entries.isNotEmpty)
           TripSectionBlock(
             title: l10n.countryInfoPractical,
-            icon: Icons.info_outline,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.info_rounded
+                : Icons.info_outline),
             children: [
               for (final (id, icon, title, value) in entries)
-                _Entry(
+                TripCountryInfoEntry(
                   key: Key('country-info-$id'),
                   icon: icon,
                   title: title,
@@ -127,13 +151,15 @@ class TripCountryInfoEntries extends StatelessWidget {
           ),
         TripSectionBlock(
           title: l10n.countryInfoOfficial,
-          icon: Icons.verified_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.verified_rounded
+              : Icons.verified_outlined),
           children: [
             Text(
               l10n.countryInfoOfficialBody,
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -162,58 +188,4 @@ class TripCountryInfoEntries extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.value,
-    required this.source,
-  });
-
-  final IconData icon;
-  final String title, value, source;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: AmaterasuColors.accentGold, size: 20),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  color: AmaterasuColors.textSecondary,
-                  fontSize: 13,
-                ),
-              ),
-              Text(
-                value,
-                style: const TextStyle(
-                  color: AmaterasuColors.textPrimary,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Text(
-                source,
-                style: const TextStyle(
-                  color: AmaterasuColors.textMuted,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
 }

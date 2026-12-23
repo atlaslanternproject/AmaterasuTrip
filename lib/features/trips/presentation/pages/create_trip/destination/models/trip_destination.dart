@@ -14,7 +14,27 @@ class TripDestination {
     this.suggestedCurrencyCode,
     this.suggestedCurrencyName,
     this.suggestedCurrencySymbol,
+    this.manual = false,
   });
+
+  /// A destination written by hand (Google not answering): no place and no
+  /// coordinates are saved with the trip (ottavo giro, blocco A).
+  const TripDestination.manual(String name)
+    : placeId = '',
+      displayName = name,
+      formattedAddress = '',
+      latitude = 0,
+      longitude = 0,
+      country = null,
+      countryCode = null,
+      administrativeArea = null,
+      locality = null,
+      suggestedCurrencyCode = null,
+      suggestedCurrencyName = null,
+      suggestedCurrencySymbol = null,
+      manual = true;
+
+  final bool manual;
 
   final String placeId;
   final String displayName;

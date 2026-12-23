@@ -10,7 +10,8 @@ class _ChangeEmailWarningDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       title: Text(l10n.accountEmailChange),
       content: Text(l10n.accountEmailChangeLogoutWarning),
       actions: [
@@ -46,7 +47,7 @@ class _ChangeEmailVerificationDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.lg),
       child: AmaterasuEmailVerificationCard(
         title: l10n.authVerifyEmailTitle,
         description: l10n.authVerifyEmailDescription,
@@ -103,7 +104,8 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
   Widget build(BuildContext context) {
     final l10n = widget.l10n;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       title: Text(l10n.accountEmailChange),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -116,6 +118,9 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
             decoration: InputDecoration(
               labelText: l10n.accountEmailCurrentPassword,
               suffixIcon: IconButton(
+                tooltip: _obscurePassword
+                    ? AppLocalizations.of(context)!.uiShowPassword
+                    : AppLocalizations.of(context)!.uiHidePassword,
                 onPressed: () {
                   setState(() {
                     _obscurePassword = !_obscurePassword;
@@ -123,13 +128,17 @@ class _ChangeEmailDialogState extends State<_ChangeEmailDialog> {
                 },
                 icon: Icon(
                   _obscurePassword
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+                      ? (amaterasuRoundedIconsEnabled
+                            ? Icons.visibility_rounded
+                            : Icons.visibility_outlined)
+                      : (amaterasuRoundedIconsEnabled
+                            ? Icons.visibility_off_rounded
+                            : Icons.visibility_off_outlined),
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           TextField(
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,

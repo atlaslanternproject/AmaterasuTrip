@@ -1,13 +1,17 @@
 // Calcoli delle Statistiche (tappa 3b), senza spese (quelle arrivano già
 // sommate dal modulo del budget): notti negli alloggi, città e paesi degli
 // alloggi, trasporti per tipo, ristoranti provati con voto medio, luoghi
-// visitati. Gli elementi annullati non contano.
+// visitati. Gli elementi annullati non contano. Ottavo giro, blocco J
+// (G14): senza alloggi, le notti e la città del viaggio stesso.
 
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_status.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'trip_stats_data.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/models/trip.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
 
 class TripStats {
   const TripStats({
@@ -54,6 +58,30 @@ class TripStats {
           : ratings.reduce((a, b) => a + b) / ratings.length,
       places: data.places.length,
       visited: data.places.where((p) => p.visited).length,
+    );
+  }
+
+  /// Without stays: the nights and the destination of the trip itself.
+  TripStats withTrip(Trip? trip) {
+    if (!amaterasuDuranteDopoEnabled || trip == null) return this;
+    final place = trip.destinationData?.locality ?? trip.destination;
+    final country = trip.destinationData?.country;
+    return TripStats(
+      nights: nights > 0
+          ? nights
+          : TripStayDates.nights(trip.startDate, trip.endDate).clamp(0, 366),
+      cities: cities.isNotEmpty || place.trim().isEmpty
+          ? cities
+          : {place.trim()},
+      countries: countries.isNotEmpty || country == null
+          ? countries
+          : {country},
+      transportsByType: transportsByType,
+      restaurants: restaurants,
+      tried: tried,
+      averageRating: averageRating,
+      places: places,
+      visited: visited,
     );
   }
 

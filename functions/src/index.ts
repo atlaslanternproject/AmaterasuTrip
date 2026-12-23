@@ -58,6 +58,7 @@ export {
   createBudgetExpense,
   proposeBudgetRevision,
   approveBudgetRevision,
+  settleBudgetRevision,
   requestBudgetReimbursement,
   confirmBudgetReimbursement,
 } from "./budget/budget-functions";
@@ -89,3 +90,6 @@ export {recordTripAudit} from "./audit/record-trip-audit";
 
 // Violazioni della CSP in "Report-Only" (1.117.0), da Hosting /csp-report.
 export {cspReport} from "./security/csp-report";
+
+// "Hai speso X · gruppo Y" (terzo giro, blocco E): NON ancora pubblicata.
+export {updateBudgetSpending} from "./budget/budget-spending-summary";

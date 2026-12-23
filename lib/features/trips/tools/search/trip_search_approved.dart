@@ -33,23 +33,24 @@ typedef TripSearchBucketLoader =
 
 /// Bucket list activities, read with the shared bucket list reader.
 final tripSearchBucketLoaderProvider = Provider<TripSearchBucketLoader>(
-  (ref) => (tripId) async => [
-    for (final item in await ref.read(tripBucketReaderProvider)(tripId))
-      TripSearchDoc(
-        section: TripSearchSection.bucketList,
-        id: item.id,
-        title: item.name,
-        texts: [
-          for (final t in [
-            item.name,
-            item.city,
-            item.country,
-            item.notes,
-            item.customCategory,
-            item.address,
-          ])
-            if (t != null && t.trim().isNotEmpty) t.trim(),
-        ],
-      ),
-  ],
+  (ref) =>
+      (tripId) async => [
+        for (final item in await ref.read(tripBucketReaderProvider)(tripId))
+          TripSearchDoc(
+            section: TripSearchSection.bucketList,
+            id: item.id,
+            title: item.name,
+            texts: [
+              for (final t in [
+                item.name,
+                item.city,
+                item.country,
+                item.notes,
+                item.customCategory,
+                item.address,
+              ])
+                if (t != null && t.trim().isNotEmpty) t.trim(),
+            ],
+          ),
+      ],
 );

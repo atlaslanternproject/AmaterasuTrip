@@ -8,6 +8,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'trip_stay_editor.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// Opens the editor; returns true when the stay was saved.
 Future<bool> showTripStayEditor(
@@ -20,16 +22,21 @@ Future<bool> showTripStayEditor(
   required Future<void> Function(TripStay stay) onSave,
   TripStay? initial,
   String defaultCurrency = 'EUR',
+  (DateTime, DateTime)? suggested,
 }) async {
-  final narrow = MediaQuery.sizeOf(context).width < 600;
+  final narrow = MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
   final saved = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(narrow ? 8 : 24),
+      insetPadding: EdgeInsets.all(
+        narrow ? AmaterasuSpacing.sm : AmaterasuSpacing.lg,
+      ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.formMaxWidth,
+        ),
         child: TripStayEditor(
           tripId: tripId,
           authorUid: authorUid,
@@ -39,6 +46,7 @@ Future<bool> showTripStayEditor(
           onSave: onSave,
           initial: initial,
           defaultCurrency: defaultCurrency,
+          suggested: suggested,
         ),
       ),
     ),

@@ -1,8 +1,11 @@
 // Selettore dell'archivio cloud nella creazione del viaggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripCloudSelector extends StatelessWidget {
   const TripCloudSelector({
@@ -37,12 +40,15 @@ class TripCloudSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 9),
+          padding: const EdgeInsets.only(
+            left: AmaterasuSpacing.xs,
+            bottom: AmaterasuSpacing.legacy9,
+          ),
           child: Text(
             sectionLabel,
             style: const TextStyle(
               color: _secondaryTextColor,
-              fontSize: 11,
+              fontSize: AmaterasuTextSize.legacy11,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,
             ),
@@ -52,12 +58,12 @@ class TripCloudSelector extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
             child: Ink(
               padding: const EdgeInsets.all(AmaterasuSpacing.md),
               decoration: BoxDecoration(
                 color: _surfaceColor,
-                borderRadius: BorderRadius.circular(17),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
                 border: Border.all(
                   color: hasProvider
                       ? _accentColor.withValues(alpha: 0.75)
@@ -74,18 +80,22 @@ class TripCloudSelector extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: hasProvider
                           ? _accentColor.withValues(alpha: 0.16)
-                          : AmaterasuColors.surfaceRaisedAlt,
-                      borderRadius: BorderRadius.circular(13),
+                          : AmaterasuColors.surfaceRaised,
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy13,
+                      ),
                     ),
                     child: Icon(
                       hasProvider
                           ? Icons.cloud_done_rounded
-                          : Icons.cloud_outlined,
+                          : (amaterasuRoundedIconsEnabled
+                                ? Icons.cloud_rounded
+                                : Icons.cloud_outlined),
                       color: hasProvider ? _accentColor : _creamColor,
                       size: 24,
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: AmaterasuSpacing.legacy14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,12 +103,14 @@ class TripCloudSelector extends StatelessWidget {
                         if (hasProvider) ...[
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
+                              horizontal: AmaterasuSpacing.sm,
+                              vertical: AmaterasuSpacing.xs,
                             ),
                             decoration: BoxDecoration(
                               color: _accentColor.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(
+                                AmaterasuRadius.lg2,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -108,12 +120,12 @@ class TripCloudSelector extends StatelessWidget {
                                   color: _accentColor,
                                   size: 14,
                                 ),
-                                SizedBox(width: 5),
+                                SizedBox(width: AmaterasuSpacing.legacy5),
                                 Text(
                                   configuredLabel,
                                   style: const TextStyle(
                                     color: _accentColor,
-                                    fontSize: 10,
+                                    fontSize: AmaterasuTextSize.legacy10,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 0.8,
                                   ),
@@ -121,7 +133,7 @@ class TripCloudSelector extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 7),
+                          const SizedBox(height: AmaterasuSpacing.legacy7),
                         ],
                         Text(
                           hasProvider ? selectedProvider! : title,
@@ -138,17 +150,19 @@ class TripCloudSelector extends StatelessWidget {
                           subtitle,
                           style: const TextStyle(
                             color: _secondaryTextColor,
-                            fontSize: 12,
+                            fontSize: AmaterasuTextSize.label,
                             height: 1.35,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AmaterasuSpacing.sm2),
                   Icon(
                     hasProvider
-                        ? Icons.edit_outlined
+                        ? (amaterasuRoundedIconsEnabled
+                              ? Icons.edit_rounded
+                              : Icons.edit_outlined)
                         : Icons.chevron_right_rounded,
                     color: hasProvider ? _accentColor : _secondaryTextColor,
                     size: hasProvider ? 20 : 24,

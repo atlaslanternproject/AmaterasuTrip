@@ -2,6 +2,7 @@
 // pioggia, scritta "Viaggio"; si tocca per sceglierlo) e il blocco "Ora per
 // ora" del giorno scelto, con alba, tramonto, vento e raggi UV.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -12,6 +13,11 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_weather_data.dart';
 import 'trip_weather_labels.dart';
 import 'trip_weather_rules.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+
+part 'trip_weather_hours.dart';
 
 String tripWeatherDeg(double? v) => v == null ? '-' : '${v.round()}°';
 String _n(double? v) => v == null ? '-' : '${v.round()}';
@@ -45,11 +51,11 @@ class TripWeatherDayTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final sky = tripWeatherSkyOf(day.code);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy6),
       child: Material(
         color: selected ? AmaterasuColors.surfaceRaised : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
           side: BorderSide(
             color: selected
                 ? AmaterasuColors.primary
@@ -58,17 +64,20 @@ class TripWeatherDayTile extends StatelessWidget {
         ),
         child: InkWell(
           key: Key('weather-day-${day.date}'),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.sm2,
+              vertical: AmaterasuSpacing.sm,
+            ),
             child: Row(
               children: [
                 Icon(
                   tripWeatherSkyIcon(sky),
                   color: AmaterasuColors.accentGold,
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AmaterasuSpacing.legacy10),
                 Expanded(
                   child: Wrap(
                     spacing: 8,
@@ -85,7 +94,7 @@ class TripWeatherDayTile extends StatelessWidget {
                         tripWeatherSkyLabel(l10n, sky),
                         style: const TextStyle(
                           color: AmaterasuColors.textSecondary,
-                          fontSize: 13,
+                          fontSize: AmaterasuTextSize.bodySmall,
                         ),
                       ),
                       if (inTrip)
@@ -94,7 +103,7 @@ class TripWeatherDayTile extends StatelessWidget {
                           key: Key('weather-trip-${day.date}'),
                           style: const TextStyle(
                             color: AmaterasuColors.primary,
-                            fontSize: 12,
+                            fontSize: AmaterasuTextSize.label,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -115,7 +124,7 @@ class TripWeatherDayTile extends StatelessWidget {
                         l10n.weatherRainChance(_n(day.rain)),
                         style: const TextStyle(
                           color: AmaterasuColors.textMuted,
-                          fontSize: 12,
+                          fontSize: AmaterasuTextSize.label,
                         ),
                       ),
                   ],
@@ -125,81 +134,6 @@ class TripWeatherDayTile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class TripWeatherHoursBlock extends StatelessWidget {
-  const TripWeatherHoursBlock({
-    super.key,
-    required this.day,
-    required this.hours,
-  });
-
-  final TripWeatherDay day;
-  final List<TripWeatherHour> hours;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    const small = TextStyle(color: AmaterasuColors.textSecondary, fontSize: 12);
-    return TripSectionBlock(
-      title: l10n.weatherHours(tripWeatherDayLabel(context, day.date)),
-      icon: Icons.schedule_outlined,
-      children: [
-        Text(
-          l10n.weatherSun(
-            _clock(context, day.sunrise),
-            _clock(context, day.sunset),
-          ),
-          key: const Key('weather-sun'),
-          style: const TextStyle(color: AmaterasuColors.textPrimary),
-        ),
-        Text(l10n.weatherWindUv(_n(day.wind), _n(day.uv)), style: small),
-        const SizedBox(height: 8),
-        KeyedSubtree(
-          key: const Key('weather-hours'),
-          child: AmaterasuHorizontalStrip(
-            keyPrefix: 'weather-hours',
-            height: MediaQuery.textScalerOf(context).scale(96),
-            previousLabel: AppLocalizations.of(context)!.stripPrevious,
-            nextLabel: AppLocalizations.of(context)!.stripNext,
-            children: [
-              for (final h in hours)
-                Container(
-                  width: 64,
-                  margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AmaterasuColors.borderWarm),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(_clock(context, h.time), style: small),
-                      Icon(
-                        tripWeatherSkyIcon(tripWeatherSkyOf(h.code)),
-                        size: 18,
-                        color: AmaterasuColors.accentGold,
-                      ),
-                      Text(
-                        tripWeatherDeg(h.temp),
-                        style: const TextStyle(
-                          color: AmaterasuColors.textPrimary,
-                        ),
-                      ),
-                      Text(
-                        h.rain == null ? '' : '${_n(h.rain)}%',
-                        style: small,
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

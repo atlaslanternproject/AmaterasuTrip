@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../sections/support/fake_section_store.dart';
+import 'support/itinerary_days.dart';
 import 'support/itinerary_fixtures.dart';
 
 const market = TripItineraryRef(
@@ -70,6 +71,8 @@ Future<FakeSectionStore<TripItineraryItem>> open(
     ),
   );
   await tester.pumpAndSettle();
+  // 2.0.0: the line lists the days; open the first one.
+  await showDay(tester, 1);
   return store;
 }
 

@@ -3,6 +3,7 @@
 // prima → dopo, pagine da 30 con "Mostra altre", filtri passati alla
 // lettura, elenco vuoto, rimando alle spese, 130 % su telefono.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/tools/audit/trip_audit_data.dart';
 import 'package:amaterasutrip/features/trips/tools/audit/trip_audit_names.dart';
 import 'package:amaterasutrip/features/trips/tools/audit/trip_audit_page.dart';
@@ -100,11 +101,29 @@ void main() {
       entry(1, actor: 'gone', action: 'create'),
       entry(2, actor: 'left', action: 'delete'),
     ]);
-    expect(find.text('Anna ha modificato «Voce 0»'), findsOneWidget);
-    expect(find.text('Utente eliminato ha creato «Voce 1»'), findsOneWidget);
-    expect(find.text('Ex viaggiatore ha eliminato «Voce 2»'), findsOneWidget);
-    expect(find.text('number: AZ1 → AZ2'), findsOneWidget);
-    expect(find.textContaining('Trasporti'), findsWidgets);
+    if (amaterasuRegistroLeggibileEnabled) {
+      // Ottavo giro, blocco C: sentences with the kind of item; a field
+      // without a sentence (here the number) is "altri dettagli".
+      expect(
+        find.text('Anna ha modificato il trasporto «Voce 0»'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Utente eliminato ha aggiunto l\'acquisto «Voce 1»'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Ex viaggiatore ha eliminato il trasporto «Voce 2»'),
+        findsOneWidget,
+      );
+      expect(find.text('Cambiati altri dettagli.'), findsOneWidget);
+    } else {
+      expect(find.text('Anna ha modificato «Voce 0»'), findsOneWidget);
+      expect(find.text('Utente eliminato ha creato «Voce 1»'), findsOneWidget);
+      expect(find.text('Ex viaggiatore ha eliminato «Voce 2»'), findsOneWidget);
+      expect(find.text('number: AZ1 → AZ2'), findsOneWidget);
+      expect(find.textContaining('Trasporti'), findsWidgets);
+    }
     expect(find.byKey(const Key('audit-expenses')), findsNothing);
   });
 

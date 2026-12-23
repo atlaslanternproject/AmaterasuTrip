@@ -1,12 +1,34 @@
 // Dialogo mostrato sul Web prima di usare fotocamera o galleria,
-// per spiegare all'utente cosa sta per succedere.
+// per spiegare all'utente cosa sta per succedere. Con
+// amaterasuImageCropEnabled la foto scelta passa dal ritaglio (passo 6u).
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_image_crop.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 Future<XFile?> showWebMediaConsentDialog({
+  required BuildContext context,
+  required bool fromCamera,
+  required Future<XFile?> Function() pickImage,
+  required String errorMessage,
+}) async {
+  final file = await _consent(
+    context: context,
+    fromCamera: fromCamera,
+    pickImage: pickImage,
+    errorMessage: errorMessage,
+  );
+  if (file == null || !amaterasuImageCropEnabled || !context.mounted) {
+    return file;
+  }
+  return amaterasuCropImage(context, file);
+}
+
+Future<XFile?> _consent({
   required BuildContext context,
   required bool fromCamera,
   required Future<XFile?> Function() pickImage,
@@ -37,7 +59,7 @@ Future<XFile?> showWebMediaConsentDialog({
                       : l10n.webMediaGalleryBody,
                 ),
                 if (hasError) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AmaterasuSpacing.sm2),
                   Text(
                     errorMessage,
                     style: TextStyle(

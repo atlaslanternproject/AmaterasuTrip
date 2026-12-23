@@ -2,7 +2,11 @@
 // giorno, testo, autore) e link agli album esterni; filtro diario/album,
 // ordine per giorno, tre viste ricordate, editor ed eliminazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
+import 'widgets/trip_memories_v2.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
@@ -14,6 +18,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_delet
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -43,6 +48,9 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
     with TripSectionViewMemory {
   var _filter = const TripSectionFilter();
 
+  /// Vista Foto (true) o Diario (blocco D).
+  var _photos = false;
+
   @override
   String get viewSection => 'memories';
   @override
@@ -69,7 +77,7 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -90,11 +98,13 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
       addLabel: l10n.memoryAdd,
       onAdd: _edit,
       items: ref.watch(tripMemoriesProvider(tripId)),
+      summary: (l) => TripSectionSummaries.memories(l10n, l),
       emptyIcon: Icons.auto_stories_rounded,
       emptyText: l10n.memoryEmpty,
       body: (items) {
+        final v2 = amaterasuSectionsV2Enabled;
         final shown = _filter.apply(
-          items,
+          v2 ? tripMemoriesOfView(items, _photos) : items,
           today: widget.today ?? DateTime.now(),
           dayOf: (m) => m.date,
           kindOf: (m) => m.kind.name,
@@ -111,23 +121,45 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
                 _filter,
                 (f) => setState(() => _filter = f),
                 kindTitle: l10n.memoryBlockKind,
-                kinds: [('day', l10n.memoryDiary), ('album', l10n.memoryAlbum)],
+                // 2.0.0: Diario / Foto are the views; the same choice as a
+                // filter could only empty the list.
+                kinds: v2
+                    ? null
+                    : [('day', l10n.memoryDiary), ('album', l10n.memoryAlbum)],
               ),
               view: view,
               onView: changeView,
+              views: v2
+                  ? TripMemoriesViews(
+                      photos: _photos,
+                      onChanged: (p) => setState(() => _photos = p),
+                    )
+                  : null,
             ),
             Expanded(
               child: TripSectionList<TripMemory>(
                 keyPrefix: 'memory',
                 items: shown,
-                view: view,
+                view: v2 ? TripSectionView.cards : view,
                 header: [
-                  if (tripMemoryPoints(items).isNotEmpty)
+                  if (v2 && !_photos)
+                    TripEveningMemoryButton(
+                      tripId: tripId,
+                      today: widget.today,
+                    ),
+                  if (v2 && _photos)
+                    TripMemoriesDriveButton(
+                      tripId: tripId,
+                      launch: widget.launch,
+                    ),
+                  if (!v2 && tripMemoryPoints(items).isNotEmpty)
                     Align(
                       alignment: Alignment.centerLeft,
                       child: AmaterasuButton.secondary(
                         key: const Key('memory-map'),
-                        icon: Icons.map_outlined,
+                        icon: (amaterasuRoundedIconsEnabled
+                            ? Icons.map_rounded
+                            : Icons.map_outlined),
                         label: l10n.memoryMap,
                         onPressed: () => showTripMemoriesMap(
                           context,

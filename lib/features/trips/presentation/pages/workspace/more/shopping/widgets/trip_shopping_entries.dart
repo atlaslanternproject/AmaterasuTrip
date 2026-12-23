@@ -1,9 +1,12 @@
 // Shopping e valigia nelle viste: come appare una voce da comprare (per
 // chi, dove, budget stimato, prezzo reale, comprato) e una voce della
-// valigia (per chi, quantità, messa in valigia), più la casella da spuntare.
+// valigia (per chi, quantità, messa in valigia); la casella "Comprato" sta in
+// trip_section_done_box.dart.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
@@ -12,6 +15,10 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_label
 import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_bought_state.dart';
+
+export 'trip_section_done_box.dart';
 
 TripSectionEntry tripShoppingEntry(
   BuildContext context,
@@ -34,26 +41,34 @@ TripSectionEntry tripShoppingEntry(
     ?item.forText,
   ].join(', ');
   final boughtBy = item.boughtByUid;
+  // Sesto giro (G13): a linked expense means bought (only shown, the saved
+  // data do not change).
+  final bought = tripShoppingBoughtShown(item);
   return TripSectionEntry(
     id: item.id,
-    icon: Icons.shopping_bag_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.shopping_bag_rounded
+        : Icons.shopping_bag_outlined),
     title: item.name,
     subtitle: item.where,
     highlight: recipients.isEmpty ? null : l10n.shoppingForValue(recipients),
-    inactive: item.bought,
+    inactive: bought,
     chips: [
       TripSectionChip(
-        label: item.bought ? l10n.shoppingBought : l10n.shoppingToBuy,
-        color: item.bought
-            ? AmaterasuColors.success
-            : AmaterasuColors.accentGold,
+        label: bought ? l10n.shoppingBought : l10n.shoppingToBuy,
+        color: bought ? AmaterasuColors.success : AmaterasuColors.accentGold,
       ),
       if (item.priority case final priority?)
-        TripSectionChip(
-          key: Key('shopping-priority-${item.id}'),
-          label: priority,
-          color: AmaterasuColors.accentFlame,
-        ),
+        amaterasuCardAzioniEnabled
+            ? AmaterasuVoto(
+                key: Key('shopping-priority-${item.id}'),
+                level: priority,
+              )
+            : TripSectionChip(
+                key: Key('shopping-priority-${item.id}'),
+                label: priority,
+                color: AmaterasuColors.accentFlame,
+              ),
       for (final label in item.customCategories)
         TripSectionChip(
           label: label,
@@ -64,28 +79,43 @@ TripSectionEntry tripShoppingEntry(
     lines: [
       if (item.bought && boughtBy != null)
         TripSectionLine(
-          Icons.how_to_reg_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.how_to_reg_rounded
+              : Icons.how_to_reg_outlined),
           l10n.shoppingBoughtBy(nameOf(boughtBy)),
           key: Key('shopping-bought-by-${item.id}'),
         ),
       if (budget != null)
         TripSectionLine(
-          Icons.savings_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.savings_rounded
+              : Icons.savings_outlined),
           l10n.shoppingBudgetValue(budget),
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
           moneyText: l10n.shoppingBudgetValue,
         ),
       if (price != null)
         TripSectionLine(
-          Icons.payments_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           l10n.shoppingPriceValue(price),
           money: (item.actualCostMinorUnits!, item.actualCostCurrency!),
           moneyText: l10n.shoppingPriceValue,
         ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: TripSectionLabels.usefulLinks(item.usefulLinks, l10n),
+    // Giro 2: "Apri in Maps" for the shop, in place of the itinerary.
+    maps: amaterasuRitocchiEnabled && (item.where ?? '').trim().isNotEmpty
+        ? AmaterasuWebLink.directionsTo(item.where!.trim())
+        : null,
   );
 }
 
@@ -99,7 +129,9 @@ TripSectionEntry tripPackingEntry(
   final quantity = item.quantity;
   return TripSectionEntry(
     id: item.id,
-    icon: Icons.luggage_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.luggage_rounded
+        : Icons.luggage_outlined),
     title: quantity == null || quantity == 1
         ? item.name
         : '${item.name} × $quantity',
@@ -115,39 +147,5 @@ TripSectionEntry tripPackingEntry(
             : AmaterasuColors.accentGold,
       ),
     ],
-  );
-}
-
-/// "Comprato" / "In valigia" box in the big card.
-class TripSectionDoneBox extends StatelessWidget {
-  const TripSectionDoneBox({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final bool value;
-  final VoidCallback onChanged;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    type: MaterialType.transparency,
-    child: CheckboxListTile(
-      dense: true,
-      contentPadding: EdgeInsets.zero,
-      controlAffinity: ListTileControlAffinity.leading,
-      activeColor: AmaterasuColors.accentBudget,
-      value: value,
-      onChanged: (_) => onChanged(),
-      title: Text(
-        label,
-        style: const TextStyle(
-          color: AmaterasuColors.textPrimary,
-          fontSize: 14,
-        ),
-      ),
-    ),
   );
 }

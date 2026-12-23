@@ -2,6 +2,8 @@
 // massimo 640 punti (aperto da showTripStayEditor): sezioni luogo, tipo,
 // contatti, date, stato, prenotazione, costo e cancellazione, servizi,
 // ospiti e note; al salvataggio mostra i problemi trovati con messaggi chiari.
+// Ottavo giro, blocco D: il nuovo alloggio va a passi e parte dalla prima
+// notte del viaggio senza alloggio ([suggested]).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
@@ -27,6 +29,10 @@ import 'trip_stay_problem_text.dart';
 import 'trip_stay_services_section.dart';
 import 'trip_stay_status_section.dart';
 import 'trip_stay_type_section.dart';
+import 'trip_stay_editor_steps.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayEditor extends StatefulWidget {
   const TripStayEditor({
@@ -39,7 +45,11 @@ class TripStayEditor extends StatefulWidget {
     required this.onSave,
     this.initial,
     this.defaultCurrency = 'EUR',
+    this.suggested,
   });
+
+  /// First and last+1 day of the first night without a stay.
+  final (DateTime, DateTime)? suggested;
 
   final String tripId;
   final String authorUid;
@@ -59,7 +69,8 @@ class TripStayEditor extends StatefulWidget {
 class _TripStayEditorState extends State<TripStayEditor> {
   late final _draft = TripStayDraft(
     initial: widget.initial,
-    today: DateTime.now(),
+    today: widget.suggested?.$1 ?? DateTime.now(),
+    checkOut: widget.suggested?.$2,
     defaultCurrency: widget.defaultCurrency,
   );
   List<String> _messages = const [];
@@ -132,6 +143,9 @@ class _TripStayEditorState extends State<TripStayEditor> {
       TripStayNotesSection(draft: _draft),
     ];
     if (!_draft.isNew) return [place, type, contacts, dates, status, ...rest];
+    if (amaterasuNuovoAlloggioEnabled) {
+      return [place, dates, type, status, contacts, ...rest];
+    }
     return [
       place,
       type,
@@ -152,42 +166,72 @@ class _TripStayEditorState extends State<TripStayEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    if (amaterasuNuovoAlloggioEnabled && _draft.isNew) {
+      final s = _sections(context);
+      return TripStayEditorStepsV2(
+        place: s[0],
+        dates: s[1],
+        typeAndStatus: s.sublist(2, 4),
+        details: s.sublist(4),
+        messages: _messages,
+        saving: _saving,
+        onSave: _save,
+        hasPlace: () => _draft.name.text.trim().isNotEmpty,
+      );
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.sm,
+          ),
           child: Text(
             _draft.isNew ? l10n.staysEditorNewTitle : l10n.staysEditorEditTitle,
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 20,
+              fontSize: AmaterasuTextSize.title,
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+            ),
             child: Column(children: _sections(context)),
           ),
         ),
         for (final message in _messages)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.legacy20,
+              0,
+            ),
             child: Text(
               message,
               key: const Key('stay-editor-error'),
               style: const TextStyle(
                 color: AmaterasuColors.accentErrorSoft,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
           ),
         if (_saving) const AmaterasuLoader(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.sm,
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.sm2,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -195,7 +239,7 @@ class _TripStayEditorState extends State<TripStayEditor> {
                 label: l10n.staysCancel,
                 onPressed: _saving ? null : () => Navigator.pop(context, false),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AmaterasuSpacing.sm),
               AmaterasuButton.primary(
                 key: const Key('stay-save'),
                 label: l10n.staysSave,

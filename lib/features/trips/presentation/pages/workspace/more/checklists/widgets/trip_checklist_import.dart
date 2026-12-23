@@ -3,6 +3,8 @@
 // condivisa "Valigia" con quantità, persona e spunte, poi toglie le vecchie
 // voci (quelle che l'utente può eliminare).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +15,8 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_notic
 import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/providers/trip_shopping_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// The imported list, one category for everyone and one per person.
 TripChecklist tripChecklistFromPacking({
@@ -78,9 +82,9 @@ class TripChecklistImport extends ConsumerWidget {
           // Only the author or the owner may delete: the rest stays.
         }
       }
-      messenger.showSnackBar(SnackBar(content: Text(l10n.checklistImported)));
+      showAmaterasuMessageOn(messenger, l10n.checklistImported);
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaveError)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaveError);
     }
   }
 
@@ -90,14 +94,18 @@ class TripChecklistImport extends ConsumerWidget {
     if (items == null || items.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             TripSectionNotice(
-              icon: Icons.luggage_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.luggage_rounded
+                  : Icons.luggage_outlined),
               lines: [l10n.checklistImportText(items.length)],
             ),
             AmaterasuButton.secondary(
@@ -105,7 +113,7 @@ class TripChecklistImport extends ConsumerWidget {
               label: l10n.checklistImport,
               onPressed: () => _import(context, ref, items),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: AmaterasuSpacing.legacy10),
           ],
         ),
       ),

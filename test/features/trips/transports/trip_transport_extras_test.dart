@@ -3,6 +3,7 @@
 // stato del volo, conversione di "extras", card ed editor.
 // Casi, ad esempio: "layover from the same booking code", "card shows check-in and airport time".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/trip_transport_page.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
@@ -141,7 +142,20 @@ void main() {
     expect(find.byKey(const Key('transport-layover-b')), findsOneWidget);
     expect(find.text('Scalo di 2 h 30 min a Doha'), findsOneWidget);
     expect(find.text('Posti: Bruno C · 23A'), findsOneWidget);
-    expect(find.textContaining('Check-in apre tra'), findsNWidgets(2));
+    if (amaterasuTripDataV2Enabled) {
+      // Blocco E: more than 48 hours away, the day and time (24 h before
+      // the 10:00 and 14:30 departures).
+      expect(
+        find.text('Check-in aperto dal giorno 11 apr, 10:00'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Check-in aperto dal giorno 11 apr, 14:30'),
+        findsOneWidget,
+      );
+    } else {
+      expect(find.textContaining('Check-in apre tra'), findsNWidgets(2));
+    }
     expect(find.text('Arriva in aeroporto entro le 08:00'), findsOneWidget);
     expect(find.text('Stato del volo'), findsNWidgets(2));
   });
@@ -160,10 +174,12 @@ void main() {
     await tapKey(tester, 'transport-passenger-bruno');
     await tester.tap(find.text('Posti, check-in e noleggio'));
     await tester.pumpAndSettle();
+    await reachKey(tester, 'transport-seat-number-bruno');
     await tester.enterText(
       find.byKey(const Key('transport-seat-number-bruno')),
       '12F',
     );
+    await reachKey(tester, 'transport-checkin-hours');
     await tester.enterText(
       find.byKey(const Key('transport-checkin-hours')),
       '30',

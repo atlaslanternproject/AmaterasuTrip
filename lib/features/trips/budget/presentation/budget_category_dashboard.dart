@@ -1,7 +1,9 @@
 // Dashboard delle categorie: totali per categoria e andamento nel tempo,
 // solo per le spese a cui l'utente partecipa.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_patient_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -16,6 +18,11 @@ import 'budget_charts.dart';
 import 'budget_expense_filters.dart';
 import 'budget_info_label.dart';
 import 'budget_plan_block.dart';
+import 'budget_trend_switch_v2.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_daily_average.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_outside_dates.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/soldi_explain.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/soldi_returned_line.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
@@ -90,6 +97,11 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
     }
   }
 
+  /// The sun; with amaterasuBugPrivacyEnabled it gives way to a text.
+  Widget _wait(AppLocalizations l10n) => amaterasuBugPrivacyEnabled
+      ? AmaterasuPatientLoader(slowText: l10n.b6LoadingError)
+      : const AmaterasuLoader();
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -102,7 +114,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
           return Text(l10n.b6LoadingError);
         }
         if (!shared.hasData) {
-          return const AmaterasuLoader();
+          return _wait(l10n);
         }
         return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
           stream: _private,
@@ -111,7 +123,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
               return Text(l10n.b6LoadingError);
             }
             if (!personal.hasData) {
-              return const AmaterasuLoader();
+              return _wait(l10n);
             }
             return StreamBuilder<Map<String, String>>(
               stream: _categories,
@@ -129,15 +141,19 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                 _pinLegacyRates(docs);
                 return Card(
                   color: _dark,
-                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  margin: const EdgeInsets.symmetric(
+                    vertical: AmaterasuSpacing.sm,
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (widget.personal == null) ...[
                           Container(
-                            padding: const EdgeInsets.all(5),
+                            padding: const EdgeInsets.all(
+                              AmaterasuSpacing.legacy5,
+                            ),
                             decoration: BoxDecoration(
                               color: AmaterasuColors.surfaceRaised,
                               borderRadius: BorderRadius.circular(16),
@@ -149,7 +165,9 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                               children: [
                                 _tab(
                                   l10n.b6Group,
-                                  Icons.groups_outlined,
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.groups_rounded
+                                      : Icons.groups_outlined),
                                   false,
                                 ),
                                 _tab(
@@ -160,7 +178,7 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AmaterasuSpacing.legacy15),
                         ],
                         Text(
                           _chartPersonal
@@ -177,18 +195,23 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                           target,
                           style: const TextStyle(color: _gold, fontSize: 12),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
                         FutureBuilder<Map<String, BudgetFxQuote?>>(
                           future: _quoteFuture(docs, target),
                           builder: (context, rates) {
-                            if (!rates.hasData) {
-                              return const AmaterasuLoader();
+                            // Quinto giro (blocco B): a failed lookup of
+                            // the rates is "no rate", never a loader that
+                            // spins forever.
+                            final failed =
+                                amaterasuBugPrivacyEnabled && rates.hasError;
+                            if (!rates.hasData && !failed) {
+                              return _wait(l10n);
                             }
                             return _summary(
                               context,
                               docs,
                               target,
-                              rates.data!,
+                              rates.data ?? const {},
                               custom,
                               l10n,
                               it,

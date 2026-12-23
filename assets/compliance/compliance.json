@@ -14,10 +14,10 @@
     {
       "norm": {"it": "Diritti dell'interessato (GDPR, art. 15-22)", "en": "Data subject rights (GDPR, art. 15-22)"},
       "ref": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
-      "applies": "partial",
+      "applies": "yes",
       "how": {
-        "it": "Accesso, rettifica e cancellazione sono possibili dall'app. Non c'è ancora l'esportazione dei propri dati in un file (portabilità, art. 20): è una lacuna.",
-        "en": "Access, correction and deletion are possible from the app. Exporting one's own data to a file (portability, art. 20) is not available yet: it is a gap."
+        "it": "Accesso, rettifica e cancellazione sono possibili dall'app. Dalla 1.114.0 Impostazioni > Privacy > Esportazione dei dati scarica in un solo file JSON, creato nel browser, i propri dati (portabilità, art. 20).",
+        "en": "Access, correction and deletion are possible from the app. Since 1.114.0 Settings > Privacy > Data export downloads one's own data in a single JSON file, created in the browser (portability, art. 20)."
       }
     },
     {
@@ -106,8 +106,8 @@
       "ref": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
       "applies": "no",
       "how": {
-        "it": "Non applicabile come conformità: è solo l'ispirazione per il futuro Audit Trail (registro delle modifiche scritto dal server). L'Audit Trail non è ancora costruito.",
-        "en": "Not applicable as compliance: it is only the inspiration for the future Audit Trail (change log written by the server). The Audit Trail is not built yet."
+        "it": "Non applicabile come conformità: è solo l'ispirazione per l'Audit Trail (registro delle modifiche scritto dal server), che ora c'è.",
+        "en": "Not applicable as compliance: it is only the inspiration for the Audit Trail (change log written by the server), which now exists."
       }
     }
   ]

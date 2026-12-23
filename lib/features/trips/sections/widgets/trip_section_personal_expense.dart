@@ -4,8 +4,11 @@
 // vede solo chi l'ha creata. Selettore comune "Collega spesa esistente"
 // con spese di gruppo e personali, etichettate. Alloggi e sezioni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_form_dialog.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -13,6 +16,7 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 typedef TripExpenseDoc = QueryDocumentSnapshot<Map<String, dynamic>>;
 
@@ -101,67 +105,69 @@ Future<(String, bool)?> pickTripSectionExpense(
         subtitle: Text(tripExpenseDocAmount(doc.data())),
         trailing: Chip(
           avatar: Icon(
-            personal ? Icons.lock_outline_rounded : Icons.groups_outlined,
+            personal
+                ? Icons.lock_outline_rounded
+                : (amaterasuRoundedIconsEnabled
+                      ? Icons.groups_rounded
+                      : Icons.groups_outlined),
             size: 14,
             color: AmaterasuColors.accentGold,
           ),
           label: Text(
             personal ? l10n.budgetKindPersonal : l10n.budgetKindGroup,
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: AmaterasuTextSize.label),
           ),
         ),
         onTap: () => Navigator.pop(dialog, (doc.id, personal)),
       );
-  return showDialog<(String, bool)>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      title: Text(
-        l10n.sectionsExpensePickAnyTitle,
-        style: const TextStyle(color: AmaterasuColors.textPrimary),
-      ),
-      content: SizedBox(
-        width: 460,
-        child: StreamBuilder(
-          stream: api.sharedExpenses(),
-          builder: (context, shared) => StreamBuilder(
-            stream: api.privateExpenses(),
-            builder: (context, mine) {
-              if (shared.hasError && mine.hasError) {
-                return Text(l10n.sectionsExpenseLoadError);
-              }
-              if (!shared.hasData && !mine.hasData) {
-                return const AmaterasuLoader();
-              }
-              final group = [
-                for (final d in shared.data?.docs ?? const <TripExpenseDoc>[])
-                  if (_active(d.data())) d,
-              ];
-              final personal = [
-                for (final d in mine.data?.docs ?? const <TripExpenseDoc>[])
-                  if (_active(d.data())) d,
-              ];
-              if (group.isEmpty && personal.isEmpty) {
-                return Text(l10n.sectionsExpensePickEmpty);
-              }
-              return ListView(
-                shrinkWrap: true,
-                children: [
-                  for (final d in group) tile(dialog, d, false),
-                  for (final d in personal) tile(dialog, d, true),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-      actions: [
-        AmaterasuButton.tertiary(
-          onPressed: () => Navigator.pop(dialog),
-          label: l10n.sectionsCancel,
-        ),
-      ],
+  return showAmaterasuFormDialog<(String, bool)>(
+    context,
+    backgroundColor: AmaterasuColors.surfaceCard,
+    title: (dialog) => Text(
+      l10n.sectionsExpensePickAnyTitle,
+      style: const TextStyle(color: AmaterasuColors.textPrimary),
     ),
+    content: (dialog) => SizedBox(
+      width: 460,
+      child: StreamBuilder(
+        stream: api.sharedExpenses(),
+        builder: (context, shared) => StreamBuilder(
+          stream: api.privateExpenses(),
+          builder: (context, mine) {
+            if (shared.hasError && mine.hasError) {
+              return Text(l10n.sectionsExpenseLoadError);
+            }
+            if (!shared.hasData && !mine.hasData) {
+              return const AmaterasuLoader();
+            }
+            final group = [
+              for (final d in shared.data?.docs ?? const <TripExpenseDoc>[])
+                if (_active(d.data())) d,
+            ];
+            final personal = [
+              for (final d in mine.data?.docs ?? const <TripExpenseDoc>[])
+                if (_active(d.data())) d,
+            ];
+            if (group.isEmpty && personal.isEmpty) {
+              return Text(l10n.sectionsExpensePickEmpty);
+            }
+            return ListView(
+              shrinkWrap: true,
+              children: [
+                for (final d in group) tile(dialog, d, false),
+                for (final d in personal) tile(dialog, d, true),
+              ],
+            );
+          },
+        ),
+      ),
+    ),
+    actions: (dialog) => [
+      AmaterasuButton.tertiary(
+        onPressed: () => Navigator.pop(dialog),
+        label: l10n.sectionsCancel,
+      ),
+    ],
   );
 }
 
@@ -176,10 +182,8 @@ Future<void> linkTripSectionPersonalExpense(
   final messenger = ScaffoldMessenger.of(context);
   try {
     await api.setPrivateExpenseSource(expenseId, source);
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.sectionsExpensePersonalLinked)),
-    );
+    showAmaterasuMessageOn(messenger, l10n.sectionsExpensePersonalLinked);
   } catch (_) {
-    messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaveError)));
+    showAmaterasuMessageOn(messenger, l10n.sectionsSaveError);
   }
 }

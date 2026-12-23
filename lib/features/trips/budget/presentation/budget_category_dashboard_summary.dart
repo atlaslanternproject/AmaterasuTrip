@@ -43,6 +43,23 @@ extension _BudgetCategoryDashboardStateSummary
     String categoryLabel(String key) =>
         custom[key] ?? BudgetCategoryPicker.label(key, it);
     final hasExpenses = docs.isNotEmpty;
+    // Quinto giro (blocco A): the items behind a number, on tap.
+    VoidCallback? explain(String label, int Function(BudgetTotalsLine) of) =>
+        amaterasuSoldiEnabled && converted > 0
+        ? () => showSoldiExplain(
+            context,
+            label: label,
+            items: [
+              for (final line in r.lines)
+                if (of(line) != 0) (line.title, of(line)),
+            ],
+            total: r.lines.fold(0, (acc, line) => acc + of(line)),
+            currency: target,
+          )
+        : null;
+    final primaryLabel = _chartPersonal
+        ? l10n.b6PersonalTotal
+        : (amaterasuSoldiEnabled ? l10n.soldiMyShareGroup : l10n.b6MyShare);
     final visiblePrimary = converted == 0 && hasExpenses
         ? '— $target'
         : _money(_chartPersonal ? total : myShare, target);
@@ -58,7 +75,7 @@ extension _BudgetCategoryDashboardStateSummary
       children: [
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
           decoration: BoxDecoration(
             color: AmaterasuColors.surfaceTooltip,
             borderRadius: BorderRadius.circular(16),
@@ -68,25 +85,32 @@ extension _BudgetCategoryDashboardStateSummary
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               budgetInfoLabel(
-                _chartPersonal ? l10n.b6PersonalTotal : l10n.b6MyShare,
+                primaryLabel,
                 _chartPersonal ? null : l10n.budgetMyShareInfo,
                 const TextStyle(
                   color: _BudgetCategoryDashboardState._muted,
                   fontSize: 13,
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                visiblePrimary,
-                style: const TextStyle(
-                  color: _BudgetCategoryDashboardState._cream,
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
+              const SizedBox(height: AmaterasuSpacing.legacy6),
+              _tappable(
+                explain(
+                  primaryLabel,
+                  (line) => _chartPersonal ? line.total : line.myShare,
                 ),
+                Text(
+                  visiblePrimary,
+                  style: const TextStyle(
+                    color: _BudgetCategoryDashboardState._cream,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                l10n,
               ),
               if (partial)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
                   child: Text(
                     l10n.b6PartialTotal,
                     style: const TextStyle(
@@ -106,35 +130,51 @@ extension _BudgetCategoryDashboardStateSummary
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            if (!_chartPersonal && people.isNotEmpty)
-              _overviewMetric(
-                l10n.b6GroupTotal,
-                _money(total, target),
-                info: l10n.budgetGroupTotalInfo,
-              ),
+        const SizedBox(height: AmaterasuSpacing.sm2),
+        _metricsWrap([
+          if (!_chartPersonal && people.isNotEmpty)
             _overviewMetric(
+              l10n.b6GroupTotal,
+              _money(total, target),
+              info: l10n.budgetGroupTotalInfo,
+              onTap: explain(l10n.b6GroupTotal, (line) => line.total),
+            ),
+          _overviewMetric(
+            budgetL10n(it).btDashMyAdvances,
+            converted == 0 && hasExpenses
+                ? '— $target'
+                : _money(myAdvances, target),
+            info: l10n.budgetIPaidInfo,
+            onTap: explain(
               budgetL10n(it).btDashMyAdvances,
-              converted == 0 && hasExpenses
-                  ? '— $target'
-                  : _money(myAdvances, target),
-              info: l10n.budgetIPaidInfo,
+              (line) => line.myAdvance,
             ),
-            _overviewMetric(l10n.b6PaidToSuppliers, visiblePaid),
+            below: amaterasuSoldiEnabled && !_chartPersonal
+                ? SoldiReturnedLine(
+                    summary: widget.api.spendingSummary,
+                    currency: target,
+                  )
+                : null,
+          ),
+          // Ottavo giro, blocco H: not twice the same amount in a row.
+          if (!amaterasuUnaVoltaEnabled ||
+              visiblePaid != _money(myAdvances, target))
             _overviewMetric(
-              l10n.b6OutstandingSuppliers,
-              visibleRemaining,
-              accent: true,
+              l10n.b6PaidToSuppliers,
+              visiblePaid,
+              onTap: explain(l10n.b6PaidToSuppliers, (line) => line.advances),
             ),
-          ],
-        ),
+          _overviewMetric(
+            amaterasuBugStatiEnabled
+                ? l10n.b6OutstandingSuppliersV2
+                : l10n.b6OutstandingSuppliers,
+            visibleRemaining,
+            accent: true,
+          ),
+        ]),
         if (mostRecentTitle != null && mostRecentTitle.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
             child: Text(
               '${l10n.b6LatestExpense}: $mostRecentTitle',
               style: const TextStyle(
@@ -144,6 +184,22 @@ extension _BudgetCategoryDashboardStateSummary
             ),
           ),
         const Divider(height: 30),
+        // Nono giro, blocco A (G18): expenses outside the trip dates.
+        if (amaterasuDatiGiustiEnabled)
+          SpeseV2OutsideDates(docs: docs, range: widget.api.tripRange),
+        // Spese v2: media al giorno ("Il mio" o "Del gruppo").
+        if (amaterasuSpeseV2Enabled && converted > 0)
+          FutureBuilder<int?>(
+            future: widget.api.tripDays,
+            builder: (context, days) => SpeseV2DailyAverage(
+              daily: daily,
+              total: total,
+              myShare: myShare,
+              currency: target,
+              personal: _chartPersonal,
+              tripDays: days.data,
+            ),
+          ),
         if (ordered.isEmpty)
           Text(
             l10n.b6NoExpenses,
@@ -165,7 +221,7 @@ extension _BudgetCategoryDashboardStateSummary
             labels: [for (final entry in ordered) categoryLabel(entry.key)],
             currency: target,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AmaterasuSpacing.legacy14),
         ],
         for (final (index, entry) in ordered.indexed) ...[
           Row(
@@ -173,7 +229,7 @@ extension _BudgetCategoryDashboardStateSummary
               Container(
                 width: 10,
                 height: 10,
-                margin: const EdgeInsets.only(right: 8),
+                margin: const EdgeInsets.only(right: AmaterasuSpacing.sm),
                 decoration: BoxDecoration(
                   color: BudgetChartPalette.at(index),
                   shape: BoxShape.circle,
@@ -196,7 +252,7 @@ extension _BudgetCategoryDashboardStateSummary
               ),
             ],
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: AmaterasuSpacing.legacy7),
           ClipRRect(
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
@@ -206,7 +262,7 @@ extension _BudgetCategoryDashboardStateSummary
               color: BudgetChartPalette.at(index),
             ),
           ),
-          const SizedBox(height: 13),
+          const SizedBox(height: AmaterasuSpacing.legacy13),
         ],
         BudgetPlanBlock(
           api: widget.api,
@@ -218,7 +274,7 @@ extension _BudgetCategoryDashboardStateSummary
           categories: [...BudgetCategoryPicker.builtIn, ...custom.keys],
         ),
         if (trend.points.isNotEmpty && total > 0) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           Text(
             l10n.b85TrendChart,
             style: const TextStyle(
@@ -226,14 +282,24 @@ extension _BudgetCategoryDashboardStateSummary
               fontWeight: FontWeight.w700,
             ),
           ),
-          Text(
-            trend.monthly ? l10n.b85TrendByMonth : l10n.b85TrendByDay,
-            style: const TextStyle(
-              color: _BudgetCategoryDashboardState._muted,
-              fontSize: 12,
+          // Settimo giro (P42): one switch that says what is shown.
+          if (amaterasuModuliAllineatiEnabled && long)
+            Padding(
+              padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
+              child: BudgetTrendSwitchV2(
+                monthly: !_trendDaily,
+                onChanged: (monthly) => setState(() => _trendDaily = !monthly),
+              ),
+            )
+          else
+            Text(
+              trend.monthly ? l10n.b85TrendByMonth : l10n.b85TrendByDay,
+              style: const TextStyle(
+                color: _BudgetCategoryDashboardState._muted,
+                fontSize: 12,
+              ),
             ),
-          ),
-          if (long)
+          if (long && !amaterasuModuliAllineatiEnabled)
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
@@ -244,16 +310,18 @@ extension _BudgetCategoryDashboardStateSummary
                 ),
               ),
             ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           BudgetTrendChart(
             key: const Key('b85-trend-chart'),
             trend: trend,
             currency: target,
           ),
+          if (amaterasuModuliAllineatiEnabled)
+            BudgetTrendPeak(trend: trend, currency: target),
         ],
         if (partial && ordered.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
             child: Text(
               l10n.b85ChartsExcludeMissingRates,
               style: const TextStyle(
@@ -270,7 +338,9 @@ extension _BudgetCategoryDashboardStateSummary
             collapsedIconColor: _BudgetCategoryDashboardState._gold,
             iconColor: _BudgetCategoryDashboardState._gold,
             title: Text(
-              l10n.b6RateSource,
+              amaterasuPiccoliEnabled
+                  ? l10n.b6RateSourceCount(observations.length)
+                  : l10n.b6RateSource,
               style: const TextStyle(
                 color: _BudgetCategoryDashboardState._muted,
                 fontSize: 12,
@@ -288,7 +358,7 @@ extension _BudgetCategoryDashboardStateSummary
                     ),
                   ),
                 ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AmaterasuSpacing.legacy6),
               Text(
                 l10n.b6RateDoesNotChangeDebts,
                 style: const TextStyle(

@@ -4,6 +4,7 @@
 // riquadro; linea
 // tratteggiata tra le voci di ogni giorno, solo estetica.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -17,6 +18,11 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_markers.dart';
 import 'trip_map_point.dart';
+import 'package:amaterasutrip/core/maps/amaterasu_map_problem.dart';
+import 'trip_map_fallback_center.dart';
+import 'trip_map_zoom_buttons.dart';
+
+part 'trip_map_canvas_map.dart';
 
 typedef TripMapCanvasBuilder =
     Widget Function(
@@ -64,6 +70,12 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
   Set<Marker> _markers = {};
 
   LatLng _at(TripMapPoint p) => LatLng(p.latitude, p.longitude);
+
+  /// Nono giro, blocco C (G16): the trip destination for an empty map.
+  LatLng? get _fallback {
+    final c = TripMapFallbackCenter.of(context);
+    return c == null ? null : LatLng(c.latitude, c.longitude);
+  }
 
   @override
   void didUpdateWidget(GoogleTripMapCanvas old) {
@@ -154,55 +166,24 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
           key: const Key('map-north'),
           tooltip: AppLocalizations.of(context)!.mapNorth,
           onPressed: _north,
-          icon: const Icon(Icons.explore_outlined),
+          icon: const Icon(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.explore_rounded
+                : Icons.explore_outlined),
+          ),
         ),
       ),
+      if (tripMapOwnZoom(MediaQuery.sizeOf(context).width))
+        Positioned(
+          right: 8,
+          top: 64,
+          child: TripMapZoomButtons(
+            onZoomIn: () => _controller?.animateCamera(CameraUpdate.zoomIn()),
+            onZoomOut: () => _controller?.animateCamera(CameraUpdate.zoomOut()),
+          ),
+        ),
+      // Common error box over the grey map (quinto giro, blocco H).
+      const Positioned.fill(child: AmaterasuMapProblem()),
     ],
-  );
-
-  Widget _map() => GoogleMap(
-    initialCameraPosition: CameraPosition(
-      target: widget.points.isEmpty
-          ? const LatLng(0, 0)
-          : _at(widget.points.first),
-      zoom: _zoom,
-    ),
-    style: amaterasuCleanMapStyle,
-    markers: _markers,
-    polylines: {
-      for (final (n, route) in widget.routes.indexed)
-        Polyline(
-          polylineId: PolylineId('day-$n'),
-          points: [for (final i in route) _at(i)],
-          color: AmaterasuColors.accentGold,
-          width: 3,
-          patterns: [PatternItem.dash(16), PatternItem.gap(10)],
-        ),
-    },
-    mapToolbarEnabled: false,
-    zoomControlsEnabled: true,
-    myLocationButtonEnabled: false,
-    // Same gestures as the destination map: two fingers move, zoom and
-    // rotate (also tilt).
-    gestureRecognizers: {
-      Factory<AmaterasuTwoFingerMapGestureRecognizer>(
-        AmaterasuTwoFingerMapGestureRecognizer.new,
-      ),
-    },
-    rotateGesturesEnabled: true,
-    scrollGesturesEnabled: true,
-    zoomGesturesEnabled: true,
-    tiltGesturesEnabled: true,
-    compassEnabled: true,
-    onMapCreated: (c) {
-      _controller = c;
-      _fit();
-      _rebuild();
-    },
-    onCameraMove: (p) {
-      _zoom = p.zoom;
-      _camera = p;
-    },
-    onCameraIdle: _rebuild,
   );
 }

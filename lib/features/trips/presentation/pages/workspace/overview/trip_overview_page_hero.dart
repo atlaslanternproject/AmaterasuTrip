@@ -10,8 +10,8 @@ class _TripHero extends StatelessWidget {
   final VoidCallback onSettingsPressed;
 
   static const Color _accentColor = AmaterasuColors.accentOrangeBright;
-  static const Color _titleColor = Color(0xFFFFF4E7);
-  static const Color _secondaryTextColor = Color(0xFFE0CDBA);
+  static const Color _titleColor = AmaterasuLegacyTones.cFFFFF4E7;
+  static const Color _secondaryTextColor = AmaterasuLegacyTones.cFFE0CDBA;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,8 @@ class _TripHero extends StatelessWidget {
     final topSafePadding = MediaQuery.paddingOf(context).top;
 
     return SizedBox(
-      height: 410,
+      // Quinto giro, scelta 2: compact cover, the tiles show sooner.
+      height: amaterasuCopertinaCompattaEnabled ? 240 : 410,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -42,9 +43,9 @@ class _TripHero extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 stops: [0.0, 0.32, 0.68, 1.0],
                 colors: [
-                  Color(0x66000000),
-                  Color(0x22000000),
-                  Color(0x99100C0A),
+                  AmaterasuLegacyVeils.c66000000,
+                  AmaterasuLegacyVeils.c22000000,
+                  AmaterasuLegacyVeils.c99100C0A,
                   AmaterasuColors.surfaceDeep,
                 ],
               ),
@@ -68,43 +69,55 @@ class _TripHero extends StatelessWidget {
             top: topSafePadding + 12,
             right: 16,
             child: _HeroButton(
-              icon: Icons.settings_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.settings_rounded
+                  : Icons.settings_outlined),
               onPressed: onSettingsPressed,
             ),
           ),
 
+          // Settimo giro, blocco C: the 16 px edge of the cards below.
           Positioned(
-            left: 20,
-            right: 20,
-            bottom: 26,
+            left: AmaterasuSpacing.pageEdge,
+            right: AmaterasuSpacing.pageEdge,
+            bottom: amaterasuCopertinaCompattaEnabled ? 16 : 26,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _TripStatusChip(trip: trip),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 Text(
                   trip.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: _titleColor,
-                    fontFamily: 'serif',
-                    fontSize: 38,
+                    fontFamily: AmaterasuFonts.cover,
+                    fontSize: amaterasuCopertinaCompattaEnabled
+                        ? AmaterasuTextSize.legacy30
+                        : AmaterasuTextSize.legacy38,
                     height: 1.02,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.8,
-                    shadows: [Shadow(color: Color(0xAA000000), blurRadius: 14)],
+                    shadows: [
+                      Shadow(
+                        color: AmaterasuLegacyVeils.cAA000000,
+                        blurRadius: 14,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AmaterasuSpacing.legacy10),
                 Row(
                   children: [
                     const Icon(
-                      Icons.location_on_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.location_on_rounded
+                          : Icons.location_on_outlined),
                       color: _accentColor,
                       size: 18,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
                         trip.destination,
@@ -112,36 +125,46 @@ class _TripHero extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 7),
+                const SizedBox(height: AmaterasuSpacing.legacy7),
                 Row(
                   children: [
                     const Icon(
-                      Icons.calendar_month_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.calendar_month_rounded
+                          : Icons.calendar_month_outlined),
                       color: _accentColor,
                       size: 18,
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
-                        _formatDateRange(trip.startDate, trip.endDate),
+                        amaterasuCopertinaCompattaEnabled
+                            ? amaterasuFormatPeriodo(
+                                trip.startDate,
+                                trip.endDate,
+                                Localizations.localeOf(context).languageCode,
+                              )
+                            : _formatDateRange(trip.startDate, trip.endDate),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: _secondaryTextColor,
-                          fontSize: 14,
+                          fontSize: AmaterasuTextSize.body,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                   ],
                 ),
+                if (amaterasuPhasesV2Enabled)
+                  TripHomeTravellersLine(tripId: trip.id),
               ],
             ),
           ),

@@ -2,6 +2,7 @@
 // nella lista), limiti delle regole e modelli pronti.
 // Casi, ad esempio: "codec round trip keeps entries", "packing template has three categories".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_codec.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_templates.dart';
@@ -86,6 +87,8 @@ void main() {
       'leavingHome',
       'health',
       'electronics',
+      // Blocco D: the lists of the Dopo.
+      if (amaterasuSectionsV2Enabled) ...['afterTrip', 'returnPacking'],
       'empty',
     ]);
     final packing = templates.first.build(

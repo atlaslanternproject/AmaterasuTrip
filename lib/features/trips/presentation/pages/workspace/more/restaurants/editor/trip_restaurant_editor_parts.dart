@@ -26,7 +26,9 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
       TripSectionBlock(
         title: l10n.restaurantBlockKind,
         detail: true,
-        icon: Icons.ramen_dining_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.ramen_dining_rounded
+            : Icons.ramen_dining_outlined),
         children: [
           TripSectionChoices<TripRestaurantStatus>(
             keyPrefix: 'restaurant-status',
@@ -37,9 +39,9 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
             onChanged: (s) => setState(() => d.status = s ?? d.status),
           ),
           if (d.status == TripRestaurantStatus.tried) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             Text(l10n.restaurantTriedRating),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             TripSectionChoices<int>(
               keyPrefix: 'restaurant-rating',
               values: const [1, 2, 3, 4, 5],
@@ -49,7 +51,7 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
               allowNone: true,
               onChanged: (r) => setState(() => d.triedRating = r),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             _text(
               'tried-note',
               d.triedNote,
@@ -58,7 +60,7 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
               lines: 2,
             ),
           ],
-          const SizedBox(height: 8),
+          const SizedBox(height: AmaterasuSpacing.sm),
           _text('cuisine', d.cuisine, l10n.restaurantCuisine),
           TripSectionChoices<int>(
             keyPrefix: 'restaurant-price',
@@ -71,4 +73,65 @@ extension _TripRestaurantEditorParts on _TripRestaurantEditorState {
           ),
         ],
       );
+
+  Widget _reservationBlock(AppLocalizations l10n, TripRestaurantDraft d) =>
+      TripSectionBlock(
+        title: l10n.restaurantBlockReservation,
+        summary: _whenSummary(d),
+        detail: true,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.event_seat_rounded
+            : Icons.event_seat_outlined),
+        children: [
+          TripSectionDayButton(
+            fieldKey: 'restaurant-day',
+            label: l10n.reservationDay,
+            value: d.reservationDate,
+            onChanged: (v) => setState(() => d.reservationDate = v),
+            onClear: () => setState(() => d.reservationDate = null),
+          ),
+          TripSectionTimeButton(
+            fieldKey: 'restaurant-time',
+            label: l10n.reservationTime,
+            value: d.reservationTime,
+            onChanged: (v) => setState(() => d.reservationTime = v),
+          ),
+          AmaterasuZoneField(
+            keyPrefix: 'restaurant',
+            label: l10n.zoneLabel,
+            value: d.zone,
+            onChanged: (v) => setState(() => d.zone = v),
+          ),
+          _text(
+            'party',
+            d.partySize,
+            l10n.restaurantParty,
+            max: 3,
+            type: TextInputType.number,
+          ),
+        ],
+      );
+
+  /// Riepiloghi dei blocchi chiusi in modifica (blocco D, tavola Editor).
+  String? _whenSummary(TripRestaurantDraft d) {
+    if (!amaterasuSectionsV2Enabled) return null;
+    final day = d.reservationDate;
+    if (day == null) return d.reservationTime;
+    final date = MaterialLocalizations.of(context).formatShortMonthDay(day);
+    final time = d.reservationTime;
+    return time == null ? date : '$date · $time';
+  }
+
+  String? _costSummary(TripRestaurantDraft d) {
+    if (!amaterasuSectionsV2Enabled) return null;
+    final amount = d.cost.text.text.trim();
+    return amount.isEmpty ? null : '$amount ${d.cost.currency}';
+  }
+
+  String? _notesSummary(TripRestaurantDraft d) {
+    if (!amaterasuSectionsV2Enabled) return null;
+    final text = d.notes.text.trim().replaceAll('\n', ' ');
+    if (text.isEmpty) return null;
+    return text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  }
 }

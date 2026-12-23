@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart' show DateUtils;
 import '../models/budget_plan.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -69,6 +70,37 @@ class BudgetApi {
     return doc.data()?['ownerUid'] == currentUid;
   }
 
+  /// Days of the trip, first and last included (quinto giro, blocco A:
+  /// the daily average is over the trip, not from the first expense).
+  late final Future<int?> tripDays = () async {
+    try {
+      final data = (await _db.collection('trips').doc(tripId).get()).data();
+      final start = (data?['startDate'] as Timestamp?)?.toDate();
+      final end = (data?['endDate'] as Timestamp?)?.toDate();
+      if (start == null || end == null || end.isBefore(start)) return null;
+      final hours = DateUtils.dateOnly(
+        end,
+      ).difference(DateUtils.dateOnly(start)).inHours;
+      return (hours / 24).round() + 1;
+    } catch (_) {
+      return null;
+    }
+  }();
+
+  /// Nono giro, blocco A (G18): first and last day of the trip, to say
+  /// which expenses are outside the dates (only shown, nothing changes).
+  late final Future<(DateTime, DateTime)?> tripRange = () async {
+    try {
+      final data = (await _db.collection('trips').doc(tripId).get()).data();
+      final start = (data?['startDate'] as Timestamp?)?.toDate();
+      final end = (data?['endDate'] as Timestamp?)?.toDate();
+      if (start == null || end == null || end.isBefore(start)) return null;
+      return (start, end);
+    } catch (_) {
+      return null;
+    }
+  }();
+
   Future<String> tripCurrency() async {
     final doc = await _db.collection('trips').doc(tripId).get();
     if (!doc.exists) {
@@ -121,6 +153,24 @@ class BudgetApi {
       .collection('budgetSharedExpenses')
       .where('participantUids', arrayContains: currentUid)
       .snapshots();
+
+  /// "Hai speso X · gruppo Y" (terzo giro, blocco E): the summary the
+  /// server writes for the current traveler. Never an error: without the
+  /// function or the rule (not published yet) it simply gives nothing.
+  Stream<Map<String, dynamic>?> spendingSummary() {
+    try {
+      return _db
+          .collection('trips')
+          .doc(tripId)
+          .collection('budgetSpending')
+          .doc(currentUid)
+          .snapshots()
+          .map((doc) => doc.data())
+          .handleError((Object _) {});
+    } catch (_) {
+      return Stream.value(null);
+    }
+  }
 
   Stream<QuerySnapshot<Map<String, dynamic>>> privateExpenses() => _db
       .collection('trips')

@@ -1,0 +1,19 @@
+{
+  "transferCases": [
+    {"name": "three people, one payer", "debts": [["b", "a", 3000], ["c", "a", 3000]],
+     "transfers": [["b", "a", 3000], ["c", "a", 3000]]},
+    {"name": "chain collapses", "debts": [["a", "b", 1000], ["b", "c", 1000]],
+     "transfers": [["a", "c", 1000]]},
+    {"name": "cross debts net out", "debts": [["a", "b", 500], ["b", "a", 500]],
+     "transfers": []},
+    {"name": "four people", "debts": [["a", "c", 700], ["b", "c", 300], ["b", "d", 500], ["a", "d", 100]],
+     "transfers": [["a", "c", 800], ["b", "d", 600], ["b", "c", 200]]}
+  ],
+  "revisionCases": [
+    {"name": "fresh", "hours": 10, "rejected": false, "owner": null, "outcome": "pending"},
+    {"name": "three days", "hours": 72, "rejected": false, "owner": null, "outcome": "applied"},
+    {"name": "rejected", "hours": 100, "rejected": true, "owner": null, "outcome": "rejected"},
+    {"name": "owner approves early", "hours": 1, "rejected": false, "owner": true, "outcome": "applied"},
+    {"name": "owner rejects", "hours": 80, "rejected": false, "owner": false, "outcome": "rejected"}
+  ]
+}

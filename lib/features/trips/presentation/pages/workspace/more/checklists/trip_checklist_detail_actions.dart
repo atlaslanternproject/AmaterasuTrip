@@ -8,8 +8,9 @@ part of 'trip_checklist_detail_page.dart';
 extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
   void _run(Future<void> action) => action.catchError((Object _) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.sectionsSaveError)),
+    showAmaterasuMessage(
+      context,
+      AppLocalizations.of(context)!.sectionsSaveError,
     );
   });
 
@@ -53,30 +54,27 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
 
   Future<void> _addCategory(TripChecklist list, AppLocalizations l10n) async {
     final controller = TextEditingController();
-    final name = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AmaterasuColors.surfaceCard,
-        title: Text(l10n.checklistAddCategory),
-        content: TextField(
-          key: const Key('checklist-category-name'),
-          controller: controller,
-          autofocus: true,
-          maxLength: 60,
-        ),
-        actions: [
-          AmaterasuButton.tertiary(
-            onPressed: () => Navigator.pop(dialogContext),
-            label: l10n.sectionsCancel,
-          ),
-          AmaterasuButton.primary(
-            key: const Key('checklist-category-save'),
-            onPressed: () =>
-                Navigator.pop(dialogContext, controller.text.trim()),
-            label: l10n.sectionsSave,
-          ),
-        ],
+    final name = await showAmaterasuFormDialog<String>(
+      context,
+      backgroundColor: AmaterasuColors.surfaceCard,
+      title: (dialogContext) => Text(l10n.checklistAddCategory),
+      content: (dialogContext) => TextField(
+        key: const Key('checklist-category-name'),
+        controller: controller,
+        autofocus: true,
+        maxLength: 60,
       ),
+      actions: (dialogContext) => [
+        AmaterasuButton.tertiary(
+          onPressed: () => Navigator.pop(dialogContext),
+          label: l10n.sectionsCancel,
+        ),
+        AmaterasuButton.primary(
+          key: const Key('checklist-category-save'),
+          onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
+          label: l10n.sectionsSave,
+        ),
+      ],
     );
     controller.dispose();
     if (name == null || name.isEmpty || list.shownCategories.contains(name)) {
@@ -147,16 +145,12 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
                   ),
                 )
                 .then((_) {
-                  messenger.showSnackBar(
-                    SnackBar(content: Text(l10n.checklistDuplicated)),
-                  );
+                  showAmaterasuMessageOn(messenger, l10n.checklistDuplicated);
                 }),
           );
         case 'print':
           if (!amaterasuPrintHtml(TripChecklistTools.html(list, nameOf))) {
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.budgetExportError)),
-            );
+            showAmaterasuMessageOn(messenger, l10n.budgetExportError);
           }
         case 'csv':
           amaterasuDownloadText(

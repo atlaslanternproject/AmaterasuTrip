@@ -3,7 +3,7 @@
 // prefisso, numeri di emergenza con il loro uso (polizia, ambulanza,
 // pompieri...: qualificatore "has use" P366), prese e tensione, lato di
 // guida, fusi.
-// Niente scritto a mano: acqua potabile e requisiti d'ingresso non hanno
+// Niente scritto a mano (tranne le poche correzioni in usesFixes): acqua potabile e requisiti d'ingresso non hanno
 // una fonte aperta affidabile e restano solo come link ufficiali nell'app.
 // Uso: node tool/build_country_info.mjs   (serve la rete; poi controllare
 // il diff e fare commit). Non usa chiavi e non manda dati personali.
@@ -53,6 +53,11 @@ async function property(prop, extra = '') {
   }
   return by;
 }
+
+// Correzioni fisse dove Wikidata è incompleto su un'informazione di
+// sicurezza (controllate sui siti ufficiali del paese): in Giappone il 119
+// chiama vigili del fuoco e ambulanza.
+const usesFixes = {JP: {'119': ['fire', 'ambulance']}};
 
 const unique = (list) => [...new Set(list.filter(Boolean))];
 
@@ -152,6 +157,7 @@ async function main() {
       .filter(([n]) => entry.emergency?.includes(n))
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([n, u]) => [n, u.sort()]));
+    Object.assign(known, usesFixes[c.iso]);
     if (Object.keys(known).length) entry.emergencyUses = known;
     const filled = Object.keys(entry).length;
     // Two items with the same code: keep the one with more data.

@@ -2,10 +2,12 @@
 // card; su schermo largo (almeno 600 punti) matita con la parola
 // "Modifica".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class AmaterasuEditButton extends StatelessWidget {
   const AmaterasuEditButton({super.key, required this.onPressed});
@@ -15,8 +17,11 @@ class AmaterasuEditButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = AppLocalizations.of(context)!.uiEdit;
-    const icon = Icon(Icons.edit_outlined, color: AmaterasuColors.accentGold);
-    if (MediaQuery.sizeOf(context).width >= 600) {
+    const icon = Icon(
+      (amaterasuRoundedIconsEnabled ? Icons.edit_rounded : Icons.edit_outlined),
+      color: AmaterasuColors.accentGold,
+    );
+    if (MediaQuery.sizeOf(context).width >= AmaterasuLayout.tabletFrom) {
       return TextButton.icon(
         onPressed: onPressed,
         style: TextButton.styleFrom(

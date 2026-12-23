@@ -67,7 +67,11 @@ class TripItineraryItem implements TripSectionItem {
     this.endDay,
     this.part,
     this.stopIndex,
+    this.category,
   });
+
+  /// Kind of the referenced element (e.g. "flight"), read like [status].
+  final String? category;
 
   @override
   final String id;
@@ -141,6 +145,7 @@ class TripItineraryItem implements TripSectionItem {
     TripBookingStatus? Function()? status,
     DateTime? Function()? endDay,
     (TripSearchSection?, String?) Function()? actualRef,
+    String? Function()? category,
   }) => TripItineraryItem(
     id: id ?? this.id,
     tripId: tripId,
@@ -162,5 +167,6 @@ class TripItineraryItem implements TripSectionItem {
     endDay: endDay == null ? this.endDay : endDay(),
     part: part,
     stopIndex: stopIndex,
+    category: category == null ? this.category : category(),
   );
 }

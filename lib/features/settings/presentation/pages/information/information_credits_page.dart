@@ -1,10 +1,13 @@
 // Riconoscimenti: team e tecnologie usate.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class InformationCreditsPage extends StatelessWidget {
   const InformationCreditsPage({super.key});
@@ -22,13 +25,17 @@ class InformationCreditsPage extends StatelessWidget {
     return Column(
       children: [
         _InformationCreditsSubItem(
-          icon: Icons.groups_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.groups_rounded
+              : Icons.groups_outlined),
           title: l10n.informationCreditsDevelopedBy,
           subtitle: l10n.informationCreditsTeam,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         _InformationCreditsSubItem(
-          icon: Icons.code_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.code_rounded
+              : Icons.code_outlined),
           title: l10n.informationCreditsTechnologies,
           subtitle: l10n.informationCreditsTechnologiesSubtitle,
         ),
@@ -53,13 +60,16 @@ class _InformationCreditsSubItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: InformationCreditsPage._sectionColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(
           color: InformationCreditsPage._borderColor,
           width: 1,
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: AmaterasuSpacing.legacy13,
+      ),
       child: Row(
         children: [
           Container(
@@ -79,7 +89,7 @@ class _InformationCreditsSubItem extends StatelessWidget {
               size: 20,
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,7 +98,7 @@ class _InformationCreditsSubItem extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: InformationCreditsPage._titleColor,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -97,7 +107,7 @@ class _InformationCreditsSubItem extends StatelessWidget {
                   subtitle,
                   style: const TextStyle(
                     color: InformationCreditsPage._subtitleColor,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                     height: 1.25,
                   ),
                 ),

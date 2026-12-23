@@ -1,10 +1,14 @@
 // Riga toccabile delle card di Informazioni (icona nel cerchio, titolo,
 // descrizione, freccia): usata da Stato dell'app e da Crediti e licenze.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class InformationSubItem extends StatelessWidget {
   const InformationSubItem({
@@ -33,28 +37,38 @@ class InformationSubItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         child: Ink(
           decoration: BoxDecoration(
             color: _sectionColor,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.legacy14,
+            vertical: AmaterasuSpacing.legacy13,
+          ),
           child: Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: _accentColor.withValues(alpha: 0.65),
-                  ),
-                ),
-                child: Icon(icon, color: _accentColor, size: 20),
-              ),
-              const SizedBox(width: 14),
+              amaterasuImpostazioniTavoleEnabled
+                  ? AmaterasuIconBadge(
+                      icon: icon,
+                      color: _accentColor,
+                      size: 40,
+                      iconSize: 20,
+                    )
+                  : Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: _accentColor.withValues(alpha: 0.65),
+                        ),
+                      ),
+                      child: Icon(icon, color: _accentColor, size: 20),
+                    ),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +77,7 @@ class InformationSubItem extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 15,
+                        fontSize: AmaterasuTextSize.legacy15,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -74,15 +88,21 @@ class InformationSubItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _subtitleColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         height: 1.25,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
-              const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_right),
+                color: _chevronColor,
+                size: 22,
+              ),
             ],
           ),
         ),

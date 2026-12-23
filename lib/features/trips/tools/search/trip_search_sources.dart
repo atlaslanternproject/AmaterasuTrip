@@ -3,6 +3,7 @@
 // condivise e proprie private). Letti alla prima ricerca e tenuti per la
 // sessione; nessuna copia salvata altrove, nessuna API.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,6 +29,7 @@ import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_codec.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'trip_search_approved.dart';
 import 'trip_search_text.dart';
 
@@ -41,7 +43,12 @@ enum TripSearchSection {
   shopping('shopping', Icons.shopping_bag_rounded),
   checklists('checklists', Icons.checklist_rounded),
   memories('memories', Icons.photo_library_rounded),
-  expenses('expenses', Icons.receipt_long_outlined),
+  expenses(
+    'expenses',
+    (amaterasuRoundedIconsEnabled
+        ? Icons.receipt_long_rounded
+        : Icons.receipt_long_outlined),
+  ),
   bucketList('bucket-list', Icons.favorite_rounded);
 
   const TripSearchSection(this.page, this.icon);
@@ -73,7 +80,10 @@ enum TripSearchSection {
     checklists => l10n.tripMoreChecklists,
     memories => l10n.tripMoreMemories,
     expenses => l10n.tripExpensesTitle,
-    bucketList => l10n.tripNavBucketList,
+    bucketList =>
+      amaterasuFormattatoriEnabled
+          ? l10n.glossBucketList
+          : l10n.tripNavBucketList,
   };
 }
 
@@ -122,7 +132,7 @@ final tripSearchLoaderProvider = Provider<TripSearchLoader>((ref) {
             TripSearchDoc(
               section: TripSearchSection.stays,
               id: s.id,
-              title: s.name,
+              title: s.shownName,
               texts: tripSearchTexts(TripStayCodec.toMap(s)),
             ),
         ],

@@ -1,0 +1,60 @@
+// Guardiano delle dimensioni del testo: niente fontSize con un numero fuori
+// da lib/core/theme; si usano gli stili di AmaterasuText.
+// Se fallisce: usa AmaterasuText (con .copyWith per il colore).
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'guardian_scan.dart';
+
+void main() {
+  test('dimensioni del testo solo dai token', () {
+    // Eccezioni: file che oggi non rispettano la regola. Ognuno è
+    // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
+    const exceptions = <String>[
+      'lib/features/trips/budget/presentation/budget_category_dashboard.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_category_dashboard_summary.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_category_dashboard_widgets.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_charts_trend.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_create_dialog.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_create_dialog_preview.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_create_section.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_declare_payment_dialog.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_dialog_chrome.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_display_amount.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_expense_details_dialog.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_expense_details_dialog_labels.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_expense_list.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_expenses_toolbar.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_fx_manual_dialog.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_history_view.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_plan_block.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_actions.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_close_debt_dialog.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_mark_paid.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_request.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_revision_panel.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_revision_panel_edit.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/budget_user_settlement_summary_data.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato o spese)
+      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_widgets.dart', // da sistemare (modulo approvato o spese)
+    ];
+    final pattern = RegExp(r'fontSize:\s*\d');
+    final result = guardianCheck(
+      (f) => pattern.hasMatch(f.source),
+      exceptions: exceptions,
+      allowedPrefixes: const ['lib/core/theme/'],
+    );
+    expect(
+      result.offenders,
+      isEmpty,
+      reason: 'File nuovi che violano la regola: vedi il commento in cima.',
+    );
+    expect(
+      result.cleanExceptions,
+      isEmpty,
+      reason: 'Questi file ora rispettano la regola: toglili dalle eccezioni.',
+    );
+  });
+}

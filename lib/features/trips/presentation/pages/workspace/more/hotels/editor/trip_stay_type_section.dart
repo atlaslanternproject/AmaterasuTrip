@@ -2,6 +2,7 @@
 // ostello, campeggio o altro, ognuno con la sua icona. È facoltativo:
 // toccando di nuovo il tipo scelto lo si toglie.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -26,7 +27,9 @@ class TripStayTypeSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripStayEditorSection(
       title: l10n.staysSectionType,
-      icon: Icons.category_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.category_rounded
+          : Icons.category_outlined),
       children: [
         Wrap(
           spacing: 8,

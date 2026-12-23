@@ -16,6 +16,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_hours_parts.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Exchange rates for the Google price, read only when the user opens
 /// "Hours and prices" (same free service and cache as the budget).
@@ -73,7 +75,12 @@ class _HoursSheetState extends ConsumerState<_HoursSheet> {
     final t = widget.target;
     return SingleChildScrollView(
       key: Key('${t.keyPrefix}-hours-sheet-${t.id}'),
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.lg,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.lg,
+        AmaterasuSpacing.lg,
+      ),
       child: FutureBuilder(
         future: _info,
         builder: (context, snap) {
@@ -85,11 +92,11 @@ class _HoursSheetState extends ConsumerState<_HoursSheet> {
                 l10n.sectionsHours,
                 style: const TextStyle(
                   color: AmaterasuColors.textCream,
-                  fontSize: 18,
+                  fontSize: AmaterasuTextSize.legacy18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               if (snap.connectionState != ConnectionState.done)
                 const Center(child: AmaterasuLoader())
               else if (snap.hasError)
@@ -101,7 +108,9 @@ class _HoursSheetState extends ConsumerState<_HoursSheet> {
                 else
                   for (final line in info.hours.weekdayText)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
+                      padding: const EdgeInsets.only(
+                        bottom: AmaterasuSpacing.xs,
+                      ),
                       child: Text(
                         line,
                         style: const TextStyle(
@@ -110,19 +119,19 @@ class _HoursSheetState extends ConsumerState<_HoursSheet> {
                       ),
                     ),
                 if (info?.priceRange case final range?) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AmaterasuSpacing.sm2),
                   TripSectionGooglePrice(
                     range: range,
                     tripCurrency: t.tripCurrency,
                     fx: ref.read(tripSectionFxProvider),
                   ),
                 ],
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 Text(
                   l10n.sectionsHoursSource,
                   style: const TextStyle(
                     color: AmaterasuColors.textMuted,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
               ],

@@ -3,6 +3,7 @@
 // Assistenza con Segnala, Suggerisci e Contatti (niente doppioni di
 // versione o privacy); Informazioni con Stato dell'app e Crediti e licenze.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/information/information_page.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_page.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/settings_page.dart';
@@ -39,6 +40,21 @@ Future<void> open(WidgetTester tester, Widget page) async {
   expect(tester.takeException(), isNull);
 }
 
+/// Scrolls the Support page until the card [k] is built and visible.
+Future<void> scrollToSupport(WidgetTester tester, String k) async {
+  await tester.scrollUntilVisible(
+    find.byKey(Key('support-$k')),
+    300,
+    scrollable: find
+        .descendant(
+          of: find.byKey(const Key('support-page')),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUp(
     () => PackageInfo.setMockInitialValues(
@@ -52,6 +68,30 @@ void main() {
 
   testWidgets('main page: cards in order, same gap', (tester) async {
     await open(tester, const SettingsPage());
+    double top(String k) =>
+        tester.getTopLeft(find.byKey(Key('settings-$k'))).dy;
+    double bottom(String k) =>
+        tester.getBottomLeft(find.byKey(Key('settings-$k'))).dy;
+    if (amaterasuSettingsV2Enabled) {
+      // Tavola Impostazioni: three groups with their labels; inside a
+      // group the cards are in order with the same gap.
+      const groups = [
+        ['profile', 'account'],
+        ['appearance', 'accessibility', 'language', 'data'],
+        ['privacy', 'information', 'support'],
+      ];
+      final gap = top(groups[0][1]) - bottom(groups[0][0]);
+      expect(gap, greaterThan(0));
+      for (final g in groups) {
+        for (var i = 1; i < g.length; i++) {
+          expect(top(g[i]) - bottom(g[i - 1]), gap, reason: g[i]);
+        }
+      }
+      for (var i = 1; i < groups.length; i++) {
+        expect(top(groups[i].first), greaterThan(bottom(groups[i - 1].last)));
+      }
+      return;
+    }
     const order = [
       'account',
       'profile',
@@ -77,6 +117,8 @@ void main() {
 
   testWidgets('Support: report, idea, contacts only', (tester) async {
     await open(tester, const SupportPage());
+    // Terzo giro, blocco D: the questions come first, the cards below.
+    await scrollToSupport(tester, 'contacts');
     for (final k in ['bug', 'idea', 'contacts']) {
       expect(find.byKey(Key('support-$k')), findsOneWidget);
     }
@@ -87,8 +129,10 @@ void main() {
     double gap(String a, String b) =>
         tester.getTopLeft(find.byKey(Key('support-$b'))).dy -
         tester.getBottomLeft(find.byKey(Key('support-$a'))).dy;
-    expect(gap('bug', 'idea'), 10);
-    expect(gap('idea', 'contacts'), 10);
+    // 2.0.0: 8, the gap of the cards in a group of the main page.
+    final same = amaterasuSettingsV2Enabled ? 8 : 10;
+    expect(gap('bug', 'idea'), same);
+    expect(gap('idea', 'contacts'), same);
   });
 
   testWidgets('Privacy and legal has Compliance', (tester) async {

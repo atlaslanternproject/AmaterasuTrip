@@ -3,6 +3,7 @@
 // Dove, Previsto/fatto; "Salva" arancio e "Annulla" testuale. Restituisce
 // la voce cambiata; "Salva" resta spento finché manca il titolo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -15,6 +16,8 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.da
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_ref.dart';
 import 'trip_itinerary_actual_pick.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_day_pills.dart';
 
 Future<TripItineraryItem?> editTripItineraryItem(
   BuildContext context, {
@@ -120,7 +123,12 @@ class _EditorState extends State<_Editor> {
     final l10n = AppLocalizations.of(context)!;
     final freeDay = widget.item.kind == TripItineraryKind.freeDay;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -148,7 +156,9 @@ class _EditorState extends State<_Editor> {
             ),
             TripSectionBlock(
               title: l10n.itineraryBlockWhen,
-              icon: Icons.schedule_outlined,
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.schedule_rounded
+                  : Icons.schedule_outlined),
               initiallyOpen: false,
               children: [
                 if (widget.datesFromElement)
@@ -157,20 +167,30 @@ class _EditorState extends State<_Editor> {
                     key: const Key('itinerary-edit-dates-from-element'),
                   )
                 else ...[
-                  TripSectionChoices<DateTime>(
-                    keyPrefix: 'itinerary-edit-day',
-                    values: widget.days,
-                    codeOf: (d) => '${widget.days.indexOf(d) + 1}',
-                    labelOf: (d) => AmaterasuDates.day(context, d),
-                    selected: _day,
-                    onChanged: (d) => setState(() => _day = d ?? _day),
-                  ),
+                  if (amaterasuGiorniDataEnabled)
+                    TripDayPills(
+                      keyPrefix: 'itinerary-edit-day',
+                      days: widget.days,
+                      selected: _day,
+                      onSelected: (d) => setState(() => _day = d ?? _day),
+                    )
+                  else
+                    TripSectionChoices<DateTime>(
+                      keyPrefix: 'itinerary-edit-day',
+                      values: widget.days,
+                      codeOf: (d) => '${widget.days.indexOf(d) + 1}',
+                      labelOf: (d) => AmaterasuDates.day(context, d),
+                      selected: _day,
+                      onChanged: (d) => setState(() => _day = d ?? _day),
+                    ),
                   if (!freeDay)
                     TextField(
                       key: const Key('itinerary-edit-time'),
                       controller: _time,
                       decoration: InputDecoration(
-                        labelText: l10n.itineraryFieldTime,
+                        labelText: amaterasuPiccoli2Enabled
+                            ? l10n.itineraryFieldTimeK
+                            : l10n.itineraryFieldTime,
                       ),
                     ),
                   if (!freeDay)
@@ -178,7 +198,9 @@ class _EditorState extends State<_Editor> {
                       key: const Key('itinerary-edit-end'),
                       controller: _end,
                       decoration: InputDecoration(
-                        labelText: l10n.itineraryFieldEndTime,
+                        labelText: amaterasuPiccoli2Enabled
+                            ? l10n.itineraryFieldEndTimeK
+                            : l10n.itineraryFieldEndTime,
                       ),
                     ),
                 ],
@@ -187,7 +209,9 @@ class _EditorState extends State<_Editor> {
             if (!freeDay)
               TripSectionBlock(
                 title: l10n.itineraryBlockWhere,
-                icon: Icons.place_outlined,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.place_rounded
+                    : Icons.place_outlined),
                 initiallyOpen: false,
                 children: [
                   TextField(
@@ -211,7 +235,7 @@ class _EditorState extends State<_Editor> {
                     labelText: l10n.itineraryFieldActual,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AmaterasuSpacing.sm),
                 if (_actualIds.$2 != null)
                   Align(
                     alignment: Alignment.centerLeft,
@@ -246,7 +270,7 @@ class _EditorState extends State<_Editor> {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             Wrap(
               alignment: WrapAlignment.end,
               spacing: 8,

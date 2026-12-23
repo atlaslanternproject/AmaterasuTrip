@@ -2,6 +2,7 @@
 // sezioni: blocchi tipo e stato, da/a, partenza e arrivo, compagnia e
 // passeggeri, prenotazione, costo e note (blocchi nel file part).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_field.dart';
@@ -26,6 +27,7 @@ import '../widgets/trip_transport_labels.dart';
 import 'trip_transport_draft.dart';
 import 'trip_transport_extras_block.dart';
 import 'trip_transport_stops_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'trip_transport_editor_blocks.dart';
 
@@ -103,7 +105,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'transport',
       title: _draft.isNew
           ? l10n.transportEditorNewTitle
@@ -132,7 +134,9 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'transport',
@@ -144,7 +148,9 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
           detail: true,
-          icon: Icons.notes_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
           children: [
             TextField(
               key: const Key('transport-notes'),

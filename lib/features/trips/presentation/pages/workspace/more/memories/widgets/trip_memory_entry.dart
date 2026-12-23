@@ -2,6 +2,7 @@
 // giorno, testo, autore) oppure album esterno (nome e link aperto con il
 // modulo dei link).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -27,14 +28,18 @@ TripSectionEntry tripMemoryEntry(
   if (item.isAlbum) {
     return TripSectionEntry(
       id: item.id,
-      icon: Icons.photo_library_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.photo_library_rounded
+          : Icons.photo_library_outlined),
       title: item.title ?? l10n.memoryAlbum,
       highlight: author,
       chips: [
         TripSectionChip(
           label: l10n.memoryAlbum,
           color: AmaterasuColors.accentGold,
-          icon: Icons.photo_library_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.photo_library_rounded
+              : Icons.photo_library_outlined),
         ),
       ],
       links: [
@@ -47,7 +52,9 @@ TripSectionEntry tripMemoryEntry(
   final rating = item.rating;
   return TripSectionEntry(
     id: item.id,
-    icon: Icons.auto_stories_outlined,
+    icon: (amaterasuRoundedIconsEnabled
+        ? Icons.auto_stories_rounded
+        : Icons.auto_stories_outlined),
     title: date == null
         ? l10n.memoryDiary
         : AmaterasuDates.day(context, date, full: true),
@@ -62,7 +69,12 @@ TripSectionEntry tripMemoryEntry(
     ],
     lines: [
       if (item.text case final text?)
-        TripSectionLine(Icons.notes_outlined, text),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          text,
+        ),
     ],
   );
 }

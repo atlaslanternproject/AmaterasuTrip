@@ -2,6 +2,7 @@
 // categoria e stato; data, ora e luogo Google; codice, link e
 // partecipanti; regole di cancellazione; biglietti; costo; note.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -23,6 +24,7 @@ import '../widgets/trip_reservation_entry.dart';
 import 'trip_reservation_draft.dart';
 import 'trip_reservation_tickets_block.dart';
 import 'trip_reservation_when_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripReservationEditor extends StatefulWidget {
   const TripReservationEditor({
@@ -92,7 +94,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'reservation',
       title: d.isNew
           ? l10n.reservationEditorNewTitle
@@ -103,7 +105,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
       children: [
         TripSectionBlock(
           title: l10n.reservationBlockMain,
-          icon: Icons.confirmation_number_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           children: [
             _text('name', d.name, l10n.reservationName, 200),
             TripSectionChoices<TripReservationCategory>(
@@ -115,7 +119,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
               selected: d.category,
               onChanged: (c) => setState(() => d.category = c ?? d.category),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TripSectionChoices<TripBookingStatus>(
               keyPrefix: 'reservation-status',
               values: TripBookingStatus.values,
@@ -134,19 +138,21 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripSectionBlock(
           title: l10n.reservationBlockBooking,
           detail: true,
-          icon: Icons.receipt_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.receipt_rounded
+              : Icons.receipt_outlined),
           children: [
             _text('code', d.bookingCode, l10n.sectionsBookingCode, 100),
             _text('url', d.bookingUrl, l10n.reservationLink, 2048),
             Text(l10n.reservationParticipants),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             TripSectionMembers(
               keyPrefix: 'reservation-participant',
               memberNames: widget.memberNames,
               selected: d.participants,
               onChanged: _changed,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             _text('policy', d.policy, l10n.reservationPolicy, 2000, lines: 2),
           ],
         ),
@@ -154,7 +160,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'reservation',
@@ -166,7 +174,9 @@ class _TripReservationEditorState extends State<TripReservationEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
           detail: true,
-          icon: Icons.notes_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
           children: [
             _text('notes', d.notes, l10n.sectionsNotes, 10000, lines: 2),
           ],

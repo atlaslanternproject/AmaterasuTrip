@@ -15,6 +15,9 @@ import 'widgets/destination_search_field.dart';
 import 'widgets/destination_world_map.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 
 class TripDestinationPage extends StatefulWidget {
   const TripDestinationPage({super.key, this.initialDestination});
@@ -26,13 +29,13 @@ class TripDestinationPage extends StatefulWidget {
 }
 
 class _TripDestinationPageState extends State<TripDestinationPage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _creamColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
   static const Color _accentColor = AmaterasuColors.accentFlame;
   static const Color _surfaceColor = AmaterasuColors.surfaceNeutral;
-  static const Color _borderColor = AmaterasuColors.borderWarmAlt;
-  static const Color _disabledColor = Color(0xFF3A302B);
+  static const Color _borderColor = AmaterasuColors.borderWarm;
+  static const Color _disabledColor = AmaterasuLegacySurfaces.cFF3A302B;
 
   final TextEditingController _searchController = TextEditingController();
 
@@ -245,6 +248,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.of(context).pop(),
           icon: const Icon(Icons.arrow_back_rounded, color: _creamColor),
         ),
@@ -252,7 +256,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
           l10n.destinationPickerTitle,
           style: const TextStyle(
             color: _creamColor,
-            fontSize: 22,
+            fontSize: AmaterasuTextSize.number,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -263,14 +267,19 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.legacy10,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.lg,
+                ),
                 children: [
                   DestinationSearchField(
                     controller: _searchController,
                     hint: l10n.destinationPickerSearchHint,
                     onChanged: _onSearchChanged,
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: AmaterasuSpacing.legacy18),
 
                   DestinationWorldMap(
                     label: l10n.destinationPickerMapLabel,
@@ -280,20 +289,24 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                     onMapTap: _selectMapPoint,
                   ),
 
-                  const SizedBox(height: 18),
+                  const SizedBox(height: AmaterasuSpacing.legacy18),
 
                   if (_searching || _loadingDetails)
                     const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 18),
+                      padding: EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.legacy18,
+                      ),
                       child: Center(child: AmaterasuLoader()),
                     ),
 
                   if (_hasError || _noPlaceAtMapPoint)
                     Container(
-                      padding: const EdgeInsets.all(14),
+                      padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
                       decoration: BoxDecoration(
                         color: _surfaceColor,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.md2,
+                        ),
                         border: Border.all(
                           color: _accentColor.withValues(alpha: 0.5),
                         ),
@@ -305,7 +318,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                             Icons.error_outline_rounded,
                             color: _accentColor,
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: AmaterasuSpacing.legacy10),
                           Expanded(
                             child: Text(
                               _noPlaceAtMapPoint
@@ -330,7 +343,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                       _predictions.isEmpty &&
                       destination == null)
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.legacy18,
+                      ),
                       child: Text(
                         l10n.destinationPickerNoResults,
                         textAlign: TextAlign.center,
@@ -341,7 +356,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                   if (_predictions.isNotEmpty)
                     ..._predictions.map(
                       (prediction) => Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.only(
+                          bottom: AmaterasuSpacing.legacy10,
+                        ),
                         child: DestinationResultCard(
                           flag: '',
                           title: prediction.primaryText,
@@ -357,7 +374,9 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                       padding: const EdgeInsets.all(AmaterasuSpacing.md),
                       decoration: BoxDecoration(
                         color: _surfaceColor,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.legacy18,
+                        ),
                         border: Border.all(
                           color: _accentColor.withValues(alpha: 0.65),
                         ),
@@ -386,14 +405,16 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                             child: destination.flagEmoji.isNotEmpty
                                 ? Text(
                                     destination.flagEmoji,
-                                    style: const TextStyle(fontSize: 25),
+                                    style: const TextStyle(
+                                      fontSize: AmaterasuTextSize.legacy25,
+                                    ),
                                   )
                                 : const Icon(
                                     Icons.location_on_rounded,
                                     color: _accentColor,
                                   ),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(width: AmaterasuSpacing.legacy14),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,7 +423,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                                   destination.displayName,
                                   style: const TextStyle(
                                     color: _creamColor,
-                                    fontSize: 17,
+                                    fontSize: AmaterasuTextSize.section,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -414,19 +435,21 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                                     destination.formattedAddress,
                                     style: const TextStyle(
                                       color: _secondaryTextColor,
-                                      fontSize: 13,
+                                      fontSize: AmaterasuTextSize.bodySmall,
                                       height: 1.3,
                                     ),
                                   ),
                                 ],
                                 if (destination.country != null &&
                                     destination.country!.isNotEmpty) ...[
-                                  const SizedBox(height: 7),
+                                  const SizedBox(
+                                    height: AmaterasuSpacing.legacy7,
+                                  ),
                                   Text(
                                     destination.country!,
                                     style: const TextStyle(
                                       color: _accentColor,
-                                      fontSize: 12,
+                                      fontSize: AmaterasuTextSize.label,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -447,7 +470,12 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
             ),
 
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.legacy18,
+              ),
               decoration: const BoxDecoration(
                 color: _backgroundColor,
                 border: Border(top: BorderSide(color: _borderColor)),
@@ -465,7 +493,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                       alpha: 0.45,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                     ),
                   ),
                   child: Text(

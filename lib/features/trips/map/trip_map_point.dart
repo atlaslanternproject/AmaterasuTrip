@@ -114,3 +114,14 @@ List<TripMapCluster> tripMapClusters(
   }
   return [for (final c in cells.values) TripMapCluster(c)];
 }
+
+/// Blocco E: il punto contiene il testo cercato (titolo, posto o zona).
+bool tripMapPointMatches(TripMapPoint p, String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return true;
+  return [
+    p.title,
+    p.place.name,
+    ?p.place.zone,
+  ].any((t) => t.toLowerCase().contains(q));
+}

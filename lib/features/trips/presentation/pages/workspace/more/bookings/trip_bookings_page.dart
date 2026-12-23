@@ -3,7 +3,10 @@
 // sul dispositivo, editor, biglietto QR a schermo intero, spesa collegata
 // ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/tools/paste/trip_paste_confirmation_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
@@ -21,6 +24,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filte
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -81,7 +85,7 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -102,6 +106,7 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
       addLabel: l10n.reservationAdd,
       onAdd: _edit,
       items: ref.watch(tripReservationsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.bookings(l10n, l, DateTime.now()),
       emptyIcon: Icons.confirmation_number_rounded,
       emptyText: l10n.reservationEmpty,
       body: (items) {
@@ -147,7 +152,11 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
                 keyPrefix: 'reservation',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  if (amaterasuSectionsV2Enabled)
+                    TripPasteConfirmationButton(tripId: tripId),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (r) => tripReservationEntry(
                   context,
                   r,

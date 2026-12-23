@@ -38,6 +38,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../screenshots/screenshot_kit.dart' show screenshotFonts;
 import '../restaurants/trip_restaurants_page_test.dart' show FakeVotes;
 import 'support/fake_section_store.dart';
 
@@ -61,6 +62,9 @@ Future<void> check(
 }
 
 void main() {
+  // The real fonts, as in the screenshots: 130 % must measure what people
+  // see, not the square letters of the test font.
+  setUpAll(screenshotFonts);
   setUp(() => SharedPreferences.setMockInitialValues({}));
   final today = DateTime(2027, 4, 1);
 

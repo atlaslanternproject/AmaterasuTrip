@@ -6,6 +6,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/places/amaterasu_contacts_autofill.dart';
+
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_amenity.dart';
@@ -19,6 +21,7 @@ class TripStayDraft {
     TripStay? initial,
     required DateTime today,
     String defaultCurrency = 'EUR',
+    DateTime? checkOut,
   }) : _initial = initial,
        costCurrency = initial?.estimatedCostCurrency ?? defaultCurrency,
        cost = TextEditingController(text: _costText(initial)),
@@ -44,6 +47,7 @@ class TripStayDraft {
        checkInDate = initial?.checkInDate ?? DateUtils.dateOnly(today),
        checkOutDate =
            initial?.checkOutDate ??
+           checkOut ??
            DateUtils.dateOnly(today).add(const Duration(days: 1)),
        checkInTime = initial?.checkInTime,
        checkOutTime = initial?.checkOutTime,
@@ -64,6 +68,11 @@ class TripStayDraft {
   final TextEditingController bookingUrl;
   final TextEditingController propertyUrl;
   final TextEditingController phone;
+
+  /// What Google filled in phone and website (lancio 2.0.0): kept with
+  /// the draft, so it is not lost when the new stay in steps leaves the
+  /// "Luogo" step and comes back.
+  final contactsAutofill = AmaterasuContactsAutofill();
   final TextEditingController email;
   final TextEditingController confirmationCode;
   final TextEditingController notes;

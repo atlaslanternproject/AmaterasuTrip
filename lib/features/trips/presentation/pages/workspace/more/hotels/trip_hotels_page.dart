@@ -3,10 +3,12 @@
 // sovrapposizioni ed eliminazione
 // (solo creatore o proprietario del viaggio).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_nights.dart';
+import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
@@ -24,6 +26,13 @@ import 'widgets/trip_stay_expense_footer.dart';
 import 'widgets/trip_stays_empty.dart';
 import 'widgets/trip_stays_filtered_view.dart';
 import 'widgets/trip_stays_list.dart';
+import 'widgets/trip_hotels_header.dart';
+import 'trip_hotels_summary.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_list_page.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class TripHotelsPage extends ConsumerWidget {
   const TripHotelsPage({
@@ -50,6 +59,12 @@ class TripHotelsPage extends ConsumerWidget {
     final names = ref.watch(tripStaysMemberNamesProvider(tripId));
     final uid = repository.currentUid;
     final trip = ref.watch(tripStaysTripInfoProvider(tripId));
+    // Blocco E: le notti passate in viaggio non sono scoperte.
+    final transit = amaterasuTripDataV2Enabled
+        ? tripTransportNights(
+            ref.watch(tripTransportsProvider(tripId)).value ?? const [],
+          )
+        : const <DateTime>{};
 
     bool canDelete(TripStay stay) =>
         uid != null && (uid == stay.createdByUid || uid == ownerUid);
@@ -65,55 +80,101 @@ class TripHotelsPage extends ConsumerWidget {
         places: ref.read(amaterasuPlaceSearchProvider),
         placeInfo: ref.read(amaterasuPlaceInfoProvider),
         initial: initial,
+        // Ottavo giro, blocco D: la prima notte senza alloggio.
+        suggested:
+            amaterasuNuovoAlloggioEnabled && initial == null && trip != null
+            ? TripStaysGaps.firstGap(
+                stays.value ?? const [],
+                trip.start,
+                trip.end,
+                inTransit: transit,
+              )
+            : null,
         defaultCurrency:
             amaterasuDefaultEntryCurrency(context) ?? trip?.currency ?? 'EUR',
         onSave: (stay) =>
             initial == null ? repository.create(stay) : repository.update(stay),
       );
       if (saved) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.staysSaved)));
+        showAmaterasuMessageOn(messenger, l10n.staysSaved);
       }
     }
 
+    Widget filtered(List<TripStay> items) => TripStaysFilteredView(
+      stays: items,
+      today: today ?? DateTime.now(),
+      tripId: tripId,
+      uid: uid,
+      listOf: (shown, view) => TripStaysList(
+        stays: shown,
+        view: view,
+        guestNameOf: (guestUid) => names[guestUid] ?? l10n.staysFormerGuest,
+        canDelete: canDelete,
+        onEdit: openEditor,
+        onDelete: (stay) => confirmAndDeleteTripStay(context, repository, stay),
+        footerOf: (stay) => TripStayExpenseFooter(
+          stay: stay,
+          api: ref.watch(tripStaysBudgetApiProvider(tripId)),
+          repository: repository,
+        ),
+        expenseOf: (stay) => TripStayExpenseButton(
+          stay: stay,
+          api: ref.watch(tripStaysBudgetApiProvider(tripId)),
+          repository: repository,
+        ),
+        launch: launch,
+        today: today,
+        totalNights: trip == null
+            ? 0
+            : TripStayDates.nights(trip.start, trip.end),
+        uncoveredNights: trip == null
+            ? const []
+            : TripStaysGaps.uncoveredNights(
+                items,
+                trip.start,
+                trip.end,
+                inTransit: transit,
+              ),
+      ),
+    );
+    final header = TripHotelsHeader(
+      tripId: tripId,
+      onAdd: () => openEditor(),
+      summary: tripHotelsSummary(l10n, stays.value, trip, transit),
+    );
+    // Settimo giro, blocco B: the common list page, like every section.
+    if (amaterasuPiuFiltriEnabled) {
+      return AmaterasuListPage<TripStay>(
+        header: header,
+        items: stays,
+        errorText: l10n.staysLoadError,
+        onAdd: () => openEditor(),
+        floatingAdd: amaterasuFloatingAdd(
+          context,
+          keyPrefix: 'stays',
+          label: l10n.staysAdd,
+          onAdd: () => openEditor(),
+        ),
+        maxWidth: AmaterasuLayout.wideMaxWidth,
+        empty: TripStaysEmpty(onAdd: () => openEditor()),
+        body: filtered,
+      );
+    }
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
+      // Settimo giro, blocco A: the common "+" at the bottom on the phone.
+      floatingActionButton: amaterasuModuliAllineatiEnabled
+          ? amaterasuFloatingAdd(
+              context,
+              keyPrefix: 'stays',
+              label: l10n.staysAdd,
+              onAdd: () => openEditor(),
+            )
+          : null,
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
-              child: Row(
-                children: [
-                  IconButton(
-                    onPressed: () => context.go('/trips/$tripId/more'),
-                    icon: const Icon(
-                      Icons.arrow_back_rounded,
-                      color: AmaterasuColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Text(
-                      l10n.tripHotelsTitle,
-                      style: const TextStyle(
-                        color: AmaterasuColors.textPrimary,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  IconButton.filled(
-                    key: const Key('stays-add'),
-                    tooltip: l10n.staysAdd,
-                    style: IconButton.styleFrom(
-                      backgroundColor: AmaterasuColors.accentBudget,
-                    ),
-                    onPressed: () => openEditor(),
-                    icon: const Icon(Icons.add),
-                  ),
-                ],
-              ),
-            ),
+            header,
             Expanded(
               child: stays.when(
                 loading: () => const Center(child: AmaterasuLoader()),
@@ -127,44 +188,7 @@ class TripHotelsPage extends ConsumerWidget {
                 ),
                 data: (items) => items.isEmpty
                     ? TripStaysEmpty(onAdd: () => openEditor())
-                    : TripStaysFilteredView(
-                        stays: items,
-                        today: today ?? DateTime.now(),
-                        tripId: tripId,
-                        uid: uid,
-                        listOf: (shown, view) => TripStaysList(
-                          stays: shown,
-                          view: view,
-                          guestNameOf: (guestUid) =>
-                              names[guestUid] ?? l10n.staysFormerGuest,
-                          canDelete: canDelete,
-                          onEdit: openEditor,
-                          onDelete: (stay) => confirmAndDeleteTripStay(
-                            context,
-                            repository,
-                            stay,
-                          ),
-                          footerOf: (stay) => TripStayExpenseFooter(
-                            stay: stay,
-                            api: ref.watch(tripStaysBudgetApiProvider(tripId)),
-                            repository: repository,
-                          ),
-                          expenseOf: (stay) => TripStayExpenseButton(
-                            stay: stay,
-                            api: ref.watch(tripStaysBudgetApiProvider(tripId)),
-                            repository: repository,
-                          ),
-                          launch: launch,
-                          today: today,
-                          uncoveredNights: trip == null
-                              ? const []
-                              : TripStaysGaps.uncoveredNights(
-                                  items,
-                                  trip.start,
-                                  trip.end,
-                                ),
-                        ),
-                      ),
+                    : filtered(items),
               ),
             ),
           ],

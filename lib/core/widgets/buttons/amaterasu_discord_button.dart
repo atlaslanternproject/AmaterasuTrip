@@ -2,11 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'amaterasu_primary_button.dart';
-
-/// Discord sign-in is not active yet (decision of 01/12/2026): the
-/// button stays hidden in login and sign-up until it works.
-const amaterasuDiscordEnabled = false;
+import 'amaterasu_button.dart';
 
 class AmaterasuDiscordButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -14,9 +10,9 @@ class AmaterasuDiscordButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AmaterasuPrimaryButton(
-      text: l10n.commonDiscordSignIn,
-      icon: Image.asset('assets/icons/discord.png', width: 22, height: 22),
+    return AmaterasuButton.large(
+      label: l10n.commonDiscordSignIn,
+      leading: Image.asset('assets/icons/discord.png', width: 22, height: 22),
       onPressed: onPressed,
     );
   }

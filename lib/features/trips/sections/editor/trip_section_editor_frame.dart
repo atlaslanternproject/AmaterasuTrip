@@ -1,27 +1,45 @@
 // Cornice comune degli editor delle sezioni: dialogo largo al massimo 640
 // punti (margini ridotti su telefono), titolo, blocchi scorrevoli, messaggi
-// dei problemi trovati e pulsanti Annulla / Salva.
+// dei problemi trovati e pulsanti Annulla / Salva. Con
+// amaterasuSidePanelEditorsEnabled: a tutto schermo sul telefono e pannello
+// a destra sul computer (passo 5e).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_editor_panel.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
+import 'trip_section_editor_steps.dart';
+import 'trip_section_wide_save.dart';
+
+export 'trip_section_editor_save.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// Opens [editor] in a dialog; true when it was saved (it pops with true).
 Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
-  final narrow = MediaQuery.sizeOf(context).width < 600;
+  if (amaterasuSidePanelEditorsEnabled && amaterasuEditorPanelFits(context)) {
+    return await showAmaterasuEditorPanel<bool>(context, editor) ?? false;
+  }
+  final narrow = MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
   final saved = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(narrow ? 8 : 24),
+      insetPadding: EdgeInsets.all(
+        narrow ? AmaterasuSpacing.sm : AmaterasuSpacing.lg,
+      ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.formMaxWidth,
+        ),
         child: editor,
       ),
     ),
@@ -76,89 +94,109 @@ class TripSectionEditorFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // Step 6l: a new item is created step by step (one block per step).
+    final steps = amaterasuStepperEditorsEnabled && isNew
+        ? tripSectionStepsOf(children, _isDetail)
+        : const <Widget>[];
+    if (steps.length > 1) {
+      return TripSectionEditorSteps(
+        keyPrefix: keyPrefix,
+        title: title,
+        steps: steps,
+        messages: messages,
+        saving: saving,
+        onSave: onSave,
+      );
+    }
+    final column = amaterasuSectionsV2Enabled && !isNew
+        ? TripSectionFoldedBlocks(child: _column(context, l10n))
+        : _column(context, l10n);
+    if (amaterasuEditorLayoutEnabled) {
+      return tripSectionLabelsAbove(context, column);
+    }
+    return column;
+  }
+
+  Widget _column(BuildContext context, AppLocalizations l10n) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.legacy18,
+            AmaterasuSpacing.legacy20,
+            AmaterasuSpacing.sm,
+          ),
           child: Text(
             title,
             style: const TextStyle(
               color: AmaterasuColors.textPrimary,
-              fontSize: 20,
+              fontSize: AmaterasuTextSize.title,
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
         Flexible(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.md,
+            ),
             child: Column(children: _blocks(context)),
           ),
         ),
         for (final message in messages)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.legacy20,
+              AmaterasuSpacing.xs,
+              AmaterasuSpacing.legacy20,
+              0,
+            ),
             child: Text(
               message,
               key: Key('$keyPrefix-editor-error'),
               style: const TextStyle(
                 color: AmaterasuColors.accentErrorSoft,
-                fontSize: 13,
+                fontSize: AmaterasuTextSize.bodySmall,
               ),
             ),
           ),
         if (saving) const AmaterasuLoader(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              AmaterasuButton.tertiary(
-                label: l10n.sectionsCancel,
-                onPressed: saving ? null : () => Navigator.pop(context, false),
-              ),
-              const SizedBox(width: 8),
-              AmaterasuButton.primary(
-                key: Key('$keyPrefix-save'),
-                label: l10n.sectionsSave,
-                onPressed: saving ? null : onSave,
-              ),
-            ],
+        if (amaterasuEditorLayoutEnabled)
+          TripSectionWideSave(
+            keyPrefix: keyPrefix,
+            saving: saving,
+            onSave: onSave,
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.sm2,
+              AmaterasuSpacing.sm,
+              AmaterasuSpacing.sm2,
+              AmaterasuSpacing.sm2,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                AmaterasuButton.tertiary(
+                  label: l10n.sectionsCancel,
+                  onPressed: saving
+                      ? null
+                      : () => Navigator.pop(context, false),
+                ),
+                const SizedBox(width: AmaterasuSpacing.sm),
+                AmaterasuButton.primary(
+                  key: Key('$keyPrefix-save'),
+                  label: l10n.sectionsSave,
+                  onPressed: saving ? null : onSave,
+                ),
+              ],
+            ),
           ),
-        ),
       ],
     );
-  }
-}
-
-/// Saving logic shared by the section editors: checks the problems, shows
-/// them, saves, closes on success and shows a message on failure.
-mixin TripSectionEditorSave<W extends StatefulWidget> on State<W> {
-  List<String> messages = const [];
-  bool saving = false;
-
-  Future<void> saveWith({
-    required List<String> problems,
-    required Future<void> Function() save,
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    if (problems.isNotEmpty) {
-      setState(() => messages = problems.toSet().toList());
-      return;
-    }
-    setState(() {
-      saving = true;
-      messages = const [];
-    });
-    try {
-      await save();
-      if (mounted) Navigator.pop(context, true);
-    } catch (_) {
-      if (mounted) setState(() => messages = [l10n.sectionsSaveError]);
-    } finally {
-      if (mounted) setState(() => saving = false);
-    }
   }
 }

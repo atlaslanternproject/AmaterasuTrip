@@ -156,6 +156,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tapKey(tester, 'restaurant-add');
+    await reachKey(tester, 'restaurant-place-name');
     await tester.enterText(
       find.byKey(const Key('restaurant-place-name')),
       'Afuri',
@@ -163,6 +164,7 @@ void main() {
     expect(find.byKey(const Key('restaurant-rating-4')), findsNothing);
     await tapKey(tester, 'restaurant-status-tried');
     await tapKey(tester, 'restaurant-rating-4');
+    await reachKey(tester, 'restaurant-tried-note');
     await tester.enterText(
       find.byKey(const Key('restaurant-tried-note')),
       'Brodo ottimo',

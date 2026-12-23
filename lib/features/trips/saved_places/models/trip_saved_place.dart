@@ -3,6 +3,7 @@
 // visitato, tempo di visita, prezzo d'ingresso (campi del costo comune),
 // link dei biglietti, zona, giorno previsto, note e chi l'ha aggiunto.
 
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_origin.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'trip_saved_place_category.dart';
@@ -29,6 +30,7 @@ class TripSavedPlace implements TripSectionItem {
     this.entryPriceCurrency,
     this.usefulLinks = const [],
     this.customCategories = const [],
+    this.origin,
   });
 
   @override
@@ -72,6 +74,9 @@ class TripSavedPlace implements TripSectionItem {
 
   /// Custom categories of the trip (TripSectionCategories), up to 5.
   final List<String> customCategories;
+
+  /// Made from a bucket list activity (1.124.0): only the link.
+  final TripSectionOrigin? origin;
 
   /// Useful links (TripSectionLinks), as in the bucket list.
   final List<String> usefulLinks;

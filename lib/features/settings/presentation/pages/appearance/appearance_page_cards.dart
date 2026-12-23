@@ -23,6 +23,48 @@ extension _AppearanceCards on _AppearancePageState {
     },
   );
 
+  /// Only the dark theme exists (decision 12): the other two are shown as
+  /// coming later, without a choice.
+  Widget _themeChoices(AppLocalizations l10n) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      TripSectionChoices<String>(
+        keyPrefix: 'appearance-theme',
+        values: const ['dark'],
+        codeOf: (v) => v,
+        labelOf: (_) => l10n.appearanceThemeDark,
+        selected: 'dark',
+        onChanged: (_) {},
+      ),
+      const SizedBox(height: AmaterasuSpacing.sm),
+      Text(
+        l10n.appearanceThemeSoon,
+        key: const Key('appearance-theme-soon'),
+        style: const TextStyle(
+          color: AmaterasuColors.textMuted,
+          fontSize: AmaterasuTextSize.bodySmall,
+        ),
+      ),
+    ],
+  );
+
+  String _currencySummary(AppLocalizations l10n, AmaterasuAppearance a) {
+    if (!amaterasuImpostazioniTavoleEnabled) {
+      return l10n.appearanceCurrenciesSummary(
+        a.defaultCurrency ?? l10n.appearanceCurrencyTrip,
+        a.displayCurrency ??
+            a.defaultCurrency ??
+            l10n.appearanceDisplayOriginal,
+      );
+    }
+    return l10n.appearanceCurrenciesSummaryV2(
+      a.defaultCurrency ?? l10n.appearanceCurrencyTripShort,
+      a.displayCurrency ??
+          a.defaultCurrency ??
+          l10n.appearanceDisplayOriginalShort,
+    );
+  }
+
   String _unitLabel(AppLocalizations l10n, String v) =>
       v == 'km' ? l10n.appearanceUnitsKm : l10n.appearanceUnitsMi;
 
@@ -54,7 +96,10 @@ extension _AppearanceCards on _AppearancePageState {
       );
 
   Widget _label(String text) => Padding(
-    padding: const EdgeInsets.only(top: 4, bottom: 6),
+    padding: const EdgeInsets.only(
+      top: AmaterasuSpacing.xs,
+      bottom: AmaterasuSpacing.legacy6,
+    ),
     child: Text(
       text,
       style: const TextStyle(color: AmaterasuColors.textSecondary),
@@ -71,7 +116,7 @@ extension _AppearanceCards on _AppearancePageState {
           a.dateFormat,
           (v) => a.copyWith(dateFormat: v),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AmaterasuSpacing.legacy10),
         _label(l10n.appearanceTimeFormat),
         _choices<String>(
           'time',
@@ -94,7 +139,7 @@ extension _AppearanceCards on _AppearancePageState {
             : a.copyWith(defaultCurrency: c),
       ),
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: AmaterasuSpacing.legacy10),
     AppearanceCurrencyRow(
       keyPrefix: 'appearance-display-currency',
       label: l10n.appearanceDisplayCurrency,
@@ -108,10 +153,13 @@ extension _AppearanceCards on _AppearancePageState {
             : a.copyWith(displayCurrency: c),
       ),
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: AmaterasuSpacing.legacy10),
     Text(
       l10n.appearanceOriginalsUnchanged,
-      style: const TextStyle(color: AmaterasuColors.textMuted, fontSize: 13),
+      style: const TextStyle(
+        color: AmaterasuColors.textMuted,
+        fontSize: AmaterasuTextSize.bodySmall,
+      ),
     ),
   ];
 }

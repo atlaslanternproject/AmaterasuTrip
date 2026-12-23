@@ -3,6 +3,7 @@
 // delle unità e della mancia; nessun errore di spazio al 130 % su telefono.
 // Casi, ad esempio: "100 EUR with a fake rate", "tip for three people".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
 import 'package:amaterasutrip/features/trips/tools/convert/trip_convert_math.dart';
 import 'package:amaterasutrip/features/trips/tools/convert/trip_convert_page.dart';
@@ -48,7 +49,14 @@ void main() {
     await open(tester);
     final result = tester.widget<Text>(find.byKey(const Key('convert-result')));
     expect(result.data, contains('110'));
-    expect(find.textContaining('Frankfurter'), findsOneWidget);
+    // amaterasuAncoraDaFareEnabled: the readable source instead of the
+    // technical name, the same rate of the budget.
+    expect(
+      find.textContaining(
+        amaterasuAncoraDaFareEnabled ? 'Banca centrale europea' : 'Frankfurter',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('units and tip change with the inputs', (tester) async {
@@ -56,12 +64,15 @@ void main() {
     await tester.tap(find.text('Unità di misura'));
     await tester.pumpAndSettle();
     await tapKey(tester, 'convert-unit-km-mi');
+    await reachKey(tester, 'convert-unit-value');
     await tester.enterText(find.byKey(const Key('convert-unit-value')), '10');
     await tester.pumpAndSettle();
     expect(find.text('10 km = 6.21 mi'), findsOneWidget);
     await tester.tap(find.text('Mancia'));
     await tester.pumpAndSettle();
+    await reachKey(tester, 'convert-tip-people');
     await tester.enterText(find.byKey(const Key('convert-tip-people')), '3');
+    await reachKey(tester, 'convert-tip-bill');
     await tester.enterText(find.byKey(const Key('convert-tip-bill')), '60');
     await tester.pumpAndSettle();
     expect(find.textContaining('22 EUR a testa'), findsOneWidget);

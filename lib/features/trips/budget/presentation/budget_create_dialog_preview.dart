@@ -56,7 +56,7 @@ extension _BudgetCreateDialogStatePreview on _BudgetCreateDialogState {
           const SizedBox(height: AmaterasuSpacing.sm),
           for (final entry in shares.entries)
             Padding(
-              padding: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.only(bottom: AmaterasuSpacing.xs),
               child: Row(
                 children: [
                   Expanded(
@@ -98,7 +98,8 @@ extension _BudgetCreateDialogStatePreview on _BudgetCreateDialogState {
   Future<bool> _confirmExpense(bool it) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AmaterasuDialogFrame(
+        mood: HikariMoods.form,
         backgroundColor: AmaterasuColors.surfaceCard,
         title: Text(
           budgetL10n(it).btCreateConfirmNewExpense,
@@ -134,7 +135,7 @@ extension _BudgetCreateDialogStatePreview on _BudgetCreateDialogState {
                 ),
                 const SizedBox(height: AmaterasuSpacing.md),
                 _expensePreview(it),
-                const SizedBox(height: 14),
+                const SizedBox(height: AmaterasuSpacing.legacy14),
                 Text(
                   budgetL10n(it).btCreatePaymentsRecordedInThis,
                   style: const TextStyle(

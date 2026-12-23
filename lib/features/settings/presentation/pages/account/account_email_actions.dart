@@ -59,19 +59,19 @@ mixin _AccountEmailActions on ConsumerState<AccountEmailPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.accountEmailVerificationSent)),
-        );
+      showAmaterasuMessage(
+        context,
+        l10n.accountEmailVerificationSent,
+        replace: true,
+      );
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(_firebaseErrorMessage(error, l10n))),
-        );
+      showAmaterasuMessage(
+        context,
+        _firebaseErrorMessage(error, l10n),
+        replace: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -144,11 +144,11 @@ mixin _AccountEmailActions on ConsumerState<AccountEmailPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(_firebaseErrorMessage(error, l10n))),
-        );
+      showAmaterasuMessage(
+        context,
+        _firebaseErrorMessage(error, l10n),
+        replace: true,
+      );
 
       if (mounted) {
         setState(() {
@@ -212,11 +212,11 @@ mixin _AccountEmailActions on ConsumerState<AccountEmailPage> {
         if (currentEmail != pendingEmail) {
           if (!mounted) return;
 
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(l10n.authVerifyEmailNotVerified)),
-            );
+          showAmaterasuMessage(
+            context,
+            l10n.authVerifyEmailNotVerified,
+            replace: true,
+          );
 
           return;
         }
@@ -264,19 +264,21 @@ mixin _AccountEmailActions on ConsumerState<AccountEmailPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(_firebaseErrorMessage(error, l10n))),
-        );
+      showAmaterasuMessage(
+        context,
+        _firebaseErrorMessage(error, l10n),
+        replace: true,
+      );
     } catch (error) {
       debugPrint('CHECK EMAIL GENERAL ERROR: $error');
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.accountEmailErrorGeneric)));
+      showAmaterasuMessage(
+        context,
+        l10n.accountEmailErrorGeneric,
+        replace: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -312,15 +314,11 @@ mixin _AccountEmailActions on ConsumerState<AccountEmailPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.authVerifyEmailSent)));
+      showAmaterasuMessage(context, l10n.authVerifyEmailSent, replace: true);
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(error.message ?? error.code)));
+      showAmaterasuMessage(context, error.message ?? error.code, replace: true);
     } finally {
       if (mounted) {
         setState(() {

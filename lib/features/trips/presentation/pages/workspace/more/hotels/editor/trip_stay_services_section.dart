@@ -2,6 +2,7 @@
 // (colazione, parcheggio, Wi-Fi, cucina), ognuno con la sua icona e
 // spuntabile, e un testo libero su come raggiungere l'alloggio.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -11,6 +12,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_stay_labels.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_stay_editor_steps.dart';
 
 class TripStayServicesSection extends StatelessWidget {
   const TripStayServicesSection({
@@ -27,7 +30,9 @@ class TripStayServicesSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripStayEditorSection(
       title: l10n.staysSectionServices,
-      icon: Icons.room_service_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.room_service_rounded
+          : Icons.room_service_outlined),
       children: [
         Wrap(
           spacing: 8,
@@ -56,14 +61,16 @@ class TripStayServicesSection extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         TextField(
           key: const Key('stay-directions'),
           controller: draft.directions,
           minLines: 2,
           maxLines: 5,
           maxLength: TripStayValidator.directionsMax,
-          decoration: InputDecoration(labelText: l10n.staysDirections),
+          decoration: InputDecoration(
+            labelText: l10n.staysDirections,
+          ).noCounterV2,
         ),
       ],
     );

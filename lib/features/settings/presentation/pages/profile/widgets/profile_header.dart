@@ -1,10 +1,12 @@
 // Intestazione del profilo: foto e nome.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
@@ -90,7 +92,9 @@ class ProfileHeader extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.camera_alt_outlined,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.camera_alt_rounded
+                        : Icons.camera_alt_outlined),
                     size: 17,
                     color: AmaterasuColors.surfaceDeep,
                   ),
@@ -99,22 +103,25 @@ class ProfileHeader extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AmaterasuSpacing.legacy14),
         Text(
           profile.username,
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 22,
+            fontSize: AmaterasuTextSize.number,
             fontWeight: FontWeight.w600,
           ),
         ),
-        if (_fullName.isNotEmpty) ...[
+        if (_fullName.isNotEmpty && !amaterasuBugPrivacyEnabled) ...[
           const SizedBox(height: AmaterasuSpacing.xs),
           Text(
             _fullName,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: _subtitleColor, fontSize: 14),
+            style: const TextStyle(
+              color: _subtitleColor,
+              fontSize: AmaterasuTextSize.body,
+            ),
           ),
         ],
       ],

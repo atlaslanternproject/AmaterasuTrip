@@ -2,6 +2,7 @@
 // (con la sua icona), dei servizi inclusi e della piattaforma di prenotazione, colore dello
 // stato (token del tema) e periodo breve del soggiorno.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -57,10 +58,16 @@ abstract final class TripStayLabels {
       };
 
   static IconData amenityIcon(TripStayAmenity amenity) => switch (amenity) {
-    TripStayAmenity.breakfast => Icons.free_breakfast_outlined,
+    TripStayAmenity.breakfast =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.free_breakfast_rounded
+          : Icons.free_breakfast_outlined),
     TripStayAmenity.parking => Icons.local_parking_rounded,
     TripStayAmenity.wifi => Icons.wifi_rounded,
-    TripStayAmenity.kitchen => Icons.kitchen_outlined,
+    TripStayAmenity.kitchen =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.kitchen_rounded
+          : Icons.kitchen_outlined),
   };
 
   static String platform(
@@ -81,7 +88,10 @@ abstract final class TripStayLabels {
     final name = via == TripStayBookingPlatform.other
         ? (stay.bookedViaOther ?? platform(via, l10n))
         : platform(via, l10n);
-    return l10n.staysBookedVia(name);
+    // Ottavo giro, blocco H: the status already says "Prenotato".
+    return amaterasuUnaVoltaEnabled
+        ? l10n.sectionsBookedThroughH(name)
+        : l10n.staysBookedVia(name);
   }
 
   /// Short period with nights, e.g. "12 apr – 15 apr 2027 · 3 notti".

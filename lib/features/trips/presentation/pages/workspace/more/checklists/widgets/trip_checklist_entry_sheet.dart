@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.da
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_codec.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Result of the sheet: the edited entry, or [delete] true.
 typedef TripChecklistEntryEdit = ({TripChecklistEntry? entry, bool delete});
@@ -107,7 +108,12 @@ class _EntrySheetState extends State<_EntrySheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.legacy20,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -125,7 +131,7 @@ class _EntrySheetState extends State<_EntrySheet> {
             decoration: InputDecoration(labelText: l10n.packingQuantity),
           ),
           Text(l10n.sectionsFilterCategory),
-          const SizedBox(height: 6),
+          const SizedBox(height: AmaterasuSpacing.legacy6),
           TripSectionChoices<String>(
             keyPrefix: 'checklist-entry-category',
             values: widget.categories,
@@ -134,15 +140,15 @@ class _EntrySheetState extends State<_EntrySheet> {
             selected: _category,
             onChanged: (c) => setState(() => _category = c ?? _category),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           Text(l10n.commonUsefulLinks),
-          const SizedBox(height: 6),
+          const SizedBox(height: AmaterasuSpacing.legacy6),
           AmaterasuLinksField(
             keyPrefix: 'checklist-entry',
             draft: _links,
             onChanged: () => setState(() {}),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AmaterasuSpacing.legacy20),
           Wrap(
             alignment: WrapAlignment.end,
             spacing: 8,

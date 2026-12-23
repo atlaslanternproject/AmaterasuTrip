@@ -3,6 +3,7 @@
 // I voti non si scrivono qui (vedi TripRestaurantVoteService): una modifica
 // del ristorante non li tocca.
 
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_origin.dart';
 import 'package:amaterasutrip/core/places/amaterasu_contact_validator.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_item.dart';
@@ -47,6 +48,8 @@ class TripRestaurantCodec implements TripSectionCodec<TripRestaurant> {
     'estimatedCostCurrency',
     'expenseId',
     'usefulLinks',
+    'originSection',
+    'originId',
     'zone',
     'zoneCity',
     'customCategories',
@@ -84,6 +87,8 @@ class TripRestaurantCodec implements TripSectionCodec<TripRestaurant> {
       'zoneCity': ?TripSectionFields.clean(item.zoneCity),
       ...TripSectionCategories.toMap(item.customCategories),
       ...TripSectionLinks.toMap(item.usefulLinks),
+      ...?item.origin?.toMap(),
+      ...?item.origin?.toMap(),
     };
   }
 
@@ -128,6 +133,7 @@ class TripRestaurantCodec implements TripSectionCodec<TripRestaurant> {
       expenseId: text('expenseId'),
       customCategories: TripSectionCategories.read(data),
       usefulLinks: TripSectionLinks.read(data),
+      origin: TripSectionOrigin.fromMap(data),
       zone: TripSectionFields.readText(data, 'zone'),
       zoneCity: TripSectionFields.readText(data, 'zoneCity'),
     );

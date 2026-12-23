@@ -1,9 +1,11 @@
 // Foglio in basso per scegliere la copertina (galleria, fotocamera, rimozione).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 enum TripCoverSourceAction { camera, gallery, remove }
 
@@ -20,13 +22,20 @@ Future<TripCoverSourceAction?> showTripCoverSourceSheet({
     builder: (sheetContext) {
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 18),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.xs,
+            AmaterasuSpacing.sm2,
+            AmaterasuSpacing.legacy18,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
                 leading: const Icon(
-                  Icons.camera_alt_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.camera_alt_rounded
+                      : Icons.camera_alt_outlined),
                   color: AmaterasuColors.accentFlame,
                 ),
                 title: Text(
@@ -39,7 +48,9 @@ Future<TripCoverSourceAction?> showTripCoverSourceSheet({
               ),
               ListTile(
                 leading: const Icon(
-                  Icons.photo_library_outlined,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.photo_library_rounded
+                      : Icons.photo_library_outlined),
                   color: AmaterasuColors.accentFlame,
                 ),
                 title: Text(

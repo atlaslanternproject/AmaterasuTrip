@@ -209,6 +209,24 @@ abstract class AppLocalizations {
   /// **'Welcome back'**
   String get authWelcomeBack;
 
+  /// No description provided for @authSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to find your trips.'**
+  String get authSignInSubtitle;
+
+  /// No description provided for @authContinueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueGoogle;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free. We only ask for a username, an email and a password.'**
+  String get authRegisterSubtitle;
+
   /// No description provided for @authPasswordHint.
   ///
   /// In en, this message translates to:
@@ -425,6 +443,42 @@ abstract class AppLocalizations {
   /// **'Resend email'**
   String get authVerifyEmailResend;
 
+  /// No description provided for @authVerifyCheckMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get authVerifyCheckMail;
+
+  /// No description provided for @authVerifySentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a link to {email}. Open it to activate the account.'**
+  String authVerifySentTo(String email);
+
+  /// No description provided for @authVerifyHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can’t find it, look in Spam or Promotions too.'**
+  String get authVerifyHikari;
+
+  /// No description provided for @authVerifyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ve verified, continue'**
+  String get authVerifyContinue;
+
+  /// No description provided for @authVerifyResendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me the link again'**
+  String get authVerifyResendLink;
+
+  /// No description provided for @authVerifyWait.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask again in {seconds} seconds.'**
+  String authVerifyWait(int seconds);
+
   /// No description provided for @createUsernameTitle.
   ///
   /// In en, this message translates to:
@@ -460,6 +514,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This username is already in use. Choose another one.'**
   String get createUsernameAlreadyTaken;
+
+  /// No description provided for @createUsernameAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get createUsernameAsk;
+
+  /// No description provided for @createUsernameOnlyThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Other travellers will only see this name. Never your full name.'**
+  String get createUsernameOnlyThis;
+
+  /// No description provided for @createUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get createUsernameLabel;
+
+  /// No description provided for @createUsernameRules.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 20 characters, letters and numbers'**
+  String get createUsernameRules;
+
+  /// No description provided for @createUsernameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available ✓'**
+  String get createUsernameAvailable;
+
+  /// No description provided for @createUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Already taken'**
+  String get createUsernameTaken;
+
+  /// No description provided for @createUsernameHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to meet you! I’m Hikari, I’ll travel with you.'**
+  String get createUsernameHikari;
+
+  /// No description provided for @createUsernameStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get createUsernameStart;
 
   /// No description provided for @commonOr.
   ///
@@ -580,6 +682,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'App status, credits and licenses'**
   String get settingsInformationSubtitle;
+
+  /// No description provided for @settingsAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get settingsAccessibility;
+
+  /// No description provided for @settingsAccessibilitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text, font, animations'**
+  String get settingsAccessibilitySubtitle;
+
+  /// No description provided for @settingsGroupApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get settingsGroupApp;
+
+  /// No description provided for @settingsGroupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and help'**
+  String get settingsGroupPrivacy;
+
+  /// No description provided for @settingsProfileAndAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfileAndAccount;
+
+  /// No description provided for @settingsAppearanceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, text, dates and currencies'**
+  String get settingsAppearanceShort;
+
+  /// No description provided for @settingsDataOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and offline'**
+  String get settingsDataOffline;
+
+  /// No description provided for @settingsDataOfflineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip data and sync'**
+  String get settingsDataOfflineSub;
+
+  /// No description provided for @settingsInfoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · what is new'**
+  String settingsInfoVersion(String version);
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the system'**
+  String get languageSystem;
+
+  /// No description provided for @languageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the language of the texts changes. Date format and display currency are chosen in Appearance.'**
+  String get languageNote;
+
+  /// No description provided for @licensesSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a library'**
+  String get licensesSearch;
+
+  /// No description provided for @licensesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No library with this name.'**
+  String get licensesNone;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection.'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.'**
+  String get offlineBody;
+
+  /// No description provided for @infoHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Here you find what is new in every version. When a new one comes out, I will show it to you.'**
+  String get infoHikari;
+
+  /// No description provided for @infoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Version history'**
+  String get infoHistory;
+
+  /// No description provided for @infoReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'See what is new again'**
+  String get infoReplay;
+
+  /// No description provided for @passwordWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak · use at least 10 characters'**
+  String get passwordWeak;
+
+  /// No description provided for @passwordMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium · add numbers or symbols'**
+  String get passwordMedium;
+
+  /// No description provided for @passwordStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong ✓'**
+  String get passwordStrong;
+
+  /// No description provided for @accessReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get accessReading;
+
+  /// No description provided for @accessDyslexia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dyslexia-friendly font'**
+  String get accessDyslexia;
+
+  /// No description provided for @accessDyslexiaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Atkinson Hyperlegible'**
+  String get accessDyslexiaSub;
+
+  /// No description provided for @accessDyslexiaSubLexend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lexend'**
+  String get accessDyslexiaSubLexend;
+
+  /// No description provided for @accessSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'More space between lines and letters'**
+  String get accessSpacing;
+
+  /// No description provided for @accessBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold text'**
+  String get accessBold;
+
+  /// No description provided for @accessMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get accessMotion;
+
+  /// No description provided for @accessReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce animations'**
+  String get accessReduceMotion;
+
+  /// No description provided for @accessReduceMotionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hikari still, no animations'**
+  String get accessReduceMotionSub;
+
+  /// No description provided for @accessLongToasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer notices'**
+  String get accessLongToasts;
+
+  /// No description provided for @accessLongToastsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'10 seconds instead of 6'**
+  String get accessLongToastsSub;
+
+  /// No description provided for @accessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These choices apply only on this device.'**
+  String get accessNote;
 
   /// No description provided for @confirm.
   ///
@@ -1001,6 +1301,18 @@ abstract class AppLocalizations {
   /// **'I understand that the deletion is permanent.'**
   String get accountDeleteDialogConfirmation;
 
+  /// No description provided for @accountDeleteTypeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get accountDeleteTypeWord;
+
+  /// No description provided for @accountDeleteTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String accountDeleteTypeLabel(String word);
+
   /// No description provided for @accountDeleteLoading.
   ///
   /// In en, this message translates to:
@@ -1096,6 +1408,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learn how Amaterasu manages your data, app permissions and privacy choices.'**
   String get privacyIntro;
+
+  /// No description provided for @privacyGroupConsents.
+  ///
+  /// In en, this message translates to:
+  /// **'Consents and permissions'**
+  String get privacyGroupConsents;
+
+  /// No description provided for @privacyGroupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacyGroupData;
+
+  /// No description provided for @privacyGroupRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules and policy'**
+  String get privacyGroupRules;
 
   /// No description provided for @privacyDataTitle.
   ///
@@ -1538,7 +1868,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataConnectionSectionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Manage how Amaterasu uses your connection'**
+  /// **'Manage how Amaterasu Trip uses your connection'**
   String get dataConnectionSectionSubtitle;
 
   /// No description provided for @dataSyncEnabled.
@@ -1703,6 +2033,60 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get tripsCompleted;
 
+  /// No description provided for @tripsGroupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing and upcoming'**
+  String get tripsGroupNow;
+
+  /// No description provided for @tripsGroupArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get tripsGroupArchive;
+
+  /// No description provided for @tripsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trip} other{{count} trips}} · {planned} planned'**
+  String tripsSummary(int count, int planned);
+
+  /// No description provided for @tripsInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{leaving today} =1{in 1 day} other{in {days} days}}'**
+  String tripsInDays(int days);
+
+  /// No description provided for @tripsTravellers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 traveller} other{{count} travellers}}'**
+  String tripsTravellers(int count);
+
+  /// No description provided for @tripsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get tripsDone;
+
+  /// No description provided for @tripsArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get tripsArchived;
+
+  /// No description provided for @tripsFilterShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get tripsFilterShow;
+
+  /// No description provided for @tripsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tripsFilterAll;
+
   /// No description provided for @tripsDayProgress.
   ///
   /// In en, this message translates to:
@@ -1823,6 +2207,150 @@ abstract class AppLocalizations {
   /// **'CREATE TRIP'**
   String get createTripCreate;
 
+  /// No description provided for @createTripStepNameDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and dates'**
+  String get createTripStepNameDates;
+
+  /// No description provided for @createTripStepDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get createTripStepDestination;
+
+  /// No description provided for @createTripStepCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get createTripStepCover;
+
+  /// No description provided for @createTripStepFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories folder'**
+  String get createTripStepFolder;
+
+  /// No description provided for @createTripStepsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}, {nights, plural, =0{no nights} =1{1 night} other{{nights} nights}}. The dates set the phases: Before, During, After.'**
+  String createTripStepsDuration(int days, int nights);
+
+  /// No description provided for @createTripStepsWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going?'**
+  String get createTripStepsWhere;
+
+  /// No description provided for @createTripAddCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another city'**
+  String get createTripAddCity;
+
+  /// No description provided for @createTripRemoveCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the city'**
+  String get createTripRemoveCity;
+
+  /// No description provided for @createTripCitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose more than one city.'**
+  String get createTripCitiesHint;
+
+  /// No description provided for @createTripLocalCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Local currency: {currency}.'**
+  String createTripLocalCurrency(String currency);
+
+  /// No description provided for @createTripCoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made covers (theme colours) or your own photo.'**
+  String get createTripCoverHint;
+
+  /// No description provided for @createTripCoverOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload your own photo'**
+  String get createTripCoverOwn;
+
+  /// No description provided for @createTripCoverDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get createTripCoverDawn;
+
+  /// No description provided for @createTripCoverSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get createTripCoverSunset;
+
+  /// No description provided for @createTripCoverSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get createTripCoverSea;
+
+  /// No description provided for @createTripCoverMountain.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountains'**
+  String get createTripCoverMountain;
+
+  /// No description provided for @createTripCoverCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get createTripCoverCity;
+
+  /// No description provided for @createTripCoverNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get createTripCoverNight;
+
+  /// No description provided for @createTripCoverSakura.
+  ///
+  /// In en, this message translates to:
+  /// **'Sakura'**
+  String get createTripCoverSakura;
+
+  /// No description provided for @createTripCoverSand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sand'**
+  String get createTripCoverSand;
+
+  /// No description provided for @createTripFolderHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory photos, receipts, bookings, tickets and PDFs go in the trip’s Google Drive folder. The app only saves the link.'**
+  String get createTripFolderHikari;
+
+  /// No description provided for @createTripFolderChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or create the folder'**
+  String get createTripFolderChoose;
+
+  /// No description provided for @createTripFolderOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: you can do it later too.'**
+  String get createTripFolderOptional;
+
+  /// No description provided for @createTripCreateSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the trip'**
+  String get createTripCreateSteps;
+
   /// No description provided for @tripCreatedTitle.
   ///
   /// In en, this message translates to:
@@ -1865,6 +2393,42 @@ abstract class AppLocalizations {
   /// **'Invitation link copied'**
   String get tripCreatedLinkCopied;
 
+  /// No description provided for @tripCreatedDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{You leave today.} =1{1 day to go.} other{{days} days to go.}}'**
+  String tripCreatedDaysLeft(int days);
+
+  /// No description provided for @tripCreatedImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we start with the important things?'**
+  String get tripCreatedImportant;
+
+  /// No description provided for @tripCreatedInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A link to send to the group'**
+  String get tripCreatedInviteHint;
+
+  /// No description provided for @tripCreatedFirstStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first stay'**
+  String get tripCreatedFirstStay;
+
+  /// No description provided for @tripCreatedFirstStayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It counts towards readiness'**
+  String get tripCreatedFirstStayHint;
+
+  /// No description provided for @tripCreatedGoToTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the trip'**
+  String get tripCreatedGoToTrip;
+
   /// No description provided for @tripsUpcomingStatus.
   ///
   /// In en, this message translates to:
@@ -1894,6 +2458,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get tripNavMore;
+
+  /// No description provided for @tripSideBarTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get tripSideBarTrip;
 
   /// No description provided for @tripMoreTitle.
   ///
@@ -2027,6 +2597,12 @@ abstract class AppLocalizations {
   /// **'Hotels and accommodation'**
   String get tripHotelsTitle;
 
+  /// No description provided for @tripStaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays'**
+  String get tripStaysShort;
+
   /// No description provided for @tripShoppingTitle.
   ///
   /// In en, this message translates to:
@@ -2122,6 +2698,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cloud storage, trip status, duplication and deletion'**
   String get tripSettingsManagementSubtitle;
+
+  /// No description provided for @tripSettingsInformationShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, dates, destination, cover'**
+  String get tripSettingsInformationShort;
+
+  /// No description provided for @tripSettingsTravellersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'People, invites and roles'**
+  String get tripSettingsTravellersShort;
+
+  /// No description provided for @tripSettingsPrivacyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Access, invite link, archive'**
+  String get tripSettingsPrivacyShort;
+
+  /// No description provided for @tripSettingsManagementShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Status, archive, duplicate, delete'**
+  String get tripSettingsManagementShort;
 
   /// No description provided for @tripPrivacyIntro.
   ///
@@ -2759,6 +3359,30 @@ abstract class AppLocalizations {
   /// **'You\'ve been invited to a trip'**
   String get tripInviteHeading;
 
+  /// No description provided for @tripInviteInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'You are invited'**
+  String get tripInviteInvited;
+
+  /// No description provided for @tripInviteHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Come in and you will find the group’s itinerary, stays and bucket list.'**
+  String get tripInviteHikari;
+
+  /// No description provided for @tripInviteJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the trip'**
+  String get tripInviteJoin;
+
+  /// No description provided for @tripInviteOnlyUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'The others will only see your username.'**
+  String get tripInviteOnlyUsername;
+
   /// No description provided for @tripInviteUnavailableTitle.
   ///
   /// In en, this message translates to:
@@ -2819,6 +3443,12 @@ abstract class AppLocalizations {
   /// **'Participants'**
   String get tripTravellersParticipants;
 
+  /// No description provided for @tripTravellersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 in the trip} other{{count} in the trip}}'**
+  String tripTravellersCount(int count);
+
   /// No description provided for @tripTravellersEmpty.
   ///
   /// In en, this message translates to:
@@ -2848,6 +3478,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get tripTravellersYou;
+
+  /// No description provided for @tripTravellersOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get tripTravellersOwnerName;
+
+  /// No description provided for @tripTravellersTravelerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler'**
+  String get tripTravellersTravelerName;
+
+  /// No description provided for @tripTravellersRoleYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · you'**
+  String tripTravellersRoleYou(String role);
 
   /// No description provided for @tripTravellersSensitiveDataNotice.
   ///
@@ -3076,6 +3724,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The OWNER cannot be removed from the trip. Any ownership change must use a dedicated transfer procedure.'**
   String get tripTravellersOwnerProtected;
+
+  /// No description provided for @tripTravellersOwnerProtectedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer cannot be removed from the trip.'**
+  String get tripTravellersOwnerProtectedShort;
 
   /// No description provided for @tripPrivacyAccessSection.
   ///
@@ -3563,6 +4217,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get budgetPlanSave;
 
+  /// No description provided for @budgetPlanTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned total: {amount}'**
+  String budgetPlanTotal(String amount);
+
   /// No description provided for @budgetPlanHint.
   ///
   /// In en, this message translates to:
@@ -3635,6 +4295,18 @@ abstract class AppLocalizations {
   /// **'Download my data'**
   String get privacyExportButton;
 
+  /// No description provided for @privacyExpensesReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip expenses report is downloaded from the trip Export.'**
+  String get privacyExpensesReportBody;
+
+  /// No description provided for @privacyExpensesReportOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses report · {trip}'**
+  String privacyExpensesReportOpen(String trip);
+
   /// No description provided for @privacyExportBusy.
   ///
   /// In en, this message translates to:
@@ -3671,11 +4343,1409 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get authPrivacyPolicy;
 
+  /// No description provided for @shoppingMarkBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as bought'**
+  String get shoppingMarkBought;
+
+  /// No description provided for @authCreateAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authCreateAccountButton;
+
+  /// No description provided for @authConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the privacy policy and accept the terms.'**
+  String get authConsent;
+
+  /// No description provided for @authConsentRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the policy'**
+  String get authConsentRead;
+
+  /// No description provided for @authConsentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'To create the account tick \"I have read the privacy policy\".'**
+  String get authConsentMissing;
+
+  /// No description provided for @authRegisterMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {fields}.'**
+  String authRegisterMissing(String fields);
+
   /// No description provided for @tripHomeReadyWhich.
   ///
   /// In en, this message translates to:
   /// **'{label}: {element}'**
   String tripHomeReadyWhich(String label, String element);
+
+  /// No description provided for @speseRevisionIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{If nobody rejects it, it applies by itself in 1 day} other{If nobody rejects it, it applies by itself in {days} days}}'**
+  String speseRevisionIn(int days);
+
+  /// No description provided for @speseRevisionDue.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days have passed with no rejections: the change can be applied.'**
+  String get speseRevisionDue;
+
+  /// No description provided for @speseRevisionApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the change'**
+  String get speseRevisionApply;
+
+  /// No description provided for @speseRevisionApplyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply now'**
+  String get speseRevisionApplyNow;
+
+  /// No description provided for @speseRevisionReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get speseRevisionReject;
+
+  /// No description provided for @exportExpensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses report'**
+  String get exportExpensesTitle;
+
+  /// No description provided for @exportExpensesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.'**
+  String get exportExpensesBody;
+
+  /// No description provided for @exportPdfWithExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the expenses report'**
+  String get exportPdfWithExpenses;
+
+  /// No description provided for @speseSituationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your situation'**
+  String get speseSituationTitle;
+
+  /// No description provided for @speseOweYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You are owed {amount}'**
+  String speseOweYou(String amount);
+
+  /// No description provided for @speseYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String speseYouOwe(String amount);
+
+  /// No description provided for @speseEven.
+  ///
+  /// In en, this message translates to:
+  /// **'You are even'**
+  String get speseEven;
+
+  /// No description provided for @speseOweYouLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'They owe you'**
+  String get speseOweYouLabel;
+
+  /// No description provided for @speseYouOweLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get speseYouOweLabel;
+
+  /// No description provided for @speseContiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get speseContiTitle;
+
+  /// No description provided for @speseContiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes whom'**
+  String get speseContiSubtitle;
+
+  /// No description provided for @speseContiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get speseContiOpen;
+
+  /// No description provided for @speseSpentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {mine} · group {group}'**
+  String speseSpentLine(String mine, String group);
+
+  /// No description provided for @speseSpentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense not counted yet: its rate is missing} other{{count} expenses not counted yet: their rate is missing}}'**
+  String speseSpentMissing(int count);
+
+  /// No description provided for @speseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get speseTitle;
+
+  /// No description provided for @speseShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest settle-up'**
+  String get speseShortest;
+
+  /// No description provided for @speseShortestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reimbursement closes everything} other{{count} reimbursements close everything}}'**
+  String speseShortestCount(int count);
+
+  /// No description provided for @speseShortestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reimbursements needed'**
+  String get speseShortestNone;
+
+  /// No description provided for @speseShortestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".'**
+  String get speseShortestNote;
+
+  /// No description provided for @speseHikariShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{With 1 refund you are all even. I already worked out the shortest settle-up.} other{With {count} refunds you are all even. I already worked out the shortest settle-up.}}'**
+  String speseHikariShortest(int count);
+
+  /// No description provided for @speseDailyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {value} per day'**
+  String speseDailyGroup(String value);
+
+  /// No description provided for @speseDailyMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {value} per day'**
+  String speseDailyMine(String value);
+
+  /// No description provided for @speseDailyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{over 1 day} other{over {count} days}}'**
+  String speseDailyDays(int count);
+
+  /// No description provided for @soldiMyShareGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'My share in the group'**
+  String get soldiMyShareGroup;
+
+  /// No description provided for @soldiMyTotalCost.
+  ///
+  /// In en, this message translates to:
+  /// **'My total cost (planned expenses excluded)'**
+  String get soldiMyTotalCost;
+
+  /// No description provided for @soldiReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'of which already given back {value}'**
+  String soldiReturned(String value);
+
+  /// No description provided for @soldiExplainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How this number is made'**
+  String get soldiExplainTitle;
+
+  /// No description provided for @soldiExplainTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get soldiExplainTotal;
+
+  /// No description provided for @soldiExplainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No items.'**
+  String get soldiExplainNone;
+
+  /// No description provided for @soldiExplainUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled expense'**
+  String get soldiExplainUntitled;
+
+  /// No description provided for @soldiExplainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see the items'**
+  String get soldiExplainHint;
+
+  /// No description provided for @soldiClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get soldiClose;
+
+  /// No description provided for @soldiDailyTripDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{over 1 trip day} other{over {count} trip days}}'**
+  String soldiDailyTripDays(int count);
+
+  /// No description provided for @speseTableDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get speseTableDate;
+
+  /// No description provided for @speseTableStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get speseTableStatus;
+
+  /// No description provided for @speseTablePaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get speseTablePaidBy;
+
+  /// No description provided for @speseCardPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · paid by {names}'**
+  String speseCardPaidBy(String category, String names);
+
+  /// No description provided for @speseCardYourShare.
+  ///
+  /// In en, this message translates to:
+  /// **'your share {amount}'**
+  String speseCardYourShare(String amount);
+
+  /// No description provided for @speseViewTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get speseViewTable;
+
+  /// No description provided for @speseViewCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Card view'**
+  String get speseViewCards;
+
+  /// No description provided for @speseNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get speseNewTitle;
+
+  /// No description provided for @speseQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick expense'**
+  String get speseQuickTitle;
+
+  /// No description provided for @speseStepWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'How much and what'**
+  String get speseStepWhat;
+
+  /// No description provided for @speseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get speseAmount;
+
+  /// No description provided for @speseName.
+  ///
+  /// In en, this message translates to:
+  /// **'What you paid for'**
+  String get speseName;
+
+  /// No description provided for @speseCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get speseCurrency;
+
+  /// No description provided for @speseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get speseCategory;
+
+  /// No description provided for @speseGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get speseGroup;
+
+  /// No description provided for @speseMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only mine'**
+  String get speseMine;
+
+  /// No description provided for @speseWhoPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid'**
+  String get speseWhoPaid;
+
+  /// No description provided for @speseYouPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid. If someone else paid, they will record it.'**
+  String get speseYouPaid;
+
+  /// No description provided for @speseAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get speseAlreadyPaid;
+
+  /// No description provided for @speseToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get speseToPay;
+
+  /// No description provided for @speseForeseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get speseForeseen;
+
+  /// No description provided for @speseHowSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is split'**
+  String get speseHowSplit;
+
+  /// No description provided for @speseSplitEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get speseSplitEqual;
+
+  /// No description provided for @speseSplitAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get speseSplitAmounts;
+
+  /// No description provided for @speseSplitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'%'**
+  String get speseSplitPercent;
+
+  /// No description provided for @speseSplitParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts'**
+  String get speseSplitParts;
+
+  /// No description provided for @speseWhoTakesPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Who takes part'**
+  String get speseWhoTakesPart;
+
+  /// No description provided for @speseShareOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share: {amount}'**
+  String speseShareOf(String amount);
+
+  /// No description provided for @speseCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get speseCheck;
+
+  /// No description provided for @speseReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach receipt (link to the trip Drive folder, optional)'**
+  String get speseReceipt;
+
+  /// No description provided for @speseQuickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Split equally among everyone; complete the rest later.'**
+  String get speseQuickHint;
+
+  /// No description provided for @speseErrorAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a valid amount.'**
+  String get speseErrorAmount;
+
+  /// No description provided for @speseErrorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you paid for.'**
+  String get speseErrorName;
+
+  /// No description provided for @speseErrorPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person.'**
+  String get speseErrorPeople;
+
+  /// No description provided for @speseErrorSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'The shares do not add up to the total.'**
+  String get speseErrorSplit;
+
+  /// No description provided for @speseSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The expense could not be saved. Try again.'**
+  String get speseSaveError;
+
+  /// No description provided for @speseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense saved!'**
+  String get speseSaved;
+
+  /// No description provided for @dataOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get dataOnDevice;
+
+  /// No description provided for @dataClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get dataClearCache;
+
+  /// No description provided for @dataClearCacheSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and maps saved on this device. Your data stays on the server.'**
+  String get dataClearCacheSubtitle;
+
+  /// No description provided for @dataClearCacheOfflineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, maps and the copy of your trips on this device. Your data stays on the server.'**
+  String get dataClearCacheOfflineSubtitle;
+
+  /// No description provided for @dataClearCacheConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the cache?'**
+  String get dataClearCacheConfirmTitle;
+
+  /// No description provided for @dataClearCacheConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, maps and the copy of your trips on this device are erased, then the page reloads. Your data stays on the server.'**
+  String get dataClearCacheConfirmBody;
+
+  /// No description provided for @dataClearCacheConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get dataClearCacheConfirm;
+
+  /// No description provided for @dataOfflineTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips on this device'**
+  String get dataOfflineTrips;
+
+  /// No description provided for @dataOfflineNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded'**
+  String get dataOfflineNotDownloaded;
+
+  /// No description provided for @dataOfflineDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device · {size} · {date}'**
+  String dataOfflineDownloaded(String size, String date);
+
+  /// No description provided for @dataOfflineDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to use offline'**
+  String get dataOfflineDownload;
+
+  /// No description provided for @dataOfflineRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from device'**
+  String get dataOfflineRemove;
+
+  /// No description provided for @dataOfflineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{trip} is on this device.'**
+  String dataOfflineDone(String trip);
+
+  /// No description provided for @dataOfflineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I could not download it. Try again with a connection.'**
+  String get dataOfflineFailed;
+
+  /// No description provided for @dataOfflineRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the trip from this device?'**
+  String get dataOfflineRemoveTitle;
+
+  /// No description provided for @dataOfflineRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy on this device is erased and the page reloads. The other downloaded trips download again by themselves.'**
+  String get dataOfflineRemoveBody;
+
+  /// No description provided for @dataOfflineLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, downloaded trips can be viewed while the page stays open; changes are sent when the connection is back, expenses need a connection. Google Maps and place photos do not work offline.'**
+  String get dataOfflineLimits;
+
+  /// No description provided for @dataOfflineSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space used'**
+  String get dataOfflineSpace;
+
+  /// No description provided for @dataOfflineSpaceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} used by Amaterasu Trip on this device'**
+  String dataOfflineSpaceValue(String size);
+
+  /// No description provided for @dataOfflineSpaceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser does not say'**
+  String get dataOfflineSpaceUnknown;
+
+  /// No description provided for @dataCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared.'**
+  String get dataCacheCleared;
+
+  /// No description provided for @sectionsInfoPanelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card: its details appear here.'**
+  String get sectionsInfoPanelEmpty;
+
+  /// No description provided for @sectionsInfoPanelHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to see its details.'**
+  String get sectionsInfoPanelHikari;
+
+  /// No description provided for @sectionsDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sectionsDetailEdit;
+
+  /// No description provided for @cropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust the photo'**
+  String get cropTitle;
+
+  /// No description provided for @cropCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover 16:9'**
+  String get cropCover;
+
+  /// No description provided for @cropSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get cropSquare;
+
+  /// No description provided for @cropFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get cropFree;
+
+  /// No description provided for @cropRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get cropRotate;
+
+  /// No description provided for @cropUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get cropUse;
+
+  /// No description provided for @cropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move · pinch or use the wheel to zoom'**
+  String get cropHint;
+
+  /// No description provided for @cropError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be cropped.'**
+  String get cropError;
+
+  /// No description provided for @restaurantPriceCheap.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheap'**
+  String get restaurantPriceCheap;
+
+  /// No description provided for @restaurantPriceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get restaurantPriceMedium;
+
+  /// No description provided for @restaurantPriceMediumHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium-high'**
+  String get restaurantPriceMediumHigh;
+
+  /// No description provided for @restaurantPriceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get restaurantPriceHigh;
+
+  /// No description provided for @tripNavToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tripNavToday;
+
+  /// No description provided for @tripNavMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get tripNavMap;
+
+  /// No description provided for @tripNavQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get tripNavQuick;
+
+  /// No description provided for @tripNavSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get tripNavSummary;
+
+  /// No description provided for @tripNavMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories'**
+  String get tripNavMemories;
+
+  /// No description provided for @tripNavAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get tripNavAccounts;
+
+  /// No description provided for @tripQuickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get tripQuickTitle;
+
+  /// No description provided for @tripQuickExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get tripQuickExpense;
+
+  /// No description provided for @tripQuickExpenseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the trip expenses'**
+  String get tripQuickExpenseHint;
+
+  /// No description provided for @tripQuickNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get tripQuickNote;
+
+  /// No description provided for @tripQuickNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the trip notes'**
+  String get tripQuickNoteHint;
+
+  /// No description provided for @tripQuickSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you need on the go, with one tap.'**
+  String get tripQuickSubtitle;
+
+  /// No description provided for @tripQuickFastExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick expense'**
+  String get tripQuickFastExpense;
+
+  /// No description provided for @tripQuickFastExpenseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount and who paid, the rest later'**
+  String get tripQuickFastExpenseHint;
+
+  /// No description provided for @tripQuickDayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note of the day'**
+  String get tripQuickDayNote;
+
+  /// No description provided for @tripQuickDayNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Two lines in the diary'**
+  String get tripQuickDayNoteHint;
+
+  /// No description provided for @tripQuickPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place found now'**
+  String get tripQuickPlace;
+
+  /// No description provided for @tripQuickPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it in Saved places'**
+  String get tripQuickPlaceHint;
+
+  /// No description provided for @tripQuickDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get tripQuickDone;
+
+  /// No description provided for @tripQuickDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the current stop'**
+  String get tripQuickDoneHint;
+
+  /// No description provided for @tripQuickPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos in Memories'**
+  String get tripQuickPhoto;
+
+  /// No description provided for @tripQuickPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the shared folder'**
+  String get tripQuickPhotoHint;
+
+  /// No description provided for @tripQuickClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tripQuickClose;
+
+  /// No description provided for @tripMoreGroupOrganize.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise'**
+  String get tripMoreGroupOrganize;
+
+  /// No description provided for @tripMoreGroupTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get tripMoreGroupTools;
+
+  /// No description provided for @tripMoreGroupTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get tripMoreGroupTrip;
+
+  /// No description provided for @tripTravellerQuizSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save. Please try again.'**
+  String get tripTravellerQuizSaveError;
+
+  /// No description provided for @tripTravellerQuizUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get tripTravellerQuizUnsavedTitle;
+
+  /// No description provided for @tripTravellerQuizUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving your answers?'**
+  String get tripTravellerQuizUnsavedBody;
+
+  /// No description provided for @tripTravellerQuizStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get tripTravellerQuizStay;
+
+  /// No description provided for @tripTravellerQuizLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get tripTravellerQuizLeave;
+
+  /// No description provided for @tripTravellerQuizYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get tripTravellerQuizYes;
+
+  /// No description provided for @tripTravellerQuizNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get tripTravellerQuizNo;
+
+  /// No description provided for @tripTravellerQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My questionnaire'**
+  String get tripTravellerQuizTitle;
+
+  /// No description provided for @tripTravellerQuizLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load trip information.'**
+  String get tripTravellerQuizLoadError;
+
+  /// No description provided for @tripTravellerQuizNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not an active member of this trip.'**
+  String get tripTravellerQuizNotMember;
+
+  /// No description provided for @tripTravellerQuizHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your journey'**
+  String get tripTravellerQuizHeading;
+
+  /// No description provided for @tripTravellerQuizIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Three simple questions to help you plan with your fellow travelers.'**
+  String get tripTravellerQuizIntro;
+
+  /// No description provided for @tripTravellerQuizQuestionInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you have Internet access or an eSIM?'**
+  String get tripTravellerQuizQuestionInternet;
+
+  /// No description provided for @tripTravellerQuizQuestionChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you bring checked baggage?'**
+  String get tripTravellerQuizQuestionChecked;
+
+  /// No description provided for @tripTravellerQuizQuestionCabin.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you bring 10 kg cabin baggage?'**
+  String get tripTravellerQuizQuestionCabin;
+
+  /// No description provided for @tripTravellerQuizSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get tripTravellerQuizSaving;
+
+  /// No description provided for @tripTravellerQuizSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and exit'**
+  String get tripTravellerQuizSave;
+
+  /// No description provided for @tripTravellerQuizBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tripTravellerQuizBack;
+
+  /// No description provided for @uiShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get uiShowPassword;
+
+  /// No description provided for @uiHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get uiHidePassword;
+
+  /// No description provided for @uiClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get uiClear;
+
+  /// No description provided for @bucketGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From the bucket list'**
+  String get bucketGroupTitle;
+
+  /// No description provided for @bucketGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list activities that fit this section: turn them into items to add details. The activity stays as it is.'**
+  String get bucketGroupHint;
+
+  /// No description provided for @bucketTransform.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into...'**
+  String get bucketTransform;
+
+  /// No description provided for @bucketTransformRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into a restaurant'**
+  String get bucketTransformRestaurant;
+
+  /// No description provided for @bucketTransformPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into a place'**
+  String get bucketTransformPlace;
+
+  /// No description provided for @bucketInRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Restaurants'**
+  String get bucketInRestaurants;
+
+  /// No description provided for @bucketInPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in Saved places'**
+  String get bucketInPlaces;
+
+  /// No description provided for @bucketGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to...'**
+  String get bucketGoTo;
+
+  /// No description provided for @checklistAddToShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Shopping'**
+  String get checklistAddToShopping;
+
+  /// No description provided for @checklistInShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'In Shopping'**
+  String get checklistInShopping;
+
+  /// No description provided for @mascotTipOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get mascotTipOk;
+
+  /// No description provided for @mapProblemKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.'**
+  String get mapProblemKey;
+
+  /// No description provided for @mapProblemLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'The map did not load. Check your connection and tap Retry.'**
+  String get mapProblemLoad;
+
+  /// No description provided for @votoSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority {level}'**
+  String votoSemantics(String level);
+
+  /// No description provided for @listSlowLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual. Check your connection: the list will arrive as soon as possible.'**
+  String get listSlowLoading;
+
+  /// No description provided for @welcomeTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I am Hikari'**
+  String get welcomeTitle1;
+
+  /// No description provided for @welcomeBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'I will keep you company on your trip: here you write, organise and find everything in one place.'**
+  String get welcomeBody1;
+
+  /// No description provided for @welcomeTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'First, create the trip'**
+  String get welcomeTitle2;
+
+  /// No description provided for @welcomeBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Trips tap \"New trip\": name, dates and destination. You can add the rest whenever you like.'**
+  String get welcomeBody2;
+
+  /// No description provided for @welcomeTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Before, During, After'**
+  String get welcomeTitle3;
+
+  /// No description provided for @welcomeBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip Home changes with the dates: before it helps you get ready, during it shows the day, after it gathers your memories.'**
+  String get welcomeBody3;
+
+  /// No description provided for @welcomeTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses and Balances'**
+  String get welcomeTitle4;
+
+  /// No description provided for @welcomeBody4.
+  ///
+  /// In en, this message translates to:
+  /// **'Note group and personal expenses. In Balances you see who owes whom and record the reimbursements.'**
+  String get welcomeBody4;
+
+  /// No description provided for @welcomeTitle5.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get welcomeTitle5;
+
+  /// No description provided for @welcomeBody5.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have a doubt, Support has the frequently asked questions. Have a good trip!'**
+  String get welcomeBody5;
+
+  /// No description provided for @welcomeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get welcomeNext;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} of {total}'**
+  String welcomeStep(int step, int total);
+
+  /// No description provided for @tipHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.'**
+  String get tipHome;
+
+  /// No description provided for @tipTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'All your trips, split into in progress, upcoming and past. With New trip you create one in four steps.'**
+  String get tipTrips;
+
+  /// No description provided for @tipSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you choose language, appearance and accessibility, and manage your account and privacy.'**
+  String get tipSettings;
+
+  /// No description provided for @tipTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip Home changes with the dates: before it helps you prepare, during it shows the day, after it lets you look back.'**
+  String get tipTrip;
+
+  /// No description provided for @tipItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip day by day. Add stops from the other sections or write new ones, then put them in the right order.'**
+  String get tipItinerary;
+
+  /// No description provided for @tipBucketList.
+  ///
+  /// In en, this message translates to:
+  /// **'The group\'s ideas: the people travelling with you can vote on them and the best ones go into the itinerary.'**
+  String get tipBucketList;
+
+  /// No description provided for @tipMore.
+  ///
+  /// In en, this message translates to:
+  /// **'All the sections of the trip in one place: organise, tools and settings.'**
+  String get tipMore;
+
+  /// No description provided for @tipMap.
+  ///
+  /// In en, this message translates to:
+  /// **'All the places of the trip on a map. Tap a pin for the details and the directions, which open in Google Maps.'**
+  String get tipMap;
+
+  /// No description provided for @tipExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down who paid for what: the app does the maths and tells you who owes whom, with as few refunds as possible.'**
+  String get tipExpenses;
+
+  /// No description provided for @tipRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'The places to eat, with opening hours and bookings. One tap and they go into the itinerary.'**
+  String get tipRestaurants;
+
+  /// No description provided for @tipHotels.
+  ///
+  /// In en, this message translates to:
+  /// **'The stays of the trip, with check-in and check-out dates and the linked expense.'**
+  String get tipHotels;
+
+  /// No description provided for @tipShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'The things to buy. When you mark one as bought you can add the expense right away.'**
+  String get tipShopping;
+
+  /// No description provided for @tipConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert amounts between your currency and the local one, with the most common values ready.'**
+  String get tipConvert;
+
+  /// No description provided for @tipWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'The weather for the days of the trip, with the hours of the day.'**
+  String get tipWeather;
+
+  /// No description provided for @tipCountryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful information about the country, grouped by topic.'**
+  String get tipCountryInfo;
+
+  /// No description provided for @tipSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the whole trip: notes, places, bookings, expenses and more.'**
+  String get tipSearch;
+
+  /// No description provided for @tipExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the trip PDF, the calendar file or the expense report. You choose what goes in.'**
+  String get tipExport;
+
+  /// No description provided for @tipCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the trip dates to your calendar, choosing which categories to bring.'**
+  String get tipCalendar;
+
+  /// No description provided for @tipStats.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip in numbers: days, places, kilometres on foot and a summary of the expenses.'**
+  String get tipStats;
+
+  /// No description provided for @tipAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Who did what in the trip, day by day.'**
+  String get tipAudit;
+
+  /// No description provided for @tipChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists to tick off, like the suitcase. You can start from a template.'**
+  String get tipChecklists;
+
+  /// No description provided for @tipTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights, trains and transfers, with times and seats. Each leg can go into the itinerary.'**
+  String get tipTransport;
+
+  /// No description provided for @tipBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings with their codes. Paste a confirmation and the details fill in by themselves.'**
+  String get tipBookings;
+
+  /// No description provided for @tipSavedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection of places that caught your eye: decide later whether to put them in the itinerary.'**
+  String get tipSavedPlaces;
+
+  /// No description provided for @tipMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip diary: write how the day went and link the photos.'**
+  String get tipMemories;
+
+  /// No description provided for @tipNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip notes. With the + choose an empty note or start from a template.'**
+  String get tipNotes;
+
+  /// No description provided for @appearanceHikariTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Hikari\'s tips'**
+  String get appearanceHikariTips;
+
+  /// No description provided for @appearanceHikariTipsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Short tips, shown once'**
+  String get appearanceHikariTipsSummary;
+
+  /// No description provided for @appearanceHikariTipsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the tips'**
+  String get appearanceHikariTipsReset;
+
+  /// No description provided for @appearanceHikariTipsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips reset'**
+  String get appearanceHikariTipsResetDone;
+
+  /// No description provided for @mascotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hikari'**
+  String get mascotLabel;
+
+  /// No description provided for @mascotNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get mascotNext;
+
+  /// No description provided for @uiErrorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String uiErrorCode(String code);
+
+  /// No description provided for @uiErrorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get uiErrorRetry;
+
+  /// No description provided for @uiErrorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get uiErrorDetails;
+
+  /// No description provided for @tripsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t load your trips. Please try again shortly.'**
+  String get tripsLoadFailed;
+
+  /// No description provided for @updateNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get updateNoticeTitle;
+
+  /// No description provided for @updateNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of Amaterasu Trip is out. Reload the page to use it: everything you saved stays as it is.'**
+  String get updateNoticeBody;
+
+  /// No description provided for @updateNoticeReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get updateNoticeReload;
+
+  /// No description provided for @updateNoticeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateNoticeLater;
 
   /// No description provided for @budgetYourBalance.
   ///
@@ -3928,6 +5998,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FX observations and sources:'**
   String get b6RateSource;
+
+  /// No description provided for @b6RateSourceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Source and date of the applied rates ({count}): tap to see them'**
+  String b6RateSourceCount(int count);
 
   /// No description provided for @b6RateDoesNotChangeDebts.
   ///
@@ -5687,6 +7763,12 @@ abstract class AppLocalizations {
   /// **'Rate {source} of {date} (the same as the budget)'**
   String convertRateSource(String source, String date);
 
+  /// No description provided for @convertRateEcb.
+  ///
+  /// In en, this message translates to:
+  /// **'European Central Bank rate of {date} (the same as the budget)'**
+  String convertRateEcb(Object date);
+
   /// No description provided for @convertUnits.
   ///
   /// In en, this message translates to:
@@ -5746,6 +7828,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tip {tip} · total {total} · {each} each'**
   String convertTipResult(String tip, String total, String each);
+
+  /// No description provided for @convertSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currencies of the trip'**
+  String get convertSubtitle;
+
+  /// No description provided for @convertQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get convertQuick;
 
   /// No description provided for @zoneSource.
   ///
@@ -5878,6 +7972,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trip has no destination on the map: add it in the trip settings.'**
   String get weatherNoDestination;
+
+  /// No description provided for @weatherForCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for {city}'**
+  String weatherForCity(String city);
 
   /// No description provided for @weatherRetry.
   ///
@@ -6269,6 +8369,30 @@ abstract class AppLocalizations {
   /// **'Page on Wikidata'**
   String get countryInfoWikidata;
 
+  /// No description provided for @countryInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · useful things to know'**
+  String countryInfoSubtitle(String name);
+
+  /// No description provided for @countryInfoBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before leaving'**
+  String get countryInfoBefore;
+
+  /// No description provided for @countryInfoOnSite.
+  ///
+  /// In en, this message translates to:
+  /// **'On site'**
+  String get countryInfoOnSite;
+
+  /// No description provided for @countryInfoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If you need help'**
+  String get countryInfoHelp;
+
   /// No description provided for @tripMoreCountryInfo.
   ///
   /// In en, this message translates to:
@@ -6287,11 +8411,29 @@ abstract class AppLocalizations {
   /// **'Find an item in all the sections of the trip'**
   String get tripMoreSearchSubtitle;
 
+  /// No description provided for @tripSideBarSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the trip'**
+  String get tripSideBarSearch;
+
+  /// No description provided for @tripSideBarSearchKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl K'**
+  String get tripSideBarSearchKey;
+
   /// No description provided for @searchTitle.
   ///
   /// In en, this message translates to:
   /// **'Search'**
   String get searchTitle;
+
+  /// No description provided for @searchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In the whole trip'**
+  String get searchSubtitle;
 
   /// No description provided for @searchHint.
   ///
@@ -6377,6 +8519,18 @@ abstract class AppLocalizations {
   /// **'Trip calendar (.ics) and PDF'**
   String get tripMoreExportSubtitle;
 
+  /// No description provided for @tripMoreCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get tripMoreCalendar;
+
+  /// No description provided for @tripMoreCalendarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays, transport and bookings in your calendar'**
+  String get tripMoreCalendarSubtitle;
+
   /// No description provided for @exportTitle.
   ///
   /// In en, this message translates to:
@@ -6424,6 +8578,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download failed: try again from the browser.'**
   String get exportIcsFailed;
+
+  /// No description provided for @calendarIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the calendar file and open it with Google Calendar, Apple, Outlook or another calendar. The file does not update by itself: if the trip changes, download it again.'**
+  String get calendarIntro;
+
+  /// No description provided for @calendarCheckInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in and check-out'**
+  String get calendarCheckInOut;
+
+  /// No description provided for @calendarEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no events} =1{1 event} other{{count} events}}'**
+  String calendarEvents(int count);
+
+  /// No description provided for @calendarDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the calendar (.ics)'**
+  String get calendarDownload;
+
+  /// No description provided for @calendarOnlyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you download the file: no shared link is created.'**
+  String get calendarOnlyYou;
 
   /// No description provided for @exportIcsCode.
   ///
@@ -6533,6 +8717,12 @@ abstract class AppLocalizations {
   /// **'By day'**
   String get budgetTrendByDay;
 
+  /// No description provided for @budgetTrendPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest: {amount} ({period})'**
+  String budgetTrendPeak(String amount, String period);
+
   /// No description provided for @budgetTrendByMonth.
   ///
   /// In en, this message translates to:
@@ -6635,6 +8825,48 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get statsRetry;
 
+  /// No description provided for @statsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get statsDays;
+
+  /// No description provided for @statsVisitedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places visited'**
+  String get statsVisitedPlaces;
+
+  /// No description provided for @statsKm.
+  ///
+  /// In en, this message translates to:
+  /// **'between stops'**
+  String get statsKm;
+
+  /// No description provided for @statsKmPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance between stops per day'**
+  String get statsKmPerDay;
+
+  /// No description provided for @statsKmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'As the crow flies between the Itinerary stops: an estimate.'**
+  String get statsKmNote;
+
+  /// No description provided for @statsInShort.
+  ///
+  /// In en, this message translates to:
+  /// **'In short'**
+  String get statsInShort;
+
+  /// No description provided for @statsSeeExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'See Expenses'**
+  String get statsSeeExpenses;
+
   /// No description provided for @exportPdf.
   ///
   /// In en, this message translates to:
@@ -6683,6 +8915,30 @@ abstract class AppLocalizations {
   /// **'Code'**
   String get exportPdfCode;
 
+  /// No description provided for @exportPdfCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get exportPdfCost;
+
+  /// No description provided for @exportPdfPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned {amount}'**
+  String exportPdfPlanned(String amount);
+
+  /// No description provided for @exportPdfSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense {amount}'**
+  String exportPdfSpent(String amount);
+
+  /// No description provided for @exportPdfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get exportPdfTotal;
+
   /// No description provided for @exportPdfRoute.
   ///
   /// In en, this message translates to:
@@ -6712,6 +8968,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Created on {date} with Amaterasu Trip'**
   String exportPdfGenerated(String date);
+
+  /// No description provided for @exportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what goes in the report'**
+  String get exportSubtitle;
+
+  /// No description provided for @exportPackAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole trip'**
+  String get exportPackAll;
+
+  /// No description provided for @exportPackExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses only'**
+  String get exportPackExpenses;
+
+  /// No description provided for @exportPackDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'For the departure'**
+  String get exportPackDeparture;
+
+  /// No description provided for @exportPartStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses, dates, check-in'**
+  String get exportPartStays;
+
+  /// No description provided for @exportPartTransports.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes and times'**
+  String get exportPartTransports;
+
+  /// No description provided for @exportPartReservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities and tickets'**
+  String get exportPartReservations;
+
+  /// No description provided for @exportPartRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked, by date'**
+  String get exportPartRestaurants;
+
+  /// No description provided for @exportPartMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip folder and albums'**
+  String get exportPartMemories;
+
+  /// No description provided for @exportPartExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals, categories, who owes whom'**
+  String get exportPartExpenses;
+
+  /// No description provided for @exportCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking codes'**
+  String get exportCodes;
+
+  /// No description provided for @exportCodesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default: the PDF can be forwarded.'**
+  String get exportCodesNote;
+
+  /// No description provided for @exportPdfContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains: {list}'**
+  String exportPdfContains(String list);
+
+  /// No description provided for @exportPdfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String exportPdfDays(int count);
 
   /// No description provided for @tripMoreAudit.
   ///
@@ -6959,6 +9299,36 @@ abstract class AppLocalizations {
   /// **'Expected cost'**
   String get auditFieldCost;
 
+  /// No description provided for @auditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who did what in the trip'**
+  String get auditSubtitle;
+
+  /// No description provided for @auditViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get auditViewAll;
+
+  /// No description provided for @auditViewExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get auditViewExpenses;
+
+  /// No description provided for @auditToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get auditToday;
+
+  /// No description provided for @auditYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get auditYesterday;
+
   /// No description provided for @authGoogleErrorCode.
   ///
   /// In en, this message translates to:
@@ -7115,6 +9485,12 @@ abstract class AppLocalizations {
   /// **'Days without items: {days}.'**
   String itineraryEmptyDays(String days);
 
+  /// No description provided for @itineraryEmptyDaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day without items} other{{count} days without items}}'**
+  String itineraryEmptyDaysShort(int count);
+
   /// No description provided for @itineraryLeg.
   ///
   /// In en, this message translates to:
@@ -7126,6 +9502,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open walking route on Google Maps'**
   String get itineraryWalk;
+
+  /// No description provided for @itineraryWalkMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'~{minutes} min on foot · {distance}'**
+  String itineraryWalkMinutes(int minutes, String distance);
+
+  /// No description provided for @itineraryTight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tight time: {gap} min between the stops, on foot it takes {walk} ({distance})'**
+  String itineraryTight(int gap, int walk, String distance);
+
+  /// No description provided for @itinerarySleepAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep at: {name}'**
+  String itinerarySleepAt(String name);
+
+  /// No description provided for @itineraryTabDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get itineraryTabDays;
+
+  /// No description provided for @itineraryTabLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get itineraryTabLine;
+
+  /// No description provided for @itineraryTabMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get itineraryTabMap;
+
+  /// No description provided for @itinerarySubDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count, plural, =1{1 day} other{{count} days}}'**
+  String itinerarySubDays(String name, int count);
+
+  /// No description provided for @itinerarySubLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole trip at a glance'**
+  String get itinerarySubLine;
+
+  /// No description provided for @itinerarySubMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map · by day and by area'**
+  String get itinerarySubMap;
+
+  /// No description provided for @itineraryLineNights.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count, plural, =1{1 night} other{{count} nights}}'**
+  String itineraryLineNights(String name, int count);
+
+  /// No description provided for @itineraryLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day to open it.'**
+  String get itineraryLineHint;
+
+  /// No description provided for @itineraryBackToMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the map'**
+  String get itineraryBackToMap;
+
+  /// No description provided for @itineraryLineNoStay.
+  ///
+  /// In en, this message translates to:
+  /// **'No place to stay'**
+  String get itineraryLineNoStay;
+
+  /// No description provided for @itineraryLineInTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelling · {name}'**
+  String itineraryLineInTransit(String name);
+
+  /// No description provided for @itineraryMapAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get itineraryMapAll;
+
+  /// No description provided for @itineraryMapDaySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop} other{{count} stops}} · {distance}'**
+  String itineraryMapDaySummary(int count, String distance);
 
   /// No description provided for @itineraryMapsFailed.
   ///
@@ -7721,6 +10193,66 @@ abstract class AppLocalizations {
   /// **'Map not available now.'**
   String get mapError;
 
+  /// No description provided for @mapNearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Near me'**
+  String get mapNearMe;
+
+  /// No description provided for @mapNearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get mapNearYou;
+
+  /// No description provided for @mapNearFromBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'From the bucket list'**
+  String get mapNearFromBucket;
+
+  /// No description provided for @mapNearWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min on foot'**
+  String mapNearWalk(int minutes);
+
+  /// No description provided for @mapNearGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get mapNearGo;
+
+  /// No description provided for @mapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole trip on one map'**
+  String get mapSubtitle;
+
+  /// No description provided for @mapSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a place of the trip'**
+  String get mapSearchHint;
+
+  /// No description provided for @mapDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get mapDirections;
+
+  /// No description provided for @mapNearNoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position not available: check the browser permission.'**
+  String get mapNearNoPosition;
+
+  /// No description provided for @mapNearEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No place with a position in the trip.'**
+  String get mapNearEmpty;
+
   /// No description provided for @mapRetry.
   ///
   /// In en, this message translates to:
@@ -7823,6 +10355,306 @@ abstract class AppLocalizations {
   /// **'No automatic error log and no usage statistics: only what you write reaches us.'**
   String get supportNoTracking;
 
+  /// No description provided for @faqGroup1.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get faqGroup1;
+
+  /// No description provided for @faqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I create a trip?'**
+  String get faqQ1;
+
+  /// No description provided for @faqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Trips and tap \"New trip\". Choose name, dates and destination: you can add the rest whenever you like.'**
+  String get faqA1;
+
+  /// No description provided for @faqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What are Before, During and After?'**
+  String get faqQ2;
+
+  /// No description provided for @faqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'They are the phases of the trip, set by its dates. The trip Home changes: before it helps you get ready, during it shows the day, after it gathers your memories.'**
+  String get faqA2;
+
+  /// No description provided for @faqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I sign in?'**
+  String get faqQ3;
+
+  /// No description provided for @faqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'With your email and a password, or with your Google account.'**
+  String get faqA3;
+
+  /// No description provided for @faqQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change the language?'**
+  String get faqQ4;
+
+  /// No description provided for @faqA4.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, in Settings > Language: Italian or English.'**
+  String get faqA4;
+
+  /// No description provided for @faqGroup2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip and group'**
+  String get faqGroup2;
+
+  /// No description provided for @faqQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I invite the group?'**
+  String get faqQ5;
+
+  /// No description provided for @faqA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the trip settings, then Travellers and \"Invite traveller\". Share the private link with whoever you want. You can revoke it or create a new one.'**
+  String get faqA5;
+
+  /// No description provided for @faqQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can edit the trip?'**
+  String get faqQ6;
+
+  /// No description provided for @faqA6.
+  ///
+  /// In en, this message translates to:
+  /// **'Every traveller can add and edit the contents. Only the organizer can delete the trip.'**
+  String get faqA6;
+
+  /// No description provided for @faqQ7.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I leave a trip?'**
+  String get faqQ7;
+
+  /// No description provided for @faqA7.
+  ///
+  /// In en, this message translates to:
+  /// **'In Travellers tap your name and then \"Leave trip\". The organizer cannot leave: they can delete the trip.'**
+  String get faqA7;
+
+  /// No description provided for @faqQ8.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the app give directions?'**
+  String get faqQ8;
+
+  /// No description provided for @faqA8.
+  ///
+  /// In en, this message translates to:
+  /// **'No. Tapping \"Directions\" or \"Open in Maps\" opens Google Maps with the route.'**
+  String get faqA8;
+
+  /// No description provided for @faqGroup3.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get faqGroup3;
+
+  /// No description provided for @faqQ9.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the difference between group and personal expenses?'**
+  String get faqQ9;
+
+  /// No description provided for @faqA9.
+  ///
+  /// In en, this message translates to:
+  /// **'Group expenses are split among the travellers and everyone sees them. Personal ones are visible only to you.'**
+  String get faqA9;
+
+  /// No description provided for @faqQ10.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I settle up?'**
+  String get faqQ10;
+
+  /// No description provided for @faqA10.
+  ///
+  /// In en, this message translates to:
+  /// **'In Expenses tap \"Balances\": you see who owes whom. When someone has paid you, even outside the app, tap \"Mark as paid\".'**
+  String get faqA10;
+
+  /// No description provided for @faqQ11.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I use different currencies?'**
+  String get faqQ11;
+
+  /// No description provided for @faqA11.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Each expense stays in its own currency. Converted amounts are only a guide and do not change the expense.'**
+  String get faqA11;
+
+  /// No description provided for @faqQ12.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees my personal expenses?'**
+  String get faqQ12;
+
+  /// No description provided for @faqA12.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you. The others see neither the amount nor the title.'**
+  String get faqA12;
+
+  /// No description provided for @faqQ20.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is a change pending?'**
+  String get faqQ20;
+
+  /// No description provided for @faqA20.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone changes a group expense, the people involved can reject the change. If nobody rejects it within 3 days, the change can be applied. The organizer can decide sooner: \"Apply now\" or \"Reject\".'**
+  String get faqA20;
+
+  /// No description provided for @faqGroup4.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and privacy'**
+  String get faqGroup4;
+
+  /// No description provided for @faqQ13.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my data?'**
+  String get faqQ13;
+
+  /// No description provided for @faqA13.
+  ///
+  /// In en, this message translates to:
+  /// **'On protected Google Firebase servers. We only save what you write.'**
+  String get faqA13;
+
+  /// No description provided for @faqQ14.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I download my data?'**
+  String get faqQ14;
+
+  /// No description provided for @faqA14.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings > Privacy > Data export: you get a single file with your profile and your trips\' data.'**
+  String get faqA14;
+
+  /// No description provided for @faqQ15.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get faqQ15;
+
+  /// No description provided for @faqA15.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings > Account > Delete account. First delete the trips you organize; you leave the others automatically.'**
+  String get faqA15;
+
+  /// No description provided for @faqQ16.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you collect statistics about me?'**
+  String get faqQ16;
+
+  /// No description provided for @faqA16.
+  ///
+  /// In en, this message translates to:
+  /// **'No. The app uses no usage statistics and no profiling cookies.'**
+  String get faqA16;
+
+  /// No description provided for @faqGroup5.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems'**
+  String get faqGroup5;
+
+  /// No description provided for @faqQ17.
+  ///
+  /// In en, this message translates to:
+  /// **'What works without a connection?'**
+  String get faqQ17;
+
+  /// No description provided for @faqA17.
+  ///
+  /// In en, this message translates to:
+  /// **'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.'**
+  String get faqA17;
+
+  /// No description provided for @faqA17Offline.
+  ///
+  /// In en, this message translates to:
+  /// **'The trips you opened stay on the device and can be viewed offline, as long as the page stays open. The Google map and the place photos need a connection. You can see and remove the saved trips in Settings > Data and offline.'**
+  String get faqA17Offline;
+
+  /// No description provided for @faqQ18.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem?'**
+  String get faqQ18;
+
+  /// No description provided for @faqA18.
+  ///
+  /// In en, this message translates to:
+  /// **'In Support tap \"Report a problem\": your email app opens with the version already filled in.'**
+  String get faqA18;
+
+  /// No description provided for @faqQ19.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I suggest an idea?'**
+  String get faqQ19;
+
+  /// No description provided for @faqA19.
+  ///
+  /// In en, this message translates to:
+  /// **'In Support tap \"Suggest an idea\": your email app opens.'**
+  String get faqA19;
+
+  /// No description provided for @supportFaqSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the questions'**
+  String get supportFaqSearch;
+
+  /// No description provided for @supportFaqNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No question found.'**
+  String get supportFaqNone;
+
+  /// No description provided for @supportFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get supportFaqTitle;
+
+  /// No description provided for @supportWriteUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us'**
+  String get supportWriteUs;
+
   /// No description provided for @supportComplianceApplies.
   ///
   /// In en, this message translates to:
@@ -7852,6 +10684,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Principles we apply, not a certification nor legal advice. Last check: {date}. Points «to be verified» have not been confirmed.'**
   String supportComplianceDisclaimer(String date);
+
+  /// No description provided for @complianceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules we comply with'**
+  String get complianceTitle;
+
+  /// No description provided for @complianceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details and sources'**
+  String get complianceDetails;
+
+  /// No description provided for @complianceNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get complianceNotNeeded;
+
+  /// No description provided for @complianceInPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly'**
+  String get complianceInPart;
+
+  /// No description provided for @complianceGdpr.
+  ///
+  /// In en, this message translates to:
+  /// **'GDPR'**
+  String get complianceGdpr;
+
+  /// No description provided for @complianceGdprWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in the European Union, only what you write.'**
+  String get complianceGdprWhy;
+
+  /// No description provided for @complianceRights.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get complianceRights;
+
+  /// No description provided for @complianceRightsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'See, correct, export to a file and delete your data from the app.'**
+  String get complianceRightsWhy;
+
+  /// No description provided for @complianceCookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Cookies (ePrivacy)'**
+  String get complianceCookies;
+
+  /// No description provided for @complianceCookiesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'No profiling cookies; the reCAPTCHA ones are still to be checked.'**
+  String get complianceCookiesWhy;
+
+  /// No description provided for @complianceAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility (EAA)'**
+  String get complianceAccessibility;
+
+  /// No description provided for @complianceAccessibilityWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger text, bold, a dyslexia-friendly font and fewer animations; a full check is still to do.'**
+  String get complianceAccessibilityWhy;
+
+  /// No description provided for @compliancePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments (PSD2)'**
+  String get compliancePayments;
+
+  /// No description provided for @compliancePaymentsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not move money: it only records expenses.'**
+  String get compliancePaymentsWhy;
+
+  /// No description provided for @complianceMinors.
+  ///
+  /// In en, this message translates to:
+  /// **'Minors (Italian Privacy Code)'**
+  String get complianceMinors;
+
+  /// No description provided for @complianceMinorsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not ask for age: to check whether a minimum age is needed.'**
+  String get complianceMinorsWhy;
+
+  /// No description provided for @complianceTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy and terms'**
+  String get complianceTerms;
+
+  /// No description provided for @complianceTermsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The privacy policy is online; the terms of use are still to be written.'**
+  String get complianceTermsWhy;
+
+  /// No description provided for @complianceFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase and Google Cloud'**
+  String get complianceFirebase;
+
+  /// No description provided for @complianceFirebaseWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Security rules proven by tests, servers in Europe.'**
+  String get complianceFirebaseWhy;
+
+  /// No description provided for @complianceMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps'**
+  String get complianceMaps;
+
+  /// No description provided for @complianceMapsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are never saved; phone and website saved in your fields: to check.'**
+  String get complianceMapsWhy;
+
+  /// No description provided for @complianceDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive'**
+  String get complianceDrive;
+
+  /// No description provided for @complianceDriveWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the files the app creates; Google\'s review is still to do before launch.'**
+  String get complianceDriveWhy;
+
+  /// No description provided for @complianceOpenData.
+  ///
+  /// In en, this message translates to:
+  /// **'Open data'**
+  String get complianceOpenData;
+
+  /// No description provided for @complianceOpenDataWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, Country info and rates with source and licence shown.'**
+  String get complianceOpenDataWhy;
+
+  /// No description provided for @complianceCfr.
+  ///
+  /// In en, this message translates to:
+  /// **'21 CFR Part 11'**
+  String get complianceCfr;
+
+  /// No description provided for @complianceCfrWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the inspiration for the Audit Trail, not a rule for us.'**
+  String get complianceCfrWhy;
 
   /// No description provided for @settingsAppearance.
   ///
@@ -7979,6 +10979,78 @@ abstract class AppLocalizations {
   /// **'Back to the automatic value'**
   String get appearanceCurrencyAuto;
 
+  /// No description provided for @settingsSupportV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupportV2;
+
+  /// No description provided for @settingsSupportSubV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and reports'**
+  String get settingsSupportSubV2;
+
+  /// No description provided for @settingsAppearanceSubV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, dates and currencies'**
+  String get settingsAppearanceSubV2;
+
+  /// No description provided for @settingsDataOfflineSubV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips available offline'**
+  String get settingsDataOfflineSubV2;
+
+  /// No description provided for @appearanceTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearanceTheme;
+
+  /// No description provided for @appearanceThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceThemeDark;
+
+  /// No description provided for @appearanceThemeSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The light theme and \"Same as system\" will come later: for now Amaterasu Trip is dark only.'**
+  String get appearanceThemeSoon;
+
+  /// No description provided for @appearanceCurrenciesSummaryV2.
+  ///
+  /// In en, this message translates to:
+  /// **'New expenses in {entry}, amounts shown in {shown}'**
+  String appearanceCurrenciesSummaryV2(Object entry, Object shown);
+
+  /// No description provided for @appearanceCurrencyTripShort.
+  ///
+  /// In en, this message translates to:
+  /// **'the trip currency'**
+  String get appearanceCurrencyTripShort;
+
+  /// No description provided for @appearanceDisplayOriginalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'their original currency'**
+  String get appearanceDisplayOriginalShort;
+
+  /// No description provided for @dataPageIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded trips open even without a connection. Google maps and photos need to be online.'**
+  String get dataPageIntro;
+
+  /// No description provided for @dataGroupOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get dataGroupOffline;
+
   /// No description provided for @appearanceOriginalsUnchanged.
   ///
   /// In en, this message translates to:
@@ -7990,6 +11062,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choice saved on this device, but not in the profile. Try again later.'**
   String get appearanceSaveFailed;
+
+  /// No description provided for @appearancePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get appearancePreview;
+
+  /// No description provided for @appearancePreviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time} · {distance} on foot'**
+  String appearancePreviewLine(String date, String time, String distance);
+
+  /// No description provided for @appearanceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get appearanceCancel;
+
+  /// No description provided for @appearanceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get appearanceConfirm;
+
+  /// No description provided for @appearancePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices apply after Confirm.'**
+  String get appearancePending;
 
   /// No description provided for @sectionsCategories.
   ///
@@ -9173,6 +12275,18 @@ abstract class AppLocalizations {
   /// **'Open in Google Maps'**
   String get sectionsOpenMap;
 
+  /// No description provided for @sectionsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get sectionsOpen;
+
+  /// No description provided for @sectionsOpenMapShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get sectionsOpenMapShort;
+
   /// No description provided for @sectionsInfo.
   ///
   /// In en, this message translates to:
@@ -9184,6 +12298,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add details'**
   String get sectionsAddDetails;
+
+  /// No description provided for @sectionsStepBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get sectionsStepBack;
+
+  /// No description provided for @sectionsStepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get sectionsStepNext;
+
+  /// No description provided for @sectionsStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String sectionsStepOf(int step, int total);
+
+  /// No description provided for @sectionsAddChoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to add it?'**
+  String get sectionsAddChoiceTitle;
+
+  /// No description provided for @sectionsAddSearchMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Google Maps'**
+  String get sectionsAddSearchMaps;
+
+  /// No description provided for @sectionsAddSearchMapsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the place and the address and position fill in by themselves'**
+  String get sectionsAddSearchMapsHint;
+
+  /// No description provided for @sectionsAddManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get sectionsAddManual;
+
+  /// No description provided for @sectionsAddManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the name, address and details yourself'**
+  String get sectionsAddManualHint;
+
+  /// No description provided for @sectionsAddChoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to start: you can change everything later.'**
+  String get sectionsAddChoiceHint;
+
+  /// No description provided for @sectionsAddPasteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link'**
+  String get sectionsAddPasteLink;
+
+  /// No description provided for @sectionsAddPasteLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From Google Maps or the place\'s website'**
+  String get sectionsAddPasteLinkHint;
+
+  /// No description provided for @sectionsAddPasteLinkField.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get sectionsAddPasteLinkField;
+
+  /// No description provided for @sectionsAddPasteLinkGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get sectionsAddPasteLinkGo;
+
+  /// No description provided for @sectionsAddPasteLinkUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t find the name in the link: type it in the search.'**
+  String get sectionsAddPasteLinkUnknown;
+
+  /// No description provided for @sectionsSummaryRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 restaurant} other{{count} restaurants}} · {other} booked'**
+  String sectionsSummaryRestaurants(int count, int other);
+
+  /// No description provided for @sectionsSummaryTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 leg} other{{count} legs}} · {other} booked'**
+  String sectionsSummaryTransport(int count, int other);
+
+  /// No description provided for @sectionsSummaryBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 booking} other{{count} bookings}}'**
+  String sectionsSummaryBookings(int count);
+
+  /// No description provided for @sectionsSummaryExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} due soon'**
+  String sectionsSummaryExpiring(int count);
+
+  /// No description provided for @sectionsSummaryPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 saved place} other{{count} saved places}}'**
+  String sectionsSummaryPlaces(int count);
+
+  /// No description provided for @sectionsSummaryChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 list} other{{count} lists}} · before and after the trip'**
+  String sectionsSummaryChecklists(int count);
+
+  /// No description provided for @sectionsSummaryNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group note} other{{count} group notes}}'**
+  String sectionsSummaryNotes(int count);
+
+  /// No description provided for @sectionsSummaryMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Group diary · {count, plural, =1{1 day written} other{{count} days written}}'**
+  String sectionsSummaryMemories(int count);
+
+  /// No description provided for @sectionsSummaryShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}} · {other} bought'**
+  String sectionsSummaryShopping(int count, int other);
+
+  /// No description provided for @sectionsSummaryStays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stay} other{{count} stays}} · {other, plural, =1{1 night covered} other{{other} nights covered}}'**
+  String sectionsSummaryStays(int count, int other);
+
+  /// No description provided for @sectionsStaysAllCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} nights have a place to stay'**
+  String sectionsStaysAllCovered(int count);
+
+  /// No description provided for @placesAllIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} places of the trip, from every section'**
+  String placesAllIntro(int count);
+
+  /// No description provided for @placesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get placesAll;
+
+  /// No description provided for @placesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other places'**
+  String get placesOther;
+
+  /// No description provided for @placesOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Each place appears once, even if it is in more sections. Tap it to open it where it is saved.'**
+  String get placesOnce;
+
+  /// No description provided for @placesViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get placesViewList;
+
+  /// No description provided for @placesViewMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get placesViewMap;
+
+  /// No description provided for @sectionsSummaryBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}} · {toVote} to vote'**
+  String sectionsSummaryBucket(int count, int members, int toVote);
 
   /// No description provided for @stripPrevious.
   ///
@@ -9251,6 +12557,66 @@ abstract class AppLocalizations {
   /// **'All my trips'**
   String get homeAllTrips;
 
+  /// No description provided for @homeGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGoodMorning;
+
+  /// No description provided for @homeGoodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGoodAfternoon;
+
+  /// No description provided for @homeGoodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGoodEvening;
+
+  /// No description provided for @homeNextTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next trip'**
+  String get homeNextTripTitle;
+
+  /// No description provided for @homeBeforeDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Before departure'**
+  String get homeBeforeDeparture;
+
+  /// No description provided for @homeDaysToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day to departure} other{days to departure}}'**
+  String homeDaysToGo(int count);
+
+  /// No description provided for @homeOtherTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other trips'**
+  String get homeOtherTripsTitle;
+
+  /// No description provided for @homeOtherTripsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other trips for now. New and finished trips will appear here.'**
+  String get homeOtherTripsNone;
+
+  /// No description provided for @homeMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing'**
+  String get homeMissingTitle;
+
+  /// No description provided for @homeOtherTripsHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'For now there is only this trip. When you create another one, you will find it here.'**
+  String get homeOtherTripsHikari;
+
   /// No description provided for @homeTripsError.
   ///
   /// In en, this message translates to:
@@ -9310,6 +12676,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you ready?'**
   String get tripHomeReadyTitle;
+
+  /// No description provided for @tripCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the trip'**
+  String get tripCloseTitle;
+
+  /// No description provided for @tripCloseBackSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{back today} =1{back for 1 day} other{back for {days} days}}'**
+  String tripCloseBackSince(int days);
+
+  /// No description provided for @tripCloseHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back! Four things and the trip is archived properly.'**
+  String get tripCloseHikari;
+
+  /// No description provided for @tripCloseAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts settled'**
+  String get tripCloseAccounts;
+
+  /// No description provided for @tripCloseAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that nobody owes anything'**
+  String get tripCloseAccountsHint;
+
+  /// No description provided for @tripCloseRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the places'**
+  String get tripCloseRate;
+
+  /// No description provided for @tripCloseRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants tried and places visited'**
+  String get tripCloseRateHint;
+
+  /// No description provided for @tripCloseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories folder'**
+  String get tripCloseFolder;
+
+  /// No description provided for @tripCloseFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the link to the shared photos'**
+  String get tripCloseFolderHint;
+
+  /// No description provided for @tripCloseReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the report'**
+  String get tripCloseReport;
+
+  /// No description provided for @tripCloseReportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF of the whole trip, to keep'**
+  String get tripCloseReportHint;
+
+  /// No description provided for @tripCloseFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'When you are done the trip moves to \"Archive\" (always available).'**
+  String get tripCloseFooter;
+
+  /// No description provided for @tripCloseArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive the trip'**
+  String get tripCloseArchive;
+
+  /// No description provided for @tripCloseOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Four steps to archive it'**
+  String get tripCloseOpenHint;
+
+  /// No description provided for @tripHomeDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get tripHomeDirections;
+
+  /// No description provided for @tripHomeAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At home {time}'**
+  String tripHomeAtHome(String time);
+
+  /// No description provided for @tripHomeConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get tripHomeConvert;
+
+  /// No description provided for @tripHomeEmergencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergencies'**
+  String get tripHomeEmergencies;
+
+  /// No description provided for @tripHomeReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness'**
+  String get tripHomeReadiness;
+
+  /// No description provided for @tripHomeReadyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String tripHomeReadyOf(int done, int total);
+
+  /// No description provided for @tripHomePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting ready'**
+  String get tripHomePreparing;
+
+  /// No description provided for @tripHomePhaseByDates.
+  ///
+  /// In en, this message translates to:
+  /// **'the phase changes by itself with the dates'**
+  String get tripHomePhaseByDates;
+
+  /// No description provided for @tripHomeDaysLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day left} other{days left}}'**
+  String tripHomeDaysLeftLabel(int count);
+
+  /// No description provided for @tripHomeBucketIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'bucket ideas'**
+  String get tripHomeBucketIdeas;
+
+  /// No description provided for @tripHomeReadyPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'readiness'**
+  String get tripHomeReadyPercent;
 
   /// No description provided for @tripHomeReadyStays.
   ///
@@ -9542,7 +13058,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketTotalLoaded.
   ///
   /// In en, this message translates to:
-  /// **'{total} total activities · {loaded} loaded'**
+  /// **'{loaded} of {total} activities shown'**
   String bucketTotalLoaded(int total, int loaded);
 
   /// No description provided for @bucketLoadFailed.
@@ -9574,6 +13090,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'votes'**
   String get bucketVotes;
+
+  /// No description provided for @bucketVotedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} voted'**
+  String bucketVotedOf(int count, int total);
+
+  /// No description provided for @bucketAllVoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone voted'**
+  String get bucketAllVoted;
+
+  /// No description provided for @bucketMissingVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vote missing} other{{count} votes missing}}'**
+  String bucketMissingVotes(int count);
 
   /// No description provided for @bucketOpenLink.
   ///
@@ -9742,6 +13276,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New activity'**
   String get bucketNewActivity;
+
+  /// No description provided for @bucketAddV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity'**
+  String get bucketAddV2;
+
+  /// No description provided for @bucketEmptyV2.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas yet. Add the first activity you would like to do.'**
+  String get bucketEmptyV2;
+
+  /// No description provided for @bucketMyVoteV2.
+  ///
+  /// In en, this message translates to:
+  /// **'My vote'**
+  String get bucketMyVoteV2;
+
+  /// No description provided for @bucketGroupPriorityV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Group priority'**
+  String get bucketGroupPriorityV2;
+
+  /// No description provided for @bucketPanelMyVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote: {level}'**
+  String bucketPanelMyVote(String level);
+
+  /// No description provided for @bucketPanelGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group priority: {level}'**
+  String bucketPanelGroup(String level);
+
+  /// No description provided for @sectionsSummaryBucketV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}} · {toVote} for you to vote'**
+  String sectionsSummaryBucketV2(int count, int members, int toVote);
 
   /// No description provided for @bucketFindAPlace.
   ///
@@ -10172,7 +13748,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketFiltersApplyToLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Filters apply to loaded activities.'**
+  /// **'Filters apply to the activities already shown: scroll to see more.'**
   String get bucketFiltersApplyToLoaded;
 
   /// No description provided for @bucketNoResults.
@@ -10246,6 +13822,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expense linked.'**
   String get sectionsExpenseLinked;
+
+  /// No description provided for @sectionsExpenseSplitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'split among {count} people'**
+  String sectionsExpenseSplitCount(int count);
 
   /// No description provided for @sectionsExpenseLinkError.
   ///
@@ -10750,6 +14332,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add booking'**
   String get reservationAdd;
+
+  /// No description provided for @pasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a confirmation'**
+  String get pasteTitle;
+
+  /// No description provided for @pasteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a confirmation (text)'**
+  String get pasteButton;
+
+  /// No description provided for @pasteIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the text of the confirmation email. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.'**
+  String get pasteIntro;
+
+  /// No description provided for @pasteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation text'**
+  String get pasteField;
+
+  /// No description provided for @pasteFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found:'**
+  String get pasteFound;
+
+  /// No description provided for @pasteFlights.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 flight} other{{count} flights}}'**
+  String pasteFlights(int count);
+
+  /// No description provided for @pasteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'code {code}'**
+  String pasteCode(String code);
+
+  /// No description provided for @pasteGoesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes in {section}.'**
+  String pasteGoesTo(String section);
+
+  /// No description provided for @pasteNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t find dates, times or codes: you can fill it in by hand.'**
+  String get pasteNothing;
+
+  /// No description provided for @pasteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get pasteSave;
+
+  /// No description provided for @pasteHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me show you how: five steps and you\'re done.'**
+  String get pasteHikari;
+
+  /// No description provided for @pasteIntroV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the confirmation email or load the PDF. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.'**
+  String get pasteIntroV2;
+
+  /// No description provided for @pasteStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the confirmation email (Booking, airline, etc.).'**
+  String get pasteStep1;
+
+  /// No description provided for @pasteStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all the text of the email (computer: Ctrl+A; phone: press and hold > Select all).'**
+  String get pasteStep2;
+
+  /// No description provided for @pasteStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy (Ctrl+C or Copy).'**
+  String get pasteStep3;
+
+  /// No description provided for @pasteStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back here and paste into the box (Ctrl+V, press and hold > Paste, or the Paste button).'**
+  String get pasteStep4;
+
+  /// No description provided for @pasteStep5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Check and save\": you see the fields found and fix them before saving.'**
+  String get pasteStep5;
+
+  /// No description provided for @pasteExampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Example of what we read'**
+  String get pasteExampleTitle;
+
+  /// No description provided for @pasteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1'**
+  String get pasteExample;
+
+  /// No description provided for @pasteFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get pasteFromClipboard;
+
+  /// No description provided for @pasteClipboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser won\'t let me read the clipboard: use Ctrl+V or press and hold > Paste.'**
+  String get pasteClipboardEmpty;
+
+  /// No description provided for @pastePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Load a PDF'**
+  String get pastePdf;
+
+  /// No description provided for @pastePdfNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t read the text of this PDF: open it, copy the text and paste it here.'**
+  String get pastePdfNothing;
+
+  /// No description provided for @noteAutoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get noteAutoBadge;
+
+  /// No description provided for @noteAutoTaxiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses for the taxi'**
+  String get noteAutoTaxiTitle;
+
+  /// No description provided for @noteAutoTaxiSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates by itself · from Stays'**
+  String get noteAutoTaxiSource;
+
+  /// No description provided for @noteAutoEmergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency numbers'**
+  String get noteAutoEmergencyTitle;
+
+  /// No description provided for @noteAutoEmergencySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates by itself · from the trip country'**
+  String get noteAutoEmergencySource;
+
+  /// No description provided for @noteAddEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty note'**
+  String get noteAddEmpty;
+
+  /// No description provided for @noteAddEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the title and text yourself'**
+  String get noteAddEmptyHint;
+
+  /// No description provided for @noteAddTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'From a template'**
+  String get noteAddTemplate;
+
+  /// No description provided for @noteAddTemplateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful info, phrases, contacts, to do'**
+  String get noteAddTemplateHint;
+
+  /// No description provided for @sectionsViewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get sectionsViewLine;
+
+  /// No description provided for @transportLineStops.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{direct} =1{1 stop in {place}} other{{count} stops}}'**
+  String transportLineStops(int count, String place);
+
+  /// No description provided for @transportLineCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String transportLineCode(String code);
+
+  /// No description provided for @transportLineOutbound.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound'**
+  String get transportLineOutbound;
+
+  /// No description provided for @transportLineReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get transportLineReturn;
+
+  /// No description provided for @pasteHintShort.
+  ///
+  /// In en, this message translates to:
+  /// **'From the email: dates, times and codes, no AI'**
+  String get pasteHintShort;
 
   /// No description provided for @reservationEmpty.
   ///
@@ -11675,6 +15485,72 @@ abstract class AppLocalizations {
   /// **'Album'**
   String get memoryAlbum;
 
+  /// No description provided for @memoryViewDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get memoryViewDiary;
+
+  /// No description provided for @memoryViewPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get memoryViewPhotos;
+
+  /// No description provided for @memoryOpenDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Drive folder'**
+  String get memoryOpenDrive;
+
+  /// No description provided for @memoryEveningKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'During the trip · every evening'**
+  String get memoryEveningKicker;
+
+  /// No description provided for @memoryEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s memory'**
+  String get memoryEveningTitle;
+
+  /// No description provided for @memoryEveningDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · {date}'**
+  String memoryEveningDay(int day, String date);
+
+  /// No description provided for @memoryEveningQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How did today go?'**
+  String get memoryEveningQuestion;
+
+  /// No description provided for @memoryEveningCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} characters'**
+  String memoryEveningCount(int count, int max);
+
+  /// No description provided for @memoryEveningRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating of the day'**
+  String get memoryEveningRating;
+
+  /// No description provided for @memoryEveningPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos (they go in Drive)'**
+  String get memoryEveningPhotos;
+
+  /// No description provided for @memoryEveningSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the memory'**
+  String get memoryEveningSave;
+
   /// No description provided for @memoryDay.
   ///
   /// In en, this message translates to:
@@ -11854,6 +15730,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get uiCancel;
+
+  /// No description provided for @formatZone.
+  ///
+  /// In en, this message translates to:
+  /// **'time zone {offset}'**
+  String formatZone(String offset);
+
+  /// No description provided for @glossBucketList.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list'**
+  String get glossBucketList;
+
+  /// No description provided for @glossAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change log'**
+  String get glossAudit;
+
+  /// No description provided for @glossDebtsAndRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances and reimbursements'**
+  String get glossDebtsAndRefunds;
+
+  /// No description provided for @glossDebtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open balances'**
+  String get glossDebtsTitle;
+
+  /// No description provided for @glossCfrWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the inspiration for the Change log, not a rule for us.'**
+  String get glossCfrWhy;
+
+  /// No description provided for @glossBucketExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity already exists in the Bucket list.'**
+  String get glossBucketExists;
+
+  /// No description provided for @glossBucketGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity no longer exists. Refresh the Bucket list.'**
+  String get glossBucketGone;
+
+  /// No description provided for @glossBucketChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity was changed elsewhere. Refresh the Bucket list.'**
+  String get glossBucketChanged;
+
+  /// No description provided for @glossBucketRemain.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity will remain in the Bucket list.'**
+  String get glossBucketRemain;
+
+  /// No description provided for @glossBucketPlaceExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google Maps place is already in the Bucket list.'**
+  String get glossBucketPlaceExists;
 
   /// No description provided for @uiConfirmAgain.
   ///
@@ -12365,6 +16307,66 @@ abstract class AppLocalizations {
   /// **'Phone charger|Power bank|Plug adapter|Headphones|Cables|Camera'**
   String get checklistItemsElectronics;
 
+  /// No description provided for @checklistTplAfterTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'After the trip'**
+  String get checklistTplAfterTrip;
+
+  /// No description provided for @checklistItemsAfterTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the photos to the trip folder|Settle the accounts|Wash the clothes|Write the memories|Give back what was lent'**
+  String get checklistItemsAfterTrip;
+
+  /// No description provided for @checklistTplReturnPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Return suitcase'**
+  String get checklistTplReturnPacking;
+
+  /// No description provided for @checklistPhaseBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get checklistPhaseBefore;
+
+  /// No description provided for @checklistPhaseAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get checklistPhaseAfter;
+
+  /// No description provided for @checklistBeforeColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get checklistBeforeColumn;
+
+  /// No description provided for @checklistReturnColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get checklistReturnColumn;
+
+  /// No description provided for @checklistMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missing} other{{count} missing}}'**
+  String checklistMissing(int count);
+
+  /// No description provided for @checklistBoughtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought on the trip · from Shopping'**
+  String get checklistBoughtTitle;
+
+  /// No description provided for @checklistReturnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way back I show you what you had packed (Before column) and add what you bought on the trip.'**
+  String get checklistReturnHint;
+
   /// No description provided for @checklistEditTitle.
   ///
   /// In en, this message translates to:
@@ -12599,6 +16601,12 @@ abstract class AppLocalizations {
   /// **'Check-in opens in {duration}'**
   String transportCheckInOpensIn(String duration);
 
+  /// No description provided for @transportCheckInOpensOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in open from {date}'**
+  String transportCheckInOpensOn(String date);
+
   /// No description provided for @transportCheckInOpen.
   ///
   /// In en, this message translates to:
@@ -12760,6 +16768,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load the expenses.'**
   String get staysExpenseLoadError;
+
+  /// No description provided for @createTripDatesV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip dates'**
+  String get createTripDatesV2;
+
+  /// No description provided for @createTripDatesPickV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose departure and return'**
+  String get createTripDatesPickV2;
+
+  /// No description provided for @createTripMissingName.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip name is missing.'**
+  String get createTripMissingName;
+
+  /// No description provided for @createTripMissingDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure and return dates are missing.'**
+  String get createTripMissingDates;
+
+  /// No description provided for @createTripMissingDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'The destination is missing.'**
+  String get createTripMissingDestination;
+
+  /// No description provided for @createTripMissingCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency is missing.'**
+  String get createTripMissingCurrency;
+
+  /// No description provided for @createTripSearchPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city or a country'**
+  String get createTripSearchPlace;
+
+  /// No description provided for @createTripManualHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Google is not answering right now. Write the destination by hand: the trip is created all the same.'**
+  String get createTripManualHikari;
+
+  /// No description provided for @createTripManualField.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the destination by hand'**
+  String get createTripManualField;
+
+  /// No description provided for @createTripManualUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this destination'**
+  String get createTripManualUse;
+
+  /// No description provided for @createTripManualOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find it? Write it by hand'**
+  String get createTripManualOpen;
+
+  /// No description provided for @createTripChangePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get createTripChangePlace;
+
+  /// No description provided for @createTripReadyHikari.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip is ready! From here you can invite your companions or add the first stay.'**
+  String get createTripReadyHikari;
+
+  /// No description provided for @pasteHintShortV2.
+  ///
+  /// In en, this message translates to:
+  /// **'From the email: dates, times and codes'**
+  String get pasteHintShortV2;
+
+  /// No description provided for @createTripStorageSectionV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip archive'**
+  String get createTripStorageSectionV2;
+
+  /// No description provided for @createTripStorageSubtitleV2.
+  ///
+  /// In en, this message translates to:
+  /// **'For now you can connect Google Drive.'**
+  String get createTripStorageSubtitleV2;
+
+  /// No description provided for @mapProblemHikariV2.
+  ///
+  /// In en, this message translates to:
+  /// **'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.'**
+  String get mapProblemHikariV2;
+
+  /// No description provided for @auditFieldZoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get auditFieldZoneV2;
+
+  /// No description provided for @auditFieldQuantityV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get auditFieldQuantityV2;
+
+  /// No description provided for @auditFieldCategoryV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get auditFieldCategoryV2;
+
+  /// No description provided for @auditFieldPlaceV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get auditFieldPlaceV2;
+
+  /// No description provided for @auditFieldPhoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get auditFieldPhoneV2;
+
+  /// No description provided for @auditFieldLinkV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get auditFieldLinkV2;
+
+  /// No description provided for @auditFieldDescriptionV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get auditFieldDescriptionV2;
+
+  /// No description provided for @auditFieldDayV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get auditFieldDayV2;
+
+  /// No description provided for @auditFieldRatingV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get auditFieldRatingV2;
+
+  /// No description provided for @auditFieldPaidByV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get auditFieldPaidByV2;
+
+  /// No description provided for @auditFieldAssignedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get auditFieldAssignedV2;
+
+  /// No description provided for @auditNobodyV2.
+  ///
+  /// In en, this message translates to:
+  /// **'nobody'**
+  String get auditNobodyV2;
+
+  /// No description provided for @auditBoughtV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as bought'**
+  String get auditBoughtV2;
+
+  /// No description provided for @auditNotBoughtV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmarked as bought'**
+  String get auditNotBoughtV2;
+
+  /// No description provided for @auditDoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done'**
+  String get auditDoneV2;
+
+  /// No description provided for @auditNotDoneV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmarked as done'**
+  String get auditNotDoneV2;
+
+  /// No description provided for @auditVisitedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as visited'**
+  String get auditVisitedV2;
+
+  /// No description provided for @auditNotVisitedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmarked as visited'**
+  String get auditNotVisitedV2;
+
+  /// No description provided for @auditChangedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'changed'**
+  String get auditChangedV2;
+
+  /// No description provided for @auditRemovedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'removed'**
+  String get auditRemovedV2;
+
+  /// No description provided for @auditChangeSetV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: {value}'**
+  String auditChangeSetV2(String field, String value);
+
+  /// No description provided for @auditChangeFromToV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: from {before} to {after}'**
+  String auditChangeFromToV2(String field, String before, String after);
+
+  /// No description provided for @auditRevertedV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed and put back right away.'**
+  String get auditRevertedV2;
+
+  /// No description provided for @auditOtherDetailsV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Other details changed.'**
+  String get auditOtherDetailsV2;
+
+  /// No description provided for @auditKindV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{section, select, transports{the transport} reservations{the booking} restaurants{the restaurant} savedPlaces{the place} notes{the note} shoppingItems{the purchase} checklists{the checklist} memories{the memory} itinerary{the stop} other{the item}}'**
+  String auditKindV2(String section);
+
+  /// No description provided for @auditSentenceV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{action, select, create{{name} added {kind} “{item}”} delete{{name} deleted {kind} “{item}”} other{{name} changed {kind} “{item}”}}'**
+  String auditSentenceV2(String action, String name, String kind, String item);
+
+  /// No description provided for @auditIntroV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Private notes and checklists never appear.'**
+  String get auditIntroV2;
+
+  /// No description provided for @staysStepDatesV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get staysStepDatesV2;
+
+  /// No description provided for @staysStepTypeV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type and status'**
+  String get staysStepTypeV2;
+
+  /// No description provided for @staysMissingPlaceV2.
+  ///
+  /// In en, this message translates to:
+  /// **'The name of the stay is missing.'**
+  String get staysMissingPlaceV2;
+
+  /// No description provided for @staysStepsHikariV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the place on Google or just write its name: add the rest whenever you like.'**
+  String get staysStepsHikariV2;
+
+  /// No description provided for @staysArriveV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival'**
+  String get staysArriveV2;
+
+  /// No description provided for @staysLeaveV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure'**
+  String get staysLeaveV2;
+
+  /// No description provided for @staysTimeAddV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the time'**
+  String get staysTimeAddV2;
+
+  /// No description provided for @noteEmptyAutoV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Above are the ready-made notes of the trip. The notes you write appear here.'**
+  String get noteEmptyAutoV2;
+
+  /// No description provided for @speseEvenGroupV2.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all square with each other'**
+  String get speseEvenGroupV2;
+
+  /// No description provided for @b6OutstandingSuppliersV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay to suppliers'**
+  String get b6OutstandingSuppliersV2;
+
+  /// No description provided for @sectionsSummaryShoppingV2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}} · {other} bought'**
+  String sectionsSummaryShoppingV2(int count, int other);
+
+  /// No description provided for @sectionsSummaryBucketH.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea} other{{count} ideas}} · {members, plural, =1{1 traveller} other{{members} travellers}}'**
+  String sectionsSummaryBucketH(int count, int members);
+
+  /// No description provided for @sectionsBookedThroughH.
+  ///
+  /// In en, this message translates to:
+  /// **'Through {name}'**
+  String sectionsBookedThroughH(String name);
+
+  /// No description provided for @tripCoverEndedJ.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get tripCoverEndedJ;
+
+  /// No description provided for @mapEmptyHikariJ.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.'**
+  String get mapEmptyHikariJ;
+
+  /// No description provided for @transportZoneAheadK.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ahead'**
+  String transportZoneAheadK(String value);
+
+  /// No description provided for @transportZoneBehindK.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} behind'**
+  String transportZoneBehindK(String value);
+
+  /// No description provided for @transportZoneHoursK.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String transportZoneHoursK(int hours);
+
+  /// No description provided for @itineraryFieldTimeK.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (optional)'**
+  String get itineraryFieldTimeK;
+
+  /// No description provided for @itineraryFieldEndTimeK.
+  ///
+  /// In en, this message translates to:
+  /// **'End (optional)'**
+  String get itineraryFieldEndTimeK;
+
+  /// No description provided for @itineraryDayNumberK2.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {number}'**
+  String itineraryDayNumberK2(int number);
+
+  /// No description provided for @itineraryMapDayCountK2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no stops} =1{1 stop} other{{count} stops}}'**
+  String itineraryMapDayCountK2(int count);
+
+  /// No description provided for @speseOutsideDatesA.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense is outside the trip dates: it still counts in the totals.} other{{count} expenses are outside the trip dates: they still count in the totals.}}'**
+  String speseOutsideDatesA(int count);
+
+  /// No description provided for @tripDatesOutsideA.
+  ///
+  /// In en, this message translates to:
+  /// **'With the new dates {what} stay outside. Nothing is lost: you can move them whenever you like.'**
+  String tripDatesOutsideA(String what);
+
+  /// No description provided for @tripDatesOutsideStopsA.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop} other{{count} stops}}'**
+  String tripDatesOutsideStopsA(int count);
+
+  /// No description provided for @tripDatesOutsideExpensesA.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense} other{{count} expenses}}'**
+  String tripDatesOutsideExpensesA(int count);
+
+  /// No description provided for @tripDatesOutsideAndA.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b}'**
+  String tripDatesOutsideAndA(String a, String b);
+
+  /// No description provided for @tripDatesOutsideTitleA.
+  ///
+  /// In en, this message translates to:
+  /// **'Something stays outside the dates'**
+  String get tripDatesOutsideTitleA;
+
+  /// No description provided for @tripDatesOutsideSaveA.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the dates'**
+  String get tripDatesOutsideSaveA;
+
+  /// No description provided for @tripNotFoundTitleB.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip no longer exists'**
+  String get tripNotFoundTitleB;
+
+  /// No description provided for @tripNotFoundBodyB.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or you are no longer part of the group.'**
+  String get tripNotFoundBodyB;
+
+  /// No description provided for @tripNotFoundBackB.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to trips'**
+  String get tripNotFoundBackB;
+
+  /// No description provided for @mapEmptyAddC.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get mapEmptyAddC;
+
+  /// No description provided for @tripHomeBucketIdeasG.
+  ///
+  /// In en, this message translates to:
+  /// **'saved ideas'**
+  String get tripHomeBucketIdeasG;
+
+  /// No description provided for @itineraryPartStopG.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopover: {place}'**
+  String itineraryPartStopG(String place);
+
+  /// No description provided for @itineraryEmptyDaysShortG.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day still free} other{{count} days still free}}'**
+  String itineraryEmptyDaysShortG(int count);
+
+  /// No description provided for @tripsEmptyGroupG.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips in this group.'**
+  String get tripsEmptyGroupG;
+
+  /// No description provided for @tripsEmptyGroupAllG.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get tripsEmptyGroupAllG;
+
+  /// No description provided for @mapZoomInL.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomInL;
+
+  /// No description provided for @mapZoomOutL.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOutL;
+
+  /// No description provided for @sectionsLinkNthL.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 1{first link} 2{second link} 3{third link} 4{fourth link} other{another link}}'**
+  String sectionsLinkNthL(String n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3,6 +3,7 @@
 // solo un'etichetta e non riordina), sovrapposizioni, giorni senza voci e
 // distanza in linea d'aria tra due tappe (formula dell'emisenoverso).
 
+import 'package:intl/intl.dart';
 import 'dart:math' as math;
 
 import 'trip_itinerary_item.dart';
@@ -133,6 +134,16 @@ abstract final class TripItineraryLogic {
   }
 
   /// "1.2 km" or "0.7 mi" with the unit chosen in Aspetto.
+  /// Ottavo giro, blocco K: "1,2 km" with the decimal comma of [tag].
+  static String distanceLabelIn(double km, String units, String tag) {
+    final value = units == 'mi' ? km / 1.609344 : km;
+    final text = NumberFormat.decimalPatternDigits(
+      locale: tag,
+      decimalDigits: value < 10 ? 1 : 0,
+    ).format(value);
+    return '$text ${units == 'mi' ? 'mi' : 'km'}';
+  }
+
   static String distanceLabel(double km, String units) {
     final value = units == 'mi' ? km / 1.609344 : km;
     return '${value.toStringAsFixed(value < 10 ? 1 : 0)} ${units == 'mi' ? 'mi' : 'km'}';

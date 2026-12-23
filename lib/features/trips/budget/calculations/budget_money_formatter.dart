@@ -1,5 +1,10 @@
 // Formatta gli importi (in centesimi o unità minime) senza usare
-// numeri decimali, per evitare errori di arrotondamento.
+// numeri decimali, per evitare errori di arrotondamento. Quinto giro
+// (blocco C): con amaterasuFormattatoriEnabled "6.120 €" come il glossario;
+// senza valuta (campi da modificare) resta "6120,00".
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
 import 'currency_minor_units.dart';
 
@@ -22,6 +27,14 @@ abstract final class BudgetMoneyFormatter {
       );
     }
 
+    if (amaterasuFormattatoriEnabled && includeCurrency) {
+      CurrencyMinorUnits.decimals(currency); // same rejection as before
+      return amaterasuFormatSoldi(
+        minorUnits,
+        currency,
+        decimalSeparator: decimalSeparator,
+      );
+    }
     final digits = CurrencyMinorUnits.decimals(currency);
     final factor = CurrencyMinorUnits.factor(currency);
 

@@ -1,6 +1,7 @@
 // Riepilogo personale dei conti: quanto devi, quanto ti devono
 // e i movimenti tra viaggiatori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'dart:async';
 
@@ -13,6 +14,9 @@ import 'budget_display_amount.dart';
 import 'budget_people.dart';
 import '../calculations/budget_snapshot_debts.dart';
 import '../calculations/budget_user_balances.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_settle_up.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_situation.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_situation_tiles.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -24,10 +28,15 @@ class BudgetUserSettlementSummary extends StatefulWidget {
     super.key,
     required this.api,
     required this.displayCurrency,
+    this.onConti,
   });
 
   final BudgetApi api;
   final String displayCurrency;
+
+  /// Giro 2 (tavola SpeseHome): when set, only the two tiles of "La tua
+  /// situazione" and the Conti button, which calls it.
+  final VoidCallback? onConti;
 
   @override
   State<BudgetUserSettlementSummary> createState() =>
@@ -105,7 +114,7 @@ class _BudgetUserSettlementSummaryState
 
     if (_loading || !_expenses.keys.every(_loadedRefundIds.contains)) {
       return const Padding(
-        padding: EdgeInsets.all(14),
+        padding: EdgeInsets.all(AmaterasuSpacing.legacy14),
         child: AmaterasuLoader(),
       );
     }
@@ -132,6 +141,10 @@ class _BudgetUserSettlementSummaryState
           refunds: _refunds,
           uid: uid,
         );
+        final onConti = widget.onConti;
+        if (onConti != null) {
+          return SpeseV2SituationTiles(balances: balances, onConti: onConti);
+        }
         final incoming = balances.incoming;
         final outgoing = balances.outgoing;
         final incomingPending = balances.incomingPending;
@@ -213,7 +226,7 @@ class _BudgetUserSettlementSummaryState
                       ),
                       child: Icon(icon, color: accent, size: 21),
                     ),
-                    const SizedBox(width: 11),
+                    const SizedBox(width: AmaterasuSpacing.legacy11),
                     Expanded(child: _heading(title)),
                     Text(
                       '${rows.length}',
@@ -221,10 +234,12 @@ class _BudgetUserSettlementSummaryState
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: AmaterasuSpacing.legacy15),
                 if (rows.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.sm2,
+                    ),
                     child: Row(
                       children: [
                         const Icon(
@@ -244,7 +259,9 @@ class _BudgetUserSettlementSummaryState
                   ),
                 for (final row in rows) ...[
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.sm,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -273,7 +290,9 @@ class _BudgetUserSettlementSummaryState
                         ),
                         if ((pending[row.currency]?[row.person] ?? 0) > 0)
                           Padding(
-                            padding: const EdgeInsets.only(top: 5),
+                            padding: const EdgeInsets.only(
+                              top: AmaterasuSpacing.legacy5,
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -298,10 +317,7 @@ class _BudgetUserSettlementSummaryState
                       ],
                     ),
                   ),
-                  const Divider(
-                    color: AmaterasuColors.borderStrongAlt,
-                    height: 1,
-                  ),
+                  const Divider(color: AmaterasuColors.borderStrong, height: 1),
                 ],
               ],
             ),
@@ -326,25 +342,46 @@ class _BudgetUserSettlementSummaryState
         return Card(
           color: AmaterasuColors.surfaceRaised,
           elevation: 0,
-          margin: const EdgeInsets.symmetric(vertical: 8),
+          margin: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
             side: const BorderSide(color: AmaterasuColors.borderStrong),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.budgetYourBalance,
-                  style: const TextStyle(
-                    color: _cream,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                // Spese v2, passo 3: situazione e Conti più corti in cima.
+                if (amaterasuSpeseV2Enabled) ...[
+                  SpeseV2Situation(
+                    balances: balances,
+                    transfers: speseV2SettleUp(
+                      expenses: _expenses,
+                      refunds: _refunds,
+                    ),
+                    names: names,
+                    tripId: widget.api.tripId,
                   ),
-                ),
-                const SizedBox(height: 20),
+                  const Divider(
+                    color: AmaterasuColors.borderStrong,
+                    height: 30,
+                  ),
+                ],
+                // Settimo giro (SpeseConti): no second "La tua situazione"
+                // under the one of the summary above.
+                if (!(amaterasuModuliAllineatiEnabled &&
+                    amaterasuSpeseV2Enabled)) ...[
+                  Text(
+                    l10n.budgetYourBalance,
+                    style: const TextStyle(
+                      color: _cream,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: AmaterasuSpacing.legacy20),
+                ],
                 if (BudgetUserBalances.rows(incoming).isEmpty &&
                     BudgetUserBalances.rows(outgoing).isEmpty)
                   Row(
@@ -402,88 +439,97 @@ class _BudgetUserSettlementSummaryState
                       );
                     },
                   ),
-                const Divider(
-                  color: AmaterasuColors.borderStrongAlt,
-                  height: 30,
-                ),
-                InkWell(
-                  onTap: () {
-                    setState(() => _showMovements = !_showMovements);
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.history_rounded,
-                          color: _gold,
-                          size: 22,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            l10n.budgetMovementHistory,
-                            style: const TextStyle(
-                              color: _cream,
-                              fontWeight: FontWeight.w700,
+                // Spese v2: niente storico qui, resta nell'Audit Trail.
+                if (!amaterasuSpeseV2Enabled) ...[
+                  const Divider(
+                    color: AmaterasuColors.borderStrong,
+                    height: 30,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      setState(() => _showMovements = !_showMovements);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.xs,
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.history_rounded,
+                            color: _gold,
+                            size: 22,
+                          ),
+                          const SizedBox(width: AmaterasuSpacing.legacy10),
+                          Expanded(
+                            child: Text(
+                              l10n.budgetMovementHistory,
+                              style: const TextStyle(
+                                color: _cream,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ),
-                        Icon(
-                          _showMovements
-                              ? Icons.expand_less
-                              : Icons.expand_more,
-                          color: _gold,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                if (_showMovements) ...[
-                  const SizedBox(height: 12),
-                  if (movements.isEmpty)
-                    Text(
-                      l10n.budgetNoMovements,
-                      style: const TextStyle(color: _muted),
-                    ),
-                  for (final movement in movements) ...[
-                    Text(
-                      '${_person(movement.debtor, names)} → '
-                      '${_person(movement.creditor, names)}',
-                      style: const TextStyle(
-                        color: _cream,
-                        fontWeight: FontWeight.w600,
+                          Icon(
+                            _showMovements
+                                ? (amaterasuRoundedIconsEnabled
+                                      ? Icons.expand_less_rounded
+                                      : Icons.expand_less)
+                                : (amaterasuRoundedIconsEnabled
+                                      ? Icons.expand_more_rounded
+                                      : Icons.expand_more),
+                            color: _gold,
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: AmaterasuSpacing.xs),
-                    Text(
-                      movement.expenseTitle,
-                      style: const TextStyle(color: _muted),
-                    ),
-                    const SizedBox(height: AmaterasuSpacing.xs),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            statusText(movement.status),
-                            style: const TextStyle(color: _muted),
-                          ),
+                  ),
+                  if (_showMovements) ...[
+                    const SizedBox(height: AmaterasuSpacing.sm2),
+                    if (movements.isEmpty)
+                      Text(
+                        l10n.budgetNoMovements,
+                        style: const TextStyle(color: _muted),
+                      ),
+                    for (final movement in movements) ...[
+                      Text(
+                        '${_person(movement.debtor, names)} → '
+                        '${_person(movement.creditor, names)}',
+                        style: const TextStyle(
+                          color: _cream,
+                          fontWeight: FontWeight.w600,
                         ),
-                        Flexible(
-                          child: BudgetDisplayAmount(
-                            expense: movement.expense,
-                            minorUnits: movement.amount,
-                            originalCurrency: movement.currency,
-                            displayCurrency: widget.displayCurrency,
-                            fontSize: 14,
+                      ),
+                      const SizedBox(height: AmaterasuSpacing.xs),
+                      Text(
+                        movement.expenseTitle,
+                        style: const TextStyle(color: _muted),
+                      ),
+                      const SizedBox(height: AmaterasuSpacing.xs),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              statusText(movement.status),
+                              style: const TextStyle(color: _muted),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const Divider(
-                      color: AmaterasuColors.borderStrongAlt,
-                      height: 22,
-                    ),
+                          Flexible(
+                            child: BudgetDisplayAmount(
+                              expense: movement.expense,
+                              minorUnits: movement.amount,
+                              originalCurrency: movement.currency,
+                              displayCurrency: widget.displayCurrency,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Divider(
+                        color: AmaterasuColors.borderStrong,
+                        height: 22,
+                      ),
+                    ],
                   ],
                 ],
               ],

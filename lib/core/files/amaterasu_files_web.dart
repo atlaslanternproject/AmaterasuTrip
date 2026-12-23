@@ -28,3 +28,16 @@ bool amaterasuPrintHtml(String html) {
     return false;
   }
 }
+
+@JS('amaterasuPickPdfText')
+external JSPromise<JSString?> _pickPdfText();
+
+/// Lets the user pick a PDF and reads its text in the browser: null when
+/// cancelled, '' when no text was found.
+Future<String?> amaterasuPickPdfText() async {
+  try {
+    return (await _pickPdfText().toDart)?.toDart;
+  } catch (_) {
+    return '';
+  }
+}

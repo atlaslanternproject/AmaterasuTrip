@@ -2,15 +2,43 @@
 // con l'ora di arrivo e ripartenza, scalo calcolato, posti
 // per passeggero, apertura del check-in online, ora per arrivare in
 // aeroporto, noleggio (carburante e franchigia) e "Stato del volo".
+// Blocco E: il check-in oltre le 48 ore si legge come data.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_schedule.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_transport_labels.dart';
+
+/// When the online check-in opens, in the wall time of the departure.
+DateTime? _localOpens(TripTransport item) {
+  final time = item.departureTime?.split(':').map(int.tryParse).toList();
+  final hours =
+      item.extras.checkInHoursBefore ??
+      (item.type == TripTransportType.flight
+          ? TripTransportSchedule.flightCheckInHours
+          : null);
+  if (time == null ||
+      time.length != 2 ||
+      time.contains(null) ||
+      hours == null) {
+    return null;
+  }
+  final d = item.departureDate;
+  return DateTime(
+    d.year,
+    d.month,
+    d.day,
+    time[0]!,
+    time[1]!,
+  ).subtract(Duration(hours: hours));
+}
 
 List<TripSectionLine> tripTransportExtraLines(
   AppLocalizations l10n,
@@ -52,13 +80,28 @@ List<TripSectionLine> tripTransportExtraLines(
       ),
     if (seats.isNotEmpty)
       TripSectionLine(
-        Icons.event_seat_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.event_seat_rounded
+            : Icons.event_seat_outlined),
         l10n.transportSeatsValue(seats.join(' · ')),
       ),
     if (opens != null && item.isActive)
       TripSectionLine(
-        Icons.how_to_reg_outlined,
-        opens.isAfter(now)
+        (amaterasuRoundedIconsEnabled
+            ? Icons.how_to_reg_rounded
+            : Icons.how_to_reg_outlined),
+        // Blocco E: oltre le 48 ore la data (ora del luogo di partenza).
+        opens.isAfter(now) &&
+                amaterasuTripDataV2Enabled &&
+                opens.difference(now).inHours >= 48 &&
+                _localOpens(item) != null
+            ? l10n.transportCheckInOpensOn(
+                DateFormat(
+                  'd MMM, HH:mm',
+                  l10n.localeName,
+                ).format(_localOpens(item)!),
+              )
+            : opens.isAfter(now)
             ? l10n.transportCheckInOpensIn(
                 TripTransportLabels.duration(opens.difference(now).inMinutes),
               )
@@ -72,12 +115,16 @@ List<TripSectionLine> tripTransportExtraLines(
       ),
     if (extras.fuelPolicy case final fuel?)
       TripSectionLine(
-        Icons.local_gas_station_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.local_gas_station_rounded
+            : Icons.local_gas_station_outlined),
         l10n.transportFuelValue(fuel),
       ),
     if (extras.deductible case final deductible?)
       TripSectionLine(
-        Icons.shield_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.shield_rounded
+            : Icons.shield_outlined),
         l10n.transportDeductibleValue(deductible),
       ),
   ];

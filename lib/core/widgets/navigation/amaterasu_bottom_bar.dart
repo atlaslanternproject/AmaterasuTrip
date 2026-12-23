@@ -1,25 +1,41 @@
-// Barra di navigazione in basso dell'app (Home, Viaggi, Impostazioni).
+// Barra di navigazione in basso dell'app: la stessa per la shell globale
+// (Home, Viaggi, Impostazioni) e per quella del viaggio (Viaggio,
+// Itinerario, Bucket list, Altro). Le voci arrivano da
+// amaterasu_nav_destinations.dart (passo 5a del 15/12/2026).
 
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'amaterasu_nav_destinations.dart';
+import 'amaterasu_nav_flame.dart';
 
 class AmaterasuBottomBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
+
+  /// The voices; the global ones (Home, Viaggi, Impostazioni) when null.
+  final List<AmaterasuNavDestination>? destinations;
   const AmaterasuBottomBar({
     super.key,
     required this.selectedIndex,
     required this.onDestinationSelected,
+    this.destinations,
   });
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final voices = destinations ?? amaterasuGlobalDestinations(l10n);
 
     return Container(
       decoration: const BoxDecoration(
         color: AmaterasuColors.surfaceBlack,
-        border: Border(top: BorderSide(color: Color(0xFF3A211B), width: 1)),
+        border: Border(
+          top: BorderSide(color: AmaterasuLegacySurfaces.cFF3A211B, width: 1),
+        ),
       ),
       child: NavigationBarTheme(
         data: NavigationBarThemeData(
@@ -34,11 +50,13 @@ class AmaterasuBottomBar extends StatelessWidget {
             final selected = states.contains(WidgetState.selected);
 
             return TextStyle(
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
               fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               color: selected
-                  ? const Color(0xFFFFB06A)
-                  : const Color(0xFFE8D8C8),
+                  ? AmaterasuLegacyTones.cFFFFB06A
+                  : amaterasuAncoraDaFareEnabled
+                  ? AmaterasuColors.textMuted
+                  : AmaterasuLegacyTones.cFFE8D8C8,
               letterSpacing: 0.2,
             );
           }),
@@ -47,30 +65,15 @@ class AmaterasuBottomBar extends StatelessWidget {
           selectedIndex: selectedIndex,
           onDestinationSelected: onDestinationSelected,
           destinations: [
-            NavigationDestination(
-              icon: const _AmaterasuNavIcon(icon: Icons.home_outlined),
-              selectedIcon: const _AmaterasuNavIcon(
-                icon: Icons.home,
-                selected: true,
+            for (final d in voices)
+              NavigationDestination(
+                icon: _AmaterasuNavIcon(icon: d.icon),
+                selectedIcon: _AmaterasuNavIcon(
+                  icon: d.selectedIcon,
+                  selected: true,
+                ),
+                label: d.label,
               ),
-              label: l10n.bottomBarHome,
-            ),
-            NavigationDestination(
-              icon: const _AmaterasuNavIcon(icon: Icons.alt_route_outlined),
-              selectedIcon: const _AmaterasuNavIcon(
-                icon: Icons.alt_route,
-                selected: true,
-              ),
-              label: l10n.bottomBarTrips,
-            ),
-            NavigationDestination(
-              icon: const _AmaterasuNavIcon(icon: Icons.settings_outlined),
-              selectedIcon: const _AmaterasuNavIcon(
-                icon: Icons.settings,
-                selected: true,
-              ),
-              label: l10n.bottomBarSettings,
-            ),
           ],
         ),
       ),
@@ -84,17 +87,29 @@ class _AmaterasuNavIcon extends StatelessWidget {
   const _AmaterasuNavIcon({required this.icon, this.selected = false});
   @override
   Widget build(BuildContext context) {
+    // Sesto giro, blocco F: le voci spente in grigio caldo, solo quella
+    // attiva arancione.
     final iconColor = selected
         ? AmaterasuColors.accentOrangeLight
-        : const Color(0xFFD9784A);
+        : amaterasuAncoraDaFareEnabled
+        ? AmaterasuColors.textMuted
+        : AmaterasuLegacyTones.cFFD9784A;
     if (!selected) {
       return Icon(icon, size: 27, color: iconColor);
     }
-    return Icon(
+    final active = Icon(
       icon,
       size: 28,
       color: AmaterasuColors.accentOrangeLight,
-      shadows: const [Shadow(color: Color(0xFFFF6B32), blurRadius: 4)],
+      shadows: const [
+        Shadow(color: AmaterasuLegacyTones.cFFFF6B32, blurRadius: 4),
+      ],
+    );
+    if (!amaterasuNavFlameEnabled) return active;
+    // Step 6i: a small flame above the active voice.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [const AmaterasuNavFlame(), active],
     );
   }
 }

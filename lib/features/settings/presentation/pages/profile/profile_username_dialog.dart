@@ -11,6 +11,9 @@ import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class ProfileUsernameDialog extends ConsumerStatefulWidget {
   const ProfileUsernameDialog({super.key, required this.currentUsername});
@@ -24,7 +27,7 @@ class ProfileUsernameDialog extends ConsumerStatefulWidget {
 
 class _ProfileUsernameDialogState extends ConsumerState<ProfileUsernameDialog> {
   static const Color _backgroundColor = AmaterasuColors.surface;
-  static const Color _fieldColor = Color(0xFF14100E);
+  static const Color _fieldColor = AmaterasuLegacySurfaces.cFF14100E;
   static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _accentColor = AmaterasuColors.accentSettings;
   static const Color _titleColor = AmaterasuColors.textPrimary;
@@ -114,7 +117,8 @@ class _ProfileUsernameDialogState extends ConsumerState<ProfileUsernameDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: _backgroundColor,
       surfaceTintColor: Colors.transparent,
       title: Text(
@@ -153,7 +157,10 @@ class _ProfileUsernameDialogState extends ConsumerState<ProfileUsernameDialog> {
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-            borderSide: const BorderSide(color: AmaterasuColors.accentRose, width: 1.4),
+            borderSide: const BorderSide(
+              color: AmaterasuColors.accentRose,
+              width: 1.4,
+            ),
           ),
         ),
       ),

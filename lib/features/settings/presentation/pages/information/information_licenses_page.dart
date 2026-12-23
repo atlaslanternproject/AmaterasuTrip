@@ -1,11 +1,16 @@
 // Licenze dei pacchetti usati dall'app.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'information_licenses_search.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class InformationLicensesPage extends StatefulWidget {
   const InformationLicensesPage({super.key});
@@ -19,7 +24,7 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
   final List<LicenseEntry> _licenses = [];
   bool _loading = true;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _sectionColor = AmaterasuColors.surface;
   static const Color _borderColor = AmaterasuColors.borderWarm;
   static const Color _accentColor = AmaterasuColors.accentSettings;
@@ -65,17 +70,25 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
           l10n.informationOpenSourceLicenses,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: _loading
           ? const Center(child: AmaterasuLoader())
+          : amaterasuSettingsV2Enabled
+          ? InformationLicensesSearch(licenses: _licenses)
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.xl,
+              ),
               itemCount: _licenses.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: AmaterasuSpacing.legacy10),
               itemBuilder: (context, index) {
                 final license = _licenses[index];
                 final packages = license.packages.toList()..sort();
@@ -83,10 +96,10 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
                 return Container(
                   decoration: BoxDecoration(
                     color: _sectionColor,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                     border: Border.all(color: _borderColor, width: 1),
                   ),
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -94,32 +107,36 @@ class _InformationLicensesPageState extends State<InformationLicensesPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Icon(
-                            Icons.description_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.description_rounded
+                                : Icons.description_outlined),
                             color: _accentColor,
                             size: 20,
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: AmaterasuSpacing.legacy10),
                           Expanded(
                             child: Text(
                               packages.join(', '),
                               style: const TextStyle(
                                 color: _titleColor,
-                                fontSize: 15,
+                                fontSize: AmaterasuTextSize.legacy15,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       ...license.paragraphs.map(
                         (paragraph) => Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(
+                            bottom: AmaterasuSpacing.legacy10,
+                          ),
                           child: Text(
                             paragraph.text,
                             style: const TextStyle(
                               color: _subtitleColor,
-                              fontSize: 12,
+                              fontSize: AmaterasuTextSize.label,
                               height: 1.4,
                             ),
                           ),

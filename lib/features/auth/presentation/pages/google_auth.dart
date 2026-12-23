@@ -1,5 +1,6 @@
 // Schermata che esegue l'accesso con Google e gestisce gli errori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:amaterasutrip/core/navigation/invite_auth_return.dart';
 import 'package:amaterasutrip/features/auth/providers/auth_controller.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class GoogleAuth extends ConsumerStatefulWidget {
   const GoogleAuth({super.key, this.returnTo});
@@ -88,14 +90,22 @@ class _GoogleAuthState extends ConsumerState<GoogleAuth> {
                   const SizedBox(height: AmaterasuSpacing.lg),
                   Text(
                     l10n.authGoogleSigningIn,
-                    style: const TextStyle(fontSize: 18),
+                    style: const TextStyle(
+                      fontSize: AmaterasuTextSize.legacy18,
+                    ),
                   ),
                 ],
               )
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                  const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.error_rounded
+                        : Icons.error_outline),
+                    size: 48,
+                    color: Colors.red,
+                  ),
                   const SizedBox(height: AmaterasuSpacing.md),
                   Text(error!),
                   const SizedBox(height: AmaterasuSpacing.lg),

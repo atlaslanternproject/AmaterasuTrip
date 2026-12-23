@@ -2,6 +2,7 @@
 // (importo e valuta, diventa il valore di partenza di "Crea spesa") e
 // ultimo giorno di cancellazione gratuita, anch'esso facoltativo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -11,6 +12,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_currency
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_draft.dart';
 import 'trip_stay_editor_section.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayCostSection extends StatelessWidget {
   const TripStayCostSection({
@@ -42,7 +44,9 @@ class TripStayCostSection extends StatelessWidget {
     final until = draft.freeCancellationUntil;
     return TripStayEditorSection(
       title: l10n.staysSectionCost,
-      icon: Icons.payments_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.payments_rounded
+          : Icons.payments_outlined),
       children: [
         BudgetCurrencyButton(
           key: const Key('stay-cost-currency'),
@@ -59,7 +63,7 @@ class TripStayCostSection extends StatelessWidget {
             onChanged();
           },
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         TextField(
           key: const Key('stay-cost'),
           controller: draft.cost,
@@ -72,7 +76,7 @@ class TripStayCostSection extends StatelessWidget {
             helperMaxLines: 2,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         Wrap(
           spacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -80,7 +84,12 @@ class TripStayCostSection extends StatelessWidget {
             OutlinedButton.icon(
               key: const Key('stay-cancellation-day'),
               onPressed: () => _pickCancellation(context),
-              icon: const Icon(Icons.event_available_outlined, size: 18),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.event_available_rounded
+                    : Icons.event_available_outlined),
+                size: 18,
+              ),
               label: Text(
                 '${l10n.staysFreeCancellation}: '
                 '${until == null ? l10n.staysFreeCancellationNone : format(until)}',
@@ -95,7 +104,9 @@ class TripStayCostSection extends StatelessWidget {
                   onChanged();
                 },
                 icon: const Icon(
-                  Icons.close,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.close_rounded
+                      : Icons.close),
                   size: 18,
                   color: AmaterasuColors.textSecondary,
                 ),

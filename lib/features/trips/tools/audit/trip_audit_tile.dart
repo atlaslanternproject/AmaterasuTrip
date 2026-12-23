@@ -9,6 +9,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_audit_data.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Section of a register entry ("shoppingItems" is the Shopping section).
 TripSearchSection? tripAuditSection(String collection) =>
@@ -68,14 +71,17 @@ class TripAuditTile extends StatelessWidget {
       _ => l10n.auditUpdate(who),
     };
     String value(String v) => v.isEmpty ? l10n.auditEmptyValue : v;
-    const small = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
+    const small = TextStyle(
+      color: AmaterasuColors.textMuted,
+      fontSize: AmaterasuTextSize.label,
+    );
     return Container(
       key: Key('audit-entry-${entry.id}'),
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
@@ -85,7 +91,7 @@ class TripAuditTile extends StatelessWidget {
             tripAuditSectionIcon(entry.section),
             color: AmaterasuColors.accentBudget,
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AmaterasuSpacing.sm2),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +112,7 @@ class TripAuditTile extends StatelessWidget {
                 ),
                 for (final c in entry.changes)
                   Padding(
-                    padding: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.only(top: AmaterasuSpacing.xs),
                     child: Text(
                       '${tripAuditField(l10n, c.field)}: '
                       '${value(c.before)} → ${value(c.after)}',
@@ -115,7 +121,7 @@ class TripAuditTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: AmaterasuColors.textSecondary,
-                        fontSize: 13,
+                        fontSize: AmaterasuTextSize.bodySmall,
                       ),
                     ),
                   ),

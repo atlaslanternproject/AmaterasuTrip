@@ -66,9 +66,11 @@ void main() {
   ) async {
     final store = await open(tester);
     await tapKey(tester, 'note-add');
+    await reachKey(tester, 'note-title');
     await tester.enterText(find.byKey(const Key('note-title')), 'Valigia');
     await tapKey(tester, 'note-private');
     await tapKey(tester, 'note-item-add');
+    await reachKey(tester, 'note-item-0');
     await tester.enterText(find.byKey(const Key('note-item-0')), 'Passaporto');
     await tapKey(tester, 'note-item-add');
     await tapKey(tester, 'note-save');
@@ -129,6 +131,7 @@ void main() {
   testWidgets('another member cannot change who reads a note', (tester) async {
     await open(tester, uid: 'bruno', items: [note('a')]);
     await tapKey(tester, 'note-edit-a');
+    await reachKey(tester, 'note-private');
     final privacy = tester.widget<SwitchListTile>(
       find.byKey(const Key('note-private')),
     );

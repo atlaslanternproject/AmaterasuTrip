@@ -2,6 +2,7 @@
 // lo ha pagato. Importo (di default il residuo), data (di default oggi),
 // metodo e nota facoltativi. Restituisce i dati, non salva nulla.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
 
@@ -13,6 +14,8 @@ import 'budget_payment_method_picker.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class BudgetDeclarePaymentDialog extends StatefulWidget {
   const BudgetDeclarePaymentDialog({
@@ -103,7 +106,8 @@ class _BudgetDeclarePaymentDialogState
     final amountValid = _amountMinor != null;
     final valid = amountValid && _methodValid;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: AmaterasuColors.surfaceCard,
       title: Text(
         l10n.btPaidMarkAsPaid,
@@ -130,7 +134,7 @@ class _BudgetDeclarePaymentDialogState
                 ),
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               TextField(
                 key: const Key('paid-amount'),
                 controller: _amount,
@@ -150,7 +154,7 @@ class _BudgetDeclarePaymentDialogState
                     fontSize: 12,
                   ),
                 ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               Text(
                 l10n.btPaidDate,
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
@@ -158,7 +162,11 @@ class _BudgetDeclarePaymentDialogState
               TextButton.icon(
                 key: const Key('paid-date'),
                 onPressed: _pickDate,
-                icon: const Icon(Icons.event_outlined),
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.event_rounded
+                      : Icons.event_outlined),
+                ),
                 label: Text(AmaterasuDates.day(context, _paidOn)),
               ),
               const SizedBox(height: AmaterasuSpacing.sm),

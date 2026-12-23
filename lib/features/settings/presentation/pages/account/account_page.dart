@@ -1,6 +1,7 @@
 // Pagina Account delle impostazioni: email, password, sicurezza,
 // logout e cancellazione.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -11,6 +12,8 @@ import 'package:amaterasutrip/features/settings/presentation/pages/account/accou
 import 'package:amaterasutrip/features/settings/presentation/pages/account/account_password_page.dart';
 import 'package:amaterasutrip/features/settings/providers/account_provider_access.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class AccountPage extends StatefulWidget {
   const AccountPage({super.key});
@@ -24,7 +27,7 @@ class _AccountPageState extends State<AccountPage> {
   bool _passwordExpanded = false;
   bool _deleteExpanded = false;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _titleColor = AmaterasuColors.textPrimary;
 
   @override
@@ -47,16 +50,23 @@ class _AccountPageState extends State<AccountPage> {
           l10n.settingsAccount,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
           AmaterasuSettingsCard(
-            icon: Icons.email_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.email_rounded
+                : Icons.email_outlined),
             title: l10n.accountEmail,
             subtitle: l10n.accountEmailSubtitle,
             enabled: canManageEmail,
@@ -72,9 +82,11 @@ class _AccountPageState extends State<AccountPage> {
             },
             children: const [AccountEmailPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.password_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.password_rounded
+                : Icons.password_outlined),
             title: l10n.accountPassword,
             subtitle: l10n.accountPasswordSubtitle,
             enabled: canManagePassword,
@@ -90,24 +102,30 @@ class _AccountPageState extends State<AccountPage> {
             },
             children: const [AccountPasswordPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.link_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.link_rounded
+                : Icons.link_outlined),
             title: l10n.accountLinkedAccounts,
             subtitle: l10n.accountLinkedAccountsSubtitle,
             onTap: () {},
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.devices_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.devices_rounded
+                : Icons.devices_outlined),
             title: l10n.accountSession,
             subtitle: l10n.accountSessionSubtitle,
             onTap: () {},
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
-            icon: Icons.manage_accounts_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.manage_accounts_rounded
+                : Icons.manage_accounts_outlined),
             title: l10n.accountDelete,
             subtitle: l10n.accountDeleteDescription,
             isExpanded: _deleteExpanded,

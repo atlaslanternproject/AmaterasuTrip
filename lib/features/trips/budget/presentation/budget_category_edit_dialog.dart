@@ -1,5 +1,6 @@
 // Dialogo per cambiare la categoria di una spesa.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -7,6 +8,8 @@ import 'budget_api.dart';
 import 'budget_category_picker.dart';
 import 'budget_dialog_chrome.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class BudgetCategoryEditDialog extends StatefulWidget {
   const BudgetCategoryEditDialog({
@@ -60,7 +63,8 @@ class _BudgetCategoryEditDialogState extends State<BudgetCategoryEditDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: BudgetDialogChrome.background,
       shape: BudgetDialogChrome.shape,
       insetPadding: BudgetDialogChrome.insetPadding,
@@ -69,7 +73,9 @@ class _BudgetCategoryEditDialogState extends State<BudgetCategoryEditDialog> {
       actionsPadding: BudgetDialogChrome.actionsPadding,
       title: BudgetDialogChrome.header(
         title: l10n.b6EditCategory,
-        icon: Icons.category_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.category_rounded
+            : Icons.category_outlined),
       ),
       content: SizedBox(
         width: 430,

@@ -2,6 +2,7 @@
 // se il link non è valido, "Copia link" se non si apre; Google Maps con
 // messaggio di errore. I testi arrivano da lib/l10n come parametri.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -38,7 +39,7 @@ abstract final class AmaterasuLinkOpener {
     final messenger = ScaffoldMessenger.of(context);
     final uri = AmaterasuWebLink.parse(link);
     if (uri == null) {
-      messenger.showSnackBar(SnackBar(content: Text(invalidMessage)));
+      showAmaterasuMessageOn(messenger, invalidMessage);
       return;
     }
 
@@ -54,16 +55,13 @@ abstract final class AmaterasuLinkOpener {
     }
     if (opened || !context.mounted) return;
 
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(failedMessage),
-        action: SnackBarAction(
-          label: copyLabel,
-          onPressed: () {
-            Clipboard.setData(ClipboardData(text: uri.toString()));
-          },
-        ),
-      ),
+    showAmaterasuMessageOn(
+      messenger,
+      failedMessage,
+      actionLabel: copyLabel,
+      onAction: () {
+        Clipboard.setData(ClipboardData(text: uri.toString()));
+      },
     );
   }
 
@@ -82,6 +80,6 @@ abstract final class AmaterasuLinkOpener {
       opened = false;
     }
     if (opened || !context.mounted) return;
-    messenger.showSnackBar(SnackBar(content: Text(failedMessage)));
+    showAmaterasuMessageOn(messenger, failedMessage);
   }
 }

@@ -68,3 +68,4 @@ hosting/invite/*.backup_*
 
 # Dipendenze Node (functions/ e rules-tests/)
 node_modules/
+test/golden/failures/

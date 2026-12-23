@@ -4,6 +4,7 @@
 // letti una volta all'apertura; importi con BudgetDisplayAmount nella
 // valuta di Aspetto (altrimenti del viaggio), nomi con lo username.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,9 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_people.d
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_tile.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/budget/data/budget_fresh_snapshot.dart';
 
 class TripHomeDebts {
   const TripHomeDebts({
@@ -43,7 +47,12 @@ final tripHomeDebtsLoaderProvider = Provider<TripHomeDebtsLoader>(
           await api.tripCurrency();
       // Same expenses as the budget summary: shared, not cancelled.
       final expenses = <String, Map<String, dynamic>>{
-        for (final doc in (await api.sharedExpenses().first).docs)
+        // Nono giro, blocco A: the server answer, like the totals.
+        for (final doc
+            in (amaterasuDatiGiustiEnabled
+                    ? await budgetFreshSnapshot(api.sharedExpenses())
+                    : await api.sharedExpenses().first)
+                .docs)
           if (doc.data()['lifecycle'] != 'cancelled') doc.id: doc.data(),
       };
       final refunds = <String, List<Map<String, dynamic>>>{
@@ -101,7 +110,7 @@ class TripHomeDebtsTile extends ConsumerWidget {
     );
     Widget row(String key, String text, String currency, int value) => Padding(
       key: Key(key),
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.xs),
       child: Row(
         children: [
           Expanded(
@@ -110,13 +119,13 @@ class TripHomeDebtsTile extends ConsumerWidget {
               style: const TextStyle(color: AmaterasuColors.textPrimary),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AmaterasuSpacing.sm),
           Flexible(
             child: BudgetDisplayAmount(
               minorUnits: value,
               originalCurrency: currency,
               displayCurrency: d.currency,
-              fontSize: 14,
+              fontSize: AmaterasuTextSize.body,
             ),
           ),
         ],
@@ -124,8 +133,19 @@ class TripHomeDebtsTile extends ConsumerWidget {
     );
     return TripHomeTile(
       key: const Key('trip-home-debts'),
-      icon: Icons.handshake_outlined,
-      title: after ? l10n.tripHomeDebtsAfter : l10n.tripHomeDebtsTitle,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.handshake_rounded
+          : Icons.handshake_outlined),
+      title: after
+          // Nono giro, blocco E: one name for the accounts everywhere.
+          ? (amaterasuDoppioniEnabled
+                ? l10n.speseContiTitle
+                : l10n.tripHomeDebtsAfter)
+          : (amaterasuFormattatoriEnabled
+                ? (amaterasuDoppioniEnabled
+                      ? l10n.speseContiTitle
+                      : l10n.glossDebtsTitle)
+                : l10n.tripHomeDebtsTitle),
       onTap: () => context.go('/trips/$tripId/more/expenses'),
       children: [
         if (owe.isEmpty && owed.isEmpty)

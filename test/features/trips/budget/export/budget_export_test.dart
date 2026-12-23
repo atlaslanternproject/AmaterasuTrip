@@ -3,6 +3,7 @@
 // pagina da stampare, pulsante con le due scelte.
 // Casi, ad esempio: "totals skip cancelled expenses", "CSV uses ; and the decimal comma".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/budget/export/budget_export_model.dart';
 import 'package:amaterasutrip/features/trips/budget/export/budget_export_writer.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/expenses/trip_expenses_export_button.dart';
@@ -95,47 +96,54 @@ void main() {
     expect(html, isNot(contains('<b>Cena')));
   });
 
-  testWidgets('menu downloads the CSV or opens the print page', (tester) async {
-    final calls = <String>[];
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('it'),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          appBar: AppBar(
-            actions: [
-              TripExpensesExportButton(
-                api: FakeBudgetApi(),
-                load: (_) async => sample(),
-                download: (name, mime, text) {
-                  calls.add(name);
-                  return true;
-                },
-                print: (html) {
-                  calls.add('print');
-                  return false;
-                },
-              ),
-            ],
+  // Lancio 2.0.0: only with the interface of before. With Spese v2 the
+  // menu keeps only Aggiorna; CSV and print page are in Esporta and are
+  // tested in trip_export_expenses_block_test (both interfaces).
+  testWidgets(
+    'menu downloads the CSV or opens the print page',
+    (tester) async {
+      final calls = <String>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('it'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            appBar: AppBar(
+              actions: [
+                TripExpensesExportButton(
+                  api: FakeBudgetApi(),
+                  load: (_) async => sample(),
+                  download: (name, mime, text) {
+                    calls.add(name);
+                    return true;
+                  },
+                  print: (html) {
+                    calls.add('print');
+                    return false;
+                  },
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.byKey(const Key('expenses-export')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('expenses-export-csv')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('expenses-export')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('expenses-export-pdf')));
-    await tester.pumpAndSettle();
-    expect(calls, ['spese.csv', 'print']);
-    expect(find.textContaining('Esportazione non riuscita'), findsOneWidget);
-  });
+      );
+      await tester.tap(find.byKey(const Key('expenses-export')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('expenses-export-csv')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('expenses-export')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('expenses-export-pdf')));
+      await tester.pumpAndSettle();
+      expect(calls, ['spese.csv', 'print']);
+      expect(find.textContaining('Esportazione non riuscita'), findsOneWidget);
+    },
+    skip: amaterasuSpeseV2Enabled,
+  );
 }

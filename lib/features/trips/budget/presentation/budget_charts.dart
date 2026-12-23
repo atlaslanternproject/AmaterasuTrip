@@ -6,10 +6,13 @@ import 'package:intl/intl.dart' as intl;
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import '../calculations/budget_money_formatter.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 part 'budget_charts_data.dart';
 part 'budget_charts_trend.dart';
+part 'budget_charts_peak.dart';
 
 /// Colors of the charts, taken from the warm palette already used by the
 /// budget screens, in an order that keeps neighbours distinguishable.
@@ -25,7 +28,39 @@ abstract final class BudgetChartPalette {
     AmaterasuColors.accentRose,
   ];
 
-  static Color at(int index) => colors[index % colors.length];
+  /// Spese v2 (blocco D, 16/12): eight hues far from each other.
+  static const distinct = <Color>[
+    AmaterasuColors.accentOrange,
+    AmaterasuColors.chartBlue,
+    AmaterasuColors.success,
+    AmaterasuColors.accentGold,
+    AmaterasuColors.chartViolet,
+    AmaterasuColors.accentRose,
+    AmaterasuColors.chartTeal,
+    AmaterasuColors.textPrimary,
+  ];
+
+  /// Settimo giro (M39): only the warm tones of the theme, no blue, violet
+  /// or teal.
+  static const warm = <Color>[
+    AmaterasuColors.accentOrange,
+    AmaterasuColors.accentGold,
+    AmaterasuColors.accentRose,
+    AmaterasuColors.textPrimary,
+    AmaterasuColors.primary,
+    AmaterasuColors.accentAmber,
+    AmaterasuColors.accentSettings,
+    AmaterasuColors.textMuted,
+  ];
+
+  static Color at(int index) {
+    const list = amaterasuModuliAllineatiEnabled
+        ? warm
+        : amaterasuSpeseV2Enabled
+        ? distinct
+        : colors;
+    return list[index % list.length];
+  }
 
   static const track = AmaterasuColors.borderTrack;
   static const muted = AmaterasuColors.textSecondary;

@@ -8,6 +8,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 class AmaterasuHorizontalStrip extends StatefulWidget {
   const AmaterasuHorizontalStrip({
@@ -18,7 +20,7 @@ class AmaterasuHorizontalStrip extends StatefulWidget {
     this.selected,
     this.previousLabel,
     this.nextLabel,
-    this.padding = const EdgeInsets.symmetric(horizontal: 4),
+    this.padding = const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.xs),
   });
 
   /// Keys: `prefix-strip`, `prefix-strip-prev`, `prefix-strip-next`.
@@ -38,6 +40,10 @@ class AmaterasuHorizontalStrip extends StatefulWidget {
 class _StripState extends State<AmaterasuHorizontalStrip> {
   final _scroll = ScrollController();
   final _keys = <int, GlobalKey>{};
+
+  /// Lancio 2.0.0: the scroll view keeps its state (and its position) when
+  /// the fade wraps it or goes away.
+  final _viewKey = GlobalKey();
   bool _canBack = false, _canForward = false;
 
   GlobalKey _keyOf(int i) => _keys.putIfAbsent(i, GlobalKey.new);
@@ -128,6 +134,31 @@ class _StripState extends State<AmaterasuHorizontalStrip> {
         onPressed: onTap,
       );
 
+  /// Nono giro, blocco D: a fade on the side with more to scroll, so a
+  /// pill at the edge reads as "more this way", not as cut.
+  Widget _fade(Widget child) {
+    if (!amaterasuBordiLancioEnabled || (!_canBack && !_canForward)) {
+      return child;
+    }
+    return ShaderMask(
+      key: Key('${widget.keyPrefix}-strip-fade'),
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (r) {
+        final edge = r.width <= 0 ? 0.0 : (28 / r.width).clamp(0.0, 0.3);
+        return LinearGradient(
+          colors: [
+            _canBack ? Colors.transparent : AmaterasuColors.page,
+            AmaterasuColors.page,
+            AmaterasuColors.page,
+            _canForward ? Colors.transparent : AmaterasuColors.page,
+          ],
+          stops: [0, edge, 1 - edge, 1],
+        ).createShader(r);
+      },
+      child: child,
+    );
+  }
+
   @override
   Widget build(BuildContext context) => SizedBox(
     height: widget.height,
@@ -158,16 +189,21 @@ class _StripState extends State<AmaterasuHorizontalStrip> {
                   _update();
                   return false;
                 },
-                child: SingleChildScrollView(
-                  key: Key('${widget.keyPrefix}-strip'),
-                  controller: _scroll,
-                  scrollDirection: Axis.horizontal,
-                  padding: widget.padding,
-                  child: Row(
-                    children: [
-                      for (final (i, c) in widget.children.indexed)
-                        KeyedSubtree(key: _keyOf(i), child: c),
-                    ],
+                child: _fade(
+                  KeyedSubtree(
+                    key: _viewKey,
+                    child: SingleChildScrollView(
+                      key: Key('${widget.keyPrefix}-strip'),
+                      controller: _scroll,
+                      scrollDirection: Axis.horizontal,
+                      padding: widget.padding,
+                      child: Row(
+                        children: [
+                          for (final (i, c) in widget.children.indexed)
+                            KeyedSubtree(key: _keyOf(i), child: c),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

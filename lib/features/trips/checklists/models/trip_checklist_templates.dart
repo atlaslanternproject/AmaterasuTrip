@@ -1,7 +1,9 @@
 // Modelli pronti delle checklist: Valigia, Documenti, Prima di partire,
-// Prima di uscire di casa, Farmaci e igiene, Elettronica, Vuota. I testi
-// stanno in lib/l10n (voci separate da "|"); qui si costruisce la lista.
+// Prima di uscire di casa, Farmaci e igiene, Elettronica, Vuota; con
+// amaterasuSectionsV2Enabled anche Dopo il viaggio e Valigia del ritorno
+// (liste "Dopo"). Testi in lib/l10n (voci separate da "|").
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_checklist.dart';
 
@@ -46,6 +48,36 @@ class TripChecklistTemplate {
 }
 
 abstract final class TripChecklistTemplates {
+  /// Modelli delle liste "Dopo" (blocco D, tavola Checklist).
+  static const afterCodes = {'afterTrip', 'returnPacking'};
+
+  static bool isAfter(TripChecklist list) => afterCodes.contains(list.template);
+
+  /// "Valigia del ritorno": copia di [packing] (stesse voci e stessi id,
+  /// da spuntare di nuovo); la Valigia resta com'è.
+  static TripChecklist returnFrom(
+    TripChecklist packing, {
+    required String tripId,
+    required String authorUid,
+    required String title,
+    required bool isPrivate,
+  }) => TripChecklist(
+    tripId: tripId,
+    createdByUid: authorUid,
+    title: title,
+    isPrivate: isPrivate,
+    template: 'returnPacking',
+    categories: packing.categories,
+    entries: {
+      for (final e in packing.entries.entries)
+        e.key: e.value.copyWith(done: false),
+    },
+  );
+
+  /// La Valigia del viaggio da cui copiare (la prima con modello packing).
+  static TripChecklist? packingOf(List<TripChecklist> lists) =>
+      lists.where((l) => l.template == 'packing').firstOrNull;
+
   static List<String> _split(String items) => [
     for (final item in items.split('|'))
       if (item.trim().isNotEmpty) item.trim(),
@@ -73,6 +105,16 @@ abstract final class TripChecklistTemplates {
     TripChecklistTemplate('electronics', l10n.checklistTplElectronics, [
       (l10n.checklistCatElectronics, _split(l10n.checklistItemsElectronics)),
     ]),
+    if (amaterasuSectionsV2Enabled) ...[
+      TripChecklistTemplate('afterTrip', l10n.checklistTplAfterTrip, [
+        (l10n.checklistCatTodo, _split(l10n.checklistItemsAfterTrip)),
+      ]),
+      TripChecklistTemplate(
+        'returnPacking',
+        l10n.checklistTplReturnPacking,
+        const [],
+      ),
+    ],
     TripChecklistTemplate('empty', l10n.checklistTplEmpty, const []),
   ];
 }

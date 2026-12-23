@@ -1,10 +1,18 @@
 // Stato vuoto di una sezione: icona grande, un breve testo e il pulsante
-// per aggiungere il primo elemento, centrati come negli alloggi.
+// per aggiungere il primo elemento, centrati come negli alloggi. Con la
+// mascotte accesa Hikari "indica" prende il posto dell'icona.
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripSectionEmpty extends StatelessWidget {
   const TripSectionEmpty({
@@ -14,6 +22,7 @@ class TripSectionEmpty extends StatelessWidget {
     required this.text,
     required this.addLabel,
     required this.onAdd,
+    this.keepButton = false,
   });
 
   final String keyPrefix;
@@ -22,40 +31,63 @@ class TripSectionEmpty extends StatelessWidget {
   final String addLabel;
   final VoidCallback onAdd;
 
+  /// True where the button is not the page "+" (no trips, set the dates).
+  final bool keepButton;
+
   @override
   Widget build(BuildContext context) => Center(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AmaterasuSpacing.lg),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.messageMaxWidth,
+        ),
         child: Column(
           key: Key('$keyPrefix-empty'),
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: AmaterasuColors.accentBudget.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(20),
+            if (amaterasuMascotEnabled)
+              AmaterasuMascot(
+                key: Key('$keyPrefix-empty-hikari'),
+                mood: HikariMoods.emptySection,
+                // P41: larger in empty pages (settimo giro).
+                size: amaterasuPiccoliEnabled ? 144 : 96,
+              )
+            else
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: AmaterasuColors.accentBudget.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+                ),
+                child: Icon(
+                  icon,
+                  size: 36,
+                  color: AmaterasuColors.accentBudget,
+                ),
               ),
-              child: Icon(icon, size: 36, color: AmaterasuColors.accentBudget),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AmaterasuSpacing.md),
             Text(
               text,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: AmaterasuColors.textSecondary,
-                fontSize: 14,
+                fontSize: AmaterasuTextSize.body,
               ),
             ),
-            const SizedBox(height: 16),
-            AmaterasuButton.primary(
-              onPressed: onAdd,
-              icon: Icons.add,
-              label: addLabel,
-            ),
+            // Settimo giro, blocco B (P39): one way to add, the common
+            // "+" of the page; no second button here.
+            if (keepButton || !amaterasuPiuFiltriEnabled) ...[
+              const SizedBox(height: AmaterasuSpacing.md),
+              AmaterasuButton.primary(
+                onPressed: onAdd,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.add_rounded
+                    : Icons.add),
+                label: addLabel,
+              ),
+            ],
           ],
         ),
       ),

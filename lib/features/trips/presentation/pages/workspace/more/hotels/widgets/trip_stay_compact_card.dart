@@ -4,14 +4,19 @@
 // con le notti; sotto, le azioni rapide.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'trip_stay_cancellation_chip.dart';
 import 'trip_stay_labels.dart';
 import 'trip_stay_status_chip.dart';
 import 'trip_stay_type_chip.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStayCompactCard extends StatelessWidget {
   const TripStayCompactCard({
@@ -30,13 +35,15 @@ class TripStayCompactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cancelled = !stay.isActive;
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('stay-compact-${stay.id}'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(17),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
+        radius: AmaterasuRadius.legacy17,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,7 +52,7 @@ class TripStayCompactCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 child: SizedBox(
                   width: 92,
                   child: Opacity(
@@ -60,27 +67,27 @@ class TripStayCompactCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      stay.name,
+                      stay.shownName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: cancelled
                             ? AmaterasuColors.textMuted
                             : AmaterasuColors.textCream,
-                        fontSize: 16,
+                        fontSize: AmaterasuTextSize.legacy16,
                         fontWeight: FontWeight.w700,
                         decoration: cancelled
                             ? TextDecoration.lineThrough
                             : null,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AmaterasuSpacing.legacy6),
                     Wrap(
                       spacing: 6,
                       runSpacing: 6,
@@ -92,12 +99,12 @@ class TripStayCompactCard extends StatelessWidget {
                           TripStayCancellationChip(stay: stay, today: today),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AmaterasuSpacing.legacy6),
                     Text(
                       TripStayLabels.period(context, stay),
                       style: const TextStyle(
                         color: AmaterasuColors.accentGold,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

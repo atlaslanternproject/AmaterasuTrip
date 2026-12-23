@@ -2,6 +2,7 @@
 // e pulsante per toglierla, più "Aggiungi voce". Le voci vuote non si
 // salvano.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -76,7 +77,9 @@ class TripNoteChecklistEditor extends StatelessWidget {
                   onChanged();
                 },
                 icon: const Icon(
-                  Icons.close,
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.close_rounded
+                      : Icons.close),
                   size: 18,
                   color: AmaterasuColors.textSecondary,
                 ),
@@ -90,7 +93,10 @@ class TripNoteChecklistEditor extends StatelessWidget {
               rows.add((TextEditingController(), false));
               onChanged();
             },
-            icon: const Icon(Icons.add, size: 18),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled ? Icons.add_rounded : Icons.add),
+              size: 18,
+            ),
             label: Text(l10n.noteItemAdd),
           ),
       ],

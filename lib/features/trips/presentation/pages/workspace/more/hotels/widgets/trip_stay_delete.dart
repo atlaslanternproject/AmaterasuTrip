@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
 import 'package:amaterasutrip/features/trips/stays/data/trip_stays_repository.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 Future<void> confirmAndDeleteTripStay(
   BuildContext context,
@@ -20,7 +22,7 @@ Future<void> confirmAndDeleteTripStay(
   final confirmed = await confirmAmaterasuAction(
     context,
     title: l10n.staysDeleteTitle,
-    body: l10n.staysDeleteBody(stay.name),
+    body: l10n.staysDeleteBody(stay.shownName),
     confirmLabel: l10n.staysDelete,
     destructive: true,
     icon: Icons.delete_outline_rounded,
@@ -30,8 +32,8 @@ Future<void> confirmAndDeleteTripStay(
 
   try {
     await repository.delete(tripId: stay.tripId, stayId: stay.id);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.staysDeleted)));
+    showAmaterasuMessageOn(messenger, l10n.staysDeleted);
   } catch (_) {
-    messenger.showSnackBar(SnackBar(content: Text(l10n.staysDeleteError)));
+    showAmaterasuMessageOn(messenger, l10n.staysDeleteError);
   }
 }

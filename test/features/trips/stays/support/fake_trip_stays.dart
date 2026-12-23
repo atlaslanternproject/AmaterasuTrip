@@ -1,6 +1,7 @@
 // Supporto ai test di Hotel/Alloggi: repository finto senza Firebase,
 // soggiorni di prova e l'app con i provider sostituiti.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:amaterasutrip/features/trips/stays/data/trip_stays_repository.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../budget/support/fake_budget_api.dart';
+import '../../../../support/amaterasu_expense_dialog.dart';
 
 export '../../budget/support/fake_budget_api.dart'
     show FakeBudgetApi, FakeDoc, eur;
@@ -190,3 +192,62 @@ Future<void> openStayDetails(WidgetTester tester) async {
   await tester.tap(find.text('Aggiungi dettagli'));
   await tester.pumpAndSettle();
 }
+
+/// The pencil of a stay: on the card of before, on the short card (2.0.0).
+String stayEditKey(String id) =>
+    amaterasuModuliAllineatiEnabled ? 'stay-quick-edit-$id' : 'stay-edit-$id';
+
+/// "Salva" of the editor on screen: the last step of the new stay in steps
+/// (2.0.0, amaterasuNuovoAlloggioEnabled) or the editor of always.
+String staySave() =>
+    find.byKey(const Key('stay-steps-step')).evaluate().isNotEmpty
+    ? 'stay-steps-save'
+    : 'stay-save';
+
+/// 2.0.0 (amaterasuModuliAllineatiEnabled): the short card shows little;
+/// the lines of the card of before are in the sheet of the stay (the › on
+/// the phone) or in the panel (a tap on the card, computer). Else nothing.
+Future<void> openStaySheet(WidgetTester tester, String id) async {
+  if (!amaterasuModuliAllineatiEnabled) return;
+  final quick = find.byKey(Key('stay-quick-detail-$id'));
+  final open = quick.evaluate().isNotEmpty
+      ? quick
+      : find.byKey(Key('stays-pick-$id'));
+  await tester.ensureVisible(open);
+  await tester.tap(open);
+  await tester.pumpAndSettle();
+}
+
+/// "Contatta" of a stay: on the card of before or on the short card.
+String stayContactKey(String id) =>
+    amaterasuModuliAllineatiEnabled ? 'stay-quick-contact-$id' : 'stay-contact';
+
+/// "Crea spesa" ([create]) or "Collega spesa esistente" of a stay: the
+/// buttons of the card of before, or the menu of the expense icon on the
+/// short card (2.0.0). Both run the same actions of the stay.
+Future<void> openStayExpense(
+  WidgetTester tester,
+  String id, {
+  required bool create,
+}) async {
+  if (amaterasuModuliAllineatiEnabled) {
+    final icon = find.byKey(Key('stay-quick-expense-$id'));
+    await tester.ensureVisible(icon);
+    await tester.tap(icon);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.text(create ? 'Crea spesa' : 'Collega spesa esistente').last,
+    );
+  } else {
+    final key = Key(
+      create ? 'stay-expense-create-$id' : 'stay-expense-link-$id',
+    );
+    await tester.ensureVisible(find.byKey(key));
+    await tester.tap(find.byKey(key));
+  }
+  await tester.pumpAndSettle();
+}
+
+/// What the "new expense" popup on screen received (see newExpenseDialog).
+NewExpenseDialog stayExpenseDialog(WidgetTester tester) =>
+    newExpenseDialog(tester);

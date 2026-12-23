@@ -3,6 +3,7 @@
 // basso o finestra centrale, doppia conferma e sezione a tendina.
 // Casi, ad esempio: "destructive confirm asks twice", "fold section shows the summary when closed".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_edit_button.dart';
@@ -65,7 +66,12 @@ void main() {
     expect(find.text('Modifica'), findsOneWidget);
     await pump(tester, AmaterasuEditButton(onPressed: () {}), width: 380);
     expect(find.text('Modifica'), findsNothing);
-    expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
+    expect(
+      find.byIcon(
+        amaterasuRoundedIconsEnabled ? Icons.edit_rounded : Icons.edit_outlined,
+      ),
+      findsOneWidget,
+    );
   });
 
   for (final width in [1000.0, 380.0]) {
@@ -91,7 +97,13 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      expect(find.byType(width < 600 ? BottomSheet : Dialog), findsOneWidget);
+      expect(
+        // 2.0.0 (amaterasuCentredPopupsEnabled): centred on every screen.
+        find.byType(
+          width < 600 && !amaterasuCentredPopupsEnabled ? BottomSheet : Dialog,
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.byKey(const Key('confirm-ok')));
       await tester.pumpAndSettle();
       expect(result, isNull);

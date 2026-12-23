@@ -3,12 +3,17 @@
 // selettore della vista, ricordata sul dispositivo.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_bar.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_sheet.dart';
-import '../data/trip_section_view_preferences.dart';
 import '../models/trip_section_view.dart';
 import 'trip_section_view_selector.dart';
+
+export 'trip_section_view_memory.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_fit_row.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// One group of choices; [selected] is the code of the chosen option and
 /// the first option is the default ("all" or the default order).
@@ -44,7 +49,16 @@ class TripSectionToolbar extends StatefulWidget {
     required this.onClear,
     this.shown,
     this.total,
+    this.listLabel,
+    this.views,
   });
+
+  /// Al posto di Card / Elenco (blocco D: Ricordi Diario / Foto, Checklist
+  /// Prima / Dopo).
+  final Widget? views;
+
+  /// Nome della vista Elenco (vedi TripSectionViewSelector.listLabel).
+  final String? listLabel;
 
   final String keyPrefix;
   final List<TripSectionFilterGroup> groups;
@@ -119,61 +133,75 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
           .firstOrNull;
     }
     return Align(
-      alignment: Alignment.topCenter,
+      alignment: AmaterasuLayout.listAlignment,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820),
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (groups.isNotEmpty)
-                AmaterasuFilterBar(
-                  keyPrefix: widget.keyPrefix,
-                  activeCount: groups.where((g) => g.isActive).length,
-                  shown: widget.shown,
-                  total: widget.total,
-                  sortLabel: sortLabel,
-                  onOpen: _open,
-                  onClear: widget.onClear,
-                  padding: const EdgeInsets.only(bottom: 8),
-                ),
-              TripSectionViewSelector(
-                keyPrefix: widget.keyPrefix,
-                view: widget.view,
-                onChanged: widget.onView,
-              ),
-            ],
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            0,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.legacy10,
           ),
+          child: amaterasuHeaderViewSwitchEnabled
+              ? _oneRow(sortLabel)
+              : Flex(
+                  // Step 6g: "Filtri" on the left and Card / Elenco on the right,
+                  // in one row (amaterasuHeaderViewSwitchEnabled).
+                  direction: amaterasuHeaderViewSwitchEnabled
+                      ? Axis.horizontal
+                      : Axis.vertical,
+                  crossAxisAlignment: amaterasuHeaderViewSwitchEnabled
+                      ? CrossAxisAlignment.center
+                      : CrossAxisAlignment.start,
+                  children: [
+                    if (groups.isNotEmpty)
+                      amaterasuHeaderViewSwitchEnabled
+                          ? Expanded(child: _filterBar(sortLabel))
+                          : _filterBar(sortLabel)
+                    else if (amaterasuHeaderViewSwitchEnabled)
+                      const Spacer(),
+                    _views,
+                  ],
+                ),
         ),
       ),
     );
   }
-}
 
-/// Loads and saves the chosen view of [section] for this user and trip.
-mixin TripSectionViewMemory<W extends StatefulWidget> on State<W> {
-  TripSectionView view = TripSectionView.cards;
+  Widget get _views =>
+      widget.views ??
+      TripSectionViewSelector(
+        keyPrefix: widget.keyPrefix,
+        view: widget.view,
+        onChanged: widget.onView,
+        listLabel: widget.listLabel,
+      );
 
-  String get viewSection;
-  String get viewTripId;
-  String? get viewUid;
+  /// Step 6g: "Filtri" on the left and Card / Elenco on the right, in one
+  /// row; lancio 2.0.0: Card / Elenco go below when "Filtri" would not fit.
+  Widget _oneRow(String? sortLabel) => AmaterasuFitRow(
+    start: widget.groups.isNotEmpty
+        ? _filterBar(sortLabel)
+        : const SizedBox.shrink(),
+    end: _views,
+  );
 
-  @override
-  void initState() {
-    super.initState();
-    final uid = viewUid;
-    if (uid == null) return;
-    TripSectionViewPreferences.load(viewSection, uid, viewTripId).then((saved) {
-      if (saved != null && mounted) setState(() => view = saved);
-    });
-  }
-
-  void changeView(TripSectionView value) {
-    setState(() => view = value);
-    final uid = viewUid;
-    if (uid != null) {
-      TripSectionViewPreferences.save(viewSection, uid, viewTripId, value);
-    }
+  Widget _filterBar(String? sortLabel) {
+    final groups = widget.groups;
+    return AmaterasuFilterBar(
+      keyPrefix: widget.keyPrefix,
+      activeCount: groups.where((g) => g.isActive).length,
+      shown: widget.shown,
+      total: widget.total,
+      sortLabel: sortLabel,
+      onOpen: _open,
+      onClear: widget.onClear,
+      padding: amaterasuHeaderViewSwitchEnabled
+          ? EdgeInsets.zero
+          : const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+    );
   }
 }

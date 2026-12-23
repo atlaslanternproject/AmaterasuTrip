@@ -39,7 +39,11 @@ summary() {
 # può partire mentre i file di lib/l10n sono in rigenerazione.
 flutter_pub_get() { flutter pub get && flutter gen-l10n; }
 flutter_analyze() { flutter analyze; }
+# I test girano due volte: con le novità accese (come il sito) e spente
+# (AMATERASU_ANTEPRIMA=false, la grafica di prima). Devono essere verdi
+# in tutte e due.
 flutter_tests() { flutter test; }
+flutter_tests_off() { flutter test --dart-define=AMATERASU_ANTEPRIMA=false; }
 l10n_check() { dart run tool/check_l10n.dart; }
 functions_lint() { npm --prefix functions run lint; }
 functions_build() { npm --prefix functions run build; }
@@ -47,6 +51,7 @@ functions_build() { npm --prefix functions run build; }
 node_tests() {
   local lib="$ROOT/functions/lib/account-deletion"
   node --test functions/test/budget-calc-parity.test.cjs \
+    functions/test/budget-v2-parity.test.cjs \
     functions/test/budget-history.test.cjs \
     functions/test/delete-trip-storage.test.cjs \
     functions/test/trip-duplication-policy.test.cjs \
@@ -55,6 +60,8 @@ node_tests() {
     functions/test/transport-zone-plan.test.cjs \
     functions/test/trip-weather.test.cjs \
     functions/test/audit-changes.test.cjs \
+    functions/test/budget-spending.test.cjs \
+    functions/test/budget-spending-backfill.test.cjs \
     functions/test/app-check-monitor.test.cjs || return 1
   # Questi test ricevono il percorso del file compilato come argomento.
   node functions/test/account-deletion-cleanup-orchestrator.test.cjs \
@@ -109,6 +116,15 @@ emu_declared_payment() {
     "node functions/test/budget-declared-payment.emulator.cjs"
 }
 
+# Regola dei 3 giorni (Spese v2): settleBudgetRevision e approveBudgetRevision
+# con lo stesso blocco che applica la modifica.
+emu_settle_revision() {
+  FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
+    firebase emulators:exec --config "$EMU_CONFIG" \
+    --project demo-amaterasu-revision --only firestore,auth,functions \
+    "node functions/test/budget-settle-revision.emulator.cjs"
+}
+
 # deleteTrip con le copertine in Storage (Firestore+Auth+Storage+Functions).
 # Cancellazione account (1.113.0): note, checklist personali e budget
 # privato dell'utente eliminati, uscita dai membri, proprietario fermato.
@@ -136,7 +152,8 @@ emu_delete_trip_storage_down() {
 
 step "flutter pub get e gen-l10n" flutter_pub_get
 step "flutter analyze" flutter_analyze
-step "flutter test" flutter_tests
+step "flutter test (novità accese)" flutter_tests
+step "flutter test (novità spente)" flutter_tests_off
 step "controllo traduzioni (l10n)" l10n_check
 step "functions: lint" functions_lint
 step "functions: build" functions_build
@@ -147,6 +164,7 @@ step "emulatore: integrazione budget" emu_budget_rc
 step "emulatore: regole Storage" emu_storage_rules
 step "emulatore: regole Firestore e soggiorni" emu_firestore_rules
 step "emulatore: segna come pagato" emu_declared_payment
+step "emulatore: regola dei 3 giorni" emu_settle_revision
 step "emulatore: cancellazione account e dati di viaggio" emu_account_deletion
 step "emulatore: deleteTrip e copertine" emu_delete_trip_storage
 step "emulatore: deleteTrip con Storage in errore" emu_delete_trip_storage_down

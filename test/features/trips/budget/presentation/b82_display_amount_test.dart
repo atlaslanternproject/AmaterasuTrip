@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
+import '../../../../support/soldi_v2.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_display_amount.dart';
 
 void main() {
@@ -33,7 +34,7 @@ void main() {
       ),
     );
 
-    expect(find.text('12,50 EUR'), findsOneWidget);
+    expect(find.text(soldi('12,50 EUR', '12,50$nb€')), findsOneWidget);
     expect(find.textContaining('Originale'), findsNothing);
   });
 
@@ -49,7 +50,7 @@ void main() {
       ),
     );
 
-    expect(find.text('12,50 EUR'), findsOneWidget);
+    expect(find.text(soldi('12,50 EUR', '12,50$nb€')), findsOneWidget);
     expect(find.textContaining('Original'), findsNothing);
   });
 
@@ -74,8 +75,11 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.text('15000 JPY'), findsOneWidget);
-    expect(find.text('Originale: 100,00 EUR'), findsOneWidget);
+    expect(find.text(soldi('15000 JPY', '15.000$nb¥')), findsOneWidget);
+    expect(
+      find.text(soldi('Originale: 100,00 EUR', 'Originale: 100$nb€')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('missing exchange rate never fabricates a value', (tester) async {
@@ -93,7 +97,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('— JPY'), findsOneWidget);
-    expect(find.text('Originale: 100,00 EUR'), findsOneWidget);
+    expect(
+      find.text(soldi('Originale: 100,00 EUR', 'Originale: 100$nb€')),
+      findsOneWidget,
+    );
     expect(find.text('Tasso di cambio non disponibile'), findsOneWidget);
   });
 }

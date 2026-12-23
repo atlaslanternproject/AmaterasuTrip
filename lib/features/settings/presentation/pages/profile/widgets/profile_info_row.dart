@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class ProfileInfoRow extends StatelessWidget {
   const ProfileInfoRow({
@@ -25,29 +26,40 @@ class ProfileInfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.md,
+        vertical: AmaterasuSpacing.legacy15,
+      ),
       child: Row(
         crossAxisAlignment: alignTop
             ? CrossAxisAlignment.start
             : CrossAxisAlignment.center,
         children: [
           Padding(
-            padding: EdgeInsets.only(top: alignTop ? 2 : 0),
+            padding: EdgeInsets.only(
+              top: alignTop ? AmaterasuSpacing.legacy2 : 0,
+            ),
             child: Icon(icon, color: _accentColor, size: 21),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   label,
-                  style: const TextStyle(color: _subtitleColor, fontSize: 12),
+                  style: const TextStyle(
+                    color: _subtitleColor,
+                    fontSize: AmaterasuTextSize.label,
+                  ),
                 ),
                 const SizedBox(height: AmaterasuSpacing.xs),
                 Text(
                   value,
-                  style: const TextStyle(color: _titleColor, fontSize: 15),
+                  style: const TextStyle(
+                    color: _titleColor,
+                    fontSize: AmaterasuTextSize.legacy15,
+                  ),
                 ),
               ],
             ),

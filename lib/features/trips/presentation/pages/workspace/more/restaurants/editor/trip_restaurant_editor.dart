@@ -2,6 +2,7 @@
 // (compila anche telefono e sito), stato, cucina e prezzo, prenotazione,
 // contatti, costo e note.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -28,6 +29,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_restaurant_entry.dart';
 import 'trip_restaurant_draft.dart';
 import 'trip_restaurant_food_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 part 'trip_restaurant_editor_parts.dart';
 
@@ -101,7 +103,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'restaurant',
       title: d.isNew
           ? l10n.restaurantEditorNewTitle
@@ -139,43 +141,14 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
           notes: d.allergenNotes,
           onChanged: _changed,
         ),
-        TripSectionBlock(
-          title: l10n.restaurantBlockReservation,
-          detail: true,
-          icon: Icons.event_seat_outlined,
-          children: [
-            TripSectionDayButton(
-              fieldKey: 'restaurant-day',
-              label: l10n.reservationDay,
-              value: d.reservationDate,
-              onChanged: (v) => setState(() => d.reservationDate = v),
-              onClear: () => setState(() => d.reservationDate = null),
-            ),
-            TripSectionTimeButton(
-              fieldKey: 'restaurant-time',
-              label: l10n.reservationTime,
-              value: d.reservationTime,
-              onChanged: (v) => setState(() => d.reservationTime = v),
-            ),
-            AmaterasuZoneField(
-              keyPrefix: 'restaurant',
-              label: l10n.zoneLabel,
-              value: d.zone,
-              onChanged: (v) => setState(() => d.zone = v),
-            ),
-            _text(
-              'party',
-              d.partySize,
-              l10n.restaurantParty,
-              max: 3,
-              type: TextInputType.number,
-            ),
-          ],
-        ),
+        _reservationBlock(l10n, d),
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
+          summary: _costSummary(d),
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'restaurant',
@@ -186,8 +159,11 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         ),
         TripSectionBlock(
           title: l10n.sectionsBlockNotes,
+          summary: _notesSummary(d),
           detail: true,
-          icon: Icons.notes_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
           children: [
             _text('notes', d.notes, l10n.sectionsNotes, max: 10000, lines: 2),
           ],

@@ -555,6 +555,14 @@ service cloud.firestore {
         }
       }
 
+      // "Hai speso X · gruppo Y" (terzo giro, blocco E, NON pubblicata): il
+      // riepilogo lo scrive solo il server (updateBudgetSpending); ognuno
+      // legge soltanto il suo documento, nessuno lo scrive dall'app.
+      match /budgetSpending/{uid} {
+        allow get: if budgetActiveMember() && request.auth.uid == uid;
+        allow list, create, update, delete: if false;
+      }
+
       // Budget 2 (v1.109.0): planned amounts per category, compared with
       // the expenses in the app (no money calculation, no balance).
       function validBudgetPlan(data) {
@@ -905,6 +913,18 @@ service cloud.firestore {
       // Useful links (v1.34.0): up to 10 web addresses (2048 characters
       // each in the app), checked together with one pattern to stay far
       // from the 1000-operation limit.
+      // Origin of an element made from another section (v1.124.0): a
+      // restaurant or a place from a bucket list activity, a shopping item
+      // from a checklist entry (with its list). Only a link, like the
+      // source of an expense.
+      function sectionOrigin(data) {
+        return data.get('originSection', 'bucketList')
+            in ['bucketList', 'checklists']
+          && data.get('originId', 'x').matches('^[A-Za-z0-9_-]{1,200}$')
+          && data.get('originParentId', 'x').matches('^[A-Za-z0-9_-]{1,128}$')
+          && (('originSection' in data) == ('originId' in data));
+      }
+
       function sectionLinks(data) {
         return !('usefulLinks' in data)
           || (data.usefulLinks is list
@@ -1151,9 +1171,11 @@ service cloud.firestore {
           'reservationDate', 'reservationTime', 'partySize',
           'notes', 'votes', 'allergens', 'allergenNotes', 'diets',
           'triedRating', 'triedNote',
-          'usefulLinks', 'zone', 'zoneCity', 'customCategories'
+          'usefulLinks', 'zone', 'zoneCity', 'customCategories',
+          'originSection', 'originId'
         ])
           && sectionLinks(data)
+          && sectionOrigin(data)
           && sectionCategories(data)
           && sectionName(data, 'name', 200)
           && data.status in ['toTry', 'booked', 'tried']
@@ -1238,9 +1260,11 @@ service cloud.firestore {
           'mapsUrl', 'notes', 'phone', 'website',
           'priority', 'visited', 'visitMinutes', 'ticketsUrl', 'area',
           'plannedDay',
-          'usefulLinks', 'customCategories'
+          'usefulLinks', 'customCategories',
+          'originSection', 'originId'
         ])
           && sectionLinks(data)
+          && sectionOrigin(data)
           && sectionCategories(data)
           && sectionName(data, 'name', 200)
           && data.category in [
@@ -1388,9 +1412,11 @@ service cloud.firestore {
           'name', 'bought', 'forUid', 'where',
           'actualCostMinorUnits', 'actualCostCurrency', 'notes',
           'forText', 'priority', 'boughtByUid',
-          'usefulLinks', 'customCategories'
+          'usefulLinks', 'customCategories',
+          'originSection', 'originId', 'originParentId'
         ])
           && sectionLinks(data)
+          && sectionOrigin(data)
           && sectionCategories(data)
           && sectionName(data, 'name', 200)
           && data.bought is bool

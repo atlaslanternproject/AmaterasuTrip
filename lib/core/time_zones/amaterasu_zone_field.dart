@@ -11,6 +11,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_zone_clock.dart';
 import 'amaterasu_zone_search.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Chosen zone: IANA name and the city written for the user.
 class AmaterasuZoneValue {
@@ -126,11 +128,11 @@ class _ZoneSheetState extends ConsumerState<_ZoneSheet> {
             l10n.zoneSheetTitle,
             style: const TextStyle(
               color: AmaterasuColors.textCream,
-              fontSize: 18,
+              fontSize: AmaterasuTextSize.legacy18,
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AmaterasuSpacing.sm2),
           TextField(
             key: Key('$p-zone-search'),
             controller: _query,
@@ -152,10 +154,10 @@ class _ZoneSheetState extends ConsumerState<_ZoneSheet> {
             l10n.zoneSource,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
-              fontSize: 12,
+              fontSize: AmaterasuTextSize.label,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AmaterasuSpacing.sm),
           if (_results != null)
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 360),
@@ -164,14 +166,14 @@ class _ZoneSheetState extends ConsumerState<_ZoneSheet> {
                 builder: (context, snap) {
                   if (snap.connectionState != ConnectionState.done) {
                     return const Padding(
-                      padding: EdgeInsets.all(16),
+                      padding: EdgeInsets.all(AmaterasuSpacing.md),
                       child: Center(child: AmaterasuLoader()),
                     );
                   }
                   final list = snap.data ?? const [];
                   if (snap.hasError || list.isEmpty) {
                     return Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
                       child: Text(
                         snap.hasError
                             ? l10n.zoneSearchError

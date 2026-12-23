@@ -36,6 +36,12 @@ extension _TripSectionListItem<T extends TripSectionItem>
               buttonKey: Key('$keyPrefix-quick-itinerary-${item.id}'),
             ),
       launch: launch,
+      // Blocco C: sul computer la scheda sta nel pannello a destra.
+      showDetail:
+          !amaterasuInfoPanelEnabled ||
+          AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) !=
+              AmaterasuFormat.desktop,
+      onDetail: () => _openDetail(item),
       menu: TripSectionMenu(
         keyPrefix: keyPrefix,
         id: item.id,
@@ -61,6 +67,12 @@ extension _TripSectionListItem<T extends TripSectionItem>
         actions: actions,
         launch: launch,
         onEdit: () => onEdit(item),
+        // Ottavo giro, blocco F: the panel on the right adds the rest.
+        summary:
+            amaterasuPannelloAggiungeEnabled &&
+            amaterasuInfoPanelEnabled &&
+            AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+                AmaterasuFormat.desktop,
         footer: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -3,6 +3,7 @@
 // di check-in e check-out con le notti, indirizzo, stato, codice, note e
 // link. Sola lettura, nessun dato dell'alloggio cambiato.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
@@ -13,11 +14,17 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_stay_info_lines.dart';
 import 'trip_stay_labels.dart';
 
 /// The Info card of [stay], built like the cards of the new sections.
-TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
+TripSectionEntry tripStayInfoEntry(
+  BuildContext context,
+  TripStay stay, {
+  List<String> guestNames = const [],
+}) {
   final l10n = AppLocalizations.of(context)!;
   String when(DateTime day, String? time) => [
     AmaterasuDates.day(context, day),
@@ -26,10 +33,13 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
   return TripSectionEntry(
     id: stay.id,
     icon: TripStayLabels.typeIcon(stay.type),
-    title: stay.name,
+    title: stay.shownName,
     subtitle: [
       ?stay.address,
       if (stay.address == null) ?stay.city,
+      // Lancio 2.0.0: "Kyoto, Giappone" as on the card of before.
+      if (stay.address == null && amaterasuModuliAllineatiEnabled)
+        ?stay.country,
     ].join(', ').ifEmpty,
     highlight:
         '${l10n.staysCheckIn} ${when(stay.checkInDate, stay.checkInTime)} · '
@@ -46,18 +56,32 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
           color: AmaterasuColors.accentGold,
         ),
     ],
-    lines: [
-      if (stay.confirmationCode case final code?)
-        TripSectionLine(
-          Icons.confirmation_number_outlined,
-          l10n.staysConfirmationCode(code),
-        ),
-      if (stay.notes case final notes?)
-        TripSectionLine(Icons.notes_rounded, notes),
-    ],
+    // Lancio 2.0.0: the short card no longer shows these, so the sheet does.
+    lines: amaterasuModuliAllineatiEnabled
+        ? [
+            ...tripStayInfoLines(stay, l10n, guestNames),
+            if (stay.notes case final notes?)
+              TripSectionLine(Icons.notes_rounded, notes),
+          ]
+        : [
+            if (stay.confirmationCode case final code?)
+              TripSectionLine(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.confirmation_number_rounded
+                    : Icons.confirmation_number_outlined),
+                l10n.staysConfirmationCode(code),
+              ),
+            if (stay.notes case final notes?)
+              TripSectionLine(Icons.notes_rounded, notes),
+          ],
     links: [
       if (stay.bookingUrl case final url?) (l10n.staysInfoBooking, url),
-      if (stay.propertyUrl case final url?) (stay.name, url),
+      // Settimo giro (P51): the same name as on the card.
+      if (stay.propertyUrl case final url?)
+        (
+          amaterasuModuliAllineatiEnabled ? l10n.staysLinkProperty : stay.name,
+          url,
+        ),
     ],
     photoPlaceId: stay.googlePlaceId,
   );

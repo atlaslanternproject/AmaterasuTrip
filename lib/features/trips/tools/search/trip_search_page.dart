@@ -4,6 +4,7 @@
 // e mette in risalto l'elemento (2b).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,6 +16,8 @@ import 'trip_search_parts.dart';
 import 'trip_search_recent.dart';
 import 'trip_search_results.dart';
 import 'trip_search_sources.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripSearchPage extends ConsumerStatefulWidget {
   const TripSearchPage({super.key, required this.tripId});
@@ -75,13 +78,21 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
     final l10n = AppLocalizations.of(context)!;
     final query = _field.text.trim();
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.searchTitle,
+              subtitle: amaterasuToolsV2Enabled
+                  ? Text(
+                      l10n.searchSubtitle,
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
               action: IconButton(
                 key: const Key('search-refresh'),
                 tooltip: l10n.searchRefresh,
@@ -94,9 +105,16 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.md,
+                0,
+                AmaterasuSpacing.md,
+                AmaterasuSpacing.sm,
+              ),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 820),
+                constraints: const BoxConstraints(
+                  maxWidth: AmaterasuLayout.listMaxWidth,
+                ),
                 child: TextField(
                   key: const Key('search-field'),
                   controller: _field,
@@ -110,6 +128,7 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
                     suffixIcon: query.isEmpty
                         ? null
                         : IconButton(
+                            tooltip: AppLocalizations.of(context)!.uiClear,
                             key: const Key('search-clear'),
                             onPressed: () => setState(_field.clear),
                             icon: const Icon(Icons.close_rounded),
@@ -122,7 +141,9 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: query.isEmpty
                       ? TripSearchStart(
                           recent: _recent,

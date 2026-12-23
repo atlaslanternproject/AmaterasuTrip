@@ -4,10 +4,15 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_search_sources.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSearchStart extends StatelessWidget {
   const TripSearchStart({
@@ -25,14 +30,19 @@ class TripSearchStart extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         Text(
           l10n.searchStart,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
         if (recent.isNotEmpty) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AmaterasuSpacing.md),
           Row(
             children: [
               Expanded(
@@ -86,24 +96,24 @@ class TripSearchResultTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
       child: Material(
         color: AmaterasuColors.surfaceRaised,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.md),
           side: const BorderSide(color: AmaterasuColors.borderWarm),
         ),
         child: InkWell(
           key: Key('search-result-${doc.section.name}-${doc.id}'),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.md),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(doc.section.icon, color: AmaterasuColors.accentBudget),
-                const SizedBox(width: 12),
+                const SizedBox(width: AmaterasuSpacing.sm2),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,17 +122,20 @@ class TripSearchResultTile extends StatelessWidget {
                         doc.title,
                         style: const TextStyle(
                           color: AmaterasuColors.textPrimary,
-                          fontSize: 15,
+                          fontSize: AmaterasuTextSize.legacy15,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text(
-                        doc.section.label(l10n),
-                        style: const TextStyle(
-                          color: AmaterasuColors.textMuted,
-                          fontSize: 12,
+                      // Ottavo giro, blocco H: the group title says it.
+                      if (!(amaterasuUnaVoltaEnabled &&
+                          amaterasuToolsV2Enabled))
+                        Text(
+                          doc.section.label(l10n),
+                          style: const TextStyle(
+                            color: AmaterasuColors.textMuted,
+                            fontSize: AmaterasuTextSize.label,
+                          ),
                         ),
-                      ),
                       if (snippet != doc.title)
                         Text(
                           snippet,
@@ -130,7 +143,7 @@ class TripSearchResultTile extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: AmaterasuColors.textSecondary,
-                            fontSize: 13,
+                            fontSize: AmaterasuTextSize.bodySmall,
                           ),
                         ),
                     ],

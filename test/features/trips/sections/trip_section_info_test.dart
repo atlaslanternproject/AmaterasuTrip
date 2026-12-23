@@ -2,6 +2,7 @@
 // azioni rapide apre una card semplice con titolo, luogo, date e righe,
 // senza entrare in Modifica e senza chiedere foto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_quick_actions.dart';
 import 'package:flutter/material.dart';
@@ -32,8 +33,24 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tapKey(tester, 'reservation-quick-info-r1');
-    expect(find.byKey(const Key('reservation-info-r1')), findsOneWidget);
+    // Blocco C: the arrow at the end of the row opens the same sheet.
+    await tapKey(
+      tester,
+      amaterasuInfoSheetEnabled
+          ? 'reservation-quick-detail-r1'
+          : 'reservation-quick-info-r1',
+    );
+    // Blocco C: the sheet is the common TripSectionDetail.
+    expect(
+      find.byKey(
+        Key(
+          amaterasuInfoSheetEnabled
+              ? 'reservation-detail-r1'
+              : 'reservation-info-r1',
+        ),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Arashiyama'), findsOneWidget);
     expect(find.text('11 apr · 09:00'), findsOneWidget);
     expect(find.text('Codice AB12'), findsOneWidget);

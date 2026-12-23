@@ -4,6 +4,8 @@
 // barrata e sotto c'è cosa si è fatto davvero.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -14,19 +16,28 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_label
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import 'trip_itinerary_thumb.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 export 'trip_itinerary_thumb.dart';
 
 /// Title of an item as shown: "Partenza da Venezia" for a transport part.
-String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) =>
-    switch (i.part) {
-      TripItineraryPart.departure => l10n.itineraryPartDeparture(i.title),
-      TripItineraryPart.stop => l10n.itineraryPartStop(i.title),
-      TripItineraryPart.arrival => l10n.itineraryPartArrival(i.title),
-      TripItineraryPart.checkIn => l10n.itineraryPartCheckIn(i.title),
-      TripItineraryPart.checkOut => l10n.itineraryPartCheckOut(i.title),
-      null => i.title,
-    };
+String tripItineraryTitle(AppLocalizations l10n, TripItineraryItem i) {
+  final name = amaterasuShownName(i.title);
+  return switch (i.part) {
+    TripItineraryPart.departure => l10n.itineraryPartDeparture(name),
+    TripItineraryPart.stop =>
+      amaterasuParoleItinerarioEnabled
+          ? l10n.itineraryPartStopG(name)
+          : l10n.itineraryPartStop(name),
+    TripItineraryPart.arrival => l10n.itineraryPartArrival(name),
+    TripItineraryPart.checkIn => l10n.itineraryPartCheckIn(name),
+    TripItineraryPart.checkOut => l10n.itineraryPartCheckOut(name),
+    null => name,
+  };
+}
 
 class TripItineraryTile extends StatelessWidget {
   const TripItineraryTile({
@@ -78,19 +89,29 @@ class TripItineraryTile extends StatelessWidget {
     final changed = i.actual != null;
     final meta = [
       if (i.time != null) AmaterasuDates.time(context, i.time!),
-      i.zone ?? l10n.itineraryNoZone,
+      // Nono giro, blocco G: no "Senza zona" when there is no zone.
+      if (i.zone != null || !amaterasuParoleItinerarioEnabled)
+        i.zone ?? l10n.itineraryNoZone,
       if (i.endDay != null)
         l10n.itineraryUntil(AmaterasuDates.day(context, i.endDay!)),
-      tripItinerarySectionLabel(l10n, i),
+      // P23: the section name never breaks in two lines.
+      amaterasuPiccoliEnabled
+          ? tripItinerarySectionLabel(l10n, i).replaceAll(' ', '\u00A0')
+          : tripItinerarySectionLabel(l10n, i),
     ].join(' · ');
     final title = tripItineraryTitle(l10n, i);
     return Container(
       key: Key('itinerary-item-${i.id}'),
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(10, 10, 2, 10),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy10,
+        AmaterasuSpacing.legacy10,
+        AmaterasuSpacing.legacy2,
+        AmaterasuSpacing.legacy10,
+      ),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceWarm,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
@@ -106,16 +127,20 @@ class TripItineraryTile extends StatelessWidget {
                   top: -6,
                   child: Container(
                     key: Key('itinerary-number-${i.id}'),
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AmaterasuSpacing.legacy6,
+                    ),
                     decoration: BoxDecoration(
                       color: AmaterasuColors.accentBudget,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(
+                        AmaterasuRadius.legacy10,
+                      ),
                     ),
                     child: Text(
                       '$number',
                       style: const TextStyle(
                         color: AmaterasuColors.textPrimary,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -123,7 +148,7 @@ class TripItineraryTile extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AmaterasuSpacing.sm2),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,12 +173,12 @@ class TripItineraryTile extends StatelessWidget {
                   meta,
                   style: const TextStyle(
                     color: AmaterasuColors.textMuted,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                   ),
                 ),
                 if (i.status != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.only(top: AmaterasuSpacing.xs),
                     child: TripSectionChip(
                       label: TripSectionLabels.status(i.status!, l10n),
                       color: TripSectionLabels.statusColor(i.status!),
@@ -195,7 +220,7 @@ class TripItineraryTile extends StatelessWidget {
               key: Key('itinerary-info-${i.id}'),
               tooltip: l10n.sectionsInfo,
               color: AmaterasuColors.textSecondary,
-              icon: const Icon(Icons.info_outline_rounded),
+              icon: Icon(tripSectionDetailIcon),
               onPressed: onInfo,
             ),
           AmaterasuEditButton(

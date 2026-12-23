@@ -35,6 +35,7 @@ Note:
 | Frankfurter (cambi BCE) | app: budget_fx_service.dart (cache in memoria); server: budget-fx-helpers.ts | spese in valuta diversa | gratuito, nessuna chiave |
 | Google Drive API (scope drive.file) | archivio del viaggio | creazione viaggio e impostazioni | gratuito (quota per progetto ampia) |
 | Google Sign-In / Firebase Auth | accesso | login | gratuito (Spark/Blaze) |
+| version.json del nostro Hosting (avviso "Nuova versione disponibile", spento finché non c'è l'ok) | app: lib/core/update/ | tornando sulla scheda del sito, al massimo ogni 30 minuti | circa 0 €: un file di ~100 byte dal nostro Hosting |
 
 ## 3. Firebase
 | Voce | Dove | Letture per sessione (normale / peggiore) |

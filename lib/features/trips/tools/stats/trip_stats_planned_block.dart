@@ -10,6 +10,8 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stats_data.dart';
 import 'trip_stats_planned.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripStatsPlannedBlock extends StatelessWidget {
   const TripStatsPlannedBlock({super.key, required this.data});
@@ -37,7 +39,9 @@ class TripStatsPlannedBlock extends StatelessWidget {
         for (final r in rows)
           Padding(
             key: Key('stats-planned-${r.section}'),
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.symmetric(
+              vertical: AmaterasuSpacing.legacy6,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -65,7 +69,7 @@ class TripStatsPlannedBlock extends StatelessWidget {
                     l10n.statsPlannedPartial,
                     style: const TextStyle(
                       color: AmaterasuColors.textMuted,
-                      fontSize: 12,
+                      fontSize: AmaterasuTextSize.label,
                     ),
                   ),
               ],
@@ -75,7 +79,7 @@ class TripStatsPlannedBlock extends StatelessWidget {
           l10n.statsPlannedNote,
           style: const TextStyle(
             color: AmaterasuColors.textMuted,
-            fontSize: 12,
+            fontSize: AmaterasuTextSize.label,
           ),
         ),
       ],

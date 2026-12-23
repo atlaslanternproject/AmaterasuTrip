@@ -3,6 +3,7 @@
 // ricavano nome e coordinate se ci sono), contatti (telefono e sito,
 // compilati da Google), categoria e note, dati della visita.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -26,6 +27,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../widgets/trip_saved_place_entry.dart';
 import 'trip_saved_place_draft.dart';
 import 'trip_saved_place_visit_block.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSavedPlaceEditor extends StatefulWidget {
   const TripSavedPlaceEditor({
@@ -96,7 +98,7 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
     final l10n = AppLocalizations.of(context)!;
     final d = _draft;
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'saved-place',
       title: d.isNew
           ? l10n.savedPlaceEditorNewTitle
@@ -107,7 +109,9 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
       children: [
         TripSectionBlock(
           title: l10n.savedPlaceBlockPlace,
-          icon: Icons.place_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.place_rounded
+              : Icons.place_outlined),
           children: [
             TripSectionPlaceField(
               keyPrefix: 'saved-place',
@@ -151,7 +155,9 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
         ),
         TripSectionBlock(
           title: l10n.savedPlaceBlockCategory,
-          icon: Icons.category_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.category_rounded
+              : Icons.category_outlined),
           children: [
             TripSectionChoices<TripSavedPlaceCategory>(
               keyPrefix: 'saved-place-category',
@@ -162,7 +168,7 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
               selected: d.category,
               onChanged: (c) => setState(() => d.category = c ?? d.category),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               key: const Key('saved-place-notes'),
               controller: d.notes,

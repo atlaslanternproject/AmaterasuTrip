@@ -1,8 +1,8 @@
-// Pagina Mappa (solo lettura): TUTTI gli elementi con posizione di ogni
-// sezione del viaggio, letti una volta all'apertura ("Aggiorna" rilegge);
-// filtri condivisi (sezione, giorno, stato, persona): con un giorno scelto
-// gli elementi senza giorno restano visibili ma attenuati.
+// Pagina Mappa (solo lettura): tutti gli elementi con posizione, letti
+// all'apertura ("Aggiorna" rilegge), filtri condivisi e ricerca locale;
+// "Vicino a me" con amaterasuPhasesV2Enabled (trip_map_near_sheet.dart).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,8 +17,13 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'trip_map_search_row.dart';
+import 'trip_map_point.dart';
 import 'trip_map_sources.dart';
+import 'trip_map_near_sheet.dart';
 import 'trip_map_view.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_error_box.dart';
 
 class TripMapScreen extends ConsumerStatefulWidget {
   const TripMapScreen({super.key, required this.tripId});
@@ -31,6 +36,9 @@ class TripMapScreen extends ConsumerStatefulWidget {
 
 class _TripMapScreenState extends ConsumerState<TripMapScreen> {
   final _filters = ValueNotifier(const TripItineraryFilters());
+
+  /// Blocco E: ricerca locale tra i posti già letti (nessuna chiamata).
+  String _query = '';
 
   @override
   void dispose() {
@@ -48,49 +56,99 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
         : TripItineraryLogic.days(trip.startDate, trip.endDate);
     final names = ref.watch(tripStaysMemberNamesProvider(widget.tripId));
     final f = _filters.value;
+    void openFilters() => showTripItineraryFilters(
+      context,
+      filters: _filters,
+      names: names,
+      days: days,
+      inItineraryFilter: true,
+      onChanged: (v) => setState(() => _filters.value = v),
+    );
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.tripMapTitle,
+              subtitle: amaterasuItineraryV2Enabled
+                  ? Text(
+                      l10n.mapSubtitle,
+                      style: const TextStyle(
+                        color: AmaterasuColors.textSecondary,
+                      ),
+                    )
+                  : null,
               actions: [
+                if (amaterasuPhasesV2Enabled)
+                  IconButton(
+                    key: const Key('map-near-me'),
+                    tooltip: l10n.mapNearMe,
+                    icon: const Icon(
+                      Icons.near_me_rounded,
+                      color: AmaterasuColors.textPrimary,
+                    ),
+                    onPressed: () => showTripMapNear(
+                      context,
+                      data.asData?.value.points ?? const [],
+                    ),
+                  ),
                 IconButton(
                   key: const Key('map-refresh'),
                   tooltip: l10n.searchRefresh,
                   icon: const Icon(
-                    Icons.refresh,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.refresh_rounded
+                        : Icons.refresh),
                     color: AmaterasuColors.textPrimary,
                   ),
                   onPressed: () =>
                       ref.invalidate(tripMapDataProvider(widget.tripId)),
                 ),
-                AmaterasuFilterIconButton(
-                  keyPrefix: 'itinerary',
-                  activeCount: f.count,
-                  onPressed: () => showTripItineraryFilters(
-                    context,
-                    filters: _filters,
-                    names: names,
-                    days: days,
-                    inItineraryFilter: true,
-                    onChanged: (v) => setState(() => _filters.value = v),
+                if (!amaterasuPiuFiltriEnabled)
+                  AmaterasuFilterIconButton(
+                    keyPrefix: 'itinerary',
+                    activeCount: f.count,
+                    onPressed: openFilters,
                   ),
-                ),
               ],
             ),
+            if (amaterasuItineraryV2Enabled)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AmaterasuSpacing.md,
+                  vertical: AmaterasuSpacing.xs,
+                ),
+                child: TripMapSearchRow(
+                  activeFilters: f.count,
+                  onFilters: openFilters,
+                  onClear: () => setState(
+                    () => _filters.value = const TripItineraryFilters(),
+                  ),
+                  onQuery: (v) => setState(() => _query = v),
+                ),
+              ),
             Expanded(
               child: data.when(
                 loading: () => const Center(child: AmaterasuLoader()),
                 error: (_, _) => Center(
-                  child: TextButton(
-                    key: const Key('map-retry'),
-                    onPressed: () =>
-                        ref.invalidate(tripMapDataProvider(widget.tripId)),
-                    child: Text('${l10n.mapError} ${l10n.mapRetry}'),
-                  ),
+                  // Quinto giro, blocco H: the common error box.
+                  child: amaterasuKitPaginaEnabled
+                      ? AmaterasuErrorBox(
+                          key: const Key('map-retry'),
+                          message: l10n.mapError,
+                          onRetry: () => ref.invalidate(
+                            tripMapDataProvider(widget.tripId),
+                          ),
+                        )
+                      : TextButton(
+                          key: const Key('map-retry'),
+                          onPressed: () => ref.invalidate(
+                            tripMapDataProvider(widget.tripId),
+                          ),
+                          child: Text('${l10n.mapError} ${l10n.mapRetry}'),
+                        ),
                 ),
                 data: (d) {
                   // Read only while the filter is on (no listener otherwise).
@@ -111,7 +169,8 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                         };
                   final shown = [
                     for (final p in d.points)
-                      if (f.matchesPoint(p)) p,
+                      if (f.matchesPoint(p) && tripMapPointMatches(p, _query))
+                        p,
                   ];
                   return TripMapView(
                     tripId: widget.tripId,
@@ -127,6 +186,7 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                           p.id,
                     },
                     withoutPosition: d.withoutPosition,
+                    infoPanel: true,
                   );
                 },
               ),

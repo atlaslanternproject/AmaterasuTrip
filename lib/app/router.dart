@@ -6,6 +6,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/c
 import 'package:amaterasutrip/features/auth/presentation/pages/auth_gate.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
+import 'package:amaterasutrip/app/trip_go_route.dart';
 
 import 'package:amaterasutrip/core/changelog/amaterasu_whats_new_gate.dart';
 import '../core/navigation/invite_auth_return.dart';
@@ -51,6 +52,7 @@ import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/settings/presentation/pages/profile/profile_page.dart';
 import '../features/settings/presentation/pages/language/language_page.dart';
 import '../features/settings/presentation/pages/appearance/appearance_page.dart';
+import '../features/settings/presentation/pages/accessibility/accessibility_page.dart';
 import '../features/support/presentation/compliance_page.dart';
 import '../features/support/presentation/support_page.dart';
 import '../features/trips/tools/convert/trip_convert_page.dart';
@@ -58,6 +60,7 @@ import '../features/trips/tools/country_info/trip_country_info_page.dart';
 import '../features/trips/tools/weather/trip_weather_page.dart';
 import '../features/trips/tools/audit/trip_audit_page.dart';
 import '../features/trips/tools/export/trip_export_page.dart';
+import '../features/trips/tools/export/trip_calendar_page.dart';
 import '../features/trips/tools/search/trip_search_page.dart';
 import '../features/trips/tools/stats/trip_stats_page.dart';
 import '../features/settings/presentation/pages/account/account_page.dart';
@@ -235,6 +238,11 @@ final amaterasuRouter = GoRouter(
                     return const AppearancePage();
                   },
                 ),
+                // Blocco G: Accessibilità (decisione 8).
+                GoRoute(
+                  path: 'accessibility',
+                  builder: (context, state) => const AccessibilityPage(),
+                ),
                 GoRoute(
                   path: 'support',
                   builder: (context, state) => const SupportPage(),
@@ -318,7 +326,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // PANORAMICA VIAGGIO
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -330,7 +338,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ITINERARIO
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/itinerary',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -342,7 +350,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // BUCKET LIST
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/bucket-list',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -358,7 +366,7 @@ final amaterasuRouter = GoRouter(
         // ======================================================
         // ALTRO
         // ======================================================
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -370,7 +378,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > MAPPA
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/map',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -382,7 +390,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > SPESE
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/expenses',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -394,7 +402,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > RISTORANTI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/restaurants',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -406,7 +414,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > HOTEL / ALLOGGI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/hotels',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -418,7 +426,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > SHOPPING
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/shopping',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -431,53 +439,59 @@ final amaterasuRouter = GoRouter(
         // ALTRO > CHECKLIST (elenco e singola lista)
         // ------------------------------------------------------
         // ALTRO > CONVERTI (nuova tappa 1)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/convert',
           builder: (context, state) =>
               TripConvertPage(tripId: state.pathParameters['tripId']!),
         ),
         // ALTRO > METEO (nuova tappa 1b)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/weather',
           builder: (context, state) =>
               TripWeatherPage(tripId: state.pathParameters['tripId']!),
         ),
         // ALTRO > INFO PAESE (nuova tappa 1c)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/country-info',
           builder: (context, state) =>
               TripCountryInfoPage(tripId: state.pathParameters['tripId']!),
         ),
         // ALTRO > CERCA (nuova tappa 2)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/search',
           builder: (context, state) =>
               TripSearchPage(tripId: state.pathParameters['tripId']!),
         ),
         // ALTRO > ESPORTA (nuova tappa 3)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/export',
           builder: (context, state) =>
               TripExportPage(tripId: state.pathParameters['tripId']!),
         ),
+        // STRUMENTI > AGGIUNGI AL CALENDARIO (blocco F, decisione 16)
+        tripGoRoute(
+          path: '/trips/:tripId/more/calendar',
+          builder: (context, state) =>
+              TripCalendarPage(tripId: state.pathParameters['tripId']!),
+        ),
         // ALTRO > STATISTICHE (nuova tappa 3b)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/stats',
           builder: (context, state) =>
               TripStatsPage(tripId: state.pathParameters['tripId']!),
         ),
         // ALTRO > AUDIT TRAIL (v1.58.0)
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/audit',
           builder: (context, state) =>
               TripAuditPage(tripId: state.pathParameters['tripId']!),
         ),
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/checklists',
           builder: (context, state) =>
               TripChecklistsPage(tripId: state.pathParameters['tripId']!),
         ),
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/checklists/:listId',
           builder: (context, state) => TripChecklistDetailPage(
             tripId: state.pathParameters['tripId']!,
@@ -488,7 +502,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > TRASPORTI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/transport',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -500,7 +514,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > PRENOTAZIONI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/bookings',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -512,7 +526,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > LUOGHI SALVATI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/saved-places',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -524,7 +538,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > RICORDI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/memories',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -536,7 +550,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // ALTRO > NOTE
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/more/notes',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -555,7 +569,7 @@ final amaterasuRouter = GoRouter(
         // Poiché Impostazioni non è una voce diretta della bottom
         // bar, viene rappresentata come sezione ALTRO.
         // ======================================================
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/settings',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -567,7 +581,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > INFORMAZIONI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/settings/information',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -579,7 +593,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > VIAGGIATORI
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/settings/travellers',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -591,7 +605,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > VIAGGIATORI > MODIFICA PROFILO
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/settings/travellers/profile/edit',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -606,7 +620,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > PRIVACY
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/settings/privacy',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
@@ -618,7 +632,7 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > GESTIONE
         // ------------------------------------------------------
-        GoRoute(
+        tripGoRoute(
           path: '/trips/:tripId/settings/management',
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;

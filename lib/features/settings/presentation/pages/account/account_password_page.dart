@@ -1,15 +1,25 @@
 // Sezione Password dell'account: cambio password e recupero,
 // o avviso se l'account usa solo Google.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_strength.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_primary_button.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_password_field.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 class AccountPasswordPage extends StatefulWidget {
   const AccountPasswordPage({super.key});
@@ -73,7 +83,8 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
+        return AmaterasuDialogFrame(
+          mood: HikariMoods.form,
           title: Text(l10n.accountPasswordRecover),
           content: Text(l10n.accountPasswordRecoverDescription(email)),
           actions: [
@@ -131,9 +142,7 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 
   @override
@@ -143,23 +152,28 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
     if (!_hasPasswordProvider) {
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
         decoration: BoxDecoration(
-          color: const Color(0xFF211A16),
-          borderRadius: BorderRadius.circular(12),
+          color: AmaterasuLegacySurfaces.cFF211A16,
+          borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
           border: Border.all(color: AmaterasuColors.borderWarm),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.account_circle_outlined, color: AmaterasuColors.accentSettings),
-            const SizedBox(width: 12),
+            const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.account_circle_rounded
+                  : Icons.account_circle_outlined),
+              color: AmaterasuColors.accentSettings,
+            ),
+            const SizedBox(width: AmaterasuSpacing.sm2),
             Expanded(
               child: Text(
                 l10n.accountPasswordManagedByProvider,
                 style: const TextStyle(
-                  color: Color(0xFFD6C8B8),
-                  fontSize: 13,
+                  color: AmaterasuLegacyTones.cFFD6C8B8,
+                  fontSize: AmaterasuTextSize.bodySmall,
                   height: 1.4,
                 ),
               ),
@@ -172,21 +186,25 @@ class _AccountPasswordPageState extends State<AccountPasswordPage> {
     return Column(
       children: [
         _PasswordSubItem(
-          icon: Icons.password_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.password_rounded
+              : Icons.password_outlined),
           title: l10n.accountPasswordChange,
           subtitle: l10n.accountPasswordChangeDescription,
           onTap: _loading ? null : _showChangePasswordDialog,
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _PasswordSubItem(
-          icon: Icons.mark_email_read_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.mark_email_read_rounded
+              : Icons.mark_email_read_outlined),
           title: l10n.accountPasswordRecover,
           subtitle: l10n.accountPasswordRecoverSubtitle,
           onTap: _loading ? null : _sendPasswordResetEmail,
         ),
         if (_loading)
           const Padding(
-            padding: EdgeInsets.only(top: 8),
+            padding: EdgeInsets.only(top: AmaterasuSpacing.sm),
             child: AmaterasuLoader(),
           ),
       ],
@@ -311,16 +329,15 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAmaterasuMessage(context, message, replace: true);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       title: Text(l10n.accountPasswordChange),
       content: SingleChildScrollView(
         child: Column(
@@ -331,19 +348,21 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
               controller: _currentPasswordController,
               hintText: l10n.accountPasswordCurrent,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             AmaterasuPasswordField(
               controller: _newPasswordController,
               hintText: l10n.accountPasswordNew,
             ),
-            const SizedBox(height: 12),
+            if (amaterasuSettingsV2Enabled)
+              AmaterasuPasswordStrength(controller: _newPasswordController),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             AmaterasuPasswordField(
               controller: _confirmPasswordController,
               hintText: l10n.accountPasswordConfirmNew,
             ),
-            const SizedBox(height: 20),
-            AmaterasuPrimaryButton(
-              text: _loading
+            const SizedBox(height: AmaterasuSpacing.legacy20),
+            AmaterasuButton.large(
+              label: _loading
                   ? l10n.accountPasswordChanging
                   : l10n.accountPasswordConfirmChange,
               onPressed: _loading ? null : _submit,
@@ -416,28 +435,38 @@ class _PasswordSubItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         child: Ink(
           decoration: BoxDecoration(
             color: _sectionColor,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
             border: Border.all(color: _borderColor, width: 1),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AmaterasuSpacing.legacy14,
+            vertical: AmaterasuSpacing.legacy13,
+          ),
           child: Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: _accentColor.withValues(alpha: 0.65),
-                  ),
-                ),
-                child: Icon(icon, color: _accentColor, size: 20),
-              ),
-              const SizedBox(width: 14),
+              amaterasuImpostazioniTavoleEnabled
+                  ? AmaterasuIconBadge(
+                      icon: icon,
+                      color: _accentColor,
+                      size: 40,
+                      iconSize: 20,
+                    )
+                  : Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: _accentColor.withValues(alpha: 0.65),
+                        ),
+                      ),
+                      child: Icon(icon, color: _accentColor, size: 20),
+                    ),
+              const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -446,7 +475,7 @@ class _PasswordSubItem extends StatelessWidget {
                       title,
                       style: const TextStyle(
                         color: _titleColor,
-                        fontSize: 15,
+                        fontSize: AmaterasuTextSize.legacy15,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -457,15 +486,21 @@ class _PasswordSubItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: _subtitleColor,
-                        fontSize: 12,
+                        fontSize: AmaterasuTextSize.label,
                         height: 1.25,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
-              const Icon(Icons.chevron_right, color: _chevronColor, size: 22),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
+              const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_right),
+                color: _chevronColor,
+                size: 22,
+              ),
             ],
           ),
         ),

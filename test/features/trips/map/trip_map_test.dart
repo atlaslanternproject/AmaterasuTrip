@@ -4,6 +4,7 @@
 // pagina con il contatore, filtro per giorno (elementi senza giorno
 // attenuati), riquadro e 130 % su telefono e schermo largo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_item_type.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_list_item.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_canvas.dart';
@@ -38,6 +39,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
+import '../../../screenshots/screenshot_kit.dart' show screenshotFonts;
 import '../sections/support/fake_section_store.dart';
 import '../stays/support/fake_trip_stays.dart';
 
@@ -178,6 +180,10 @@ Widget fakeCanvas(
 );
 
 void main() {
+  // The real fonts, as in the screenshots: 130 % must measure what people
+  // see, not the square letters of the test font.
+  setUpAll(screenshotFonts);
+
   test('reads every section; transport from and to; cancelled out', () async {
     final c = ProviderContainer(overrides: sources());
     addTearDown(c.dispose);
@@ -246,7 +252,13 @@ void main() {
       expect(find.byKey(const Key('pin-place-p-dim')), findsOneWidget);
       expect(find.byKey(const Key('pin-stay-s1')), findsOneWidget);
       await tapKey(tester, 'pin-stay-s1');
-      expect(find.byKey(const Key('map-open-section')), findsOneWidget);
+      // On a computer (info panel v2) the point opens in the panel on the
+      // right, with "Portami alla selezione".
+      final side = amaterasuInfoPanelV2Enabled && width >= 1300;
+      expect(
+        find.byKey(Key(side ? 'map-sheet-go-to' : 'map-open-section')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     });
   }

@@ -3,7 +3,7 @@
 // iniziale di "Crea spesa" (1.15.0).
 // Casi, ad esempio: "card shows cost, services and directions", "deadline soon uses the warning color".
 
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_amenity.dart';
@@ -76,6 +76,8 @@ void main() {
     await open(tester, [
       stay(cost: 45050, currency: 'EUR', until: DateTime(2027, 4, 1)),
     ]);
+    // 2.0.0: cost, services and directions are in the sheet of the stay.
+    await openStaySheet(tester, 's1');
     expect(find.byKey(const Key('stay-cost-line')), findsOneWidget);
     expect(find.textContaining('Costo previsto: '), findsOneWidget);
     expect(find.text('Inclusi: Colazione · Wi-Fi'), findsOneWidget);
@@ -99,7 +101,9 @@ void main() {
 
     for (final (view, key) in [
       ('Elenco', 'stay-cancellation-soon-s1'),
-      ('Dettagli', 'stay-row-cancellation-s1'),
+      // The Dettagli view is not in the 2.0.0 interface (Card and Elenco).
+      if (!amaterasuModuliAllineatiEnabled)
+        ('Dettagli', 'stay-row-cancellation-s1'),
     ]) {
       await tester.tap(
         find.descendant(
@@ -150,12 +154,9 @@ void main() {
       await open(tester, [
         withCost ? stay(cost: 45050, currency: 'USD') : stay(),
       ]);
-      await tester.tap(find.byKey(const Key('stay-expense-create-s1')));
-      await tester.pumpAndSettle();
-      final dialog = tester.widget<BudgetCreateDialog>(
-        find.byType(BudgetCreateDialog),
-      );
-      expect(dialog.initialMinorUnits, withCost ? 45050 : null);
+      await openStayExpense(tester, 's1', create: true);
+      final dialog = stayExpenseDialog(tester);
+      expect(dialog.minorUnits, withCost ? 45050 : null);
       if (withCost) expect(dialog.currency, 'USD');
     });
   }

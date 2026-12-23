@@ -2,6 +2,7 @@
 // "apri" piccola e nome del sito (o un testo dato). Al tocco apre il link
 // con AmaterasuLinkOpener e i messaggi di lib/l10n.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -30,7 +31,12 @@ class AmaterasuLinkChip extends StatelessWidget {
     final text = label ?? AmaterasuWebLink.label(link, l10n.commonLinkOpen);
 
     return ActionChip(
-      avatar: const Icon(Icons.open_in_new, size: 15),
+      avatar: const Icon(
+        (amaterasuRoundedIconsEnabled
+            ? Icons.open_in_new_rounded
+            : Icons.open_in_new),
+        size: 15,
+      ),
       label: Text(text, overflow: TextOverflow.ellipsis),
       onPressed: () => AmaterasuLinkOpener.openWebLink(
         context,

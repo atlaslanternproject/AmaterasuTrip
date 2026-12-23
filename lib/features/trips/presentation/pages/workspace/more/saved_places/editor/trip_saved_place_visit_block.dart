@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_picker
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_saved_place_draft.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSavedPlaceVisitBlock extends StatelessWidget
     implements TripSectionDetailBlock {
@@ -35,7 +36,7 @@ class TripSavedPlaceVisitBlock extends StatelessWidget
       icon: Icons.directions_walk_rounded,
       children: [
         Text(l10n.savedPlacePriority),
-        const SizedBox(height: 6),
+        const SizedBox(height: AmaterasuSpacing.legacy6),
         TripSectionChoices<String>(
           keyPrefix: 'saved-place-priority',
           values: TripSavedPlaceCodec.priorities,
@@ -75,7 +76,7 @@ class TripSavedPlaceVisitBlock extends StatelessWidget
             onChanged();
           },
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: const Key('saved-place-area'),
           controller: d.area,
@@ -99,7 +100,7 @@ class TripSavedPlaceVisitBlock extends StatelessWidget
           label: l10n.savedPlaceEntryPrice,
           onChanged: onChanged,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         TextField(
           key: const Key('saved-place-tickets'),
           controller: d.tickets,

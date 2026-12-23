@@ -6,6 +6,8 @@
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/bookings/trip_bookings_page.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation_category.dart';
@@ -119,14 +121,20 @@ void main() {
       ),
       '14:05',
     );
-    // "Like the language": exactly the Material format used before.
+    // "Like the language": exactly the Material format used before; with
+    // the 2.0.0 interface the common one ("ven 9 apr", quinto giro, C).
     expect(
       await render(
         tester,
         const AmaterasuAppearance(),
         (c) =>
             AmaterasuDates.day(c, day) ==
-                MaterialLocalizations.of(c).formatMediumDate(day)
+                (amaterasuFormattatoriEnabled
+                    ? amaterasuFormatData(
+                        day,
+                        Localizations.localeOf(c).toLanguageTag(),
+                      )
+                    : MaterialLocalizations.of(c).formatMediumDate(day))
             ? 'same'
             : 'different',
       ),

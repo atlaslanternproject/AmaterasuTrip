@@ -1,0 +1,74 @@
+// Guardiano dei popup: SnackBar, AlertDialog e showDialog solo nei
+// componenti comuni di lib/core/widgets/dialogs (confirmAmaterasuAction,
+// showAmaterasuSheet, showAmaterasuMessage...).
+// Se fallisce: usa uno di quei componenti invece di scriverne uno a mano.
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'guardian_scan.dart';
+
+void main() {
+  test('popup solo dai componenti comuni', () {
+    // Eccezioni: file che oggi non rispettano la regola. Ognuno è
+    // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
+    const exceptions = <String>[
+      'lib/core/media/web_media_consent_dialog.dart', // resta: il selettore del browser deve partire dal tocco dentro la finestra (stato proprio)
+      'lib/core/places/widgets/amaterasu_place_photo_viewer.dart', // resta: visore della foto a tutto schermo, non una finestra
+      'lib/features/settings/presentation/pages/account/account_delete_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/settings/presentation/pages/account/account_delete_reauthentication.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/settings/presentation/pages/account/account_email_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/settings/presentation/pages/account/account_password_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/settings/presentation/pages/profile/profile_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_category_picker.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_create_dialog_preview.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_expense_controls.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_expense_details_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_expense_list.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_plan_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_mark_paid.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_reimbursements_panel_request.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_revision_panel_edit.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/personal_trip_budget_card_edit.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/create_trip/cloud_archive/google_drive_folder_browser_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/create_trip/create_trip_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_delete_request_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_editor_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_deletion_review_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_export_button.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/more/bookings/widgets/trip_reservation_ticket.dart', // resta: biglietto a tutto schermo su fondo nero, non una finestra
+      'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_editor_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_button.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_footer.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_during_tiles.dart', // resta: apre la finestra Nuova spesa del modulo Spese approvato
+      'lib/features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_invite_manage.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_member_actions.dart',
+      'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/sections/editor/trip_section_editor_frame.dart', // resta: cornice degli editor delle sezioni (finestra grande, non titolo e pulsanti)
+      'lib/features/trips/sections/widgets/trip_section_expense_actions.dart', // resta: apre la finestra Nuova spesa del modulo Spese approvato
+      'lib/features/trips/sections/widgets/trip_section_expense_widgets.dart', // resta: apre il dettaglio spesa del modulo Spese approvato
+    ];
+    final popup = RegExp(
+      r'SnackBar\(|showSnackBar|AlertDialog\(|showDialog[<(]',
+    );
+    final result = guardianCheck(
+      (f) => f.lines.any(popup.hasMatch),
+      exceptions: exceptions,
+      allowedPrefixes: const ['lib/core/widgets/dialogs/'],
+    );
+    expect(
+      result.offenders,
+      isEmpty,
+      reason: 'File nuovi che violano la regola: vedi il commento in cima.',
+    );
+    expect(
+      result.cleanExceptions,
+      isEmpty,
+      reason: 'Questi file ora rispettano la regola: toglili dalle eccezioni.',
+    );
+  });
+}

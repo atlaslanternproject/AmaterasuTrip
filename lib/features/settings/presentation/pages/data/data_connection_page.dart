@@ -1,13 +1,17 @@
 // Opzioni di connessione: download automatici, uso dei dati mobili
 // e scaricamento solo con Wi-Fi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class DataConnectionPage extends StatefulWidget {
   const DataConnectionPage({super.key});
@@ -81,7 +85,7 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
 
     if (_loading) {
       return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
+        padding: EdgeInsets.symmetric(vertical: AmaterasuSpacing.md),
         child: Center(child: AmaterasuLoader()),
       );
     }
@@ -89,7 +93,9 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
     return Column(
       children: [
         _ConnectionSwitchItem(
-          icon: Icons.wifi,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.wifi_rounded
+              : Icons.wifi),
           title: l10n.dataWifiOnly,
           subtitle: l10n.dataWifiOnlySubtitle,
           value: _wifiOnly,
@@ -97,7 +103,9 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _ConnectionSwitchItem(
-          icon: Icons.signal_cellular_alt,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.signal_cellular_alt_rounded
+              : Icons.signal_cellular_alt),
           title: l10n.dataMobileData,
           subtitle: l10n.dataMobileDataSubtitle,
           value: _mobileData,
@@ -105,7 +113,9 @@ class _DataConnectionPageState extends State<DataConnectionPage> {
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
         _ConnectionSwitchItem(
-          icon: Icons.download_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.download_rounded
+              : Icons.download_outlined),
           title: l10n.dataAutomaticDownloads,
           subtitle: l10n.dataAutomaticDownloadsSubtitle,
           value: _automaticDownloads,
@@ -136,30 +146,42 @@ class _ConnectionSwitchItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: _DataConnectionPageState._sectionColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
         border: Border.all(color: _DataConnectionPageState._borderColor),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy14,
+        vertical: AmaterasuSpacing.legacy11,
+      ),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: _DataConnectionPageState._accentColor.withValues(
-                  alpha: 0.65,
+          amaterasuImpostazioniTavoleEnabled
+              ? AmaterasuIconBadge(
+                  icon: icon,
+                  color: _DataConnectionPageState._accentColor,
+                  size: 40,
+                  iconSize: 20,
+                )
+              : Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: _DataConnectionPageState._accentColor.withValues(
+                        alpha: 0.65,
+                      ),
+                    ),
+                  ),
+                  child: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.circle_rounded
+                        : Icons.circle),
+                    color: _DataConnectionPageState._accentColor,
+                    size: 20,
+                  ),
                 ),
-              ),
-            ),
-            child: const Icon(
-              Icons.circle,
-              color: _DataConnectionPageState._accentColor,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 14),
+          const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,7 +190,7 @@ class _ConnectionSwitchItem extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: _DataConnectionPageState._titleColor,
-                    fontSize: 15,
+                    fontSize: AmaterasuTextSize.legacy15,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -177,14 +199,14 @@ class _ConnectionSwitchItem extends StatelessWidget {
                   subtitle,
                   style: const TextStyle(
                     color: _DataConnectionPageState._subtitleColor,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                     height: 1.25,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Switch(
             value: value,
             activeThumbColor: _DataConnectionPageState._accentColor,

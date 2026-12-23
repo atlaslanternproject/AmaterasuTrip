@@ -2,6 +2,7 @@
 // percorso, partenza → arrivo con fuso orario, etichette di stato e tipo,
 // durata, posti, codice, prenotato su, passeggeri, costo, note e link.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_pickers.dart';
@@ -13,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_schedule.dart';
 import 'trip_transport_extras_lines.dart';
 import 'trip_transport_labels.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
 TripSectionEntry tripTransportEntry(
   BuildContext context,
@@ -23,10 +25,22 @@ TripSectionEntry tripTransportEntry(
 }) {
   final l10n = AppLocalizations.of(context)!;
   // Without a city (older transports) the text is the same as before.
-  String when(DateTime? day, String? time, String? offset, String? city) {
+  String when(
+    DateTime? day,
+    String? time,
+    String? offset,
+    String? city, [
+    String? from,
+  ]) {
     final text = tripSectionWhen(context, day, time);
     if (offset == null || time == null) return text;
-    final zone = TripTransportLabels.offset(offset);
+    // Ottavo giro, blocco K: the city, and on arrival "2 ore avanti".
+    if (amaterasuPiccoli2Enabled) {
+      final gap = TripTransportLabels.gap(from, offset, l10n);
+      final place = [?city, ?gap].join(', ');
+      return place.isEmpty ? text : '$text ($place)';
+    }
+    final zone = TripTransportLabels.offset(offset, l10n);
     return '$text (${city == null ? zone : '$city, $zone'})';
   }
 
@@ -42,6 +56,7 @@ TripSectionEntry tripTransportEntry(
     item.arrivalTime,
     item.arrivalOffset,
     item.extras.arrivalCity,
+    item.departureOffset,
   );
   final minutes = TripTransportTimeline.durationMinutes(item);
   final cost = TripSectionLabels.cost(
@@ -66,29 +81,44 @@ TripSectionEntry tripTransportEntry(
         ),
       if (item.seats case final seats?)
         TripSectionLine(
-          Icons.event_seat_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.event_seat_rounded
+              : Icons.event_seat_outlined),
           l10n.transportSeatsValue(seats),
         ),
       if (item.bookingCode case final code?)
         TripSectionLine(
-          Icons.confirmation_number_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.confirmation_number_rounded
+              : Icons.confirmation_number_outlined),
           l10n.sectionsBookingCodeValue(code),
         ),
       if (item.bookedVia case final via?)
         TripSectionLine(
-          Icons.storefront_outlined,
-          l10n.transportBookedViaValue(via),
+          (amaterasuRoundedIconsEnabled
+              ? Icons.storefront_rounded
+              : Icons.storefront_outlined),
+          amaterasuUnaVoltaEnabled
+              ? l10n.sectionsBookedThroughH(via)
+              : l10n.transportBookedViaValue(via),
         ),
       if (item.passengerUids.isNotEmpty)
         TripSectionLine(
-          Icons.people_outline,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.people_rounded
+              : Icons.people_outline),
           l10n.transportPassengersValue(
-            item.passengerUids.map(nameOf).join(', '),
+            (amaterasuFormattatoriEnabled
+                    ? amaterasuNomiViaggiatori(item.passengerUids.map(nameOf))
+                    : item.passengerUids.map(nameOf))
+                .join(', '),
           ),
         ),
       if (cost != null)
         TripSectionLine(
-          Icons.payments_outlined,
+          (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           cost,
           key: Key('transport-cost-${item.id}'),
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
@@ -102,7 +132,12 @@ TripSectionEntry tripTransportEntry(
         nameOf: nameOf,
       ),
       if (item.notes case final notes?)
-        TripSectionLine(Icons.notes_outlined, notes),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          notes,
+        ),
     ],
     links: [
       if (url != null) (l10n.transportBookingLink, url),

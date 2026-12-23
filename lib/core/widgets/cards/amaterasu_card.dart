@@ -11,7 +11,7 @@ class AmaterasuCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
+      margin: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy20),
       padding: const EdgeInsets.all(AmaterasuSpacing.lg),
       decoration: BoxDecoration(
         color: AmaterasuColors.card,

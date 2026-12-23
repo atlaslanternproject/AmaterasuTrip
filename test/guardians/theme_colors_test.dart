@@ -1,0 +1,40 @@
+// Guardiano dei colori: niente Color(0x...) fuori da lib/core/theme; i
+// colori si prendono da AmaterasuColors.
+// Se fallisce: usa un token esistente o aggiungine uno in AmaterasuColors.
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'guardian_scan.dart';
+
+void main() {
+  test('colori solo dai token del tema', () {
+    // Eccezioni: file che oggi non rispettano la regola. Ognuno è
+    // "da sistemare"; quando lo sistemi toglilo da qui (il test lo segnala).
+    const exceptions = <String>[
+      'lib/features/trips/budget/presentation/budget_create_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_create_section.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_dialog_chrome.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_expense_list.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_payment_methods_editor.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_traveler_tile.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/budget_user_settlement_summary.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+      'lib/features/trips/budget/presentation/personal_trip_budget_card.dart', // da sistemare (modulo approvato: dopo il tuo ok)
+    ];
+    final color = RegExp(r'Color\(0x');
+    final result = guardianCheck(
+      (f) => f.lines.any(color.hasMatch),
+      exceptions: exceptions,
+      allowedPrefixes: const ['lib/core/theme/'],
+    );
+    expect(
+      result.offenders,
+      isEmpty,
+      reason: 'File nuovi che violano la regola: vedi il commento in cima.',
+    );
+    expect(
+      result.cleanExceptions,
+      isEmpty,
+      reason: 'Questi file ora rispettano la regola: toglili dalle eccezioni.',
+    );
+  });
+}

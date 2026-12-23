@@ -52,6 +52,15 @@ class UserRepository {
     await batch.commit();
   }
 
+  /// Crea username come la tavola: true se nessuno lo usa ancora (una
+  /// lettura dell'indice usernames, dopo una pausa nella scrittura).
+  Future<bool> isUsernameAvailable(String username) async {
+    final normalized = username.trim().toLowerCase();
+    if (normalized.isEmpty) return false;
+    final doc = await _firestore.collection('usernames').doc(normalized).get();
+    return !doc.exists;
+  }
+
   Stream<UserProfile?> watchCurrentUserProfile() {
     final user = FirebaseAuth.instance.currentUser;
 

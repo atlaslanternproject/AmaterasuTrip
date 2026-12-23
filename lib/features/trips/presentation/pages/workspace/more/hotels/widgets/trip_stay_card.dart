@@ -4,12 +4,16 @@
 // servizi, come arrivare e ospiti, link con Mappa e
 // Contatta, spesa collegata (se data), pulsante Modifica e menu Elimina.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_stay_cancellation_chip.dart';
 import 'trip_stay_card_dates.dart';
@@ -20,6 +24,11 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_menu.
 import 'trip_stay_labels.dart';
 import 'trip_stay_status_chip.dart';
 import 'trip_stay_type_chip.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripStayCard extends StatelessWidget {
   const TripStayCard({
@@ -53,16 +62,18 @@ class TripStayCard extends StatelessWidget {
       stay.country,
     ].whereType<String>().where((part) => part.trim().isNotEmpty).join(', ');
 
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('stay-card-${stay.id}'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
-        boxShadow: const [
+        radius: AmaterasuRadius.lg2,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
+        shadows: [
           BoxShadow(
-            color: Color(0x26000000),
+            color: AmaterasuLegacyVeils.c26000000,
             blurRadius: 14,
             offset: Offset(0, 6),
           ),
@@ -70,12 +81,13 @@ class TripStayCard extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final wide = constraints.maxWidth >= 620;
+          final wide =
+              constraints.maxWidth >= AmaterasuLayout.cardSideBySideFrom;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                 child: Opacity(
                   opacity: cancelled ? 0.5 : 1,
                   child: AmaterasuPlacePhotoCarousel(
@@ -86,7 +98,7 @@ class TripStayCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: AmaterasuSpacing.legacy14),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -95,7 +107,7 @@ class TripStayCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          stay.name,
+                          stay.shownName,
                           style: TextStyle(
                             color: cancelled
                                 ? AmaterasuColors.textMuted
@@ -109,7 +121,7 @@ class TripStayCard extends StatelessWidget {
                           ),
                         ),
                         if (place.isNotEmpty) ...[
-                          const SizedBox(height: 5),
+                          const SizedBox(height: AmaterasuSpacing.legacy5),
                           _Place(place),
                         ],
                       ],
@@ -119,8 +131,8 @@ class TripStayCard extends StatelessWidget {
                     key: Key('stay-info-button-${stay.id}'),
                     tooltip: AppLocalizations.of(context)!.sectionsInfo,
                     onPressed: () => showTripStayInfo(context, stay),
-                    icon: const Icon(
-                      Icons.info_outline_rounded,
+                    icon: Icon(
+                      tripSectionDetailIcon,
                       color: AmaterasuColors.textSecondary,
                     ),
                   ),
@@ -130,7 +142,9 @@ class TripStayCard extends StatelessWidget {
                       tooltip: AppLocalizations.of(context)!.staysEdit,
                       onPressed: onEdit,
                       icon: const Icon(
-                        Icons.edit_outlined,
+                        (amaterasuRoundedIconsEnabled
+                            ? Icons.edit_rounded
+                            : Icons.edit_outlined),
                         color: AmaterasuColors.accentGold,
                       ),
                     ),
@@ -141,7 +155,7 @@ class TripStayCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: AmaterasuSpacing.legacy10),
               Wrap(
                 spacing: 7,
                 runSpacing: 7,
@@ -152,7 +166,7 @@ class TripStayCard extends StatelessWidget {
                     TripStayCancellationChip(stay: stay, today: today),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               TripStayCardDates(stay: stay),
               TripStayCardDetails(stay: stay, guestNames: guestNames),
               TripStayCardLinks(stay: stay, launch: launch),
@@ -174,17 +188,19 @@ class _Place extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       const Icon(
-        Icons.location_on_outlined,
+        (amaterasuRoundedIconsEnabled
+            ? Icons.location_on_rounded
+            : Icons.location_on_outlined),
         size: 16,
         color: AmaterasuColors.textSecondary,
       ),
-      const SizedBox(width: 4),
+      const SizedBox(width: AmaterasuSpacing.xs),
       Expanded(
         child: Text(
           text,
           style: const TextStyle(
             color: AmaterasuColors.textSecondary,
-            fontSize: 13,
+            fontSize: AmaterasuTextSize.bodySmall,
           ),
         ),
       ),

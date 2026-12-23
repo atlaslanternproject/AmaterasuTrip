@@ -3,10 +3,14 @@
 // personali, creazione da modello pronto e import della vecchia valigia.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'widgets/trip_checklist_phase.dart';
+import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_templates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
 import 'package:amaterasutrip/features/trips/checklists/providers/trip_checklists_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
@@ -17,12 +21,15 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'editor/trip_checklist_editor.dart';
 import 'widgets/trip_checklist_import.dart';
+import 'widgets/trip_checklist_sheet_entries.dart';
 import 'widgets/trip_checklist_progress.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripChecklistsPage extends ConsumerStatefulWidget {
   const TripChecklistsPage({super.key, required this.tripId});
@@ -36,6 +43,7 @@ class TripChecklistsPage extends ConsumerStatefulWidget {
 class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
     with TripSectionViewMemory {
   var _filter = const TripSectionFilter();
+  var _after = false;
 
   @override
   String get viewSection => 'checklists';
@@ -56,12 +64,16 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
         tripId: widget.tripId,
         authorUid: uid,
         initial: initial,
+        packing: TripChecklistTemplates.packingOf(
+          ref.read(tripChecklistsProvider(widget.tripId)).asData?.value ??
+              const [],
+        ),
         onSave: (list) =>
             initial == null ? store.create(list) : store.update(list),
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -101,12 +113,15 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
       onAdd: _edit,
       top: TripChecklistImport(tripId: tripId),
       items: ref.watch(tripChecklistsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.checklists(l10n, l),
       emptyIcon: Icons.checklist_rounded,
       emptyText: l10n.checklistEmpty,
       body: (items) {
         final shown =
             _filter.apply(
-              items,
+              amaterasuSectionsV2Enabled
+                  ? tripChecklistsOfPhase(items, _after)
+                  : items,
               today: DateTime.now(),
               dayOf: (_) => null,
               kindOf: (l) => l.isPrivate ? 'private' : 'shared',
@@ -133,6 +148,12 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
               ),
               view: view,
               onView: changeView,
+              views: amaterasuSectionsV2Enabled
+                  ? TripChecklistPhaseSwitch(
+                      after: _after,
+                      onChanged: (a) => setState(() => _after = a),
+                    )
+                  : null,
             ),
             Expanded(
               child: TripSectionList<TripChecklist>(
@@ -141,8 +162,11 @@ class _TripChecklistsPageState extends ConsumerState<TripChecklistsPage>
                 view: view,
                 header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
                 entryOf: (l) => _entry(l, l10n),
+                detailOf: (l) => TripChecklistSheetEntries(list: l),
                 extraOf: (l) => Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(
+                    top: AmaterasuSpacing.legacy10,
+                  ),
                   child: TripChecklistProgress(
                     done: l.doneCount,
                     total: l.entries.length,

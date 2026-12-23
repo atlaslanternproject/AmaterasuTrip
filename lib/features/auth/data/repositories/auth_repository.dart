@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import 'package:amaterasutrip/features/settings/data/services/offline_cache.dart';
+
 class AuthRepository {
   final FirebaseAuth _firebaseAuth;
 
@@ -132,6 +134,8 @@ class AuthRepository {
 
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
+    // Blocco F: all'uscita la copia dei dati sul dispositivo si cancella.
+    await OfflineCache.erase();
 
     // Firebase Auth e la fonte di verita della sessione Web.
     // Il plugin GoogleSignIn viene utilizzato solo su Android.

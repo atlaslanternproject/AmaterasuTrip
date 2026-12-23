@@ -1,7 +1,10 @@
 // Card del budget personale privato: importo, valuta, speso
 // e disponibile.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_patient_loader.dart';
 import 'budget_expense_day.dart';
 import '../calculations/budget_money_formatter.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -18,6 +21,8 @@ import 'budget_display_amount.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'personal_trip_budget_card_currency.dart';
 part 'personal_trip_budget_card_edit.dart';
@@ -79,6 +84,13 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
   }
 
   // TODO(audit): build di ~213 righe: valutare l'estrazione delle sezioni in widget.
+  /// The sun; with amaterasuBugPrivacyEnabled it gives way to a text.
+  Widget _wait(BuildContext context) => amaterasuBugPrivacyEnabled
+      ? AmaterasuPatientLoader(
+          slowText: AppLocalizations.of(context)!.btPersonalBudgetLoadError,
+        )
+      : const AmaterasuLoader();
+
   @override
   Widget build(BuildContext context) {
     final it = Localizations.localeOf(context).languageCode == 'it';
@@ -96,7 +108,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
         }
 
         if (state.connectionState == ConnectionState.waiting) {
-          return const AmaterasuLoader();
+          return _wait(context);
         }
 
         final budget = state.data;
@@ -119,7 +131,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                   budgetL10n(it).btPersonalSetAnOptionalPersonal,
                   style: const TextStyle(color: _muted),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 OutlinedButton.icon(
                   onPressed: () => _edit(null),
                   icon: const Icon(Icons.add_rounded),
@@ -143,7 +155,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
             }
 
             if (!shared.hasData) {
-              return const AmaterasuLoader();
+              return _wait(context);
             }
 
             return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
@@ -159,7 +171,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                 }
 
                 if (!personal.hasData) {
-                  return const AmaterasuLoader();
+                  return _wait(context);
                 }
 
                 return FutureBuilder<_SpendingResult>(
@@ -192,7 +204,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                                 Icons.lock_outline_rounded,
                                 color: _gold,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Expanded(
                                 child: Text(
                                   budgetL10n(it).btPersonalMyTravelBudget,
@@ -207,13 +219,15 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                                 tooltip: budgetL10n(it).btPersonalEditBudget,
                                 onPressed: () => _edit(budget),
                                 icon: const Icon(
-                                  Icons.edit_outlined,
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.edit_rounded
+                                      : Icons.edit_outlined),
                                   color: _gold,
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           BudgetDisplayAmount(
                             minorUnits: budget.amountMinor,
                             originalCurrency: budget.currency,
@@ -241,10 +255,14 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               fontSize: 18,
                             ),
                           Text(
-                            budgetL10n(it).btPersonalYourSharePaidAnd,
+                            // Quinto giro: a name of its own (not "La mia
+                            // parte", which is the group share above).
+                            amaterasuSoldiEnabled
+                                ? AppLocalizations.of(context)!.soldiMyTotalCost
+                                : budgetL10n(it).btPersonalYourSharePaidAnd,
                             style: const TextStyle(color: _muted),
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: AmaterasuSpacing.legacy14),
                           if (incomplete)
                             Text(
                               budgetL10n(
@@ -265,7 +283,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               displayCurrency: widget.displayCurrency,
                               fontSize: 23,
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AmaterasuSpacing.sm2),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(999),
                               child: LinearProgressIndicator(
@@ -277,7 +295,7 @@ class _PersonalTripBudgetCardState extends State<PersonalTripBudgetCard> {
                               ),
                             ),
                           ],
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           Text(
                             budgetL10n(it).btPersonalPlannedExpensesAreExcluded,
                             style: const TextStyle(color: _muted, fontSize: 12),

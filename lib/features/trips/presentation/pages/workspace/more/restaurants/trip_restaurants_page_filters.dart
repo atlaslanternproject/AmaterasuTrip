@@ -48,7 +48,8 @@ extension _TripRestaurantsFilters on _TripRestaurantsPageState {
           (s.code, TripRestaurantLabels.status(s, l10n)),
       ],
       kinds: [
-        for (final p in [1, 2, 3, 4]) ('$p', TripRestaurantLabels.price(p)),
+        for (final p in [1, 2, 3, 4])
+          ('$p', TripRestaurantLabels.priceLabel(p, l10n)),
       ],
       dated: false,
       customCategories: tripSectionUsedCategories(

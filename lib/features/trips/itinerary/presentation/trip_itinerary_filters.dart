@@ -7,6 +7,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_sheet.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
@@ -162,7 +164,13 @@ Future<void> showTripItineraryFilters(
           f.day,
           [
             (null, l10n.itineraryAll),
-            for (final d in days) (d, AmaterasuDates.day(context, d)),
+            for (final d in days)
+              (
+                d,
+                amaterasuGiorniDataEnabled
+                    ? AmaterasuDates.dayPill(context, d)
+                    : AmaterasuDates.day(context, d),
+              ),
           ],
           (v) => f.copy(day: () => v),
           update,

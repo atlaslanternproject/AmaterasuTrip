@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
@@ -14,7 +15,10 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
+import 'trip_itinerary_day_map.dart';
 import 'trip_itinerary_day_view.dart';
+import 'trip_itinerary_line.dart';
+import 'trip_itinerary_wide.dart';
 import 'trip_itinerary_timeline.dart';
 import 'trip_itinerary_view.dart';
 
@@ -31,6 +35,7 @@ class TripItineraryBody extends StatelessWidget {
     required this.filtered,
     required this.onAdd,
     required this.onReorder,
+    this.onOpenDay,
   });
 
   final String tripId;
@@ -45,6 +50,9 @@ class TripItineraryBody extends StatelessWidget {
   final VoidCallback onAdd;
   final ValueChanged<List<TripItineraryItem>> onReorder;
 
+  /// Blocco E: la vista Linea compatta apre il giorno toccato.
+  final ValueChanged<DateTime>? onOpenDay;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -52,6 +60,7 @@ class TripItineraryBody extends StatelessWidget {
     if (days.isEmpty) {
       return TripSectionEmpty(
         keyPrefix: 'itinerary-dates',
+        keepButton: true,
         icon: Icons.event_rounded,
         text: l10n.itineraryNoDates,
         addLabel: l10n.itineraryNoDatesAction,
@@ -81,18 +90,66 @@ class TripItineraryBody extends StatelessWidget {
           for (final (n, i) in tripItineraryNumbered(day).indexed)
             if (pinned(i)) ?TripMapPoint.ofItem(i, number: n + 1),
     ];
+    // Blocco E (ItinComputer): su schermo largo l'elenco dei giorni a
+    // sinistra e il giorno scelto a destra.
+    final wide =
+        amaterasuItineraryV2Enabled &&
+        onOpenDay != null &&
+        view == TripItineraryView.day &&
+        MediaQuery.sizeOf(context).width >= tripItineraryWideMin;
+    final wideBoard =
+        amaterasuItinerarioComputerEnabled &&
+        amaterasuItineraryV2Enabled &&
+        onOpenDay != null &&
+        MediaQuery.sizeOf(context).width >= tripItineraryWideMin;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxWidth: view == TripItineraryView.map ? double.infinity : 820,
+          maxWidth: view == TripItineraryView.map
+              ? double.infinity
+              : wide || wideBoard
+              ? 1600
+              : 820,
         ),
         child: switch (view) {
+          // Sesto giro (G16): on a computer the line is the board too.
+          TripItineraryView.timeline when wideBoard => TripItineraryWide(
+            tripId: tripId,
+            all: all,
+            shown: shown,
+            days: days,
+            points: points,
+            actions: actions,
+            filtered: filtered,
+            onReorder: onReorder,
+            onOpenDay: onOpenDay!,
+          ),
+          TripItineraryView.timeline
+              when amaterasuItineraryV2Enabled && onOpenDay != null =>
+            TripItineraryLine(
+              all: all,
+              days: days,
+              sleepOf: actions.sleepOf ?? (_) => null,
+              transitOf: actions.transitOf,
+              onOpenDay: onOpenDay!,
+            ),
           TripItineraryView.timeline => TripItineraryTimeline(
             all: all,
             shown: shown,
             days: days,
             actions: actions,
+          ),
+          TripItineraryView.day when wide => TripItineraryWide(
+            tripId: tripId,
+            all: all,
+            shown: shown,
+            days: days,
+            points: points,
+            actions: actions,
+            filtered: filtered,
+            onReorder: onReorder,
+            onOpenDay: onOpenDay!,
           ),
           TripItineraryView.day => TripItineraryDayView(
             tripId: tripId,
@@ -103,6 +160,14 @@ class TripItineraryBody extends StatelessWidget {
             filtered: filtered,
             onReorder: onReorder,
           ),
+          TripItineraryView.map when amaterasuItineraryV2Enabled =>
+            TripItineraryDayMap(
+              tripId: tripId,
+              points: points,
+              all: all,
+              days: days,
+              units: actions.units,
+            ),
           TripItineraryView.map => TripMapView(
             tripId: tripId,
             points: points,

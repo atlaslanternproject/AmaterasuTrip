@@ -117,10 +117,16 @@ void main() {
   ) async {
     final store = await open(tester, const []);
     await tapKey(tester, 'reservation-add');
+    await reachKey(tester, 'reservation-name');
     await tester.enterText(find.byKey(const Key('reservation-name')), 'Tour');
+    // 2.0.0: the book-by day is in a later step of the editor.
+    await reachKey(tester, 'reservation-book-by');
     expect(find.byKey(const Key('reservation-book-by')), findsOneWidget);
+    await reachKey(tester, 'reservation-holder');
     await tester.enterText(find.byKey(const Key('reservation-holder')), 'Yato');
+    await reachKey(tester, 'reservation-tickets');
     await tester.enterText(find.byKey(const Key('reservation-tickets')), '3');
+    await reachKey(tester, 'reservation-ticket-code');
     await tester.enterText(
       find.byKey(const Key('reservation-ticket-code')),
       'ABC',

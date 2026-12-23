@@ -1,6 +1,7 @@
 // Test automatici di filtri e ordinamento degli alloggi.
 // Casi, ad esempio: "upcoming includes the stay that ends today", "no match shows a dedicated empty state".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_type.dart';
@@ -129,7 +130,10 @@ void main() {
     final c = tester.getTopLeft(find.text('Casa C')).dy;
     final a = tester.getTopLeft(find.text('Hotel A')).dy;
     expect(c, lessThan(a));
-    expect(find.text('Check-in: dal più lontano'), findsOneWidget);
+    // The 2.0.0 row shows Filtri and the view; the order is in the sheet.
+    if (!amaterasuModuliAllineatiEnabled) {
+      expect(find.text('Check-in: dal più lontano'), findsOneWidget);
+    }
     expect(find.text('Filtri'), findsOneWidget);
   });
 }

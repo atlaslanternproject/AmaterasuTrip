@@ -11,10 +11,22 @@ final class AmaterasuAppCheckBootstrap {
 
   static bool get isReady => _ready;
 
-  static const _siteKey = String.fromEnvironment(
+  /// Chiave del sito reCAPTCHA Enterprise (console Firebase > App Check >
+  /// app web), 1.119.1. È PUBBLICA: sta nel sito e la vede chiunque, non è un
+  /// segreto. Senza di lei il sito non mandava il gettone App Check e nei log
+  /// delle funzioni ogni chiamata risultava "appcheck-missing".
+  static const siteKey = '6Lc3NEQuAAAAAMPajkaFZ1m6epBOpM3iNJZB5qy8';
+
+  static const _envSiteKey = String.fromEnvironment(
     'AMATERASU_RECAPTCHA_SITE_KEY',
     defaultValue: '',
   );
+
+  /// The key to use: the build variable when given, else [siteKey].
+  static String resolveSiteKey([String fromEnvironment = _envSiteKey]) =>
+      fromEnvironment.trim().isNotEmpty ? fromEnvironment.trim() : siteKey;
+
+  static final _siteKey = resolveSiteKey();
 
   static const _webDebug = bool.fromEnvironment(
     'AMATERASU_WEB_APP_CHECK_DEBUG',

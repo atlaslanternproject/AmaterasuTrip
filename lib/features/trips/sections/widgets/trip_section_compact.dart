@@ -7,6 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'trip_section_entry.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 
 class TripSectionCompactCard extends StatelessWidget {
   const TripSectionCompactCard({
@@ -23,13 +28,15 @@ class TripSectionCompactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final muted = entry.inactive;
-    return Container(
+    return AmaterasuCardSurface(
       key: Key('$keyPrefix-compact-${entry.id}'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
+      photo: true,
+      today: const AmaterasuCardLook(
         color: AmaterasuColors.surfaceSheet,
-        borderRadius: BorderRadius.circular(17),
-        border: Border.all(color: AmaterasuColors.borderAccent, width: 1.6),
+        radius: AmaterasuRadius.legacy17,
+        border: AmaterasuColors.borderAccent,
+        borderWidth: 1.6,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +45,7 @@ class TripSectionCompactCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                 child: SizedBox(
                   width: 72,
                   child: Opacity(
@@ -53,23 +60,23 @@ class TripSectionCompactCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AmaterasuSpacing.legacy10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _title(entry, 16, 2),
                     if (entry.chips.isNotEmpty) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AmaterasuSpacing.legacy6),
                       Wrap(spacing: 6, runSpacing: 6, children: entry.chips),
                     ],
                     if (entry.highlight case final highlight?) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AmaterasuSpacing.legacy6),
                       Text(
                         highlight,
                         style: const TextStyle(
                           color: AmaterasuColors.accentGold,
-                          fontSize: 12,
+                          fontSize: AmaterasuTextSize.label,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -103,24 +110,30 @@ class TripSectionDetailsRow extends StatelessWidget {
   final (String, Color)? status;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => AmaterasuCardSurface(
     key: Key('$keyPrefix-row-${entry.id}'),
-    padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
-    decoration: BoxDecoration(
+    padding: const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.sm2,
+      AmaterasuSpacing.legacy6,
+      AmaterasuSpacing.xs,
+      AmaterasuSpacing.legacy6,
+    ),
+    inner: true,
+    today: const AmaterasuCardLook(
       color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: AmaterasuColors.borderWarm),
+      radius: AmaterasuRadius.md,
+      border: AmaterasuColors.borderWarm,
     ),
     child: Row(
       children: [
         Icon(entry.icon, size: 20, color: AmaterasuColors.accentBudget),
-        const SizedBox(width: 10),
+        const SizedBox(width: AmaterasuSpacing.legacy10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _title(entry, 14, 1),
-              const SizedBox(height: 2),
+              const SizedBox(height: AmaterasuSpacing.legacy2),
               Text.rich(
                 TextSpan(
                   children: [
@@ -139,7 +152,7 @@ class TripSectionDetailsRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AmaterasuColors.textSecondary,
-                  fontSize: 12,
+                  fontSize: AmaterasuTextSize.label,
                 ),
               ),
             ],
@@ -152,7 +165,7 @@ class TripSectionDetailsRow extends StatelessWidget {
 }
 
 Widget _title(TripSectionEntry entry, double size, int lines) => Text(
-  entry.title,
+  amaterasuShownName(entry.title),
   maxLines: lines,
   overflow: TextOverflow.ellipsis,
   style: TextStyle(

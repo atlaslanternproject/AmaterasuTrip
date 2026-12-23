@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../support/amaterasu_reading_order.dart';
 import '../sections/support/fake_section_store.dart';
 
 TripSavedPlace spot(
@@ -95,8 +96,8 @@ void main() {
       spot('ss', priority: 'SS', visited: true),
       spot('none'),
     ]);
-    expect(top(tester, 'Luogo ss'), lessThan(top(tester, 'Luogo b')));
-    expect(top(tester, 'Luogo b'), lessThan(top(tester, 'Luogo none')));
+    // Reading order: cards may sit side by side (2.0.0).
+    expectReadingOrder(tester, ['Luogo ss', 'Luogo b', 'Luogo none']);
     expect(find.byKey(const Key('saved-place-visited-ss')), findsOneWidget);
     await pickFilter(tester, 'saved-place', 'saved-place-filter-visited-todo');
     expect(find.text('Luogo ss'), findsNothing);
@@ -124,15 +125,20 @@ void main() {
   testWidgets('editor saves the visit block', (tester) async {
     final store = await open(tester, const []);
     await tapKey(tester, 'saved-place-add');
+    await reachKey(tester, 'saved-place-name');
     await tester.enterText(
       find.byKey(const Key('saved-place-name')),
       'Kiyomizu',
     );
     await tapKey(tester, 'saved-place-priority-S');
     await tapKey(tester, 'saved-place-visited');
+    await reachKey(tester, 'saved-place-area');
     await tester.enterText(find.byKey(const Key('saved-place-area')), 'Gion');
+    await reachKey(tester, 'saved-place-minutes');
     await tester.enterText(find.byKey(const Key('saved-place-minutes')), '75');
+    await reachKey(tester, 'saved-place-cost');
     await tester.enterText(find.byKey(const Key('saved-place-cost')), '4');
+    await reachKey(tester, 'saved-place-tickets');
     await tester.enterText(
       find.byKey(const Key('saved-place-tickets')),
       'https://kiyomizu.jp',

@@ -1,9 +1,15 @@
 // Card espandibile usata nelle pagine delle impostazioni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class AmaterasuSettingsCard extends StatelessWidget {
   const AmaterasuSettingsCard({
@@ -32,12 +38,12 @@ class AmaterasuSettingsCard extends StatelessWidget {
   static const Color _subtitleColor = AmaterasuColors.textMuted;
   static const Color _chevronColor = AmaterasuColors.textWarm;
 
-  static const Color _disabledCardColor = Color(0xFF171412);
-  static const Color _disabledBorderColor = Color(0xFF2B2724);
-  static const Color _disabledIconColor = Color(0xFF6D6761);
-  static const Color _disabledTitleColor = Color(0xFF77716B);
-  static const Color _disabledSubtitleColor = Color(0xFF5F5A55);
-  static const Color _disabledChevronColor = Color(0xFF5F5A55);
+  static const Color _disabledCardColor = AmaterasuLegacySurfaces.cFF171412;
+  static const Color _disabledBorderColor = AmaterasuLegacySurfaces.cFF2B2724;
+  static const Color _disabledIconColor = AmaterasuLegacyTones.cFF6D6761;
+  static const Color _disabledTitleColor = AmaterasuLegacyTones.cFF77716B;
+  static const Color _disabledSubtitleColor = AmaterasuLegacyTones.cFF5F5A55;
+  static const Color _disabledChevronColor = AmaterasuLegacyTones.cFF5F5A55;
 
   @override
   Widget build(BuildContext context) {
@@ -59,17 +65,22 @@ class AmaterasuSettingsCard extends StatelessWidget {
 
     final showExpandedContent = enabled && isExpanded && children.isNotEmpty;
 
+    // Card comune (decisione 7) quando è attiva; spenta resta com'è oggi.
+    final look = AmaterasuCardSurface.lookOf(
+      today: AmaterasuCardLook(
+        color: effectiveCardColor,
+        radius: AmaterasuRadius.md,
+        border: effectiveBorderColor,
+      ),
+      common: enabled && amaterasuCommonCardsEnabled,
+    );
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
+        borderRadius: BorderRadius.circular(look.radius),
         child: Ink(
-          decoration: BoxDecoration(
-            color: effectiveCardColor,
-            borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-            border: Border.all(color: effectiveBorderColor, width: 1),
-          ),
+          decoration: look.decoration,
           child: AnimatedSize(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeInOut,
@@ -78,25 +89,40 @@ class AmaterasuSettingsCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 15,
+                    horizontal: AmaterasuSpacing.md,
+                    vertical: AmaterasuSpacing.legacy15,
                   ),
                   child: Row(
                     children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: effectiveIconColor.withValues(
-                              alpha: enabled ? 0.75 : 0.45,
+                      // Blocco D del sesto giro: quadrato pieno come le
+                      // Impostazioni del viaggio e Altro.
+                      if (amaterasuImpostazioniTavoleEnabled)
+                        AmaterasuIconBadge(
+                          icon: icon,
+                          color: effectiveIconColor,
+                          size: 44,
+                          iconSize: 23,
+                        )
+                      else
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: ShapeDecoration(
+                            shape: CircleBorder(
+                              side: BorderSide(
+                                color: effectiveIconColor.withValues(
+                                  alpha: enabled ? 0.75 : 0.45,
+                                ),
+                              ),
                             ),
                           ),
+                          child: Icon(
+                            icon,
+                            color: effectiveIconColor,
+                            size: 23,
+                          ),
                         ),
-                        child: Icon(icon, color: effectiveIconColor, size: 23),
-                      ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: AmaterasuSpacing.legacy14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +131,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
                               title,
                               style: TextStyle(
                                 color: effectiveTitleColor,
-                                fontSize: 16,
+                                fontSize: AmaterasuTextSize.legacy16,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -116,18 +142,22 @@ class AmaterasuSettingsCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: effectiveSubtitleColor,
-                                fontSize: 12,
+                                fontSize: AmaterasuTextSize.label,
                                 height: 1.25,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: AmaterasuSpacing.legacy10),
                       Icon(
                         enabled && isExpanded
-                            ? Icons.keyboard_arrow_down
-                            : Icons.chevron_right,
+                            ? (amaterasuRoundedIconsEnabled
+                                  ? Icons.keyboard_arrow_down_rounded
+                                  : Icons.keyboard_arrow_down)
+                            : (amaterasuRoundedIconsEnabled
+                                  ? Icons.chevron_right_rounded
+                                  : Icons.chevron_right),
                         color: effectiveChevronColor,
                         size: 24,
                       ),
@@ -136,7 +166,12 @@ class AmaterasuSettingsCard extends StatelessWidget {
                 ),
                 if (showExpandedContent)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    padding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      0,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.md,
+                    ),
                     child: Column(children: _withSpacing(children)),
                   ),
               ],

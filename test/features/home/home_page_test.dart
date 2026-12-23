@@ -3,6 +3,7 @@
 // viaggi non conclusi, stato vuoto con "Nuovo viaggio"; nessuna email né
 // identificativo a schermo; 130 % su telefono senza errori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
 import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
@@ -76,10 +77,20 @@ void main() {
       trip('c', 'Islanda', -60, 7, closed: true),
     ]);
     expect(find.text('Ciao, Yato'), findsOneWidget);
-    expect(find.text('Il prossimo viaggio'), findsOneWidget);
-    expect(find.text('Parte tra 12 giorni'), findsOneWidget);
+    // Home v2: group labels in capitals and the countdown as a number.
+    const v2 = amaterasuHomeV2Enabled;
+    expect(
+      find.text(v2 ? 'PROSSIMO VIAGGIO' : 'Il prossimo viaggio'),
+      findsOneWidget,
+    );
+    if (v2) {
+      expect(find.text('12'), findsOneWidget);
+      expect(find.text('giorni alla partenza'), findsOneWidget);
+    } else {
+      expect(find.text('Parte tra 12 giorni'), findsOneWidget);
+    }
     expect(find.text('Giappone'), findsOneWidget);
-    expect(find.text('Altri viaggi'), findsOneWidget);
+    expect(find.text(v2 ? 'GLI ALTRI VIAGGI' : 'Altri viaggi'), findsOneWidget);
     expect(find.text('Lisbona'), findsOneWidget);
     expect(find.text('Islanda'), findsNothing);
     expect(find.textContaining('yato@example.com'), findsNothing);

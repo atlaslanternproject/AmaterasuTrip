@@ -4,6 +4,7 @@
 // voce, nasconde le voci senza dati, cambia paese, ha l'avviso e i link
 // ufficiali; nessun errore di spazio al 130 % su telefono.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'dart:io';
 
 import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_info_data.dart';
@@ -87,7 +88,12 @@ void main() {
     expect(find.text('Tipo A, B'), findsOneWidget);
     expect(find.text('100 V'), findsOneWidget);
     expect(find.text('Si guida a sinistra'), findsOneWidget);
-    expect(find.textContaining('Fonte: Wikidata (CC0 1.0)'), findsNWidgets(6));
+    // P46 (amaterasuPiccoliEnabled): the source and its licence once for
+    // the whole page, under the last block.
+    expect(
+      find.textContaining('Fonte: Wikidata (CC0 1.0)'),
+      findsNWidgets(amaterasuPiccoliEnabled ? 1 : 6),
+    );
     expect(find.byKey(const Key('country-info-vs')), findsOneWidget);
     expect(find.byKey(const Key('country-info-consulate')), findsOneWidget);
   });
@@ -96,6 +102,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
+    await reachKey(tester, 'country-info-select');
     await tester.tap(find.byKey(const Key('country-info-select')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kosovo').last);

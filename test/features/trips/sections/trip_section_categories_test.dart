@@ -53,10 +53,12 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tapKey(tester, 'saved-place-add');
+    await reachKey(tester, 'saved-place-name');
     await tester.enterText(find.byKey(const Key('saved-place-name')), 'Inari');
-    await tester.tap(find.text('Categorie personalizzate'));
-    await tester.pumpAndSettle();
+    // Categorie personalizzate: folded before, a step of its own in 2.0.0
+    // (reachKey and tapKey go there and open it).
     await tapKey(tester, 'saved-place-category-known-Da non perdere');
+    await reachKey(tester, 'saved-place-category-text');
     await tester.enterText(
       find.byKey(const Key('saved-place-category-text')),
       'Al tramonto',
@@ -106,10 +108,12 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tapKey(tester, 'note-add');
+    await reachKey(tester, 'note-title');
     await tester.enterText(find.byKey(const Key('note-title')), 'Idee');
-    await tester.tap(find.text('Categorie personalizzate'));
-    await tester.pumpAndSettle();
+    // Categorie personalizzate: folded before, a step of its own in 2.0.0
+    // (reachKey and tapKey go there and open it).
     for (var i = 1; i <= 5; i++) {
+      await reachKey(tester, 'note-category-text');
       await tester.enterText(
         find.byKey(const Key('note-category-text')),
         'C$i',

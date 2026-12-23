@@ -2,15 +2,24 @@
 // e la scelta ricordata sul dispositivo per utente e viaggio, con lo
 // stesso schema delle viste delle sezioni (TripSectionViewPreferences).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 enum TripItineraryView {
-  timeline(Icons.view_agenda_outlined),
-  day(Icons.view_day_outlined),
-  map(Icons.map_outlined);
+  timeline(
+    (amaterasuRoundedIconsEnabled
+        ? Icons.view_agenda_rounded
+        : Icons.view_agenda_outlined),
+  ),
+  day(
+    (amaterasuRoundedIconsEnabled
+        ? Icons.view_day_rounded
+        : Icons.view_day_outlined),
+  ),
+  map((amaterasuRoundedIconsEnabled ? Icons.map_rounded : Icons.map_outlined));
 
   const TripItineraryView(this.icon);
 

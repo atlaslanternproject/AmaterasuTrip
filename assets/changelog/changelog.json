@@ -2,6 +2,594 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "2.0.0",
+      "date": "2026-12-22",
+      "it": ["Amaterasu Trip 2.0: una grafica nuova, più chiara sul telefono e sul computer.","Ti accoglie Hikari, che ti aiuta nelle sezioni vuote, negli errori e nel giro di benvenuto.","Home del viaggio divisa in Prima, Durante e Dopo, con Itinerario, mappa e sezioni rinnovate.","Spese nuove: quanto hai speso tu e il gruppo, conti più chiari e modifiche di gruppo che valgono da sole dopo 3 giorni senza rifiuti.","Se la rete cade mentre usi il sito, i viaggi scaricati restano consultabili.","Un avviso ti dice quando c'è una versione nuova del sito."],
+      "en": ["Amaterasu Trip 2.0: a new look, clearer on phone and computer.","Hikari welcomes you and helps in empty sections, errors and the welcome tour.","The trip Home is split into Before, During and After, with a renewed Itinerary, map and sections.","New Expenses: how much you and the group spent, clearer balances, and group changes that apply by themselves after 3 days without objections.","If the connection drops while you use the site, downloaded trips stay readable.","A notice tells you when a new version of the site is out."]
+    },
+    {
+      "version": "1.206.0",
+      "date": "2026-12-22",
+      "it": ["Se apri il link di un altro viaggio, ogni sezione mostra subito i dati del viaggio giusto, anche Spese.","Sul telefono i pulsanti dello zoom della mappa stanno in alto a destra e non finiscono sotto il \"+\".","I link mostrano solo il sito, per esempio \"amazon.it\". Più link dello stesso sito si distinguono con parole chiare."],
+      "en": ["If you open the link of another trip, every section shows the right trip's data at once, Expenses too.","On the phone the map zoom buttons sit at the top right and no longer end up under the \"+\".","Links show only the site, for example \"amazon.it\". Several links of the same site are told apart with clear words."]
+    },
+    {
+      "version": "1.205.0",
+      "date": "2026-12-22",
+      "it": ["Il calendario delle date del Nuovo viaggio si apre in un popup al centro, non a tutto schermo.","Nei Ristoranti si vota con gli stessi quattro pulsanti della Bucket list e si vede la priorità del gruppo.","Due link dello stesso sito mostrano la pagina, per esempio \"amazon.it · taccuino\".","Nella Home \"idee salvate\"; nell'Itinerario \"Scalo: Dubai\", niente \"Senza zona\" e \"giorni ancora liberi\".","In Viaggi un gruppo senza viaggi lo dice e offre \"Mostra tutti\". Alloggi vuoto ha Hikari, e la copertina di partenza ha una valigia al posto della pagoda."],
+      "en": ["The New trip date calendar opens in a centred popup, not on the whole screen.","In Restaurants you vote with the same four buttons as the Bucket list and see the group priority.","Two links of the same site show the page, for example \"amazon.it · notebook\".","On Home \"saved ideas\"; in the Itinerary \"Stopover: Dubai\", no \"No area\" and \"days still free\".","In Trips a group without trips says so and offers \"Show all\". Empty Stays has Hikari, and the starting cover has a suitcase instead of the pagoda."]
+    },
+    {
+      "version": "1.204.0",
+      "date": "2026-12-22",
+      "it": ["In Informazioni del viaggio la valuta si legge \"EUR · euro\".","I nomi scritti tutti in maiuscolo si leggono bene anche nelle Note e nei giorni dell'Itinerario: \"Hotel Nikko Himeji\".","Nei tratti a piedi la distanza ha la virgola: \"0,3 km\".","In Giappone il 119 chiama vigili del fuoco e ambulanza: Info paese e Note ora lo dicono.","Le Novità parlano a chi usa l'app, con frasi più chiare."],
+      "en": ["In the trip Information the currency reads \"EUR · euro\".","Names written all in capitals read well in Notes and in the Itinerary days too: \"Hotel Nikko Himeji\".","On walking legs the distance uses the local decimal mark.","In Japan 119 calls the fire brigade and the ambulance: Country info and Notes now say so.","What's new speaks to the people using the app, with clearer sentences."]
+    },
+    {
+      "version": "1.203.0",
+      "date": "2026-12-22",
+      "it": ["Durante il viaggio la Home ha una sola card \"Oggi\", con il giorno del viaggio e gli impegni.","I conti si chiamano \"Conti\" ovunque.","Sul computer l'Itinerario ha una sola fila di giorni: la colonna a sinistra."],
+      "en": ["During the trip the Home has one \"Today\" card, with the day of the trip and the plans.","Accounts are called \"Accounts\" everywhere.","On the computer the Itinerary has one row of days: the column on the left."]
+    },
+    {
+      "version": "1.202.0",
+      "date": "2026-12-22",
+      "it": ["Nella barra laterale le date del viaggio vanno su due righe e non si tagliano più.","La riga dei giorni sfuma sul lato dove ce ne sono altri: si capisce che scorre.","Nel Nuovo viaggio i risultati della ricerca non coprono più la valuta, e il popup non ha più un riquadro scuro dietro.","Gli importi non vanno più a capo da soli, e in Viaggi le card sono allineate al titolo."],
+      "en": ["In the side bar the trip dates go on two lines and are no longer cut.","The row of days fades on the side where there are more: you can tell it scrolls.","In New trip the search results no longer cover the currency, and the popup no longer has a dark box behind it.","Amounts no longer wrap alone onto a new line, and in Trips the cards are aligned with the title."]
+    },
+    {
+      "version": "1.201.0",
+      "date": "2026-12-22",
+      "it": ["Niente più riquadri vuoti con \"Mostra foto\": se la foto non c'è resta solo il pulsante, e il riquadro compare con la foto vera.","Su computer, con il pannello aperto, le card di Ristoranti e Alloggi sono corte: l'indirizzo e la foto stanno nel pannello.","Una mappa senza luoghi mostra Hikari al centro con \"Aggiungi un posto\" e, sotto, la mappa della destinazione."],
+      "en": ["No more empty boxes with \"Show photo\": without a photo only the button stays, and the box appears with the real photo.","On the computer, with the panel open, the Restaurants and Stays cards are short: the address and the photo are in the panel.","A map without places shows Hikari in the middle with \"Add a place\" and, below, the map of the destination."]
+    },
+    {
+      "version": "1.200.0",
+      "date": "2026-12-22",
+      "it": ["Se apri il link di un viaggio cancellato, o di cui non fai più parte, Hikari te lo dice e ti riporta ai Viaggi. Non resti più ad aspettare.","Vale anche per i link alle sezioni del viaggio."],
+      "en": ["If you open the link of a deleted trip, or one you are no longer part of, Hikari tells you and takes you back to Trips. No more endless waiting.","The same goes for links to the trip sections."]
+    },
+    {
+      "version": "1.199.0",
+      "date": "2026-12-22",
+      "it": ["In Shopping un acquisto con la spesa collegata è \"Comprato\" ovunque: niente più \"Segna comprato\" e il contatore in alto lo conta.","La Home e le Statistiche mostrano le stesse spese della pagina Spese, anche subito dopo una Spesa veloce.","Se una spesa cade fuori dalle date del viaggio, conta lo stesso e in Spese una riga lo dice.","Quando cambi le date del viaggio, Hikari ti avvisa se qualche tappa o spesa resta fuori."],
+      "en": ["In Shopping an item with a linked expense is \"Bought\" everywhere: no more \"Mark as bought\" and the counter at the top counts it.","Home and Stats show the same expenses as the Expenses page, even right after a Quick expense.","If an expense falls outside the trip dates, it still counts and a line in Expenses says so.","When you change the trip dates, Hikari warns you if some stops or expenses stay outside."]
+    },
+    {
+      "version": "1.198.0",
+      "date": "2026-12-22",
+      "it": ["Le pillole dei giorni mostrano la data, per esempio \"mer 18 ago\", nel formato scelto in Aspetto. Con \"Tutti\" vedi l'intero viaggio.","Itinerario, mappa, editor e filtri usano la stessa riga dei giorni, che scorre e tiene in vista il giorno scelto.","Sotto si legge \"Giorno 6 · mercoledì 18 agosto 2027\" con il luogo e le tappe; i km a zero non compaiono."],
+      "en": ["The day pills show the date, for example \"Wed, Aug 18\", in the format chosen in Appearance. With \"All\" you see the whole trip.","Itinerary, map, editor and filters use the same row of days, which scrolls and keeps the chosen day in view.","Below it reads \"Day 6 · Wednesday, August 18, 2027\" with the place and the stops; zero km are not shown."]
+    },
+    {
+      "version": "1.197.0",
+      "date": "2026-12-22",
+      "it": ["Quando c'è un solo passo, sparisce \"Passo 1 di 1\" con la sua barra.","Nei trasporti l'arrivo dice \"5 ore avanti\" rispetto alla partenza, invece del fuso orario.","Nell'Itinerario l'ora non chiede più \"HH:MM\".","In Aspetto la distanza si scrive con la virgola: 1,2 km."],
+      "en": ["With a single step, \"Step 1 of 1\" and its bar disappear.","In transports the arrival says \"5 hours ahead\" of the departure, instead of the time zone.","In the Itinerary the time no longer asks for \"HH:MM\".","In Appearance the distance uses the local decimal mark."]
+    },
+    {
+      "version": "1.196.0",
+      "date": "2026-12-22",
+      "it": ["Finito il viaggio, la copertina dice \"Concluso\".","Le Statistiche contano notti e città anche senza alloggi salvati, dalle date e dalla meta del viaggio.","Dopo una Spesa veloce la Home si aggiorna subito e un messaggio conferma il salvataggio.","Una mappa senza luoghi mostra Hikari con un consiglio, non un riquadro vuoto."],
+      "en": ["Once the trip is over, the cover says \"Ended\".","Stats count nights and cities even without saved stays, from the trip dates and destination.","After a Quick expense the Home updates at once and a message confirms it was saved.","A map without places shows Hikari with a tip, not an empty box."]
+    },
+    {
+      "version": "1.195.0",
+      "date": "2026-12-22",
+      "it": ["Il verde di \"fatto\" diventa un oro caldo, come il resto dei colori.","I nomi scritti tutti in maiuscolo si leggono con le iniziali maiuscole in ogni sezione; le sigle brevi restano.","Un link che porta alla stessa pagina compare una volta sola.","In Viaggi, sul telefono, il \"+\" è lo stesso pulsante delle altre pagine."],
+      "en": ["The green of \"done\" becomes a warm gold, like the other colours.","Names written all in capitals read with capital initials in every section; short codes stay.","A link to the same page appears only once.","In Trips, on the phone, the \"+\" is the same button as on the other pages."]
+    },
+    {
+      "version": "1.194.0",
+      "date": "2026-12-22",
+      "it": ["Ogni cosa si dice una volta sola per schermata.","Nella Bucket list i voti mancanti si leggono sulla card, senza contarli due volte.","Trasporti e alloggi dicono \"Tramite\" accanto allo stato \"Prenotato\".","L'ordine degli alloggi resta nei Filtri; Home, Spese e Cerca non ripetono le stesse righe."],
+      "en": ["Each thing is said only once per screen.","In the Bucket list the missing votes are on the card, not counted twice.","Transports and stays say \"Through\" next to the \"Booked\" status.","The stays order stays in Filters; Home, Expenses and Search no longer repeat the same lines."]
+    },
+    {
+      "version": "1.193.0",
+      "date": "2026-12-22",
+      "it": ["Le Note non dicono più \"Nessuna nota\" sotto le note pronte del viaggio.","In Spese: \"Tra voi siete in pari\" e \"Ai fornitori restano da pagare\", così le due righe non si contraddicono.","Nell'Itinerario un volo ha l'aereo, un traghetto la nave: l'icona segue il tipo di trasporto.","In Shopping \"1 comprata\" al singolare."],
+      "en": ["Notes no longer say \"No notes\" under the ready-made notes of the trip.","In Expenses: \"You are all square with each other\" and \"Still to pay to suppliers\", so the two lines no longer contradict each other.","In the Itinerary a flight has the plane, a ferry the boat: the icon follows the type of transport.","In Shopping, the bought count reads right in the singular."]
+    },
+    {
+      "version": "1.192.0",
+      "date": "2026-12-22",
+      "it": ["Sul computer con il pannello a destra la card riassume: nome, date, stato e una riga. Il resto lo aggiunge il pannello.","Alloggi e Bucket list non ripetono sulla card i pulsanti e i voti del pannello.","In Spese il pannello mostra solo la spesa scelta; i totali restano nella pagina."],
+      "en": ["On a computer with the panel on the right the card sums up: name, dates, status and one line. The panel adds the rest.","Stays and Bucket list no longer repeat the panel's buttons and votes on the card.","In Expenses the panel shows only the chosen expense; the totals stay on the page."]
+    },
+    {
+      "version": "1.191.0",
+      "date": "2026-12-22",
+      "it": ["Sul computer le card di Trasporti, Ristoranti e Shopping sono abbastanza larghe da leggersi bene: se non c'è spazio, vanno in una colonna.","I testi lunghi nelle card si fermano a due righe con i puntini.","Il simbolo della valuta, come \"¥\", non va più a capo da solo."],
+      "en": ["On a computer the Transport, Restaurants and Shopping cards are wide enough to read well: without room, they go in one column.","Long texts in the cards stop at two lines with an ellipsis.","The currency symbol, such as \"¥\", no longer wraps alone."]
+    },
+    {
+      "version": "1.190.0",
+      "date": "2026-12-22",
+      "it": ["Il Nuovo alloggio va a passi: Luogo, Date, Tipo e stato, Dettagli, con Hikari sul primo.","Le date proposte partono dalla prima notte del viaggio senza alloggio, non da oggi.","Un solo campo per il posto e niente più contatori \"0/200\" sotto i campi.","Arrivo e partenza si leggono subito: \"Arrivo: 15 apr 2027\", \"Aggiungi l'ora\"."],
+      "en": ["New stay goes in steps: Place, Dates, Type and status, Details, with Hikari on the first one.","The proposed dates start from the first night of the trip without a stay, not from today.","One field for the place and no more \"0/200\" counters under the fields.","Arrival and departure read at once: \"Arrival: 15 Apr 2027\", \"Add the time\"."]
+    },
+    {
+      "version": "1.189.0",
+      "date": "2026-12-22",
+      "it": ["Il Registro delle modifiche parla in frasi: \"Yato ha eliminato il ristorante «Kamakura»\".","Niente più codici o nomi tecnici: \"Segnato come comprato\", \"Zona: Dubai\".","Le modifiche fatte e subito annullate nello stesso minuto diventano una voce sola.","La data compare una volta, nel titolo del giorno; resta solo la pillola Filtri."],
+      "en": ["The Change log speaks in sentences: \"Yato deleted the restaurant “Kamakura”\".","No more codes or technical names: \"Marked as bought\", \"Area: Dubai\".","Changes made and undone within the same minute become one entry.","The date appears once, in the day title; only the Filters pill is left."]
+    },
+    {
+      "version": "1.188.0",
+      "date": "2026-12-22",
+      "it": ["Se Google Maps non si apre compare Hikari con una frase chiara, al posto dell'errore di Google.","Vale per Itinerario, Mappa e scelta della destinazione."],
+      "en": ["When Google Maps does not open, Hikari appears with a clear sentence instead of Google's error.","This works in Itinerary, Map and the destination picker."]
+    },
+    {
+      "version": "1.187.0",
+      "date": "2026-12-22",
+      "it": ["Il Nuovo viaggio si apre in un popup al centro con Hikari.","Partenza e ritorno si scelgono insieme in un solo calendario.","Sotto \"Avanti\" grigio una riga dice cosa manca.","La destinazione si cerca dentro i passi. Se Google non risponde, la scrivi a mano e il viaggio si crea lo stesso.","\"Aggiungi un'altra città\" compare dopo la prima; \"Carica una tua foto\" una volta sola; Hikari ti accoglie nella pagina \"pronto!\"."],
+      "en": ["New trip opens in a centred popup with Hikari.","Departure and return are chosen together in one calendar.","Under a grey \"Next\" a line says what is missing.","The destination is searched inside the steps. If Google does not answer, you write it by hand and the trip is created all the same.","\"Add another city\" appears after the first one; \"Upload your own photo\" only once; Hikari welcomes you on the \"ready!\" page."]
+    },
+    {
+      "version": "1.186.0",
+      "date": "2026-12-21",
+      "it": ["Sul computer la barra laterale del viaggio accende una sola voce e la prima si chiama \"Viaggio\".","Statistiche: i numeri dei giorni stanno su una riga. Meteo: dice di quale città sono le previsioni.","Altro ha \"Viaggiatori\" nel gruppo Viaggio e la voce degli alloggi si chiama \"Alloggi\".","\"Collega spesa esistente\" ha lo stesso stile di \"Crea spesa\". L'ordinamento accanto a Filtri è un pulsante.","I pulsanti disattivati si leggono meglio. Hikari è più grande nelle pagine vuote.","Itinerario: lo stesso sottotitolo in tutte le viste, su una riga, e i giorni della mappa hanno le frecce.","Home del viaggio: le tessere stanno su una riga; nella prontezza ci sono le città e una freccia su quello che manca.","Info paese: la fonte compare una volta sola e il fuso orario dice la città."],
+      "en": ["On the computer the trip side bar lights one voice only and the first one is called \"Trip\".","Statistics: the day numbers fit on one line. Weather: it says which city the forecast is for.","More has \"Travellers\" in the Trip group and the stays voice is called \"Stays\".","\"Link existing expense\" looks like \"Create expense\". The order next to Filters is a button.","Disabled buttons are easier to read. Hikari is bigger on empty pages.","Itinerary: the same subtitle in every view, on one line, and the map days have arrows.","Trip Home: the tiles fit on one line; readiness shows the cities and an arrow on what is missing.","Country info: the source appears once and the time zone names the city."]
+    },
+    {
+      "version": "1.185.0",
+      "date": "2026-12-21",
+      "it": ["I titoli dei gruppi sono in maiuscolo con lo stesso stile ovunque: Home, Altro, Impostazioni del viaggio e FAQ.","I nomi degli hotel scritti tutti in maiuscolo si leggono con le iniziali maiuscole in ogni pagina. I dati salvati non cambiano."],
+      "en": ["Group titles are in capitals with the same style everywhere: Home, More, Trip settings and FAQ.","Hotel names written all in capitals read with capital initials on every page. Saved data does not change."]
+    },
+    {
+      "version": "1.184.0",
+      "date": "2026-12-21",
+      "it": ["Sul computer la Home ha due colonne: a sinistra il prossimo viaggio e gli altri, a destra \"Cosa manca\" con prontezza e prossime scadenze.","Se hai un solo viaggio, al posto della sezione vuota c'è una riga di Hikari."],
+      "en": ["On the computer the Home has two columns: the next trip and the others on the left, \"What is missing\" with readiness and next deadlines on the right.","If you have only one trip, a line from Hikari replaces the empty section."]
+    },
+    {
+      "version": "1.183.0",
+      "date": "2026-12-21",
+      "it": ["In ogni pagina freccia indietro, titolo, Filtri e card partono dallo stesso bordo, sul telefono e sul computer.","Altro e la Home del viaggio usano lo stesso margine delle altre pagine.","Sul computer i Filtri e gli elenchi stanno allineati al titolo invece che al centro."],
+      "en": ["On every page the back arrow, title, Filters and cards start from the same edge, on the phone and on the computer.","More and the trip Home use the same margin as the other pages.","On the computer Filters and lists line up with the title instead of the centre."]
+    },
+    {
+      "version": "1.182.0",
+      "date": "2026-12-21",
+      "it": ["Spese, Alloggi e Mappa usano la stessa intestazione e gli stessi Filtri delle altre sezioni.","Sul telefono il \"+\" per aggiungere sta sempre in basso a destra, anche nell'Itinerario e nelle Spese.","Spese: Filtri a sinistra e Condivise / Personali a destra sulla stessa riga.","Nelle sezioni vuote resta un solo modo per aggiungere: il \"+\" della pagina.","Meteo: se le previsioni non arrivano compare il riquadro comune con Riprova."],
+      "en": ["Expenses, Stays and Map use the same header and Filters as the other sections.","On the phone the \"+\" to add is always at the bottom right, also in the Itinerary and in Expenses.","Expenses: Filters on the left and Shared / Personal on the right in one row.","Empty sections keep a single way to add: the page \"+\".","Weather: when the forecast does not arrive, the common box with Retry appears."]
+    },
+    {
+      "version": "1.181.0",
+      "date": "2026-12-21",
+      "it": ["Bucket list, Alloggi e Spese hanno l'aspetto delle altre sezioni.","Bucket list: niente freccia indietro, Filtri e vista sulla stessa riga, card corta con il voto del gruppo e senza media in decimi.","Sul computer il pannello della Bucket list mostra i voti e permette di votare.","Alloggi: card corta con le azioni in fondo; Elimina sta nella scheda dell'alloggio.","Spese: titoli in serif, colori caldi nei grafici, scelta Per mese / Per giorno e il valore più alto sotto l'andamento."],
+      "en": ["Bucket list, Stays and Expenses look like the other sections.","Bucket list: no back arrow, Filters and view on one row, short card with the group vote and no average out of ten.","On a computer the Bucket list panel shows the votes and lets you vote.","Stays: short card with the actions at the bottom; Delete is in the stay's sheet.","Expenses: serif titles, warm colours in the charts, By month / By day choice and the highest value under the trend."]
+    },
+    {
+      "version": "1.180.0",
+      "date": "2026-12-16",
+      "it": ["Altro mostra il nome del viaggio sotto il titolo.","Recupera password: Continua è un pulsante pieno.","Converti scrive \"Cambio della Banca centrale europea\" con la data leggibile.","Nelle scadenze i nomi scritti tutti in maiuscolo si leggono con le iniziali maiuscole.","Nella barra in basso solo la voce attiva è arancione; l'Itinerario non ha più la freccia indietro."],
+      "en": ["More shows the trip name under the title.","Reset password: Continue is a filled button.","Convert says \"European Central Bank rate\" with a readable date.","In deadlines, names written all in capitals read with capital initials.","In the bottom bar only the active item is orange; the Itinerary no longer has a back arrow."]
+    },
+    {
+      "version": "1.179.0",
+      "date": "2026-12-16",
+      "it": ["La card del viaggio è la stessa in Home e in I miei viaggi: copertina, nome, date, viaggiatori e giorni alla partenza.","Se i viaggi non si caricano compare un riquadro chiaro con Riprova; i dettagli tecnici restano chiusi sotto Dettagli.","In Home, Gli altri viaggi dice quando è vuoto e Tutti i miei viaggi compare solo se ce ne sono altri da vedere."],
+      "en": ["The trip card is the same on Home and in My trips: cover, name, dates, travellers and days to departure.","If trips do not load, a clear box with Retry appears; technical details stay closed under Details.","On Home, Other trips says when it is empty and All my trips appears only when there are more to see."]
+    },
+    {
+      "version": "1.178.0",
+      "date": "2026-12-16",
+      "it": ["Impostazioni come le tavole: in Aspetto c'è il Tema (per ora solo scuro) e la dimensione del testo resta in Accessibilità.","Dati e offline in una sola pagina: viaggi senza rete, connessione, sincronizzazione ed Elimina cache.","\"Assistenza\" diventa \"Supporto\"; Account sta sotto il profilo; icone e titoli dei gruppi uguali in tutte le impostazioni."],
+      "en": ["Settings as in the designs: Appearance has the Theme (dark only for now) and the text size stays in Accessibility.","Data and offline on one page: offline trips, connection, sync and Clear cache.","Support is easier to find; Account sits under the profile; icons and group titles look the same in all settings."]
+    },
+    {
+      "version": "1.177.0",
+      "date": "2026-12-16",
+      "it": ["Itinerario sul computer: a sinistra i giorni, al centro il giorno scelto, a destra la mappa del giorno con le tappe numerate.","Tocca una tappa per vederne la scheda al posto della mappa; \"Torna alla mappa\" la richiude."],
+      "en": ["Itinerary on a computer: days on the left, the chosen day in the middle, the map of the day with numbered stops on the right.","Tap a stop to see its card in place of the map; \"Back to the map\" closes it."]
+    },
+    {
+      "version": "1.176.0",
+      "date": "2026-12-16",
+      "it": ["Shopping: lo stesso link compare una volta sola.","La spesa collegata mostra il conto, come \"4 × 28,47 € = 113,88 €\".","\"Comprato\" è un pulsante; con una spesa collegata l'acquisto risulta già comprato."],
+      "en": ["Shopping: the same link shows only once.","The linked expense shows the sum, like \"4 × 28.47 € = 113.88 €\".","\"Bought\" is a button; with a linked expense the item already shows as bought."]
+    },
+    {
+      "version": "1.175.0",
+      "date": "2026-12-16",
+      "it": ["Registrati chiede la spunta sull'informativa privacy e dice quali campi mancano.","Indicatore della forza della password e link all'informativa anche in Accedi.","Font per la dislessia: ora è Lexend.","La copertina del viaggio scorre con la pagina; le note automatiche si vedono anche senza note.","Testi più chiari in Bucket list, Trasporti e Itinerario."],
+      "en": ["Sign up asks you to tick the privacy policy and says which fields are missing.","Password strength meter, and the privacy policy link on Sign in too.","Dyslexia font: now Lexend.","The trip cover scrolls with the page; automatic notes show even with no notes.","Clearer texts in Bucket list, Transport and Itinerary."]
+    },
+    {
+      "version": "1.174.0",
+      "date": "2026-12-16",
+      "it": ["Controlli interni: un viaggio di prova con persone finte, usato solo nei test.","Controlli automatici dell'aspetto delle pagine su telefono e computer."],
+      "en": ["Internal checks: a sample trip with fake people, used only in tests.","Automatic checks of how the pages look on phone and computer."]
+    },
+    {
+      "version": "1.173.0",
+      "date": "2026-12-16",
+      "it": ["Accedi e Registrati funzionano con i gestori di password del browser.","Invio passa al campo dopo e, sulla password, accede.","Le note automatiche (indirizzi per il taxi, numeri di emergenza) si copiano con un tocco."],
+      "en": ["Sign in and Sign up work with the browser's password managers.","Enter moves to the next field and, on the password, signs you in.","Automatic notes (taxi addresses, emergency numbers) can be copied with one tap."]
+    },
+    {
+      "version": "1.172.0",
+      "date": "2026-12-16",
+      "it": ["Copertina del viaggio più bassa, le informazioni arrivano prima.","Altro è una griglia di riquadri con icona e nome.","Esporta raccoglie anche Aggiungi al calendario.","Se la mappa non si apre, compare il riquadro di errore con il motivo."],
+      "en": ["A lower trip cover, so the information comes sooner.","More is a grid of tiles with icon and name.","Export also holds Add to calendar.","If the map does not open, the error box explains why."]
+    },
+    {
+      "version": "1.171.0",
+      "date": "2026-12-16",
+      "it": ["Spese: \"Devi restituire 0 €\" ora ha la valuta.","Sul telefono i riquadri dei numeri usano tutta la larghezza.","Lo Storico della spesa ha lo stesso riquadro delle altre parti del dettaglio."],
+      "en": ["Expenses: \"You owe 0 €\" now shows the currency.","On phones the number tiles use the full width.","The expense History has the same box as the other parts of the details."]
+    },
+    {
+      "version": "1.170.0",
+      "date": "2026-12-16",
+      "it": ["Il voto SS, S, A, B ha la stessa pillola ovunque, con un colore per livello.","SS ha la fiammella; il lettore di schermo legge \"Priorità SS\"."],
+      "en": ["The SS, S, A, B vote has the same pill everywhere, with one colour per level.","SS has a small flame; screen readers say \"Priority SS\"."]
+    },
+    {
+      "version": "1.169.0",
+      "date": "2026-12-16",
+      "it": ["Tutte le sezioni a elenco hanno la stessa pagina.","Se un elenco non si carica, compare il riquadro di errore con Riprova.","Se l'attesa è lunga, l'app lo spiega."],
+      "en": ["Every list section has the same page.","If a list does not load, the error box with Retry appears.","If the wait is long, the app explains why."]
+    },
+    {
+      "version": "1.168.0",
+      "date": "2026-12-16",
+      "it": ["Un giro di benvenuto con Hikari alla prima apertura, al posto dei suggerimenti su ogni pagina.","I Filtri si aprono nel popup comune.","Il cambio di pagina è una dissolvenza leggera, ferma con Riduci animazioni."],
+      "en": ["A welcome tour with Hikari the first time you open the app, instead of tips on every page.","Filters open in the common popup.","Changing page is a light fade, still with Reduce motion."]
+    },
+    {
+      "version": "1.167.0",
+      "date": "2026-12-16",
+      "it": ["Date e importi scritti sempre allo stesso modo, come \"ven 13 ago\" e \"6.120 €\".","Un nome solo per ogni cosa: Registro modifiche, Bucket list, Conti.","I fusi orari si leggono come \"fuso +9\"."],
+      "en": ["Dates and amounts always written the same way, like \"Fri 13 Aug\" and \"6,120 €\".","One name for each thing: Change log, Bucket list, Balances.","Time zones read like \"time zone +9\"."]
+    },
+    {
+      "version": "1.166.0",
+      "date": "2026-12-16",
+      "it": ["Bucket list e Spese non restano più a caricare per sempre.","Nell'Itinerario il giorno della settimana compare una volta sola.","Nel Profilo si vedono solo username e bio; l'email è nascosta."],
+      "en": ["Bucket list and Expenses no longer keep loading forever.","In the Itinerary the weekday appears only once.","The Profile shows only username and bio; the email is hidden."]
+    },
+    {
+      "version": "1.165.0",
+      "date": "2026-12-16",
+      "it": ["La media al giorno delle Spese conta i giorni del viaggio.","Ogni numero ha un nome solo; toccandolo vedi le voci che lo formano.","Sotto \"Ho pagato\" vedrai quanto ti è già stato restituito."],
+      "en": ["The daily average in Expenses counts the days of the trip.","Each number has one name; tap it to see the items behind it.","Under \"I paid\" you will see how much was already given back."]
+    },
+    {
+      "version": "1.164.0",
+      "date": "2026-12-16",
+      "it": ["Preparato lo strumento che crea i totali di \"Hai speso\" per i viaggi già esistenti.","Nell'app non cambia niente finché non lo pubblichiamo."],
+      "en": ["Prepared the tool that creates the \"You spent\" totals for existing trips.","Nothing changes in the app until we publish it."]
+    },
+    {
+      "version": "1.163.0",
+      "date": "2026-12-16",
+      "it": ["In Supporto trovi le domande frequenti, divise per gruppi e con la ricerca.","Le risposte dicono solo quello che l'app fa davvero."],
+      "en": ["In Support you find the frequently asked questions, in groups and with search.","The answers only say what the app really does."]
+    },
+    {
+      "version": "1.162.0",
+      "date": "2026-12-16",
+      "it": ["In Dati offline scarichi un viaggio per consultarlo senza rete.","Vedi lo spazio occupato e togli un viaggio quando vuoi.","La copia sul dispositivo si cancella quando esci dall'account."],
+      "en": ["In Offline data you download a trip to view it without a connection.","You see the space used and remove a trip whenever you want.","The copy on the device is erased when you sign out."]
+    },
+    {
+      "version": "1.161.0",
+      "date": "2026-12-16",
+      "it": ["Nelle Spese vedi quanto hai speso tu e il gruppo, nella valuta del viaggio.","La riga compare quando il riepilogo è pronto."],
+      "en": ["In Expenses you see how much you and the group spent, in the trip currency.","The line appears when the summary is ready."]
+    },
+    {
+      "version": "1.160.0",
+      "date": "2026-12-16",
+      "it": ["In Esporta dati trovi il Report spese di ogni viaggio.","Un tocco apre Esporta del viaggio, dove si scarica."],
+      "en": ["In Data export you find the expenses report of each trip.","One tap opens the trip Export, where you download it."]
+    },
+    {
+      "version": "1.159.0",
+      "date": "2026-12-16",
+      "it": ["Il PDF del viaggio mostra anche i costi.","Per ogni voce vedi il costo previsto e la spesa collegata.","Ogni sezione ha il suo totale.","C'è anche lo Shopping con un costo."],
+      "en": ["The trip PDF also shows the costs.","For each item you see the planned cost and the linked expense.","Each section has its own total.","Shopping items with a cost are included too."]
+    },
+    {
+      "version": "1.158.0",
+      "date": "2026-12-16",
+      "it": ["La pagina Conformità ha una tabella semplice.","Per ogni norma vedi Sì, In parte o Non serve, con il perché.","Sotto restano i dettagli e le fonti."],
+      "en": ["The Compliance page has a simple table.","For each rule you see Yes, Partly or Not needed, with the reason.","The details and sources stay below."]
+    },
+    {
+      "version": "1.157.0",
+      "date": "2026-12-16",
+      "it": ["La pagina Viaggiatori è più chiara.","In alto vedi quanti siete nel viaggio.","Il pulsante per invitare sta in fondo all'elenco.","Sul computer, a destra, vedi la scheda della persona scelta."],
+      "en": ["The Travellers page is clearer.","At the top you see how many of you are in the trip.","The invite button is at the end of the list.","On computers, on the right, you see the card of the chosen person."]
+    },
+    {
+      "version": "1.156.0",
+      "date": "2026-12-16",
+      "it": ["Hikari compare anche nelle finestre di Account, Spese, Bucket list e impostazioni del viaggio.","Per eliminare l'account scrivi ELIMINA.","Nell'Itinerario su computer c'è \"Aggiungi voce\" scritto.","La Privacy ha le voci divise in gruppi."],
+      "en": ["Hikari also shows in the windows of Account, Expenses, Bucket list and trip settings.","To delete your account, type DELETE.","In the Itinerary on computers \"Add item\" is written out.","Privacy has its options split into groups."]
+    },
+    {
+      "version": "1.155.0",
+      "date": "2026-12-16",
+      "it": ["Nello Shopping c'è \"Apri in Maps\" quando il negozio ha un indirizzo.","\"Comprato\" è un interruttore ben allineato.","La spesa collegata dice fra quante persone è divisa.","Negli Alloggi l'avviso compare solo quando manca davvero un alloggio.","Nei popup il titolo parte sotto Hikari."],
+      "en": ["Shopping shows \"Open in Maps\" when the shop has an address.","\"Bought\" is a neatly aligned switch.","The linked expense says how many people share it.","In Stays the warning shows only when a stay is really missing.","In popups the title starts below Hikari."]
+    },
+    {
+      "version": "1.154.0",
+      "date": "2026-12-16",
+      "it": ["Le Spese con l'ordine dei disegni.","In alto \"La tua situazione\" in due riquadri: Ti devono e Devi restituire.","Il pulsante Conti apre una pagina a parte con chi deve a chi.","Sul computer le spese stanno in tabella e a destra vedi i dettagli della spesa scelta."],
+      "en": ["Expenses in the order of the designs.","At the top \"Your situation\" in two boxes: They owe you and You owe.","The Balances button opens a separate page with who owes whom.","On computers the expenses are in a table and on the right you see the details of the chosen expense."]
+    },
+    {
+      "version": "1.153.0",
+      "date": "2026-12-16",
+      "it": ["Sul computer, accanto a ogni elenco, un pannello con tutte le informazioni dell'elemento scelto.","Il pannello è già pieno quando apri la pagina: mostra il primo elemento.","Lo trovi anche in Alloggi, Bucket list, Itinerario, Mappa e Meteo.","Le date lunghe vanno a capo: partenza sopra, arrivo sotto.","I pulsanti stanno tutti in una riga, uguale in ogni sezione."],
+      "en": ["On computers, next to every list, a panel with all the details of the chosen item.","The panel is already filled when you open the page: it shows the first item.","You also find it in Stays, Bucket list, Itinerary, Map and Weather.","Long dates wrap: departure above, arrival below.","The buttons sit in one row, the same in every section."]
+    },
+    {
+      "version": "1.152.0",
+      "date": "2026-12-16",
+      "it": ["Incolla una conferma spiegato in cinque passi da Hikari.", "Il pulsante Incolla prende il testo che hai copiato.", "Puoi caricare un PDF: lo leggiamo solo sul tuo dispositivo.", "Nei Trasporti i blocchi si chiamano Andata e Ritorno."],
+      "en": ["Paste a confirmation explained by Hikari in five steps.", "The Paste button takes the text you copied.", "You can load a PDF: we read it only on your device.", "In Transport the blocks are called Outbound and Return."]
+    },
+    {
+      "version": "1.151.0",
+      "date": "2026-12-16",
+      "it": ["Le notti in volo non risultano più senza alloggio.", "Il tratto a piedi compare solo tra luoghi vicini.", "Il check-in lontano mostra la data.", "Andata e ritorno sono separati."],
+      "en": ["Nights on a flight no longer count as without a stay.", "The walking leg shows only between nearby places.", "A check-in far ahead shows its date.", "Outbound and return are kept apart."]
+    },
+    {
+      "version": "1.150.0",
+      "date": "2026-12-16",
+      "it": ["Niente più card rosse in Account, Viaggiatori e Bucket list.", "I ruoli si leggono in italiano: Organizzatore e Viaggiatore.", "Nelle Spese i colori del grafico sono più distinti.", "Nuovo viaggio si apre al centro sul computer."],
+      "en": ["No more red cards in Account, Travellers and Bucket list.", "Roles read in plain words: Organizer and Traveler.", "In Expenses the chart colours are easier to tell apart.", "New trip opens in the centre on computers."]
+    },
+    {
+      "version": "1.149.0",
+      "date": "2026-12-16",
+      "it": ["Sul computer tocchi un elemento e a destra vedi tutti i dettagli.", "Sul telefono la freccia › apre la stessa scheda."],
+      "en": ["On computers tap an item and see all its details on the right.", "On phones the › arrow opens the same sheet."]
+    },
+    {
+      "version": "1.148.0",
+      "date": "2026-12-16",
+      "it": ["Popup nuovi, al centro, con Hikari che parla dal bordo alto.", "Anche i suggerimenti di Hikari compaiono al centro."],
+      "en": ["New popups in the centre, with Hikari speaking from the top edge.", "Hikari's tips also show in the centre."]
+    },
+    {
+      "version": "1.147.0",
+      "date": "2026-12-16",
+      "it": ["Un solo sfondo da bordo a bordo.", "Le pagine simili hanno la stessa larghezza.", "Accessibilità con le voci raccolte in card."],
+      "en": ["One background from edge to edge.", "Similar pages share the same width.", "Accessibility with its options grouped in cards."]
+    },
+    {
+      "version": "1.146.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): suggerimenti di Hikari. Alla prima apertura di ogni schermata principale Hikari spiega in poche frasi cosa si fa lì; ognuno si vede una volta sola e si spengono o si rivedono da Impostazioni > Aspetto."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Hikari's tips. The first time you open each main screen, Hikari explains in a few sentences what you can do there; each one shows only once and they can be switched off or shown again from Settings > Appearance."]
+    },
+    {
+      "version": "1.145.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): una sola Hikari per schermata anche con gli avvisi brevi, avvisi con un pulsante (Copia, Apri), le ultime icone arrotondate e le spese raggruppate per giorno. Ordine nel codice: finestre comuni e pagine divise in file più piccoli, con aspetto identico."],
+      "en": ["2.0.0 look (in preparation, not visible yet): only one Hikari per screen also with short notices, notices with a button (Copy, Open), the last rounded icons and expenses grouped by day. Code tidy-up: common windows and pages split into smaller files, with an identical look."]
+    },
+    {
+      "version": "1.144.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Spese come le nuove tavole. Tabella su computer ordinabile toccando le intestazioni, con la colonna \"Pagato da\" (le valute non si mescolano), card e dettaglio con \"pagato da\" e \"tua parte\", Hikari che dice quanti rimborsi bastano, \"Conti più corti\" ricordato per ogni viaggio e totale previsto nella finestra del budget."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Expenses like the new boards. Desktop table sortable by tapping the headers, with a \"Paid by\" column (currencies are never mixed), cards and detail with \"paid by\" and \"your share\", Hikari telling how many refunds are enough, \"Shortest settle-up\" remembered for each trip and the planned total in the budget window."]
+    },
+    {
+      "version": "1.143.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Impostazioni come le nuove tavole. Pagina a gruppi App / Privacy e aiuto con la card del profilo, Aspetto con anteprima dal vivo e Annulla / Conferma, nuova pagina Accessibilità (font per la dislessia Atkinson Hyperlegible, più spazio, grassetto, riduci animazioni, avvisi da 10 secondi), Lingua \"Come il sistema\", Informazioni con lo storico delle versioni, Licenze con la ricerca, forza della password e card \"Senza rete\" con Hikari."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Settings like the new boards. Page in App / Privacy and help groups with the profile card, Appearance with a live preview and Cancel / Confirm, new Accessibility page (Atkinson Hyperlegible dyslexia font, more spacing, bold, reduce animations, 10 second notices), Language \"Same as the system\", Information with the version history, Licenses with search, password strength and a \"No connection\" card with Hikari."]
+    },
+    {
+      "version": "1.142.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Strumenti come le nuove tavole. Converti con \"Al volo\" (tre cambi pronti), Statistiche con quattro numeri, grafico della distanza tra le tappe e \"In breve\", Info paese divisa in Prima di partire / Sul posto / Se serve aiuto, Cerca con i risultati per sezione, Audit Trail con Tutto / Spese e i giorni, nuova pagina \"Aggiungi al calendario\" in Strumenti ed Esporta con la scelta a spunte del PDF, pacchetti pronti e codici di prenotazione spenti di serie."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Tools like the new boards. Convert with \"Quick\" (three ready conversions), Statistics with four numbers, a chart of the distance between stops and \"In short\", Country info in Before leaving / On site / If you need help, Search with results by section, Audit Trail with All / Expenses and days, a new \"Add to calendar\" page in Tools and Export with ticks for the PDF, ready packs and booking codes off by default."]
+    },
+    {
+      "version": "1.141.0",
+      "date": "2026-12-16",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Itinerario e Mappa come le nuove tavole. Schede Giorni / Linea / Mappa con la riga sotto il titolo, minuti a piedi tra le tappe e \"Tempo stretto\" quando non bastano, \"Dormi a\" con l'alloggio della notte, vista Linea compatta con i giorni raggruppati per alloggio, mappa per giorno con tappe e chilometri, elenco dei giorni accanto al giorno sul computer; nella Mappa del viaggio la ricerca tra i posti e il pulsante Indicazioni."],
+      "en": ["2.0.0 look (in preparation, not visible yet): Itinerary and Map like the new boards. Days / Line / Map tabs with the line under the title, minutes on foot between stops and \"Tight time\" when they are not enough, \"Sleep at\" with the stay of the night, compact Line view with the days grouped by stay, map per day with stops and kilometres, list of days beside the day on a computer; in the trip Map, search among the places and a Directions button."]
+    },
+    {
+      "version": "1.140.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): sezioni come le nuove tavole. Riga di riepilogo sotto ogni titolo (es. \"4 alloggi · 14 notti coperte\"), pannello Aggiungi con \"Incolla un link\", modifica a tendina con riepiloghi, \"Incolla una conferma\" che legge codici, voli e date dalla mail senza AI, vista Linea dei Trasporti, Note con \"Nota vuota / Da modello\", Ricordi Diario/Foto con il ricordo della sera, Checklist Prima/Dopo con la Valigia del ritorno e Luoghi salvati come raccoglitore di tutti i luoghi del viaggio."],
+      "en": ["2.0.0 look (in preparation, not visible yet): sections like the new boards. Summary line under every title (e.g. \"4 stays · 14 nights covered\"), Add panel with \"Paste a link\", folded editing with summaries, \"Paste a confirmation\" that reads codes, flights and dates from the email with no AI, Line view of Transport, Notes with \"Empty note / From a template\", Memories Diary/Photos with the evening memory, Checklists Before/After with the Return suitcase and Saved places as a collector of all the places of the trip."]
+    },
+    {
+      "version": "1.139.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): Home del viaggio per fase come le nuove tavole (tre numeri e prontezza \"3 di 5\" prima della partenza, ora di casa, Indicazioni, Converti ed Emergenze durante, \"Chiudi il viaggio\" in quattro passi dopo), \"Al volo\" con cinque scelte e \"Vicino a me\" nella Mappa."],
+      "en": ["2.0.0 look (in preparation, not visible yet): trip Home by phase like the new boards (three numbers and \"3 of 5\" readiness before leaving, home time, Directions, Convert and Emergencies during, \"Close the trip\" in four steps after), \"Al volo\" with five choices and \"Near me\" in the Map."]
+    },
+    {
+      "version": "1.138.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): accesso, verifica email e scelta dello username come le nuove tavole, nuovo viaggio in 4 passi con copertine pronte e più città, pagina \"Viaggio creato\" con i primi passi, Home e \"I miei viaggi\" con gruppi, Card/Elenco e Filtri, invito rinnovato."],
+      "en": ["2.0.0 look (in preparation, not visible yet): sign-in, email check and username choice like the new boards, new trip in 4 steps with ready covers and more cities, \"Trip created\" page with first steps, Home and \"My trips\" with groups, Card/List and Filters, refreshed invite."]
+    },
+    {
+      "version": "1.137.0",
+      "date": "2026-12-15",
+      "it": ["Grafica 2.0.0 (in preparazione, non ancora visibile): pagine in una colonna centrata sul computer, logo senza sfondo, barre laterali uguali, card con lo stesso stile ovunque, titoli in Noto Serif."],
+      "en": ["2.0.0 look (in preparation, not visible yet): pages in a centred column on the computer, logo without background, matching side bars, the same card style everywhere, titles in Noto Serif."]
+    },
+    {
+      "version": "1.136.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): il report spese si può aggiungere al PDF del viaggio."],
+      "en": ["Expenses (in preparation, not visible yet): the expenses report can be added to the trip PDF."]
+    },
+    {
+      "version": "1.135.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): sul computer spese e grafici affiancati e la vista a tabella."],
+      "en": ["Expenses (in preparation, not visible yet): on a computer expenses and charts side by side, plus a table view."]
+    },
+    {
+      "version": "1.134.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): nel budget la media al giorno, del gruppo e tua."],
+      "en": ["Expenses (in preparation, not visible yet): the budget shows the daily average, for the group and for you."]
+    },
+    {
+      "version": "1.133.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): una modifica a una spesa di gruppo senza rifiuti vale da sola dopo 3 giorni; prima decide l'organizzatore."],
+      "en": ["Expenses (in preparation, not visible yet): a change to a group expense with no rejections applies by itself after 3 days; before that the organiser decides."]
+    },
+    {
+      "version": "1.132.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): controlli automatici e prove manuali delle nuove spese."],
+      "en": ["Expenses (in preparation, not visible yet): automatic checks and manual tests for the new expenses."]
+    },
+    {
+      "version": "1.131.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): il report delle spese (CSV o PDF) si scarica dalla pagina Esporta del viaggio."],
+      "en": ["Expenses (in preparation, not visible yet): the expenses report (CSV or PDF) is downloaded from the trip Export page."]
+    },
+    {
+      "version": "1.130.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): \"La tua situazione\" e \"Conti più corti\", il minor numero di rimborsi per chiudere tutto."],
+      "en": ["Expenses (in preparation, not visible yet): \"Your situation\" and \"Shortest settle-up\", the fewest reimbursements to close everything."]
+    },
+    {
+      "version": "1.129.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): nuova spesa a passi, spesa veloce dal tasto Al volo e spesa già compilata quando segni un acquisto come comprato."],
+      "en": ["Expenses (in preparation, not visible yet): new expense in steps, quick expense from the Al volo button and an expense already filled in when you mark a purchase as bought."]
+    },
+    {
+      "version": "1.128.0",
+      "date": "2026-12-15",
+      "it": ["Spese (in preparazione, non ancora visibile): calcolo dei \"conti più corti\", il minor numero di rimborsi per chiudere tutto, uguale nell'app e sul server."],
+      "en": ["Expenses (in preparation, not visible yet): \"shortest settle-up\", the fewest reimbursements to close everything, the same in the app and on the server."]
+    },
+    {
+      "version": "1.127.0",
+      "date": "2026-12-15",
+      "it": ["In preparazione (non ancora visibile): titoli con un font serif, pulsanti più leggibili, icone arrotondate, \"Altro\" a gruppi, barra del viaggio per fase, \"Nuovo\" a passi, Hikari nei popup e negli avvisi, ritaglio delle foto prima del caricamento.","Pulizia interna: intestazione e pulsante \"Aggiungi\" diventano componenti unici; l'aspetto resta lo stesso."],
+      "en": ["In preparation (not visible yet): serif titles, more readable buttons, rounded icons, grouped \"More\", trip bar by phase, step-by-step \"New\", Hikari in popups and short messages, photo cropping before upload.","Internal clean-up: header and \"Add\" button become single shared components; the look stays the same."]
+    },
+    {
+      "version": "1.126.0",
+      "date": "2026-12-15",
+      "it": ["Pulizia interna: una sola barra di navigazione in basso per l'app e per il viaggio; l'aspetto resta lo stesso.","In preparazione (non ancora visibile): barra laterale su tablet e computer, card affiancate su schermi larghi, editor a pannello, scorciatoie Ctrl+K e N."],
+      "en": ["Internal clean-up: one bottom navigation bar for the app and for the trip; the look stays the same.","In preparation (not visible yet): side bar on tablet and computer, side-by-side cards on wide screens, panel editors, Ctrl+K and N shortcuts."]
+    },
+    {
+      "version": "1.125.7",
+      "date": "2026-12-15",
+      "it": ["Impostazioni del viaggio > Viaggiatori: si vede sempre lo username, mai il nome completo.","Novità, Conformità, invito e card dei viaggi usano il formato della data scelto in Aspetto.","Testo grande (130% e 200%): accesso e card dei viaggi non escono più dallo spazio.","Pulizia interna della grafica (colori, misure e messaggi da un solo posto): l'aspetto resta lo stesso."],
+      "en": ["Trip settings > Travellers: always the username, never the full name.","What's new, Compliance, invite and trip cards use the date format chosen in Appearance.","Large text (130% and 200%): sign-in and trip cards no longer overflow.","Internal clean-up of the graphics (colours, sizes and messages from one place): the look stays the same."]
+    },
+    {
+      "version": "1.125.6",
+      "date": "2026-12-15",
+      "it": ["Nuovo logo di Amaterasu Trip: icona del sito, icona dell'app installata e logo nelle pagine di accesso."],
+      "en": ["New Amaterasu Trip logo: site icon, installed app icon and logo on the sign-in pages."]
+    },
+    {
+      "version": "1.125.5",
+      "date": "2026-12-14",
+      "it": ["Accessibilità: i pulsanti a icona di Mappa, Cerca, Checklist, Altro e del campo password hanno ora un suggerimento letto anche dai lettori di schermo."],
+      "en": ["Accessibility: icon buttons in Map, Search, Checklists, More and the password field now have a tooltip that screen readers also read."]
+    },
+    {
+      "version": "1.125.4",
+      "date": "2026-12-14",
+      "it": ["I messaggi brevi delle sezioni passano tutti da un unico componente: aspetto identico, più facile da cambiare insieme."],
+      "en": ["Short messages in the sections all go through one shared component: same look, easier to change together."]
+    },
+    {
+      "version": "1.125.3",
+      "date": "2026-12-14",
+      "it": ["Preparati i componenti comuni per gli avvisi brevi al centro dello schermo e per le pillole informative e di stato: nessun cambio visibile."],
+      "en": ["Shared components for short notices in the middle of the screen and for info and status pills are ready: nothing changes on screen."]
+    },
+    {
+      "version": "1.125.2",
+      "date": "2026-12-14",
+      "it": ["Preparati i token del tema (stili di testo, durate, misure di pagina, colori per ruolo): nessun cambio visibile."],
+      "en": ["Theme tokens are ready (text styles, durations, page sizes, colours by role): nothing changes on screen."]
+    },
+    {
+      "version": "1.125.1",
+      "date": "2026-12-14",
+      "it": ["Barra in basso del viaggio: toccando di nuovo la voce in cui sei torni alla sua pagina principale (per esempio da Hotel e alloggi alla lista di \"Altro\")."],
+      "en": ["Trip bottom bar: tapping again the item you are in takes you back to its main page (for example from Hotels to the \"More\" list)."]
+    },
+    {
+      "version": "1.125.0",
+      "date": "2026-12-14",
+      "it": ["Preparato (ancora spento) \"Aggiungi a Shopping\" nelle voci delle checklist: crea l'articolo già compilato e la voce mostra \"In Shopping\" con \"Vai a…\"."],
+      "en": ["Ready (still off) \"Add to Shopping\" on checklist entries: it creates the item already filled in and the entry shows \"In Shopping\" with \"Go to…\"."]
+    },
+    {
+      "version": "1.124.0",
+      "date": "2026-12-14",
+      "it": ["Preparato (ancora spento) il collegamento dalla bucket list a Ristoranti e Luoghi salvati: gruppo \"Dalla bucket list\", \"Trasforma in…\" e \"Già in…\" con \"Vai a…\"."],
+      "en": ["Ready (still off) the link from the bucket list to Restaurants and Saved places: a \"From the bucket list\" group, \"Turn into…\" and \"Already in…\" with \"Go to…\"."]
+    },
+    {
+      "version": "1.123.0",
+      "date": "2026-12-14",
+      "it": ["Preparati i suggerimenti di Hikari e la sua presenza nelle sezioni vuote, in Cerca, nelle Novità e nella Home del viaggio: per ora restano spenti."],
+      "en": ["Hikari's tips and her place in empty sections, Search, What's new and the trip Home are ready: they stay off for now."]
+    },
+    {
+      "version": "1.122.0",
+      "date": "2026-12-14",
+      "it": ["Preparata la mascotte Hikari per popup ed errori: per ora resta spenta."],
+      "en": ["The Hikari mascot is ready for popups and errors: it stays off for now."]
+    },
+    {
+      "version": "1.121.0",
+      "date": "2026-12-14",
+      "it": ["Preparati tre moduli comuni (ancora spenti o non visibili): pulizia del dispositivo quando esci dall'account, riquadro di errore unico e un solo file per le funzioni in attesa."],
+      "en": ["Three shared modules are ready (still off or not visible): device cleanup when you sign out, one common error box and a single file for features on hold."]
+    },
+    {
+      "version": "1.120.0",
+      "date": "2026-12-14",
+      "it": ["Pronto (ancora spento) l'avviso \"Nuova versione disponibile\": quando torni sulla scheda del sito controlla se c'è una versione più nuova e ti propone di ricaricare."],
+      "en": ["Ready (still off) the \"New version available\" notice: when you come back to the site tab it checks for a newer version and offers to reload."]
+    },
+    {
+      "version": "1.119.3",
+      "date": "2026-12-14",
+      "it": ["Il sito si carica più in fretta: immagini, font e icone restano in memoria per una settimana, mentre pagine e codice si ricontrollano a ogni apertura."],
+      "en": ["The site loads faster: images, fonts and icons are kept for a week, while pages and code are checked again at every visit."]
+    },
+    {
+      "version": "1.119.2",
+      "date": "2026-12-14",
+      "it": ["Uscita dall'account: la conferma usa ora il pannello comune dell'app.","Controlli automatici nuovi per tenere l'app uniforme (popup, testi, colori, pulsanti)."],
+      "en": ["Sign out: the confirmation now uses the app's common panel.","New automatic checks keep the app consistent (popups, texts, colours, buttons)."]
+    },
+    {
+      "version": "1.119.1",
+      "date": "2026-12-14",
+      "it": ["Sicurezza: il sito manda di nuovo il controllo App Check alle funzioni del server (nessun cambiamento visibile)."],
+      "en": ["Security: the site sends the App Check token to the server functions again (no visible change)."]
+    },
+    {
       "version": "1.119.0",
       "date": "2026-12-09",
       "it": ["\"Vai a...\" e \"Portami alla selezione\" scorrono fino all'elemento e lo evidenziano in tutte le sezioni (anche alloggi e bucket list): da Cerca, Mappa, Itinerario, finestra Info, elenco dei luoghi senza posizione e \"Vai a...\" del dettaglio di una spesa."],

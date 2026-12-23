@@ -9,18 +9,19 @@ extension _BucketActivityEditor on _TripBucketListPageState {
   bool _bucketIsDuplicateError(Object error) {
     if (error is! StateError) return false;
 
-    final message = error.message.toString();
+    // Lower case (quinto giro): "Bucket list" and "Bucket List" both match.
+    final message = error.message.toString().toLowerCase();
 
-    return message == 'Activity ID already exists' ||
-        message.contains('already exists in this Bucket List') ||
+    return message == 'activity id already exists' ||
+        message.contains('already exists in this bucket list') ||
         message.contains('same name and city') ||
         message.contains('stesso nome e città') ||
         message.contains('stesso luogo') ||
-        message.contains('same Google Place') ||
-        message.contains('già nella Bucket List') ||
-        message.contains('already in the Bucket List') ||
-        message.contains('Google Place ID already') ||
-        message.contains('già presente nella Bucket List');
+        message.contains('same google place') ||
+        message.contains('già nella bucket list') ||
+        message.contains('already in the bucket list') ||
+        message.contains('google place id already') ||
+        message.contains('già presente nella bucket list');
   }
 
   String _bucketErrorText(Object error) {
@@ -31,7 +32,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
     final message = error.message.toString();
 
     if (_bucketIsDuplicateError(error)) {
-      return _l.bucketThisActivityAlreadyExists;
+      return amaterasuFormattatoriEnabled
+          ? _l.glossBucketExists
+          : _l.bucketThisActivityAlreadyExists;
     }
 
     switch (message) {
@@ -40,9 +43,13 @@ extension _BucketActivityEditor on _TripBucketListPageState {
       case 'Creator must be current user':
         return _l.bucketYouDoNotHave;
       case 'Activity not found':
-        return _l.bucketThisActivityNoLonger;
+        return amaterasuFormattatoriEnabled
+            ? _l.glossBucketGone
+            : _l.bucketThisActivityNoLonger;
       case 'Outdated activity update':
-        return _l.bucketTheActivityWasChanged;
+        return amaterasuFormattatoriEnabled
+            ? _l.glossBucketChanged
+            : _l.bucketTheActivityWasChanged;
     }
 
     if (message.startsWith('Immutable activity field changed:')) {
@@ -171,31 +178,49 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               );
             }
 
-            return AlertDialog(
+            return AmaterasuDialogFrame(
+              mood: HikariMoods.form,
               backgroundColor: AmaterasuColors.surfaceSheet,
               elevation: 16,
               insetPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 20,
+                horizontal: AmaterasuSpacing.sm2,
+                vertical: AmaterasuSpacing.legacy20,
               ),
               shape: RoundedRectangleBorder(
                 side: const BorderSide(
                   color: AmaterasuColors.borderOrange,
                   width: 1.4,
                 ),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
               ),
-              titlePadding: const EdgeInsets.fromLTRB(20, 22, 20, 8),
-              contentPadding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-              actionsPadding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+              titlePadding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.legacy22,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm,
+              ),
+              contentPadding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.xs,
+                AmaterasuSpacing.legacy20,
+                AmaterasuSpacing.sm2,
+              ),
+              actionsPadding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy10,
+                0,
+                AmaterasuSpacing.legacy10,
+                AmaterasuSpacing.legacy10,
+              ),
               scrollable: false,
               title: Row(
                 children: [
                   const Icon(
-                    Icons.auto_awesome_outlined,
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.auto_awesome_rounded
+                        : Icons.auto_awesome_outlined),
                     color: AmaterasuColors.accentAmber,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AmaterasuSpacing.sm2),
                   Expanded(
                     child: Text(
                       existing == null
@@ -203,7 +228,7 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           : _l.bucketEditActivity,
                       style: const TextStyle(
                         color: AmaterasuColors.textCream,
-                        fontSize: 21,
+                        fontSize: AmaterasuTextSize.legacy21,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -227,24 +252,31 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                       children: [
                         Text(
                           _l.bucketFindPlaceHint,
-                          style: const TextStyle(color: Color(0xFFC4B2A3)),
+                          style: const TextStyle(
+                            color: AmaterasuColors.textPill,
+                          ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.md),
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 12),
+                          padding: const EdgeInsets.only(
+                            top: AmaterasuSpacing.sm,
+                            bottom: AmaterasuSpacing.sm2,
+                          ),
                           child: Row(
                             children: [
                               Icon(
-                                Icons.travel_explore_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.travel_explore_rounded
+                                    : Icons.travel_explore_outlined),
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Text(
                                 _l.bucketFindAPlace,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
-                                  fontSize: 15,
+                                  fontSize: AmaterasuTextSize.legacy15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -259,7 +291,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 onSubmitted: (_) => findPlaces(),
                                 decoration: decoration(
                                   _l.bucketSearchPlaces,
-                                  Icons.travel_explore_outlined,
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.travel_explore_rounded
+                                      : Icons.travel_explore_outlined),
                                 ),
                               ),
                             ),
@@ -275,7 +309,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                       height: 18,
                                       child: AmaterasuLoader(),
                                     )
-                                  : const Icon(Icons.search),
+                                  : const Icon(
+                                      (amaterasuRoundedIconsEnabled
+                                          ? Icons.search_rounded
+                                          : Icons.search),
+                                    ),
                             ),
                           ],
                         ),
@@ -297,7 +335,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                               itemBuilder: (context, index) {
                                 final prediction = predictions[index];
                                 return ListTile(
-                                  leading: const Icon(Icons.place_outlined),
+                                  leading: const Icon(
+                                    (amaterasuRoundedIconsEnabled
+                                        ? Icons.place_rounded
+                                        : Icons.place_outlined),
+                                  ),
                                   title: Text(prediction.primaryText),
                                   subtitle: Text(prediction.secondaryText),
                                   enabled: !selecting && !saving,
@@ -308,18 +350,20 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           ),
                         if (selecting) const AmaterasuLoader(),
                         if (placeId != null) ...[
-                          const SizedBox(height: 10),
+                          const SizedBox(height: AmaterasuSpacing.legacy10),
                           BucketPlacePhoto(
                             key: ValueKey<String>(placeId!),
                             placeId: placeId,
                             height: 136,
                             languageCode: language,
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AmaterasuSpacing.sm2),
                           Row(
                             children: [
                               const Icon(
-                                Icons.check_circle_outline,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.check_circle_rounded
+                                    : Icons.check_circle_outline),
                                 color: AmaterasuColors.accentAmber,
                               ),
                               const SizedBox(width: AmaterasuSpacing.sm),
@@ -343,7 +387,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                           longitude = null;
                                         });
                                       },
-                                icon: const Icon(Icons.link_off),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.link_off_rounded
+                                      : Icons.link_off),
+                                ),
                               ),
                             ],
                           ),
@@ -362,26 +410,35 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 )!,
                                 failedMessage: _l.bucketCouldNotOpenGoogle,
                               ),
-                              icon: const Icon(Icons.open_in_new),
+                              icon: const Icon(
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.open_in_new_rounded
+                                    : Icons.open_in_new),
+                              ),
                               label: Text(_l.bucketOpenMap),
                             ),
                         ],
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 12),
+                          padding: const EdgeInsets.only(
+                            top: AmaterasuSpacing.sm,
+                            bottom: AmaterasuSpacing.sm2,
+                          ),
                           child: Row(
                             children: [
                               Icon(
-                                Icons.edit_note_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.edit_note_rounded
+                                    : Icons.edit_note_outlined),
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Text(
                                 _l.bucketActivityDetails,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
-                                  fontSize: 15,
+                                  fontSize: AmaterasuTextSize.legacy15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -393,7 +450,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 200,
                           decoration: decoration(
                             _l.bucketActivityName,
-                            Icons.edit_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.edit_rounded
+                                : Icons.edit_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
@@ -402,7 +461,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 150,
                           decoration: decoration(
                             _l.bucketCityArea,
-                            Icons.location_city_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.location_city_rounded
+                                : Icons.location_city_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
@@ -411,7 +472,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 150,
                           decoration: decoration(
                             _l.bucketCountry,
-                            Icons.public_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.public_rounded
+                                : Icons.public_outlined),
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
@@ -420,7 +483,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           isExpanded: true,
                           decoration: decoration(
                             _l.bucketCategory,
-                            Icons.category_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.category_rounded
+                                : Icons.category_outlined),
                           ),
                           items: BucketItemType.values.map((value) {
                             return DropdownMenuItem(
@@ -436,14 +501,16 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                   }
                                 },
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         if (type == BucketItemType.other)
                           TextField(
                             controller: customCategory,
                             maxLength: 60,
                             decoration: decoration(
                               _l.bucketCustomCategoryOptional,
-                              Icons.label_outline,
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.label_rounded
+                                  : Icons.label_outline),
                             ),
                           ),
                         if (type == BucketItemType.other &&
@@ -460,16 +527,18 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                 ),
                             ],
                           ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         TextField(
                           controller: duration,
                           keyboardType: TextInputType.number,
                           decoration: decoration(
                             _l.bucketDurationInMinutesOptional,
-                            Icons.schedule_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.schedule_rounded
+                                : Icons.schedule_outlined),
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         Text(
                           _l.bucketUsefulLinks,
                           style: const TextStyle(
@@ -490,7 +559,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                       _l.bucketLink,
                                       (i + 1).toString(),
                                     ].join(' '),
-                                    Icons.link_outlined,
+                                    (amaterasuRoundedIconsEnabled
+                                        ? Icons.link_rounded
+                                        : Icons.link_outlined),
                                   ),
                                 ),
                               ),
@@ -514,7 +585,11 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                           }
                                         });
                                       },
-                                icon: const Icon(Icons.remove_circle_outline),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.remove_circle_rounded
+                                      : Icons.remove_circle_outline),
+                                ),
                               ),
                             ],
                           ),
@@ -528,25 +603,34 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                     TextEditingController(),
                                   ),
                                 ),
-                          icon: const Icon(Icons.add_link),
+                          icon: const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.add_link_rounded
+                                : Icons.add_link),
+                          ),
                           label: Text(_l.bucketAddALink),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: AmaterasuSpacing.legacy14),
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 12),
+                          padding: const EdgeInsets.only(
+                            top: AmaterasuSpacing.sm,
+                            bottom: AmaterasuSpacing.sm2,
+                          ),
                           child: Row(
                             children: [
                               Icon(
-                                Icons.notes_outlined,
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.notes_rounded
+                                    : Icons.notes_outlined),
                                 color: AmaterasuColors.accentAmber,
                                 size: 19,
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: AmaterasuSpacing.legacy9),
                               Text(
                                 _l.bucketNotesAndInformation,
                                 style: const TextStyle(
                                   color: AmaterasuColors.textCream,
-                                  fontSize: 15,
+                                  fontSize: AmaterasuTextSize.legacy15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -559,7 +643,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                           maxLength: 10000,
                           decoration: decoration(
                             _l.bucketNotes,
-                            Icons.notes_outlined,
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.notes_rounded
+                                : Icons.notes_outlined),
                           ),
                         ),
                       ],
@@ -588,7 +674,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                     }
                                   },
                             icon: const Icon(
-                              Icons.delete_outline,
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.delete_rounded
+                                  : Icons.delete_outline),
                               color: AmaterasuColors.accentSalmon,
                             ),
                             label: Text(
@@ -643,12 +731,9 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                               minutes <= 0 ||
                                               minutes > 10080)) ||
                                       !validLinks) {
-                                    ScaffoldMessenger.of(
+                                    showAmaterasuMessage(
                                       dialogContext,
-                                    ).showSnackBar(
-                                      SnackBar(
-                                        content: Text(_l.bucketCheckFields),
-                                      ),
+                                      _l.bucketCheckFields,
                                     );
                                     return;
                                   }
@@ -736,27 +821,38 @@ extension _BucketActivityEditor on _TripBucketListPageState {
 
                                         await showDialog<void>(
                                           context: dialogContext,
-                                          builder: (duplicateContext) => AlertDialog(
+                                          builder: (duplicateContext) => AmaterasuDialogFrame(
+                                            mood: HikariMoods.choice,
                                             backgroundColor: const Color(
                                               0xFF261C17,
                                             ),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(22),
+                                                  BorderRadius.circular(
+                                                    AmaterasuRadius.legacy22,
+                                                  ),
                                             ),
                                             title: Row(
                                               children: [
                                                 const Icon(
                                                   Icons.warning_amber_rounded,
-                                                  color: Color(0xFFEAB676),
+                                                  color: AmaterasuLegacyTones
+                                                      .cFFEAB676,
                                                 ),
-                                                const SizedBox(width: 10),
+                                                const SizedBox(
+                                                  width:
+                                                      AmaterasuSpacing.legacy10,
+                                                ),
                                                 Expanded(
                                                   child: Text(
                                                     _l.bucketActivityAlreadyExists,
                                                     style: const TextStyle(
-                                                      color: Color(0xFFF9EDE4),
-                                                      fontSize: 19,
+                                                      color:
+                                                          AmaterasuLegacyTones
+                                                              .cFFF9EDE4,
+                                                      fontSize:
+                                                          AmaterasuTextSize
+                                                              .legacy19,
                                                       fontWeight:
                                                           FontWeight.w700,
                                                     ),
@@ -772,15 +868,19 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                                 Text(
                                                   _bucketErrorText(error),
                                                   style: const TextStyle(
-                                                    color: Color(0xFFEAB676),
+                                                    color: AmaterasuLegacyTones
+                                                        .cFFEAB676,
                                                     fontWeight: FontWeight.w600,
                                                   ),
                                                 ),
-                                                const SizedBox(height: 12),
+                                                const SizedBox(
+                                                  height: AmaterasuSpacing.sm2,
+                                                ),
                                                 Text(
                                                   _l.bucketNoDuplicateCreated,
                                                   style: const TextStyle(
-                                                    color: Color(0xFFDECBC0),
+                                                    color: AmaterasuLegacyTones
+                                                        .cFFDECBC0,
                                                     height: 1.4,
                                                   ),
                                                 ),
@@ -820,19 +920,18 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                                         );
                                         return;
                                       }
-                                      ScaffoldMessenger.of(
+                                      showAmaterasuMessage(
                                         dialogContext,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            _bucketErrorText(error),
-                                          ),
-                                        ),
+                                        _bucketErrorText(error),
                                       );
                                     }
                                   }
                                 },
-                          icon: const Icon(Icons.check),
+                          icon: const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.check_rounded
+                                : Icons.check),
+                          ),
                           label: Text(saving ? _l.bucketSaving : _l.bucketSave),
                         ),
                       ),

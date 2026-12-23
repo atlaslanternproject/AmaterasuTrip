@@ -66,6 +66,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcomeBack => 'Welcome back';
 
   @override
+  String get authSignInSubtitle => 'Sign in to find your trips.';
+
+  @override
+  String get authContinueGoogle => 'Continue with Google';
+
+  @override
+  String get authRegisterSubtitle => 'Free. We only ask for a username, an email and a password.';
+
+  @override
   String get authPasswordHint => 'Password';
 
   @override
@@ -174,6 +183,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authVerifyEmailResend => 'Resend email';
 
   @override
+  String get authVerifyCheckMail => 'Check your email';
+
+  @override
+  String authVerifySentTo(String email) {
+    return 'We sent a link to $email. Open it to activate the account.';
+  }
+
+  @override
+  String get authVerifyHikari => 'If you can’t find it, look in Spam or Promotions too.';
+
+  @override
+  String get authVerifyContinue => 'I’ve verified, continue';
+
+  @override
+  String get authVerifyResendLink => 'Send me the link again';
+
+  @override
+  String authVerifyWait(int seconds) {
+    return 'You can ask again in $seconds seconds.';
+  }
+
+  @override
   String get createUsernameTitle => 'Create Username';
 
   @override
@@ -190,6 +221,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createUsernameAlreadyTaken => 'This username is already in use. Choose another one.';
+
+  @override
+  String get createUsernameAsk => 'What should we call you?';
+
+  @override
+  String get createUsernameOnlyThis => 'Other travellers will only see this name. Never your full name.';
+
+  @override
+  String get createUsernameLabel => 'Username';
+
+  @override
+  String get createUsernameRules => '3 to 20 characters, letters and numbers';
+
+  @override
+  String get createUsernameAvailable => 'Available ✓';
+
+  @override
+  String get createUsernameTaken => 'Already taken';
+
+  @override
+  String get createUsernameHikari => 'Nice to meet you! I’m Hikari, I’ll travel with you.';
+
+  @override
+  String get createUsernameStart => 'Start';
 
   @override
   String get commonOr => 'or';
@@ -260,6 +315,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsInformationSubtitle => 'App status, credits and licenses';
+
+  @override
+  String get settingsAccessibility => 'Accessibility';
+
+  @override
+  String get settingsAccessibilitySubtitle => 'Text, font, animations';
+
+  @override
+  String get settingsGroupApp => 'App';
+
+  @override
+  String get settingsGroupPrivacy => 'Privacy and help';
+
+  @override
+  String get settingsProfileAndAccount => 'Profile';
+
+  @override
+  String get settingsAppearanceShort => 'Theme, text, dates and currencies';
+
+  @override
+  String get settingsDataOffline => 'Data and offline';
+
+  @override
+  String get settingsDataOfflineSub => 'Trip data and sync';
+
+  @override
+  String settingsInfoVersion(String version) {
+    return 'Version $version · what is new';
+  }
+
+  @override
+  String get languageSystem => 'Same as the system';
+
+  @override
+  String get languageNote => 'Only the language of the texts changes. Date format and display currency are chosen in Appearance.';
+
+  @override
+  String get licensesSearch => 'Search a library';
+
+  @override
+  String get licensesNone => 'No library with this name.';
+
+  @override
+  String get offlineTitle => 'No connection.';
+
+  @override
+  String get offlineBody => 'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.';
+
+  @override
+  String get infoHikari => 'Hi! Here you find what is new in every version. When a new one comes out, I will show it to you.';
+
+  @override
+  String get infoHistory => 'Version history';
+
+  @override
+  String get infoReplay => 'See what is new again';
+
+  @override
+  String get passwordWeak => 'Weak · use at least 10 characters';
+
+  @override
+  String get passwordMedium => 'Medium · add numbers or symbols';
+
+  @override
+  String get passwordStrong => 'Strong ✓';
+
+  @override
+  String get accessReading => 'Reading';
+
+  @override
+  String get accessDyslexia => 'Dyslexia-friendly font';
+
+  @override
+  String get accessDyslexiaSub => 'Atkinson Hyperlegible';
+
+  @override
+  String get accessDyslexiaSubLexend => 'Lexend';
+
+  @override
+  String get accessSpacing => 'More space between lines and letters';
+
+  @override
+  String get accessBold => 'Bold text';
+
+  @override
+  String get accessMotion => 'Motion';
+
+  @override
+  String get accessReduceMotion => 'Reduce animations';
+
+  @override
+  String get accessReduceMotionSub => 'Hikari still, no animations';
+
+  @override
+  String get accessLongToasts => 'Longer notices';
+
+  @override
+  String get accessLongToastsSub => '10 seconds instead of 6';
+
+  @override
+  String get accessNote => 'These choices apply only on this device.';
 
   @override
   String get confirm => 'Confirm';
@@ -474,6 +630,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteDialogConfirmation => 'I understand that the deletion is permanent.';
 
   @override
+  String get accountDeleteTypeWord => 'DELETE';
+
+  @override
+  String accountDeleteTypeLabel(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
   String get accountDeleteLoading => 'Deleting account...';
 
   @override
@@ -520,6 +684,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro => 'Learn how Amaterasu manages your data, app permissions and privacy choices.';
+
+  @override
+  String get privacyGroupConsents => 'Consents and permissions';
+
+  @override
+  String get privacyGroupData => 'Your data';
+
+  @override
+  String get privacyGroupRules => 'Rules and policy';
 
   @override
   String get privacyDataTitle => 'Privacy Policy';
@@ -741,7 +914,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataConnectionSection => 'Connection';
 
   @override
-  String get dataConnectionSectionSubtitle => 'Manage how Amaterasu uses your connection';
+  String get dataConnectionSectionSubtitle => 'Manage how Amaterasu Trip uses your connection';
 
   @override
   String get dataSyncEnabled => 'Data synchronisation';
@@ -825,6 +998,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripsCompleted => 'Completed';
 
   @override
+  String get tripsGroupNow => 'Ongoing and upcoming';
+
+  @override
+  String get tripsGroupArchive => 'Archive';
+
+  @override
+  String tripsSummary(int count, int planned) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0 · $planned planned';
+  }
+
+  @override
+  String tripsInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'in 1 day',
+      zero: 'leaving today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripsTravellers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsDone => 'Finished';
+
+  @override
+  String get tripsArchived => 'Archived';
+
+  @override
+  String get tripsFilterShow => 'Show';
+
+  @override
+  String get tripsFilterAll => 'All';
+
+  @override
   String tripsDayProgress(int currentDay, int totalDays) {
     return 'Day $currentDay of $totalDays';
   }
@@ -887,6 +1112,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripCreate => 'CREATE TRIP';
 
   @override
+  String get createTripStepNameDates => 'Name and dates';
+
+  @override
+  String get createTripStepDestination => 'Destination';
+
+  @override
+  String get createTripStepCover => 'Cover';
+
+  @override
+  String get createTripStepFolder => 'Memories folder';
+
+  @override
+  String createTripStepsDuration(int days, int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights nights',
+      one: '1 night',
+      zero: 'no nights',
+    );
+    return '$_temp0, $_temp1. The dates set the phases: Before, During, After.';
+  }
+
+  @override
+  String get createTripStepsWhere => 'Where are you going?';
+
+  @override
+  String get createTripAddCity => 'Add another city';
+
+  @override
+  String get createTripRemoveCity => 'Remove the city';
+
+  @override
+  String get createTripCitiesHint => 'You can choose more than one city.';
+
+  @override
+  String createTripLocalCurrency(String currency) {
+    return 'Local currency: $currency.';
+  }
+
+  @override
+  String get createTripCoverHint => 'Ready-made covers (theme colours) or your own photo.';
+
+  @override
+  String get createTripCoverOwn => 'Upload your own photo';
+
+  @override
+  String get createTripCoverDawn => 'Dawn';
+
+  @override
+  String get createTripCoverSunset => 'Sunset';
+
+  @override
+  String get createTripCoverSea => 'Sea';
+
+  @override
+  String get createTripCoverMountain => 'Mountains';
+
+  @override
+  String get createTripCoverCity => 'City';
+
+  @override
+  String get createTripCoverNight => 'Night';
+
+  @override
+  String get createTripCoverSakura => 'Sakura';
+
+  @override
+  String get createTripCoverSand => 'Sand';
+
+  @override
+  String get createTripFolderHikari => 'Memory photos, receipts, bookings, tickets and PDFs go in the trip’s Google Drive folder. The app only saves the link.';
+
+  @override
+  String get createTripFolderChoose => 'Choose or create the folder';
+
+  @override
+  String get createTripFolderOptional => 'Optional: you can do it later too.';
+
+  @override
+  String get createTripCreateSteps => 'Create the trip';
+
+  @override
   String tripCreatedTitle(String tripName) {
     return '$tripName is ready!';
   }
@@ -910,6 +1224,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripCreatedLinkCopied => 'Invitation link copied';
 
   @override
+  String tripCreatedDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to go.',
+      one: '1 day to go.',
+      zero: 'You leave today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripCreatedImportant => 'Shall we start with the important things?';
+
+  @override
+  String get tripCreatedInviteHint => 'A link to send to the group';
+
+  @override
+  String get tripCreatedFirstStay => 'Add the first stay';
+
+  @override
+  String get tripCreatedFirstStayHint => 'It counts towards readiness';
+
+  @override
+  String get tripCreatedGoToTrip => 'Go to the trip';
+
+  @override
   String get tripsUpcomingStatus => 'Upcoming trip';
 
   @override
@@ -923,6 +1264,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripNavMore => 'More';
+
+  @override
+  String get tripSideBarTrip => 'Trip';
 
   @override
   String get tripMoreTitle => 'More';
@@ -991,6 +1335,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripHotelsTitle => 'Hotels and accommodation';
 
   @override
+  String get tripStaysShort => 'Stays';
+
+  @override
   String get tripShoppingTitle => 'Shopping';
 
   @override
@@ -1037,6 +1384,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripSettingsManagementSubtitle => 'Cloud storage, trip status, duplication and deletion';
+
+  @override
+  String get tripSettingsInformationShort => 'Name, dates, destination, cover';
+
+  @override
+  String get tripSettingsTravellersShort => 'People, invites and roles';
+
+  @override
+  String get tripSettingsPrivacyShort => 'Access, invite link, archive';
+
+  @override
+  String get tripSettingsManagementShort => 'Status, archive, duplicate, delete';
 
   @override
   String get tripPrivacyIntro => 'Control access, invitations and sharing for this trip.';
@@ -1357,6 +1716,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripInviteHeading => 'You\'ve been invited to a trip';
 
   @override
+  String get tripInviteInvited => 'You are invited';
+
+  @override
+  String get tripInviteHikari => 'Come in and you will find the group’s itinerary, stays and bucket list.';
+
+  @override
+  String get tripInviteJoin => 'Join the trip';
+
+  @override
+  String get tripInviteOnlyUsername => 'The others will only see your username.';
+
+  @override
   String get tripInviteUnavailableTitle => 'Invitation unavailable';
 
   @override
@@ -1391,6 +1762,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersParticipants => 'Participants';
 
   @override
+  String tripTravellersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in the trip',
+      one: '1 in the trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tripTravellersEmpty => 'There are no participants in this trip yet.';
 
   @override
@@ -1404,6 +1786,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripTravellersYou => 'You';
+
+  @override
+  String get tripTravellersOwnerName => 'Organizer';
+
+  @override
+  String get tripTravellersTravelerName => 'Traveler';
+
+  @override
+  String tripTravellersRoleYou(String role) {
+    return '$role · you';
+  }
 
   @override
   String get tripTravellersSensitiveDataNotice => 'The trip profile contains organisational information, such as Internet connectivity and baggage preferences. Answers are visible to trip participants and can be updated by the person they belong to.';
@@ -1520,6 +1913,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripTravellersOwnerProtected => 'The OWNER cannot be removed from the trip. Any ownership change must use a dedicated transfer procedure.';
+
+  @override
+  String get tripTravellersOwnerProtectedShort => 'The organizer cannot be removed from the trip.';
 
   @override
   String get tripPrivacyAccessSection => 'Access and invitations';
@@ -1779,6 +2175,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetPlanSave => 'Save';
 
   @override
+  String budgetPlanTotal(String amount) {
+    return 'Planned total: $amount';
+  }
+
+  @override
   String budgetPlanHint(String currency) {
     return 'Planned amounts in $currency; leave empty not to set it.';
   }
@@ -1829,6 +2230,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportButton => 'Download my data';
 
   @override
+  String get privacyExpensesReportBody => 'A trip expenses report is downloaded from the trip Export.';
+
+  @override
+  String privacyExpensesReportOpen(String trip) {
+    return 'Expenses report · $trip';
+  }
+
+  @override
   String get privacyExportBusy => 'Preparing the file...';
 
   @override
@@ -1847,9 +2256,788 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPrivacyPolicy => 'Privacy policy';
 
   @override
+  String get shoppingMarkBought => 'Mark as bought';
+
+  @override
+  String get authCreateAccountButton => 'Create account';
+
+  @override
+  String get authConsent => 'I have read the privacy policy and accept the terms.';
+
+  @override
+  String get authConsentRead => 'Read the policy';
+
+  @override
+  String get authConsentMissing => 'To create the account tick \"I have read the privacy policy\".';
+
+  @override
+  String authRegisterMissing(String fields) {
+    return 'Missing: $fields.';
+  }
+
+  @override
   String tripHomeReadyWhich(String label, String element) {
     return '$label: $element';
   }
+
+  @override
+  String speseRevisionIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'If nobody rejects it, it applies by itself in $days days',
+      one: 'If nobody rejects it, it applies by itself in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseRevisionDue => '3 days have passed with no rejections: the change can be applied.';
+
+  @override
+  String get speseRevisionApply => 'Apply the change';
+
+  @override
+  String get speseRevisionApplyNow => 'Apply now';
+
+  @override
+  String get speseRevisionReject => 'Reject';
+
+  @override
+  String get exportExpensesTitle => 'Expenses report';
+
+  @override
+  String get exportExpensesBody => 'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.';
+
+  @override
+  String get exportPdfWithExpenses => 'Add the expenses report';
+
+  @override
+  String get speseSituationTitle => 'Your situation';
+
+  @override
+  String speseOweYou(String amount) {
+    return 'You are owed $amount';
+  }
+
+  @override
+  String speseYouOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get speseEven => 'You are even';
+
+  @override
+  String get speseOweYouLabel => 'They owe you';
+
+  @override
+  String get speseYouOweLabel => 'You owe';
+
+  @override
+  String get speseContiTitle => 'Balances';
+
+  @override
+  String get speseContiSubtitle => 'Who owes whom';
+
+  @override
+  String get speseContiOpen => 'Balances';
+
+  @override
+  String speseSpentLine(String mine, String group) {
+    return 'You spent $mine · group $group';
+  }
+
+  @override
+  String speseSpentMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses not counted yet: their rate is missing',
+      one: '1 expense not counted yet: its rate is missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseTitle => 'Expenses';
+
+  @override
+  String get speseShortest => 'Shortest settle-up';
+
+  @override
+  String speseShortestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reimbursements close everything',
+      one: '1 reimbursement closes everything',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseShortestNone => 'No reimbursements needed';
+
+  @override
+  String get speseShortestNote => 'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".';
+
+  @override
+  String speseHikariShortest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'With $count refunds you are all even. I already worked out the shortest settle-up.',
+      one: 'With 1 refund you are all even. I already worked out the shortest settle-up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String speseDailyGroup(String value) {
+    return 'Group: $value per day';
+  }
+
+  @override
+  String speseDailyMine(String value) {
+    return 'You: $value per day';
+  }
+
+  @override
+  String speseDailyDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'over $count days',
+      one: 'over 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get soldiMyShareGroup => 'My share in the group';
+
+  @override
+  String get soldiMyTotalCost => 'My total cost (planned expenses excluded)';
+
+  @override
+  String soldiReturned(String value) {
+    return 'of which already given back $value';
+  }
+
+  @override
+  String get soldiExplainTitle => 'How this number is made';
+
+  @override
+  String get soldiExplainTotal => 'Total';
+
+  @override
+  String get soldiExplainNone => 'No items.';
+
+  @override
+  String get soldiExplainUntitled => 'Untitled expense';
+
+  @override
+  String get soldiExplainHint => 'Tap to see the items';
+
+  @override
+  String get soldiClose => 'Close';
+
+  @override
+  String soldiDailyTripDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'over $count trip days',
+      one: 'over 1 trip day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get speseTableDate => 'Date';
+
+  @override
+  String get speseTableStatus => 'Status';
+
+  @override
+  String get speseTablePaidBy => 'Paid by';
+
+  @override
+  String speseCardPaidBy(String category, String names) {
+    return '$category · paid by $names';
+  }
+
+  @override
+  String speseCardYourShare(String amount) {
+    return 'your share $amount';
+  }
+
+  @override
+  String get speseViewTable => 'Table view';
+
+  @override
+  String get speseViewCards => 'Card view';
+
+  @override
+  String get speseNewTitle => 'New expense';
+
+  @override
+  String get speseQuickTitle => 'Quick expense';
+
+  @override
+  String get speseStepWhat => 'How much and what';
+
+  @override
+  String get speseAmount => 'Amount';
+
+  @override
+  String get speseName => 'What you paid for';
+
+  @override
+  String get speseCurrency => 'Currency';
+
+  @override
+  String get speseCategory => 'Category';
+
+  @override
+  String get speseGroup => 'Group';
+
+  @override
+  String get speseMine => 'Only mine';
+
+  @override
+  String get speseWhoPaid => 'Who paid';
+
+  @override
+  String get speseYouPaid => 'You paid. If someone else paid, they will record it.';
+
+  @override
+  String get speseAlreadyPaid => 'Already paid';
+
+  @override
+  String get speseToPay => 'To pay';
+
+  @override
+  String get speseForeseen => 'Planned';
+
+  @override
+  String get speseHowSplit => 'How it is split';
+
+  @override
+  String get speseSplitEqual => 'Equal';
+
+  @override
+  String get speseSplitAmounts => 'Amounts';
+
+  @override
+  String get speseSplitPercent => '%';
+
+  @override
+  String get speseSplitParts => 'Parts';
+
+  @override
+  String get speseWhoTakesPart => 'Who takes part';
+
+  @override
+  String speseShareOf(String amount) {
+    return 'Share: $amount';
+  }
+
+  @override
+  String get speseCheck => 'Check and save';
+
+  @override
+  String get speseReceipt => 'Attach receipt (link to the trip Drive folder, optional)';
+
+  @override
+  String get speseQuickHint => 'Split equally among everyone; complete the rest later.';
+
+  @override
+  String get speseErrorAmount => 'Write a valid amount.';
+
+  @override
+  String get speseErrorName => 'Write what you paid for.';
+
+  @override
+  String get speseErrorPeople => 'Choose at least one person.';
+
+  @override
+  String get speseErrorSplit => 'The shares do not add up to the total.';
+
+  @override
+  String get speseSaveError => 'The expense could not be saved. Try again.';
+
+  @override
+  String get speseSaved => 'Expense saved!';
+
+  @override
+  String get dataOnDevice => 'On this device';
+
+  @override
+  String get dataClearCache => 'Clear cache';
+
+  @override
+  String get dataClearCacheSubtitle => 'Photos and maps saved on this device. Your data stays on the server.';
+
+  @override
+  String get dataClearCacheOfflineSubtitle => 'Photos, maps and the copy of your trips on this device. Your data stays on the server.';
+
+  @override
+  String get dataClearCacheConfirmTitle => 'Clear the cache?';
+
+  @override
+  String get dataClearCacheConfirmBody => 'Photos, maps and the copy of your trips on this device are erased, then the page reloads. Your data stays on the server.';
+
+  @override
+  String get dataClearCacheConfirm => 'Clear';
+
+  @override
+  String get dataOfflineTrips => 'Trips on this device';
+
+  @override
+  String get dataOfflineNotDownloaded => 'Not downloaded';
+
+  @override
+  String dataOfflineDownloaded(String size, String date) {
+    return 'On this device · $size · $date';
+  }
+
+  @override
+  String get dataOfflineDownload => 'Download to use offline';
+
+  @override
+  String get dataOfflineRemove => 'Remove from device';
+
+  @override
+  String dataOfflineDone(String trip) {
+    return '$trip is on this device.';
+  }
+
+  @override
+  String get dataOfflineFailed => 'I could not download it. Try again with a connection.';
+
+  @override
+  String get dataOfflineRemoveTitle => 'Remove the trip from this device?';
+
+  @override
+  String get dataOfflineRemoveBody => 'The copy on this device is erased and the page reloads. The other downloaded trips download again by themselves.';
+
+  @override
+  String get dataOfflineLimits => 'Offline, downloaded trips can be viewed while the page stays open; changes are sent when the connection is back, expenses need a connection. Google Maps and place photos do not work offline.';
+
+  @override
+  String get dataOfflineSpace => 'Space used';
+
+  @override
+  String dataOfflineSpaceValue(String size) {
+    return '$size used by Amaterasu Trip on this device';
+  }
+
+  @override
+  String get dataOfflineSpaceUnknown => 'This browser does not say';
+
+  @override
+  String get dataCacheCleared => 'Cache cleared.';
+
+  @override
+  String get sectionsInfoPanelEmpty => 'Tap a card: its details appear here.';
+
+  @override
+  String get sectionsInfoPanelHikari => 'Tap an item to see its details.';
+
+  @override
+  String get sectionsDetailEdit => 'Edit';
+
+  @override
+  String get cropTitle => 'Adjust the photo';
+
+  @override
+  String get cropCover => 'Cover 16:9';
+
+  @override
+  String get cropSquare => 'Square';
+
+  @override
+  String get cropFree => 'Free';
+
+  @override
+  String get cropRotate => 'Rotate';
+
+  @override
+  String get cropUse => 'Use';
+
+  @override
+  String get cropHint => 'Drag to move · pinch or use the wheel to zoom';
+
+  @override
+  String get cropError => 'The photo could not be cropped.';
+
+  @override
+  String get restaurantPriceCheap => 'Cheap';
+
+  @override
+  String get restaurantPriceMedium => 'Medium';
+
+  @override
+  String get restaurantPriceMediumHigh => 'Medium-high';
+
+  @override
+  String get restaurantPriceHigh => 'High';
+
+  @override
+  String get tripNavToday => 'Today';
+
+  @override
+  String get tripNavMap => 'Map';
+
+  @override
+  String get tripNavQuick => 'Quick add';
+
+  @override
+  String get tripNavSummary => 'Summary';
+
+  @override
+  String get tripNavMemories => 'Memories';
+
+  @override
+  String get tripNavAccounts => 'Balances';
+
+  @override
+  String get tripQuickTitle => 'Quick add';
+
+  @override
+  String get tripQuickExpense => 'Expense';
+
+  @override
+  String get tripQuickExpenseHint => 'Opens the trip expenses';
+
+  @override
+  String get tripQuickNote => 'Note';
+
+  @override
+  String get tripQuickNoteHint => 'Opens the trip notes';
+
+  @override
+  String get tripQuickSubtitle => 'Only what you need on the go, with one tap.';
+
+  @override
+  String get tripQuickFastExpense => 'Quick expense';
+
+  @override
+  String get tripQuickFastExpenseHint => 'Amount and who paid, the rest later';
+
+  @override
+  String get tripQuickDayNote => 'Note of the day';
+
+  @override
+  String get tripQuickDayNoteHint => 'Two lines in the diary';
+
+  @override
+  String get tripQuickPlace => 'Place found now';
+
+  @override
+  String get tripQuickPlaceHint => 'Save it in Saved places';
+
+  @override
+  String get tripQuickDone => 'Mark done';
+
+  @override
+  String get tripQuickDoneHint => 'Tick the current stop';
+
+  @override
+  String get tripQuickPhoto => 'Photos in Memories';
+
+  @override
+  String get tripQuickPhotoHint => 'Opens the shared folder';
+
+  @override
+  String get tripQuickClose => 'Close';
+
+  @override
+  String get tripMoreGroupOrganize => 'Organise';
+
+  @override
+  String get tripMoreGroupTools => 'Tools';
+
+  @override
+  String get tripMoreGroupTrip => 'Trip';
+
+  @override
+  String get tripTravellerQuizSaveError => 'Unable to save. Please try again.';
+
+  @override
+  String get tripTravellerQuizUnsavedTitle => 'Unsaved changes';
+
+  @override
+  String get tripTravellerQuizUnsavedBody => 'Leave without saving your answers?';
+
+  @override
+  String get tripTravellerQuizStay => 'Stay';
+
+  @override
+  String get tripTravellerQuizLeave => 'Leave';
+
+  @override
+  String get tripTravellerQuizYes => 'Yes';
+
+  @override
+  String get tripTravellerQuizNo => 'No';
+
+  @override
+  String get tripTravellerQuizTitle => 'My questionnaire';
+
+  @override
+  String get tripTravellerQuizLoadError => 'Unable to load trip information.';
+
+  @override
+  String get tripTravellerQuizNotMember => 'You are not an active member of this trip.';
+
+  @override
+  String get tripTravellerQuizHeading => 'Plan your journey';
+
+  @override
+  String get tripTravellerQuizIntro => 'Three simple questions to help you plan with your fellow travelers.';
+
+  @override
+  String get tripTravellerQuizQuestionInternet => 'Will you have Internet access or an eSIM?';
+
+  @override
+  String get tripTravellerQuizQuestionChecked => 'Will you bring checked baggage?';
+
+  @override
+  String get tripTravellerQuizQuestionCabin => 'Will you bring 10 kg cabin baggage?';
+
+  @override
+  String get tripTravellerQuizSaving => 'Saving...';
+
+  @override
+  String get tripTravellerQuizSave => 'Save and exit';
+
+  @override
+  String get tripTravellerQuizBack => 'Back';
+
+  @override
+  String get uiShowPassword => 'Show password';
+
+  @override
+  String get uiHidePassword => 'Hide password';
+
+  @override
+  String get uiClear => 'Clear';
+
+  @override
+  String get bucketGroupTitle => 'From the bucket list';
+
+  @override
+  String get bucketGroupHint => 'Bucket list activities that fit this section: turn them into items to add details. The activity stays as it is.';
+
+  @override
+  String get bucketTransform => 'Turn into...';
+
+  @override
+  String get bucketTransformRestaurant => 'Turn into a restaurant';
+
+  @override
+  String get bucketTransformPlace => 'Turn into a place';
+
+  @override
+  String get bucketInRestaurants => 'Already in Restaurants';
+
+  @override
+  String get bucketInPlaces => 'Already in Saved places';
+
+  @override
+  String get bucketGoTo => 'Go to...';
+
+  @override
+  String get checklistAddToShopping => 'Add to Shopping';
+
+  @override
+  String get checklistInShopping => 'In Shopping';
+
+  @override
+  String get mascotTipOk => 'Got it';
+
+  @override
+  String get mapProblemKey => 'The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.';
+
+  @override
+  String get mapProblemLoad => 'The map did not load. Check your connection and tap Retry.';
+
+  @override
+  String votoSemantics(String level) {
+    return 'Priority $level';
+  }
+
+  @override
+  String get listSlowLoading => 'This is taking longer than usual. Check your connection: the list will arrive as soon as possible.';
+
+  @override
+  String get welcomeTitle1 => 'Hi, I am Hikari';
+
+  @override
+  String get welcomeBody1 => 'I will keep you company on your trip: here you write, organise and find everything in one place.';
+
+  @override
+  String get welcomeTitle2 => 'First, create the trip';
+
+  @override
+  String get welcomeBody2 => 'In Trips tap \"New trip\": name, dates and destination. You can add the rest whenever you like.';
+
+  @override
+  String get welcomeTitle3 => 'Before, During, After';
+
+  @override
+  String get welcomeBody3 => 'The trip Home changes with the dates: before it helps you get ready, during it shows the day, after it gathers your memories.';
+
+  @override
+  String get welcomeTitle4 => 'Expenses and Balances';
+
+  @override
+  String get welcomeBody4 => 'Note group and personal expenses. In Balances you see who owes whom and record the reimbursements.';
+
+  @override
+  String get welcomeTitle5 => 'All set';
+
+  @override
+  String get welcomeBody5 => 'If you have a doubt, Support has the frequently asked questions. Have a good trip!';
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String welcomeStep(int step, int total) {
+    return '$step of $total';
+  }
+
+  @override
+  String get tipHome => 'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.';
+
+  @override
+  String get tipTrips => 'All your trips, split into in progress, upcoming and past. With New trip you create one in four steps.';
+
+  @override
+  String get tipSettings => 'Here you choose language, appearance and accessibility, and manage your account and privacy.';
+
+  @override
+  String get tipTrip => 'The trip Home changes with the dates: before it helps you prepare, during it shows the day, after it lets you look back.';
+
+  @override
+  String get tipItinerary => 'The trip day by day. Add stops from the other sections or write new ones, then put them in the right order.';
+
+  @override
+  String get tipBucketList => 'The group\'s ideas: the people travelling with you can vote on them and the best ones go into the itinerary.';
+
+  @override
+  String get tipMore => 'All the sections of the trip in one place: organise, tools and settings.';
+
+  @override
+  String get tipMap => 'All the places of the trip on a map. Tap a pin for the details and the directions, which open in Google Maps.';
+
+  @override
+  String get tipExpenses => 'Write down who paid for what: the app does the maths and tells you who owes whom, with as few refunds as possible.';
+
+  @override
+  String get tipRestaurants => 'The places to eat, with opening hours and bookings. One tap and they go into the itinerary.';
+
+  @override
+  String get tipHotels => 'The stays of the trip, with check-in and check-out dates and the linked expense.';
+
+  @override
+  String get tipShopping => 'The things to buy. When you mark one as bought you can add the expense right away.';
+
+  @override
+  String get tipConvert => 'Convert amounts between your currency and the local one, with the most common values ready.';
+
+  @override
+  String get tipWeather => 'The weather for the days of the trip, with the hours of the day.';
+
+  @override
+  String get tipCountryInfo => 'Useful information about the country, grouped by topic.';
+
+  @override
+  String get tipSearch => 'Search the whole trip: notes, places, bookings, expenses and more.';
+
+  @override
+  String get tipExport => 'Prepare the trip PDF, the calendar file or the expense report. You choose what goes in.';
+
+  @override
+  String get tipCalendar => 'Add the trip dates to your calendar, choosing which categories to bring.';
+
+  @override
+  String get tipStats => 'The trip in numbers: days, places, kilometres on foot and a summary of the expenses.';
+
+  @override
+  String get tipAudit => 'Who did what in the trip, day by day.';
+
+  @override
+  String get tipChecklists => 'Lists to tick off, like the suitcase. You can start from a template.';
+
+  @override
+  String get tipTransport => 'Flights, trains and transfers, with times and seats. Each leg can go into the itinerary.';
+
+  @override
+  String get tipBookings => 'Bookings with their codes. Paste a confirmation and the details fill in by themselves.';
+
+  @override
+  String get tipSavedPlaces => 'The collection of places that caught your eye: decide later whether to put them in the itinerary.';
+
+  @override
+  String get tipMemories => 'The trip diary: write how the day went and link the photos.';
+
+  @override
+  String get tipNotes => 'The trip notes. With the + choose an empty note or start from a template.';
+
+  @override
+  String get appearanceHikariTips => 'Hikari\'s tips';
+
+  @override
+  String get appearanceHikariTipsSummary => 'Short tips, shown once';
+
+  @override
+  String get appearanceHikariTipsReset => 'Reset the tips';
+
+  @override
+  String get appearanceHikariTipsResetDone => 'Tips reset';
+
+  @override
+  String get mascotLabel => 'Hikari';
+
+  @override
+  String get mascotNext => 'Next';
+
+  @override
+  String uiErrorCode(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String get uiErrorRetry => 'Try again';
+
+  @override
+  String get uiErrorDetails => 'Details';
+
+  @override
+  String get tripsLoadFailed => 'I can\'t load your trips. Please try again shortly.';
+
+  @override
+  String get updateNoticeTitle => 'New version available';
+
+  @override
+  String get updateNoticeBody => 'A newer version of Amaterasu Trip is out. Reload the page to use it: everything you saved stays as it is.';
+
+  @override
+  String get updateNoticeReload => 'Reload';
+
+  @override
+  String get updateNoticeLater => 'Later';
 
   @override
   String get budgetYourBalance => 'Your finances';
@@ -1976,6 +3164,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get b6RateSource => 'FX observations and sources:';
+
+  @override
+  String b6RateSourceCount(int count) {
+    return 'Source and date of the applied rates ($count): tap to see them';
+  }
 
   @override
   String get b6RateDoesNotChangeDebts => 'FX is for information only: shares, debts and repayments remain in the original currency.';
@@ -2925,6 +4118,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String convertRateEcb(Object date) {
+    return 'European Central Bank rate of $date (the same as the budget)';
+  }
+
+  @override
   String get convertUnits => 'Units';
 
   @override
@@ -2955,6 +4153,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String convertTipResult(String tip, String total, String each) {
     return 'Tip $tip · total $total · $each each';
   }
+
+  @override
+  String get convertSubtitle => 'Currencies of the trip';
+
+  @override
+  String get convertQuick => 'Quick';
 
   @override
   String get zoneSource => 'City data: Open-Meteo.com (CC BY 4.0)';
@@ -3037,6 +4241,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weatherNoDestination => 'The trip has no destination on the map: add it in the trip settings.';
+
+  @override
+  String weatherForCity(String city) {
+    return 'Forecast for $city';
+  }
 
   @override
   String get weatherRetry => 'Try again';
@@ -3240,6 +4449,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryInfoWikidata => 'Page on Wikidata';
 
   @override
+  String countryInfoSubtitle(String name) {
+    return '$name · useful things to know';
+  }
+
+  @override
+  String get countryInfoBefore => 'Before leaving';
+
+  @override
+  String get countryInfoOnSite => 'On site';
+
+  @override
+  String get countryInfoHelp => 'If you need help';
+
+  @override
   String get tripMoreCountryInfo => 'Country info';
 
   @override
@@ -3249,7 +4472,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreSearchSubtitle => 'Find an item in all the sections of the trip';
 
   @override
+  String get tripSideBarSearch => 'Search the trip';
+
+  @override
+  String get tripSideBarSearchKey => 'Ctrl K';
+
+  @override
   String get searchTitle => 'Search';
+
+  @override
+  String get searchSubtitle => 'In the whole trip';
 
   @override
   String get searchHint => 'Search stays, transport, notes…';
@@ -3306,6 +4538,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreExportSubtitle => 'Trip calendar (.ics) and PDF';
 
   @override
+  String get tripMoreCalendar => 'Add to calendar';
+
+  @override
+  String get tripMoreCalendarSubtitle => 'Stays, transport and bookings in your calendar';
+
+  @override
   String get exportTitle => 'Export';
 
   @override
@@ -3336,6 +4574,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportIcsFailed => 'Download failed: try again from the browser.';
+
+  @override
+  String get calendarIntro => 'Download the calendar file and open it with Google Calendar, Apple, Outlook or another calendar. The file does not update by itself: if the trip changes, download it again.';
+
+  @override
+  String get calendarCheckInOut => 'Check-in and check-out';
+
+  @override
+  String calendarEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+      zero: 'no events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarDownload => 'Download the calendar (.ics)';
+
+  @override
+  String get calendarOnlyYou => 'Only you download the file: no shared link is created.';
 
   @override
   String exportIcsCode(String code) {
@@ -3398,6 +4660,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetTrendByDay => 'By day';
+
+  @override
+  String budgetTrendPeak(String amount, String period) {
+    return 'Highest: $amount ($period)';
+  }
 
   @override
   String get budgetTrendByMonth => 'By month';
@@ -3465,6 +4732,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsRetry => 'Try again';
 
   @override
+  String get statsDays => 'Days';
+
+  @override
+  String get statsVisitedPlaces => 'Places visited';
+
+  @override
+  String get statsKm => 'between stops';
+
+  @override
+  String get statsKmPerDay => 'Distance between stops per day';
+
+  @override
+  String get statsKmNote => 'As the crow flies between the Itinerary stops: an estimate.';
+
+  @override
+  String get statsInShort => 'In short';
+
+  @override
+  String get statsSeeExpenses => 'See Expenses';
+
+  @override
   String get exportPdf => 'Trip PDF';
 
   @override
@@ -3489,6 +4777,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportPdfCode => 'Code';
 
   @override
+  String get exportPdfCost => 'Cost';
+
+  @override
+  String exportPdfPlanned(String amount) {
+    return 'Planned $amount';
+  }
+
+  @override
+  String exportPdfSpent(String amount) {
+    return 'Expense $amount';
+  }
+
+  @override
+  String get exportPdfTotal => 'Total';
+
+  @override
   String get exportPdfRoute => 'Route';
 
   @override
@@ -3503,6 +4807,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String exportPdfGenerated(String date) {
     return 'Created on $date with Amaterasu Trip';
+  }
+
+  @override
+  String get exportSubtitle => 'Choose what goes in the report';
+
+  @override
+  String get exportPackAll => 'Whole trip';
+
+  @override
+  String get exportPackExpenses => 'Expenses only';
+
+  @override
+  String get exportPackDeparture => 'For the departure';
+
+  @override
+  String get exportPartStays => 'Addresses, dates, check-in';
+
+  @override
+  String get exportPartTransports => 'Routes and times';
+
+  @override
+  String get exportPartReservations => 'Activities and tickets';
+
+  @override
+  String get exportPartRestaurants => 'Booked, by date';
+
+  @override
+  String get exportPartMemories => 'Trip folder and albums';
+
+  @override
+  String get exportPartExpenses => 'Totals, categories, who owes whom';
+
+  @override
+  String get exportCodes => 'Booking codes';
+
+  @override
+  String get exportCodesNote => 'Off by default: the PDF can be forwarded.';
+
+  @override
+  String exportPdfContains(String list) {
+    return 'Contains: $list';
+  }
+
+  @override
+  String exportPdfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3635,6 +4991,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auditFieldCost => 'Expected cost';
 
   @override
+  String get auditSubtitle => 'Who did what in the trip';
+
+  @override
+  String get auditViewAll => 'All';
+
+  @override
+  String get auditViewExpenses => 'Expenses';
+
+  @override
+  String get auditToday => 'Today';
+
+  @override
+  String get auditYesterday => 'Yesterday';
+
+  @override
   String authGoogleErrorCode(String code) {
     return 'Google error: $code';
   }
@@ -3723,12 +5094,103 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String itineraryEmptyDaysShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days without items',
+      one: '1 day without items',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String itineraryLeg(String distance, String name) {
     return '$distance as the crow flies to «$name»';
   }
 
   @override
   String get itineraryWalk => 'Open walking route on Google Maps';
+
+  @override
+  String itineraryWalkMinutes(int minutes, String distance) {
+    return '~$minutes min on foot · $distance';
+  }
+
+  @override
+  String itineraryTight(int gap, int walk, String distance) {
+    return 'Tight time: $gap min between the stops, on foot it takes $walk ($distance)';
+  }
+
+  @override
+  String itinerarySleepAt(String name) {
+    return 'Sleep at: $name';
+  }
+
+  @override
+  String get itineraryTabDays => 'Days';
+
+  @override
+  String get itineraryTabLine => 'Line';
+
+  @override
+  String get itineraryTabMap => 'Map';
+
+  @override
+  String itinerarySubDays(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get itinerarySubLine => 'The whole trip at a glance';
+
+  @override
+  String get itinerarySubMap => 'Map · by day and by area';
+
+  @override
+  String itineraryLineNights(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights',
+      one: '1 night',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get itineraryLineHint => 'Choose a day to open it.';
+
+  @override
+  String get itineraryBackToMap => 'Back to the map';
+
+  @override
+  String get itineraryLineNoStay => 'No place to stay';
+
+  @override
+  String itineraryLineInTransit(String name) {
+    return 'Travelling · $name';
+  }
+
+  @override
+  String get itineraryMapAll => 'All';
+
+  @override
+  String itineraryMapDaySummary(int count, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop',
+    );
+    return '$_temp0 · $distance';
+  }
 
   @override
   String get itineraryMapsFailed => 'Unable to open Google Maps.';
@@ -4060,6 +5522,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapError => 'Map not available now.';
 
   @override
+  String get mapNearMe => 'Near me';
+
+  @override
+  String get mapNearYou => 'Near you';
+
+  @override
+  String get mapNearFromBucket => 'From the bucket list';
+
+  @override
+  String mapNearWalk(int minutes) {
+    return '$minutes min on foot';
+  }
+
+  @override
+  String get mapNearGo => 'Go';
+
+  @override
+  String get mapSubtitle => 'The whole trip on one map';
+
+  @override
+  String get mapSearchHint => 'Search a place of the trip';
+
+  @override
+  String get mapDirections => 'Directions';
+
+  @override
+  String get mapNearNoPosition => 'Position not available: check the browser permission.';
+
+  @override
+  String get mapNearEmpty => 'No place with a position in the trip.';
+
+  @override
   String get mapRetry => 'Try again';
 
   @override
@@ -4115,6 +5609,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportNoTracking => 'No automatic error log and no usage statistics: only what you write reaches us.';
 
   @override
+  String get faqGroup1 => 'Getting started';
+
+  @override
+  String get faqQ1 => 'How do I create a trip?';
+
+  @override
+  String get faqA1 => 'Go to Trips and tap \"New trip\". Choose name, dates and destination: you can add the rest whenever you like.';
+
+  @override
+  String get faqQ2 => 'What are Before, During and After?';
+
+  @override
+  String get faqA2 => 'They are the phases of the trip, set by its dates. The trip Home changes: before it helps you get ready, during it shows the day, after it gathers your memories.';
+
+  @override
+  String get faqQ3 => 'How do I sign in?';
+
+  @override
+  String get faqA3 => 'With your email and a password, or with your Google account.';
+
+  @override
+  String get faqQ4 => 'Can I change the language?';
+
+  @override
+  String get faqA4 => 'Yes, in Settings > Language: Italian or English.';
+
+  @override
+  String get faqGroup2 => 'Trip and group';
+
+  @override
+  String get faqQ5 => 'How do I invite the group?';
+
+  @override
+  String get faqA5 => 'Open the trip settings, then Travellers and \"Invite traveller\". Share the private link with whoever you want. You can revoke it or create a new one.';
+
+  @override
+  String get faqQ6 => 'Who can edit the trip?';
+
+  @override
+  String get faqA6 => 'Every traveller can add and edit the contents. Only the organizer can delete the trip.';
+
+  @override
+  String get faqQ7 => 'How do I leave a trip?';
+
+  @override
+  String get faqA7 => 'In Travellers tap your name and then \"Leave trip\". The organizer cannot leave: they can delete the trip.';
+
+  @override
+  String get faqQ8 => 'Does the app give directions?';
+
+  @override
+  String get faqA8 => 'No. Tapping \"Directions\" or \"Open in Maps\" opens Google Maps with the route.';
+
+  @override
+  String get faqGroup3 => 'Expenses';
+
+  @override
+  String get faqQ9 => 'What is the difference between group and personal expenses?';
+
+  @override
+  String get faqA9 => 'Group expenses are split among the travellers and everyone sees them. Personal ones are visible only to you.';
+
+  @override
+  String get faqQ10 => 'How do I settle up?';
+
+  @override
+  String get faqA10 => 'In Expenses tap \"Balances\": you see who owes whom. When someone has paid you, even outside the app, tap \"Mark as paid\".';
+
+  @override
+  String get faqQ11 => 'Can I use different currencies?';
+
+  @override
+  String get faqA11 => 'Yes. Each expense stays in its own currency. Converted amounts are only a guide and do not change the expense.';
+
+  @override
+  String get faqQ12 => 'Who sees my personal expenses?';
+
+  @override
+  String get faqA12 => 'Only you. The others see neither the amount nor the title.';
+
+  @override
+  String get faqQ20 => 'Why is a change pending?';
+
+  @override
+  String get faqA20 => 'When someone changes a group expense, the people involved can reject the change. If nobody rejects it within 3 days, the change can be applied. The organizer can decide sooner: \"Apply now\" or \"Reject\".';
+
+  @override
+  String get faqGroup4 => 'Account and privacy';
+
+  @override
+  String get faqQ13 => 'Where is my data?';
+
+  @override
+  String get faqA13 => 'On protected Google Firebase servers. We only save what you write.';
+
+  @override
+  String get faqQ14 => 'How do I download my data?';
+
+  @override
+  String get faqA14 => 'In Settings > Privacy > Data export: you get a single file with your profile and your trips\' data.';
+
+  @override
+  String get faqQ15 => 'How do I delete my account?';
+
+  @override
+  String get faqA15 => 'In Settings > Account > Delete account. First delete the trips you organize; you leave the others automatically.';
+
+  @override
+  String get faqQ16 => 'Do you collect statistics about me?';
+
+  @override
+  String get faqA16 => 'No. The app uses no usage statistics and no profiling cookies.';
+
+  @override
+  String get faqGroup5 => 'Problems';
+
+  @override
+  String get faqQ17 => 'What works without a connection?';
+
+  @override
+  String get faqA17 => 'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.';
+
+  @override
+  String get faqA17Offline => 'The trips you opened stay on the device and can be viewed offline, as long as the page stays open. The Google map and the place photos need a connection. You can see and remove the saved trips in Settings > Data and offline.';
+
+  @override
+  String get faqQ18 => 'How do I report a problem?';
+
+  @override
+  String get faqA18 => 'In Support tap \"Report a problem\": your email app opens with the version already filled in.';
+
+  @override
+  String get faqQ19 => 'How do I suggest an idea?';
+
+  @override
+  String get faqA19 => 'In Support tap \"Suggest an idea\": your email app opens.';
+
+  @override
+  String get supportFaqSearch => 'Search the questions';
+
+  @override
+  String get supportFaqNone => 'No question found.';
+
+  @override
+  String get supportFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get supportWriteUs => 'Write to us';
+
+  @override
   String get supportComplianceApplies => 'Applies to us';
 
   @override
@@ -4130,6 +5774,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String supportComplianceDisclaimer(String date) {
     return 'Principles we apply, not a certification nor legal advice. Last check: $date. Points «to be verified» have not been confirmed.';
   }
+
+  @override
+  String get complianceTitle => 'Rules we comply with';
+
+  @override
+  String get complianceDetails => 'Details and sources';
+
+  @override
+  String get complianceNotNeeded => 'Not needed';
+
+  @override
+  String get complianceInPart => 'Partly';
+
+  @override
+  String get complianceGdpr => 'GDPR';
+
+  @override
+  String get complianceGdprWhy => 'Data in the European Union, only what you write.';
+
+  @override
+  String get complianceRights => 'Your rights';
+
+  @override
+  String get complianceRightsWhy => 'See, correct, export to a file and delete your data from the app.';
+
+  @override
+  String get complianceCookies => 'Cookies (ePrivacy)';
+
+  @override
+  String get complianceCookiesWhy => 'No profiling cookies; the reCAPTCHA ones are still to be checked.';
+
+  @override
+  String get complianceAccessibility => 'Accessibility (EAA)';
+
+  @override
+  String get complianceAccessibilityWhy => 'Bigger text, bold, a dyslexia-friendly font and fewer animations; a full check is still to do.';
+
+  @override
+  String get compliancePayments => 'Payments (PSD2)';
+
+  @override
+  String get compliancePaymentsWhy => 'The app does not move money: it only records expenses.';
+
+  @override
+  String get complianceMinors => 'Minors (Italian Privacy Code)';
+
+  @override
+  String get complianceMinorsWhy => 'The app does not ask for age: to check whether a minimum age is needed.';
+
+  @override
+  String get complianceTerms => 'Policy and terms';
+
+  @override
+  String get complianceTermsWhy => 'The privacy policy is online; the terms of use are still to be written.';
+
+  @override
+  String get complianceFirebase => 'Firebase and Google Cloud';
+
+  @override
+  String get complianceFirebaseWhy => 'Security rules proven by tests, servers in Europe.';
+
+  @override
+  String get complianceMaps => 'Google Maps';
+
+  @override
+  String get complianceMapsWhy => 'Photos are never saved; phone and website saved in your fields: to check.';
+
+  @override
+  String get complianceDrive => 'Google Drive';
+
+  @override
+  String get complianceDriveWhy => 'Only the files the app creates; Google\'s review is still to do before launch.';
+
+  @override
+  String get complianceOpenData => 'Open data';
+
+  @override
+  String get complianceOpenDataWhy => 'Weather, Country info and rates with source and licence shown.';
+
+  @override
+  String get complianceCfr => '21 CFR Part 11';
+
+  @override
+  String get complianceCfrWhy => 'Only the inspiration for the Audit Trail, not a rule for us.';
 
   @override
   String get settingsAppearance => 'Appearance';
@@ -4199,10 +5927,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceCurrencyAuto => 'Back to the automatic value';
 
   @override
+  String get settingsSupportV2 => 'Support';
+
+  @override
+  String get settingsSupportSubV2 => 'Questions and reports';
+
+  @override
+  String get settingsAppearanceSubV2 => 'Theme, dates and currencies';
+
+  @override
+  String get settingsDataOfflineSubV2 => 'Trips available offline';
+
+  @override
+  String get appearanceTheme => 'Theme';
+
+  @override
+  String get appearanceThemeDark => 'Dark';
+
+  @override
+  String get appearanceThemeSoon => 'The light theme and \"Same as system\" will come later: for now Amaterasu Trip is dark only.';
+
+  @override
+  String appearanceCurrenciesSummaryV2(Object entry, Object shown) {
+    return 'New expenses in $entry, amounts shown in $shown';
+  }
+
+  @override
+  String get appearanceCurrencyTripShort => 'the trip currency';
+
+  @override
+  String get appearanceDisplayOriginalShort => 'their original currency';
+
+  @override
+  String get dataPageIntro => 'Downloaded trips open even without a connection. Google maps and photos need to be online.';
+
+  @override
+  String get dataGroupOffline => 'Offline';
+
+  @override
   String get appearanceOriginalsUnchanged => 'Original amounts stay unchanged: the display currency only changes how you see them.';
 
   @override
   String get appearanceSaveFailed => 'Choice saved on this device, but not in the profile. Try again later.';
+
+  @override
+  String get appearancePreview => 'Preview';
+
+  @override
+  String appearancePreviewLine(String date, String time, String distance) {
+    return '$date · $time · $distance on foot';
+  }
+
+  @override
+  String get appearanceCancel => 'Cancel';
+
+  @override
+  String get appearanceConfirm => 'Confirm';
+
+  @override
+  String get appearancePending => 'Choices apply after Confirm.';
 
   @override
   String get sectionsCategories => 'Custom categories';
@@ -4866,10 +6649,212 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsOpenMap => 'Open in Google Maps';
 
   @override
+  String get sectionsOpen => 'Open';
+
+  @override
+  String get sectionsOpenMapShort => 'Open in Maps';
+
+  @override
   String get sectionsInfo => 'Info';
 
   @override
   String get sectionsAddDetails => 'Add details';
+
+  @override
+  String get sectionsStepBack => 'Back';
+
+  @override
+  String get sectionsStepNext => 'Next';
+
+  @override
+  String sectionsStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get sectionsAddChoiceTitle => 'How do you want to add it?';
+
+  @override
+  String get sectionsAddSearchMaps => 'Search Google Maps';
+
+  @override
+  String get sectionsAddSearchMapsHint => 'Find the place and the address and position fill in by themselves';
+
+  @override
+  String get sectionsAddManual => 'Enter manually';
+
+  @override
+  String get sectionsAddManualHint => 'Write the name, address and details yourself';
+
+  @override
+  String get sectionsAddChoiceHint => 'Choose how to start: you can change everything later.';
+
+  @override
+  String get sectionsAddPasteLink => 'Paste a link';
+
+  @override
+  String get sectionsAddPasteLinkHint => 'From Google Maps or the place\'s website';
+
+  @override
+  String get sectionsAddPasteLinkField => 'Link';
+
+  @override
+  String get sectionsAddPasteLinkGo => 'Continue';
+
+  @override
+  String get sectionsAddPasteLinkUnknown => 'I can\'t find the name in the link: type it in the search.';
+
+  @override
+  String sectionsSummaryRestaurants(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count restaurants',
+      one: '1 restaurant',
+    );
+    return '$_temp0 · $other booked';
+  }
+
+  @override
+  String sectionsSummaryTransport(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count legs',
+      one: '1 leg',
+    );
+    return '$_temp0 · $other booked';
+  }
+
+  @override
+  String sectionsSummaryBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sectionsSummaryExpiring(int count) {
+    return '$count due soon';
+  }
+
+  @override
+  String sectionsSummaryPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved places',
+      one: '1 saved place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sectionsSummaryChecklists(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lists',
+      one: '1 list',
+    );
+    return '$_temp0 · before and after the trip';
+  }
+
+  @override
+  String sectionsSummaryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count group notes',
+      one: '1 group note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sectionsSummaryMemories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days written',
+      one: '1 day written',
+    );
+    return 'Group diary · $_temp0';
+  }
+
+  @override
+  String sectionsSummaryShopping(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things',
+      one: '1 thing',
+    );
+    return '$_temp0 · $other bought';
+  }
+
+  @override
+  String sectionsSummaryStays(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stays',
+      one: '1 stay',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      other,
+      locale: localeName,
+      other: '$other nights covered',
+      one: '1 night covered',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String sectionsStaysAllCovered(int count) {
+    return 'All $count nights have a place to stay';
+  }
+
+  @override
+  String placesAllIntro(int count) {
+    return 'All $count places of the trip, from every section';
+  }
+
+  @override
+  String get placesAll => 'All';
+
+  @override
+  String get placesOther => 'Other places';
+
+  @override
+  String get placesOnce => 'Each place appears once, even if it is in more sections. Tap it to open it where it is saved.';
+
+  @override
+  String get placesViewList => 'List';
+
+  @override
+  String get placesViewMap => 'Map';
+
+  @override
+  String sectionsSummaryBucket(int count, int members, int toVote) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0 · $_temp1 · $toVote to vote';
+  }
 
   @override
   String get stripPrevious => 'Back';
@@ -4916,6 +6901,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAllTrips => 'All my trips';
 
   @override
+  String get homeGoodMorning => 'Good morning';
+
+  @override
+  String get homeGoodAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGoodEvening => 'Good evening';
+
+  @override
+  String get homeNextTripTitle => 'Next trip';
+
+  @override
+  String get homeBeforeDeparture => 'Before departure';
+
+  @override
+  String homeDaysToGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days to departure',
+      one: 'day to departure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOtherTripsTitle => 'Other trips';
+
+  @override
+  String get homeOtherTripsNone => 'No other trips for now. New and finished trips will appear here.';
+
+  @override
+  String get homeMissingTitle => 'What is missing';
+
+  @override
+  String get homeOtherTripsHikari => 'For now there is only this trip. When you create another one, you will find it here.';
+
+  @override
   String get homeTripsError => 'Could not load the trips. Try again later.';
 
   @override
@@ -4955,6 +6978,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripHomeReadyTitle => 'Are you ready?';
+
+  @override
+  String get tripCloseTitle => 'Close the trip';
+
+  @override
+  String tripCloseBackSince(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'back for $days days',
+      one: 'back for 1 day',
+      zero: 'back today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripCloseHikari => 'Welcome back! Four things and the trip is archived properly.';
+
+  @override
+  String get tripCloseAccounts => 'Accounts settled';
+
+  @override
+  String get tripCloseAccountsHint => 'Check that nobody owes anything';
+
+  @override
+  String get tripCloseRate => 'Rate the places';
+
+  @override
+  String get tripCloseRateHint => 'Restaurants tried and places visited';
+
+  @override
+  String get tripCloseFolder => 'Memories folder';
+
+  @override
+  String get tripCloseFolderHint => 'Add the link to the shared photos';
+
+  @override
+  String get tripCloseReport => 'Export the report';
+
+  @override
+  String get tripCloseReportHint => 'PDF of the whole trip, to keep';
+
+  @override
+  String get tripCloseFooter => 'When you are done the trip moves to \"Archive\" (always available).';
+
+  @override
+  String get tripCloseArchive => 'Archive the trip';
+
+  @override
+  String get tripCloseOpenHint => 'Four steps to archive it';
+
+  @override
+  String get tripHomeDirections => 'Directions';
+
+  @override
+  String tripHomeAtHome(String time) {
+    return 'At home $time';
+  }
+
+  @override
+  String get tripHomeConvert => 'Convert';
+
+  @override
+  String get tripHomeEmergencies => 'Emergencies';
+
+  @override
+  String get tripHomeReadiness => 'Readiness';
+
+  @override
+  String tripHomeReadyOf(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get tripHomePreparing => 'Getting ready';
+
+  @override
+  String get tripHomePhaseByDates => 'the phase changes by itself with the dates';
+
+  @override
+  String tripHomeDaysLeftLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days left',
+      one: 'day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripHomeBucketIdeas => 'bucket ideas';
+
+  @override
+  String get tripHomeReadyPercent => 'readiness';
 
   @override
   String get tripHomeReadyStays => 'A stay for every night';
@@ -5108,7 +7227,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bucketTotalLoaded(int total, int loaded) {
-    return '$total total activities · $loaded loaded';
+    return '$loaded of $total activities shown';
   }
 
   @override
@@ -5125,6 +7244,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bucketVotes => 'votes';
+
+  @override
+  String bucketVotedOf(int count, int total) {
+    return '$count of $total voted';
+  }
+
+  @override
+  String get bucketAllVoted => 'Everyone voted';
+
+  @override
+  String bucketMissingVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes missing',
+      one: '1 vote missing',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get bucketOpenLink => 'Open link';
@@ -5209,6 +7347,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bucketNewActivity => 'New activity';
+
+  @override
+  String get bucketAddV2 => 'Add activity';
+
+  @override
+  String get bucketEmptyV2 => 'No ideas yet. Add the first activity you would like to do.';
+
+  @override
+  String get bucketMyVoteV2 => 'My vote';
+
+  @override
+  String get bucketGroupPriorityV2 => 'Group priority';
+
+  @override
+  String bucketPanelMyVote(String level) {
+    return 'Your vote: $level';
+  }
+
+  @override
+  String bucketPanelGroup(String level) {
+    return 'Group priority: $level';
+  }
+
+  @override
+  String sectionsSummaryBucketV2(int count, int members, int toVote) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0 · $_temp1 · $toVote for you to vote';
+  }
 
   @override
   String get bucketFindAPlace => 'Find a place';
@@ -5424,7 +7601,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketCountingActivities => 'Counting activities…';
 
   @override
-  String get bucketFiltersApplyToLoaded => 'Filters apply to loaded activities.';
+  String get bucketFiltersApplyToLoaded => 'Filters apply to the activities already shown: scroll to see more.';
 
   @override
   String get bucketNoResults => 'No results.';
@@ -5463,6 +7640,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sectionsExpenseLinked => 'Expense linked.';
+
+  @override
+  String sectionsExpenseSplitCount(int count) {
+    return 'split among $count people';
+  }
 
   @override
   String get sectionsExpenseLinkError => 'Expense created but not linked: link it with “Link existing expense”.';
@@ -5741,6 +7923,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservationAdd => 'Add booking';
+
+  @override
+  String get pasteTitle => 'Paste a confirmation';
+
+  @override
+  String get pasteButton => 'Paste a confirmation (text)';
+
+  @override
+  String get pasteIntro => 'Paste the text of the confirmation email. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
+
+  @override
+  String get pasteField => 'Confirmation text';
+
+  @override
+  String get pasteFound => 'Found:';
+
+  @override
+  String pasteFlights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flights',
+      one: '1 flight',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pasteCode(String code) {
+    return 'code $code';
+  }
+
+  @override
+  String pasteGoesTo(String section) {
+    return 'It goes in $section.';
+  }
+
+  @override
+  String get pasteNothing => 'I can\'t find dates, times or codes: you can fill it in by hand.';
+
+  @override
+  String get pasteSave => 'Check and save';
+
+  @override
+  String get pasteHikari => 'Let me show you how: five steps and you\'re done.';
+
+  @override
+  String get pasteIntroV2 => 'Paste the confirmation email or load the PDF. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
+
+  @override
+  String get pasteStep1 => 'Open the confirmation email (Booking, airline, etc.).';
+
+  @override
+  String get pasteStep2 => 'Select all the text of the email (computer: Ctrl+A; phone: press and hold > Select all).';
+
+  @override
+  String get pasteStep3 => 'Copy (Ctrl+C or Copy).';
+
+  @override
+  String get pasteStep4 => 'Come back here and paste into the box (Ctrl+V, press and hold > Paste, or the Paste button).';
+
+  @override
+  String get pasteStep5 => 'Tap \"Check and save\": you see the fields found and fix them before saving.';
+
+  @override
+  String get pasteExampleTitle => 'Example of what we read';
+
+  @override
+  String get pasteExample => 'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1';
+
+  @override
+  String get pasteFromClipboard => 'Paste';
+
+  @override
+  String get pasteClipboardEmpty => 'The browser won\'t let me read the clipboard: use Ctrl+V or press and hold > Paste.';
+
+  @override
+  String get pastePdf => 'Load a PDF';
+
+  @override
+  String get pastePdfNothing => 'I can\'t read the text of this PDF: open it, copy the text and paste it here.';
+
+  @override
+  String get noteAutoBadge => 'Automatic';
+
+  @override
+  String get noteAutoTaxiTitle => 'Addresses for the taxi';
+
+  @override
+  String get noteAutoTaxiSource => 'Updates by itself · from Stays';
+
+  @override
+  String get noteAutoEmergencyTitle => 'Emergency numbers';
+
+  @override
+  String get noteAutoEmergencySource => 'Updates by itself · from the trip country';
+
+  @override
+  String get noteAddEmpty => 'Empty note';
+
+  @override
+  String get noteAddEmptyHint => 'Write the title and text yourself';
+
+  @override
+  String get noteAddTemplate => 'From a template';
+
+  @override
+  String get noteAddTemplateHint => 'Useful info, phrases, contacts, to do';
+
+  @override
+  String get sectionsViewLine => 'Line';
+
+  @override
+  String transportLineStops(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop in $place',
+      zero: 'direct',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String transportLineCode(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String get transportLineOutbound => 'Outbound';
+
+  @override
+  String get transportLineReturn => 'Return';
+
+  @override
+  String get pasteHintShort => 'From the email: dates, times and codes, no AI';
 
   @override
   String get reservationEmpty => 'No bookings yet: add tickets, entries, tours and excursions.';
@@ -6248,6 +8567,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryAlbum => 'Album';
 
   @override
+  String get memoryViewDiary => 'Diary';
+
+  @override
+  String get memoryViewPhotos => 'Photos';
+
+  @override
+  String get memoryOpenDrive => 'Open the Drive folder';
+
+  @override
+  String get memoryEveningKicker => 'During the trip · every evening';
+
+  @override
+  String get memoryEveningTitle => 'Today\'s memory';
+
+  @override
+  String memoryEveningDay(int day, String date) {
+    return 'Day $day · $date';
+  }
+
+  @override
+  String get memoryEveningQuestion => 'How did today go?';
+
+  @override
+  String memoryEveningCount(int count, int max) {
+    return '$count of $max characters';
+  }
+
+  @override
+  String get memoryEveningRating => 'Rating of the day';
+
+  @override
+  String get memoryEveningPhotos => 'Add photos (they go in Drive)';
+
+  @override
+  String get memoryEveningSave => 'Save the memory';
+
+  @override
   String get memoryDay => 'Day';
 
   @override
@@ -6338,6 +8694,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiCancel => 'Cancel';
+
+  @override
+  String formatZone(String offset) {
+    return 'time zone $offset';
+  }
+
+  @override
+  String get glossBucketList => 'Bucket list';
+
+  @override
+  String get glossAudit => 'Change log';
+
+  @override
+  String get glossDebtsAndRefunds => 'Balances and reimbursements';
+
+  @override
+  String get glossDebtsTitle => 'Open balances';
+
+  @override
+  String get glossCfrWhy => 'Only the inspiration for the Change log, not a rule for us.';
+
+  @override
+  String get glossBucketExists => 'This activity already exists in the Bucket list.';
+
+  @override
+  String get glossBucketGone => 'This activity no longer exists. Refresh the Bucket list.';
+
+  @override
+  String get glossBucketChanged => 'The activity was changed elsewhere. Refresh the Bucket list.';
+
+  @override
+  String get glossBucketRemain => 'The activity will remain in the Bucket list.';
+
+  @override
+  String get glossBucketPlaceExists => 'This Google Maps place is already in the Bucket list.';
 
   @override
   String get uiConfirmAgain => 'Are you sure? This cannot be undone.';
@@ -6609,6 +9000,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checklistItemsElectronics => 'Phone charger|Power bank|Plug adapter|Headphones|Cables|Camera';
 
   @override
+  String get checklistTplAfterTrip => 'After the trip';
+
+  @override
+  String get checklistItemsAfterTrip => 'Download the photos to the trip folder|Settle the accounts|Wash the clothes|Write the memories|Give back what was lent';
+
+  @override
+  String get checklistTplReturnPacking => 'Return suitcase';
+
+  @override
+  String get checklistPhaseBefore => 'Before';
+
+  @override
+  String get checklistPhaseAfter => 'After';
+
+  @override
+  String get checklistBeforeColumn => 'Before';
+
+  @override
+  String get checklistReturnColumn => 'Return';
+
+  @override
+  String checklistMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing',
+      one: '1 missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checklistBoughtTitle => 'Bought on the trip · from Shopping';
+
+  @override
+  String get checklistReturnHint => 'On the way back I show you what you had packed (Before column) and add what you bought on the trip.';
+
+  @override
   String get checklistEditTitle => 'Edit checklist';
 
   @override
@@ -6746,6 +9175,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String transportCheckInOpensOn(String date) {
+    return 'Check-in open from $date';
+  }
+
+  @override
   String get transportCheckInOpen => 'Online check-in open';
 
   @override
@@ -6845,4 +9279,387 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get staysExpenseLoadError => 'Unable to load the expenses.';
+
+  @override
+  String get createTripDatesV2 => 'Trip dates';
+
+  @override
+  String get createTripDatesPickV2 => 'Choose departure and return';
+
+  @override
+  String get createTripMissingName => 'The trip name is missing.';
+
+  @override
+  String get createTripMissingDates => 'Departure and return dates are missing.';
+
+  @override
+  String get createTripMissingDestination => 'The destination is missing.';
+
+  @override
+  String get createTripMissingCurrency => 'The currency is missing.';
+
+  @override
+  String get createTripSearchPlace => 'Search a city or a country';
+
+  @override
+  String get createTripManualHikari => 'Google is not answering right now. Write the destination by hand: the trip is created all the same.';
+
+  @override
+  String get createTripManualField => 'Write the destination by hand';
+
+  @override
+  String get createTripManualUse => 'Use this destination';
+
+  @override
+  String get createTripManualOpen => 'Can\'t find it? Write it by hand';
+
+  @override
+  String get createTripChangePlace => 'Change';
+
+  @override
+  String get createTripReadyHikari => 'The trip is ready! From here you can invite your companions or add the first stay.';
+
+  @override
+  String get pasteHintShortV2 => 'From the email: dates, times and codes';
+
+  @override
+  String get createTripStorageSectionV2 => 'Trip archive';
+
+  @override
+  String get createTripStorageSubtitleV2 => 'For now you can connect Google Drive.';
+
+  @override
+  String get mapProblemHikariV2 => 'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.';
+
+  @override
+  String get auditFieldZoneV2 => 'Area';
+
+  @override
+  String get auditFieldQuantityV2 => 'Quantity';
+
+  @override
+  String get auditFieldCategoryV2 => 'Type';
+
+  @override
+  String get auditFieldPlaceV2 => 'Place';
+
+  @override
+  String get auditFieldPhoneV2 => 'Phone';
+
+  @override
+  String get auditFieldLinkV2 => 'Website';
+
+  @override
+  String get auditFieldDescriptionV2 => 'Description';
+
+  @override
+  String get auditFieldDayV2 => 'Day';
+
+  @override
+  String get auditFieldRatingV2 => 'Rating';
+
+  @override
+  String get auditFieldPaidByV2 => 'Paid by';
+
+  @override
+  String get auditFieldAssignedV2 => 'Assigned to';
+
+  @override
+  String get auditNobodyV2 => 'nobody';
+
+  @override
+  String get auditBoughtV2 => 'Marked as bought';
+
+  @override
+  String get auditNotBoughtV2 => 'Unmarked as bought';
+
+  @override
+  String get auditDoneV2 => 'Marked as done';
+
+  @override
+  String get auditNotDoneV2 => 'Unmarked as done';
+
+  @override
+  String get auditVisitedV2 => 'Marked as visited';
+
+  @override
+  String get auditNotVisitedV2 => 'Unmarked as visited';
+
+  @override
+  String get auditChangedV2 => 'changed';
+
+  @override
+  String get auditRemovedV2 => 'removed';
+
+  @override
+  String auditChangeSetV2(String field, String value) {
+    return '$field: $value';
+  }
+
+  @override
+  String auditChangeFromToV2(String field, String before, String after) {
+    return '$field: from $before to $after';
+  }
+
+  @override
+  String get auditRevertedV2 => 'Changed and put back right away.';
+
+  @override
+  String get auditOtherDetailsV2 => 'Other details changed.';
+
+  @override
+  String auditKindV2(String section) {
+    String _temp0 = intl.Intl.selectLogic(
+      section,
+      {
+        'transports': 'the transport',
+        'reservations': 'the booking',
+        'restaurants': 'the restaurant',
+        'savedPlaces': 'the place',
+        'notes': 'the note',
+        'shoppingItems': 'the purchase',
+        'checklists': 'the checklist',
+        'memories': 'the memory',
+        'itinerary': 'the stop',
+        'other': 'the item',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String auditSentenceV2(String action, String name, String kind, String item) {
+    String _temp0 = intl.Intl.selectLogic(
+      action,
+      {
+        'create': '$name added $kind “$item”',
+        'delete': '$name deleted $kind “$item”',
+        'other': '$name changed $kind “$item”',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auditIntroV2 => 'Private notes and checklists never appear.';
+
+  @override
+  String get staysStepDatesV2 => 'Dates';
+
+  @override
+  String get staysStepTypeV2 => 'Type and status';
+
+  @override
+  String get staysMissingPlaceV2 => 'The name of the stay is missing.';
+
+  @override
+  String get staysStepsHikariV2 => 'Search the place on Google or just write its name: add the rest whenever you like.';
+
+  @override
+  String get staysArriveV2 => 'Arrival';
+
+  @override
+  String get staysLeaveV2 => 'Departure';
+
+  @override
+  String get staysTimeAddV2 => 'Add the time';
+
+  @override
+  String get noteEmptyAutoV2 => 'Above are the ready-made notes of the trip. The notes you write appear here.';
+
+  @override
+  String get speseEvenGroupV2 => 'You are all square with each other';
+
+  @override
+  String get b6OutstandingSuppliersV2 => 'Still to pay to suppliers';
+
+  @override
+  String sectionsSummaryShoppingV2(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things',
+      one: '1 thing',
+    );
+    return '$_temp0 · $other bought';
+  }
+
+  @override
+  String sectionsSummaryBucketH(int count, int members) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members travellers',
+      one: '1 traveller',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String sectionsBookedThroughH(String name) {
+    return 'Through $name';
+  }
+
+  @override
+  String get tripCoverEndedJ => 'Finished';
+
+  @override
+  String get mapEmptyHikariJ => 'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.';
+
+  @override
+  String transportZoneAheadK(String value) {
+    return '$value ahead';
+  }
+
+  @override
+  String transportZoneBehindK(String value) {
+    return '$value behind';
+  }
+
+  @override
+  String transportZoneHoursK(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itineraryFieldTimeK => 'Time (optional)';
+
+  @override
+  String get itineraryFieldEndTimeK => 'End (optional)';
+
+  @override
+  String itineraryDayNumberK2(int number) {
+    return 'Day $number';
+  }
+
+  @override
+  String itineraryMapDayCountK2(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop',
+      zero: 'no stops',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String speseOutsideDatesA(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses are outside the trip dates: they still count in the totals.',
+      one: '1 expense is outside the trip dates: it still counts in the totals.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideA(String what) {
+    return 'With the new dates $what stay outside. Nothing is lost: you can move them whenever you like.';
+  }
+
+  @override
+  String tripDatesOutsideStopsA(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideExpensesA(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses',
+      one: '1 expense',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideAndA(String a, String b) {
+    return '$a and $b';
+  }
+
+  @override
+  String get tripDatesOutsideTitleA => 'Something stays outside the dates';
+
+  @override
+  String get tripDatesOutsideSaveA => 'Save the dates';
+
+  @override
+  String get tripNotFoundTitleB => 'This trip no longer exists';
+
+  @override
+  String get tripNotFoundBodyB => 'It may have been deleted, or you are no longer part of the group.';
+
+  @override
+  String get tripNotFoundBackB => 'Back to trips';
+
+  @override
+  String get mapEmptyAddC => 'Add a place';
+
+  @override
+  String get tripHomeBucketIdeasG => 'saved ideas';
+
+  @override
+  String itineraryPartStopG(String place) {
+    return 'Stopover: $place';
+  }
+
+  @override
+  String itineraryEmptyDaysShortG(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days still free',
+      one: '1 day still free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripsEmptyGroupG => 'No trips in this group.';
+
+  @override
+  String get tripsEmptyGroupAllG => 'Show all';
+
+  @override
+  String get mapZoomInL => 'Zoom in';
+
+  @override
+  String get mapZoomOutL => 'Zoom out';
+
+  @override
+  String sectionsLinkNthL(String n) {
+    String _temp0 = intl.Intl.selectLogic(
+      n,
+      {
+        '1': 'first link',
+        '2': 'second link',
+        '3': 'third link',
+        '4': 'fourth link',
+        'other': 'another link',
+      },
+    );
+    return '$_temp0';
+  }
 }

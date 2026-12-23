@@ -2,6 +2,7 @@
 // avanzamento, voci in linea (riordinabili trascinandole quando non ci sono
 // filtri) e campo per aggiungere una voce al volo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
@@ -10,6 +11,7 @@ import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_co
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_checklist_entry_row.dart';
 import 'trip_checklist_progress.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripChecklistCategory extends StatefulWidget {
   const TripChecklistCategory({
@@ -23,6 +25,7 @@ class TripChecklistCategory extends StatefulWidget {
     required this.onOpen,
     required this.onAdd,
     required this.onReorder,
+    this.trailingOf,
   });
 
   final String name;
@@ -34,6 +37,9 @@ class TripChecklistCategory extends StatefulWidget {
   final void Function(TripChecklistEntry entry) onToggle;
   final void Function(TripChecklistEntry entry, int? quantity) onQuantity;
   final void Function(TripChecklistEntry entry) onOpen;
+
+  /// Extra widget after an entry (the Shopping link, 1.125.0).
+  final Widget Function(TripChecklistEntry entry)? trailingOf;
   final void Function(String text) onAdd;
 
   /// Entry ids in the new order (only without filters).
@@ -66,6 +72,7 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
     onToggle: () => widget.onToggle(e),
     onQuantity: (q) => widget.onQuantity(e, q),
     onOpen: () => widget.onOpen(e),
+    trailing: widget.trailingOf?.call(e),
   );
 
   @override
@@ -82,7 +89,7 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
       initiallyOpen: false,
       children: [
         TripChecklistProgress(done: done, total: widget.all.length),
-        const SizedBox(height: 4),
+        const SizedBox(height: AmaterasuSpacing.xs),
         if (reorder == null)
           for (final e in widget.shown) _row(e)
         else
@@ -115,7 +122,11 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
               key: Key('checklist-add-go-${widget.name}'),
               tooltip: l10n.checklistAddEntry,
               onPressed: _add,
-              icon: const Icon(Icons.add_circle_outline),
+              icon: const Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.add_circle_rounded
+                    : Icons.add_circle_outline),
+              ),
             ),
           ],
         ),

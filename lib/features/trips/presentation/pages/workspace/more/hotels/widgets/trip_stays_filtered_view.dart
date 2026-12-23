@@ -3,6 +3,7 @@
 // mostra la barra "Filtri", il selettore Card/Elenco/Dettagli, l'elenco
 // filtrato e ordinato, oppure uno stato vuoto se nessuno corrisponde.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
@@ -14,6 +15,10 @@ import 'trip_stays_empty.dart';
 import 'trip_stays_filter_bar.dart';
 import 'trip_stays_filter_sheet.dart';
 import 'trip_stays_view_selector.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_view_selector.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 class TripStaysFilteredView extends StatefulWidget {
   const TripStaysFilteredView({
@@ -78,44 +83,62 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
     final shown = _filter.apply(widget.stays, widget.today);
     return Column(
       children: [
-        Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 820),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: TripStaysFilterBar(
-                filter: _filter,
-                shown: shown.length,
-                total: widget.stays.length,
-                onOpen: () => showTripStaysFilterSheet(
-                  context,
-                  initial: _filter,
-                  onChanged: _set,
-                ),
-                onClear: () => _set(_filter.cleared()),
+        if (amaterasuModuliAllineatiEnabled)
+          _oneRow(shown)
+        else ...[
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AmaterasuLayout.listMaxWidth,
               ),
-            ),
-          ),
-        ),
-        Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 820),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: TripStaysViewSelector(view: _view, onChanged: _setView),
+                child: TripStaysFilterBar(
+                  filter: _filter,
+                  shown: shown.length,
+                  total: widget.stays.length,
+                  onOpen: () => showTripStaysFilterSheet(
+                    context,
+                    initial: _filter,
+                    onChanged: _set,
+                  ),
+                  onClear: () => _set(_filter.cleared()),
+                ),
               ),
             ),
           ),
-        ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AmaterasuLayout.listMaxWidth,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.md,
+                  0,
+                  AmaterasuSpacing.md,
+                  AmaterasuSpacing.legacy10,
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TripStaysViewSelector(
+                    view: _view,
+                    onChanged: _setView,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
         Expanded(
           child: shown.isEmpty
               ? TripStaysEmpty(
                   boxKey: const Key('stays-no-match'),
-                  icon: Icons.filter_alt_off_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.filter_alt_off_rounded
+                      : Icons.filter_alt_off_outlined),
                   title: l10n.staysNoMatchTitle,
                   body: l10n.staysNoMatchBody,
                   actionKey: const Key('stays-no-match-clear'),
@@ -128,4 +151,50 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
       ],
     );
   }
+
+  /// Settimo giro, blocco A (M35): Filtri on the left and Card / Elenco
+  /// on the right in one row, as in every other section.
+  Widget _oneRow(List<TripStay> shown) => Align(
+    alignment: AmaterasuLayout.listAlignment,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: AmaterasuLayout.listMaxWidth),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.md,
+          0,
+          AmaterasuSpacing.md,
+          AmaterasuSpacing.sm2,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: TripStaysFilterBar(
+                filter: _filter,
+                shown: shown.length,
+                total: widget.stays.length,
+                padding: EdgeInsets.zero,
+                onOpen: () => showTripStaysFilterSheet(
+                  context,
+                  initial: _filter,
+                  onChanged: _set,
+                ),
+                onClear: () => _set(_filter.cleared()),
+              ),
+            ),
+            TripSectionViewSelector(
+              keyPrefix: 'stays',
+              view: _view == TripStaysView.cards
+                  ? TripSectionView.cards
+                  : TripSectionView.list,
+              onChanged: (v) => _setView(
+                v == TripSectionView.cards
+                    ? TripStaysView.cards
+                    : TripStaysView.list,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

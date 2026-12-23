@@ -2,13 +2,19 @@
 // estratti senza cambiamenti dal cruscotto delle categorie (tappa 3b):
 // stesso tasso per spesa (bloccato sulla spesa, altrimenti storico del
 // giorno), stessa conversione, stesse esclusioni. Usati dal cruscotto e
-// dalle Statistiche; nessuna scrittura.
+// dalle Statistiche; nessuna scrittura. Quinto giro (blocco A): anche le
+// voci di ogni totale (lines), per "come si arriva a questo numero".
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import '../data/budget_fx_service.dart';
 import 'budget_expense_day.dart';
+import 'budget_totals_line.dart';
+
+export 'budget_totals_line.dart';
 
 Map<String, dynamic> _map(dynamic raw) =>
     raw is Map ? Map<String, dynamic>.from(raw) : <String, dynamic>{};
@@ -34,7 +40,12 @@ Future<BudgetFxQuote?> budgetCategoryQuoteFor(
     if (created == null) {
       return null;
     }
-    return await fx.forDay(source, target, created);
+    final quote = fx.forDay(source, target, created);
+    // Quinto giro (blocco B): a rate that never comes must not keep the
+    // page loading; without it the expense is "cambio non disponibile".
+    return amaterasuBugPrivacyEnabled
+        ? await quote.timeout(const Duration(seconds: 10))
+        : await quote;
   } catch (_) {
     return null;
   }
@@ -75,6 +86,9 @@ class BudgetCategoryTotals {
   String? mostRecentTitle;
   DateTime? mostRecentDate;
 
+  /// The expenses behind the totals, in the same order as the list.
+  final lines = <BudgetTotalsLine>[];
+
   /// Share of each person, converted like [myShare] (same rule).
   final perPerson = <String, int>{};
 
@@ -105,6 +119,9 @@ class BudgetCategoryTotals {
         continue;
       }
       r.converted++;
+      final shareBefore = r.myShare;
+      final advanceBefore = r.myAdvances;
+      final paidBefore = r.paid;
       final members = _map(financial['shares']);
       r.people.addAll(members.keys);
       for (final entry in members.entries) {
@@ -166,6 +183,15 @@ class BudgetCategoryTotals {
       if (convertedPaid != null) {
         r.paid += convertedPaid;
       }
+      r.lines.add(
+        BudgetTotalsLine(
+          title: data['title']?.toString() ?? '',
+          total: value,
+          myShare: r.myShare - shareBefore,
+          myAdvance: r.myAdvances - advanceBefore,
+          advances: r.paid - paidBefore,
+        ),
+      );
       if (fx != null) {
         r.observations['$source/$target'] =
             '${fx.source} ${fx.observedIso}${fx.manual ? ' · Manual' : ''}'

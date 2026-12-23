@@ -3,6 +3,7 @@
 // Valigia. Una sola lettura all'apertura con le letture esistenti (alloggi,
 // trasporti, prenotazioni, checklist, budget personale); calcoli puri.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
@@ -16,6 +17,7 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stays_gaps.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_nights.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_schedule.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 
@@ -47,8 +49,14 @@ class TripHomeBefore {
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
   /// Nights of the trip without an active stay.
-  int uncoveredNights(Trip trip) =>
-      TripStaysGaps.uncoveredNights(stays, trip.startDate, trip.endDate).length;
+  int uncoveredNights(Trip trip) => TripStaysGaps.uncoveredNights(
+    stays,
+    trip.startDate,
+    trip.endDate,
+    inTransit: amaterasuTripDataV2Enabled
+        ? tripTransportNights(transports)
+        : const {},
+  ).length;
 
   Iterable<TripTransport> get _active => transports.where((t) => t.isActive);
 

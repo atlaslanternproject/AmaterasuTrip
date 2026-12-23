@@ -2,6 +2,7 @@
 // (giorno, valutazione, momento del giorno, testo) oppure album esterno
 // (nome e link). Nessuna foto viene caricata.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_links_field.dart';
@@ -22,6 +23,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripMemoryEditor extends StatefulWidget {
   const TripMemoryEditor({
@@ -139,7 +141,9 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
       children: [
         TripSectionBlock(
           title: l10n.memoryBlockKind,
-          icon: Icons.auto_stories_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.auto_stories_rounded
+              : Icons.auto_stories_outlined),
           children: [
             TripSectionChoices<TripMemoryKind>(
               keyPrefix: 'memory-kind',
@@ -156,7 +160,9 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
         if (album)
           TripSectionBlock(
             title: l10n.memoryAlbum,
-            icon: Icons.photo_library_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.photo_library_rounded
+                : Icons.photo_library_outlined),
             children: [
               _field('title', _title, l10n.memoryAlbumName, 200),
               _field('url', _url, l10n.memoryAlbumLink, 2048),
@@ -174,7 +180,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
                 value: _date,
                 onChanged: (d) => setState(() => _date = d),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AmaterasuSpacing.sm),
               Text(l10n.memoryRating),
               TripSectionChoices<int>(
                 keyPrefix: 'memory-rating',

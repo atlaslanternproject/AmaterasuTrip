@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
+
 import 'amaterasu_appearance.dart';
 import 'amaterasu_appearance_provider.dart';
 
@@ -31,6 +34,34 @@ abstract final class AmaterasuDates {
   static String day(BuildContext context, DateTime d, {bool full = false}) =>
       withFormat(context, _appearance(context).dateFormat, d, full: full);
 
+  /// The day with its weekday ("ven 13 ago"), the weekday written once:
+  /// the language format already has it (quinto giro, blocco B).
+  static String dayWithWeekday(BuildContext context, DateTime d) {
+    final text = day(context, d);
+    final tag = Localizations.localeOf(context).toLanguageTag();
+    final weekday = DateFormat.E(tag).format(d);
+    return text.toLowerCase().contains(weekday.toLowerCase())
+        ? text
+        : '$weekday $text';
+  }
+
+  /// Ottavo giro, blocco K2: the day of a pill with its weekday and
+  /// without the year ("mer 18 ago"), in the format chosen in Appearance
+  /// ("mer 18/08", "mer 08/18", "mer 18 agosto").
+  static String dayPill(BuildContext context, DateTime d) {
+    final tag = Localizations.localeOf(context).toLanguageTag();
+    final weekday = DateFormat.E(tag).format(d).replaceAll('.', '');
+    final dd = _two(d.day), mm = _two(d.month);
+    final rest = switch (_appearance(context).dateFormat) {
+      'dmy' => '$dd/$mm',
+      'mdy' || 'ymdSlash' => '$mm/$dd',
+      'ymd' => '$mm-$dd',
+      'long' => DateFormat.MMMMd(tag).format(d),
+      _ => DateFormat.MMMd(tag).format(d).replaceAll('.', ''),
+    };
+    return '$weekday $rest';
+  }
+
   /// [d] written with one of AmaterasuAppearance.dateFormats (also the
   /// example of each choice in Appearance).
   static String withFormat(
@@ -52,16 +83,23 @@ abstract final class AmaterasuDates {
       'ymd' => '${d.year}-$mm-$dd',
       'ymdSlash' => '${d.year}/$mm/$dd',
       'long' => long(),
-      _ =>
-        full
-            ? MaterialLocalizations.of(context).formatFullDate(d)
-            : MaterialLocalizations.of(context).formatMediumDate(d),
+      _ when full => MaterialLocalizations.of(context).formatFullDate(d),
+      // Quinto giro (blocco C): "ven 13 ago" / "13 ago 2027".
+      _ when amaterasuFormattatoriEnabled => amaterasuFormatData(
+        d,
+        Localizations.localeOf(context).toLanguageTag(),
+      ),
+      _ => MaterialLocalizations.of(context).formatMediumDate(d),
     };
   }
 
   /// A saved "HH:mm" time; "2:05 PM" with the 12-hour format.
-  static String time(BuildContext context, String hhmm) {
-    if (_appearance(context).timeFormat != '12') return hhmm;
+  static String time(BuildContext context, String hhmm) =>
+      timeWith(_appearance(context).timeFormat, hhmm);
+
+  /// [hhmm] written with a time format of Appearance (also its preview).
+  static String timeWith(String format, String hhmm) {
+    if (format != '12') return hhmm;
     final parts = hhmm.split(':');
     final h = parts.length == 2 ? int.tryParse(parts[0]) : null;
     if (h == null) return hhmm;

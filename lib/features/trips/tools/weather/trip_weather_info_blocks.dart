@@ -2,6 +2,7 @@
 // scelto), "Aria e pollini" (indice europeo e pollini presenti, solo in
 // Europa) e "Clima tipico del periodo" (media degli anni passati).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -10,9 +11,14 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_weather_data.dart';
 import 'trip_weather_labels.dart';
 import 'trip_weather_rules.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
-const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
+const _muted = TextStyle(
+  color: AmaterasuColors.textMuted,
+  fontSize: AmaterasuTextSize.label,
+);
 String _n(double? v) => v == null ? '-' : '${v.round()}';
 
 class TripWeatherWearBlock extends StatelessWidget {
@@ -34,18 +40,20 @@ class TripWeatherWearBlock extends StatelessWidget {
     );
     return TripSectionBlock(
       title: l10n.weatherWear,
-      icon: Icons.checkroom_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.checkroom_rounded
+          : Icons.checkroom_outlined),
       children: [
         for (final w in wear)
           Padding(
-            padding: const EdgeInsets.only(bottom: 4),
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.xs),
             child: Text(
               '• ${tripWeatherWearLabel(l10n, w)}',
               key: Key('weather-wear-${w.name}'),
               style: _text,
             ),
           ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AmaterasuSpacing.xs),
         Text(l10n.weatherWearNote, style: _muted),
       ],
     );
@@ -66,7 +74,9 @@ class TripWeatherAirBlock extends StatelessWidget {
         .toList();
     return TripSectionBlock(
       title: l10n.weatherAir,
-      icon: Icons.air_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.air_rounded
+          : Icons.air_outlined),
       initiallyOpen: false,
       children: [
         Text(
@@ -79,7 +89,7 @@ class TripWeatherAirBlock extends StatelessWidget {
           key: const Key('weather-air'),
           style: _text,
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AmaterasuSpacing.xs),
         if (pollen.isEmpty)
           Text(l10n.weatherPollenNone, style: _muted)
         else
@@ -108,7 +118,9 @@ class TripWeatherClimateBlock extends StatelessWidget {
     final c = climate;
     return TripSectionBlock(
       title: l10n.weatherClimate,
-      icon: Icons.thermostat_outlined,
+      icon: (amaterasuRoundedIconsEnabled
+          ? Icons.thermostat_rounded
+          : Icons.thermostat_outlined),
       children: [
         Text(
           c == null

@@ -62,11 +62,23 @@ extension _BudgetCreateDialogWeights on _BudgetCreateDialogState {
       padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
       child: Row(
         children: [
-          button('amounts', l10n.budgetSplitAmounts, Icons.payments_outlined),
+          button(
+            'amounts',
+            l10n.budgetSplitAmounts,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.payments_rounded
+                : Icons.payments_outlined),
+          ),
           const SizedBox(width: AmaterasuSpacing.sm),
           button('percent', l10n.budgetSplitPercent, Icons.percent_rounded),
           const SizedBox(width: AmaterasuSpacing.sm),
-          button('parts', l10n.budgetSplitParts, Icons.pie_chart_outline),
+          button(
+            'parts',
+            l10n.budgetSplitParts,
+            (amaterasuRoundedIconsEnabled
+                ? Icons.pie_chart_rounded
+                : Icons.pie_chart_outline),
+          ),
         ],
       ),
     );

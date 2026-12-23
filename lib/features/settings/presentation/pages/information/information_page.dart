@@ -2,9 +2,11 @@
 // con le novità, build) e Crediti e licenze. Privacy e assistenza hanno
 // le loro pagine (Privacy e legale, Assistenza).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'information_history.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
 
 import 'information_app_page.dart';
@@ -12,6 +14,8 @@ import 'information_credits_page.dart';
 import 'information_licenses_page.dart';
 import 'information_sub_item.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class InformationPage extends StatefulWidget {
   const InformationPage({super.key});
@@ -24,7 +28,7 @@ class _InformationPageState extends State<InformationPage> {
   bool _appExpanded = false;
   bool _creditsExpanded = false;
 
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _titleColor = AmaterasuColors.textPrimary;
 
   @override
@@ -40,17 +44,25 @@ class _InformationPageState extends State<InformationPage> {
           l10n.settingsInformation,
           style: const TextStyle(
             color: _titleColor,
-            fontSize: 24,
+            fontSize: AmaterasuTextSize.display,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.sm2,
+          AmaterasuSpacing.legacy20,
+          AmaterasuSpacing.xl,
+        ),
         children: [
+          if (amaterasuSettingsV2Enabled) const InformationHistory(),
           AmaterasuSettingsCard(
             key: const Key('information-app'),
-            icon: Icons.verified_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.verified_rounded
+                : Icons.verified_outlined),
             title: l10n.informationApp,
             subtitle: l10n.informationAppSubtitle,
             isExpanded: _appExpanded,
@@ -61,10 +73,12 @@ class _InformationPageState extends State<InformationPage> {
             },
             children: const [InformationAppPage()],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AmaterasuSpacing.legacy10),
           AmaterasuSettingsCard(
             key: const Key('information-credits'),
-            icon: Icons.favorite_border,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.favorite_border_rounded
+                : Icons.favorite_border),
             title: l10n.informationCredits,
             subtitle: l10n.informationCreditsSubtitle,
             isExpanded: _creditsExpanded,
@@ -75,10 +89,12 @@ class _InformationPageState extends State<InformationPage> {
             },
             children: [
               const InformationCreditsPage(),
-              const SizedBox(height: 10),
+              const SizedBox(height: AmaterasuSpacing.legacy10),
               InformationSubItem(
                 key: const Key('information-licenses'),
-                icon: Icons.description_outlined,
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.description_rounded
+                    : Icons.description_outlined),
                 title: l10n.informationOpenSourceLicenses,
                 subtitle: l10n.informationOpenSourceLicensesSubtitle,
                 onTap: () => Navigator.of(context).push(

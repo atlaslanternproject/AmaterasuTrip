@@ -3,6 +3,7 @@
 // paesi e città, trasporti per tipo, ristoranti provati e luoghi
 // visitati. Solo lettura, dati letti all'apertura della pagina.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,71 +19,69 @@ import 'trip_stats.dart';
 import 'trip_stats_data.dart';
 import 'trip_stats_expenses.dart';
 import 'trip_stats_planned_block.dart';
+import 'trip_stats_v2.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 
 const _text = TextStyle(color: AmaterasuColors.textPrimary);
-const _muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
+const _muted = TextStyle(
+  color: AmaterasuColors.textMuted,
+  fontSize: AmaterasuTextSize.label,
+);
 
 class TripStatsPage extends ConsumerWidget {
   const TripStatsPage({super.key, required this.tripId});
 
   final String tripId;
 
-  Widget _number(String key, String value, String label) => Container(
-    key: Key('stats-$key'),
-    width: 150,
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: AmaterasuColors.surfaceRaised,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: AmaterasuColors.borderWarm),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            color: AmaterasuColors.accentGold,
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        Text(label, style: _muted),
-      ],
-    ),
-  );
-
   Widget _body(BuildContext context, TripStatsData data) {
     final l10n = AppLocalizations.of(context)!;
-    final s = TripStats.from(data);
+    final s = TripStats.from(data).withTrip(
+      ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(tripProvider(tripId)).asData?.value,
+    );
     final e = data.expenses;
     String list(Set<String> values) =>
         values.isEmpty ? l10n.statsNone : (values.toList()..sort()).join(', ');
     return ListView(
       key: const Key('stats-page'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            _number('nights', '${s.nights}', l10n.statsNights),
-            _number('cities', '${s.cities.length}', l10n.statsCities),
-            _number(
-              'spent',
-              e == null
-                  ? '—'
-                  : BudgetMoneyFormatter.format(e.totals.total, e.currency),
-              l10n.statsSpent,
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
+        if (amaterasuToolsV2Enabled)
+          TripStatsTop(tripId: tripId, data: data)
+        else
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              tripStatsNumber('nights', '${s.nights}', l10n.statsNights),
+              tripStatsNumber('cities', '${s.cities.length}', l10n.statsCities),
+              tripStatsNumber(
+                'spent',
+                e == null
+                    ? '—'
+                    : BudgetMoneyFormatter.format(e.totals.total, e.currency),
+                l10n.statsSpent,
+              ),
+            ],
+          ),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         TripStatsExpenseBlocks(expenses: e),
         TripStatsPlannedBlock(data: data),
         TripSectionBlock(
           title: l10n.statsPlaces,
-          icon: Icons.public_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.public_rounded
+              : Icons.public_outlined),
           children: [
             Text(
               list(s.countries),
@@ -99,7 +98,9 @@ class TripStatsPage extends ConsumerWidget {
         ),
         TripSectionBlock(
           title: l10n.statsTransports,
-          icon: Icons.train_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.train_rounded
+              : Icons.train_outlined),
           children: [
             if (s.transportsByType.isEmpty) Text(l10n.statsNone, style: _text),
             for (final t in s.transportsByType.entries)
@@ -111,7 +112,7 @@ class TripStatsPage extends ConsumerWidget {
                     size: 18,
                     color: AmaterasuColors.accentGold,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AmaterasuSpacing.sm),
                   Expanded(
                     child: Text(
                       TripTransportLabels.type(t.key, l10n),
@@ -125,7 +126,9 @@ class TripStatsPage extends ConsumerWidget {
         ),
         TripSectionBlock(
           title: l10n.statsFoodAndPlaces,
-          icon: Icons.restaurant_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.restaurant_rounded
+              : Icons.restaurant_outlined),
           children: [
             Text(l10n.statsTried(s.tried, s.restaurants), style: _text),
             if (s.averageRating != null)
@@ -145,7 +148,7 @@ class TripStatsPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final stats = ref.watch(tripStatsProvider(tripId));
     return Scaffold(
-      backgroundColor: AmaterasuColors.surfaceDeep,
+      backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Column(
           children: [
@@ -154,7 +157,9 @@ class TripStatsPage extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 820),
+                  constraints: const BoxConstraints(
+                    maxWidth: AmaterasuLayout.listMaxWidth,
+                  ),
                   child: stats.when(
                     data: (data) => _body(context, data),
                     loading: () => const Center(child: AmaterasuLoader()),

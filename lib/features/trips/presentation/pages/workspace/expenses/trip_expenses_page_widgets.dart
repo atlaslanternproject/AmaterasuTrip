@@ -5,11 +5,11 @@ part of 'trip_expenses_page.dart';
 extension _TripExpensesPageStateWidgets on _TripExpensesPageState {
   Widget _sectionHeading(String title, IconData icon) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy10),
       child: Row(
         children: [
           Icon(icon, size: 21, color: _TripExpensesPageState._gold),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Expanded(
             child: Text(
               title,
@@ -39,7 +39,10 @@ extension _TripExpensesPageStateWidgets on _TripExpensesPageState {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.sm,
+              vertical: AmaterasuSpacing.legacy13,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

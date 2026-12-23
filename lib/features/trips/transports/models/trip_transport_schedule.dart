@@ -2,6 +2,8 @@
 // lo stesso codice di prenotazione, apertura del check-in online (voli: 24
 // ore prima) e ora entro cui arrivare in aeroporto (voli: 2 ore prima).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'trip_transport.dart';
 import 'trip_transport_timeline.dart';
 import 'trip_transport_type.dart';
@@ -16,6 +18,9 @@ class TripTransportLayover {
 abstract final class TripTransportSchedule {
   static const flightCheckInHours = 24;
   static const flightAirportMinutes = 120;
+
+  /// Longer waits between two legs are separate journeys (blocco E).
+  static const maxLayoverMinutes = 24 * 60;
 
   /// Layover before each leg that follows another leg of the same booking
   /// (same booking code), by leg id.
@@ -37,12 +42,16 @@ abstract final class TripTransportSchedule {
       for (var i = 1; i < legs.length; i++) {
         final arrived = TripTransportTimeline.arrival(legs[i - 1]);
         if (arrived == null) continue;
-        result[legs[i].id] = TripTransportLayover(
-          TripTransportTimeline.departure(
-            legs[i],
-          )!.difference(arrived).inMinutes,
-          legs[i - 1].to.name,
-        );
+        final minutes = TripTransportTimeline.departure(
+          legs[i],
+        )!.difference(arrived).inMinutes;
+        // Blocco E: uno scalo sta dentro la stessa tratta (meno di un
+        // giorno); andata e ritorno con lo stesso codice non lo sono.
+        if (amaterasuTripDataV2Enabled &&
+            (minutes < 0 || minutes > maxLayoverMinutes)) {
+          continue;
+        }
+        result[legs[i].id] = TripTransportLayover(minutes, legs[i - 1].to.name);
       }
     }
     return result;

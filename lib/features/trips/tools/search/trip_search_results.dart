@@ -6,13 +6,17 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_search_parts.dart';
 import 'trip_search_sources.dart';
 import 'trip_search_text.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSearchResults extends ConsumerStatefulWidget {
   const TripSearchResults({
@@ -46,9 +50,7 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
     final l10n = AppLocalizations.of(context)!;
     final docs = ref.watch(tripSearchDocsProvider(widget.tripId));
     return docs.when(
-      loading: () => const Center(
-        child: AmaterasuLoader(),
-      ),
+      loading: () => const Center(child: AmaterasuLoader()),
       error: (_, _) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -82,9 +84,16 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
           for (final r in found)
             if (section == null || r.$1.section == section) r,
         ];
+        // Blocco F (tavola Ricerca): risultati raggruppati per sezione.
+        if (amaterasuToolsV2Enabled) tripSearchByGroup(shown);
         return ListView(
           key: const Key('search-results'),
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xs,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.xl,
+          ),
           children: [
             if (counts.length > 1) ...[
               TripSectionChoices<TripSearchSection>(
@@ -104,8 +113,15 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
                   _shown = _page;
                 }),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AmaterasuSpacing.sm),
             ],
+            if (amaterasuMascotEnabled && shown.isEmpty)
+              const Center(
+                child: AmaterasuMascot(
+                  key: Key('search-empty-hikari'),
+                  mood: HikariMoods.emptySearch,
+                ),
+              ),
             Text(
               shown.isEmpty
                   ? l10n.searchEmpty(widget.query)
@@ -113,13 +129,30 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
               key: const Key('search-count'),
               style: const TextStyle(color: AmaterasuColors.textMuted),
             ),
-            const SizedBox(height: 8),
-            for (final (d, snippet) in shown.take(_shown))
+            const SizedBox(height: AmaterasuSpacing.sm),
+            for (final (n, (d, snippet)) in shown.take(_shown).indexed) ...[
+              if (amaterasuToolsV2Enabled &&
+                  (n == 0 || shown[n - 1].$1.section != d.section))
+                Padding(
+                  key: Key('search-group-${d.section.name}'),
+                  padding: const EdgeInsets.only(
+                    top: AmaterasuSpacing.sm,
+                    bottom: AmaterasuSpacing.xs,
+                  ),
+                  child: Text(
+                    d.section.label(l10n),
+                    style: const TextStyle(
+                      color: AmaterasuColors.accentGold,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               TripSearchResultTile(
                 doc: d,
                 snippet: snippet,
                 onTap: () => widget.onOpen(d),
               ),
+            ],
             if (shown.length > _shown)
               AmaterasuButton.tertiary(
                 key: const Key('search-more'),
@@ -131,4 +164,13 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
       },
     );
   }
+}
+
+/// Blocco F: i risultati in ordine di sezione (stabile dentro la sezione).
+void tripSearchByGroup(List<(TripSearchDoc, String)> results) {
+  final order = {for (final (n, r) in results.indexed) r: n};
+  results.sort((a, b) {
+    final s = a.$1.section.index.compareTo(b.$1.section.index);
+    return s != 0 ? s : order[a]!.compareTo(order[b]!);
+  });
 }

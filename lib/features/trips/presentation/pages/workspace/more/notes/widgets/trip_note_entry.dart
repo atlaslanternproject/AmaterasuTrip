@@ -3,6 +3,8 @@
 // avanzamento della checklist; nella card grande le voci della checklist
 // si spuntano direttamente. Qui anche nomi e icone delle sezioni collegabili.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -11,6 +13,8 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 abstract final class TripNoteLabels {
   static String section(String code, AppLocalizations l10n) => switch (code) {
@@ -22,10 +26,19 @@ abstract final class TripNoteLabels {
   };
 
   static IconData sectionIcon(String code) => switch (code) {
-    'stays' => Icons.hotel_outlined,
+    'stays' =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.hotel_rounded
+          : Icons.hotel_outlined),
     'transports' => Icons.flight_takeoff_rounded,
-    'reservations' => Icons.confirmation_number_outlined,
-    'restaurants' => Icons.restaurant_outlined,
+    'reservations' =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.confirmation_number_rounded
+          : Icons.confirmation_number_outlined),
+    'restaurants' =>
+      (amaterasuRoundedIconsEnabled
+          ? Icons.restaurant_rounded
+          : Icons.restaurant_outlined),
     _ => Icons.bookmark_outline_rounded,
   };
 }
@@ -39,7 +52,9 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
         ? Icons.push_pin_rounded
         : (note.isPrivate
               ? Icons.lock_outline_rounded
-              : Icons.sticky_note_2_outlined),
+              : (amaterasuRoundedIconsEnabled
+                    ? Icons.sticky_note_2_rounded
+                    : Icons.sticky_note_2_outlined)),
     title: note.title,
     highlight: total == 0
         ? null
@@ -52,13 +67,17 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
             : AmaterasuColors.textSecondary,
         icon: note.isPrivate
             ? Icons.lock_outline_rounded
-            : Icons.group_outlined,
+            : (amaterasuRoundedIconsEnabled
+                  ? Icons.group_rounded
+                  : Icons.group_outlined),
       ),
       if (note.pinned)
         TripSectionChip(
           label: l10n.notePinned,
           color: AmaterasuColors.accentBudget,
-          icon: Icons.push_pin_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.push_pin_rounded
+              : Icons.push_pin_outlined),
         ),
       for (final label in note.customCategories)
         TripSectionChip(
@@ -72,13 +91,19 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
         TripSectionLine(
           TripNoteLabels.sectionIcon(link.section),
           l10n.noteLinkedTo(
-            link.name,
+            amaterasuShownName(link.name),
             TripNoteLabels.section(link.section, l10n),
           ),
           key: Key('note-linked-${note.id}'),
         ),
       if (note.body case final body?)
-        TripSectionLine(Icons.notes_outlined, body, formatted: true),
+        TripSectionLine(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.notes_rounded
+              : Icons.notes_outlined),
+          body,
+          formatted: true,
+        ),
     ],
     links: TripSectionLabels.usefulLinks(note.usefulLinks, l10n),
   );
@@ -99,7 +124,7 @@ class TripNoteChecklist extends StatelessWidget {
   Widget build(BuildContext context) {
     if (note.checklist.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
       // Transparent Material so the tiles paint their ink inside the card.
       child: Material(
         type: MaterialType.transparency,
@@ -120,7 +145,7 @@ class TripNoteChecklist extends StatelessWidget {
                     color: item.done
                         ? AmaterasuColors.textMuted
                         : AmaterasuColors.textPrimary,
-                    fontSize: 14,
+                    fontSize: AmaterasuTextSize.body,
                     decoration: item.done ? TextDecoration.lineThrough : null,
                   ),
                 ),

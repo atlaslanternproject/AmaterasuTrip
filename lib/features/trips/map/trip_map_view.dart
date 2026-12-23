@@ -4,6 +4,7 @@
 // voci nello stesso luogo: frecce "1/3"). Linee tratteggiate per giorno.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -15,6 +16,13 @@ import 'trip_map_legend.dart';
 import 'trip_map_missing.dart';
 import 'trip_map_panel.dart';
 import 'trip_map_point.dart';
+import 'trip_map_with_panel.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
+import 'trip_map_empty.dart';
 
 int _minutes(String? t) => t == null || t.length < 5
     ? 24 * 60
@@ -54,6 +62,7 @@ class TripMapView extends ConsumerStatefulWidget {
     required this.routes,
     this.dimmed = const {},
     this.withoutPosition = const [],
+    this.infoPanel = false,
   });
 
   final String tripId;
@@ -65,6 +74,9 @@ class TripMapView extends ConsumerStatefulWidget {
 
   /// Elements with no position (not on the map: listed on a tap).
   final List<TripItineraryRef> withoutPosition;
+
+  /// Giro 2: on the computer the place goes in the info panel.
+  final bool infoPanel;
 
   @override
   ConsumerState<TripMapView> createState() => _TripMapViewState();
@@ -90,7 +102,24 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
     final canvas = ref.watch(tripMapCanvasProvider);
     final selected = _group.isEmpty ? null : _group[_index];
     final missing = widget.withoutPosition;
-    return Stack(
+    final panel = tripMapUsesPanel(context, widget.infoPanel);
+    // Ottavo giro, blocco J (G16): no places, no black map.
+    if ((amaterasuDuranteDopoEnabled || amaterasuPannelliMappaEnabled) &&
+        widget.points.isEmpty &&
+        missing.isEmpty) {
+      // Nono giro, blocco C: Hikari in the middle, the map of the place.
+      if (amaterasuPannelliMappaEnabled) {
+        return TripMapEmpty(tripId: widget.tripId);
+      }
+      return Center(
+        key: const Key('map-empty'),
+        child: Padding(
+          padding: const EdgeInsets.all(AmaterasuSpacing.lg),
+          child: AmaterasuHikariNote(text: l10n.mapEmptyHikariJ),
+        ),
+      );
+    }
+    final map = Stack(
       children: [
         Positioned.fill(
           child: canvas(
@@ -112,9 +141,9 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
               Flexible(
                 child: Material(
                   color: AmaterasuColors.surfaceCard,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AmaterasuRadius.sm2),
                     onTap: missing.isEmpty
                         ? null
                         : () => showTripMapMissing(
@@ -124,8 +153,8 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                           ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
+                        horizontal: AmaterasuSpacing.legacy10,
+                        vertical: AmaterasuSpacing.xs,
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -140,7 +169,7 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                               key: const Key('map-count'),
                               style: const TextStyle(
                                 color: AmaterasuColors.textPrimary,
-                                fontSize: 12,
+                                fontSize: AmaterasuTextSize.label,
                               ),
                             ),
                           ),
@@ -156,7 +185,7 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AmaterasuSpacing.legacy6),
               IconButton.filledTonal(
                 key: const Key('map-legend'),
                 tooltip: l10n.mapLegend,
@@ -168,19 +197,27 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                         widget.points,
                         withRoutes: widget.routes.isNotEmpty,
                       ),
-                icon: const Icon(Icons.info_outline_rounded, size: 18),
+                // Blocco C: niente cerchio (i), la legenda ha la sua icona.
+                icon: Icon(
+                  amaterasuInfoSheetEnabled
+                      ? Icons.format_list_bulleted_rounded
+                      : Icons.info_outline_rounded,
+                  size: 18,
+                ),
               ),
             ],
           ),
         ),
-        if (selected != null)
+        if (selected != null && !panel)
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
+                constraints: const BoxConstraints(
+                  maxWidth: AmaterasuLayout.popupMaxWidth,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -188,11 +225,16 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                       Material(
                         key: const Key('map-same-place'),
                         color: AmaterasuColors.surfaceCard,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(
+                          AmaterasuRadius.sm2,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
+                              tooltip: MaterialLocalizations.of(
+                                context,
+                              ).previousPageTooltip,
                               key: const Key('map-prev'),
                               icon: const Icon(Icons.chevron_left_rounded),
                               onPressed: _index == 0
@@ -201,6 +243,9 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
                             ),
                             Text('${_index + 1}/${_group.length}'),
                             IconButton(
+                              tooltip: MaterialLocalizations.of(
+                                context,
+                              ).nextPageTooltip,
                               key: const Key('map-next'),
                               icon: const Icon(Icons.chevron_right_rounded),
                               onPressed: _index == _group.length - 1
@@ -221,6 +266,13 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
             ),
           ),
       ],
+    );
+    if (!panel) return map;
+    return TripMapWithPanel(
+      tripId: widget.tripId,
+      points: widget.points,
+      selected: selected,
+      map: map,
     );
   }
 }

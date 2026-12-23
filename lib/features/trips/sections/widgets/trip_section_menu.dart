@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripSectionMenu extends StatelessWidget {
   const TripSectionMenu({
@@ -33,7 +34,9 @@ class TripSectionMenu extends StatelessWidget {
     return IconButton(
       key: Key('$keyPrefix-menu-$id'),
       tooltip: l10n.sectionsDelete,
-      padding: dense ? EdgeInsets.zero : const EdgeInsets.all(8),
+      padding: dense
+          ? EdgeInsets.zero
+          : const EdgeInsets.all(AmaterasuSpacing.sm),
       iconSize: dense ? 20 : 24,
       color: AmaterasuColors.accentErrorSoft,
       icon: const Icon(Icons.delete_outline_rounded),

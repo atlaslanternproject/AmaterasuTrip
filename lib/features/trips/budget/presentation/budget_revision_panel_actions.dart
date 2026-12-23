@@ -84,4 +84,14 @@ extension _BudgetRevisionPanelStateActions on _BudgetRevisionPanelState {
       'approved': approved,
     });
   }
+
+  /// Spese v2: 3 days passed (null) or the organiser decides.
+  Future<void> _settle(String proposalId, bool? decision) async {
+    await _call('settleBudgetRevision', {
+      'tripId': widget.api.tripId,
+      'expenseId': widget.expenseId,
+      'proposalId': proposalId,
+      'decision': ?decision,
+    });
+  }
 }

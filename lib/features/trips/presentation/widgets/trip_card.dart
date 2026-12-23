@@ -1,7 +1,14 @@
 // Card di un viaggio nell'elenco: copertina, nome, date e stato.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 enum TripCardStatus { inProgress, upcoming, completed }
 
@@ -29,20 +36,20 @@ class TripCard extends StatelessWidget {
   final double progress;
   final VoidCallback onTap;
 
-  static const Color _surfaceColor = Color(0xFF17100D);
-  static const Color _borderColor = Color(0xFF5B3023);
+  static const Color _surfaceColor = AmaterasuLegacySurfaces.cFF17100D;
+  static const Color _borderColor = AmaterasuLegacyTones.cFF5B3023;
   static const Color _accentColor = AmaterasuColors.accentOrangeSoft;
-  static const Color _titleColor = Color(0xFFF5EBDD);
-  static const Color _secondaryTextColor = Color(0xFFC2B2A4);
+  static const Color _titleColor = AmaterasuLegacyTones.cFFF5EBDD;
+  static const Color _secondaryTextColor = AmaterasuLegacyTones.cFFC2B2A4;
 
   Color get _statusColor {
     switch (status) {
       case TripCardStatus.inProgress:
         return _accentColor;
       case TripCardStatus.upcoming:
-        return const Color(0xFFD7A05C);
+        return AmaterasuLegacyTones.cFFD7A05C;
       case TripCardStatus.completed:
-        return const Color(0xFFB5A79B);
+        return AmaterasuLegacyTones.cFFB5A79B;
     }
   }
 
@@ -50,43 +57,53 @@ class TripCard extends StatelessWidget {
 
   bool get _hasCover => coverUrl != null && coverUrl!.trim().isNotEmpty;
 
+  static double _textGrowth(BuildContext context) =>
+      (MediaQuery.textScalerOf(context).scale(100) / 100 - 1).clamp(0.0, 1.0);
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Ink(
-          height: 250,
-          decoration: BoxDecoration(
-            color: _surfaceColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: status == TripCardStatus.inProgress
-                  ? _accentColor.withValues(alpha: 0.72)
-                  : _borderColor.withValues(alpha: _isCompleted ? 0.48 : 0.72),
-              width: status == TripCardStatus.inProgress ? 1.25 : 1,
+    // Read as a button by screen readers (step 4a).
+    return Semantics(
+      button: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+          child: Ink(
+            // 250 as always; taller only with enlarged text (130%, 200%).
+            height: 250 + 60 * _textGrowth(context),
+            decoration: BoxDecoration(
+              color: _surfaceColor,
+              borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+              border: Border.all(
+                color: status == TripCardStatus.inProgress
+                    ? _accentColor.withValues(alpha: 0.72)
+                    : _borderColor.withValues(
+                        alpha: _isCompleted ? 0.48 : 0.72,
+                      ),
+                width: status == TripCardStatus.inProgress ? 1.25 : 1,
+              ),
+              boxShadow: status == TripCardStatus.inProgress
+                  ? [
+                      BoxShadow(
+                        color: _accentColor.withValues(alpha: 0.09),
+                        blurRadius: 24,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
             ),
-            boxShadow: status == TripCardStatus.inProgress
-                ? [
-                    BoxShadow(
-                      color: _accentColor.withValues(alpha: 0.09),
-                      blurRadius: 24,
-                      spreadRadius: 1,
-                    ),
-                  ]
-                : null,
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(19),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                _buildBackground(),
-                _buildImageTreatment(),
-                _buildContent(),
-              ],
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy19),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _buildBackground(),
+                  _buildImageTreatment(),
+                  _buildContent(),
+                ],
+              ),
             ),
           ),
         ),
@@ -131,8 +148,8 @@ class TripCard extends StatelessWidget {
               colors: [
                 Colors.black.withValues(alpha: 0.20),
                 Colors.black.withValues(alpha: 0.08),
-                const Color(0xFF100907).withValues(alpha: 0.58),
-                const Color(0xFF090605).withValues(alpha: 0.94),
+                AmaterasuLegacySurfaces.cFF100907.withValues(alpha: 0.58),
+                AmaterasuLegacySurfaces.cFF090605.withValues(alpha: 0.94),
               ],
             ),
           ),
@@ -156,19 +173,28 @@ class TripCard extends StatelessWidget {
 
   Widget _buildContent() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.legacy18,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _StatusChip(
-                label: statusLabel,
-                color: _statusColor,
-                muted: _isCompleted,
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _StatusChip(
+                    label: statusLabel,
+                    color: _statusColor,
+                    muted: _isCompleted,
+                  ),
+                ),
               ),
-              const Spacer(),
               Container(
                 width: 38,
                 height: 38,
@@ -176,7 +202,7 @@ class TripCard extends StatelessWidget {
                   color: Colors.black.withValues(alpha: 0.34),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.14),
+                    color: AmaterasuColors.white.withValues(alpha: 0.14),
                   ),
                 ),
                 child: Icon(
@@ -196,18 +222,25 @@ class TripCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: _titleColor.withValues(alpha: _isCompleted ? 0.84 : 1),
-              fontSize: 25,
+              fontSize: AmaterasuTextSize.legacy25,
+              fontFamily: AmaterasuFonts.title,
               height: 1.04,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.65,
               shadows: const [Shadow(color: Colors.black87, blurRadius: 12)],
             ),
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: AmaterasuSpacing.legacy7),
           Row(
             children: [
-              Icon(Icons.location_on_outlined, size: 16, color: _statusColor),
-              const SizedBox(width: 6),
+              Icon(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.location_on_rounded
+                    : Icons.location_on_outlined),
+                size: 16,
+                color: _statusColor,
+              ),
+              const SizedBox(width: AmaterasuSpacing.legacy6),
               Expanded(
                 child: Text(
                   destination,
@@ -217,7 +250,7 @@ class TripCard extends StatelessWidget {
                     color: _titleColor.withValues(
                       alpha: _isCompleted ? 0.68 : 0.88,
                     ),
-                    fontSize: 13,
+                    fontSize: AmaterasuTextSize.bodySmall,
                     height: 1.2,
                     fontWeight: FontWeight.w600,
                     shadows: const [
@@ -228,7 +261,7 @@ class TripCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 5),
+          const SizedBox(height: AmaterasuSpacing.legacy5),
           Text(
             date,
             maxLines: 1,
@@ -237,22 +270,22 @@ class TripCard extends StatelessWidget {
               color: _secondaryTextColor.withValues(
                 alpha: _isCompleted ? 0.72 : 0.94,
               ),
-              fontSize: 13,
+              fontSize: AmaterasuTextSize.bodySmall,
               fontWeight: FontWeight.w500,
               shadows: const [Shadow(color: Colors.black87, blurRadius: 8)],
             ),
           ),
-          const SizedBox(height: 13),
+          const SizedBox(height: AmaterasuSpacing.legacy13),
           ClipRRect(
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy99),
             child: LinearProgressIndicator(
               value: progress.clamp(0.0, 1.0),
               minHeight: 4,
-              backgroundColor: Colors.white.withValues(alpha: 0.14),
+              backgroundColor: AmaterasuColors.white.withValues(alpha: 0.14),
               valueColor: AlwaysStoppedAnimation<Color>(_statusColor),
             ),
           ),
-          const SizedBox(height: 9),
+          const SizedBox(height: AmaterasuSpacing.legacy9),
           Row(
             children: [
               Container(
@@ -269,7 +302,7 @@ class TripCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 7),
+              const SizedBox(width: AmaterasuSpacing.legacy7),
               Expanded(
                 child: Text(
                   footer,
@@ -277,7 +310,7 @@ class TripCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: _statusColor,
-                    fontSize: 12,
+                    fontSize: AmaterasuTextSize.label,
                     height: 1.1,
                     fontWeight: FontWeight.w700,
                   ),
@@ -305,10 +338,15 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.legacy11,
+        vertical: AmaterasuSpacing.legacy7,
+      ),
       decoration: BoxDecoration(
-        color: const Color(0xFF0C0807).withValues(alpha: muted ? 0.68 : 0.78),
-        borderRadius: BorderRadius.circular(99),
+        color: AmaterasuLegacySurfaces.cFF0C0807.withValues(
+          alpha: muted ? 0.68 : 0.78,
+        ),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy99),
         border: Border.all(color: color.withValues(alpha: muted ? 0.55 : 0.90)),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 8),
@@ -328,15 +366,19 @@ class _StatusChip extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 7),
-          Text(
-            label.toUpperCase(),
-            style: TextStyle(
-              color: color,
-              fontSize: 10,
-              height: 1,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.65,
+          const SizedBox(width: AmaterasuSpacing.legacy7),
+          Flexible(
+            child: Text(
+              label.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: AmaterasuTextSize.legacy10,
+                height: 1,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.65,
+              ),
             ),
           ),
         ],
@@ -356,7 +398,11 @@ class _TripCoverFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF3A1A12), Color(0xFF1D100C), Color(0xFF090605)],
+          colors: [
+            AmaterasuLegacySurfaces.cFF3A1A12,
+            AmaterasuLegacySurfaces.cFF1D100C,
+            AmaterasuLegacySurfaces.cFF090605,
+          ],
         ),
       ),
       child: Stack(
@@ -381,9 +427,11 @@ class _TripCoverFallback extends StatelessWidget {
           ),
           Center(
             child: Icon(
-              Icons.landscape_outlined,
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.landscape_rounded
+                  : Icons.landscape_outlined),
               size: 58,
-              color: const Color(0xFFE7B287).withValues(alpha: 0.24),
+              color: AmaterasuLegacyTones.cFFE7B287.withValues(alpha: 0.24),
             ),
           ),
         ],

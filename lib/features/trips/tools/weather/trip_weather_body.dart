@@ -2,6 +2,7 @@
 // Meteo", giorni della previsione (si sceglie un giorno), ore, cosa
 // mettere, aria e pollini del giorno scelto, clima tipico e fonte.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
@@ -9,10 +10,13 @@ import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_weather_data.dart';
 import 'trip_weather_info_blocks.dart';
 import 'trip_weather_labels.dart';
 import 'trip_weather_tiles.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripWeatherBody extends StatefulWidget {
   const TripWeatherBody({super.key, required this.weather});
@@ -42,11 +46,29 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
     final selected = _selected ?? _defaultDay;
     final day = _w.days.where((d) => d.date == selected).firstOrNull;
     final tripInForecast = _w.days.any((d) => _w.inTrip(d.date));
-    const muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 12);
+    const muted = TextStyle(
+      color: AmaterasuColors.textMuted,
+      fontSize: AmaterasuTextSize.label,
+    );
     final fetched = _w.fetchedAt;
-    return ListView(
+    // Giro 2: on the computer the chosen day goes in the info panel.
+    final panel =
+        amaterasuInfoPanelV2Enabled && AmaterasuInfoLayout.shows(context);
+    final details = day == null
+        ? const <Widget>[]
+        : [
+            TripWeatherHoursBlock(day: day, hours: _w.hoursOf(day.date)),
+            TripWeatherWearBlock(day: day),
+            TripWeatherAirBlock(air: _w.airOf(day.date)),
+          ];
+    final list = ListView(
       key: const Key('weather-page'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xs,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         if (fetched != null)
           Text(
@@ -62,7 +84,7 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
           ),
         if (_w.stale)
           Padding(
-            padding: const EdgeInsets.only(top: 6),
+            padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy6),
             child: Text(
               l10n.weatherStale,
               key: const Key('weather-stale'),
@@ -70,7 +92,7 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
             ),
           ),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: AmaterasuSpacing.sm),
           child: Align(
             alignment: Alignment.centerLeft,
             child: AmaterasuLinkChip(
@@ -82,7 +104,9 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
         ),
         TripSectionBlock(
           title: l10n.weatherForecast,
-          icon: Icons.calendar_view_week_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.calendar_view_week_rounded
+              : Icons.calendar_view_week_outlined),
           children: [
             Text(
               tripInForecast || _w.tripStart == null
@@ -91,7 +115,7 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
               key: const Key('weather-note'),
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             for (final d in _w.days)
               TripWeatherDayTile(
                 day: d,
@@ -101,19 +125,27 @@ class _TripWeatherBodyState extends State<TripWeatherBody> {
               ),
           ],
         ),
-        if (day != null) ...[
-          TripWeatherHoursBlock(day: day, hours: _w.hoursOf(day.date)),
-          TripWeatherWearBlock(day: day),
-          TripWeatherAirBlock(air: _w.airOf(day.date)),
-        ],
+        if (!panel) ...details,
         TripWeatherClimateBlock(climate: _w.climate),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         Text(
           l10n.weatherSource,
           key: const Key('weather-source'),
           style: muted,
         ),
       ],
+    );
+    if (!panel) return list;
+    return AmaterasuInfoLayout(
+      keyPrefix: 'weather',
+      list: list,
+      panel: details.isEmpty
+          ? null
+          : Column(
+              key: Key('weather-info-$selected'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: details,
+            ),
     );
   }
 }

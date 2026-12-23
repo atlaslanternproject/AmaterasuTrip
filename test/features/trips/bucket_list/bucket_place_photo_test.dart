@@ -11,6 +11,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../support/amaterasu_steps.dart';
 
 import '../stays/support/fake_trip_stays.dart' show FakePlaceInfo;
 
@@ -45,7 +46,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(info.photoCalls, isEmpty);
-    await tester.tap(find.byKey(const Key('bucket-photo-load')));
+    await reachKey(tester, 'bucket-photo-load');
+    // The button itself (2.0.0: "Mostra foto" sits on the left of a wide row).
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const Key('bucket-photo-load')),
+        matching: find.byType(TextButton),
+        matchRoot: true,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(info.photoCalls, ['ChIJ1']);
     expect(AmaterasuPhotoBudget.known('ChIJ1'), isTrue);

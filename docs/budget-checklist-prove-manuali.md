@@ -101,6 +101,20 @@ Legenda: ✅ ok · ❌ problema (annota cosa vedi) · — non applicabile.
 | 8.4 | App in inglese | Tutti i testi nuovi sono tradotti | | |
 | 8.5 | Rotazione dello schermo su Android | Nessun dato perso, nessun errore | | |
 
+## 9. Spese v2 (con --dart-define=AMATERASU_ANTEPRIMA=true)
+
+| # | Prova | Risultato atteso | Web | Android |
+|---|---|---|---|---|
+| 9.1 | Spese, tasto + | Si apre "Nuova spesa" al centro con i passi e la barra di avanzamento | | |
+| 9.2 | Nuova spesa senza importo, fino a Salva | Messaggio "importo" e nessuna spesa salvata | | |
+| 9.3 | Spesa di gruppo 10,00 € divisa Uguale tra 3 | Le parti mostrate sono 3,34 / 3,33 / 3,33; dopo il salvataggio i conti tornano | | |
+| 9.4 | Divisione Importi che non fa il totale | Messaggio sulla divisione, nessuna spesa salvata | | |
+| 9.5 | Fase Durante, Al volo, Spesa | Si apre la Spesa veloce; salvata, compare in Spese divisa tra tutti | | |
+| 9.6 | Shopping, spunta Comprato su un acquisto con prezzo | Si apre la spesa compilata; chiudendo, l'acquisto resta comprato senza spesa | | |
+| 9.7 | Conti di un viaggio con debiti incrociati | "La tua situazione" giusta; "Conti più corti" con meno rimborsi; l'interruttore li nasconde | | |
+| 9.8 | Pagina Spese, menu ⋮ | Solo Aggiorna; in Esporta del viaggio c'è "Report spese" (CSV e PDF) | | |
+| 9.9 | Stesse prove con l'anteprima spenta | Tutto come prima (dialogo vecchio, Esporta nella pagina Spese) | | |
+
 ## Note
 
 Annota qui i problemi trovati, con dispositivo, browser e passaggi per

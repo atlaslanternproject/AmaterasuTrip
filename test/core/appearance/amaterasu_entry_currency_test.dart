@@ -6,7 +6,6 @@
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/trip_transport_page.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
@@ -18,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/trips/sections/support/fake_section_store.dart';
 import 'amaterasu_appearance_test.dart' show FakeAppearanceStore;
+import '../../support/amaterasu_expense_dialog.dart';
 
 TripTransport leg(String id, {int? cost, String? currency}) => TripTransport(
   id: id,
@@ -67,6 +67,7 @@ void main() {
   testWidgets('a new entry starts in the chosen currency', (tester) async {
     final store = await open(tester, const []);
     await tapKey(tester, 'transport-add');
+    await reachKey(tester, 'transport-cost');
     await tester.enterText(find.byKey(const Key('transport-cost')), '20');
     await tapKey(tester, 'transport-save');
     expect(store.created.single.estimatedCostCurrency, 'USD');
@@ -77,18 +78,11 @@ void main() {
   ) async {
     await open(tester, [leg('a'), leg('b', cost: 12000, currency: 'JPY')]);
     await tapKey(tester, 'transport-expense-create-a');
-    expect(
-      tester
-          .widget<BudgetCreateDialog>(find.byType(BudgetCreateDialog))
-          .currency,
-      'USD',
-    );
-    Navigator.of(tester.element(find.byType(BudgetCreateDialog))).pop();
+    expect(newExpenseDialog(tester).currency, 'USD');
+    Navigator.of(tester.element(find.byType(Dialog).last)).pop();
     await tester.pumpAndSettle();
     await tapKey(tester, 'transport-expense-create-b');
-    final dialog = tester.widget<BudgetCreateDialog>(
-      find.byType(BudgetCreateDialog),
-    );
-    expect((dialog.currency, dialog.initialMinorUnits), ('JPY', 12000));
+    final dialog = newExpenseDialog(tester);
+    expect((dialog.currency, dialog.minorUnits), ('JPY', 12000));
   });
 }

@@ -7,8 +7,13 @@
 
 import 'package:flutter/material.dart';
 
-import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'trip_itinerary_actions.dart';
+export 'trip_itinerary_actions.dart';
+
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_leg.dart';
@@ -16,34 +21,6 @@ import 'trip_itinerary_notice.dart';
 import 'trip_itinerary_tile.dart';
 
 /// What the item rows can do, shared by the views.
-class TripItineraryActions {
-  const TripItineraryActions({
-    required this.onEdit,
-    required this.onDelete,
-    required this.units,
-    required this.canDelete,
-    this.launch,
-    this.onReorder,
-    this.onInfo,
-  });
-
-  final ValueChanged<TripItineraryItem> onEdit;
-  final ValueChanged<TripItineraryItem> onDelete;
-
-  /// Author or trip owner (same as the rules).
-  final bool Function(TripItineraryItem item) canDelete;
-
-  /// "km" or "mi" from Aspetto.
-  final String units;
-  final AmaterasuLaunch? launch;
-
-  /// The items without time of a day in their new order (null: filters
-  /// are on, no quick reorder).
-  final ValueChanged<List<TripItineraryItem>>? onReorder;
-
-  /// "Info": the important data without opening the editor.
-  final ValueChanged<TripItineraryItem>? onInfo;
-}
 
 /// Items of a day in the one true order, without free days, numbered from 1
 /// (the same numbers on the cards and on the map pins).
@@ -91,18 +68,46 @@ class TripItineraryDayContent extends StatelessWidget {
       };
     }
 
-    Widget tile(TripItineraryItem i, [int? number]) => TripItineraryTile(
-      item: i,
-      number: number,
-      onEdit: () => actions.onEdit(i),
-      onInfo: actions.onInfo == null ? null : () => actions.onInfo!(i),
-      onDelete: actions.canDelete(i) ? () => actions.onDelete(i) : null,
-      onUp: move(i, -1),
-      onDown: move(i, 1),
+    Widget tile(TripItineraryItem i, [int? number]) => tripItineraryPickable(
+      actions,
+      i,
+      TripItineraryTile(
+        item: i,
+        number: number,
+        onEdit: () => actions.onEdit(i),
+        onInfo: actions.onInfo == null ? null : () => actions.onInfo!(i),
+        onDelete: actions.canDelete(i) ? () => actions.onDelete(i) : null,
+        onUp: move(i, -1),
+        onDown: move(i, 1),
+      ),
     );
+    final sleep = amaterasuItineraryV2Enabled
+        ? actions.sleepOf?.call(items.first.day)
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (sleep != null)
+          Padding(
+            key: const Key('itinerary-sleep'),
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.bed_rounded,
+                  size: 18,
+                  color: AmaterasuColors.accentAmber,
+                ),
+                const SizedBox(width: AmaterasuSpacing.sm),
+                Expanded(
+                  child: Text(
+                    l10n.itinerarySleepAt(sleep),
+                    style: const TextStyle(color: AmaterasuColors.textPrimary),
+                  ),
+                ),
+              ],
+            ),
+          ),
         for (final (a, b) in TripItineraryLogic.overlaps(numbered))
           TripItineraryNotice(
             key: Key('itinerary-overlap-${a.id}'),

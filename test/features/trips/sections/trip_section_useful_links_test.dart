@@ -77,14 +77,17 @@ void main() {
   ) async {
     final store = await openNotes(tester);
     await tapKey(tester, 'note-add');
+    await reachKey(tester, 'note-title');
     await tester.enterText(find.byKey(const Key('note-title')), 'Musei');
-    await tester.tap(find.text('Link utili'));
-    await tester.pumpAndSettle();
+    // The Link utili block: folded before, its own step in 2.0.0
+    // (reachKey goes there and opens it).
+    await reachKey(tester, 'note-link-0');
     await tester.enterText(
       find.byKey(const Key('note-link-0')),
       'https://ghibli-museum.jp',
     );
     await tapKey(tester, 'note-link-add');
+    await reachKey(tester, 'note-link-1');
     await tester.enterText(
       find.byKey(const Key('note-link-1')),
       'https://x.it',
@@ -103,9 +106,11 @@ void main() {
   ) async {
     final store = await openNotes(tester);
     await tapKey(tester, 'note-add');
+    await reachKey(tester, 'note-title');
     await tester.enterText(find.byKey(const Key('note-title')), 'Musei');
-    await tester.tap(find.text('Link utili'));
-    await tester.pumpAndSettle();
+    // The Link utili block: folded before, its own step in 2.0.0
+    // (reachKey goes there and opens it).
+    await reachKey(tester, 'note-link-0');
     await tester.enterText(find.byKey(const Key('note-link-0')), 'ghibli');
     await tapKey(tester, 'note-save');
     expect(store.created, isEmpty);

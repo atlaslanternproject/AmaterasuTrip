@@ -29,7 +29,7 @@ extension _BucketFocus on _TripBucketListPageState {
       key: _focusKey,
       position: DecorationPosition.foreground,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
         border: Border.all(color: AmaterasuColors.primary, width: 2),
       ),
       child: child,

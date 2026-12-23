@@ -32,7 +32,8 @@ extension _BudgetReimbursementsPanelStateRequest
                 total > 0 &&
                 total <= maximumMinorUnits;
 
-            return AlertDialog(
+            return AmaterasuDialogFrame(
+              mood: HikariMoods.form,
               backgroundColor: AmaterasuColors.surfaceCard,
               title: Text(
                 budgetL10n(_it).btRefundsReportReimbursement,
@@ -48,7 +49,7 @@ extension _BudgetReimbursementsPanelStateRequest
                       Text(
                         budgetL10n(_it).btRefundsReimbursementTo(creditorName),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AmaterasuSpacing.legacy10),
                       Text(budgetL10n(_it).btRefundsMaximumReimbursable),
                       BudgetDisplayAmount(
                         expense: widget.expense,
@@ -57,7 +58,7 @@ extension _BudgetReimbursementsPanelStateRequest
                         displayCurrency: widget.displayCurrency,
                         fontSize: 17,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       Text(
                         budgetL10n(
                           _it,
@@ -66,7 +67,7 @@ extension _BudgetReimbursementsPanelStateRequest
                           color: AmaterasuColors.textSecondary,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       BudgetPaymentMethodsEditor(
                         currency: currency,
                         payerUid: widget.api.currentUid,
@@ -79,7 +80,7 @@ extension _BudgetReimbursementsPanelStateRequest
                           });
                         },
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       Text(
                         '${budgetL10n(_it).btRefundsDeclaredTotal}: '
                         '${BudgetMoneyFormatter.format(total, currency)}',

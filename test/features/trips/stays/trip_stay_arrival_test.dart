@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_trip_stays.dart';
+import '../../../support/amaterasu_steps.dart';
 
 TripStay ryokan({TripStayExtras extras = const TripStayExtras()}) => TripStay(
   id: 's1',
@@ -48,6 +49,7 @@ Future<void> open(
 }
 
 Future<void> tapKey(WidgetTester tester, String key) async {
+  await reachKey(tester, key);
   await tester.ensureVisible(find.byKey(Key(key)));
   await tester.tap(find.byKey(Key(key)));
   await tester.pumpAndSettle();
@@ -100,6 +102,8 @@ void main() {
         ),
       ],
     );
+    // 2.0.0: these lines are in the sheet of the stay.
+    await openStaySheet(tester, 's1');
     expect(find.text('Arrivo alle 23:30 · Reception: Kenji'), findsOneWidget);
     expect(find.text('Codice porta: 1234#'), findsOneWidget);
     expect(find.text('Wi-Fi: Guest · sakura'), findsOneWidget);
@@ -111,13 +115,19 @@ void main() {
     await open(tester, repo);
     await tapKey(tester, 'stays-add');
     await openStayDetails(tester);
+    await reachKey(tester, 'stay-name');
     await tester.enterText(find.byKey(const Key('stay-name')), 'Ryokan');
+    await reachKey(tester, 'stay-door-code');
     await tester.enterText(find.byKey(const Key('stay-door-code')), '4321');
+    await reachKey(tester, 'stay-wifi-name');
     await tester.enterText(find.byKey(const Key('stay-wifi-name')), 'Casa');
+    await reachKey(tester, 'stay-reception');
     await tester.enterText(find.byKey(const Key('stay-reception')), 'Yuki');
+    await reachKey(tester, 'stay-tax-cost');
     await tester.enterText(find.byKey(const Key('stay-tax-cost')), '300');
+    await reachKey(tester, 'stay-tax-persons');
     await tester.enterText(find.byKey(const Key('stay-tax-persons')), '3');
-    await tapKey(tester, 'stay-save');
+    await tapKey(tester, staySave());
     final saved = repo.created.single.extras;
     expect(saved.doorCode, '4321');
     expect(saved.wifiName, 'Casa');

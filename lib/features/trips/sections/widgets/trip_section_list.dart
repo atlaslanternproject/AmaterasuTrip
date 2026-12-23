@@ -3,14 +3,20 @@
 // gruppo facoltativi (es. zona o giorno). Ogni elemento appare come card,
 // card compatta o riga secondo la vista scelta; le card si costruiscono
 // solo quando stanno per apparire. L'elemento segnato da "Cerca" viene
-// raggiunto e messo in risalto per qualche secondo (tappa 2b).
+// raggiunto e messo in risalto per qualche secondo (tappa 2b). Con
+// amaterasuCardGridEnabled le card senza gruppi vanno in righe da 1, 2 o 3
+// (passo 5c, trip_section_list_body.dart).
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -18,13 +24,27 @@ import '../models/trip_section_item.dart';
 import '../models/trip_section_view.dart';
 import 'trip_section_card.dart';
 import 'trip_section_compact.dart';
+import 'trip_section_detail.dart';
+import 'trip_section_detail_actions.dart';
+import 'trip_section_detail_page.dart';
 import 'trip_section_entry.dart';
 import 'trip_section_expense_actions.dart';
 import 'trip_section_expense_widgets.dart';
 import 'trip_section_focus.dart';
 import 'trip_section_menu.dart';
 import 'trip_section_quick_actions.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/interaction/amaterasu_hover.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 
+part 'trip_section_list_body.dart';
+part 'trip_section_list_detail.dart';
+part 'trip_section_list_info.dart';
 part 'trip_section_list_item.dart';
 
 class TripSectionList<T extends TripSectionItem>
@@ -48,6 +68,7 @@ class TripSectionList<T extends TripSectionItem>
     this.groupOf,
     this.itinerarySection,
     this.itineraryIf,
+    this.detailOf,
   });
 
   final String keyPrefix;
@@ -85,6 +106,9 @@ class TripSectionList<T extends TripSectionItem>
   final TripSearchSection? itinerarySection;
   final bool Function(T item)? itineraryIf;
 
+  /// Content only in the sheet (giro 2), e.g. every entry of a checklist.
+  final Widget? Function(T item)? detailOf;
+
   @override
   ConsumerState<TripSectionList<T>> createState() => _TripSectionListState<T>();
 }
@@ -94,6 +118,21 @@ class _TripSectionListState<T extends TripSectionItem>
   final _scroll = ScrollController();
   final _focusKey = GlobalKey();
   String? _lit;
+
+  /// The item shown in the info panel on the computer (step 6w).
+  String? _selected;
+
+  void _select(String id) => setState(() => _selected = id);
+
+  /// The item in the panel: with the giro 2 panel the first one until
+  /// another is chosen.
+  String? get _shownId {
+    if (!amaterasuInfoPanelV2Enabled) return _selected;
+    final items = widget.items;
+    return items.any((i) => i.id == _selected)
+        ? _selected
+        : items.firstOrNull?.id;
+  }
 
   @override
   void dispose() {
@@ -106,9 +145,7 @@ class _TripSectionListState<T extends TripSectionItem>
     ref.read(tripSectionFocusProvider.notifier).set(null);
     if (!widget.items.any((item) => item.id == id)) {
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.tripSectionFocusHidden)));
+      showAmaterasuMessage(context, l10n.tripSectionFocusHidden);
       return;
     }
     setState(() => _lit = id);
@@ -118,14 +155,20 @@ class _TripSectionListState<T extends TripSectionItem>
     if (mounted && _lit == id) setState(() => _lit = null);
   }
 
-  /// The item, with an accent border while it is highlighted.
-  Widget _marked(T item, Widget child) => item.id != _lit
+  /// The item, with an accent border while it is highlighted (or, blocco
+  /// C, while its sheet is in the panel).
+  Widget _marked(T item, Widget child) =>
+      item.id != _lit &&
+          !(amaterasuInfoSheetEnabled &&
+              item.id == _shownId &&
+              (!amaterasuInfoPanelV2Enabled ||
+                  AmaterasuInfoLayout.shows(context)))
       ? child
       : DecoratedBox(
-          key: _focusKey,
+          key: item.id == _lit ? _focusKey : null,
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             border: Border.all(color: AmaterasuColors.primary, width: 2),
           ),
           child: child,
@@ -147,68 +190,10 @@ class _TripSectionListState<T extends TripSectionItem>
     final header = widget.header;
     final onOpen = widget.onOpen;
     final groupOf = widget.groupOf;
-    return _list(keyPrefix, items, view, header, onOpen, groupOf);
+    if (amaterasuInfoPanelEnabled &&
+        (onOpen == null || amaterasuInfoPanelV2Enabled)) {
+      return _withInfoPanel(keyPrefix, items, view, header, groupOf);
+    }
+    return _body(keyPrefix, items, view, header, onOpen, groupOf);
   }
-
-  Widget _list(
-    String keyPrefix,
-    List<T> items,
-    TripSectionView view,
-    List<Widget> header,
-    void Function(T item)? onOpen,
-    String Function(T item)? groupOf,
-  ) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 820),
-      child: ListView.separated(
-        key: Key('$keyPrefix-list'),
-        controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-        itemCount: items.length + 1,
-        separatorBuilder: (_, index) => SizedBox(
-          height: index == 0 ? 0 : (view == TripSectionView.details ? 8 : 12),
-        ),
-        itemBuilder: (context, index) {
-          if (index == 0) return Column(children: header);
-          final item = items[index - 1];
-          final open = onOpen;
-          final child = _marked(
-            item,
-            open == null
-                ? _item(item)
-                : GestureDetector(
-                    key: Key('$keyPrefix-open-${item.id}'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => open(item),
-                    child: _item(item),
-                  ),
-          );
-          final group = groupOf?.call(item);
-          if (group == null ||
-              (index > 1 && groupOf!(items[index - 2]) == group)) {
-            return child;
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 8),
-                child: Text(
-                  group,
-                  key: Key('$keyPrefix-group-$group'),
-                  style: const TextStyle(
-                    color: AmaterasuColors.accentGold,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              child,
-            ],
-          );
-        },
-      ),
-    ),
-  );
 }

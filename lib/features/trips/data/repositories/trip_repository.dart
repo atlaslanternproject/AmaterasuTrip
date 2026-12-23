@@ -75,8 +75,9 @@ class TripRepository {
     required String destinationPlaceId,
     required String destinationDisplayName,
     required String destinationFormattedAddress,
-    required double destinationLatitude,
-    required double destinationLongitude,
+    // Null for a destination written by hand (ottavo giro, blocco A).
+    required double? destinationLatitude,
+    required double? destinationLongitude,
     String? destinationCountry,
     String? destinationCountryCode,
     String? destinationAdministrativeArea,
@@ -85,6 +86,7 @@ class TripRepository {
     required DateTime endDate,
     required String currency,
     TripCloudArchive? cloudArchive,
+    List<String> otherPlaces = const [],
   }) async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -104,12 +106,14 @@ class TripRepository {
         'placeId': destinationPlaceId,
         'displayName': destinationDisplayName,
         'formattedAddress': destinationFormattedAddress,
-        'latitude': destinationLatitude,
-        'longitude': destinationLongitude,
+        'latitude': ?destinationLatitude,
+        'longitude': ?destinationLongitude,
         'country': ?destinationCountry,
         'countryCode': ?destinationCountryCode,
         'administrativeArea': ?destinationAdministrativeArea,
         'locality': ?destinationLocality,
+        // Nuovo viaggio a passi: le città in più (solo aggiunta).
+        if (otherPlaces.isNotEmpty) 'otherPlaces': otherPlaces,
       },
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),
@@ -164,6 +168,11 @@ class TripRepository {
       throw ArgumentError('Trip end date cannot be before the start date.');
     }
 
+    // Le città in più del nuovo viaggio a passi restano dopo una modifica.
+    final keptPlaces =
+        ((await tripRef.get()).data()?['destinationData']
+            as Map?)?['otherPlaces'];
+
     await tripRef.update({
       'name': trimmedName,
       'destination': destination,
@@ -177,6 +186,7 @@ class TripRepository {
         'countryCode': ?destinationCountryCode,
         'administrativeArea': ?destinationAdministrativeArea,
         'locality': ?destinationLocality,
+        if (keptPlaces is List) 'otherPlaces': keptPlaces,
       },
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),

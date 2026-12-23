@@ -2,6 +2,7 @@
 // si sceglie il modello pronto (Valigia, Documenti…), poi titolo e se è
 // condivisa o personale (lo cambia solo chi l'ha creata).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -22,7 +23,11 @@ class TripChecklistEditor extends StatefulWidget {
     required this.authorUid,
     required this.onSave,
     this.initial,
+    this.packing,
   });
+
+  /// Valigia da copiare nella "Valigia del ritorno" (blocco D).
+  final TripChecklist? packing;
 
   final String tripId;
   final String authorUid;
@@ -57,7 +62,17 @@ class _TripChecklistEditorState extends State<TripChecklistEditor>
     final title =
         TripSectionFields.clean(_title.text) ??
         (initial == null ? template.title : '');
-    final list = initial == null
+    final packing = widget.packing;
+    final list =
+        initial == null && _template == 'returnPacking' && packing != null
+        ? TripChecklistTemplates.returnFrom(
+            packing,
+            tripId: widget.tripId,
+            authorUid: widget.authorUid,
+            title: title,
+            isPrivate: _private,
+          )
+        : initial == null
         ? template.build(
             tripId: widget.tripId,
             authorUid: widget.authorUid,
@@ -100,7 +115,9 @@ class _TripChecklistEditorState extends State<TripChecklistEditor>
         if (widget.initial == null)
           TripSectionBlock(
             title: l10n.checklistTemplate,
-            icon: Icons.auto_awesome_motion_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.auto_awesome_motion_rounded
+                : Icons.auto_awesome_motion_outlined),
             children: [
               TripSectionChoices<String>(
                 keyPrefix: 'checklist-template',

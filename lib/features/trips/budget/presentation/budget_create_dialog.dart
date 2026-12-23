@@ -3,6 +3,7 @@
 // valuta, data, partecipanti con "Tutti", pagatori, categoria, metodi di
 // pagamento, link facoltativo e sezione di origine (aperto dalle sezioni).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,8 @@ import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'budget_create_dialog_currency.dart';
 part 'budget_create_dialog_kind.dart';
@@ -144,7 +147,10 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
             onTap: _saving ? null : onTap,
             borderRadius: BorderRadius.circular(11),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.legacy9,
+                vertical: AmaterasuSpacing.sm2,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -153,7 +159,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                     size: 17,
                     color: selected ? const Color(0xFF180F0B) : cream,
                   ),
-                  const SizedBox(width: 7),
+                  const SizedBox(width: AmaterasuSpacing.legacy7),
                   Flexible(
                     child: Text(
                       label,
@@ -172,10 +178,14 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
       );
     }
 
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.form,
       backgroundColor: BudgetDialogChrome.background,
       shape: BudgetDialogChrome.shape,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AmaterasuSpacing.sm2,
+        vertical: AmaterasuSpacing.md,
+      ),
       titlePadding: BudgetDialogChrome.titlePadding,
       contentPadding: BudgetDialogChrome.contentPadding,
       actionsPadding: BudgetDialogChrome.actionsPadding,
@@ -184,7 +194,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
         subtitle: _step == 0
             ? (budgetL10n(it).btCreateEssentialDetails)
             : (budgetL10n(it).btCreateAmountsAndTravelers),
-        icon: Icons.receipt_long_outlined,
+        icon: (amaterasuRoundedIconsEnabled
+            ? Icons.receipt_long_rounded
+            : Icons.receipt_long_outlined),
       ),
       content: SizedBox(
         width: 550,
@@ -204,7 +216,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                   const SizedBox(width: AmaterasuSpacing.sm),
                   modeButton(
                     label: budgetL10n(it).btCreate2Amounts,
-                    icon: Icons.payments_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.payments_rounded
+                        : Icons.payments_outlined),
                     selected: _step == 1,
                     onTap: () {
                       if (_title.text.trim().isEmpty) {
@@ -221,18 +235,22 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AmaterasuSpacing.legacy18),
 
               if (_step == 0) ...[
                 BudgetCreateSection(
                   title: budgetL10n(it).btCreateExpenseType,
-                  icon: Icons.account_balance_wallet_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.account_balance_wallet_rounded
+                      : Icons.account_balance_wallet_outlined),
                   subtitle: budgetL10n(it).btCreateChooseWhoCanSee,
                   children: [_kindSelector(it, modeButton)],
                 ),
                 BudgetCreateSection(
                   title: budgetL10n(it).btCreateExpenseDetails,
-                  icon: Icons.receipt_long_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.receipt_long_rounded
+                      : Icons.receipt_long_outlined),
                   children: [
                     TextField(
                       controller: _title,
@@ -242,13 +260,21 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                       decoration: InputDecoration(
                         labelText: budgetL10n(it).btCreateExpenseName,
                         hintText: budgetL10n(it).btCreateEGKyotoHotel,
-                        prefixIcon: const Icon(Icons.edit_outlined),
+                        prefixIcon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.edit_rounded
+                              : Icons.edit_outlined),
+                        ),
                         border: const OutlineInputBorder(),
                       ),
                     ),
                     const SizedBox(height: AmaterasuSpacing.sm),
                     ListTile(
-                      leading: const Icon(Icons.calendar_today_outlined),
+                      leading: const Icon(
+                        (amaterasuRoundedIconsEnabled
+                            ? Icons.calendar_today_rounded
+                            : Icons.calendar_today_outlined),
+                      ),
                       title: Text(budgetL10n(it).btCreateExpenseDate),
                       subtitle: Text(AmaterasuDates.day(context, _expenseDate)),
                       onTap: _saving
@@ -271,7 +297,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                       enabled: !_saving,
                       onChanged: (value) => setState(() => _category = value),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     TextField(
                       controller: _notes,
                       enabled: !_saving,
@@ -298,7 +324,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                       label: budgetL10n(it).btCurrencyLabel,
                       onPressed: _saving ? null : _pickCurrency,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     TextField(
                       controller: _amount,
                       enabled: !_saving,
@@ -316,11 +342,15 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                             ? budgetL10n(it).btCreatePricePerPerson
                             : budgetL10n(it).btCreateTotalAmount,
                         suffixText: _selectedCurrency,
-                        prefixIcon: const Icon(Icons.payments_outlined),
+                        prefixIcon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.payments_rounded
+                              : Icons.payments_outlined),
+                        ),
                         border: const OutlineInputBorder(),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AmaterasuSpacing.sm2),
                     DropdownButtonFormField<String>(
                       key: ValueKey('status-$_status'),
                       initialValue: _status,
@@ -354,7 +384,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                 if (_shared)
                   BudgetCreateSection(
                     title: budgetL10n(it).btCreateSplitBetweenTravelers,
-                    icon: Icons.groups_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.groups_rounded
+                        : Icons.groups_outlined),
                     children: [
                       _perPersonSelector(it, modeButton),
                       const SizedBox(height: AmaterasuSpacing.sm),
@@ -363,7 +395,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                           children: [
                             modeButton(
                               label: budgetL10n(it).btCreateEqualShares,
-                              icon: Icons.balance_outlined,
+                              icon: (amaterasuRoundedIconsEnabled
+                                  ? Icons.balance_rounded
+                                  : Icons.balance_outlined),
                               selected: !_customSplit,
                               onTap: () => setState(() => _customSplit = false),
                             ),
@@ -403,9 +437,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                             _selected.contains(person['uid'])) ...[
                           Padding(
                             padding: const EdgeInsets.only(
-                              left: 12,
-                              right: 12,
-                              bottom: 14,
+                              left: AmaterasuSpacing.sm2,
+                              right: AmaterasuSpacing.sm2,
+                              bottom: AmaterasuSpacing.legacy14,
                             ),
                             child: TextField(
                               controller: _shareInputs.putIfAbsent(
@@ -434,7 +468,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                 if (_status != 'planned')
                   BudgetCreateSection(
                     title: budgetL10n(it).btCreateHowWasItPaid,
-                    icon: Icons.credit_card_outlined,
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.credit_card_rounded
+                        : Icons.credit_card_outlined),
                     subtitle: budgetL10n(it).btCreateRecordOnlyPaymentsYou,
                     children: [
                       BudgetPaymentMethodsEditor(
@@ -450,7 +486,9 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
                   ),
                 BudgetCreateSection(
                   title: budgetL10n(it).btCreateSummary,
-                  icon: Icons.fact_check_outlined,
+                  icon: (amaterasuRoundedIconsEnabled
+                      ? Icons.fact_check_rounded
+                      : Icons.fact_check_outlined),
                   children: [_expensePreview(it)],
                 ),
               ],
@@ -467,7 +505,7 @@ class _BudgetCreateDialogState extends State<BudgetCreateDialog> {
               ],
 
               if (_saving) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
                 const AmaterasuLoader(),
               ],
               const SizedBox(height: AmaterasuSpacing.xs),

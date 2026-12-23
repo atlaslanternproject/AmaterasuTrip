@@ -2,7 +2,12 @@
 // alto, checklist spuntabili nella card, filtro condivise/private, tre viste
 // ricordate, editor con modello "Info utili" ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'widgets/trip_note_add_choice.dart';
+import 'widgets/trip_note_auto_cards.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
@@ -13,6 +18,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_delet
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -39,7 +45,13 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
   @override
   String? get viewUid => ref.read(tripNotesStoreProvider).currentUid;
 
-  Future<void> _edit([TripNote? initial]) async {
+  Future<void> _add() async {
+    if (!amaterasuSectionsV2Enabled) return _edit();
+    final template = await askTripNoteKind(context);
+    if (template != null) await _edit(null, template);
+  }
+
+  Future<void> _edit([TripNote? initial, bool templates = true]) async {
     final store = ref.read(tripNotesStoreProvider);
     final uid = store.currentUid;
     if (uid == null) return;
@@ -51,12 +63,13 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
         tripId: widget.tripId,
         authorUid: uid,
         initial: initial,
+        templates: templates,
         onSave: (note) =>
             initial == null ? store.create(note) : store.update(note),
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -68,7 +81,7 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
     try {
       await ref.read(tripNotesStoreProvider).update(note.withChecklist(items));
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaveError)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaveError);
     }
   }
 
@@ -79,16 +92,35 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
     final store = ref.watch(tripNotesStoreProvider);
     final uid = store.currentUid;
     final ownerUid = ref.watch(tripStaysOwnerUidProvider(tripId));
+    final notes = ref.watch(tripNotesProvider(tripId));
 
     return TripSectionScaffold<TripNote>(
       tripId: tripId,
       keyPrefix: 'note',
       title: l10n.tripNotesTitle,
       addLabel: l10n.noteAdd,
-      onAdd: _edit,
-      items: ref.watch(tripNotesProvider(tripId)),
+      onAdd: _add,
+      items: notes,
+      // Sesto giro (G14): automatic notes also when there is no note yet
+      // (the list header is not shown then).
+      top:
+          amaterasuVerificaEnabled &&
+              amaterasuToApproveEnabled &&
+              (notes.asData?.value.isEmpty ?? false)
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.md,
+              ),
+              child: TripNoteAutoCards(tripId: tripId),
+            )
+          : null,
+      summary: (l) => TripSectionSummaries.notes(l10n, l),
       emptyIcon: Icons.sticky_note_2_rounded,
-      emptyText: l10n.noteEmpty,
+      // Ottavo giro, blocco G (G9): with the automatic notes above, never
+      // "Nessuna nota".
+      emptyText: amaterasuBugStatiEnabled && amaterasuToApproveEnabled
+          ? l10n.noteEmptyAutoV2
+          : l10n.noteEmpty,
       body: (items) {
         final shown =
             _filter.apply(
@@ -131,7 +163,11 @@ class _TripNotesPageState extends ConsumerState<TripNotesPage>
                 keyPrefix: 'note',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  if (amaterasuToApproveEnabled)
+                    TripNoteAutoCards(tripId: tripId),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (n) => tripNoteEntry(context, n),
                 extraOf: (n) => TripNoteChecklist(
                   note: n,

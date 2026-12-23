@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_budget_api.dart';
+import '../../../../support/soldi_v2.dart';
 
 /// Anna (A) and Bruno (B). Dates are in the past, so the "last N days"
 /// filter is not involved unless a test sets it.
@@ -145,7 +146,7 @@ void main() {
       expect(find.text('Trasporti'), findsOneWidget);
       expect(find.text('Shopping'), findsNothing);
       expect(find.text('Attività'), findsNothing);
-      expect(find.text('100,00 EUR'), findsWidgets);
+      expect(find.text(soldi('100,00 EUR', '100$nb€')), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 
@@ -188,9 +189,9 @@ void main() {
         find.text('I grafici non includono le spese senza tasso di cambio.'),
         findsOneWidget,
       );
-      expect(find.textContaining('JPY'), findsWidgets);
+      expect(find.textContaining(soldi('JPY', '¥')), findsWidgets);
       // The chart total is the EUR expenses only.
-      expect(find.text('100,00 EUR'), findsWidgets);
+      expect(find.text(soldi('100,00 EUR', '100$nb€')), findsWidgets);
     });
 
     testWidgets('no expenses, no charts', (tester) async {
@@ -244,9 +245,9 @@ void main() {
 
       expect(find.text('Budget previsto'), findsOneWidget);
       // 30 (dinner share) + 20 (train share) + 15 (museum) = 65 EUR.
-      expect(find.text('65,00 EUR'), findsOneWidget);
+      expect(find.text(soldi('65,00 EUR', '65$nb€')), findsOneWidget);
       expect(find.text('Disponibile'), findsOneWidget);
-      expect(find.text('35,00 EUR'), findsOneWidget);
+      expect(find.text(soldi('35,00 EUR', '35$nb€')), findsOneWidget);
     });
 
     testWidgets('a missing exchange rate makes the remaining unknown', (

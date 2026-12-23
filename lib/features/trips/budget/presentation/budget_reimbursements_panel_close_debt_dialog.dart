@@ -26,7 +26,8 @@ class _CloseDebtDialogState extends State<_CloseDebtDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final valid = _controller.text.trim().length >= 3;
-    return AlertDialog(
+    return AmaterasuDialogFrame(
+      mood: HikariMoods.choice,
       backgroundColor: AmaterasuColors.surfaceCard,
       title: Text(
         l10n.b86CloseDebtTitle,
@@ -47,7 +48,7 @@ class _CloseDebtDialogState extends State<_CloseDebtDialog> {
               l10n.b86CloseDebtExplain,
               style: const TextStyle(color: AmaterasuColors.textSecondary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AmaterasuSpacing.sm2),
             TextField(
               key: const Key('b86-close-reason'),
               controller: _controller,

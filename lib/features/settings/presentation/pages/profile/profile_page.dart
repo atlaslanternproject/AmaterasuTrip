@@ -1,5 +1,6 @@
 // Pagina Profilo: mostra e modifica nome, cognome, bio, username e foto.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import 'widgets/profile_header.dart';
 import 'widgets/profile_view_card.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -28,7 +30,7 @@ class ProfilePage extends ConsumerStatefulWidget {
 }
 
 class _ProfilePageState extends ConsumerState<ProfilePage> {
-  static const Color _backgroundColor = AmaterasuColors.surfaceDeep;
+  static const Color _backgroundColor = AmaterasuColors.page;
   static const Color _accentColor = AmaterasuColors.accentSettings;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _subtitleColor = AmaterasuColors.textMuted;
@@ -100,9 +102,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     final l10n = AppLocalizations.of(context)!;
 
     if (_bioController.text.trim().length > 200) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileBioTooLong)));
+      showAmaterasuMessage(context, l10n.profileBioTooLong);
 
       return false;
     }
@@ -145,9 +145,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         _isEditing = false;
       });
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileSaveSuccess)));
+      showAmaterasuMessage(context, l10n.profileSaveSuccess);
 
       return true;
     } catch (_) {
@@ -159,9 +157,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         _isSaving = false;
       });
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileSaveError)));
+      showAmaterasuMessage(context, l10n.profileSaveError);
 
       return false;
     }
@@ -220,9 +216,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
     final l10n = AppLocalizations.of(context)!;
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.profileUsernameChangeSuccess)));
+    showAmaterasuMessage(context, l10n.profileUsernameChangeSuccess);
   }
 
   Future<void> _consumeRecoveredProfilePhoto() async {
@@ -291,9 +285,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
       final l10n = AppLocalizations.of(context)!;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profilePhotoPickerError)));
+      showAmaterasuMessage(context, l10n.profilePhotoPickerError);
     }
   }
 
@@ -328,9 +320,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           return;
         }
 
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.profilePhotoRemoveError)));
+        showAmaterasuMessage(context, l10n.profilePhotoRemoveError);
       }
 
       return;
@@ -432,9 +422,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profilePhotoPickerError)));
+      showAmaterasuMessage(context, l10n.profilePhotoPickerError);
     }
   }
 
@@ -487,7 +475,12 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                             height: 20,
                             child: AmaterasuLoader(),
                           )
-                        : const Icon(Icons.check, color: _accentColor),
+                        : const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.check_rounded
+                                : Icons.check),
+                            color: _accentColor,
+                          ),
                   );
                 }
 
@@ -496,7 +489,12 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   onPressed: () {
                     _startEditing(profile);
                   },
-                  icon: const Icon(Icons.edit_outlined, color: _accentColor),
+                  icon: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.edit_rounded
+                        : Icons.edit_outlined),
+                    color: _accentColor,
+                  ),
                 );
               },
               orElse: () => const SizedBox.shrink(),
@@ -504,9 +502,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           ],
         ),
         body: profileAsync.when(
-          loading: () => const Center(
-            child: AmaterasuLoader(),
-          ),
+          loading: () => const Center(child: AmaterasuLoader()),
           error: (_, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(AmaterasuSpacing.lg),
@@ -578,7 +574,12 @@ class _ProfileContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.legacy20,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.xl,
+      ),
       children: [
         ProfileHeader(profile: profile, onChangePhoto: onChangePhoto),
         const SizedBox(height: AmaterasuSpacing.lg),

@@ -104,7 +104,7 @@ class TripTransportDraft {
     return AmaterasuZoneClock.offsetOn(zone.zone, day) ?? old;
   }
 
-  bool get isNew => _initial == null;
+  bool get isNew => _initial == null || _initial.id.isEmpty;
 
   TripTransport toItem({required String tripId, required String authorUid}) {
     String? text(TextEditingController c) => TripSectionFields.clean(c.text);

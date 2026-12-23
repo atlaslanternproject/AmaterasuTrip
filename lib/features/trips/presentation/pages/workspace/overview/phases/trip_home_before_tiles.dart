@@ -3,6 +3,7 @@
 // della Valigia (stessa barra delle checklist). Dati letti una volta
 // (tripHomeBeforeProvider).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +16,11 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport.da
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_progress.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_home_before_data.dart';
+import 'trip_home_before_ready.dart';
+import 'trip_home_ready_row.dart';
 import 'trip_home_tile.dart';
+import 'trip_home_display_name.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripHomeBeforeTiles extends ConsumerWidget {
   const TripHomeBeforeTiles({super.key, required this.trip, required this.now});
@@ -33,8 +38,18 @@ class TripHomeBeforeTiles extends ConsumerWidget {
     final outbound = data.outbound(trip);
     final back = data.returnLeg(trip);
     // Which element counted: route (or carrier) and day.
+    // M21: cities ("Venezia → Tokyo") instead of whole airport names.
+    String cities(TripTransport t) => [
+      t.extras.departureCity ?? t.from.name,
+      t.extras.arrivalCity ?? t.to.name,
+    ].whereType<String>().join(' → ');
     String leg(TripTransport t) => [
-      if (t.route.isNotEmpty) t.route else ?t.carrier,
+      if (amaterasuPiccoliEnabled && cities(t).isNotEmpty)
+        cities(t)
+      else if (t.route.isNotEmpty)
+        t.route
+      else
+        ?t.carrier,
       AmaterasuDates.day(context, t.departureDate),
     ].join(' · ');
     final (done, total) = data.packing;
@@ -44,8 +59,10 @@ class TripHomeBeforeTiles extends ConsumerWidget {
       String text,
       String page, {
       String? focusId,
-    }) => InkWell(
-      key: Key('trip-home-ready-$key'),
+    }) => TripHomeReadyRow(
+      rowKey: key,
+      ok: ok,
+      text: text,
       onTap: () => focusId == null
           ? open(page)
           : tripSectionGoTo(
@@ -53,47 +70,35 @@ class TripHomeBeforeTiles extends ConsumerWidget {
               route: '/trips/${trip.id}/more/$page',
               id: focusId,
             ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          children: [
-            Icon(
-              ok ? Icons.check_circle_rounded : Icons.cancel_rounded,
-              size: 18,
-              color: ok ? AmaterasuColors.success : AmaterasuColors.error,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                text,
-                style: const TextStyle(color: AmaterasuColors.textPrimary),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
     final deadlines = data.deadlines(now);
     String deadline(TripHomeDeadline d) => switch (d.kind) {
       TripHomeDeadlineKind.bookBy => l10n.tripHomeBookBy(
         AmaterasuDates.day(context, d.at),
-        d.name,
+        tripHomeDisplayName(d.name),
       ),
       TripHomeDeadlineKind.freeCancellation => l10n.tripHomeFreeCancel(
         AmaterasuDates.day(context, d.at),
-        d.name,
+        tripHomeDisplayName(d.name),
       ),
       TripHomeDeadlineKind.checkIn => l10n.tripHomeCheckIn(
         AmaterasuDates.day(context, d.at),
-        d.name,
+        tripHomeDisplayName(d.name),
       ),
     };
     return Column(
       children: [
         TripHomeTile(
           key: const Key('trip-home-ready'),
-          icon: Icons.fact_check_outlined,
-          title: l10n.tripHomeReadyTitle,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.fact_check_rounded
+              : Icons.fact_check_outlined),
+          title: amaterasuPhasesV2Enabled
+              ? l10n.tripHomeReadiness
+              : l10n.tripHomeReadyTitle,
+          trailing: amaterasuPhasesV2Enabled
+              ? l10n.tripHomeReadyOf(data.readyCount(trip), tripHomeReadyTotal)
+              : null,
           children: [
             row(
               'stays',
@@ -144,14 +149,18 @@ class TripHomeBeforeTiles extends ConsumerWidget {
         if (deadlines.isNotEmpty)
           TripHomeTile(
             key: const Key('trip-home-deadlines'),
-            icon: Icons.event_busy_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.event_busy_rounded
+                : Icons.event_busy_outlined),
             title: l10n.tripHomeDeadlinesTitle,
             children: [
               for (final d in deadlines)
                 InkWell(
                   onTap: () => open(d.section),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AmaterasuSpacing.xs,
+                    ),
                     child: Text(
                       deadline(d),
                       style: const TextStyle(
@@ -165,7 +174,9 @@ class TripHomeBeforeTiles extends ConsumerWidget {
         if (total > 0)
           TripHomeTile(
             key: const Key('trip-home-packing'),
-            icon: Icons.luggage_outlined,
+            icon: (amaterasuRoundedIconsEnabled
+                ? Icons.luggage_rounded
+                : Icons.luggage_outlined),
             title: l10n.tripHomePackingTitle,
             onTap: () => open('checklists'),
             children: [TripChecklistProgress(done: done, total: total)],

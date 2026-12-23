@@ -2,6 +2,7 @@
 // conferme, rifiuti, pagamenti registrati dal creditore
 // ("segna come pagato") e chiusura dei debiti.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -23,6 +24,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_l10n.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'budget_reimbursements_panel_data.dart';
 part 'budget_reimbursements_panel_actions.dart';
@@ -77,7 +80,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
 
     if (snapshot['status'] != 'paid') {
       return Padding(
-        padding: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.only(top: AmaterasuSpacing.sm2),
         child: Text(
           budgetL10n(_it).btRefundsDebtsBetweenTravelersBecome,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
@@ -124,16 +127,18 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 18),
+                const SizedBox(height: AmaterasuSpacing.legacy18),
                 const Divider(),
                 Text(
-                  budgetL10n(_it).btRefundsDebtsAndReimbursements,
+                  amaterasuFormattatoriEnabled
+                      ? AppLocalizations.of(context)!.glossDebtsAndRefunds
+                      : budgetL10n(_it).btRefundsDebtsAndReimbursements,
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 17,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AmaterasuSpacing.legacy6),
                 Text(
                   budgetL10n(_it).btRefundsWhoOwesMoneyCan,
                   style: const TextStyle(
@@ -141,7 +146,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                     fontSize: 12,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AmaterasuSpacing.sm2),
 
                 if (pendingForCurrentUser.isNotEmpty) ...[
                   Text(
@@ -161,7 +166,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                             : 0;
 
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(
+                            bottom: AmaterasuSpacing.legacy10,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -178,7 +185,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                 displayCurrency: widget.displayCurrency,
                                 fontSize: 16,
                               ),
-                              const SizedBox(height: 5),
+                              const SizedBox(height: AmaterasuSpacing.legacy5),
                               for (final field in ['createdAt', 'decidedAt'])
                                 if (data[field] is Timestamp)
                                   Text(
@@ -263,7 +270,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                           BudgetPeople.isFormer(debt.creditorUid, active);
 
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
+                        padding: const EdgeInsets.only(
+                          bottom: AmaterasuSpacing.legacy14,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -274,7 +283,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                               ),
                             ),
                             Text(budgetL10n(_it).btRefundsOutstanding),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: AmaterasuSpacing.legacy3),
                             BudgetDisplayAmount(
                               expense: widget.expense,
                               minorUnits: remaining,
@@ -319,7 +328,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                             ],
                             if (involvesFormer && remaining > 0)
                               Padding(
-                                padding: const EdgeInsets.only(top: 6),
+                                padding: const EdgeInsets.only(
+                                  top: AmaterasuSpacing.legacy6,
+                                ),
                                 child: Text(
                                   l10n.b86ReadOnlyFormer,
                                   style: const TextStyle(
@@ -340,7 +351,11 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                         debt,
                                         _name(debt.debtorUid, names),
                                       ),
-                                icon: const Icon(Icons.task_alt_outlined),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.task_alt_rounded
+                                      : Icons.task_alt_outlined),
+                                ),
                                 label: Text(l10n.b86CloseDebt),
                               ),
                             if (isCreditor && !involvesFormer && remaining > 0)
@@ -355,7 +370,11 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                         _name(debt.debtorUid, names),
                                         _pendingFor(docs, debt),
                                       ),
-                                icon: const Icon(Icons.price_check_outlined),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.price_check_rounded
+                                      : Icons.price_check_outlined),
+                                ),
                                 label: Text(l10n.btPaidMarkAsPaid),
                               ),
                             if (isDebtor &&
@@ -370,7 +389,11 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                         currency,
                                         _name(debt.creditorUid, names),
                                       ),
-                                icon: const Icon(Icons.payments_outlined),
+                                icon: const Icon(
+                                  (amaterasuRoundedIconsEnabled
+                                      ? Icons.payments_rounded
+                                      : Icons.payments_outlined),
+                                ),
                                 label: Text(
                                   budgetL10n(_it).btRefundsReportAReimbursement,
                                 ),
@@ -420,7 +443,9 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                         }
 
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.only(
+                            bottom: AmaterasuSpacing.sm,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -438,7 +463,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                                 displayCurrency: widget.displayCurrency,
                                 fontSize: 15,
                               ),
-                              const SizedBox(height: 5),
+                              const SizedBox(height: AmaterasuSpacing.legacy5),
                               if (status == BudgetSnapshotDebts.writtenOff) ...[
                                 if (data['decidedByUid'] is String)
                                   Text(
@@ -473,7 +498,7 @@ class _BudgetReimbursementsPanelState extends State<BudgetReimbursementsPanel> {
                 if (_busy) const AmaterasuLoader(),
                 if (_message != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 8),
+                    padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
                     child: Text(
                       _message!,
                       style: const TextStyle(color: AmaterasuColors.accentGold),

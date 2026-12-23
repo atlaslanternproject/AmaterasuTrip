@@ -3,6 +3,9 @@
 // viaggiatori nella card, "Orari e prezzi" di Google su richiesta, editor,
 // spesa collegata ed eliminazione.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,6 +24,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filte
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_hours_sheet.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -80,7 +84,7 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -102,7 +106,9 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
       title: l10n.tripRestaurantsTitle,
       addLabel: l10n.restaurantAdd,
       onAdd: _edit,
+      searchesPlaces: true,
       items: ref.watch(tripRestaurantsProvider(tripId)),
+      summary: (l) => TripSectionSummaries.restaurants(l10n, l),
       emptyIcon: Icons.restaurant_rounded,
       emptyText: l10n.restaurantEmpty,
       body: (items) {
@@ -127,7 +133,13 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
                 keyPrefix: 'restaurant',
                 items: shown,
                 view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+                header: [
+                  TripBucketGroup(
+                    tripId: widget.tripId,
+                    target: TripBucketTarget.restaurants,
+                  ),
+                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                ],
                 entryOf: (r) => tripRestaurantEntry(context, r),
                 statusOf: (r) => (
                   TripRestaurantLabels.status(r.status, l10n),
@@ -158,8 +170,9 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
                             level: level,
                           )
                           .catchError(
-                            (_) => messenger.showSnackBar(
-                              SnackBar(content: Text(l10n.sectionsSaveError)),
+                            (_) => showAmaterasuMessageOn(
+                              messenger,
+                              l10n.sectionsSaveError,
                             ),
                           ),
                     ),

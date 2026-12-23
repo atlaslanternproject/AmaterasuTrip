@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class TripSectionNotice extends StatelessWidget {
   const TripSectionNotice({
@@ -24,17 +26,17 @@ class TripSectionNotice extends StatelessWidget {
     if (lines.isEmpty) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AmaterasuSpacing.legacy14),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: AmaterasuColors.accentGold, size: 20),
-          const SizedBox(width: 10),
+          const SizedBox(width: AmaterasuSpacing.legacy10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,16 +46,16 @@ class TripSectionNotice extends StatelessWidget {
                     line,
                     style: const TextStyle(
                       color: AmaterasuColors.textPrimary,
-                      fontSize: 13,
+                      fontSize: AmaterasuTextSize.bodySmall,
                     ),
                   ),
                 if (hint != null) ...[
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AmaterasuSpacing.legacy2),
                   Text(
                     hint!,
                     style: const TextStyle(
                       color: AmaterasuColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: AmaterasuTextSize.label,
                     ),
                   ),
                 ],

@@ -8,9 +8,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 
 /// Dark translucent background used on top of the photos.
-const _veil = Color(0xE81F1714);
+const _veil = AmaterasuLegacyVeils.cE81F1714;
 
 class AmaterasuPhotoPlaceholder extends StatelessWidget {
   const AmaterasuPhotoPlaceholder({
@@ -100,14 +103,14 @@ class AmaterasuPhotoDots extends StatelessWidget {
         for (var i = 0; i < count; i++)
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            margin: const EdgeInsets.only(left: 4),
+            margin: const EdgeInsets.only(left: AmaterasuSpacing.xs),
             width: i == index ? 16 : 6,
             height: 6,
             decoration: BoxDecoration(
               color: i == index
                   ? AmaterasuColors.textPrimary
                   : AmaterasuColors.textPrimary.withValues(alpha: 0.45),
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy3),
             ),
           ),
       ],
@@ -135,7 +138,10 @@ class AmaterasuPhotoAuthors extends StatelessWidget {
     child: Align(
       alignment: Alignment.bottomLeft,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AmaterasuSpacing.legacy6,
+          vertical: AmaterasuSpacing.legacy2,
+        ),
         decoration: BoxDecoration(
           color: _veil,
           borderRadius: BorderRadius.circular(AmaterasuRadius.sm),
@@ -154,7 +160,7 @@ class AmaterasuPhotoAuthors extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: AmaterasuColors.textCream,
-                    fontSize: 10,
+                    fontSize: AmaterasuTextSize.legacy10,
                     decoration: TextDecoration.underline,
                   ),
                 ),

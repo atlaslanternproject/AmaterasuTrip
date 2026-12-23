@@ -1,6 +1,7 @@
 // Pannello delle revisioni di una spesa: proposte di modifica
 // e approvazione da parte dei viaggiatori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'budget_money_input.dart';
 import '../calculations/budget_money_formatter.dart';
@@ -11,8 +12,11 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'budget_api.dart';
 import 'budget_people.dart';
+import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_revision_rule.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
+import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
 part 'budget_revision_panel_actions.dart';
 part 'budget_revision_panel_edit.dart';
@@ -41,6 +45,9 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
   bool _busy = false;
   String? _feedback;
   late Future<Map<String, String>> _names;
+
+  /// Spese v2: read only when the switch is on (3-day rule).
+  late final Future<bool> _owner = widget.api.isTripOwner();
 
   late final Stream<QuerySnapshot<Map<String, dynamic>>> _proposals = widget.api
       .proposals(widget.expenseId);
@@ -112,7 +119,7 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 18),
+                    const SizedBox(height: AmaterasuSpacing.legacy18),
                     const Divider(),
                     Text(
                       l10n.budgetRevisionSection,
@@ -128,13 +135,19 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                         onPressed: canEdit && !_busy
                             ? () => _edit(names)
                             : null,
-                        icon: const Icon(Icons.edit_outlined),
+                        icon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.edit_rounded
+                              : Icons.edit_outlined),
+                        ),
                         label: Text(l10n.budgetRevisionEdit),
                       ),
 
                     if (canPropose && hasReimbursements)
                       Padding(
-                        padding: const EdgeInsets.only(top: 6),
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.legacy6,
+                        ),
                         child: Text(
                           l10n.budgetRevisionLocked,
                           style: const TextStyle(
@@ -173,7 +186,7 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                               ),
                               const SizedBox(height: AmaterasuSpacing.xs),
                               Text('${approved.length}/${required.length}'),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: AmaterasuSpacing.legacy6),
                               for (final person in required)
                                 Text(
                                   '${names[person] ?? BudgetPeople.recorded(widget.expense)[person] ?? l10n.b86FormerTraveler}: '
@@ -197,7 +210,23 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                                     ),
                                   ],
                                 ),
-                              const SizedBox(height: 12),
+                              // Spese v2: regola dei 3 giorni.
+                              if (amaterasuSpeseV2Enabled)
+                                FutureBuilder<bool>(
+                                  future: _owner,
+                                  builder: (context, owner) =>
+                                      SpeseV2RevisionRule(
+                                        proposedAt:
+                                            (data['createdAt'] as Timestamp?)
+                                                ?.toDate(),
+                                        now: DateTime.now(),
+                                        owner: owner.data ?? false,
+                                        busy: _busy,
+                                        onSettle: (decision) =>
+                                            _settle(doc.id, decision),
+                                      ),
+                                ),
+                              const SizedBox(height: AmaterasuSpacing.sm2),
                             ],
                           );
                         },
@@ -208,7 +237,9 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
 
                     if (_feedback != null)
                       Padding(
-                        padding: const EdgeInsets.only(top: 8),
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.sm,
+                        ),
                         child: Text(
                           _feedback!,
                           style: const TextStyle(

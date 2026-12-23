@@ -1,5 +1,7 @@
 // Pagina di un invito ricevuto: controlla il link e permette di unirsi.
+// Con amaterasuAuthV2Enabled il contenuto è come la tavola (trip_invite_v2).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -12,6 +14,10 @@ import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repos
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'trip_invite_v2.dart';
 
 class TripInvitePage extends ConsumerStatefulWidget {
   const TripInvitePage({super.key, required this.tripId, required this.token});
@@ -70,7 +76,14 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
               return const _InviteError();
             }
 
-            return _InviteContent(
+            final Widget Function({
+              required ValidatedTripInvite invite,
+              required VoidCallback onContinue,
+            })
+            content = amaterasuAuthV2Enabled
+                ? TripInviteV2Content.new
+                : _InviteContent.new;
+            return content(
               invite: invite,
               onContinue: () async {
                 final returnTo = Uri(
@@ -107,18 +120,13 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
                     'failed-precondition' => 'Verifica la tua email.',
                     _ => 'Impossibile confermare la partecipazione.',
                   };
-                  ScaffoldMessenger.of(
-                    this.context,
-                  ).showSnackBar(SnackBar(content: Text(message)));
+                  showAmaterasuMessage(this.context, message);
                 } catch (error) {
                   debugPrint('AMATERASU_JOIN_ERROR_TYPE: ${error.runtimeType}');
                   if (!mounted) return;
-                  ScaffoldMessenger.of(this.context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Impossibile confermare la partecipazione.',
-                      ),
-                    ),
+                  showAmaterasuMessage(
+                    this.context,
+                    'Impossibile confermare la partecipazione.',
                   );
                 }
               },
@@ -140,15 +148,14 @@ class _InviteContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final materialLocalizations = MaterialLocalizations.of(context);
 
     final startDate = invite.startDate == null
         ? null
-        : materialLocalizations.formatMediumDate(invite.startDate!);
+        : AmaterasuDates.day(context, invite.startDate!);
 
     final endDate = invite.endDate == null
         ? null
-        : materialLocalizations.formatMediumDate(invite.endDate!);
+        : AmaterasuDates.day(context, invite.endDate!);
 
     final dateLabel = switch ((startDate, endDate)) {
       (final String start, final String end) => '$start - $end',
@@ -161,7 +168,9 @@ class _InviteContent extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.narrowMaxWidth,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -181,7 +190,7 @@ class _InviteContent extends StatelessWidget {
               const SizedBox(height: AmaterasuSpacing.xl),
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(AmaterasuSpacing.legacy20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -191,19 +200,27 @@ class _InviteContent extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AmaterasuSpacing.sm2),
                       Row(
                         children: [
-                          const Icon(Icons.location_on_outlined),
+                          const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.location_on_rounded
+                                : Icons.location_on_outlined),
+                          ),
                           const SizedBox(width: AmaterasuSpacing.sm),
                           Expanded(child: Text(invite.destination)),
                         ],
                       ),
                       if (dateLabel != null) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AmaterasuSpacing.sm2),
                         Row(
                           children: [
-                            const Icon(Icons.calendar_month_outlined),
+                            const Icon(
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.calendar_month_rounded
+                                  : Icons.calendar_month_outlined),
+                            ),
                             const SizedBox(width: AmaterasuSpacing.sm),
                             Expanded(child: Text(dateLabel)),
                           ],
@@ -244,7 +261,9 @@ class _InviteError extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AmaterasuSpacing.lg),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.narrowMaxWidth,
+          ),
           child: Column(
             children: [
               Icon(
@@ -260,7 +279,7 @@ class _InviteError extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AmaterasuSpacing.sm2),
               Text(l10n.tripInviteUnavailableBody, textAlign: TextAlign.center),
               if (onRetry != null) ...[
                 const SizedBox(height: AmaterasuSpacing.lg),

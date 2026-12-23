@@ -2,6 +2,7 @@
 // libero, priorità, dove, comprato, budget stimato, prezzo reale, note)
 // nella cornice comune delle sezioni. Chi l'ha comprato si salva da solo.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
@@ -19,6 +20,7 @@ import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_codec
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_shopping_draft.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripShoppingEditor extends StatefulWidget {
   const TripShoppingEditor({
@@ -74,7 +76,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
     final d = _d;
     void changed() => setState(() {});
     return TripSectionEditorFrame(
-      isNew: widget.initial == null,
+      isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'shopping',
       title: d.isNew
           ? l10n.shoppingEditorNewTitle
@@ -85,7 +87,9 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
       children: [
         TripSectionBlock(
           title: l10n.shoppingBlockItem,
-          icon: Icons.shopping_bag_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.shopping_bag_rounded
+              : Icons.shopping_bag_outlined),
           children: [
             TextField(
               key: const Key('shopping-name'),
@@ -94,7 +98,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
               decoration: InputDecoration(labelText: l10n.shoppingName),
             ),
             Text(l10n.shoppingFor),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             // Traveler choice: tap again to remove it.
             TripSectionChoices<String>(
               keyPrefix: 'shopping-for',
@@ -115,7 +119,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
               ),
             ),
             Text(l10n.shoppingPriority),
-            const SizedBox(height: 6),
+            const SizedBox(height: AmaterasuSpacing.legacy6),
             TripSectionChoices<String>(
               keyPrefix: 'shopping-priority',
               values: TripSectionPriority.levels,
@@ -146,7 +150,9 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
         TripSectionBlock(
           title: l10n.sectionsBlockCost,
           detail: true,
-          icon: Icons.payments_outlined,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.payments_rounded
+              : Icons.payments_outlined),
           children: [
             TripSectionCostField(
               keyPrefix: 'shopping-budget',
@@ -154,7 +160,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
               onChanged: changed,
               label: l10n.shoppingBudget,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AmaterasuSpacing.sm),
             TripSectionCostField(
               keyPrefix: 'shopping-price',
               draft: d.price,

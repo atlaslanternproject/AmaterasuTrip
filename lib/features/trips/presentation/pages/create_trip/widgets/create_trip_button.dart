@@ -2,6 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 
 class CreateTripButton extends StatelessWidget {
   const CreateTripButton({
@@ -15,7 +19,7 @@ class CreateTripButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool isEnabled;
 
-  static const Color _creamColor = Color(0xFFFFF4E6);
+  static const Color _creamColor = AmaterasuLegacyTones.cFFFFF4E6;
 
   @override
   Widget build(BuildContext context) {
@@ -26,19 +30,19 @@ class CreateTripButton extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: isEnabled ? onPressed : null,
-          borderRadius: BorderRadius.circular(17),
+          borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
           child: Ink(
             height: 58,
             width: double.infinity,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy17),
               gradient: const LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color(0xFFB93622),
+                  AmaterasuLegacyTones.cFFB93622,
                   AmaterasuColors.accentVermilion,
-                  Color(0xFFF08A38),
+                  AmaterasuLegacyTones.cFFF08A38,
                 ],
               ),
               boxShadow: isEnabled
@@ -61,12 +65,12 @@ class CreateTripButton extends StatelessWidget {
                     label,
                     style: const TextStyle(
                       color: _creamColor,
-                      fontSize: 14,
+                      fontSize: AmaterasuTextSize.body,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.9,
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AmaterasuSpacing.legacy10),
                   const Icon(
                     Icons.arrow_forward_rounded,
                     color: _creamColor,

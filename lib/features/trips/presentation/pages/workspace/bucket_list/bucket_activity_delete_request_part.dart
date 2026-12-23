@@ -10,9 +10,12 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
   ) async {
     final first = await showDialog<bool>(
       context: dialogContext,
-      builder: (context) => AlertDialog(
+      builder: (context) => AmaterasuDialogFrame(
+        mood: HikariMoods.choice,
         backgroundColor: AmaterasuColors.surfaceSheet,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
+        ),
         title: Text(_l.bucketRequestDeletion),
         content: Text(_l.bucketDeleteRequestBody),
         actions: [
@@ -36,10 +39,11 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
           await showDialog<bool>(
             context: dialogContext,
             builder: (context) => StatefulBuilder(
-              builder: (context, refresh) => AlertDialog(
+              builder: (context, refresh) => AmaterasuDialogFrame(
+                mood: HikariMoods.confirmDelete,
                 backgroundColor: AmaterasuColors.surfaceSheet,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),
                 ),
                 title: Text(_l.bucketConfirmTheRequest),
                 content: Column(
@@ -89,16 +93,12 @@ extension _BucketActivityDeletionRequest on _TripBucketListPageState {
         activityId: activity.id,
       );
       if (dialogContext.mounted) {
-        ScaffoldMessenger.of(dialogContext).showSnackBar(
-          SnackBar(content: Text(_l.bucketRequestSentTheActivity)),
-        );
+        showAmaterasuMessage(dialogContext, _l.bucketRequestSentTheActivity);
       }
       return true;
     } catch (_) {
       if (dialogContext.mounted) {
-        ScaffoldMessenger.of(dialogContext).showSnackBar(
-          SnackBar(content: Text(_l.bucketRequestFailedOrAlready)),
-        );
+        showAmaterasuMessage(dialogContext, _l.bucketRequestFailedOrAlready);
       }
       return false;
     }

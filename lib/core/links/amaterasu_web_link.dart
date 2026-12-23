@@ -53,4 +53,20 @@ abstract final class AmaterasuWebLink {
     }
     return null;
   }
+
+  /// Google Maps directions to [place] (searched by name): the app is not a
+  /// navigator, the route opens in Google Maps.
+  static Uri directionsTo(String place) => Uri.https(
+    'www.google.com',
+    '/maps/dir/',
+    {'api': '1', 'destination': place},
+  );
+
+  /// Google Maps walking directions to a position.
+  static Uri directionsToPosition(double latitude, double longitude) =>
+      Uri.https('www.google.com', '/maps/dir/', {
+        'api': '1',
+        'destination': '$latitude,$longitude',
+        'travelmode': 'walking',
+      });
 }

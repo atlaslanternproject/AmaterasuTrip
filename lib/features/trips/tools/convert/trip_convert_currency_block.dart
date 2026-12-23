@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
@@ -13,6 +14,10 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_display_
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_convert_quick.dart';
+import 'trip_convert_source.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripConvertCurrencyBlock extends StatefulWidget {
   const TripConvertCurrencyBlock({
@@ -96,7 +101,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.convertAmount),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AmaterasuSpacing.sm),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -127,7 +132,7 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AmaterasuSpacing.sm2),
         FutureBuilder(
           future: _quote,
           builder: (context, snap) {
@@ -143,17 +148,21 @@ class _TripConvertCurrencyBlockState extends State<TripConvertCurrencyBlock> {
                   key: const Key('convert-result'),
                   style: const TextStyle(
                     color: AmaterasuColors.accentGold,
-                    fontSize: 22,
+                    fontSize: AmaterasuTextSize.number,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 if (quote != null)
                   Text(
-                    l10n.convertRateSource(quote.source, quote.observedIso),
+                    tripConvertSourceText(context, l10n, quote),
                     style: const TextStyle(
                       color: AmaterasuColors.textMuted,
-                      fontSize: 12,
+                      fontSize: AmaterasuTextSize.label,
                     ),
+                  ),
+                if (amaterasuToolsV2Enabled && !waiting)
+                  TripConvertQuick(
+                    rows: tripConvertQuickRows(_from, _to, quote),
                   ),
               ],
             );

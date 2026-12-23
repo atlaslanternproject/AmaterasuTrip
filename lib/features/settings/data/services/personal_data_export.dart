@@ -88,6 +88,53 @@ abstract final class PersonalDataExport {
     }
   }
 
+  /// One trip as the user can read it (export, and the offline copy).
+  static Future<Map<String, Object?>> trip(
+    PersonalDataReader r,
+    String uid,
+    String tripId,
+    Map<String, dynamic> trip,
+  ) async {
+    final t = 'trips/$tripId';
+    final mine = 'trips/$tripId/budgetPrivateOwners/$uid';
+    return {
+      'id': tripId,
+      'trip': jsonable(trip),
+      for (final s in sections) s: await _safe(r.list('$t/$s')),
+      'notes': [
+        ...await _safe(r.list('$t/notes', where: [('visibility', 'shared')])),
+        ...await _safe(
+          r.list(
+            '$t/notes',
+            where: [('visibility', 'private'), ('createdByUid', uid)],
+          ),
+        ),
+      ],
+      'checklists': [
+        ...await _safe(
+          r.list('$t/checklists', where: [('visibility', 'shared')]),
+        ),
+        ...await _safe(
+          r.list(
+            '$t/checklists',
+            where: [('visibility', 'private'), ('createdByUid', uid)],
+          ),
+        ),
+      ],
+      'sharedExpenses': await _safe(
+        r.list('$t/budgetSharedExpenses', contains: ('participantUids', uid)),
+      ),
+      'myPrivateExpenses': await _safe(r.list('$mine/expenses')),
+      'myBudget': jsonable(
+        await _maybe(r.doc('$mine/settings/personalBudget')),
+      ),
+      'myBudgetPlan': jsonable(
+        await _maybe(r.doc('$mine/settings/personalPlan')),
+      ),
+      'groupBudgetPlan': jsonable(await _maybe(r.doc('$t/budgetPlans/group'))),
+    };
+  }
+
   /// Everything of [uid], ready for the file.
   static Future<Map<String, Object?>> collect(
     PersonalDataReader r,
@@ -99,46 +146,7 @@ abstract final class PersonalDataExport {
       'trips',
       contains: ('memberUids', uid),
     )) {
-      final t = 'trips/$tripId';
-      final mine = 'trips/$tripId/budgetPrivateOwners/$uid';
-      trips.add({
-        'id': tripId,
-        'trip': jsonable(trip),
-        for (final s in sections) s: await _safe(r.list('$t/$s')),
-        'notes': [
-          ...await _safe(r.list('$t/notes', where: [('visibility', 'shared')])),
-          ...await _safe(
-            r.list(
-              '$t/notes',
-              where: [('visibility', 'private'), ('createdByUid', uid)],
-            ),
-          ),
-        ],
-        'checklists': [
-          ...await _safe(
-            r.list('$t/checklists', where: [('visibility', 'shared')]),
-          ),
-          ...await _safe(
-            r.list(
-              '$t/checklists',
-              where: [('visibility', 'private'), ('createdByUid', uid)],
-            ),
-          ),
-        ],
-        'sharedExpenses': await _safe(
-          r.list('$t/budgetSharedExpenses', contains: ('participantUids', uid)),
-        ),
-        'myPrivateExpenses': await _safe(r.list('$mine/expenses')),
-        'myBudget': jsonable(
-          await _maybe(r.doc('$mine/settings/personalBudget')),
-        ),
-        'myBudgetPlan': jsonable(
-          await _maybe(r.doc('$mine/settings/personalPlan')),
-        ),
-        'groupBudgetPlan': jsonable(
-          await _maybe(r.doc('$t/budgetPlans/group')),
-        ),
-      });
+      trips.add(await PersonalDataExport.trip(r, uid, tripId, trip));
     }
     return {
       'app': 'Amaterasu Trip',

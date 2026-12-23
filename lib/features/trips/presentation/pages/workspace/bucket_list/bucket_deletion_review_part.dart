@@ -56,22 +56,24 @@ extension _BucketDeletionReview on _TripBucketListPageState {
         }
 
         return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
           child: Material(
-            color: const Color(0xFF281D17),
-            borderRadius: BorderRadius.circular(18),
+            color: AmaterasuLegacySurfaces.cFF281D17,
+            borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
             child: InkWell(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AmaterasuRadius.legacy18),
               onTap: () => _openDeletionReview(groups),
               child: Padding(
                 padding: const EdgeInsets.all(AmaterasuSpacing.md),
                 child: Row(
                   children: [
                     const Icon(
-                      Icons.assignment_outlined,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.assignment_rounded
+                          : Icons.assignment_outlined),
                       color: AmaterasuColors.accentGoldLight,
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AmaterasuSpacing.sm2),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +96,9 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                       ),
                     ),
                     const Icon(
-                      Icons.chevron_right,
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.chevron_right_rounded
+                          : Icons.chevron_right),
                       color: AmaterasuColors.accentGoldLight,
                     ),
                   ],
@@ -118,22 +122,29 @@ extension _BucketDeletionReview on _TripBucketListPageState {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(AmaterasuSpacing.legacy18),
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
                       _l.bucketDeletionRequests,
                       style: const TextStyle(
-                        fontSize: 20,
+                        fontSize: AmaterasuTextSize.title,
                         fontWeight: FontWeight.bold,
                         color: AmaterasuColors.textPrimary,
                       ),
                     ),
                   ),
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     onPressed: () => Navigator.pop(sheetContext),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.close_rounded
+                          : Icons.close),
+                    ),
                   ),
                 ],
               ),
@@ -142,15 +153,16 @@ extension _BucketDeletionReview on _TripBucketListPageState {
               child: ListView.separated(
                 padding: const EdgeInsets.all(AmaterasuSpacing.md),
                 itemCount: groups.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 18),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: AmaterasuSpacing.legacy18),
                 itemBuilder: (context, index) {
                   final group = groups[index];
 
                   return Container(
                     padding: const EdgeInsets.all(AmaterasuSpacing.md),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF30231C),
-                      borderRadius: BorderRadius.circular(16),
+                      color: AmaterasuLegacySurfaces.cFF30231C,
+                      borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,10 +181,12 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                             color: AmaterasuColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AmaterasuSpacing.sm2),
                         for (final request in group.requests)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.only(
+                              bottom: AmaterasuSpacing.sm,
+                            ),
                             child: Text(
                               '${request.requestedByUid}: '
                               '${request.reason.isEmpty ? _l.bucketNoReasonProvided : request.reason}',
@@ -192,7 +206,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
                                 child: Text(_l.bucketReject),
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: AmaterasuSpacing.legacy10),
                             Expanded(
                               child: FilledButton(
                                 onPressed: () {
@@ -222,7 +236,8 @@ extension _BucketDeletionReview on _TripBucketListPageState {
   }) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AmaterasuDialogFrame(
+        mood: HikariMoods.confirmDelete,
         backgroundColor: AmaterasuColors.surfaceSheet,
         title: Text(
           approve ? _l.bucketDeletePermanently : _l.bucketRejectTheRequest,
@@ -230,7 +245,9 @@ extension _BucketDeletionReview on _TripBucketListPageState {
         content: Text(
           approve
               ? _l.bucketDeleteForever(group.activity.name)
-              : _l.bucketTheActivityWillRemain,
+              : (amaterasuFormattatoriEnabled
+                    ? _l.glossBucketRemain
+                    : _l.bucketTheActivityWillRemain),
         ),
         actions: [
           TextButton(
@@ -278,19 +295,14 @@ extension _BucketDeletionReview on _TripBucketListPageState {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            approve ? _l.bucketActivityDeleted : _l.bucketRequestRejected,
-          ),
-        ),
+      showAmaterasuMessage(
+        context,
+        approve ? _l.bucketActivityDeleted : _l.bucketRequestRejected,
       );
     } catch (_) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_l.bucketOperationNotCompletedRefresh)),
-      );
+      showAmaterasuMessage(context, _l.bucketOperationNotCompletedRefresh);
     } finally {
       if (mounted) await _refresh();
     }

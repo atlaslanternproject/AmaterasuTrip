@@ -2,6 +2,7 @@
 // (AmaterasuFoldSection) con icona, titolo, riepilogo da chiusa e freccia.
 // Si apre da solo quando contiene un errore ([forceOpen]). Con [detail]
 // (o dentro TripSectionDetail) nel "Nuovo" sta sotto "Aggiungi dettagli".
+// Dentro TripSectionFoldedBlocks (modifica, blocco D) parte chiuso.
 
 import 'package:flutter/material.dart';
 
@@ -34,7 +35,7 @@ class TripSectionBlock extends StatelessWidget {
     title: title,
     icon: icon,
     summary: summary,
-    initiallyOpen: initiallyOpen,
+    initiallyOpen: initiallyOpen && !TripSectionFoldedBlocks.on(context),
     forceOpen: forceOpen,
     children: children,
   );
@@ -52,4 +53,17 @@ class TripSectionDetail extends StatelessWidget
 
   @override
   Widget build(BuildContext context) => child;
+}
+
+/// Modifica a tendina (blocco D, tavola Editor): i blocchi partono chiusi
+/// e mostrano il loro riepilogo; si aprono al tocco.
+class TripSectionFoldedBlocks extends InheritedWidget {
+  const TripSectionFoldedBlocks({super.key, required super.child});
+
+  static bool on(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TripSectionFoldedBlocks>() !=
+      null;
+
+  @override
+  bool updateShouldNotify(TripSectionFoldedBlocks oldWidget) => false;
 }

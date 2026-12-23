@@ -8,6 +8,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -17,6 +20,9 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_point.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 /// Opens the section of [p] and brings the user to the element.
 void tripMapGoTo(BuildContext context, String tripId, TripMapPoint p) {
@@ -39,11 +45,19 @@ Future<void> showTripMapInfo(
     if (p.day != null) AmaterasuDates.day(context, p.day!),
     if (p.time != null) AmaterasuDates.time(context, p.time!),
   ].join(' · ');
-  const muted = TextStyle(color: AmaterasuColors.textMuted, fontSize: 13);
+  const muted = TextStyle(
+    color: AmaterasuColors.textMuted,
+    fontSize: AmaterasuTextSize.bodySmall,
+  );
   return showAmaterasuSheet<void>(
     context,
     builder: (sheet) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.sm,
+        AmaterasuSpacing.md,
+        AmaterasuSpacing.md,
+      ),
       child: SingleChildScrollView(
         child: Column(
           key: const Key('map-info'),
@@ -52,7 +66,7 @@ Future<void> showTripMapInfo(
           children: [
             if (p.placeId != null)
               ClipRRect(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.md),
                 child: AmaterasuPlacePhotoCarousel(
                   placeId: p.placeId,
                   placeholderIcon: p.icon,
@@ -60,12 +74,12 @@ Future<void> showTripMapInfo(
                   height: 140,
                 ),
               ),
-            const SizedBox(height: 10),
+            const SizedBox(height: AmaterasuSpacing.legacy10),
             Text(
               p.title,
               style: const TextStyle(
                 color: AmaterasuColors.textPrimary,
-                fontSize: 18,
+                fontSize: AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -80,7 +94,7 @@ Future<void> showTripMapInfo(
               ),
             if (p.status != null)
               Padding(
-                padding: const EdgeInsets.only(top: 6),
+                padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy6),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: TripSectionChip(
@@ -89,7 +103,7 @@ Future<void> showTripMapInfo(
                   ),
                 ),
               ),
-            const SizedBox(height: 14),
+            const SizedBox(height: AmaterasuSpacing.legacy14),
             if (p.section != null)
               AmaterasuButton.primary(
                 key: const Key('map-go-to'),
@@ -100,6 +114,25 @@ Future<void> showTripMapInfo(
                   tripMapGoTo(context, tripId, p);
                 },
               ),
+            // Blocco E (MappaSezione): "Indicazioni" apre Google Maps.
+            if (amaterasuItineraryV2Enabled) ...[
+              const SizedBox(height: AmaterasuSpacing.sm),
+              AmaterasuButton.secondary(
+                key: const Key('map-directions'),
+                icon: Icons.directions_rounded,
+                label: l10n.mapDirections,
+                onPressed: () => AmaterasuLinkOpener.openMaps(
+                  sheet,
+                  p.place.latitude != null && p.place.longitude != null
+                      ? AmaterasuWebLink.directionsToPosition(
+                          p.place.latitude!,
+                          p.place.longitude!,
+                        )
+                      : AmaterasuWebLink.directionsTo(p.place.name),
+                  failedMessage: l10n.commonLinkOpenFailed,
+                ),
+              ),
+            ],
           ],
         ),
       ),

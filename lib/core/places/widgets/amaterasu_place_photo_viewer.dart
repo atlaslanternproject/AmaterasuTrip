@@ -3,12 +3,15 @@
 // la sua pagina è visibile. Gli autori compaiono qui in piccolo, come
 // chiedono i termini di Google Places.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'amaterasu_place_photo_parts.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 Future<void> showAmaterasuPhotoViewer(
   BuildContext context, {
@@ -19,10 +22,13 @@ Future<void> showAmaterasuPhotoViewer(
   context: context,
   builder: (_) => Dialog(
     backgroundColor: AmaterasuColors.surfaceDeep,
-    insetPadding: const EdgeInsets.all(12),
+    insetPadding: const EdgeInsets.all(AmaterasuSpacing.sm2),
     clipBehavior: Clip.antiAlias,
     child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 820, maxHeight: 560),
+      constraints: const BoxConstraints(
+        maxWidth: AmaterasuLayout.listMaxWidth,
+        maxHeight: 560,
+      ),
       child: AspectRatio(
         aspectRatio: 4 / 3,
         child: _Viewer(
@@ -115,7 +121,12 @@ class _ViewerState extends State<_Viewer> {
             key: Key('$prefix-photo-close'),
             tooltip: l10n.placesContactClose,
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.close, color: AmaterasuColors.textCream),
+            icon: const Icon(
+              (amaterasuRoundedIconsEnabled
+                  ? Icons.close_rounded
+                  : Icons.close),
+              color: AmaterasuColors.textCream,
+            ),
           ),
         ),
       ],

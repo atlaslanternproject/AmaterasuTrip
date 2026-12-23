@@ -2,10 +2,13 @@
 // mostra una riga di riepilogo. Con [forceOpen] resta aperta (es. quando
 // contiene un errore). Stesso aspetto dei blocchi degli editor.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 
 class AmaterasuFoldSection extends StatefulWidget {
   const AmaterasuFoldSection({
@@ -41,70 +44,91 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
     final summary = widget.summary;
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
       decoration: BoxDecoration(
         color: AmaterasuColors.surfaceRaised,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () => setState(() => _open = !_shown),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
-              child: Row(
-                children: [
-                  Icon(
-                    widget.icon,
-                    size: 18,
-                    color: AmaterasuColors.accentBudget,
-                  ),
-                  const SizedBox(width: AmaterasuSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.title,
-                          style: const TextStyle(
-                            color: AmaterasuColors.textPrimary,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        if (!_shown && summary != null && summary.isNotEmpty)
+      // Lancio 2.0.0: the taps (header and rows inside) paint their ink on
+      // the box instead of under it.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
+              onTap: () => setState(() => _open = !_shown),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy14,
+                  AmaterasuSpacing.sm2,
+                  AmaterasuSpacing.sm,
+                  AmaterasuSpacing.sm2,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 18,
+                      color: AmaterasuColors.accentBudget,
+                    ),
+                    const SizedBox(width: AmaterasuSpacing.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            summary,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            widget.title,
                             style: const TextStyle(
-                              color: AmaterasuColors.textSecondary,
-                              fontSize: 13,
+                              color: AmaterasuColors.textPrimary,
+                              fontSize: AmaterasuTextSize.legacy16,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                      ],
+                          if (!_shown && summary != null && summary.isNotEmpty)
+                            Text(
+                              summary,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AmaterasuColors.textSecondary,
+                                fontSize: AmaterasuTextSize.bodySmall,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Icon(
-                    _shown ? Icons.expand_less : Icons.expand_more,
-                    color: AmaterasuColors.textSecondary,
-                  ),
-                ],
+                    Icon(
+                      _shown
+                          ? (amaterasuRoundedIconsEnabled
+                                ? Icons.expand_less_rounded
+                                : Icons.expand_less)
+                          : (amaterasuRoundedIconsEnabled
+                                ? Icons.expand_more_rounded
+                                : Icons.expand_more),
+                      color: AmaterasuColors.textSecondary,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          if (_shown)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: widget.children,
+            if (_shown)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy14,
+                  0,
+                  AmaterasuSpacing.legacy14,
+                  AmaterasuSpacing.legacy14,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: widget.children,
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

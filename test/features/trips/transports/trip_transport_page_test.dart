@@ -3,8 +3,7 @@
 // collegata ed eliminazione (solo creatore o proprietario).
 // Casi, ad esempio: "a new flight with places, times and cost", "tight connection notice".
 
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_traveler_tile.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/trip_transport_page.dart';
 import 'package:amaterasutrip/features/trips/sections/data/trip_section_view_preferences.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
@@ -16,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../support/amaterasu_expense_dialog.dart';
+import '../../../support/amaterasu_section_expense.dart';
 import '../sections/support/fake_section_store.dart';
 
 TripTransport transport(
@@ -78,10 +79,12 @@ void main() {
     expect(find.byKey(const Key('transport-empty')), findsOneWidget);
     await tapKey(tester, 'transport-add');
     await tapKey(tester, 'transport-type-flight');
+    await reachKey(tester, 'transport-from-name');
     await tester.enterText(
       find.byKey(const Key('transport-from-name')),
       'Roma',
     );
+    await reachKey(tester, 'transport-to-search');
     await tester.enterText(
       find.byKey(const Key('transport-to-search')),
       'granvia',
@@ -89,7 +92,9 @@ void main() {
     await tapKey(tester, 'transport-to-search-go');
     await tester.tap(find.text('Hotel Granvia'));
     await tester.pumpAndSettle();
+    await reachKey(tester, 'transport-carrier');
     await tester.enterText(find.byKey(const Key('transport-carrier')), 'ITA');
+    await reachKey(tester, 'transport-cost');
     await tester.enterText(find.byKey(const Key('transport-cost')), '450');
     await tapKey(tester, 'transport-passenger-bruno');
     await tapKey(tester, 'transport-save');
@@ -108,6 +113,7 @@ void main() {
   testWidgets('invalid link is explained and nothing is saved', (tester) async {
     final store = await open(tester);
     await tapKey(tester, 'transport-add');
+    await reachKey(tester, 'transport-url');
     await tester.enterText(find.byKey(const Key('transport-url')), 'ftp://x');
     await tapKey(tester, 'transport-save');
     expect(find.byKey(const Key('transport-editor-error')), findsOneWidget);
@@ -120,6 +126,28 @@ void main() {
       items: [transport('a', dep: '08:00', arr: '09:00')],
     );
     expect(find.byKey(const Key('transport-card-a')), findsOneWidget);
+    // The card keeps its expense buttons.
+    expect(find.byKey(const Key('transport-expense-create-a')), findsOneWidget);
+    // 2.0.0: two views, Card and Linea (the line opens the leg; the
+    // expense stays on the card, checked just above).
+    if (amaterasuSectionsV2Enabled) {
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('transport-view')),
+          matching: find.text('Linea'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('transport-line-a')), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getString(
+          TripSectionViewPreferences.key('transports', 'anna', 't1'),
+        ),
+        'list',
+      );
+      return;
+    }
     for (final (label, key) in [
       ('Elenco', 'transport-compact-a'),
       ('Dettagli', 'transport-row-a'),
@@ -177,34 +205,22 @@ void main() {
 
   testWidgets('Crea spesa starts as a transport expense', (tester) async {
     await open(tester, items: [transport('a')]);
-    await tapKey(tester, 'transport-expense-create-a');
-    final dialog = tester.widget<BudgetCreateDialog>(
-      find.byType(BudgetCreateDialog),
-    );
-    expect(dialog.initialCategory, 'transport');
-    expect(dialog.initialDate, DateTime(2027, 4, 12));
+    await openSectionExpense(tester, 'transport', 'a');
+    final dialog = newExpenseDialog(tester);
+    expect(dialog.category, 'transport');
+    expect(dialog.date, DateTime(2027, 4, 12));
     // 1.105.0: same choices as the expenses page, Personale included.
-    expect(dialog.sharedOnly, isFalse);
+    expect(await expenseCanBePersonal(tester), isTrue);
   });
 
   testWidgets('Crea spesa from the card: several travelers can be chosen', (
     tester,
   ) async {
     await open(tester, items: [transport('a')]);
-    await tapKey(tester, 'transport-expense-create-a');
-    final next = find.byType(FilledButton).last;
-    await tester.ensureVisible(next);
-    await tester.tap(next);
-    await tester.pumpAndSettle();
-    final tiles = find.byType(BudgetTravelerTile);
-    expect(tiles, findsAtLeastNWidgets(2));
-    await tester.ensureVisible(tiles.at(1));
-    await tester.tap(tiles.at(1));
-    await tester.pumpAndSettle();
-    final selected = tester
-        .widgetList<BudgetTravelerTile>(tiles)
-        .where((t) => t.selected);
-    expect(selected.length, 2);
+    await openSectionExpense(tester, 'transport', 'a');
+    final travelers = await expenseTravelers(tester);
+    expect(travelers.shown, greaterThanOrEqualTo(2));
+    expect(travelers.chosen, 2);
   });
 
   testWidgets('only the creator or the owner can delete, with confirmation', (

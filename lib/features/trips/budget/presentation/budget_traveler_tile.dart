@@ -1,6 +1,7 @@
 // Riga di un viaggiatore con avatar e selezione, usata nei dialoghi del budget.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 import 'budget_traveler_avatar.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -29,7 +30,7 @@ class BudgetTravelerTile extends StatelessWidget {
     final displayName = name.trim().isEmpty ? '—' : name.trim();
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 7),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.legacy7),
       child: Material(
         color: selected ? const Color(0xFF473127) : const Color(0xFF271C18),
         borderRadius: BorderRadius.circular(12),
@@ -37,7 +38,10 @@ class BudgetTravelerTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           onTap: enabled ? () => onChanged(!selected) : null,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.sm2,
+              vertical: AmaterasuSpacing.legacy10,
+            ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
@@ -53,7 +57,7 @@ class BudgetTravelerTile extends StatelessWidget {
                   photoUrl: photoUrl,
                   size: 34,
                 ),
-                const SizedBox(width: 11),
+                const SizedBox(width: AmaterasuSpacing.legacy11),
                 Expanded(
                   child: Text(
                     displayName,

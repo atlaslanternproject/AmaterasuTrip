@@ -3,7 +3,13 @@
 // ricordate, "Orari e prezzi" di Google su richiesta, editor ed
 // eliminazione (creatore o OWNER). Nessuna spesa.
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.dart';
+import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'widgets/trip_places_collector.dart';
+import 'widgets/trip_places_views.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +27,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filte
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_hours_sheet.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_scaffold.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summaries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -45,6 +52,9 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
     with TripSectionViewMemory {
   var _filter = const TripSectionFilter();
   var _visited = 'all';
+
+  /// Pillola del raccoglitore (blocco D): 'all' o una sezione.
+  var _pill = 'all';
   var _sort = 'priority';
 
   @override
@@ -77,7 +87,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
       ),
     );
     if (saved) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
     }
   }
 
@@ -99,7 +109,11 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
       title: l10n.tripSavedPlacesTitle,
       addLabel: l10n.savedPlaceAdd,
       onAdd: _edit,
+      searchesPlaces: true,
       items: ref.watch(tripSavedPlacesProvider(tripId)),
+      summary: amaterasuSectionsV2Enabled
+          ? null
+          : (l) => TripSectionSummaries.places(l10n, l),
       emptyIcon: Icons.bookmark_rounded,
       emptyText: l10n.savedPlaceEmpty,
       body: (items) {
@@ -117,37 +131,48 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
               groups: _groups(l10n, items),
               view: view,
               onView: changeView,
+              views: amaterasuSectionsV2Enabled
+                  ? TripPlacesViews(tripId: tripId)
+                  : null,
             ),
             Expanded(
-              child: TripSectionList<TripSavedPlace>(
-                itinerarySection: TripSearchSection.savedPlaces,
-                keyPrefix: 'saved-place',
-                items: shown,
-                view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
-                entryOf: (p) => tripSavedPlaceEntry(context, p, nameOf),
-                groupOf: _groupOf(context),
-                extraOf: (p) => p.place.placeId == null
-                    ? null
-                    : TripSectionHoursButton(
-                        target: TripSectionHoursTarget(
-                          keyPrefix: 'saved-place',
-                          id: p.id,
-                          placeId: p.place.placeId!,
-                          tripCurrency: currency,
-                          day: p.plannedDay,
-                        ),
-                      ),
-                onEdit: _edit,
-                canDelete: (p) =>
-                    uid != null && (uid == p.createdByUid || uid == ownerUid),
-                onDelete: (p) => confirmTripSectionDelete(
-                  context,
+              child: _collect(
+                TripSectionList<TripSavedPlace>(
+                  itinerarySection: TripSearchSection.savedPlaces,
                   keyPrefix: 'saved-place',
-                  name: p.name,
-                  delete: () => store.delete(p),
+                  items: shown,
+                  view: view,
+                  header: [
+                    TripBucketGroup(
+                      tripId: widget.tripId,
+                      target: TripBucketTarget.savedPlaces,
+                    ),
+                    if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                  ],
+                  entryOf: (p) => tripSavedPlaceEntry(context, p, nameOf),
+                  groupOf: _groupOf(context),
+                  extraOf: (p) => p.place.placeId == null
+                      ? null
+                      : TripSectionHoursButton(
+                          target: TripSectionHoursTarget(
+                            keyPrefix: 'saved-place',
+                            id: p.id,
+                            placeId: p.place.placeId!,
+                            tripCurrency: currency,
+                            day: p.plannedDay,
+                          ),
+                        ),
+                  onEdit: _edit,
+                  canDelete: (p) =>
+                      uid != null && (uid == p.createdByUid || uid == ownerUid),
+                  onDelete: (p) => confirmTripSectionDelete(
+                    context,
+                    keyPrefix: 'saved-place',
+                    name: p.name,
+                    delete: () => store.delete(p),
+                  ),
+                  launch: widget.launch,
                 ),
-                launch: widget.launch,
               ),
             ),
           ],
