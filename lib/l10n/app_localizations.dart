@@ -15833,6 +15833,12 @@ abstract class AppLocalizations {
   /// **'Filters ({count})'**
   String filtersActive(int count);
 
+  /// No description provided for @filtersActiveDot.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters · {count}'**
+  String filtersActiveDot(int count);
+
   /// No description provided for @filtersShown.
   ///
   /// In en, this message translates to:

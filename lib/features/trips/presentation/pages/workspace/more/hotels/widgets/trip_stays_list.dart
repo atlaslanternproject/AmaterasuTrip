@@ -19,6 +19,7 @@ import 'trip_stay_sheet_v2.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_menu.dart';
 import 'trip_stay_compact_card.dart';
 import 'trip_stay_details_row.dart';
+import 'trip_stay_list_row.dart';
 import 'trip_stay_quick_actions.dart';
 import 'trip_stays_gaps_banner.dart';
 import 'trip_stays_overlap_banner.dart';

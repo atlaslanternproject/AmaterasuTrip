@@ -2,6 +2,7 @@
 // telefono e sito compilati dalla ricerca, pop-up "Contatta".
 // Casi, ad esempio: "Google fills phone and website only when empty", "Contatta is hidden without contacts".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
@@ -188,9 +189,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      // Giro 11 (D2): in Elenco the actions are in the sheet (›).
+      if (amaterasuFiltriRigaEnabled && view == 'list') {
+        await openStaySheet(tester, 's1');
+      }
       expect(
         find.byTooltip('Contatta').evaluate().length +
-            find.byKey(const Key('stay-contact')).evaluate().length,
+            find.byKey(const Key('stay-contact')).evaluate().length +
+            find.byKey(const Key('stay-detail-contact-s1')).evaluate().length,
         greaterThan(0),
         reason: view,
       );

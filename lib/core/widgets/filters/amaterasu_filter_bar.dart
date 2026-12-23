@@ -1,6 +1,8 @@
 // Barra dei filtri condivisa (nata negli alloggi): pulsante "Filtri" con il
 // numero di filtri attivi, ordine scelto, quanti elementi si vedono e
 // "Azzera filtri". Uguale in tutte le sezioni.
+// Giro 11 (D1): solo la pillola "Filtri · 2"; ordine, conteggio e Azzera
+// stanno nel pannello, così la riga non va mai a capo.
 
 import 'package:flutter/material.dart';
 
@@ -45,7 +47,9 @@ class AmaterasuFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final active = activeCount > 0;
-    final sort = sortLabel;
+    // Giro 11 (D1): the order is chosen only in the panel.
+    final sort = amaterasuFiltriRigaEnabled ? null : sortLabel;
+    final dot = amaterasuFiltriRigaEnabled;
     return Padding(
       padding: padding,
       child: Wrap(
@@ -74,7 +78,11 @@ class AmaterasuFilterBar extends StatelessWidget {
             ),
             icon: const Icon(Icons.tune_rounded, size: 18),
             label: Text(
-              active ? l10n.filtersActive(activeCount) : l10n.filtersTitle,
+              !active
+                  ? l10n.filtersTitle
+                  : dot
+                  ? l10n.filtersActiveDot(activeCount)
+                  : l10n.filtersActive(activeCount),
             ),
           ),
           // P38: the order is a button with its icon (it opens the same
@@ -94,7 +102,7 @@ class AmaterasuFilterBar extends StatelessWidget {
                 fontSize: AmaterasuTextSize.label,
               ),
             ),
-          if (active) ...[
+          if (active && !dot) ...[
             if (shown != null && total != null)
               Text(
                 l10n.filtersShown(shown!, total!),

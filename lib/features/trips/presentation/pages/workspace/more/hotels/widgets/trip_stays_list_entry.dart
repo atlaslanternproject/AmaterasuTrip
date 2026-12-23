@@ -77,6 +77,10 @@ extension _TripStaysListEntryV2 on _TripStaysListState {
               guestNames: stay.guestUids.map(w.guestNameOf).toList(),
             ),
     );
+    // Giro 11 (D2): Elenco is the one row of every section.
+    if (amaterasuFiltriRigaEnabled && w.view == TripStaysView.list) {
+      return tripStayListRow(context, stay, onOpen: actions.onDetail);
+    }
     return TripStayCardV2(
       stay: stay,
       // Ottavo giro, blocco F: the panel has the actions.

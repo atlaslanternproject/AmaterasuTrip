@@ -9,6 +9,7 @@ import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinera
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
@@ -84,6 +85,19 @@ TripSectionEntry tripStayInfoEntry(
         ),
     ],
     photoPlaceId: stay.googlePlaceId,
+    // Giro 11 (D2): Elenco has no buttons, so the sheet has Mappa and
+    // Contatta (the same ones as the card).
+    maps: amaterasuFiltriRigaEnabled
+        ? AmaterasuWebLink.googleMaps(
+            name: stay.name,
+            placeId: stay.googlePlaceId,
+            latitude: stay.latitude,
+            longitude: stay.longitude,
+          )
+        : null,
+    phone: amaterasuFiltriRigaEnabled ? stay.phone : null,
+    email: amaterasuFiltriRigaEnabled ? stay.email : null,
+    website: amaterasuFiltriRigaEnabled ? stay.propertyUrl : null,
   );
 }
 

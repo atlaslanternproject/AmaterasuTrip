@@ -8,7 +8,6 @@
 // (passo 5c, trip_section_list_body.dart).
 
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +32,7 @@ import 'trip_section_expense_widgets.dart';
 import 'trip_section_focus.dart';
 import 'trip_section_menu.dart';
 import 'trip_section_quick_actions.dart';
+import 'trip_section_list_row.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';

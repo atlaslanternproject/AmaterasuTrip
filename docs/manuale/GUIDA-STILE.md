@@ -119,6 +119,9 @@ Cose da sapere sullo stile:
   accese), showAmaterasuMessage per gli avvisi brevi.
 - AmaterasuBlockStack (lib/core/widgets/layout/): colonna di campi o card
   con lo spazio standard tra due vicini; niente SizedBox a mano.
+- TripSectionListRow (lib/features/trips/sections/widgets/): la riga
+  della vista Elenco, uguale in tutte le sezioni. AmaterasuPageMenu
+  (lib/core/widgets/layout/): menu ⋮ degli strumenti della pagina.
 
 ## Errori, interruttori e mascotte
 - AmaterasuErrorBox (lib/core/widgets/feedback/): riquadro di errore unico

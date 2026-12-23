@@ -2852,6 +2852,7 @@
   "uiConfirmYes": "Sì, conferma",
   "filtersTitle": "Filtri",
   "filtersActive": "Filtri ({count})",
+  "filtersActiveDot": "Filtri · {count}",
   "filtersShown": "{shown} di {total}",
   "filtersClear": "Azzera filtri",
   "filtersDone": "Fatto",

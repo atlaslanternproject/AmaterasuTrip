@@ -2980,6 +2980,8 @@
   "filtersTitle": "Filters",
   "filtersActive": "Filters ({count})",
   "@filtersActive": {"placeholders":{"count":{"type":"int"}}},
+  "filtersActiveDot": "Filters · {count}",
+  "@filtersActiveDot": {"placeholders":{"count":{"type":"int"}}},
   "filtersShown": "{shown} of {total}",
   "@filtersShown": {"placeholders":{"shown":{"type":"int"},"total":{"type":"int"}}},
   "filtersClear": "Clear filters",

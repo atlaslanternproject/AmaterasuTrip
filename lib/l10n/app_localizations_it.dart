@@ -8751,6 +8751,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String filtersActiveDot(int count) {
+    return 'Filtri · $count';
+  }
+
+  @override
   String filtersShown(int shown, int total) {
     return '$shown di $total';
   }

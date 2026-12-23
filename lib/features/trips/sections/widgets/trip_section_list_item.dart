@@ -49,6 +49,23 @@ extension _TripSectionListItem<T extends TripSectionItem>
         dense: compact,
       ),
     );
+    // Giro 11 (D2): Elenco is one compact row, the same in every section.
+    if (amaterasuFiltriRigaEnabled && view == TripSectionView.list) {
+      return TripSectionListRow(
+        keyPrefix: keyPrefix,
+        id: item.id,
+        leading: Icon(
+          entry.icon,
+          size: 20,
+          color: AmaterasuColors.accentBudget,
+        ),
+        title: entry.title,
+        subtitle: entry.highlight ?? entry.subtitle,
+        status: statusOf?.call(item),
+        inactive: entry.inactive,
+        onOpen: _rowOpensSheet ? () => _openDetail(item) : null,
+      );
+    }
     return switch (view) {
       TripSectionView.list => TripSectionCompactCard(
         keyPrefix: keyPrefix,
@@ -84,4 +101,13 @@ extension _TripSectionListItem<T extends TripSectionItem>
       ),
     };
   }
+}
+
+/// Giro 11 (D2): on the computer the panel beside the list shows the sheet.
+extension _TripSectionRowOpen<T extends TripSectionItem>
+    on _TripSectionListState<T> {
+  bool get _rowOpensSheet =>
+      !amaterasuInfoPanelEnabled ||
+      AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) !=
+          AmaterasuFormat.desktop;
 }

@@ -42,6 +42,17 @@ scuro.
   centro; gli avvisi brevi solo da showAmaterasuMessage. A tutto schermo
   resta solo il biglietto.
 
+## Filtri e viste
+- 2.0.1 (giro 11, amaterasuFiltriRigaEnabled): una riga sola, "Filtri"
+  a sinistra e Card / Elenco a destra (solo icone se i nomi non ci
+  stanno). L'ordine si sceglie solo nel pannello Filtri; con filtri attivi
+  la pillola dice "Filtri · 2" e Azzera sta nel pannello.
+- Elenco = una riga compatta uguale in tutte le sezioni
+  (TripSectionListRow): segno, nome, data o zona · stato, ›; si tocca
+  tutta e apre la scheda. Card = foto, dettagli e azioni.
+- Strumenti della pagina (Cerca, Aggiorna) nel menu ⋮ dell'intestazione
+  (AmaterasuPageMenu).
+
 ## Barra in alto
 - 2.0.1: un solo AppBarTheme nel tema, del colore della pagina; non
   cambia colore quando la pagina scorre.

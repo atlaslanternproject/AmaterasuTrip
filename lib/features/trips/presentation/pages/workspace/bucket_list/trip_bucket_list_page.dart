@@ -11,6 +11,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_deletion_request.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_menu.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_voto.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
@@ -41,6 +42,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_status.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list_row.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';

@@ -12,6 +12,12 @@ interruttore spento).
 
 ## Giro 11 (23/12/2026), Parte 1 = 2.0.1
 
+### D - Filtri ordinati (fix/filtri-ordinati, 2.0.1+236)
+Esiste già? Sì: AmaterasuFilterBar, AmaterasuFitRow, TripSectionSegments
+(modalità compatta mai usata, ora sì), riga Dettagli. Nuovi: squeezeEnd
+in AmaterasuFitRow, TripSectionListRow (Elenco di sezioni, Bucket, Alloggi),
+AmaterasuPageMenu. Test: filters_one_row, list_row_view, page_menu.
+
 ### C - Nuovo e modifica (fix/nuovo-e-modifica, 2.0.1+235)
 Esiste già? Sì: Dialog centrale degli editor, showAmaterasuSheet,
 showAmaterasuMessage. Con amaterasuEditorCentraleEnabled gli editor sono
