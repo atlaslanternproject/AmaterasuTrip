@@ -3,6 +3,8 @@
 // comune (Avanti, Salta). Si vede una volta sola su questo dispositivo e
 // prende il posto dei suggerimenti su ogni pagina. Testi in lib/l10n.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,7 +12,9 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_popup_card.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_popup_queue.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'hikari_mood.dart';
@@ -43,14 +47,35 @@ class _HikariWelcomeTourState extends State<HikariWelcomeTour> {
     SharedPreferences.getInstance()
         .then((prefs) {
           if (mounted && prefs.getBool(_seenKey) != true) {
-            setState(() => _show = true);
+            if (!amaterasuPopupBarraEnabled) {
+              setState(() => _show = true);
+            } else {
+              // Giro 11 (B1): first in the queue of the popups that open
+              // by themselves; the others wait until it closes.
+              AmaterasuPopupQueue.run(() {
+                if (mounted) setState(() => _show = true);
+                return _closed.future;
+              }, afterWelcome: false);
+            }
           }
+          AmaterasuPopupQueue.welcomeDecided();
         })
-        .catchError((_) {});
+        .catchError((_) {
+          AmaterasuPopupQueue.welcomeDecided();
+        });
+  }
+
+  final _closed = Completer<void>();
+
+  @override
+  void dispose() {
+    if (!_closed.isCompleted) _closed.complete();
+    super.dispose();
   }
 
   Future<void> _close() async {
     setState(() => _show = false);
+    if (!_closed.isCompleted) _closed.complete();
     await (await SharedPreferences.getInstance()).setBool(_seenKey, true);
   }
 

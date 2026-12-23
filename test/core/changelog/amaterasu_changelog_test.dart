@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:amaterasutrip/core/changelog/amaterasu_changelog.dart';
 import 'package:amaterasutrip/core/changelog/amaterasu_whats_new.dart';
 import 'package:amaterasutrip/core/changelog/amaterasu_whats_new_gate.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_popup_queue.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -73,6 +74,9 @@ void main() {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
+    // Giro 11 (B1): no welcome tour here, the news wait for it at most
+    // AmaterasuPopupQueue.welcomeWait.
+    await tester.pump(AmaterasuPopupQueue.welcomeWait);
     await tester.pumpAndSettle();
     expect(find.text('Novità della versione 1.36.0'), findsOneWidget);
     await tester.tap(find.byKey(const Key('whats-new-ok')));
@@ -97,6 +101,9 @@ void main() {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
+    // Giro 11 (B1): no welcome tour here, the news wait for it at most
+    // AmaterasuPopupQueue.welcomeWait.
+    await tester.pump(AmaterasuPopupQueue.welcomeWait);
     await tester.pumpAndSettle();
     expect(find.text('Tutte le versioni'), findsOneWidget);
     expect(find.byKey(Key('version-${file.first.version}')), findsOneWidget);

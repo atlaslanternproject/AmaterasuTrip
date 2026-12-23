@@ -4,8 +4,8 @@
     {
       "version": "2.0.1",
       "date": "2026-12-23",
-      "it": ["Shopping: un acquisto è comprato solo quando lo segni, anche se ha già una spesa collegata; il pulsante lo segna e lo toglie.","Note: sul telefono la pagina scorre sempre, anche con le note automatiche.","Luoghi salvati mostra sempre tutti i luoghi del viaggio, anche se non ne hai salvato nessuno a mano."],
-      "en": ["Shopping: an item is bought only when you mark it, even if it already has a linked expense; the button marks and unmarks it.","Notes: on the phone the page always scrolls, also with the automatic notes.","Saved places always shows every place of the trip, even if you saved none by hand."]
+      "it": ["Shopping: un acquisto è comprato solo quando lo segni, anche se ha già una spesa collegata; il pulsante lo segna e lo toglie.","Note: sul telefono la pagina scorre sempre, anche con le note automatiche.","Luoghi salvati mostra sempre tutti i luoghi del viaggio, anche se non ne hai salvato nessuno a mano.","All'apertura si vede un popup alla volta: prima il benvenuto di Hikari, poi le Novità.","La barra in alto resta dello stesso colore mentre scorri.","Nella scheda di un elemento i pulsanti sono in ordine e Elimina non resta più da solo su una riga."],
+      "en": ["Shopping: an item is bought only when you mark it, even if it already has a linked expense; the button marks and unmarks it.","Notes: on the phone the page always scrolls, also with the automatic notes.","Saved places always shows every place of the trip, even if you saved none by hand.","When the app opens you see one popup at a time: first Hikari's welcome, then the news.","The top bar keeps the same colour while you scroll.","In an item's sheet the buttons are tidy and Delete no longer sits alone on a line."]
     },
     {
       "version": "2.0.0",

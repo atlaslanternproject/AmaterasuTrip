@@ -3,7 +3,8 @@
 // (AmaterasuLayout.infoPanelWidth), alto quanto la pagina, mai vuoto: la
 // sezione passa sempre un contenuto (il primo elemento o quello scelto).
 // Sul telefono e sul tablet resta solo l'elenco.
-// Settimo giro: Elimina in una riga sua, a destra.
+// Settimo giro: Elimina in una riga sua, a destra. Giro 11: una griglia
+// ordinata (AmaterasuActionGrid), Elimina mai da solo.
 
 import 'package:flutter/material.dart';
 
@@ -12,6 +13,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'amaterasu_action_grid.dart';
 
 class AmaterasuInfoLayout extends StatelessWidget {
   const AmaterasuInfoLayout({
@@ -129,6 +131,14 @@ class AmaterasuInfoActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final remove = delete;
+    // Giro 11 (B3): one tidy grid, Elimina last and never alone.
+    if (amaterasuPopupBarraEnabled) {
+      return AmaterasuActionGrid(
+        key: key,
+        minHeight: height,
+        buttons: [?primary, ...secondary, ?remove],
+      );
+    }
     // Settimo giro (P51): Elimina always on its own line at the right,
     // instead of wrapping alone by chance.
     if (amaterasuModuliAllineatiEnabled && remove != null) {

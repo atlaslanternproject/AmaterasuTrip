@@ -10,6 +10,7 @@ import '../config/amaterasu_flags.dart';
 import 'amaterasu_changelog.dart';
 import 'amaterasu_whats_new.dart';
 import '../update/amaterasu_update_notice.dart';
+import '../widgets/dialogs/amaterasu_popup_queue.dart';
 
 class AmaterasuWhatsNewGate extends StatefulWidget {
   const AmaterasuWhatsNewGate({super.key, required this.child, this.version});
@@ -47,7 +48,15 @@ class _AmaterasuWhatsNewGateState extends State<AmaterasuWhatsNewGate>
         remember: !amaterasuMascotEnabled,
       );
       if (entry != null && mounted) {
-        await AmaterasuWhatsNew.show(context, entry);
+        // Giro 11 (B1): after the welcome tour, one popup at a time.
+        if (amaterasuPopupBarraEnabled) {
+          await AmaterasuPopupQueue.run(
+            () async =>
+                mounted ? await AmaterasuWhatsNew.show(context, entry) : null,
+          );
+        } else {
+          await AmaterasuWhatsNew.show(context, entry);
+        }
         if (amaterasuMascotEnabled) await AmaterasuWhatsNew.markSeen(version);
       }
     } catch (_) {

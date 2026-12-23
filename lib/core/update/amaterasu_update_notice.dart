@@ -10,6 +10,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../l10n/app_localizations.dart';
 import '../config/amaterasu_flags.dart';
 import '../widgets/dialogs/amaterasu_confirm.dart';
+import '../widgets/dialogs/amaterasu_popup_queue.dart';
 import 'amaterasu_remote_version.dart';
 
 /// At most one small request to our site every 30 minutes.
@@ -54,7 +55,7 @@ Future<void> checkAmaterasuUpdate(BuildContext context) async {
     }
     if (!context.mounted) return;
     final l10n = AppLocalizations.of(context)!;
-    final reload = await confirmAmaterasuAction(
+    Future<bool> ask() => confirmAmaterasuAction(
       context,
       title: l10n.updateNoticeTitle,
       body: l10n.updateNoticeBody,
@@ -65,6 +66,13 @@ Future<void> checkAmaterasuUpdate(BuildContext context) async {
       keyPrefix: 'update-notice',
       cancelLabel: l10n.updateNoticeLater,
     );
+    // Giro 11 (B1): in the queue of the popups that open by themselves.
+    final reload = amaterasuPopupBarraEnabled
+        ? await AmaterasuPopupQueue.run(
+                () async => context.mounted ? await ask() : false,
+              ) ??
+              false
+        : await ask();
     reload ? reloadPage() : _dismissedBuild = deployed;
   } catch (_) {
     // A bonus: never an error for the user.

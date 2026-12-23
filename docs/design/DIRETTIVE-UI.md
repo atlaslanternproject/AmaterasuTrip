@@ -27,6 +27,20 @@ scuro.
   principale e uno secondario.
 - Azioni distruttive in rosso e con DOPPIA conferma.
 - Evitare popup sopra popup: preferire la modifica sul posto.
+- 2.0.1 (giro 11, amaterasuPopupBarraEnabled): ciò che si apre da solo
+  passa da una coda unica (AmaterasuPopupQueue): prima il giro di
+  benvenuto, poi le Novità, poi l'avviso di nuova versione; mai due
+  insieme. Chi si iscrive non vede le Novità al primo accesso.
+
+## Barra in alto
+- 2.0.1: un solo AppBarTheme nel tema, del colore della pagina; non
+  cambia colore quando la pagina scorre.
+
+## Azioni della scheda
+- 2.0.1: griglia ordinata uguale in tutte le sezioni
+  (AmaterasuActionGrid): 2 colonne sul telefono, 3 con spazio; la
+  principale si allarga se serve, Elimina è l'ultima e mai da sola su
+  una riga (sostituisce "Elimina in una riga sua" del settimo giro).
 
 ## Pulsanti (quattro tipi in tutta l'app)
 - Principale: pieno arancio.

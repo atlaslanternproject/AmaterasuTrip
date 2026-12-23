@@ -1,6 +1,7 @@
 // Tema Material 3 scuro dell'app, costruito dal colore primario, con i
 // colori per ruolo (AmaterasuPalette, letti con context.amaterasu). Con
 // amaterasuNewThemeEnabled si aggiunge il tema completo (components/).
+// Giro 11: un solo AppBarTheme (barra del colore della pagina).
 
 import 'package:flutter/material.dart';
 
@@ -21,6 +22,16 @@ final ThemeData _baseTheme = ThemeData(
     brightness: Brightness.dark,
   ),
   extensions: const [AmaterasuPalette.dark],
+  // Giro 11 (B2): one bar for every page, the colour of the page, also
+  // while the content scrolls under it (no Material 3 tint or shadow).
+  appBarTheme: amaterasuPopupBarraEnabled
+      ? const AppBarTheme(
+          backgroundColor: AmaterasuColors.page,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+        )
+      : null,
 );
 
 /// The app theme: today's one, plus the full one when the switch is on.
