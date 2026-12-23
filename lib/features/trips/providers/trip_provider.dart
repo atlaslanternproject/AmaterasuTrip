@@ -65,6 +65,7 @@ final tripAccessProvider = Provider.family<TripAccess?, String>((ref, tripId) {
     ownerUid: trip.ownerUid,
     memberUids: trip.memberUids,
     userUid: user.uid,
+    viewerUids: trip.viewerUids,
   );
 
   if (role == null) {

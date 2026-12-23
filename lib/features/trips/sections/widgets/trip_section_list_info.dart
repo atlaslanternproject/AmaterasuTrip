@@ -152,3 +152,12 @@ extension _TripSectionListInfo<T extends TripSectionItem>
     );
   }
 }
+
+/// Giro 11 (G, 2.1.0): "Solo lettura" sees no Modifica, Elimina or
+/// "Aggiungi all'itinerario". Read here; the list watches the role in
+/// build, so a change redraws it.
+extension _TripSectionListRole<T extends TripSectionItem>
+    on _TripSectionListState<T> {
+  bool _canEdit(T item) =>
+      ref.read(tripCanProvider((item.tripId, TripAction.addEdit)));
+}

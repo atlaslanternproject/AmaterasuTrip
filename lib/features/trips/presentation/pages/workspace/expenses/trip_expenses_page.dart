@@ -7,6 +7,8 @@ import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';

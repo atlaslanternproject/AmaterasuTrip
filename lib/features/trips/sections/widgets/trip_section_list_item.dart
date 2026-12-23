@@ -17,7 +17,8 @@ extension _TripSectionListItem<T extends TripSectionItem>
     final entry = w.entryOf(item);
     final target = w.expenseOf?.call(item);
     final api = w.api;
-    final remove = w.canDelete(item) ? () => w.onDelete(item) : null;
+    final canEdit = _canEdit(item);
+    final remove = canEdit && w.canDelete(item) ? () => w.onDelete(item) : null;
     final compact = view != TripSectionView.cards;
     final actions = TripSectionQuickActions(
       keyPrefix: keyPrefix,
@@ -25,9 +26,11 @@ extension _TripSectionListItem<T extends TripSectionItem>
       expense: compact && target != null && api != null
           ? TripSectionExpenseButton(target: target, api: api)
           : null,
-      onEdit: compact ? () => onEdit(item) : null,
+      onEdit: compact && canEdit ? () => onEdit(item) : null,
       itinerary:
-          w.itinerarySection == null || !(w.itineraryIf?.call(item) ?? true)
+          !canEdit ||
+              w.itinerarySection == null ||
+              !(w.itineraryIf?.call(item) ?? true)
           ? null
           : TripItineraryAddButton(
               tripId: item.tripId,
@@ -84,7 +87,7 @@ extension _TripSectionListItem<T extends TripSectionItem>
         entry: entry,
         actions: actions,
         launch: launch,
-        onEdit: () => onEdit(item),
+        onEdit: canEdit ? () => onEdit(item) : null,
         // Ottavo giro, blocco F: the panel on the right adds the rest.
         summary:
             amaterasuPannelloAggiungeEnabled &&

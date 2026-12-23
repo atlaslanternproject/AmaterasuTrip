@@ -45,6 +45,7 @@ import '../features/trips/presentation/pages/workspace/more/notes/trip_notes_pag
 import '../features/trips/presentation/pages/workspace/settings/trip_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart';
+import '../features/trips/presentation/pages/workspace/settings/travellers/trip_roles_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/privacy/trip_privacy_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart';
@@ -617,6 +618,12 @@ final amaterasuRouter = GoRouter(
             tripId: state.pathParameters['tripId']!,
           ),
         ),
+        // Giro 11 (G, 2.1.0): what everyone can do in the trip.
+        if (amaterasuRuoliEnabled)
+          tripGoRoute(
+            path: '/trips/:tripId/more/travellers/roles',
+            builder: (context, state) => const TripRolesPage(),
+          ),
 
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > VIAGGIATORI > MODIFICA PROFILO

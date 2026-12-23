@@ -93,6 +93,8 @@ export const removeTripMember = onCall(async (request) => {
 
     transaction.update(tripRef, {
       memberUids: FieldValue.arrayRemove(targetUid),
+      // Giro 11 (G): the role leaves with the person.
+      viewerUids: FieldValue.arrayRemove(targetUid),
       updatedAt: FieldValue.serverTimestamp(),
     });
 

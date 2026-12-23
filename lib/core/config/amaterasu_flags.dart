@@ -5,6 +5,7 @@
 
 export 'amaterasu_flags_ui.dart';
 export 'amaterasu_flags_201.dart';
+export 'amaterasu_flags_210.dart';
 export 'amaterasu_flags_visible.dart';
 
 /// Interfaccia della 2.0.0: nata come anteprima (15/12/2026), accesa per
@@ -16,8 +17,10 @@ export 'amaterasu_flags_visible.dart';
 /// Hikari, Spese v2, avviso di versione, pulizia del dispositivo). Non
 /// accende i Collegamenti (servono le regole pubblicate) né Discord.
 /// Elenco completo in docs/v2.0.0/ANTEPRIMA.md (file locale).
-const bool amaterasuPreview =
-    bool.fromEnvironment('AMATERASU_ANTEPRIMA', defaultValue: true);
+const bool amaterasuPreview = bool.fromEnvironment(
+  'AMATERASU_ANTEPRIMA',
+  defaultValue: true,
+);
 
 /// Avviso "Nuova versione disponibile" sul sito (14/12/2026).
 /// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero

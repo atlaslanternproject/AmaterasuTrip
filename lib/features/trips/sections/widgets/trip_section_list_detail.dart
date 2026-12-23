@@ -14,14 +14,17 @@ extension _TripSectionListDetail<T extends TripSectionItem>
     final entry = w.entryOf(item);
     final target = w.expenseOf?.call(item);
     final api = w.api;
-    final remove = !w.canDelete(item)
+    final canEdit = _canEdit(item);
+    final remove = !canEdit || !w.canDelete(item)
         ? null
         : () {
             if (page != null) Navigator.of(page).pop();
             w.onDelete(item);
           };
     final itinerary =
-        w.itinerarySection == null || !(w.itineraryIf?.call(item) ?? true)
+        !canEdit ||
+            w.itinerarySection == null ||
+            !(w.itineraryIf?.call(item) ?? true)
         ? null
         : TripItineraryAddButton(
             tripId: item.tripId,
@@ -32,18 +35,20 @@ extension _TripSectionListDetail<T extends TripSectionItem>
     return TripSectionDetail(
       keyPrefix: w.keyPrefix,
       entry: entry,
-      top: TextButton.icon(
-        key: Key('${w.keyPrefix}-detail-edit-${item.id}'),
-        style: TextButton.styleFrom(
-          backgroundColor: AmaterasuColors.surfaceDeepOverlay,
-        ),
-        onPressed: () {
-          if (page != null) Navigator.of(page).pop();
-          w.onEdit(item);
-        },
-        icon: const Icon(Icons.edit_rounded),
-        label: Text(l10n.sectionsDetailEdit),
-      ),
+      top: !canEdit
+          ? null
+          : TextButton.icon(
+              key: Key('${w.keyPrefix}-detail-edit-${item.id}'),
+              style: TextButton.styleFrom(
+                backgroundColor: AmaterasuColors.surfaceDeepOverlay,
+              ),
+              onPressed: () {
+                if (page != null) Navigator.of(page).pop();
+                w.onEdit(item);
+              },
+              icon: const Icon(Icons.edit_rounded),
+              label: Text(l10n.sectionsDetailEdit),
+            ),
       extra: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -91,7 +96,7 @@ extension _TripSectionListDetail<T extends TripSectionItem>
       context,
       keyPrefix: w.keyPrefix,
       entry: entry,
-      onEdit: closing(() => w.onEdit(item)),
+      onEdit: _canEdit(item) ? closing(() => w.onEdit(item)) : null,
       onOpen: open == null ? null : closing(() => open(item)),
       onDelete: remove,
       itinerary: itinerary,

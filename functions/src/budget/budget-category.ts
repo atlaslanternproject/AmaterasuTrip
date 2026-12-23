@@ -30,7 +30,7 @@ export const createBudgetCategory = onCall(
     const ref = db.collection("trips").doc(tripId)
       .collection("budgetCategories").doc(slug);
     const created = await db.runTransaction(async (tx) => {
-      await checkBudgetMembership(tx, tripId, uid);
+      await checkBudgetMembership(tx, tripId, uid, "addExpense");
       const current = await tx.get(ref);
       if (current.exists) {
         return false;

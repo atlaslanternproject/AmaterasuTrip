@@ -45,6 +45,15 @@ service cloud.firestore {
         );
     }
 
+    // Giro 11 (G, 2.1.0): "Solo lettura" = uid in viewerUids of the trip
+    // (written only by the setTripMemberRole function). Missing list or
+    // missing uid = may edit, so the trips of today change nothing.
+    // Table: shared/trip-permissions.json.
+    function isTripEditor(tripData) {
+      return isTripMember(tripData)
+        && !tripData.get('viewerUids', []).hasAny([request.auth.uid]);
+    }
+
     // =========================================================
     // USER PROFILE
     // =========================================================
@@ -273,6 +282,10 @@ service cloud.firestore {
         return isTripMember(bucketTrip());
       }
 
+      function bucketEditor() {
+        return isTripEditor(bucketTrip());
+      }
+
       function bucketOwner() {
         return verifiedUser()
           && bucketTrip().get('ownerUid', '') == request.auth.uid;
@@ -392,7 +405,7 @@ service cloud.firestore {
       // Trip categories of the new sections, like bucketCategories (v1.39.0).
       match /sectionCategories/{categoryId} {
         allow get, list: if sectionMember();
-        allow create: if sectionMember()
+        allow create: if sectionEditor()
           && categoryId.matches('^[a-z0-9-]{1,80}$')
           && request.resource.data.keys().hasOnly(['label', 'createdByUid', 'createdAt'])
           && request.resource.data.keys().hasAll(['label', 'createdByUid', 'createdAt'])
@@ -406,7 +419,7 @@ service cloud.firestore {
 
       match /bucketCategories/{categoryId} {
         allow get, list: if bucketMember();
-        allow create: if bucketMember()
+        allow create: if bucketEditor()
           && categoryId.matches('^[a-z0-9-]{1,80}$')
           && request.resource.data.keys().hasOnly(['label','createdByUid','createdAt'])
           && request.resource.data.keys().hasAll(['label','createdByUid','createdAt'])
@@ -421,11 +434,11 @@ service cloud.firestore {
       match /bucketList/{activityId} {
         allow get, list: if bucketMember();
 
-        allow create: if bucketMember()
+        allow create: if bucketEditor()
           && validBucketActivity(request.resource.data)
           && request.resource.data.createdByUid == request.auth.uid;
 
-        allow update: if bucketMember()
+        allow update: if bucketEditor()
           && validBucketActivity(request.resource.data)
           && request.resource.data.diff(resource.data)
             .affectedKeys().hasOnly([
@@ -447,7 +460,7 @@ service cloud.firestore {
         match /votes/{voteUid} {
           allow get, list: if bucketMember();
 
-          allow create, update: if bucketMember()
+          allow create, update: if bucketEditor()
             && voteUid == request.auth.uid
             && exists(
               /databases/$(database)/documents/trips/$(tripId)/bucketList/$(activityId)
@@ -469,7 +482,7 @@ service cloud.firestore {
         match /deletionRequests/{requestUid} {
           allow get, list: if bucketMember();
 
-          allow create: if bucketMember()
+          allow create: if bucketEditor()
             && requestUid == request.auth.uid
             && requestUid != bucketTrip().ownerUid
             && exists(
@@ -655,6 +668,10 @@ service cloud.firestore {
         return isTripMember(stayTrip());
       }
 
+      function stayEditor() {
+        return isTripEditor(stayTrip());
+      }
+
       function validStayDay(value) {
         return value is string
           && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
@@ -818,19 +835,19 @@ service cloud.firestore {
       match /stays/{stayId} {
         allow get, list: if stayMember();
 
-        allow create: if stayMember()
+        allow create: if stayEditor()
           && validStay(request.resource.data)
           && request.resource.data.createdByUid == request.auth.uid
           && request.resource.data.createdAt == request.time;
 
-        allow update: if stayMember()
+        allow update: if stayEditor()
           && validStay(request.resource.data)
           && request.resource.data.tripId == resource.data.tripId
           && request.resource.data.createdByUid
             == resource.data.createdByUid
           && request.resource.data.createdAt == resource.data.createdAt;
 
-        allow delete: if stayMember()
+        allow delete: if stayEditor()
           && (
             resource.data.createdByUid == request.auth.uid
             || stayTrip().get('ownerUid', '') == request.auth.uid
@@ -851,6 +868,10 @@ service cloud.firestore {
 
       function sectionMember() {
         return isTripMember(sectionTrip());
+      }
+
+      function sectionEditor() {
+        return isTripEditor(sectionTrip());
       }
 
       function sectionBase(data, required, allowed) {
@@ -982,20 +1003,20 @@ service cloud.firestore {
       }
 
       function sectionCreateOk(data) {
-        return sectionMember()
+        return sectionEditor()
           && data.createdByUid == request.auth.uid
           && data.createdAt == request.time;
       }
 
       function sectionUpdateOk(data) {
-        return sectionMember()
+        return sectionEditor()
           && data.tripId == resource.data.tripId
           && data.createdByUid == resource.data.createdByUid
           && data.createdAt == resource.data.createdAt;
       }
 
       function sectionDeleteOk() {
-        return sectionMember()
+        return sectionEditor()
           && (
             resource.data.createdByUid == request.auth.uid
             || sectionTrip().get('ownerUid', '') == request.auth.uid

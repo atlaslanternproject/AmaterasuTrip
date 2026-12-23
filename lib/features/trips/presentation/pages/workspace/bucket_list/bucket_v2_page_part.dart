@@ -114,11 +114,16 @@ extension _BucketV2Page on _TripBucketListPageState {
       title: _l.glossBucketList,
       showBack: false,
       subtitle: _bucketSummaryV2(),
-      action: amaterasuHeaderAdd(
-        context,
-        keyPrefix: 'bucket',
-        label: _l.bucketAddV2,
-        onAdd: add,
+      // Giro 11 (G): not for "Solo lettura".
+      action: TripCanGate.wrap(
+        widget.tripId,
+        TripAction.addEdit,
+        amaterasuHeaderAdd(
+          context,
+          keyPrefix: 'bucket',
+          label: _l.bucketAddV2,
+          onAdd: add,
+        ),
       ),
       actions: amaterasuFiltriRigaEnabled
           ? [_bucketPageMenu()]
@@ -158,11 +163,15 @@ extension _BucketV2Page on _TripBucketListPageState {
       errorText: _l.bucketLoadFailed,
       onRetry: _refresh,
       onAdd: add,
-      floatingAdd: amaterasuFloatingAdd(
-        context,
-        keyPrefix: 'bucket',
-        label: _l.bucketAddV2,
-        onAdd: add,
+      floatingAdd: TripCanGate.wrap(
+        widget.tripId,
+        TripAction.addEdit,
+        amaterasuFloatingAdd(
+          context,
+          keyPrefix: 'bucket',
+          label: _l.bucketAddV2,
+          onAdd: add,
+        ),
       ),
       maxWidth: AmaterasuLayout.wideMaxWidth,
       empty: TripSectionEmpty(

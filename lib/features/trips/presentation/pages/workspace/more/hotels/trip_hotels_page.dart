@@ -6,6 +6,8 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_nights.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -149,11 +151,16 @@ class TripHotelsPage extends ConsumerWidget {
         items: stays,
         errorText: l10n.staysLoadError,
         onAdd: () => openEditor(),
-        floatingAdd: amaterasuFloatingAdd(
-          context,
-          keyPrefix: 'stays',
-          label: l10n.staysAdd,
-          onAdd: () => openEditor(),
+        // Giro 11 (G): not for "Solo lettura".
+        floatingAdd: TripCanGate.wrap(
+          tripId,
+          TripAction.addEdit,
+          amaterasuFloatingAdd(
+            context,
+            keyPrefix: 'stays',
+            label: l10n.staysAdd,
+            onAdd: () => openEditor(),
+          ),
         ),
         maxWidth: AmaterasuLayout.wideMaxWidth,
         empty: TripStaysEmpty(onAdd: () => openEditor()),

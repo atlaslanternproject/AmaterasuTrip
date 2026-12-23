@@ -41,6 +41,8 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_hover.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 
 part 'trip_section_list_body.dart';
 part 'trip_section_list_detail.dart';
@@ -186,6 +188,10 @@ class _TripSectionListState<T extends TripSectionItem>
     }
     final keyPrefix = widget.keyPrefix;
     final items = widget.items;
+    // Giro 11 (G): redraw when the role changes.
+    if (items.isNotEmpty) {
+      ref.watch(tripCanProvider((items.first.tripId, TripAction.addEdit)));
+    }
     final view = widget.view;
     final header = widget.header;
     final onOpen = widget.onOpen;

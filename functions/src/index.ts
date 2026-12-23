@@ -24,6 +24,10 @@ export {
   saveMyTripOrganizationalProfile,
 } from "./trip-members/save-my-trip-organizational-profile";
 export {removeTripMember} from "./trip-members/remove-trip-member";
+export {setTripMemberRole} from "./trip-members/set-trip-member-role";
+export {
+  transferTripOwnership,
+} from "./trip-members/transfer-trip-ownership";
 
 export {
   setTripStatus,

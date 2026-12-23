@@ -17344,6 +17344,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, select, 1{first link} 2{second link} 3{third link} 4{fourth link} other{another link}}'**
   String sectionsLinkNthL(String n);
+
+  /// No description provided for @tripRolesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles and permissions'**
+  String get tripRolesTitle;
+
+  /// No description provided for @tripRolesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What everyone can do in the trip'**
+  String get tripRolesSubtitle;
+
+  /// No description provided for @tripRolesOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser'**
+  String get tripRolesOrganizer;
+
+  /// No description provided for @tripRolesEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Can edit'**
+  String get tripRolesEditor;
+
+  /// No description provided for @tripRolesViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get tripRolesViewer;
+
+  /// No description provided for @tripRolesOneOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip always has one organiser. They can pass the role to someone else before leaving.'**
+  String get tripRolesOneOrganizer;
+
+  /// No description provided for @tripRolesActView.
+  ///
+  /// In en, this message translates to:
+  /// **'See the whole trip'**
+  String get tripRolesActView;
+
+  /// No description provided for @tripRolesActAddEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add and edit items'**
+  String get tripRolesActAddEdit;
+
+  /// No description provided for @tripRolesActDeleteOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete own items'**
+  String get tripRolesActDeleteOwn;
+
+  /// No description provided for @tripRolesActDeleteOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete items of others'**
+  String get tripRolesActDeleteOthers;
+
+  /// No description provided for @tripRolesActAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expenses'**
+  String get tripRolesActAddExpense;
+
+  /// No description provided for @tripRolesActDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide changes to expenses'**
+  String get tripRolesActDecide;
+
+  /// No description provided for @tripRolesActInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get tripRolesActInvite;
+
+  /// No description provided for @tripRolesActRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Change roles'**
+  String get tripRolesActRoles;
+
+  /// No description provided for @tripRolesActSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip settings'**
+  String get tripRolesActSettings;
+
+  /// No description provided for @tripRolesActClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close or delete the trip'**
+  String get tripRolesActClose;
+
+  /// No description provided for @tripRolesActExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the report'**
+  String get tripRolesActExport;
+
+  /// No description provided for @tripRolesYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get tripRolesYes;
+
+  /// No description provided for @tripRolesNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get tripRolesNo;
+
+  /// No description provided for @tripRolesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles and permissions'**
+  String get tripRolesOpen;
+
+  /// No description provided for @tripRolesChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role of {name}'**
+  String tripRolesChooseTitle(String name);
+
+  /// No description provided for @tripRolesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Role changed.'**
+  String get tripRolesChanged;
+
+  /// No description provided for @tripRolesPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the organiser role'**
+  String get tripRolesPass;
+
+  /// No description provided for @tripRolesPassConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will become the organiser and you will be able to edit. Continue?'**
+  String tripRolesPassConfirm(String name);
+
+  /// No description provided for @tripRolesPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'The organiser is now {name}.'**
+  String tripRolesPassed(String name);
+
+  /// No description provided for @tripRolesError.
+  ///
+  /// In en, this message translates to:
+  /// **'The role could not be changed. Try again.'**
+  String get tripRolesError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -39,7 +39,11 @@ class TripSettingsPage extends ConsumerWidget {
             : l10n.tripSettingsInformationSubtitle,
         icon: Icons.info_outline_rounded,
         route: '/trips/$tripId/settings/information',
-        permission: TripPermission.viewInformation,
+        // Giro 11 (G, 2.1.0): editing the trip is for the organiser only
+        // (as the server); the others see it in the trip Home.
+        permission: amaterasuRuoliEnabled
+            ? TripPermission.editInformation
+            : TripPermission.viewInformation,
       ),
       // Giro 11 (E3): Viaggiatori has one road only, Altro > Viaggiatori.
       if (!amaterasuImpostazioniUnicheEnabled)

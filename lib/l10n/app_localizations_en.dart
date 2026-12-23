@@ -9701,4 +9701,88 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tripRolesTitle => 'Roles and permissions';
+
+  @override
+  String get tripRolesSubtitle => 'What everyone can do in the trip';
+
+  @override
+  String get tripRolesOrganizer => 'Organiser';
+
+  @override
+  String get tripRolesEditor => 'Can edit';
+
+  @override
+  String get tripRolesViewer => 'Read only';
+
+  @override
+  String get tripRolesOneOrganizer => 'A trip always has one organiser. They can pass the role to someone else before leaving.';
+
+  @override
+  String get tripRolesActView => 'See the whole trip';
+
+  @override
+  String get tripRolesActAddEdit => 'Add and edit items';
+
+  @override
+  String get tripRolesActDeleteOwn => 'Delete own items';
+
+  @override
+  String get tripRolesActDeleteOthers => 'Delete items of others';
+
+  @override
+  String get tripRolesActAddExpense => 'Add expenses';
+
+  @override
+  String get tripRolesActDecide => 'Decide changes to expenses';
+
+  @override
+  String get tripRolesActInvite => 'Invite people';
+
+  @override
+  String get tripRolesActRoles => 'Change roles';
+
+  @override
+  String get tripRolesActSettings => 'Trip settings';
+
+  @override
+  String get tripRolesActClose => 'Close or delete the trip';
+
+  @override
+  String get tripRolesActExport => 'Export the report';
+
+  @override
+  String get tripRolesYes => 'Yes';
+
+  @override
+  String get tripRolesNo => 'No';
+
+  @override
+  String get tripRolesOpen => 'Roles and permissions';
+
+  @override
+  String tripRolesChooseTitle(String name) {
+    return 'Role of $name';
+  }
+
+  @override
+  String get tripRolesChanged => 'Role changed.';
+
+  @override
+  String get tripRolesPass => 'Pass the organiser role';
+
+  @override
+  String tripRolesPassConfirm(String name) {
+    return '$name will become the organiser and you will be able to edit. Continue?';
+  }
+
+  @override
+  String tripRolesPassed(String name) {
+    return 'The organiser is now $name.';
+  }
+
+  @override
+  String get tripRolesError => 'The role could not be changed. Try again.';
 }

@@ -9707,4 +9707,88 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tripRolesTitle => 'Ruoli e privilegi';
+
+  @override
+  String get tripRolesSubtitle => 'Cosa può fare ognuno nel viaggio';
+
+  @override
+  String get tripRolesOrganizer => 'Organizzatore';
+
+  @override
+  String get tripRolesEditor => 'Può modificare';
+
+  @override
+  String get tripRolesViewer => 'Solo lettura';
+
+  @override
+  String get tripRolesOneOrganizer => 'Il viaggio ha sempre un solo organizzatore. Può passare il ruolo a un altro prima di uscire.';
+
+  @override
+  String get tripRolesActView => 'Vedere tutto il viaggio';
+
+  @override
+  String get tripRolesActAddEdit => 'Aggiungere e modificare voci';
+
+  @override
+  String get tripRolesActDeleteOwn => 'Eliminare le proprie voci';
+
+  @override
+  String get tripRolesActDeleteOthers => 'Eliminare voci degli altri';
+
+  @override
+  String get tripRolesActAddExpense => 'Aggiungere spese';
+
+  @override
+  String get tripRolesActDecide => 'Decidere le modifiche alle spese';
+
+  @override
+  String get tripRolesActInvite => 'Invitare persone';
+
+  @override
+  String get tripRolesActRoles => 'Cambiare i ruoli';
+
+  @override
+  String get tripRolesActSettings => 'Impostazioni del viaggio';
+
+  @override
+  String get tripRolesActClose => 'Chiudere o eliminare il viaggio';
+
+  @override
+  String get tripRolesActExport => 'Esportare il report';
+
+  @override
+  String get tripRolesYes => 'Sì';
+
+  @override
+  String get tripRolesNo => 'No';
+
+  @override
+  String get tripRolesOpen => 'Ruoli e privilegi';
+
+  @override
+  String tripRolesChooseTitle(String name) {
+    return 'Ruolo di $name';
+  }
+
+  @override
+  String get tripRolesChanged => 'Ruolo cambiato.';
+
+  @override
+  String get tripRolesPass => 'Passa il ruolo di Organizzatore';
+
+  @override
+  String tripRolesPassConfirm(String name) {
+    return '$name diventerà Organizzatore e tu potrai modificare. Continuare?';
+  }
+
+  @override
+  String tripRolesPassed(String name) {
+    return 'Ora l\'Organizzatore è $name.';
+  }
+
+  @override
+  String get tripRolesError => 'Non è stato possibile cambiare il ruolo. Riprova.';
 }

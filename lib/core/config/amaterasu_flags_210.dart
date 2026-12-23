@@ -1,0 +1,13 @@
+// Interruttori della 2.1.0 (giro 11, Parte 2): SPENTI di serie, accesi solo
+// nella build di anteprima con --dart-define=AMATERASU_210=true. Il sito
+// vero non cambia finché Yato non li accende. Importare sempre
+// amaterasu_flags.dart, che riesporta questo file.
+
+/// Tutte le novità della 2.1.0 insieme (solo anteprima).
+const bool amaterasu210 = bool.fromEnvironment('AMATERASU_210');
+
+/// G: ruoli Organizzatore / Può modificare / Solo lettura, pagina "Ruoli e
+/// privilegi", cambio di ruolo e passaggio dell'Organizzatore. Prima di
+/// accenderlo vanno pubblicate le functions e le regole del blocco G
+/// (docs/v2.0.0/GIRO11-PARTE2-FATTO.md).
+const bool amaterasuRuoliEnabled = amaterasu210;

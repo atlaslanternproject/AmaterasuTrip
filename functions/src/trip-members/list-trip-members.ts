@@ -1,5 +1,6 @@
 import {getFirestore} from "firebase-admin/firestore";
 import {noteAppCheck} from "../shared/app-check-monitor";
+import {tripRoleOf} from "../shared/trip-permissions";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 const db = getFirestore();
@@ -89,6 +90,8 @@ export const listTripMembers = onCall(async (request) => {
           typeof memberData.role === "string" ?
             memberData.role :
             "traveler",
+          // Giro 11 (G): organizer, editor or viewer from the trip.
+          tripRole: tripRoleOf(tripData, memberUid),
           joinedAt:
           memberData.joinedAt?.toMillis?.() ?? null,
 

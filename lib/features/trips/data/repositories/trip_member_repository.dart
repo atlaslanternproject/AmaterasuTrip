@@ -135,4 +135,25 @@ class TripMemberRepository {
       leftTrip: data['leftTrip'] == true,
     );
   }
+
+  /// Giro 11 (G, 2.1.0): [role] is 'editor' (Può modificare) or
+  /// 'viewer' (Solo lettura); only the organiser may change it.
+  Future<void> setRole({
+    required String tripId,
+    required String targetUid,
+    required String role,
+  }) => _functions.httpsCallable('setTripMemberRole').call<void>({
+    'tripId': tripId,
+    'targetUid': targetUid,
+    'role': role,
+  });
+
+  /// Giro 11 (G): the organiser passes the role and becomes an editor.
+  Future<void> transferOwnership({
+    required String tripId,
+    required String targetUid,
+  }) => _functions.httpsCallable('transferTripOwnership').call<void>({
+    'tripId': tripId,
+    'targetUid': targetUid,
+  });
 }

@@ -44,6 +44,9 @@ flutter_analyze() { flutter analyze; }
 # in tutte e due.
 flutter_tests() { flutter test; }
 flutter_tests_off() { flutter test --dart-define=AMATERASU_ANTEPRIMA=false; }
+# Giro 11, Parte 2: le novità della 2.1.0 (spente di serie) accese, come
+# nella build di anteprima.
+flutter_tests_210() { flutter test --dart-define=AMATERASU_210=true; }
 l10n_check() { dart run tool/check_l10n.dart; }
 functions_lint() { npm --prefix functions run lint; }
 functions_build() { npm --prefix functions run build; }
@@ -62,7 +65,8 @@ node_tests() {
     functions/test/audit-changes.test.cjs \
     functions/test/budget-spending.test.cjs \
     functions/test/budget-spending-backfill.test.cjs \
-    functions/test/app-check-monitor.test.cjs || return 1
+    functions/test/app-check-monitor.test.cjs \
+    functions/test/trip-permissions.test.cjs || return 1
   # Questi test ricevono il percorso del file compilato come argomento.
   node functions/test/account-deletion-cleanup-orchestrator.test.cjs \
     "$lib/account-deletion-cleanup-orchestrator.js" || return 1
@@ -154,6 +158,7 @@ step "flutter pub get e gen-l10n" flutter_pub_get
 step "flutter analyze" flutter_analyze
 step "flutter test (novità accese)" flutter_tests
 step "flutter test (novità spente)" flutter_tests_off
+step "flutter test (novità 2.1.0 accese)" flutter_tests_210
 step "controllo traduzioni (l10n)" l10n_check
 step "functions: lint" functions_lint
 step "functions: build" functions_build

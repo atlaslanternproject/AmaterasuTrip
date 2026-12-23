@@ -10,6 +10,17 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
+
+### G - Ruoli e privilegi (v21/ruoli-privilegi, 2.1.0+239)
+Esiste già? Sì: TripAccessPolicy (app), isTripMember (functions e
+regole), members/{uid}.role. Nuovo: tabella unica shared/trip-permissions.json
+con i suoi tre gemelli (Dart, TS, regole) e i test che li confrontano;
+viewerUids nel viaggio (chi manca = Può modificare, nessun dato da
+cambiare); functions setTripMemberRole e transferTripOwnership; pagina
+Ruoli e privilegi; TripCanGate per i "+". Test: trip_roles_test,
+trip-permissions.test.cjs, rules-tests/sections/roles.test.mjs.
+
 ## Giro 11 (23/12/2026), Parte 1 = 2.0.1
 
 ### F - Ultimi 6 (fix/ultimi-6, 2.0.1+238)

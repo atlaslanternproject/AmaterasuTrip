@@ -33,6 +33,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
+import 'trip_member_role_actions.dart';
 
 part 'trip_travellers_invite_link.dart';
 part 'trip_travellers_invite_manage.dart';
@@ -164,6 +166,19 @@ class _TripTravellersSettingsPageState
                       ),
                       const SizedBox(height: AmaterasuSpacing.legacy10),
                       _members(l10n, membersAsync, access),
+                      // Giro 11 (G, 2.1.0): the table of the roles.
+                      if (amaterasuRuoliEnabled) ...[
+                        const SizedBox(height: AmaterasuSpacing.md),
+                        AmaterasuSettingsTile(
+                          key: const Key('travellers-roles'),
+                          icon: Icons.admin_panel_settings_rounded,
+                          title: l10n.tripRolesOpen,
+                          subtitle: l10n.tripRolesSubtitle,
+                          onTap: () => context.push(
+                            '/trips/${widget.tripId}/more/travellers/roles',
+                          ),
+                        ),
+                      ],
                       if (v2) ...[
                         const SizedBox(height: AmaterasuSpacing.lg),
                         invite,

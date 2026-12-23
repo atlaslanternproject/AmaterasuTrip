@@ -36,7 +36,9 @@ export const requestBudgetCancellation = onCall(
       .collection("budgetSharedExpenses").doc(expenseId);
     const cancelRef = expenseRef.collection("cancellation").doc("current");
     await db.runTransaction(async (tx) => {
-      const active = await checkBudgetMembership(tx, tripId, uid);
+      const active = await checkBudgetMembership(
+        tx, tripId, uid, "addExpense",
+      );
       const expense = await tx.get(expenseRef);
       const previous = await tx.get(cancelRef);
       if (!expense.exists) {
