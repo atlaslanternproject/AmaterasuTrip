@@ -28,6 +28,13 @@ export {setTripMemberRole} from "./trip-members/set-trip-member-role";
 export {
   transferTripOwnership,
 } from "./trip-members/transfer-trip-ownership";
+// Giro 11, J (2.1.0): inviti leggibili e link di sola lettura.
+export {createReadableLink} from "./trip-links/create-readable-link";
+export {revokeReadableLink} from "./trip-links/revoke-readable-link";
+export {getReadableLinks} from "./trip-links/get-readable-links";
+export {requestTripJoin} from "./trip-links/request-trip-join";
+export {decideTripJoin} from "./trip-links/decide-trip-join";
+export {getTripView} from "./trip-links/get-trip-view";
 
 export {
   setTripStatus,

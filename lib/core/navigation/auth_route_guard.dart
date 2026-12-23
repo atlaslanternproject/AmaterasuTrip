@@ -1,6 +1,8 @@
 // Regole di accesso alle rotte: decide dove mandare l'utente
 // in base a login, email verificata e username.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'invite_auth_return.dart';
 
 abstract final class AuthRouteGuard {
@@ -15,7 +17,15 @@ abstract final class AuthRouteGuard {
     final isVerifyEmail = matchedLocation == '/verify-email';
     final isGoogleAuth = matchedLocation == '/google-auth';
     final isCreateUsername = matchedLocation == '/create-username';
-    final isTripInvite = matchedLocation.startsWith('/trip-invite/');
+    // Giro 11, J (2.1.0): /invito/... like the old invite, /vedi/... open
+    // to everyone (read-only trip without an account).
+    final isTripInvite =
+        matchedLocation.startsWith('/trip-invite/') ||
+        (amaterasuLinkLeggibiliEnabled &&
+            matchedLocation.startsWith('/invito/'));
+    if (amaterasuLinkLeggibiliEnabled && matchedLocation.startsWith('/vedi/')) {
+      return null;
+    }
 
     final returnTo = InviteAuthReturn.normalize(
       uri.queryParameters['returnTo'],

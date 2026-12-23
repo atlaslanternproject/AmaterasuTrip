@@ -16,3 +16,9 @@ const bool amaterasuRuoliEnabled = amaterasu210;
 /// (Spese, Ricordi/<data>, Prenotazioni), solo per l'Organizzatore con la
 /// cartella creata dall'app. Nessun file passa da Firebase.
 const bool amaterasuDriveCaricaEnabled = amaterasu210;
+
+/// J: inviti leggibili (/invito/giappone-2027-volpe-blu, con approvazione
+/// dell'Organizzatore) e link di sola lettura (/vedi/...) senza account.
+/// Prima di accenderlo nel sito vero vanno pubblicate le functions del
+/// blocco J (docs/v2.0.0/GIRO11-PARTE2-FATTO.md).
+const bool amaterasuLinkLeggibiliEnabled = amaterasu210;

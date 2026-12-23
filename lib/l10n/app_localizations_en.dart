@@ -9812,4 +9812,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get driveUploadKeepsFiles => 'Files you uploaded to the Drive folder stay there: the app does not delete them.';
+
+  @override
+  String get readableLinksOpen => 'Readable links';
+
+  @override
+  String get readableLinksSubtitle => 'An invite with easy words and a read-only link';
+
+  @override
+  String get readableLinksInviteTitle => 'Readable invite';
+
+  @override
+  String get readableLinksInviteHint => 'Whoever opens it asks to join and you approve. It does not expire: you can regenerate or revoke it.';
+
+  @override
+  String get readableLinksCreateInvite => 'Create the invite';
+
+  @override
+  String get readableLinksRegenerate => 'Regenerate';
+
+  @override
+  String get readableLinksRevoke => 'Revoke';
+
+  @override
+  String get readableLinksCopy => 'Copy';
+
+  @override
+  String get readableLinksCopied => 'Link copied.';
+
+  @override
+  String get readableLinksRequestsTitle => 'Asking to join';
+
+  @override
+  String get readableLinksNoRequests => 'No pending requests.';
+
+  @override
+  String get readableLinksApprove => 'Approve';
+
+  @override
+  String get readableLinksReject => 'Reject';
+
+  @override
+  String get readableLinksViewTitle => 'Read-only link';
+
+  @override
+  String get readableLinksViewHint => 'Opens without an account. Expenses and notes are never in it.';
+
+  @override
+  String get readableLinksPartItinerary => 'Itinerary';
+
+  @override
+  String get readableLinksPartStays => 'Stays and transport';
+
+  @override
+  String get readableLinksPartBucket => 'Bucket list';
+
+  @override
+  String get readableLinksPartCodes => 'Booking codes';
+
+  @override
+  String get readableLinksCreateView => 'Create the link';
+
+  @override
+  String get readableLinksNewView => 'New link with these parts';
+
+  @override
+  String get readableLinksDisable => 'Turn off link';
+
+  @override
+  String get readableLinksOffTitle => 'Turn off the link?';
+
+  @override
+  String get readableLinksOffBody => 'People with this link will not be able to use it any more.';
+
+  @override
+  String get readableLinksError => 'That did not work. Try again.';
+
+  @override
+  String get readableInviteTitle => 'Trip invite';
+
+  @override
+  String get readableInviteBody => 'Ask to join: the organiser gets the request and approves you.';
+
+  @override
+  String get readableInviteAsk => 'Ask to join';
+
+  @override
+  String get readableInviteLogin => 'Sign in to ask to join';
+
+  @override
+  String readableInviteSent(String name) {
+    return 'Request sent for “$name”. When the organiser approves you, the trip shows up among yours.';
+  }
+
+  @override
+  String get readableInviteNotFound => 'This invite does not exist or is no longer active.';
+
+  @override
+  String get readableInviteAlready => 'You are already in this trip.';
+
+  @override
+  String get readableInviteTooMany => 'Too many attempts. Try again in an hour.';
+
+  @override
+  String get tripViewTitle => 'Read-only trip';
+
+  @override
+  String get tripViewNotFound => 'This link does not exist or was turned off.';
+
+  @override
+  String get tripViewEmpty => 'Nothing to show.';
 }

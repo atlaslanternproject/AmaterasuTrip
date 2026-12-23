@@ -9818,4 +9818,114 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get driveUploadKeepsFiles => 'Se hai caricato file nella cartella Drive, restano lì: l’app non li cancella.';
+
+  @override
+  String get readableLinksOpen => 'Link leggibili';
+
+  @override
+  String get readableLinksSubtitle => 'Invito con parole facili e link di sola lettura';
+
+  @override
+  String get readableLinksInviteTitle => 'Invito leggibile';
+
+  @override
+  String get readableLinksInviteHint => 'Chi lo apre chiede di entrare e lo approvi tu. Non scade: puoi rigenerarlo o revocarlo.';
+
+  @override
+  String get readableLinksCreateInvite => 'Crea l’invito';
+
+  @override
+  String get readableLinksRegenerate => 'Rigenera';
+
+  @override
+  String get readableLinksRevoke => 'Revoca';
+
+  @override
+  String get readableLinksCopy => 'Copia';
+
+  @override
+  String get readableLinksCopied => 'Link copiato.';
+
+  @override
+  String get readableLinksRequestsTitle => 'Chiedono di entrare';
+
+  @override
+  String get readableLinksNoRequests => 'Nessuna richiesta in attesa.';
+
+  @override
+  String get readableLinksApprove => 'Approva';
+
+  @override
+  String get readableLinksReject => 'Rifiuta';
+
+  @override
+  String get readableLinksViewTitle => 'Link di sola lettura';
+
+  @override
+  String get readableLinksViewHint => 'Si apre senza account. Spese e note non ci sono mai.';
+
+  @override
+  String get readableLinksPartItinerary => 'Itinerario';
+
+  @override
+  String get readableLinksPartStays => 'Alloggi e trasporti';
+
+  @override
+  String get readableLinksPartBucket => 'Bucket list';
+
+  @override
+  String get readableLinksPartCodes => 'Codici di prenotazione';
+
+  @override
+  String get readableLinksCreateView => 'Crea il link';
+
+  @override
+  String get readableLinksNewView => 'Nuovo link con queste parti';
+
+  @override
+  String get readableLinksDisable => 'Disattiva link';
+
+  @override
+  String get readableLinksOffTitle => 'Disattivare il link?';
+
+  @override
+  String get readableLinksOffBody => 'Chi ha questo link non potrà più usarlo.';
+
+  @override
+  String get readableLinksError => 'Non è stato possibile completare. Riprova.';
+
+  @override
+  String get readableInviteTitle => 'Invito al viaggio';
+
+  @override
+  String get readableInviteBody => 'Chiedi di entrare: l’organizzatore riceve la richiesta e ti approva.';
+
+  @override
+  String get readableInviteAsk => 'Chiedi di entrare';
+
+  @override
+  String get readableInviteLogin => 'Accedi per chiedere di entrare';
+
+  @override
+  String readableInviteSent(String name) {
+    return 'Richiesta inviata per «$name». Quando l’organizzatore ti approva, il viaggio compare tra i tuoi.';
+  }
+
+  @override
+  String get readableInviteNotFound => 'Questo invito non esiste o non è più attivo.';
+
+  @override
+  String get readableInviteAlready => 'Fai già parte di questo viaggio.';
+
+  @override
+  String get readableInviteTooMany => 'Troppi tentativi. Riprova tra un’ora.';
+
+  @override
+  String get tripViewTitle => 'Viaggio in sola lettura';
+
+  @override
+  String get tripViewNotFound => 'Questo link non esiste o è stato disattivato.';
+
+  @override
+  String get tripViewEmpty => 'Niente da mostrare.';
 }

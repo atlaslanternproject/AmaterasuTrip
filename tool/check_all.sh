@@ -66,7 +66,8 @@ node_tests() {
     functions/test/budget-spending.test.cjs \
     functions/test/budget-spending-backfill.test.cjs \
     functions/test/app-check-monitor.test.cjs \
-    functions/test/trip-permissions.test.cjs || return 1
+    functions/test/trip-permissions.test.cjs \
+    functions/test/link-helpers.test.cjs || return 1
   # Questi test ricevono il percorso del file compilato come argomento.
   node functions/test/account-deletion-cleanup-orchestrator.test.cjs \
     "$lib/account-deletion-cleanup-orchestrator.js" || return 1
@@ -122,6 +123,14 @@ emu_declared_payment() {
 
 # Regola dei 3 giorni (Spese v2): settleBudgetRevision e approveBudgetRevision
 # con lo stesso blocco che applica la modifica.
+# Giro 11, G e J (2.1.0): functions dei ruoli e dei link leggibili.
+emu_roles_links() {
+  FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
+    firebase emulators:exec --config "$EMU_CONFIG" \
+    --project demo-amaterasu-links --only firestore,auth,functions \
+    "node functions/test/roles-and-links.emulator.cjs"
+}
+
 emu_settle_revision() {
   FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
     firebase emulators:exec --config "$EMU_CONFIG" \
@@ -170,6 +179,7 @@ step "emulatore: regole Storage" emu_storage_rules
 step "emulatore: regole Firestore e soggiorni" emu_firestore_rules
 step "emulatore: segna come pagato" emu_declared_payment
 step "emulatore: regola dei 3 giorni" emu_settle_revision
+step "emulatore: ruoli e link leggibili (2.1.0)" emu_roles_links
 step "emulatore: cancellazione account e dati di viaggio" emu_account_deletion
 step "emulatore: deleteTrip e copertine" emu_delete_trip_storage
 step "emulatore: deleteTrip con Storage in errore" emu_delete_trip_storage_down

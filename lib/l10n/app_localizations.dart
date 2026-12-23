@@ -17554,6 +17554,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Files you uploaded to the Drive folder stay there: the app does not delete them.'**
   String get driveUploadKeepsFiles;
+
+  /// No description provided for @readableLinksOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable links'**
+  String get readableLinksOpen;
+
+  /// No description provided for @readableLinksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An invite with easy words and a read-only link'**
+  String get readableLinksSubtitle;
+
+  /// No description provided for @readableLinksInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable invite'**
+  String get readableLinksInviteTitle;
+
+  /// No description provided for @readableLinksInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever opens it asks to join and you approve. It does not expire: you can regenerate or revoke it.'**
+  String get readableLinksInviteHint;
+
+  /// No description provided for @readableLinksCreateInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the invite'**
+  String get readableLinksCreateInvite;
+
+  /// No description provided for @readableLinksRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get readableLinksRegenerate;
+
+  /// No description provided for @readableLinksRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get readableLinksRevoke;
+
+  /// No description provided for @readableLinksCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get readableLinksCopy;
+
+  /// No description provided for @readableLinksCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied.'**
+  String get readableLinksCopied;
+
+  /// No description provided for @readableLinksRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking to join'**
+  String get readableLinksRequestsTitle;
+
+  /// No description provided for @readableLinksNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests.'**
+  String get readableLinksNoRequests;
+
+  /// No description provided for @readableLinksApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get readableLinksApprove;
+
+  /// No description provided for @readableLinksReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get readableLinksReject;
+
+  /// No description provided for @readableLinksViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only link'**
+  String get readableLinksViewTitle;
+
+  /// No description provided for @readableLinksViewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens without an account. Expenses and notes are never in it.'**
+  String get readableLinksViewHint;
+
+  /// No description provided for @readableLinksPartItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Itinerary'**
+  String get readableLinksPartItinerary;
+
+  /// No description provided for @readableLinksPartStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays and transport'**
+  String get readableLinksPartStays;
+
+  /// No description provided for @readableLinksPartBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list'**
+  String get readableLinksPartBucket;
+
+  /// No description provided for @readableLinksPartCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking codes'**
+  String get readableLinksPartCodes;
+
+  /// No description provided for @readableLinksCreateView.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the link'**
+  String get readableLinksCreateView;
+
+  /// No description provided for @readableLinksNewView.
+  ///
+  /// In en, this message translates to:
+  /// **'New link with these parts'**
+  String get readableLinksNewView;
+
+  /// No description provided for @readableLinksDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off link'**
+  String get readableLinksDisable;
+
+  /// No description provided for @readableLinksOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the link?'**
+  String get readableLinksOffTitle;
+
+  /// No description provided for @readableLinksOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People with this link will not be able to use it any more.'**
+  String get readableLinksOffBody;
+
+  /// No description provided for @readableLinksError.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get readableLinksError;
+
+  /// No description provided for @readableInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip invite'**
+  String get readableInviteTitle;
+
+  /// No description provided for @readableInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join: the organiser gets the request and approves you.'**
+  String get readableInviteBody;
+
+  /// No description provided for @readableInviteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get readableInviteAsk;
+
+  /// No description provided for @readableInviteLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to ask to join'**
+  String get readableInviteLogin;
+
+  /// No description provided for @readableInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent for “{name}”. When the organiser approves you, the trip shows up among yours.'**
+  String readableInviteSent(String name);
+
+  /// No description provided for @readableInviteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite does not exist or is no longer active.'**
+  String get readableInviteNotFound;
+
+  /// No description provided for @readableInviteAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in this trip.'**
+  String get readableInviteAlready;
+
+  /// No description provided for @readableInviteTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in an hour.'**
+  String get readableInviteTooMany;
+
+  /// No description provided for @tripViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only trip'**
+  String get tripViewTitle;
+
+  /// No description provided for @tripViewNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This link does not exist or was turned off.'**
+  String get tripViewNotFound;
+
+  /// No description provided for @tripViewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show.'**
+  String get tripViewEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

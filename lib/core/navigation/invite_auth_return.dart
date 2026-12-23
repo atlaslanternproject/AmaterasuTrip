@@ -1,5 +1,8 @@
 // Ricorda la pagina dell'invito da cui l'utente è partito,
-// per riportarcelo dopo login o registrazione.
+// per riportarcelo dopo login o registrazione. Giro 11, J: anche l'invito
+// leggibile /invito/<parole>.
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 class InviteAuthReturn {
   const InviteAuthReturn._();
@@ -22,6 +25,15 @@ class InviteAuthReturn {
     }
 
     final segments = uri.pathSegments;
+
+    // Giro 11, J (2.1.0): readable invite /invito/<slug>, no token.
+    if (amaterasuLinkLeggibiliEnabled &&
+        segments.length == 2 &&
+        segments.first == 'invito' &&
+        RegExp(r'^[a-z0-9-]{3,90}$').hasMatch(segments[1]) &&
+        uri.query.isEmpty) {
+      return uri.toString();
+    }
 
     if (segments.length != 2 ||
         segments.first != 'trip-invite' ||

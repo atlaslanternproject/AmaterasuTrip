@@ -12,6 +12,13 @@ interruttore spento).
 
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
+### J - Link leggibili (v21/link-leggibili, 2.1.0+242)
+Esiste già? Invito con codice lungo (/invite/, resta com'è). Nuovo:
+functions in functions/src/trip-links (non pubblicate), pagine /invito,
+/vedi e "Link leggibili" dietro amaterasuLinkLeggibiliEnabled.
+Test: roles-and-links.emulator.cjs, link-helpers.test.cjs,
+readable-links.test.mjs (regole), readable_links_test (390 px, 200%).
+
 ### I - Collegamenti (v21/collegamenti, 2.1.0+241)
 Esiste già? Sì, tutto (1.124.0-1.125.0) dietro amaterasuSectionLinksEnabled;
 regole nel tag v2.0.0 pubblicato. Ora = amaterasu210 (solo anteprima).

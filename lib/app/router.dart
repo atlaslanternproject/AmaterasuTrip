@@ -23,6 +23,9 @@ import '../features/auth/presentation/pages/google_auth.dart';
 import '../features/trips/presentation/pages/trips_page.dart';
 import '../features/trips/presentation/pages/create_trip/create_trip_page.dart';
 import '../features/trips/presentation/pages/invite/trip_invite_page.dart';
+import '../features/trips/presentation/pages/invite/trip_readable_invite_page.dart';
+import '../features/trips/presentation/pages/view/trip_view_page.dart';
+import '../features/trips/presentation/pages/workspace/settings/travellers/links/trip_readable_links_page.dart';
 
 import '../features/trips/presentation/pages/workspace/overview/trip_overview_page.dart';
 import '../features/trips/presentation/pages/workspace/itinerary/trip_itinerary_page.dart';
@@ -164,6 +167,21 @@ final amaterasuRouter = GoRouter(
         return TripInvitePage(tripId: tripId, token: token);
       },
     ),
+
+    // Giro 11, J (2.1.0): invito leggibile e viaggio in sola lettura,
+    // anche senza account (AuthRouteGuard li lascia passare).
+    if (amaterasuLinkLeggibiliEnabled) ...[
+      GoRoute(
+        path: '/invito/:slug',
+        builder: (context, state) =>
+            TripReadableInvitePage(slug: state.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: '/vedi/:slug',
+        builder: (context, state) =>
+            TripViewPage(slug: state.pathParameters['slug']!),
+      ),
+    ],
 
     // ========================================================
     // APP GLOBALE
@@ -623,6 +641,13 @@ final amaterasuRouter = GoRouter(
           tripGoRoute(
             path: '/trips/:tripId/more/travellers/roles',
             builder: (context, state) => const TripRolesPage(),
+          ),
+        // Giro 11 (J, 2.1.0): readable invite and read-only link.
+        if (amaterasuLinkLeggibiliEnabled)
+          tripGoRoute(
+            path: '/trips/:tripId/more/travellers/links',
+            builder: (context, state) =>
+                TripReadableLinksPage(tripId: state.pathParameters['tripId']!),
           ),
 
         // ------------------------------------------------------
