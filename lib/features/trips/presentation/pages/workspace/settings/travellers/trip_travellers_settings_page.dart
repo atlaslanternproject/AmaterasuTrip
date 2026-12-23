@@ -117,7 +117,12 @@ class _TripTravellersSettingsPageState
               title: l10n.tripSettingsTravellers,
               subtitle: l10n.tripTravellersSettingsIntro,
               onBack: () {
-                context.go('/trips/${widget.tripId}/settings');
+                // Giro 11 (E3): back to Altro, where Viaggiatori lives.
+                context.go(
+                  amaterasuImpostazioniUnicheEnabled
+                      ? '/trips/${widget.tripId}/more'
+                      : '/trips/${widget.tripId}/settings',
+                );
               },
             ),
             Expanded(

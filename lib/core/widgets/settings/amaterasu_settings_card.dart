@@ -1,4 +1,5 @@
-// Card espandibile usata nelle pagine delle impostazioni.
+// Card espandibile usata nelle pagine delle impostazioni. Giro 11 (E1):
+// con amaterasuImpostazioniUnicheEnabled è AmaterasuSettingsTile.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
+import 'amaterasu_settings_tile.dart';
 
 class AmaterasuSettingsCard extends StatelessWidget {
   const AmaterasuSettingsCard({
@@ -47,6 +49,19 @@ class AmaterasuSettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Giro 11 (E1): the one settings card for every page.
+    if (amaterasuImpostazioniUnicheEnabled) {
+      final open = enabled && isExpanded && children.isNotEmpty;
+      return AmaterasuSettingsTile(
+        icon: icon,
+        title: title,
+        subtitle: subtitle,
+        onTap: onTap,
+        enabled: enabled,
+        expanded: open,
+        below: open ? Column(children: _withSpacing(children)) : null,
+      );
+    }
     final effectiveCardColor = enabled ? _cardColor : _disabledCardColor;
 
     final effectiveBorderColor = enabled ? _borderColor : _disabledBorderColor;

@@ -122,6 +122,8 @@ Cose da sapere sullo stile:
 - TripSectionListRow (lib/features/trips/sections/widgets/): la riga
   della vista Elenco, uguale in tutte le sezioni. AmaterasuPageMenu
   (lib/core/widgets/layout/): menu ⋮ degli strumenti della pagina.
+- AmaterasuSettingsTile (lib/core/widgets/settings/): l'unica card delle
+  impostazioni (freccia, interruttore, solo testo, spenta, rossa).
 
 ## Errori, interruttori e mascotte
 - AmaterasuErrorBox (lib/core/widgets/feedback/): riquadro di errore unico

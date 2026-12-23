@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
+import 'trip_invite_link_popup.dart';
 import 'package:amaterasutrip/features/trips/data/models/trip_cloud_archive.dart';
 import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_access.dart';
@@ -134,25 +136,35 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                         subtitle: l10n.tripPrivacyInviteLinkWithStatus(
                           inviteStatus,
                         ),
-                        onTap: () {
-                          context.go('/trips/$tripId/settings/travellers');
-                        },
+                        // Giro 11 (E3): a popup in the middle, not Viaggiatori.
+                        onTap: () => amaterasuImpostazioniUnicheEnabled
+                            ? showTripInviteLinkPopup(
+                                context,
+                                tripId: tripId,
+                                tripName: trip.name,
+                                status: inviteStatus,
+                              )
+                            : context.go('/trips/$tripId/settings/travellers'),
                         enabled: canManageInvitations,
                       ),
 
-                      const SizedBox(height: AmaterasuSpacing.legacy10),
+                      // Giro 11 (E3): Viaggiatori and Dati profilo led to the
+                      // same page: one road only, Altro > Viaggiatori.
+                      if (!amaterasuImpostazioniUnicheEnabled) ...[
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
 
-                      AmaterasuSettingsCard(
-                        icon: (amaterasuRoundedIconsEnabled
-                            ? Icons.group_rounded
-                            : Icons.group_outlined),
-                        title: l10n.tripPrivacyTravellers,
-                        subtitle: l10n.tripPrivacyTravellersSubtitle,
-                        onTap: () {
-                          context.go('/trips/$tripId/settings/travellers');
-                        },
-                        enabled: canViewTravellers,
-                      ),
+                        AmaterasuSettingsCard(
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.group_rounded
+                              : Icons.group_outlined),
+                          title: l10n.tripPrivacyTravellers,
+                          subtitle: l10n.tripPrivacyTravellersSubtitle,
+                          onTap: () {
+                            context.go('/trips/$tripId/settings/travellers');
+                          },
+                          enabled: canViewTravellers,
+                        ),
+                      ],
 
                       const SizedBox(height: AmaterasuSpacing.lg),
 
@@ -160,19 +172,21 @@ class TripPrivacySettingsPage extends ConsumerWidget {
 
                       const SizedBox(height: AmaterasuSpacing.sm),
 
-                      AmaterasuSettingsCard(
-                        icon: (amaterasuRoundedIconsEnabled
-                            ? Icons.badge_rounded
-                            : Icons.badge_outlined),
-                        title: l10n.tripPrivacyProfileData,
-                        subtitle: l10n.tripPrivacyProfileDataSubtitle,
-                        onTap: () {
-                          context.go('/trips/$tripId/settings/travellers');
-                        },
-                        enabled: canViewTravellers,
-                      ),
+                      if (!amaterasuImpostazioniUnicheEnabled) ...[
+                        AmaterasuSettingsCard(
+                          icon: (amaterasuRoundedIconsEnabled
+                              ? Icons.badge_rounded
+                              : Icons.badge_outlined),
+                          title: l10n.tripPrivacyProfileData,
+                          subtitle: l10n.tripPrivacyProfileDataSubtitle,
+                          onTap: () {
+                            context.go('/trips/$tripId/settings/travellers');
+                          },
+                          enabled: canViewTravellers,
+                        ),
 
-                      const SizedBox(height: AmaterasuSpacing.legacy10),
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
+                      ],
 
                       _PrivacyNoticeCard(
                         icon: (amaterasuRoundedIconsEnabled
@@ -351,6 +365,10 @@ class _PrivacyNoticeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Giro 11 (E1): the one settings card, text only.
+    if (amaterasuImpostazioniUnicheEnabled) {
+      return AmaterasuSettingsTile(icon: icon, title: title, subtitle: body);
+    }
     return Container(
       padding: const EdgeInsets.all(AmaterasuSpacing.md),
       decoration: BoxDecoration(

@@ -4,6 +4,7 @@
 // Con amaterasuSpacesV2Enabled le voci di ogni gruppo stanno in una card.
 
 import 'package:flutter/material.dart';
+import 'accessibility_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
@@ -36,25 +37,30 @@ class AccessibilityPage extends ConsumerWidget {
       String? subtitle,
       bool value,
       ValueChanged<bool> onChanged,
-    ) => SwitchListTile(
-      key: Key('access-$key'),
-      contentPadding: EdgeInsets.zero,
-      value: value,
-      onChanged: onChanged,
-      title: Text(
-        title,
-        style: const TextStyle(color: AmaterasuColors.textPrimary),
-      ),
-      subtitle: subtitle == null
-          ? null
-          : Text(
-              subtitle,
-              style: const TextStyle(color: AmaterasuColors.textSecondary),
+    ) => amaterasuImpostazioniUnicheEnabled
+        ? accessibilityTile(key, title, subtitle, value, onChanged)
+        : SwitchListTile(
+            key: Key('access-$key'),
+            contentPadding: EdgeInsets.zero,
+            value: value,
+            onChanged: onChanged,
+            title: Text(
+              title,
+              style: const TextStyle(color: AmaterasuColors.textPrimary),
             ),
-    );
+            subtitle: subtitle == null
+                ? null
+                : Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: AmaterasuColors.textSecondary,
+                    ),
+                  ),
+          );
     // Voci di un gruppo: in una card con i divisori (tavola Accessibilita);
     // spento, una sotto l'altra come prima.
-    List<Widget> card(List<Widget> items) => !amaterasuSpacesV2Enabled
+    List<Widget> card(List<Widget> items) =>
+        !amaterasuSpacesV2Enabled || amaterasuImpostazioniUnicheEnabled
         ? items
         : [
             AmaterasuCardSurface(

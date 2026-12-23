@@ -12,6 +12,12 @@ interruttore spento).
 
 ## Giro 11 (23/12/2026), Parte 1 = 2.0.1
 
+### E - Impostazioni (fix/impostazioni, 2.0.1+237)
+Esiste già? Sì, 6 card diverse: ora AmaterasuSettingsTile (nuova) e le
+vecchie la usano con l'interruttore. Tolte le voci finte (Connessione,
+Sincronizzazione, Sessione). Popup del link di invito nuovo, stesse
+funzioni del server. Test: settings_unique_test.
+
 ### D - Filtri ordinati (fix/filtri-ordinati, 2.0.1+236)
 Esiste già? Sì: AmaterasuFilterBar, AmaterasuFitRow, TripSectionSegments
 (modalità compatta mai usata, ora sì), riga Dettagli. Nuovi: squeezeEnd

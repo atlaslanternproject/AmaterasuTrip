@@ -53,6 +53,16 @@ scuro.
 - Strumenti della pagina (Cerca, Aggiorna) nel menu ⋮ dell'intestazione
   (AmaterasuPageMenu).
 
+## Impostazioni
+- 2.0.1 (giro 11, amaterasuImpostazioniUnicheEnabled): una sola card per
+  tutte le impostazioni di app e viaggio (AmaterasuSettingsTile), stile
+  "Connessione": icona arancio nel quadrato, titolo crema, sottotitolo
+  grigio. Varianti: freccia, interruttore, solo testo, spenta, rossa per
+  eliminare. Mai un interruttore finto: una voce che non fa niente si
+  toglie. Se una voce non si può usare, il motivo sta nel sottotitolo.
+- Viaggiatori ha una sola strada, Altro > Viaggiatori
+  (/trips/ID/more/travellers; il vecchio indirizzo rimanda qui).
+
 ## Barra in alto
 - 2.0.1: un solo AppBarTheme nel tema, del colore della pagina; non
   cambia colore quando la pagina scorre.

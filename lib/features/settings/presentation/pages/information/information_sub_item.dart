@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
 
 class InformationSubItem extends StatelessWidget {
   const InformationSubItem({
@@ -33,6 +34,15 @@ class InformationSubItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Giro 11 (E1): the one settings card.
+    if (amaterasuImpostazioniUnicheEnabled) {
+      return AmaterasuSettingsTile(
+        icon: icon,
+        title: title,
+        subtitle: subtitle,
+        onTap: onTap,
+      );
+    }
     return Material(
       color: Colors.transparent,
       child: InkWell(

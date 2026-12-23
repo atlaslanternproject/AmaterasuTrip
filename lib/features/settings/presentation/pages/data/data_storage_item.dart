@@ -1,5 +1,6 @@
 // Riga di "Sul dispositivo" in Dati offline: icona tonda, titolo e
 // sottotitolo; dal blocco F anche un'azione a destra (trailing).
+// Giro 11 (E1): con l'interruttore è AmaterasuSettingsTile.
 
 part of 'data_storage_page.dart';
 
@@ -23,6 +24,17 @@ class _StorageItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Giro 11 (E1): the one settings card.
+    if (amaterasuImpostazioniUnicheEnabled) {
+      return AmaterasuSettingsTile(
+        icon: icon,
+        title: title,
+        subtitle: subtitle,
+        onTap: onTap,
+        enabled: enabled,
+        trailing: trailing,
+      );
+    }
     final color = enabled
         ? DataStoragePage._accentColor
         : DataStoragePage._disabledColor;

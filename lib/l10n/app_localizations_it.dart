@@ -466,6 +466,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountLinkedAccountsSubtitle => 'Gestisci gli account collegati';
 
   @override
+  String get accountGoogleManaged => 'Accedi con Google: si cambia dal tuo account Google';
+
+  @override
+  String accountSignInWith(String ways) {
+    return 'Entri con: $ways';
+  }
+
+  @override
+  String get accountWayPassword => 'email e password';
+
+  @override
+  String get accountWayGoogle => 'Google';
+
+  @override
   String get accountSession => 'Sessione';
 
   @override

@@ -977,6 +977,30 @@ abstract class AppLocalizations {
   /// **'Manage your linked accounts'**
   String get accountLinkedAccountsSubtitle;
 
+  /// No description provided for @accountGoogleManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with Google: change it in your Google account'**
+  String get accountGoogleManaged;
+
+  /// No description provided for @accountSignInWith.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with: {ways}'**
+  String accountSignInWith(String ways);
+
+  /// No description provided for @accountWayPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'email and password'**
+  String get accountWayPassword;
+
+  /// No description provided for @accountWayGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get accountWayGoogle;
+
   /// No description provided for @accountSession.
   ///
   /// In en, this message translates to:
