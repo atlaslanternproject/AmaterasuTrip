@@ -4,6 +4,7 @@
 // della grafica 2.0.0 stanno in amaterasu_flags_ui.dart (riesportato qui).
 
 export 'amaterasu_flags_ui.dart';
+export 'amaterasu_flags_201.dart';
 export 'amaterasu_flags_visible.dart';
 
 /// Interfaccia della 2.0.0: nata come anteprima (15/12/2026), accesa per

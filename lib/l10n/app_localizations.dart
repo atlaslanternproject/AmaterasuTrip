@@ -977,6 +977,30 @@ abstract class AppLocalizations {
   /// **'Manage your linked accounts'**
   String get accountLinkedAccountsSubtitle;
 
+  /// No description provided for @accountGoogleManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with Google: change it in your Google account'**
+  String get accountGoogleManaged;
+
+  /// No description provided for @accountSignInWith.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with: {ways}'**
+  String accountSignInWith(String ways);
+
+  /// No description provided for @accountWayPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'email and password'**
+  String get accountWayPassword;
+
+  /// No description provided for @accountWayGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get accountWayGoogle;
+
   /// No description provided for @accountSession.
   ///
   /// In en, this message translates to:
@@ -4348,6 +4372,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark as bought'**
   String get shoppingMarkBought;
+
+  /// No description provided for @shoppingUnmarkBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as to buy'**
+  String get shoppingUnmarkBought;
 
   /// No description provided for @authCreateAccountButton.
   ///
@@ -12467,6 +12497,12 @@ abstract class AppLocalizations {
   /// **'Other places'**
   String get placesOther;
 
+  /// No description provided for @placesNoZone.
+  ///
+  /// In en, this message translates to:
+  /// **'No area'**
+  String get placesNoZone;
+
   /// No description provided for @placesOnce.
   ///
   /// In en, this message translates to:
@@ -15821,6 +15857,12 @@ abstract class AppLocalizations {
   /// **'Filters ({count})'**
   String filtersActive(int count);
 
+  /// No description provided for @filtersActiveDot.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters · {count}'**
+  String filtersActiveDot(int count);
+
   /// No description provided for @filtersShown.
   ///
   /// In en, this message translates to:
@@ -16924,6 +16966,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rating'**
   String get auditFieldRatingV2;
+
+  /// No description provided for @auditFieldNumberV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get auditFieldNumberV2;
+
+  /// No description provided for @sectionsExpenseLinkedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked expense'**
+  String get sectionsExpenseLinkedShort;
+
+  /// No description provided for @itineraryOutsideTripDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the trip dates'**
+  String get itineraryOutsideTripDates;
+
+  /// No description provided for @transportCheckInOpensOnV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in opens on {date}'**
+  String transportCheckInOpensOnV2(String date);
 
   /// No description provided for @auditFieldPaidByV2.
   ///

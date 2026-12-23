@@ -108,7 +108,13 @@ void main() {
     expect(find.byKey(const Key('reservation-card-a')), findsOneWidget);
     expect(find.text('Cancellazione: Non rimborsabile'), findsOneWidget);
     for (final (label, key) in [
-      ('Elenco', 'reservation-compact-a'),
+      // Giro 11 (D2): Elenco is the compact row; the map is in its sheet.
+      (
+        'Elenco',
+        amaterasuFiltriRigaEnabled
+            ? 'reservation-listrow-a'
+            : 'reservation-compact-a',
+      ),
       // 2.0.0: two views, Card and Elenco (no Dettagli any more).
       if (!amaterasuSectionsV2Enabled) ('Dettagli', 'reservation-row-a'),
     ]) {
@@ -120,7 +126,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(Key(key)), findsOneWidget);
-      expect(find.byKey(const Key('reservation-quick-map-a')), findsOneWidget);
+      expect(
+        find.byKey(const Key('reservation-quick-map-a')),
+        amaterasuFiltriRigaEnabled ? findsNothing : findsOneWidget,
+      );
     }
   });
 

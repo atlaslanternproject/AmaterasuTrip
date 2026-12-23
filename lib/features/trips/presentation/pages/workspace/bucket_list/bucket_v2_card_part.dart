@@ -34,13 +34,16 @@ extension _BucketV2Card on _TripBucketListPageState {
     entry: _bucketEntry(item),
     onEdit: () => _openEditor(item),
     showDetail: !_bucketPanel,
-    itinerary: TripItineraryAddButton(
-      tripId: widget.tripId,
-      section: TripSearchSection.bucketList,
-      refId: item.id,
-      buttonKey: Key('bucket-add-itinerary-${item.id}'),
-    ),
+    itinerary: _bucketItineraryButton(item),
   );
+
+  TripItineraryAddButton _bucketItineraryButton(BucketListItem item) =>
+      TripItineraryAddButton(
+        tripId: widget.tripId,
+        section: TripSearchSection.bucketList,
+        refId: item.id,
+        buttonKey: Key('bucket-add-itinerary-${item.id}'),
+      );
 
   Widget _bucketCardV2(BucketListItem item) {
     final placeId = item.googlePlaceId?.trim();
@@ -80,45 +83,65 @@ extension _BucketV2Card on _TripBucketListPageState {
   }
 
   /// Vista Elenco: name, the line, the group vote and the same actions.
-  Widget _bucketRowV2(BucketListItem item) => Padding(
-    key: Key('bucket-row-${item.id}'),
-    padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
-    child: AmaterasuCardSurface(
-      today: bucketCardLook,
-      padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-      child: Row(
-        children: [
-          AmaterasuVoto(level: _bucketGroupLevel(item) ?? '-'),
-          const SizedBox(width: AmaterasuSpacing.sm2),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+  /// Giro 11 (D2): the one row of every section (vote, name, line, ›).
+  Widget _bucketRowV2(BucketListItem item) => amaterasuFiltriRigaEnabled
+      ? Padding(
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+          child: TripSectionListRow(
+            keyPrefix: 'bucket',
+            id: item.id,
+            leading: AmaterasuVoto(level: _bucketGroupLevel(item) ?? '-'),
+            title: item.name,
+            subtitle: _bucketLine(item),
+            onOpen: _bucketPanel
+                ? null
+                : () => showTripSectionInfo(
+                    context,
+                    keyPrefix: 'bucket',
+                    entry: _bucketEntry(item),
+                    actions: [_bucketItineraryButton(item).asLabeled()],
+                  ),
+          ),
+        )
+      : Padding(
+          key: Key('bucket-row-${item.id}'),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+          child: AmaterasuCardSurface(
+            today: bucketCardLook,
+            padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
+            child: Row(
               children: [
-                Text(
-                  item.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AmaterasuColors.textCream,
-                    fontFamily: AmaterasuFonts.title,
-                    fontWeight: FontWeight.w700,
+                AmaterasuVoto(level: _bucketGroupLevel(item) ?? '-'),
+                const SizedBox(width: AmaterasuSpacing.sm2),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AmaterasuColors.textCream,
+                          fontFamily: AmaterasuFonts.title,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        _bucketLine(item),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AmaterasuColors.textSecondary,
+                          fontSize: AmaterasuTextSize.label,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Text(
-                  _bucketLine(item),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AmaterasuColors.textSecondary,
-                    fontSize: AmaterasuTextSize.label,
-                  ),
-                ),
+                _bucketActions(item),
               ],
             ),
           ),
-          _bucketActions(item),
-        ],
-      ),
-    ),
-  );
+        );
 }

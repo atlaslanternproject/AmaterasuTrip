@@ -3,6 +3,7 @@
 // come riserva) e pulsante a contorno con il codice scelto.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/currency/trip_currency_picker_sheet.dart';
@@ -52,7 +53,7 @@ Future<String?> pickBudgetCurrency(
   final it = Localizations.localeOf(context).languageCode == 'it';
   final currencies = await budgetCurrencyChoices(it);
   if (!context.mounted) return null;
-  final chosen = await showModalBottomSheet<TripCurrency>(
+  final chosen = await showAmaterasuChoiceSheet<TripCurrency>(
     context: context,
     useRootNavigator: useRootNavigator,
     isScrollControlled: true,

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/app/trip_go_route.dart';
 
 import 'package:amaterasutrip/core/changelog/amaterasu_whats_new_gate.dart';
+import '../core/config/amaterasu_flags.dart';
 import '../core/navigation/invite_auth_return.dart';
 import '../core/navigation/auth_route_guard.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
@@ -593,13 +594,28 @@ final amaterasuRouter = GoRouter(
         // ------------------------------------------------------
         // IMPOSTAZIONI VIAGGIO > VIAGGIATORI
         // ------------------------------------------------------
-        tripGoRoute(
-          path: '/trips/:tripId/settings/travellers',
-          builder: (context, state) {
-            final tripId = state.pathParameters['tripId']!;
+        // Giro 11 (E3): one road only, Altro > Viaggiatori; the old address
+        // sends there.
+        if (amaterasuImpostazioniUnicheEnabled)
+          GoRoute(
+            path: '/trips/:tripId/settings/travellers',
+            redirect: (context, state) =>
+                '/trips/${state.pathParameters['tripId']}/more/travellers',
+          )
+        else
+          tripGoRoute(
+            path: '/trips/:tripId/settings/travellers',
+            builder: (context, state) {
+              final tripId = state.pathParameters['tripId']!;
 
-            return TripTravellersSettingsPage(tripId: tripId);
-          },
+              return TripTravellersSettingsPage(tripId: tripId);
+            },
+          ),
+        tripGoRoute(
+          path: '/trips/:tripId/more/travellers',
+          builder: (context, state) => TripTravellersSettingsPage(
+            tripId: state.pathParameters['tripId']!,
+          ),
         ),
 
         // ------------------------------------------------------

@@ -4,7 +4,10 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_tips_store.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -36,20 +39,35 @@ class _AppearanceHikariTipsState extends State<AppearanceHikariTips> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SwitchListTile(
-          key: const Key('appearance-hikari-tips'),
-          contentPadding: EdgeInsets.zero,
-          activeThumbColor: AmaterasuColors.accentSettings,
-          title: Text(
-            l10n.appearanceHikariTips,
-            style: const TextStyle(color: AmaterasuColors.textPrimary),
+        if (amaterasuImpostazioniUnicheEnabled)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+            child: AmaterasuSettingsTile(
+              key: const Key('appearance-hikari-tips'),
+              icon: Icons.lightbulb_rounded,
+              title: l10n.appearanceHikariTips,
+              value: _enabled,
+              onChanged: (v) {
+                setState(() => _enabled = v);
+                HikariTipsStore.setEnabled(v);
+              },
+            ),
+          )
+        else
+          SwitchListTile(
+            key: const Key('appearance-hikari-tips'),
+            contentPadding: EdgeInsets.zero,
+            activeThumbColor: AmaterasuColors.accentSettings,
+            title: Text(
+              l10n.appearanceHikariTips,
+              style: const TextStyle(color: AmaterasuColors.textPrimary),
+            ),
+            value: _enabled,
+            onChanged: (v) {
+              setState(() => _enabled = v);
+              HikariTipsStore.setEnabled(v);
+            },
           ),
-          value: _enabled,
-          onChanged: (v) {
-            setState(() => _enabled = v);
-            HikariTipsStore.setEnabled(v);
-          },
-        ),
         AmaterasuButton.secondary(
           key: const Key('appearance-hikari-reset'),
           label: _reset

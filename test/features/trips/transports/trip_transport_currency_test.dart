@@ -37,8 +37,11 @@ void main() {
     await tester.pumpAndSettle();
     await tapKey(tester, 'transport-add');
     await tapKey(tester, 'transport-cost-currency');
+    // Giro 11 (C1): the list is in the centred popup; the search finds it.
+    await tester.enterText(find.byType(TextField).last, 'JPY');
+    await tester.pumpAndSettle();
     expect(find.text('Yen giapponese'), findsOneWidget);
-    await tester.tap(find.text('JPY'));
+    await tester.tap(find.text('Yen giapponese'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('transport-cost')), '12000');
     await tapKey(tester, 'transport-save');

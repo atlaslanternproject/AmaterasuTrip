@@ -2,6 +2,7 @@
 // giro, blocco D): frase d'apertura, viaggi senza rete, connessione,
 // sincronizzazione e "Sul dispositivo" con Elimina cache, tutti in vista.
 // Riusa le stesse parti delle tre card di prima: nessuna funzione nuova.
+// Giro 11 (E2): via Connessione e Sincronizzazione, che non facevano niente.
 
 import 'package:flutter/material.dart';
 
@@ -30,9 +31,15 @@ List<Widget> dataOnePageChildren(AppLocalizations l10n) => [
     AmaterasuGroupLabel(l10n.dataGroupOffline),
     const DataOfflineTrips(inGroup: true),
   ],
-  AmaterasuGroupLabel(l10n.dataConnectionSection),
-  const DataConnectionPage(),
-  AmaterasuGroupLabel(l10n.dataSyncSection),
-  const DataSyncSettingsPage(),
+  // Giro 11 (E2): gone with the switch. Wi-Fi only, mobile data, automatic
+  // downloads and the sync switch saved a choice nobody read (a browser
+  // cannot tell Wi-Fi from mobile data); "sync now", "last sync" and
+  // "status" were always off. Firestore keeps the trips in sync by itself.
+  if (!amaterasuImpostazioniUnicheEnabled) ...[
+    AmaterasuGroupLabel(l10n.dataConnectionSection),
+    const DataConnectionPage(),
+    AmaterasuGroupLabel(l10n.dataSyncSection),
+    const DataSyncSettingsPage(),
+  ],
   const DataStoragePage(withTrips: false),
 ];

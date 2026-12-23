@@ -5,6 +5,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 class TripSectionSegments<T> extends StatelessWidget {
   const TripSectionSegments({
     super.key,
@@ -33,11 +35,36 @@ class TripSectionSegments<T> extends StatelessWidget {
   static double labelledWidth(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(14) * 9 + 48;
 
+  /// Giro 11 (D1): the real width of the labelled control, from the text.
+  double measuredWidth(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelLarge;
+    final scaler = MediaQuery.textScalerOf(context);
+    var total = 0.0;
+    for (final v in values) {
+      final text = TextPainter(
+        text: TextSpan(text: labelOf(v), style: style),
+        textScaler: scaler,
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout();
+      total += text.width + scaler.scale(18) + _segmentRoom;
+      text.dispose();
+    }
+    return total;
+  }
+
+  /// Padding, the space between icon and text and the border of a segment.
+  static const _segmentRoom = 36.0;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final iconsOnly =
-          compact && box.maxWidth < values.length * labelledWidth(context);
+          compact &&
+          box.maxWidth <
+              (amaterasuFiltriRigaEnabled
+                  ? measuredWidth(context)
+                  : values.length * labelledWidth(context));
       return SingleChildScrollView(
         key: Key('$keyPrefix-view'),
         scrollDirection: Axis.horizontal,

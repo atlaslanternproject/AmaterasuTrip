@@ -187,7 +187,9 @@ void main() {
     expect(
       find.byKey(
         Key(
-          amaterasuSectionsV2Enabled
+          amaterasuFiltriRigaEnabled
+              ? 'restaurant-listrow-a'
+              : amaterasuSectionsV2Enabled
               ? 'restaurant-compact-a'
               : 'restaurant-row-a',
         ),

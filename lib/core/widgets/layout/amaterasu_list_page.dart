@@ -2,6 +2,7 @@
 // sopra facoltativa (schede), poi caricamento, errore, stato vuoto oppure
 // l'elenco, con "+" fluttuante e tasto N. Con amaterasuKitPaginaEnabled
 // l'errore usa il riquadro comune (con Riprova) e l'attesa quello paziente.
+// Giro 11: "emptyLead" scorre insieme allo stato vuoto (mai fisso in alto).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +27,8 @@ class AmaterasuListPage<T> extends StatelessWidget {
     required this.body,
     required this.errorText,
     this.top,
+    this.emptyLead,
+    this.bodyWhenEmpty = false,
     this.onAdd,
     this.floatingAdd,
     this.onRetry,
@@ -44,6 +47,14 @@ class AmaterasuListPage<T> extends StatelessWidget {
 
   /// Shown under the header, above the content (e.g. tabs).
   final Widget? top;
+
+  /// Giro 11 (A2): content shown above [empty] in the same scrolling area
+  /// (e.g. the automatic notes), never in the fixed header.
+  final Widget? emptyLead;
+
+  /// Giro 11 (A3): the body decides about "empty" itself (Luoghi salvati
+  /// collects the places of every section).
+  final bool bodyWhenEmpty;
 
   /// The N key adds (null = no shortcut).
   final VoidCallback? onAdd;
@@ -83,7 +94,14 @@ class AmaterasuListPage<T> extends StatelessWidget {
             )
           : const Center(child: AmaterasuLoader()),
       error: (error, _) => _error(error),
-      data: (list) => list.isEmpty ? empty : body(list),
+      data: (list) => list.isEmpty && !bodyWhenEmpty
+          ? (emptyLead == null
+                ? empty
+                : ListView(
+                    key: const Key('list-page-empty-lead'),
+                    children: [emptyLead!, empty],
+                  ))
+          : body(list),
     );
     final page = amaterasuPageFrameEnabled
         // Header and content share the same width (step 5b).

@@ -12,6 +12,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
 
 class TripSettingsPage extends ConsumerWidget {
   const TripSettingsPage({super.key, required this.tripId});
@@ -40,17 +41,19 @@ class TripSettingsPage extends ConsumerWidget {
         route: '/trips/$tripId/settings/information',
         permission: TripPermission.viewInformation,
       ),
-      _TripSettingsItem(
-        title: l10n.tripSettingsTravellers,
-        subtitle: amaterasuModuliApprovati2Enabled
-            ? l10n.tripSettingsTravellersShort
-            : l10n.tripSettingsTravellersSubtitle,
-        icon: (amaterasuRoundedIconsEnabled
-            ? Icons.group_rounded
-            : Icons.group_outlined),
-        route: '/trips/$tripId/settings/travellers',
-        permission: TripPermission.viewTravellers,
-      ),
+      // Giro 11 (E3): Viaggiatori has one road only, Altro > Viaggiatori.
+      if (!amaterasuImpostazioniUnicheEnabled)
+        _TripSettingsItem(
+          title: l10n.tripSettingsTravellers,
+          subtitle: amaterasuModuliApprovati2Enabled
+              ? l10n.tripSettingsTravellersShort
+              : l10n.tripSettingsTravellersSubtitle,
+          icon: (amaterasuRoundedIconsEnabled
+              ? Icons.group_rounded
+              : Icons.group_outlined),
+          route: '/trips/$tripId/settings/travellers',
+          permission: TripPermission.viewTravellers,
+        ),
       _TripSettingsItem(
         title: l10n.tripSettingsPrivacy,
         subtitle: amaterasuModuliApprovati2Enabled
@@ -165,6 +168,16 @@ class _SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Giro 11 (E1): the one settings card.
+    if (amaterasuImpostazioniUnicheEnabled) {
+      return AmaterasuSettingsTile(
+        icon: item.icon,
+        title: item.title,
+        subtitle: item.subtitle,
+        onTap: onTap,
+        enabled: enabled,
+      );
+    }
     return Opacity(
       opacity: enabled ? 1 : 0.45,
       child: Material(

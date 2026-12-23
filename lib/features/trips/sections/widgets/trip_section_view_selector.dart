@@ -17,7 +17,11 @@ class TripSectionViewSelector extends StatelessWidget {
     required this.view,
     required this.onChanged,
     this.listLabel,
+    this.compact = false,
   });
+
+  /// Giro 11 (D1): icons only when the names do not fit next to Filtri.
+  final bool compact;
 
   /// Nome della seconda vista al posto di "Elenco" (Trasporti: Linea).
   final String? listLabel;
@@ -31,6 +35,7 @@ class TripSectionViewSelector extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TripSectionSegments<TripSectionView>(
       keyPrefix: keyPrefix,
+      compact: compact,
       values: amaterasuSectionsV2Enabled
           ? const [TripSectionView.cards, TripSectionView.list]
           : TripSectionView.values,

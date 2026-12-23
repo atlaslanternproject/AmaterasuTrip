@@ -1,7 +1,7 @@
-// Card in griglia (passo 5c del 15/12/2026): 1 colonna a 400 px, 2 a 800,
-// 3 a 1280; con l'interruttore spento sempre l'elenco di oggi.
+// Card in griglia (passo 5c del 15/12/2026): 1 colonna a 400 px, 2 a 800
+// e a 1280 (giro 11, F1: mai 3); con l'interruttore spento sempre l'elenco
+// di oggi.
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,9 +37,9 @@ double _top(WidgetTester tester, int i) =>
 
 void main() {
   test('columns from the width', () {
-    expect(AmaterasuLayout.cardColumns(400), 1);
-    expect(AmaterasuLayout.cardColumns(720), 2);
-    expect(AmaterasuLayout.cardColumns(1040), 3);
+    expect(AmaterasuLayout.cardColumnsMin(400), 1);
+    expect(AmaterasuLayout.cardColumnsMin(800), 2);
+    expect(AmaterasuLayout.cardColumnsMin(1040), 2);
   });
 
   testWidgets('400 px: one card per row', (tester) async {
@@ -53,17 +53,12 @@ void main() {
     expect(_top(tester, 2), greaterThan(_top(tester, 0)));
   });
 
-  testWidgets('1280 px: three cards per row', (tester) async {
+  testWidgets('1280 px: two cards per row (never three)', (tester) async {
     await _pump(tester, 1280, true);
-    if (amaterasuCardStretteEnabled) {
-      // Ottavo giro, blocco E (R3): cards at least 360 px wide, so in the
-      // 1050 px of the page two fit per row.
-      expect(_top(tester, 1), _top(tester, 0));
-      expect(_top(tester, 2), greaterThan(_top(tester, 0)));
-      return;
-    }
-    expect(_top(tester, 2), _top(tester, 0));
-    expect(_top(tester, 3), greaterThan(_top(tester, 0)));
+    // Ottavo giro, blocco E (R3): cards at least 360 px wide, so in the
+    // 1050 px of the page two fit per row.
+    expect(_top(tester, 1), _top(tester, 0));
+    expect(_top(tester, 2), greaterThan(_top(tester, 0)));
   });
 
   testWidgets('switch off: one card per row at 1280 px', (tester) async {

@@ -100,7 +100,13 @@ void main() {
     expect(find.byKey(const Key('stay-cost-line')), findsNothing);
 
     for (final (view, key) in [
-      ('Elenco', 'stay-cancellation-soon-s1'),
+      // Giro 11 (D2): Elenco is the compact row; the deadline is in its sheet.
+      (
+        'Elenco',
+        amaterasuFiltriRigaEnabled
+            ? 'stay-listrow-s1'
+            : 'stay-cancellation-soon-s1',
+      ),
       // The Dettagli view is not in the 2.0.0 interface (Card and Elenco).
       if (!amaterasuModuliAllineatiEnabled)
         ('Dettagli', 'stay-row-cancellation-s1'),

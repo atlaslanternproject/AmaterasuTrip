@@ -3,6 +3,7 @@
 // modifiche avanti e indietro della stessa persona sullo stesso elemento
 // nello stesso minuto si uniscono in una voce sola. Solo come si mostra.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_audit_data.dart';
 
@@ -34,6 +35,8 @@ String? tripAuditFieldV2(AppLocalizations l10n, String field) =>
       'description' || 'caption' => l10n.auditFieldDescriptionV2,
       'day' || 'dayIndex' => l10n.auditFieldDayV2,
       'rating' => l10n.auditFieldRatingV2,
+      // Giro 11 (F2): the number of a flight or a train.
+      'number' when amaterasuUltimiSeiEnabled => l10n.auditFieldNumberV2,
       _ => null,
     };
 

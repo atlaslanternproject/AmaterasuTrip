@@ -5,6 +5,7 @@
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -60,7 +61,7 @@ class AmaterasuZoneField extends StatelessWidget {
           child: OutlinedButton.icon(
             key: Key('$keyPrefix-zone'),
             onPressed: () async {
-              final picked = await showModalBottomSheet<AmaterasuZoneValue>(
+              final picked = await showAmaterasuChoiceSheet<AmaterasuZoneValue>(
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: AmaterasuColors.surfaceCard,

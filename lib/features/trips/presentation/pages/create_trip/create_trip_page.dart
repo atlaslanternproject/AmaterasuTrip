@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:amaterasutrip/core/media/web_media_consent_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -218,7 +219,7 @@ class _CreateTripPageState extends ConsumerState<CreateTripPage> {
       return;
     }
 
-    final selected = await showModalBottomSheet<TripCurrency>(
+    final selected = await showAmaterasuChoiceSheet<TripCurrency>(
       context: context,
       backgroundColor: _surfaceColor,
       isScrollControlled: true,

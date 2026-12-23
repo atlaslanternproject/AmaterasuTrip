@@ -466,6 +466,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountLinkedAccountsSubtitle => 'Gestisci gli account collegati';
 
   @override
+  String get accountGoogleManaged => 'Accedi con Google: si cambia dal tuo account Google';
+
+  @override
+  String accountSignInWith(String ways) {
+    return 'Entri con: $ways';
+  }
+
+  @override
+  String get accountWayPassword => 'email e password';
+
+  @override
+  String get accountWayGoogle => 'Google';
+
+  @override
   String get accountSession => 'Sessione';
 
   @override
@@ -2257,6 +2271,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shoppingMarkBought => 'Segna comprato';
+
+  @override
+  String get shoppingUnmarkBought => 'Segna da comprare';
 
   @override
   String get authCreateAccountButton => 'Crea account';
@@ -6831,6 +6848,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placesOther => 'Altri luoghi';
 
   @override
+  String get placesNoZone => 'Senza zona';
+
+  @override
   String get placesOnce => 'Ogni luogo compare una volta sola, anche se è in più sezioni. Toccalo per aprirlo dove è salvato.';
 
   @override
@@ -8745,6 +8765,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String filtersActiveDot(int count) {
+    return 'Filtri · $count';
+  }
+
+  @override
   String filtersShown(int shown, int total) {
     return '$shown di $total';
   }
@@ -9357,6 +9382,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get auditFieldRatingV2 => 'Voto';
+
+  @override
+  String get auditFieldNumberV2 => 'Numero';
+
+  @override
+  String get sectionsExpenseLinkedShort => 'Spesa collegata';
+
+  @override
+  String get itineraryOutsideTripDates => 'Fuori dalle date del viaggio';
+
+  @override
+  String transportCheckInOpensOnV2(String date) {
+    return 'Il check-in apre il $date';
+  }
 
   @override
   String get auditFieldPaidByV2 => 'Pagato da';

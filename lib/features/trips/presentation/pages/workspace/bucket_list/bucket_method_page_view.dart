@@ -446,7 +446,7 @@ extension _BucketMethodPageView on _TripBucketListPageState {
                           _filterSearch.trim(),
                         ].where((v) => v.isNotEmpty).length,
                         onPressed: () {
-                          showModalBottomSheet<void>(
+                          showAmaterasuChoiceSheet<void>(
                             context: context,
                             isScrollControlled: true,
                             backgroundColor: surface,

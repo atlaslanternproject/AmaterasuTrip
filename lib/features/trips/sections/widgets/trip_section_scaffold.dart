@@ -33,6 +33,8 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     required this.emptyText,
     required this.body,
     this.top,
+    this.lead,
+    this.bodyWhenEmpty = false,
     this.searchesPlaces = false,
     this.summary,
   });
@@ -49,6 +51,13 @@ class TripSectionScaffold<T> extends ConsumerWidget {
 
   /// Shown above the content and the empty state (e.g. tabs).
   final Widget? top;
+
+  /// Giro 11 (A2): content above the empty state that scrolls with it;
+  /// with items the page puts it in its own list header.
+  final Widget? lead;
+
+  /// Giro 11 (A3): see AmaterasuListPage.bodyWhenEmpty.
+  final bool bodyWhenEmpty;
 
   /// The section searches places: "+" asks how to add (step 6d).
   final bool searchesPlaces;
@@ -92,6 +101,8 @@ class TripSectionScaffold<T> extends ConsumerWidget {
     return AmaterasuListPage<T>(
       header: header,
       top: top,
+      emptyLead: lead,
+      bodyWhenEmpty: bodyWhenEmpty,
       items: items,
       errorText: l10n.sectionsLoadError,
       onAdd: onAdd,
@@ -110,6 +121,7 @@ class TripSectionScaffold<T> extends ConsumerWidget {
         text: emptyText,
         addLabel: addLabel,
         onAdd: onAdd,
+        inline: lead != null,
       ),
       body: body,
     );

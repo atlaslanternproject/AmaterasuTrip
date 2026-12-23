@@ -115,6 +115,15 @@ Cose da sapere sullo stile:
   passaggio per le azioni distruttive), showAmaterasuSheet (pannello dal
   basso, finestra centrale su schermo largo), dialogo delle modifiche non
   salvate. Mai showDialog o SnackBar scritti a mano in una schermata nuova.
+- 2.0.1: showAmaterasuChoiceSheet per le scelte (al centro con le novità
+  accese), showAmaterasuMessage per gli avvisi brevi.
+- AmaterasuBlockStack (lib/core/widgets/layout/): colonna di campi o card
+  con lo spazio standard tra due vicini; niente SizedBox a mano.
+- TripSectionListRow (lib/features/trips/sections/widgets/): la riga
+  della vista Elenco, uguale in tutte le sezioni. AmaterasuPageMenu
+  (lib/core/widgets/layout/): menu ⋮ degli strumenti della pagina.
+- AmaterasuSettingsTile (lib/core/widgets/settings/): l'unica card delle
+  impostazioni (freccia, interruttore, solo testo, spenta, rossa).
 
 ## Errori, interruttori e mascotte
 - AmaterasuErrorBox (lib/core/widgets/feedback/): riquadro di errore unico

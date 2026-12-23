@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/format/amaterasu_currency_shown.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:amaterasutrip/features/trips/presentation/utils/trip_date_formatter.dart';
 import 'package:amaterasutrip/core/media/web_media_consent_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -451,7 +452,7 @@ class _TripInformationSettingsPageState
       return;
     }
 
-    final selected = await showModalBottomSheet<TripCurrency>(
+    final selected = await showAmaterasuChoiceSheet<TripCurrency>(
       context: context,
       backgroundColor: _surfaceColor,
       isScrollControlled: true,

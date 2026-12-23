@@ -2,6 +2,8 @@
 // Row con Expanded a sinistra, finché la parte sinistra ci sta almeno nella
 // sua larghezza minima; altrimenti la destra scende sotto, allineata a
 // destra. Nato per "Filtri" + Card / Elenco sui telefoni stretti.
+// Giro 11 (D1): con [squeezeEnd] la destra si rimisura prima nello spazio
+// rimasto (es. Card / Elenco solo icone) e va sotto solo se non basta.
 
 import 'dart:math' as math;
 
@@ -15,6 +17,7 @@ class AmaterasuFitRow extends MultiChildRenderObjectWidget {
     required Widget end,
     this.gap = 0,
     this.runGap = 8,
+    this.squeezeEnd = false,
   }) : super(children: [start, end]);
 
   /// Space between the two parts in one row.
@@ -23,15 +26,22 @@ class AmaterasuFitRow extends MultiChildRenderObjectWidget {
   /// Space between the two rows when the end part goes below.
   final double runGap;
 
-  @override
-  RenderObject createRenderObject(BuildContext context) =>
-      RenderAmaterasuFitRow(gap, runGap);
+  /// The end part can shrink to the room left (it knows how).
+  final bool squeezeEnd;
 
   @override
-  void updateRenderObject(BuildContext context, RenderAmaterasuFitRow renderObject) {
+  RenderObject createRenderObject(BuildContext context) =>
+      RenderAmaterasuFitRow(gap, runGap, squeezeEnd);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    RenderAmaterasuFitRow renderObject,
+  ) {
     renderObject
       ..gap = gap
-      ..runGap = runGap;
+      ..runGap = runGap
+      ..squeezeEnd = squeezeEnd;
   }
 }
 
@@ -41,9 +51,16 @@ class RenderAmaterasuFitRow extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _FitRowData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _FitRowData> {
-  RenderAmaterasuFitRow(this._gap, this._runGap);
+  RenderAmaterasuFitRow(this._gap, this._runGap, this._squeeze);
 
   double _gap, _runGap;
+  bool _squeeze;
+  set squeezeEnd(bool v) {
+    if (v == _squeeze) return;
+    _squeeze = v;
+    markNeedsLayout();
+  }
+
   set gap(double v) {
     if (v == _gap) return;
     _gap = v;
@@ -69,8 +86,20 @@ class RenderAmaterasuFitRow extends RenderBox
     final start = firstChild!, end = lastChild!;
     final width = constraints.maxWidth;
     end.layout(BoxConstraints(maxWidth: width), parentUsesSize: true);
+    // Squeezing the end, the start keeps its whole width (no wrapping).
+    final need = _squeeze
+        ? start.getMaxIntrinsicWidth(double.infinity)
+        : start.getMinIntrinsicWidth(double.infinity);
+    stacked = width - end.size.width - _gap < need;
+    if (stacked && _squeeze && width - _gap - need > 0) {
+      final left = width - _gap - need;
+      end.layout(BoxConstraints(maxWidth: left), parentUsesSize: true);
+      stacked = end.size.width > left;
+      if (stacked) {
+        end.layout(BoxConstraints(maxWidth: width), parentUsesSize: true);
+      }
+    }
     final room = width - end.size.width - _gap;
-    stacked = room < start.getMinIntrinsicWidth(double.infinity);
     final sd = start.parentData! as _FitRowData;
     final ed = end.parentData! as _FitRowData;
     if (!stacked) {

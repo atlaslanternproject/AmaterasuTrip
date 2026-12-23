@@ -164,7 +164,9 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
       subtitle: l10n.tripSettingsTravellersShort,
       icon: _round ? Icons.group_rounded : Icons.group_outlined,
       id: 'travellers',
-      route: '/trips/$tripId/settings/travellers',
+      route: amaterasuImpostazioniUnicheEnabled
+          ? '/trips/$tripId/more/travellers'
+          : '/trips/$tripId/settings/travellers',
     ),
   TripMoreItem(
     title: l10n.tripMoreSettings,

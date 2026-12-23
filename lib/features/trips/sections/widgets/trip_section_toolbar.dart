@@ -178,11 +178,14 @@ class _TripSectionToolbarState extends State<TripSectionToolbar> {
         view: widget.view,
         onChanged: widget.onView,
         listLabel: widget.listLabel,
+        compact: amaterasuFiltriRigaEnabled,
       );
 
   /// Step 6g: "Filtri" on the left and Card / Elenco on the right, in one
   /// row; lancio 2.0.0: Card / Elenco go below when "Filtri" would not fit.
   Widget _oneRow(String? sortLabel) => AmaterasuFitRow(
+    // Giro 11 (D1): Card / Elenco become icons before going below.
+    squeezeEnd: amaterasuFiltriRigaEnabled,
     start: widget.groups.isNotEmpty
         ? _filterBar(sortLabel)
         : const SizedBox.shrink(),

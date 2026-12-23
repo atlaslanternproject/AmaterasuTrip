@@ -106,4 +106,18 @@ extension _BucketV2Filters on _TripBucketListPageState {
     _filterMine = '';
     _filterSearch = '';
   });
+
+  void _toggleBucketSearch() => setState(() {
+    _bucketSearchOpen = !_bucketSearchOpen;
+    if (!_bucketSearchOpen) _filterSearch = '';
+  });
+
+  /// Giro 11 (D1): Cerca and Aggiorna in the "⋮" menu, as in Spese.
+  Widget _bucketPageMenu() => AmaterasuPageMenu(
+    menuKey: 'bucket-menu',
+    items: [
+      ('bucket-search', _l.bucketSearch, _toggleBucketSearch),
+      ('bucket-refresh', _l.bucketRefresh, _refresh),
+    ],
+  );
 }

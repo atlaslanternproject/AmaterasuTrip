@@ -8,6 +8,7 @@ import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.d
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'widgets/trip_places_collector.dart';
 import 'widgets/trip_places_views.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
@@ -116,65 +117,75 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
           : (l) => TripSectionSummaries.places(l10n, l),
       emptyIcon: Icons.bookmark_rounded,
       emptyText: l10n.savedPlaceEmpty,
+      bodyWhenEmpty: _always,
       body: (items) {
         final shown = _sorted(items);
+        final toolbar = TripSectionToolbar(
+          keyPrefix: 'saved-place',
+          onClear: () => setState(() {
+            _filter = _filter.cleared();
+            _visited = 'all';
+          }),
+          shown: shown.length,
+          total: items.length,
+          groups: _groups(l10n, items),
+          view: view,
+          onView: changeView,
+          views: amaterasuSectionsV2Enabled
+              ? TripPlacesViews(tripId: tripId)
+              : null,
+        );
+        final list = _collect(
+          TripSectionList<TripSavedPlace>(
+            itinerarySection: TripSearchSection.savedPlaces,
+            keyPrefix: 'saved-place',
+            items: shown,
+            view: view,
+            header: [
+              TripBucketGroup(
+                tripId: widget.tripId,
+                target: TripBucketTarget.savedPlaces,
+              ),
+              if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+            ],
+            entryOf: (p) => tripSavedPlaceEntry(context, p, nameOf),
+            groupOf: _groupOf(context),
+            extraOf: (p) => p.place.placeId == null
+                ? null
+                : TripSectionHoursButton(
+                    target: TripSectionHoursTarget(
+                      keyPrefix: 'saved-place',
+                      id: p.id,
+                      placeId: p.place.placeId!,
+                      tripCurrency: currency,
+                      day: p.plannedDay,
+                    ),
+                  ),
+            onEdit: _edit,
+            canDelete: (p) =>
+                uid != null && (uid == p.createdByUid || uid == ownerUid),
+            onDelete: (p) => confirmTripSectionDelete(
+              context,
+              keyPrefix: 'saved-place',
+              name: p.name,
+              delete: () => store.delete(p),
+            ),
+            launch: widget.launch,
+          ),
+          toolbar: toolbar,
+          empty: TripSectionEmpty(
+            keyPrefix: 'saved-place',
+            icon: Icons.bookmark_rounded,
+            text: l10n.savedPlaceEmpty,
+            addLabel: l10n.savedPlaceAdd,
+            onAdd: _edit,
+          ),
+        );
+        if (_always) return list;
         return Column(
           children: [
-            TripSectionToolbar(
-              keyPrefix: 'saved-place',
-              onClear: () => setState(() {
-                _filter = _filter.cleared();
-                _visited = 'all';
-              }),
-              shown: shown.length,
-              total: items.length,
-              groups: _groups(l10n, items),
-              view: view,
-              onView: changeView,
-              views: amaterasuSectionsV2Enabled
-                  ? TripPlacesViews(tripId: tripId)
-                  : null,
-            ),
-            Expanded(
-              child: _collect(
-                TripSectionList<TripSavedPlace>(
-                  itinerarySection: TripSearchSection.savedPlaces,
-                  keyPrefix: 'saved-place',
-                  items: shown,
-                  view: view,
-                  header: [
-                    TripBucketGroup(
-                      tripId: widget.tripId,
-                      target: TripBucketTarget.savedPlaces,
-                    ),
-                    if (shown.isEmpty) Text(l10n.sectionsNoMatch),
-                  ],
-                  entryOf: (p) => tripSavedPlaceEntry(context, p, nameOf),
-                  groupOf: _groupOf(context),
-                  extraOf: (p) => p.place.placeId == null
-                      ? null
-                      : TripSectionHoursButton(
-                          target: TripSectionHoursTarget(
-                            keyPrefix: 'saved-place',
-                            id: p.id,
-                            placeId: p.place.placeId!,
-                            tripCurrency: currency,
-                            day: p.plannedDay,
-                          ),
-                        ),
-                  onEdit: _edit,
-                  canDelete: (p) =>
-                      uid != null && (uid == p.createdByUid || uid == ownerUid),
-                  onDelete: (p) => confirmTripSectionDelete(
-                    context,
-                    keyPrefix: 'saved-place',
-                    name: p.name,
-                    delete: () => store.delete(p),
-                  ),
-                  launch: widget.launch,
-                ),
-              ),
-            ),
+            toolbar,
+            Expanded(child: list),
           ],
         );
       },

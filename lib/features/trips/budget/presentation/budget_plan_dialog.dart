@@ -7,6 +7,7 @@
 // minime intere).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
@@ -42,7 +43,7 @@ Future<void> showBudgetPlanDialog(
     ),
   );
   if (saved == true) {
-    messenger.showSnackBar(SnackBar(content: Text(l10n.sectionsSaved)));
+    showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
   }
 }
 

@@ -97,12 +97,21 @@ void main() {
     await pick(tester, 'stays-when-upcoming');
     await pick(tester, 'stays-filter-status-booked');
     await pick(tester, 'stays-sheet-done');
-    expect(find.text('Filtri (2)'), findsOneWidget);
-    expect(find.text('1 di 3'), findsOneWidget);
+    // Giro 11 (D1): "Filtri · 2" in one row; count and Azzera in the panel.
+    const dot = amaterasuFiltriRigaEnabled;
+    expect(find.text(dot ? 'Filtri · 2' : 'Filtri (2)'), findsOneWidget);
+    expect(find.text('1 di 3'), dot ? findsNothing : findsOneWidget);
     expect(find.text('Ostello B'), findsOneWidget);
     expect(find.text('Hotel A'), findsNothing);
 
-    await pick(tester, 'stays-filters-clear');
+    if (dot) {
+      expect(find.byKey(const Key('stays-filters-clear')), findsNothing);
+      await pick(tester, 'stays-filters');
+      await pick(tester, 'stays-sheet-clear');
+      await pick(tester, 'stays-sheet-done');
+    } else {
+      await pick(tester, 'stays-filters-clear');
+    }
     expect(find.text('Filtri'), findsOneWidget);
     expect(find.text('Hotel A'), findsOneWidget);
   });

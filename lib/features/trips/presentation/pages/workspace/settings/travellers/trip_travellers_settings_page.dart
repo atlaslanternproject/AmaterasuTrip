@@ -7,6 +7,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -116,7 +117,12 @@ class _TripTravellersSettingsPageState
               title: l10n.tripSettingsTravellers,
               subtitle: l10n.tripTravellersSettingsIntro,
               onBack: () {
-                context.go('/trips/${widget.tripId}/settings');
+                // Giro 11 (E3): back to Altro, where Viaggiatori lives.
+                context.go(
+                  amaterasuImpostazioniUnicheEnabled
+                      ? '/trips/${widget.tripId}/more'
+                      : '/trips/${widget.tripId}/settings',
+                );
               },
             ),
             Expanded(

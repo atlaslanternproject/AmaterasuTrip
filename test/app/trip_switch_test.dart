@@ -126,6 +126,11 @@ void main() {
     final lines = File('lib/app/router.dart').readAsLinesSync();
     for (var i = 1; i < lines.length; i++) {
       if (lines[i].contains("path: '/trips/:tripId")) {
+        // Giro 11 (E3): a route that only sends to another address has no
+        // page of its own.
+        if (i + 1 < lines.length && lines[i + 1].contains('redirect:')) {
+          continue;
+        }
         expect(lines[i - 1], contains('tripGoRoute('), reason: lines[i]);
       }
     }

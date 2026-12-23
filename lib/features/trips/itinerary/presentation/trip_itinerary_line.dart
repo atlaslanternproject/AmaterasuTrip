@@ -2,6 +2,7 @@
 // giorni raggruppati per alloggio ("Hotel · N notti"), una riga per giorno
 // con numero, giorno della settimana, data e zone; il tocco apre il giorno.
 // Correzioni 16/12 (E): le notti in volo sono "In viaggio · Volo X".
+// Giro 11 (F4): in fondo le voci fuori dalle date del viaggio.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,8 @@ import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
+import 'trip_itinerary_day_content.dart';
+import 'trip_itinerary_outside.dart';
 
 /// Consecutive days with the same stay (null: no stay), in order.
 List<(String?, List<DateTime>)> tripItineraryLineGroups(
@@ -45,7 +48,11 @@ class TripItineraryLine extends StatelessWidget {
     required this.sleepOf,
     required this.onOpenDay,
     this.transitOf,
+    this.actions,
   });
+
+  /// Giro 11 (F4): to show and open the items outside the trip dates.
+  final TripItineraryActions? actions;
 
   final List<TripItineraryItem> all;
   final List<DateTime> days;
@@ -146,6 +153,12 @@ class TripItineraryLine extends StatelessWidget {
               ),
             ),
         ],
+        if (amaterasuUltimiSeiEnabled && actions != null)
+          TripItineraryOutside(
+            items: TripItineraryLogic.outside(all, days),
+            actions: actions!,
+            title: l10n.itineraryOutsideTripDates,
+          ),
       ],
     );
   }

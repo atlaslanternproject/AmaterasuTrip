@@ -1,6 +1,8 @@
 // Avviso breve unico dell'app (successo, informazione, avviso): piccola
 // card al CENTRO dello schermo, mai in basso (decisione dell'11/12/2026).
 // Resta 6 secondi e si chiude prima con un tocco, anche fuori dalla card.
+// Giro 11 (F6): senza pulsante il tocco, anche sulla card, chiude l'avviso
+// e arriva lo stesso alla pagina sotto (non blocca più quel punto).
 // Gli errori non sono avvisi brevi: usano il popup di errore. Blocco I:
 // mentre l'avviso con Hikari resta, le altre Hikari si nascondono.
 
@@ -129,45 +131,55 @@ class _ToastLayer extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: onClose,
-          ),
+          // F6: a Listener does not compete for the tap, so the page below
+          // gets it too; the toast only closes.
+          child: amaterasuUltimiSeiEnabled && onAction == null
+              ? Listener(
+                  behavior: HitTestBehavior.translucent,
+                  onPointerDown: (_) => onClose(),
+                )
+              : GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: onClose,
+                ),
         ),
         Center(
-          child: Semantics(
-            liveRegion: true,
-            child: GestureDetector(
-              onTap: onClose,
-              child: Material(
-                key: const Key('amaterasu-toast'),
-                color: AmaterasuColors.surfaceCard,
-                // With the coloured border the radius comes from the shape:
-                // Flutter does not allow both (lancio 2.0.0).
-                borderRadius: amaterasuHikariToastEnabled
-                    ? null
-                    : BorderRadius.circular(AmaterasuRadius.md2),
-                elevation: 8,
-                // Step 6q: coloured border, Hikari above, a bar that empties.
-                shape: amaterasuHikariToastEnabled
-                    ? RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AmaterasuRadius.md2,
-                        ),
-                        side: BorderSide(color: color),
-                      )
-                    : null,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AmaterasuLayout.toastMaxWidth,
-                  ),
-                  child: amaterasuHikariToastEnabled
-                      ? AmaterasuToastHikari(
-                          color: color,
-                          duration: duration,
-                          child: _content(icon, color),
+          child: IgnorePointer(
+            ignoring: amaterasuUltimiSeiEnabled && onAction == null,
+            child: Semantics(
+              liveRegion: true,
+              child: GestureDetector(
+                onTap: onClose,
+                child: Material(
+                  key: const Key('amaterasu-toast'),
+                  color: AmaterasuColors.surfaceCard,
+                  // With the coloured border the radius comes from the shape:
+                  // Flutter does not allow both (lancio 2.0.0).
+                  borderRadius: amaterasuHikariToastEnabled
+                      ? null
+                      : BorderRadius.circular(AmaterasuRadius.md2),
+                  elevation: 8,
+                  // Step 6q: coloured border, Hikari above, a bar that empties.
+                  shape: amaterasuHikariToastEnabled
+                      ? RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AmaterasuRadius.md2,
+                          ),
+                          side: BorderSide(color: color),
                         )
-                      : _content(icon, color),
+                      : null,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AmaterasuLayout.toastMaxWidth,
+                    ),
+                    child: amaterasuHikariToastEnabled
+                        ? AmaterasuToastHikari(
+                            color: color,
+                            duration: duration,
+                            child: _content(icon, color),
+                          )
+                        : _content(icon, color),
+                  ),
                 ),
               ),
             ),

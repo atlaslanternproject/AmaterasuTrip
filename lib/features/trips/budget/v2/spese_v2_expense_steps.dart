@@ -15,7 +15,8 @@ extension _Steps on _FormState {
     ),
   );
 
-  Widget _quickStep(AppLocalizations l10n) => Column(
+  Widget _quickStep(AppLocalizations l10n) => AmaterasuBlockStack(
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       _amountField(l10n),
       TextField(
@@ -28,7 +29,8 @@ extension _Steps on _FormState {
     ],
   );
 
-  Widget _whatStep(AppLocalizations l10n) => Column(
+  Widget _whatStep(AppLocalizations l10n) => AmaterasuBlockStack(
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       _amountField(l10n),
       TextField(

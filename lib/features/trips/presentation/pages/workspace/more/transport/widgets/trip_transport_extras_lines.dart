@@ -40,6 +40,11 @@ DateTime? _localOpens(TripTransport item) {
   ).subtract(Duration(hours: hours));
 }
 
+/// Giro 11 (F5): "Il check-in apre il 10 apr" says it is still closed.
+String _opensOn(AppLocalizations l10n, String date) => amaterasuUltimiSeiEnabled
+    ? l10n.transportCheckInOpensOnV2(date)
+    : l10n.transportCheckInOpensOn(date);
+
 List<TripSectionLine> tripTransportExtraLines(
   AppLocalizations l10n,
   TripTransport item, {
@@ -95,7 +100,8 @@ List<TripSectionLine> tripTransportExtraLines(
                 amaterasuTripDataV2Enabled &&
                 opens.difference(now).inHours >= 48 &&
                 _localOpens(item) != null
-            ? l10n.transportCheckInOpensOn(
+            ? _opensOn(
+                l10n,
                 DateFormat(
                   'd MMM, HH:mm',
                   l10n.localeName,

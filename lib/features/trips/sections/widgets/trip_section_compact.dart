@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'trip_section_entry.dart';
+import 'trip_section_expense_linked.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
@@ -100,7 +101,11 @@ class TripSectionDetailsRow extends StatelessWidget {
     required this.entry,
     required this.actions,
     this.status,
+    this.expenseLinked = false,
   });
+
+  /// Giro 11 (F3): "Spesa collegata" in words under the title.
+  final bool expenseLinked;
 
   final String keyPrefix;
   final TripSectionEntry entry;
@@ -155,6 +160,11 @@ class TripSectionDetailsRow extends StatelessWidget {
                   fontSize: AmaterasuTextSize.label,
                 ),
               ),
+              if (expenseLinked)
+                TripSectionExpenseLinkedLine(
+                  keyPrefix: keyPrefix,
+                  id: entry.id,
+                ),
             ],
           ),
         ),

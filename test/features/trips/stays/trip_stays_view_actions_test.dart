@@ -85,54 +85,60 @@ void main() {
   );
 
   for (final view in ['list', 'details']) {
-    testWidgets('$view: every action is reachable as an icon with tooltip', (
-      tester,
-    ) async {
-      final launch = await openIn(tester, view);
-      for (final key in [
-        'stay-quick-map-s1',
-        'stay-quick-expense-s1',
-        'stay-quick-contact-s1',
-        'stay-quick-edit-s1',
-        'stay-quick-expense-s2',
-        'stay-quick-edit-s2',
-      ]) {
-        expect(find.byKey(Key(key)), findsOneWidget, reason: key);
-      }
-      // Contatta only with at least one contact; no Google place, no map.
-      expect(find.byKey(const Key('stay-quick-contact-s2')), findsNothing);
-      expect(find.byKey(const Key('stay-quick-map-s2')), findsNothing);
-      expect(find.byTooltip('Contatta'), findsOneWidget);
-      expect(find.byTooltip('Modifica'), findsNWidgets(2));
+    testWidgets(
+      '$view: every action is reachable as an icon with tooltip',
+      (tester) async {
+        final launch = await openIn(tester, view);
+        for (final key in [
+          'stay-quick-map-s1',
+          'stay-quick-expense-s1',
+          'stay-quick-contact-s1',
+          'stay-quick-edit-s1',
+          'stay-quick-expense-s2',
+          'stay-quick-edit-s2',
+        ]) {
+          expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+        }
+        // Contatta only with at least one contact; no Google place, no map.
+        expect(find.byKey(const Key('stay-quick-contact-s2')), findsNothing);
+        expect(find.byKey(const Key('stay-quick-map-s2')), findsNothing);
+        expect(find.byTooltip('Contatta'), findsOneWidget);
+        expect(find.byTooltip('Modifica'), findsNWidgets(2));
 
-      await tap(tester, 'stay-quick-map-s1');
-      expect(launch.calls.single.$1.queryParameters['query_place_id'], 'ChIJ1');
-      expect(launch.calls.single.$2, LaunchMode.platformDefault);
+        await tap(tester, 'stay-quick-map-s1');
+        expect(
+          launch.calls.single.$1.queryParameters['query_place_id'],
+          'ChIJ1',
+        );
+        expect(launch.calls.single.$2, LaunchMode.platformDefault);
 
-      await tap(tester, 'stay-quick-contact-s1');
-      expect(find.text('Contatta Hotel Kyoto'), findsOneWidget);
-      await tap(tester, 'stay-contact-phone-copy');
-      // The "Copiato" toast in the middle (over the popup) closes by itself.
-      await tester.pump(const Duration(seconds: 11));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Chiudi'));
-      await tester.pumpAndSettle();
+        await tap(tester, 'stay-quick-contact-s1');
+        expect(find.text('Contatta Hotel Kyoto'), findsOneWidget);
+        await tap(tester, 'stay-contact-phone-copy');
+        // The "Copiato" toast in the middle (over the popup) closes by itself.
+        await tester.pump(const Duration(seconds: 11));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Chiudi'));
+        await tester.pumpAndSettle();
 
-      await tap(tester, 'stay-quick-expense-s1');
-      expect(find.text('Crea spesa'), findsOneWidget);
-      expect(find.text('Collega spesa esistente'), findsOneWidget);
-      await tester.tapAt(const Offset(5, 5));
-      await tester.pumpAndSettle();
+        await tap(tester, 'stay-quick-expense-s1');
+        expect(find.text('Crea spesa'), findsOneWidget);
+        expect(find.text('Collega spesa esistente'), findsOneWidget);
+        await tester.tapAt(const Offset(5, 5));
+        await tester.pumpAndSettle();
 
-      await tap(tester, 'stay-quick-expense-s2');
-      expect(find.byType(BudgetExpenseDetailsDialog), findsOneWidget);
-      Navigator.of(
-        tester.element(find.byType(BudgetExpenseDetailsDialog)),
-      ).pop();
-      await tester.pumpAndSettle();
+        await tap(tester, 'stay-quick-expense-s2');
+        expect(find.byType(BudgetExpenseDetailsDialog), findsOneWidget);
+        Navigator.of(
+          tester.element(find.byType(BudgetExpenseDetailsDialog)),
+        ).pop();
+        await tester.pumpAndSettle();
 
-      await tap(tester, 'stay-quick-edit-s2');
-      expect(find.text('Modifica alloggio'), findsOneWidget);
-    });
+        await tap(tester, 'stay-quick-edit-s2');
+        expect(find.text('Modifica alloggio'), findsOneWidget);
+      },
+      // Giro 11 (D2): Elenco is one row with ›; the actions are in its sheet.
+      skip: view == 'list' && amaterasuFiltriRigaEnabled,
+    );
   }
 }

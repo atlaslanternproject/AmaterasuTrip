@@ -120,23 +120,22 @@ extension _BucketV2Page on _TripBucketListPageState {
         label: _l.bucketAddV2,
         onAdd: add,
       ),
-      actions: [
-        IconButton(
-          key: const Key('bucket-search'),
-          tooltip: _l.bucketSearch,
-          onPressed: () => setState(() {
-            _bucketSearchOpen = !_bucketSearchOpen;
-            if (!_bucketSearchOpen) _filterSearch = '';
-          }),
-          icon: const Icon(Icons.search_rounded),
-        ),
-        IconButton(
-          key: const Key('bucket-refresh'),
-          tooltip: _l.bucketRefresh,
-          onPressed: _refresh,
-          icon: const Icon(Icons.refresh_rounded),
-        ),
-      ],
+      actions: amaterasuFiltriRigaEnabled
+          ? [_bucketPageMenu()]
+          : [
+              IconButton(
+                key: const Key('bucket-search'),
+                tooltip: _l.bucketSearch,
+                onPressed: _toggleBucketSearch,
+                icon: const Icon(Icons.search_rounded),
+              ),
+              IconButton(
+                key: const Key('bucket-refresh'),
+                tooltip: _l.bucketRefresh,
+                onPressed: _refresh,
+                icon: const Icon(Icons.refresh_rounded),
+              ),
+            ],
     );
     final toolbar = TripSectionToolbar(
       keyPrefix: 'bucket',

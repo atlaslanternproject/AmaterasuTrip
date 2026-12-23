@@ -144,15 +144,13 @@ void main() {
     expect(find.text('Posti: Bruno C · 23A'), findsOneWidget);
     if (amaterasuTripDataV2Enabled) {
       // Blocco E: more than 48 hours away, the day and time (24 h before
-      // the 10:00 and 14:30 departures).
-      expect(
-        find.text('Check-in aperto dal giorno 11 apr, 10:00'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('Check-in aperto dal giorno 11 apr, 14:30'),
-        findsOneWidget,
-      );
+      // the 10:00 and 14:30 departures). Giro 11 (F5): "Il check-in apre
+      // il …", not "aperto", for a day still to come.
+      final opens = amaterasuUltimiSeiEnabled
+          ? 'Il check-in apre il'
+          : 'Check-in aperto dal giorno';
+      expect(find.text('$opens 11 apr, 10:00'), findsOneWidget);
+      expect(find.text('$opens 11 apr, 14:30'), findsOneWidget);
     } else {
       expect(find.textContaining('Check-in apre tra'), findsNWidgets(2));
     }
