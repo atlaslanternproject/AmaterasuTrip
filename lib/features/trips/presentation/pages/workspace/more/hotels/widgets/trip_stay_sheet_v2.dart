@@ -16,8 +16,9 @@ Future<void> showTripStaySheetV2(
   VoidCallback? onEdit,
   VoidCallback? onDelete,
   AmaterasuLaunch? launch,
+  List<String> guestNames = const [],
 }) {
-  final entry = tripStayInfoEntry(context, stay);
+  final entry = tripStayInfoEntry(context, stay, guestNames: guestNames);
   return showTripSectionInfo(
     context,
     keyPrefix: 'stay',

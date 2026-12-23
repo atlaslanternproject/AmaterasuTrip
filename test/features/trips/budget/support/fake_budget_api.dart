@@ -15,6 +15,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'fake_snapshot_metadata.dart';
 
 /// Minimal Firestore document for widget tests (no Firebase needed).
 class FakeDoc implements QueryDocumentSnapshot<Map<String, dynamic>> {
@@ -42,6 +43,9 @@ class FakeQuery implements QuerySnapshot<Map<String, dynamic>> {
 
   @override
   int get size => docs.length;
+
+  @override
+  SnapshotMetadata get metadata => const FakeSnapshotMetadata();
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

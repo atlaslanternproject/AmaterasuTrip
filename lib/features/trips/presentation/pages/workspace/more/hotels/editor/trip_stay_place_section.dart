@@ -7,7 +7,6 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
-import 'package:amaterasutrip/core/places/amaterasu_contacts_autofill.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_search_field.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -40,8 +39,6 @@ class TripStayPlaceSection extends StatefulWidget {
 }
 
 class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
-  final _contacts = AmaterasuContactsAutofill();
-
   Future<void> _picked(TripDestination place) async {
     final draft = widget.draft
       ..googlePlaceId = place.placeId
@@ -51,7 +48,7 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
     draft.address.text = place.formattedAddress;
     draft.city.text = place.locality ?? place.administrativeArea ?? '';
     draft.country.text = place.country ?? '';
-    await _contacts.apply(
+    await draft.contactsAutofill.apply(
       draft.phone,
       draft.propertyUrl,
       widget.placeInfo,

@@ -1,6 +1,7 @@
 // Test automatici dei link condivisi (core/links).
 // Casi, ad esempio: "valid links follow the Bucket List rules", "failed opening offers Copia link".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
@@ -39,6 +40,13 @@ Widget app(Widget child, {String locale = 'it'}) => MaterialApp(
   supportedLocales: AppLocalizations.supportedLocales,
   home: Scaffold(body: Center(child: child)),
 );
+
+/// The message is checked at once: the centred toast (2.0.0) closes by
+/// itself when its bar is empty, so pumpAndSettle would wait it away.
+Future<void> _shown(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+}
 
 void main() {
   test('valid links follow the Bucket List rules', () {
@@ -123,7 +131,13 @@ void main() {
       ),
     );
     expect(find.text('www.booking.com'), findsOneWidget);
-    final icon = tester.widget<Icon>(find.byIcon(Icons.open_in_new));
+    final icon = tester.widget<Icon>(
+      find.byIcon(
+        amaterasuRoundedIconsEnabled
+            ? Icons.open_in_new_rounded
+            : Icons.open_in_new,
+      ),
+    );
     expect(icon.size, 15);
 
     await tester.tap(find.byType(ActionChip));
@@ -132,6 +146,7 @@ void main() {
     expect(launch.calls.single.$2, LaunchMode.externalApplication);
     expect(launch.calls.single.$3, '_blank');
     expect(find.byType(SnackBar), findsNothing);
+    expect(find.byKey(const Key('amaterasu-toast')), findsNothing);
   });
 
   testWidgets('invalid link: message, nothing opened', (tester) async {
@@ -146,9 +161,10 @@ void main() {
       ),
     );
     await tester.tap(find.text('Prenotazione'));
-    await tester.pumpAndSettle();
+    await _shown(tester);
     expect(launch.calls, isEmpty);
     expect(find.text('Il link non è valido.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 11));
   });
 
   for (final throws in [false, true]) {
@@ -175,7 +191,7 @@ void main() {
         ),
       );
       await tester.tap(find.byType(ActionChip));
-      await tester.pumpAndSettle();
+      await _shown(tester);
       expect(
         find.text(
           'Impossibile aprire il link. Puoi copiarlo e aprirlo nel browser.',
@@ -210,9 +226,10 @@ void main() {
       ),
     );
     await tester.tap(find.text('map'));
-    await tester.pumpAndSettle();
+    await _shown(tester);
     expect(launch.calls.single.$1, uri);
     expect(launch.calls.single.$2, LaunchMode.platformDefault);
     expect(find.text('Could not open Google Maps.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 11));
   });
 }

@@ -18,6 +18,7 @@ class TripStaysInfoPanel extends StatelessWidget {
     required this.list,
     required this.shown,
     required this.canDelete,
+    this.guestNameOf,
     this.onEdit,
     this.onDelete,
     this.footerOf,
@@ -27,6 +28,7 @@ class TripStaysInfoPanel extends StatelessWidget {
   final Widget list;
   final TripStay? shown;
   final bool Function(TripStay stay) canDelete;
+  final String Function(String uid)? guestNameOf;
   final void Function(TripStay stay)? onEdit;
   final void Function(TripStay stay)? onDelete;
   final Widget? Function(TripStay stay)? footerOf;
@@ -37,6 +39,16 @@ class TripStaysInfoPanel extends StatelessWidget {
     final stay = shown;
     final edit = onEdit;
     final remove = onDelete;
+    final names = guestNameOf;
+    final entry = stay == null
+        ? null
+        : tripStayInfoEntry(
+            context,
+            stay,
+            guestNames: names == null
+                ? const []
+                : stay.guestUids.map(names).toList(),
+          );
     return AmaterasuInfoLayout(
       keyPrefix: 'stays',
       list: list,
@@ -45,13 +57,13 @@ class TripStaysInfoPanel extends StatelessWidget {
           : TripSectionDetail(
               key: Key('stays-info-${stay.id}'),
               keyPrefix: 'stay',
-              entry: tripStayInfoEntry(context, stay),
+              entry: entry!,
               extra: footerOf?.call(stay),
               actions: [
                 tripSectionDetailActions(
                   context,
                   keyPrefix: 'stay',
-                  entry: tripStayInfoEntry(context, stay),
+                  entry: entry,
                   onEdit: edit == null ? null : () => edit(stay),
                   onDelete: remove == null || !canDelete(stay)
                       ? null

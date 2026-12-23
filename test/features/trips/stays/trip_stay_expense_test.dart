@@ -1,6 +1,7 @@
 // Test automatici della spesa collegata a un alloggio.
 // Casi, ad esempio: "Crea spesa opens a prefilled shared expense", "linked expense shows title, amount and Vedi spesa".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_details_dialog.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_trip_stays.dart';
+import '../../../support/amaterasu_steps.dart';
 
 /// Pre-existing, visual only warning of the budget create dialog.
 const knownWarning = 'ListTile background color or ink splashes';
@@ -60,17 +62,27 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('stay-expense-create-s1')));
-    await tester.pumpAndSettle();
-    final dialog = tester.widget<BudgetCreateDialog>(
-      find.byType(BudgetCreateDialog),
-    );
-    expect(dialog.initialTitle, 'Hotel Kyoto');
-    expect(dialog.initialCategory, 'accommodation');
-    expect(dialog.initialDate, DateTime(2027, 4, 12));
+    await openStayExpense(tester, 's1', create: true);
+    final dialog = stayExpenseDialog(tester);
+    expect(dialog.title, 'Hotel Kyoto');
+    expect(dialog.category, 'accommodation');
+    expect(dialog.date, DateTime(2027, 4, 12));
+    expect(dialog.source, ('stays', 's1'));
     // 1.105.0: same choices as the expenses page, Personale included.
-    expect(dialog.sharedOnly, isFalse);
-    expect(find.text('Personale'), findsOneWidget);
+    if (find.byType(BudgetCreateDialog).evaluate().isNotEmpty) {
+      final old = tester.widget<BudgetCreateDialog>(
+        find.byType(BudgetCreateDialog),
+      );
+      expect(old.sharedOnly, isFalse);
+      expect(find.text('Personale'), findsOneWidget);
+    } else {
+      // Spese v2: "Di gruppo" or "Solo mia" on the second step.
+      await tester.enterText(find.byKey(const Key('spese-v2-amount')), '360');
+      await tester.tap(find.byKey(const Key('spese-v2-step-next')));
+      await tester.pumpAndSettle();
+      expect(find.text('Di gruppo'), findsOneWidget);
+      expect(find.text('Solo mia'), findsOneWidget);
+    }
   });
 
   for (final fail in [false, true]) {
@@ -93,13 +105,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('stay-expense-create-s1')));
-      await tester.pumpAndSettle();
+      await openStayExpense(tester, 's1', create: true);
 
       // As if the user completed the expense dialog.
-      tester
-          .widget<BudgetCreateDialog>(find.byType(BudgetCreateDialog))
-          .onCreated!('exp-9');
+      stayExpenseDialog(tester).onCreated!('exp-9');
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
 
@@ -137,11 +146,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('stay-expense-create-s1')));
-    await tester.pumpAndSettle();
-    final dialog = tester.widget<BudgetCreateDialog>(
-      find.byType(BudgetCreateDialog),
-    );
+    await openStayExpense(tester, 's1', create: true);
+    final dialog = stayExpenseDialog(tester);
     dialog.onCreatedShared!(false);
     dialog.onCreated!('exp-p');
     await tester.tapAt(const Offset(5, 5));
@@ -173,11 +179,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('stay-expense-link-s1')));
-    await tester.pumpAndSettle();
+    await openStayExpense(tester, 's1', create: false);
     // 1.104.2: shared and personal expenses (title without 'condivisa').
     expect(find.text('Scegli una spesa'), findsOneWidget);
     expect(find.byKey(const Key('stay-pick-e-gone')), findsNothing);
+    await reachKey(tester, 'stay-pick-e-hotel');
     await tester.tap(find.byKey(const Key('stay-pick-e-hotel')));
     await tester.pumpAndSettle();
     expect(repo.links, [('s1', 'e-hotel')]);
@@ -210,12 +216,23 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('stay-expense-personal-s2')), findsOneWidget);
-    expect(find.textContaining('Spesa personale: Mia'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('stay-expense-link-s1')));
-    await tester.pumpAndSettle();
+    if (amaterasuModuliAllineatiEnabled) {
+      // Short card (2.0.0): my personal expense is the lock icon.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('stay-quick-expense-s2')),
+          matching: find.byIcon(Icons.lock_outline_rounded),
+        ),
+        findsOneWidget,
+      );
+    } else {
+      expect(find.byKey(const Key('stay-expense-personal-s2')), findsOneWidget);
+      expect(find.textContaining('Spesa personale: Mia'), findsOneWidget);
+    }
+    await openStayExpense(tester, 's1', create: false);
     expect(find.text('Personale'), findsWidgets);
     expect(find.text('Gruppo'), findsOneWidget);
+    await reachKey(tester, 'stay-pick-p-2');
     await tester.tap(find.byKey(const Key('stay-pick-p-2')));
     await tester.pumpAndSettle();
     expect(budget.privateSources, [('p-2', ('stays', 's1'))]);
@@ -236,8 +253,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('stay-expense-link-s1')));
-    await tester.pumpAndSettle();
+    await openStayExpense(tester, 's1', create: false);
+    await reachKey(tester, 'stay-pick-e-hotel');
     await tester.tap(find.byKey(const Key('stay-pick-e-hotel')));
     await tester.pumpAndSettle();
     expect(repo.links, isEmpty);
@@ -268,6 +285,26 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    if (amaterasuModuliAllineatiEnabled) {
+      // Short card (2.0.0): the receipt icon. A visible expense opens its
+      // details (title and amount); a missing one says so and is off.
+      expect(
+        find.byTooltip('Spesa collegata (non visibile per te o eliminata).'),
+        findsOneWidget,
+      );
+      final missing = tester.widget<IconButton>(
+        find.descendant(
+          of: find.byKey(const Key('stay-quick-expense-s2')),
+          matching: find.byType(IconButton),
+        ),
+      );
+      expect(missing.onPressed, isNull);
+      await tester.tap(find.byKey(const Key('stay-quick-expense-s1')));
+      await tester.pumpAndSettle();
+      expect(find.byType(BudgetExpenseDetailsDialog), findsOneWidget);
+      expect(find.textContaining('Hotel Kyoto'), findsWidgets);
+      return;
+    }
     expect(find.textContaining('Spesa collegata: Hotel Kyoto'), findsOneWidget);
     expect(find.textContaining('360,00'), findsOneWidget);
     expect(find.byKey(const Key('stay-expense-create-s1')), findsNothing);
@@ -276,6 +313,7 @@ void main() {
       findsOneWidget,
     );
 
+    await reachKey(tester, 'stay-expense-view-s1');
     await tester.tap(find.byKey(const Key('stay-expense-view-s1')));
     await tester.pumpAndSettle();
     expect(find.byType(BudgetExpenseDetailsDialog), findsOneWidget);

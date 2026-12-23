@@ -9,6 +9,11 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 
+/// False in the tests (test/flutter_test_config.dart): the bar stays still,
+/// as with "Riduci animazioni", so waiting for the screen to settle does
+/// not also wait for the toast to end.
+bool amaterasuToastBarAnimation = true;
+
 class AmaterasuToastHikari extends StatelessWidget {
   const AmaterasuToastHikari({
     super.key,
@@ -23,7 +28,8 @@ class AmaterasuToastHikari extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.disableAnimationsOf(context);
+    final still =
+        MediaQuery.disableAnimationsOf(context) || !amaterasuToastBarAnimation;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [

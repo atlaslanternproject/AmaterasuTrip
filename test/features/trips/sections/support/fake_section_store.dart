@@ -19,6 +19,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../budget/support/fake_budget_api.dart' show FakeBudgetApi;
 import '../../stays/support/fake_places.dart';
 import '../../stays/support/fake_trip_stays.dart' show FakePlaceInfo;
+import '../../../../support/amaterasu_steps.dart';
+export '../../../../support/amaterasu_steps.dart';
 
 class FakeSectionStore<T extends TripSectionItem>
     implements TripSectionStore<T> {
@@ -145,6 +147,7 @@ void bigWindow(WidgetTester tester, {double width = 1000}) {
 }
 
 Future<void> tapKey(WidgetTester tester, String key) async {
+  await reachKey(tester, key);
   await tester.ensureVisible(find.byKey(Key(key)));
   await tester.tap(find.byKey(Key(key)));
   await tester.pumpAndSettle();

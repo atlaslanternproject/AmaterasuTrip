@@ -4,6 +4,7 @@
 // vecchio senza città resta come prima ("UTC+01:00").
 // Casi, ad esempio: "fixed zones", "transport saves the zone and its offset".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_clock.dart';
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_search.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/bookings/trip_bookings_page.dart';
@@ -120,6 +121,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // Ottavo giro, blocco K: the card shows the city and the hours ahead,
+    // not the bare offset; without a city only the time stays.
+    if (amaterasuPiccoli2Enabled) {
+      expect(find.textContaining('10:00'), findsWidgets);
+      expect(find.textContaining('UTC'), findsNothing);
+      return;
+    }
     expect(find.textContaining('(UTC+01:00)'), findsWidgets);
   });
 

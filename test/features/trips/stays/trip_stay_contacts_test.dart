@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'support/fake_trip_stays.dart';
+import '../../../support/amaterasu_steps.dart';
 import 'support/fake_places.dart';
 
 Future<void> tall(WidgetTester tester) async {
@@ -72,26 +73,37 @@ void main() {
     await tester.tap(find.byKey(const Key('stays-add')));
     await tester.pumpAndSettle();
     await openStayDetails(tester);
+    // New stay in steps (2.0.0): a name opens the way to the details; the
+    // site typed there must stay when Google is chosen afterwards.
+    if (find.byKey(const Key('stay-steps-step')).evaluate().isNotEmpty) {
+      await tester.enterText(find.byKey(const Key('stay-name')), 'Granvia');
+    }
+    await reachKey(tester, 'stay-property-url');
     await tester.enterText(
       find.byKey(const Key('stay-property-url')),
       'https://mio.example',
     );
+    await reachKey(tester, 'stay-search');
     await tester.enterText(find.byKey(const Key('stay-search')), 'granvia');
+    await reachKey(tester, 'stay-search-go');
     await tester.tap(find.byKey(const Key('stay-search-go')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hotel Granvia'));
     await tester.pumpAndSettle();
     expect(info.contactCalls, ['ChIJ-kyoto']);
 
+    await reachKey(tester, 'stay-email');
     await tester.enterText(find.byKey(const Key('stay-email')), 'non valida');
     await tester.pumpAndSettle();
     expect(
       find.text('Scrivi un\'email valida, ad esempio nome@esempio.it.'),
       findsWidgets,
     );
+    await reachKey(tester, 'stay-email');
     await tester.enterText(find.byKey(const Key('stay-email')), 'a@granvia.jp');
-    await tester.ensureVisible(find.byKey(const Key('stay-save')));
-    await tester.tap(find.byKey(const Key('stay-save')));
+    await reachKey(tester, staySave());
+    await tester.ensureVisible(find.byKey(Key(staySave())));
+    await tester.tap(find.byKey(Key(staySave())));
     await tester.pumpAndSettle();
     final stay = repo.created.single;
     expect(stay.phone, '+81 75-344-8888');
@@ -123,7 +135,9 @@ void main() {
     await tester.pumpAndSettle();
     await openStayDetails(tester);
     Future<void> choosePlace() async {
+      await reachKey(tester, 'stay-search');
       await tester.enterText(find.byKey(const Key('stay-search')), 'granvia');
+      await reachKey(tester, 'stay-search-go');
       await tester.tap(find.byKey(const Key('stay-search-go')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Hotel Granvia'));
@@ -131,6 +145,7 @@ void main() {
     }
 
     await choosePlace();
+    await reachKey(tester, 'stay-property-url');
     await tester.enterText(
       find.byKey(const Key('stay-property-url')),
       'https://scritto-a-mano.it',
@@ -140,8 +155,9 @@ void main() {
       website: 'https://secondo.jp',
     );
     await choosePlace();
-    await tester.ensureVisible(find.byKey(const Key('stay-save')));
-    await tester.tap(find.byKey(const Key('stay-save')));
+    await reachKey(tester, staySave());
+    await tester.ensureVisible(find.byKey(Key(staySave())));
+    await tester.tap(find.byKey(Key(staySave())));
     await tester.pumpAndSettle();
     final stay = repo.created.single;
     expect(stay.phone, '+81 2222');
@@ -211,11 +227,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('stay-contact')));
+    await reachKey(tester, stayContactKey('s1'));
+    await tester.tap(find.byKey(Key(stayContactKey('s1'))));
     await tester.pumpAndSettle();
     expect(find.text('Contatta Hotel Kyoto'), findsOneWidget);
 
     for (final id in ['phone', 'email', 'site']) {
+      await reachKey(tester, 'stay-contact-$id-action');
       await tester.tap(find.byKey(Key('stay-contact-$id-action')));
       await tester.pumpAndSettle();
     }
@@ -226,6 +244,7 @@ void main() {
     ]);
     expect(launch.calls.last.$2, LaunchMode.externalApplication);
 
+    await reachKey(tester, 'stay-contact-email-copy');
     await tester.tap(find.byKey(const Key('stay-contact-email-copy')));
     await tester.pumpAndSettle();
     expect(find.text('Copiato negli appunti.'), findsOneWidget);

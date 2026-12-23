@@ -1,6 +1,7 @@
 // Test automatici dell'editor degli alloggi (creazione e modifica).
 // Casi, ad esempio: "Google place fills name, address, city, country", "invalid link is explained".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_booking_platform.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fake_places.dart';
 import 'support/fake_trip_stays.dart';
+import '../../../support/amaterasu_steps.dart';
 
 Future<void> openNew(WidgetTester tester, FakeTripStaysRepository repo) async {
   tester.view.physicalSize = const Size(1000, 2400);
@@ -31,8 +33,9 @@ Future<void> openNew(WidgetTester tester, FakeTripStaysRepository repo) async {
 }
 
 Future<void> save(WidgetTester tester) async {
-  await tester.ensureVisible(find.byKey(const Key('stay-save')));
-  await tester.tap(find.byKey(const Key('stay-save')));
+  await reachKey(tester, staySave());
+  await tester.ensureVisible(find.byKey(Key(staySave())));
+  await tester.tap(find.byKey(Key(staySave())));
   await tester.pumpAndSettle();
 }
 
@@ -44,11 +47,22 @@ void main() {
     await openNew(tester, repo);
     expect(find.text('Nuovo alloggio'), findsOneWidget);
 
-    await save(tester);
-    expect(find.text('Scrivi il nome dell\'alloggio.'), findsOneWidget);
+    if (amaterasuNuovoAlloggioEnabled) {
+      // New stay in steps (2.0.0): without a name "Avanti" stays on the
+      // first step and says what is missing; Salva is not there yet.
+      await tester.tap(find.byKey(const Key('stay-steps-step-next')));
+      await tester.pumpAndSettle();
+      expect(find.text('Manca il nome dell\'alloggio.'), findsOneWidget);
+      expect(find.byKey(const Key('stay-steps-save')), findsNothing);
+    } else {
+      await save(tester);
+      expect(find.text('Scrivi il nome dell\'alloggio.'), findsOneWidget);
+    }
     expect(repo.created, isEmpty);
 
+    await reachKey(tester, 'stay-name');
     await tester.enterText(find.byKey(const Key('stay-name')), 'Ryokan');
+    await reachKey(tester, 'stay-type-hostel');
     await tester.ensureVisible(find.byKey(const Key('stay-type-hostel')));
     await tester.tap(find.byKey(const Key('stay-type-hostel')));
     await tester.pumpAndSettle();
@@ -67,7 +81,9 @@ void main() {
   ) async {
     final repo = FakeTripStaysRepository();
     await openNew(tester, repo);
+    await reachKey(tester, 'stay-search');
     await tester.enterText(find.byKey(const Key('stay-search')), 'granvia');
+    await reachKey(tester, 'stay-search-go');
     await tester.tap(find.byKey(const Key('stay-search-go')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hotel Granvia'));
@@ -89,12 +105,15 @@ void main() {
   ) async {
     final repo = FakeTripStaysRepository();
     await openNew(tester, repo);
+    await reachKey(tester, 'stay-name');
     await tester.enterText(find.byKey(const Key('stay-name')), 'Casa');
+    await reachKey(tester, 'stay-booked-via');
     await tester.ensureVisible(find.byKey(const Key('stay-booked-via')));
     await tester.tap(find.byKey(const Key('stay-booked-via')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Altro').last);
     await tester.pumpAndSettle();
+    await reachKey(tester, 'stay-booking-url');
     await tester.enterText(
       find.byKey(const Key('stay-booking-url')),
       'booking.com',
@@ -110,15 +129,19 @@ void main() {
     expect(find.text('Scrivi dove è stato prenotato.'), findsOneWidget);
     expect(repo.created, isEmpty);
 
+    await reachKey(tester, 'stay-booked-via-other');
     await tester.enterText(
       find.byKey(const Key('stay-booked-via-other')),
       'Expedia',
     );
+    await reachKey(tester, 'stay-booking-url');
     await tester.enterText(
       find.byKey(const Key('stay-booking-url')),
       'https://www.expedia.it/x',
     );
+    await reachKey(tester, 'stay-code');
     await tester.enterText(find.byKey(const Key('stay-code')), 'ABC123');
+    await reachKey(tester, 'stay-guest-bruno');
     await tester.ensureVisible(find.byKey(const Key('stay-guest-bruno')));
     await tester.tap(find.byKey(const Key('stay-guest-bruno')));
     await tester.pumpAndSettle();
@@ -149,9 +172,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('stay-edit-s1')));
+    await reachKey(tester, stayEditKey('s1'));
+    await tester.tap(find.byKey(Key(stayEditKey('s1'))));
     await tester.pumpAndSettle();
     expect(find.text('Modifica alloggio'), findsOneWidget);
+    await reachKey(tester, 'stay-status-booked');
     await tester.ensureVisible(find.byKey(const Key('stay-status-booked')));
     await tester.tap(find.byKey(const Key('stay-status-booked')));
     await save(tester);
@@ -167,6 +192,7 @@ void main() {
   ) async {
     final repo = FakeTripStaysRepository()..failSave = true;
     await openNew(tester, repo);
+    await reachKey(tester, 'stay-name');
     await tester.enterText(find.byKey(const Key('stay-name')), 'Ryokan');
     await save(tester);
     expect(

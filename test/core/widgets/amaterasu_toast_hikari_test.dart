@@ -31,6 +31,10 @@ double _bar(WidgetTester tester) => tester
     .value!;
 
 void main() {
+  // The tests keep the bar still (flutter_test_config.dart); here it moves.
+  setUp(() => amaterasuToastBarAnimation = true);
+  tearDown(() => amaterasuToastBarAnimation = false);
+
   testWidgets('Hikari, text and a bar that empties', (tester) async {
     await tester.pumpWidget(_app());
     expect(find.byType(AmaterasuMascot), findsOneWidget);

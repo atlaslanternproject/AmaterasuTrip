@@ -4,7 +4,6 @@
 // Gli errori non sono avvisi brevi: usano il popup di errore. Blocco I:
 // mentre l'avviso con Hikari resta, le altre Hikari si nascondono.
 
-import 'dart:async';
 import 'package:amaterasutrip/core/accessibility/amaterasu_accessibility.dart';
 
 import 'package:flutter/material.dart';
@@ -17,6 +16,8 @@ import 'package:amaterasutrip/core/widgets/feedback/amaterasu_toast_hikari.dart'
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_overlay_below.dart';
+import 'package:amaterasutrip/core/widgets/feedback/amaterasu_toast_timer.dart';
 
 enum AmaterasuToastKind { success, info, warning }
 
@@ -24,6 +25,7 @@ enum AmaterasuToastKind { success, info, warning }
 const Duration amaterasuToastDuration = Duration(seconds: 6);
 
 OverlayEntry? _current;
+VoidCallback? _closeCurrent;
 
 /// Shows [message] in the middle of the screen; replaces the previous one.
 void showAmaterasuToast(
@@ -34,17 +36,21 @@ void showAmaterasuToast(
   String? actionLabel,
   VoidCallback? onAction,
 }) {
-  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  final overlay =
+      Overlay.maybeOf(context, rootOverlay: true) ??
+      amaterasuOverlayBelow(context);
   if (overlay == null) return;
   hideAmaterasuToast();
   // Blocco G: "Avvisi più lunghi" (10 s) per la durata normale.
   if (amaterasuSettingsV2Enabled && duration == amaterasuToastDuration) {
     duration = AmaterasuAccessibility.toastDuration(duration);
   }
-  Timer? timer;
   late final OverlayEntry entry;
+  // Once only: a tap and the end of the time may both ask to close it.
+  var closed = false;
   void close() {
-    timer?.cancel();
+    if (closed) return;
+    closed = true;
     if (_current == entry) {
       _current = null;
       amaterasuToastHikariShown.value = false;
@@ -53,32 +59,37 @@ void showAmaterasuToast(
   }
 
   entry = OverlayEntry(
-    builder: (_) => _ToastLayer(
-      message: message,
-      kind: kind,
-      onClose: close,
+    builder: (_) => AmaterasuToastTimer(
       duration: duration,
-      actionLabel: actionLabel,
-      onAction: onAction == null
-          ? null
-          : () {
-              close();
-              onAction();
-            },
+      onDone: close,
+      child: _ToastLayer(
+        message: message,
+        kind: kind,
+        onClose: close,
+        duration: duration,
+        actionLabel: actionLabel,
+        onAction: onAction == null
+            ? null
+            : () {
+                close();
+                onAction();
+              },
+      ),
     ),
   );
   _current = entry;
+  _closeCurrent = close;
   amaterasuToastHikariShown.value = amaterasuHikariToastEnabled;
   overlay.insert(entry);
-  timer = Timer(duration, close);
 }
 
 /// Closes the toast on screen, if any.
 void hideAmaterasuToast() {
-  final entry = _current;
+  final close = _closeCurrent;
+  _closeCurrent = null;
   _current = null;
   amaterasuToastHikariShown.value = false;
-  if (entry != null && entry.mounted) entry.remove();
+  close?.call();
 }
 
 class _ToastLayer extends StatelessWidget {

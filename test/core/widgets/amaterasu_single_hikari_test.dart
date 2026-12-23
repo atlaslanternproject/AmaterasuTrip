@@ -49,9 +49,12 @@ void main() {
       ),
     );
     await tester.tap(find.text('vai'));
-    await tester.pumpAndSettle();
+    // At once: the centred toast closes by itself when its bar is empty.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Link non aperto'), findsOneWidget);
     await tester.tap(find.text('Copia'));
     expect(done, isTrue);
+    await tester.pump(const Duration(seconds: 11));
   });
 }

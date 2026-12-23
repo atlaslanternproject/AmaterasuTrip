@@ -188,6 +188,7 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
       list: list,
       shown: _shown,
       canDelete: w.canDelete,
+      guestNameOf: w.guestNameOf,
       onEdit: w.onEdit,
       onDelete: w.onDelete,
       footerOf: w.footerOf,

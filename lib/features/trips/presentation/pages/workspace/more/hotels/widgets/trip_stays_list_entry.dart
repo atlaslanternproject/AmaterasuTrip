@@ -74,6 +74,7 @@ extension _TripStaysListEntryV2 on _TripStaysListState {
               onEdit: edit,
               onDelete: remove,
               launch: w.launch,
+              guestNames: stay.guestUids.map(w.guestNameOf).toList(),
             ),
     );
     return TripStayCardV2(

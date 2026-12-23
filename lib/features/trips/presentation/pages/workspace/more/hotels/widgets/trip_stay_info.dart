@@ -16,10 +16,15 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_info.
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_display.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_stay_info_lines.dart';
 import 'trip_stay_labels.dart';
 
 /// The Info card of [stay], built like the cards of the new sections.
-TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
+TripSectionEntry tripStayInfoEntry(
+  BuildContext context,
+  TripStay stay, {
+  List<String> guestNames = const [],
+}) {
   final l10n = AppLocalizations.of(context)!;
   String when(DateTime day, String? time) => [
     AmaterasuDates.day(context, day),
@@ -32,6 +37,9 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
     subtitle: [
       ?stay.address,
       if (stay.address == null) ?stay.city,
+      // Lancio 2.0.0: "Kyoto, Giappone" as on the card of before.
+      if (stay.address == null && amaterasuModuliAllineatiEnabled)
+        ?stay.country,
     ].join(', ').ifEmpty,
     highlight:
         '${l10n.staysCheckIn} ${when(stay.checkInDate, stay.checkInTime)} · '
@@ -48,17 +56,24 @@ TripSectionEntry tripStayInfoEntry(BuildContext context, TripStay stay) {
           color: AmaterasuColors.accentGold,
         ),
     ],
-    lines: [
-      if (stay.confirmationCode case final code?)
-        TripSectionLine(
-          (amaterasuRoundedIconsEnabled
-              ? Icons.confirmation_number_rounded
-              : Icons.confirmation_number_outlined),
-          l10n.staysConfirmationCode(code),
-        ),
-      if (stay.notes case final notes?)
-        TripSectionLine(Icons.notes_rounded, notes),
-    ],
+    // Lancio 2.0.0: the short card no longer shows these, so the sheet does.
+    lines: amaterasuModuliAllineatiEnabled
+        ? [
+            ...tripStayInfoLines(stay, l10n, guestNames),
+            if (stay.notes case final notes?)
+              TripSectionLine(Icons.notes_rounded, notes),
+          ]
+        : [
+            if (stay.confirmationCode case final code?)
+              TripSectionLine(
+                (amaterasuRoundedIconsEnabled
+                    ? Icons.confirmation_number_rounded
+                    : Icons.confirmation_number_outlined),
+                l10n.staysConfirmationCode(code),
+              ),
+            if (stay.notes case final notes?)
+              TripSectionLine(Icons.notes_rounded, notes),
+          ],
     links: [
       if (stay.bookingUrl case final url?) (l10n.staysInfoBooking, url),
       // Settimo giro (P51): the same name as on the card.
