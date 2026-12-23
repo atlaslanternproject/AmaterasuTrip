@@ -4,7 +4,6 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_quick_actions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

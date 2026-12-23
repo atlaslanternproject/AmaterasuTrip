@@ -5,17 +5,11 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/trip_transport_page.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/data/trip_section_view_preferences.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

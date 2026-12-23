@@ -225,7 +225,7 @@ void main() {
       // in "In breve" and in the expenses.
       expect(find.text('Ristoranti provati: 2 su 3'), findsWidgets);
       expect(find.text('Luoghi visitati: 1 su 2'), findsWidgets);
-      expect(find.text('Spese condivise: 70${nb}€'), findsOneWidget);
+      expect(find.text('Spese condivise: 70$nb€'), findsOneWidget);
       return;
     }
     expect(find.text('5'), findsOneWidget);
