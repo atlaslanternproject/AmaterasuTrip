@@ -17854,6 +17854,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item} other{{count} items}} · {other} bought'**
   String sectionsSummaryShopping210(int count, int other);
+
+  /// No description provided for @itineraryBlockWhatQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you doing?'**
+  String get itineraryBlockWhatQ;
+
+  /// No description provided for @itineraryBlockWhenQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When?'**
+  String get itineraryBlockWhenQ;
+
+  /// No description provided for @itineraryBlockWhereQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where?'**
+  String get itineraryBlockWhereQ;
+
+  /// No description provided for @sectionsBlockCostQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Roughly how much?'**
+  String get sectionsBlockCostQ;
+
+  /// No description provided for @sectionsBlockStatusQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you at?'**
+  String get sectionsBlockStatusQ;
+
+  /// No description provided for @transportBlockTypeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you travelling?'**
+  String get transportBlockTypeQ;
+
+  /// No description provided for @transportBlockRouteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'From where to where?'**
+  String get transportBlockRouteQ;
+
+  /// No description provided for @transportBlockTimesQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you leave and arrive?'**
+  String get transportBlockTimesQ;
+
+  /// No description provided for @transportBlockServiceQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you travelling with?'**
+  String get transportBlockServiceQ;
+
+  /// No description provided for @transportBlockBookingQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked?'**
+  String get transportBlockBookingQ;
+
+  /// No description provided for @reservationBlockMainQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you book?'**
+  String get reservationBlockMainQ;
+
+  /// No description provided for @reservationBlockWhenWhereQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When and where?'**
+  String get reservationBlockWhenWhereQ;
+
+  /// No description provided for @reservationBlockBookingQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming, and with which code?'**
+  String get reservationBlockBookingQ;
+
+  /// No description provided for @restaurantBlockPlaceQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the restaurant'**
+  String get restaurantBlockPlaceQ;
+
+  /// No description provided for @restaurantBlockKindQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of place?'**
+  String get restaurantBlockKindQ;
+
+  /// No description provided for @restaurantBlockReservationQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked?'**
+  String get restaurantBlockReservationQ;
+
+  /// No description provided for @savedPlaceBlockPlaceQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the place'**
+  String get savedPlaceBlockPlaceQ;
+
+  /// No description provided for @savedPlaceBlockCategoryQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of place?'**
+  String get savedPlaceBlockCategoryQ;
+
+  /// No description provided for @savedPlaceBlockVisitQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When are you going?'**
+  String get savedPlaceBlockVisitQ;
+
+  /// No description provided for @shoppingBlockItemQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you buying, and for whom?'**
+  String get shoppingBlockItemQ;
+
+  /// No description provided for @packingBlockItemQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you bringing?'**
+  String get packingBlockItemQ;
+
+  /// No description provided for @memoryBlockKindQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of memory?'**
+  String get memoryBlockKindQ;
+
+  /// No description provided for @noteBlockTextQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to write?'**
+  String get noteBlockTextQ;
+
+  /// No description provided for @checklistBlockListQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Which list?'**
+  String get checklistBlockListQ;
+
+  /// No description provided for @readableLinksWhatShows.
+  ///
+  /// In en, this message translates to:
+  /// **'What is shown'**
+  String get readableLinksWhatShows;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

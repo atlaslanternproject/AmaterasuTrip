@@ -9974,4 +9974,79 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 · $other bought';
   }
+
+  @override
+  String get itineraryBlockWhatQ => 'What are you doing?';
+
+  @override
+  String get itineraryBlockWhenQ => 'When?';
+
+  @override
+  String get itineraryBlockWhereQ => 'Where?';
+
+  @override
+  String get sectionsBlockCostQ => 'Roughly how much?';
+
+  @override
+  String get sectionsBlockStatusQ => 'Where are you at?';
+
+  @override
+  String get transportBlockTypeQ => 'How are you travelling?';
+
+  @override
+  String get transportBlockRouteQ => 'From where to where?';
+
+  @override
+  String get transportBlockTimesQ => 'When do you leave and arrive?';
+
+  @override
+  String get transportBlockServiceQ => 'Who are you travelling with?';
+
+  @override
+  String get transportBlockBookingQ => 'Already booked?';
+
+  @override
+  String get reservationBlockMainQ => 'What did you book?';
+
+  @override
+  String get reservationBlockWhenWhereQ => 'When and where?';
+
+  @override
+  String get reservationBlockBookingQ => 'Who is coming, and with which code?';
+
+  @override
+  String get restaurantBlockPlaceQ => 'Find the restaurant';
+
+  @override
+  String get restaurantBlockKindQ => 'What kind of place?';
+
+  @override
+  String get restaurantBlockReservationQ => 'Already booked?';
+
+  @override
+  String get savedPlaceBlockPlaceQ => 'Find the place';
+
+  @override
+  String get savedPlaceBlockCategoryQ => 'What kind of place?';
+
+  @override
+  String get savedPlaceBlockVisitQ => 'When are you going?';
+
+  @override
+  String get shoppingBlockItemQ => 'What are you buying, and for whom?';
+
+  @override
+  String get packingBlockItemQ => 'What are you bringing?';
+
+  @override
+  String get memoryBlockKindQ => 'What kind of memory?';
+
+  @override
+  String get noteBlockTextQ => 'What do you want to write?';
+
+  @override
+  String get checklistBlockListQ => 'Which list?';
+
+  @override
+  String get readableLinksWhatShows => 'What is shown';
 }

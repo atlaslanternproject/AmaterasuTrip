@@ -178,6 +178,11 @@ void main() {
       await tester.tap(find.byKey(const Key('readable-approve-u2')));
       await tester.pumpAndSettle();
       expect(repo.calls, contains('decide:u2:true'));
+      // Giro 11 (M): "Cosa si vede" above the parts, like the board.
+      expect(
+        find.textContaining(RegExp('cosa si vede', caseSensitive: false)),
+        findsOneWidget,
+      );
       // Booking codes off by default; turn off the bucket list.
       await tester.ensureVisible(find.byKey(const Key('readable-view-bucket')));
       await tester.pumpAndSettle();

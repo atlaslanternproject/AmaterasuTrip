@@ -31,3 +31,7 @@ const bool amaterasuCoseSaltateEnabled = amaterasu210;
 /// Cerca e PDF, "Aggiungi idea", testi di Checklist, Shopping e Trasporti,
 /// niente card dei conti con un solo viaggiatore).
 const bool amaterasuPiccoli210Enabled = amaterasu210;
+
+/// M: ricontrollo delle tavole (titoli dei passi di "Nuovo …" scritti come
+/// domande, come la tavola NuovoFasi).
+const bool amaterasuTavole210Enabled = amaterasu210;

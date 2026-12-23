@@ -9986,4 +9986,79 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0 · $_temp1';
   }
+
+  @override
+  String get itineraryBlockWhatQ => 'Cosa fai?';
+
+  @override
+  String get itineraryBlockWhenQ => 'Quando?';
+
+  @override
+  String get itineraryBlockWhereQ => 'Dove?';
+
+  @override
+  String get sectionsBlockCostQ => 'Quanto costa, circa?';
+
+  @override
+  String get sectionsBlockStatusQ => 'A che punto sei?';
+
+  @override
+  String get transportBlockTypeQ => 'Come viaggi?';
+
+  @override
+  String get transportBlockRouteQ => 'Da dove a dove?';
+
+  @override
+  String get transportBlockTimesQ => 'Quando parti e quando arrivi?';
+
+  @override
+  String get transportBlockServiceQ => 'Con chi viaggi?';
+
+  @override
+  String get transportBlockBookingQ => 'Hai già prenotato?';
+
+  @override
+  String get reservationBlockMainQ => 'Cosa hai prenotato?';
+
+  @override
+  String get reservationBlockWhenWhereQ => 'Quando e dove?';
+
+  @override
+  String get reservationBlockBookingQ => 'Chi viene, e con quale codice?';
+
+  @override
+  String get restaurantBlockPlaceQ => 'Cerca il ristorante';
+
+  @override
+  String get restaurantBlockKindQ => 'Che posto è?';
+
+  @override
+  String get restaurantBlockReservationQ => 'Hai già prenotato?';
+
+  @override
+  String get savedPlaceBlockPlaceQ => 'Cerca il luogo';
+
+  @override
+  String get savedPlaceBlockCategoryQ => 'Che posto è?';
+
+  @override
+  String get savedPlaceBlockVisitQ => 'Quando ci vai?';
+
+  @override
+  String get shoppingBlockItemQ => 'Cosa compri, e per chi?';
+
+  @override
+  String get packingBlockItemQ => 'Cosa porti?';
+
+  @override
+  String get memoryBlockKindQ => 'Che ricordo è?';
+
+  @override
+  String get noteBlockTextQ => 'Cosa vuoi scrivere?';
+
+  @override
+  String get checklistBlockListQ => 'Che lista è?';
+
+  @override
+  String get readableLinksWhatShows => 'Cosa si vede';
 }

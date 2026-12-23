@@ -151,7 +151,12 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
               if (saving) const AmaterasuLoader(),
               Padding(
                 padding: const EdgeInsets.all(AmaterasuSpacing.sm2),
-                child: Row(
+                // Giro 11 (M): with large text on a phone the two buttons go
+                // one under the other instead of leaving the edge.
+                child: OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  overflowAlignment: OverflowBarAlignment.end,
+                  overflowSpacing: AmaterasuSpacing.sm,
                   children: [
                     AmaterasuButton.tertiary(
                       key: Key('${widget.keyPrefix}-step-back'),
@@ -164,7 +169,6 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
                                 ? _cancel()
                                 : setState(() => _step--),
                     ),
-                    const Spacer(),
                     AmaterasuButton.primary(
                       key: Key(
                         _last

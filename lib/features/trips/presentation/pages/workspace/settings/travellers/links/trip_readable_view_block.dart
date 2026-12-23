@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
+import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:amaterasutrip/features/trips/data/repositories/trip_readable_links_repository.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_readable_links_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -59,6 +60,8 @@ class _State extends ConsumerState<TripReadableViewBlock> {
           l10n.readableLinksViewHint,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
+        // Giro 11 (M, tavola LinkSolaLettura): "Cosa si vede" sopra le parti.
+        AmaterasuGroupLabel(l10n.readableLinksWhatShows),
         _switch(
           'itinerary',
           l10n.readableLinksPartItinerary,

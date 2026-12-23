@@ -12,6 +12,14 @@ interruttore spento).
 
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
+### M - Ricontrollo tavole (v21/ricontrollo-tavole, 2.1.0+245)
+Esiste già? Il passo a passi (AmaterasuStepper) e i titoli dei blocchi
+c'erano: aggiunta solo una tabella blocco -> domanda in un file nuovo
+(trip_section_step_questions.dart), dietro amaterasuTavole210Enabled.
+Indietro/Avanti in OverflowBar (uguali se c'è spazio). "Cosa si vede"
+nel link di sola lettura. Test: trip_section_step_questions_test,
+readable_links_test.
+
 ### L - Piccoli (v21/piccoli, 2.1.0+244)
 Esiste già? Molti punti di VERIFICA-168 risultavano già fatti (parte 1,
 giro 8, K): segnati nel file. Nuovo dietro amaterasuPiccoli210Enabled:

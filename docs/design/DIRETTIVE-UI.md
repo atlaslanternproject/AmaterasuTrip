@@ -18,6 +18,10 @@ scuro.
   vicini (campi, card, pulsanti) lo spazio lo mette solo
   AmaterasuBlockStack, sempre uguale (12 px); mai spazi a mano. Lo
   controlla il guardiano test/guardians/block_spacing_test.dart.
+- 2.1.0 (giro 11, amaterasuTavole210Enabled): in "Nuovo …" a passi la
+  riga "Passo N di M" porta una domanda semplice ("Hai già prenotato?"),
+  da trip_section_step_questions.dart; i moduli approvati tengono i loro
+  titoli. Con il testo grande Indietro e Avanti vanno uno sotto l'altro.
 
 ## Popup
 - Oggi: telefono = pannello dal basso con barra di trascinamento;
