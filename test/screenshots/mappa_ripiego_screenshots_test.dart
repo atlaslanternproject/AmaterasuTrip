@@ -1,9 +1,8 @@
 // Fotografia del ripiego della mappa dell'ottavo giro (blocco B): quando
 // Google rifiuta la chiave, al posto della mappa compare lo stato con
 // Hikari e un testo solo, a 390x844. Di serie è saltato; per rifarla:
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/maps/amaterasu_map_problem.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,5 +27,5 @@ void main() {
       find.textContaining('Indicazioni apre comunque Google Maps'),
       findsOneWidget,
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 }

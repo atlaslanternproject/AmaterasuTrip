@@ -43,6 +43,9 @@ void main() {
     expect(find.textContaining('1 volo, codice XK7P2Q'), findsOneWidget);
     expect(find.textContaining('Va in Trasporti.'), findsOneWidget);
     await reachKey(tester, 'paste-save');
+    // 2.0.0: the sheet is taller; scroll to the button, as a person would.
+    await tester.ensureVisible(find.byKey(const Key('paste-save')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('paste-save')));
     await tester.pumpAndSettle();
     expect(result?.legs, hasLength(1));

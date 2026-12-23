@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/support/presentation/support_faq.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -14,7 +15,11 @@ void main() {
     test('gruppi e domande complete ($lang)', () {
       final groups = supportFaq(lookupAppLocalizations(Locale(lang)));
       expect(groups, hasLength(5));
-      expect(groups.expand((g) => g.$2), hasLength(19));
+      // 20 with Spese v2: the question on the change waiting (3-day rule).
+      expect(
+        groups.expand((g) => g.$2),
+        hasLength(amaterasuSpeseV2Enabled ? 20 : 19),
+      );
       for (final (title, items) in groups) {
         expect(title.trim(), isNotEmpty);
         for (final (q, a) in items) {

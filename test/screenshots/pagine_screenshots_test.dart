@@ -1,9 +1,8 @@
 // Fotografie dell'anteprima (quinto giro, blocco M): Altro a riquadri e
 // Home del viaggio (Prima, copertina compatta) a 390x844 e 1440x900. Di
 // serie è saltato; per rifarle (docs/v2.0.0/screenshot, fuori da Git):
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_page.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_before_data.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/trip_overview_page.dart';
@@ -35,7 +34,7 @@ void main() {
         size,
         'altro_$tag',
       );
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
 
     testWidgets('home viaggio $tag', (tester) async {
       await screenshot(
@@ -50,6 +49,6 @@ void main() {
           ),
         ],
       );
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
   }
 }

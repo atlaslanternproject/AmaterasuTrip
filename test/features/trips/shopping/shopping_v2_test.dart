@@ -4,6 +4,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_expense_widgets.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 
@@ -15,7 +16,14 @@ void main() {
       'https://www.amazon.it/dp/B01',
       '  ',
     ], 'Apri');
-    expect(links.map((l) => l.$1), ['www.amazon.it', 'www.amazon.it (2)']);
+    // The same address once (http/https, www and the final / do not count).
+    // Nono giro, blocco G: same site twice, the page tells them apart.
+    expect(
+      links.map((l) => l.$1),
+      amaterasuLinkPaginaEnabled
+          ? ['amazon.it', 'amazon.it · B01']
+          : ['www.amazon.it', 'www.amazon.it (2)'],
+    );
     expect(links.last.$2, 'https://www.amazon.it/dp/B01');
   });
 

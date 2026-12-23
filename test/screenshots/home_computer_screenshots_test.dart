@@ -1,9 +1,8 @@
 // Fotografie della Home globale (settimo giro, blocco D): sul computer due
 // colonne (prossimo viaggio e altri a sinistra, "Cosa manca" a destra), con
 // un solo viaggio la riga di Hikari. Di serie è saltato; per rifarle:
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
 import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
@@ -57,11 +56,11 @@ void main() {
         expect(find.byKey(const Key('home-missing')), findsOneWidget);
         expect(find.byKey(const Key('trip-home-ready')), findsOneWidget);
       }
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
 
     testWidgets('home con un viaggio ${size.width}', (tester) async {
       await _home(tester, size, one);
       expect(find.byKey(const Key('hikari-note')), findsOneWidget);
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
   }
 }

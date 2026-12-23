@@ -1,8 +1,9 @@
 // Anteprima del tema completo (amaterasuFullTheme, interruttore
 // amaterasuNewThemeEnabled): le schermate principali si disegnano senza
 // errori anche col tema nuovo; le immagini in goldens/anteprima/ mostrano
-// come cambiano. I golden "spenti" restano in amaterasu_screens_golden_test.
+// come cambiano (goldens/anteprima/v2/ con l'interfaccia 2.0.0).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/app_theme.dart';
 import 'package:amaterasutrip/features/auth/presentation/pages/auth_page.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
@@ -51,7 +52,11 @@ Future<void> _show(
   expect(tester.takeException(), isNull);
   await expectLater(
     find.byType(MaterialApp).first,
-    matchesGoldenFile('goldens/anteprima/$name.png'),
+    matchesGoldenFile(
+      amaterasuPreview
+          ? 'goldens/anteprima/v2/$name.png'
+          : 'goldens/anteprima/$name.png',
+    ),
   );
 }
 

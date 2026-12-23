@@ -3,7 +3,6 @@
 // partono dallo stesso punto, sul telefono e sul computer. Una foto per
 // pagina; di serie è saltato (vedi test/screenshots).
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
@@ -135,7 +134,7 @@ void main() {
         );
         final edges = pageEdges(tester);
         expect(edges.values.toSet(), hasLength(1), reason: '$edges');
-      }, skip: !amaterasuPreview);
+      }, skip: !amaterasuScreenshots);
     });
   }
 }

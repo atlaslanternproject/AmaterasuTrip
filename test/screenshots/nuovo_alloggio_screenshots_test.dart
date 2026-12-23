@@ -1,9 +1,8 @@
 // Fotografie del Nuovo alloggio dell'ottavo giro (blocco D): a passi con
 // Hikari sul primo, e le date proposte dalla prima notte senza alloggio,
 // a 390x844 e 1440x900. Di serie è saltato; per rifarle:
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/trip_hotels_page.dart';
 import 'package:flutter/material.dart';
@@ -62,6 +61,6 @@ void main() {
           '../../docs/v2.0.0/screenshot/nuovo_alloggio_${size.width.toInt()}x${size.height.toInt()}.png',
         ),
       );
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
   }
 }

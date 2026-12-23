@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_card.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_grid.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_items.dart';
@@ -39,7 +40,11 @@ void main() {
 
   testWidgets('800 px: two columns', (tester) async {
     await _pump(tester, 800);
-    expect(find.text('Organizza'), findsOneWidget);
+    // The common group label writes the title in capitals.
+    expect(
+      find.text(amaterasuTitoliNomiEnabled ? 'ORGANIZZA' : 'Organizza'),
+      findsOneWidget,
+    );
     final cards = find.byType(TripMoreCard);
     expect(
       tester.getTopLeft(cards.at(0)).dy,

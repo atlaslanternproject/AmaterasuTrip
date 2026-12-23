@@ -48,7 +48,10 @@ void main() {
     await tester.pump();
     expect(find.text('Ctrl K'), findsOneWidget);
     expect(find.text('ORGANIZZA'), findsOneWidget);
-    await tester.tap(find.text(AppLocalizationsIt().tripNavBucketList));
+    // The same name as the bottom bar (glossary of the 2.0.0).
+    await tester.tap(
+      find.text(amaterasuTripDestinations(AppLocalizationsIt())[2].label),
+    );
     expect(tapped, 2);
   });
 }

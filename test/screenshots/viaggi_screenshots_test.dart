@@ -1,9 +1,8 @@
 // Fotografie dell'anteprima (sesto giro, blocco E): "I miei viaggi" con la
 // card comune della Home e l'errore di caricamento con Hikari, a 390x844.
 // Di serie è saltato; per rifarle (docs/v2.0.0/screenshot, fuori da Git):
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_page.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/trips_v2/trips_v2_view.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
@@ -28,7 +27,7 @@ void main() {
       size,
       'viaggi_card_390x844',
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 
   testWidgets('viaggi errore', (tester) async {
     await screenshot(
@@ -43,5 +42,5 @@ void main() {
         ),
       ],
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 }

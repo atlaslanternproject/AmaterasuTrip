@@ -10,6 +10,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_page_kinds.dart';
 
@@ -71,7 +73,13 @@ void main() {
       return tester.getSize(find.byKey(const Key('page'))).width;
     }
 
-    expect(await widthAt(1920, AmaterasuPageKind.list), 1050);
+    // Spazi v2: lists in the column of the cards (820), before 1050.
+    expect(
+      await widthAt(1920, AmaterasuPageKind.list),
+      amaterasuSpacesV2Enabled
+          ? AmaterasuLayout.listMaxWidth
+          : AmaterasuLayout.wideMaxWidth,
+    );
     expect(await widthAt(1920, AmaterasuPageKind.form), 520);
     expect(await widthAt(1920, AmaterasuPageKind.full), 1920);
     expect(await widthAt(390, AmaterasuPageKind.list), 390);

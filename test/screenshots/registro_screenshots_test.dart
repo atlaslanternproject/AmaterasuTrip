@@ -1,9 +1,8 @@
 // Fotografia del Registro leggibile dell'ottavo giro (blocco C): voci in
 // frasi italiane, senza identificativi, con le modifiche dello stesso
 // minuto unite, a 390x844. Di serie è saltato; per rifarla:
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/tools/audit/trip_audit_data.dart';
 import 'package:amaterasutrip/features/trips/tools/audit/trip_audit_tile_v2.dart';
 import 'package:flutter/material.dart';
@@ -67,5 +66,5 @@ void main() {
     expect(find.textContaining('emXsnQ'), findsNothing);
     expect(find.text('Segnato come comprato'), findsOneWidget);
     expect(find.text('Yato ha eliminato il luogo «Kamakura»'), findsOneWidget);
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 }

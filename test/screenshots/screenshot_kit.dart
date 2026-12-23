@@ -4,6 +4,7 @@
 
 import 'dart:io';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/app_theme.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+
+/// The photos are taken only on request, as before the 2.0.0 (the novelties
+/// were off then): they compare with the images in docs/v2.0.0/screenshot,
+/// outside Git. To take them again: flutter test --update-goldens
+/// --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
+const amaterasuScreenshots =
+    amaterasuPreview && bool.fromEnvironment('AMATERASU_SCREENSHOTS');
 
 Future<void> _font(String family, List<String> paths) async {
   final loader = FontLoader(family);

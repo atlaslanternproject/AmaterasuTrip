@@ -6,9 +6,11 @@ import 'dart:convert';
 
 import 'package:amaterasutrip/features/settings/data/services/personal_data_export.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_export_page.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// In memory: path -> documents; filters checked like Firestore.
@@ -111,20 +113,27 @@ void main() {
 
   testWidgets('the button downloads one file', (tester) async {
     final files = <(String, String)>[];
+    // As in the app, under the ProviderScope (the page also lists the
+    // trips for the expenses report, blocco D; none here).
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('it'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: PrivacyExportPage(
-              reader: reader(),
-              uid: 'yato',
-              download: (name, mime, text) {
-                files.add((name, text));
-                return true;
-              },
+      ProviderScope(
+        overrides: [
+          userTripsProvider.overrideWith((ref) => Stream.value(const [])),
+        ],
+        child: MaterialApp(
+          locale: const Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: PrivacyExportPage(
+                reader: reader(),
+                uid: 'yato',
+                download: (name, mime, text) {
+                  files.add((name, text));
+                  return true;
+                },
+              ),
             ),
           ),
         ),

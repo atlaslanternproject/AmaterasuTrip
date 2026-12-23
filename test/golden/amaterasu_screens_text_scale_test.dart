@@ -1,7 +1,7 @@
-// Test delle schermate principali con il testo ingrandito al 130% e al 200%
-// (passo 4b): accesso, I miei viaggi, home del viaggio nelle tre fasi, una
-// sezione di Altro (Ristoranti), un editor (nuovo alloggio) e Impostazioni.
-// Nessun testo deve uscire dallo spazio (nessuna eccezione di overflow).
+// Schermate principali con il testo al 130% e al 200% (passo 4b): accesso,
+// I miei viaggi, home del viaggio nelle tre fasi, Ristoranti, nuovo alloggio
+// e Impostazioni. Nessun testo esce dallo spazio (nessun overflow), misurato
+// con i font veri dell'app.
 
 import 'package:amaterasutrip/features/auth/presentation/pages/auth_page.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../features/home/home_page_test.dart' as home show today, trip;
+import '../screenshots/screenshot_kit.dart' show screenshotFonts;
 import '../features/trips/overview/trip_home_phase_test.dart'
     as phase
     show trip;
@@ -62,6 +63,9 @@ final _profile = currentUserProfileProvider.overrideWith(
 );
 
 void main() {
+  // The real fonts, as in the screenshots: 130 % and 200 % must measure
+  // what people see, not the square letters of the test font.
+  setUpAll(screenshotFonts);
   for (final scale in [1.3, 2.0]) {
     final pct = '${(scale * 100).round()}%';
 
@@ -108,7 +112,9 @@ void main() {
       _scale(tester, scale);
       await restaurants.open(
         tester,
-        items: [restaurants.restaurant('a', votes: {'anna': 'S'}, price: 2)],
+        items: [
+          restaurants.restaurant('a', votes: {'anna': 'S'}, price: 2),
+        ],
       );
       expect(tester.takeException(), isNull);
     });

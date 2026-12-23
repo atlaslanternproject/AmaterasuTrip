@@ -71,6 +71,17 @@ void main() {
 
   testWidgets('no form inside the app any more', (tester) async {
     await open(tester, const SupportPage());
+    // Terzo giro, blocco D: the questions come first, the cards below.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('support-idea')),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('support-page')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.byKey(const Key('support-bug')), findsOneWidget);
     expect(find.byKey(const Key('support-idea')), findsOneWidget);
     expect(find.byKey(const Key('support-feedback-text')), findsNothing);
@@ -92,8 +103,10 @@ void main() {
     expect(rows, greaterThanOrEqualTo(10));
     expect(find.textContaining('Ci riguarda:'), findsWidgets);
     expect(find.textContaining('GDPR'), findsWidgets);
+    // 2.0.0: a short line per norm on top, the full texts in Dettagli e
+    // fonti below: scroll to the full text of 21 CFR Part 11.
     await tester.scrollUntilVisible(
-      find.textContaining('21 CFR Part 11'),
+      find.textContaining('Non applicabile come conformità'),
       300,
       scrollable: find.byType(Scrollable).first,
     );

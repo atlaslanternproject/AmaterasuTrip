@@ -1,9 +1,8 @@
 // Fotografie del Nuovo viaggio dell'ottavo giro (blocco A): il popup al
 // centro con Hikari, il primo passo con un solo campo per le date e la riga
 // che dice cosa manca, a 390x844 e 1440x900. Di serie è saltato; per rifarle:
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/create_trip_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +25,7 @@ void main() {
       expect(find.byKey(const Key('create-trip-missing')), findsOneWidget);
       expect(find.byKey(const Key('create-trip-dates')), findsOneWidget);
       expect(find.byKey(const Key('create-trip-popup-hikari')), findsOneWidget);
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
   }
 
   // Nono giro, blocco G: il calendario a intervallo in un popup al centro.
@@ -46,5 +45,5 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('../../docs/v2.0.0/screenshot/calendario_1440x900.png'),
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 }

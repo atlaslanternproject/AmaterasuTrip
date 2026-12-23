@@ -95,6 +95,10 @@ void main() {
     expect(fake.saved.keys, ['t1']);
     expect(find.textContaining('Sul dispositivo · 1,2 MB'), findsOneWidget);
 
+    // The message in the centre (2.0.0) closes by itself before the next
+    // touch, as it does for a person who waits.
+    await tester.pump(const Duration(seconds: 11));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Togli dal dispositivo'));
     await tester.pumpAndSettle();
     expect(fake.removed, isEmpty);

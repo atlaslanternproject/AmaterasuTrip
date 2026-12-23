@@ -1,8 +1,9 @@
-// Test golden (immagini di confronto) delle schermate principali, creati
-// PRIMA della rifinitura UI: con gli interruttori spenti le immagini devono
-// restare identiche. Se un golden cambia, il cambio è sbagliato oppure va
-// dietro un interruttore. Rigenerare: flutter test --update-goldens test/golden
+// Golden (immagini di confronto) delle schermate principali: goldens/ con le
+// novità spente (creati PRIMA della rifinitura UI, devono restare identici),
+// goldens/v2/ con l'interfaccia 2.0.0 (lancio). Se un golden cambia, il cambio
+// è sbagliato o va dietro un interruttore. Rigenerare: --update-goldens.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/app_theme.dart';
 import 'package:amaterasutrip/features/auth/presentation/pages/auth_page.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
@@ -57,7 +58,9 @@ Future<void> _golden(WidgetTester tester, String name) async {
   await tester.pumpAndSettle();
   await expectLater(
     find.byType(MaterialApp).first,
-    matchesGoldenFile('goldens/$name.png'),
+    matchesGoldenFile(
+      amaterasuPreview ? 'goldens/v2/$name.png' : 'goldens/$name.png',
+    ),
   );
 }
 

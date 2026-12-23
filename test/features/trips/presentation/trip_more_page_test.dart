@@ -2,10 +2,14 @@
 // sempre, "Cerca" non è più una voce dell'elenco e "Viaggiatori" (pagina
 // segnaposto) non c'è più; nessun errore di spazio al 130 % su telefono.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_page.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import '../../../support/amaterasu_steps.dart';
@@ -27,17 +31,39 @@ Future<void> open(WidgetTester tester) async {
       ),
     ],
   );
+  // As in the app, under the ProviderScope (the header shows the name of
+  // the trip, sesto giro, blocco F).
   await tester.pumpWidget(
-    MaterialApp.router(
-      locale: const Locale('it'),
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+    ProviderScope(
+      overrides: [
+        tripProvider('t1').overrideWith(
+          (ref) => Stream.value(
+            Trip(
+              id: 't1',
+              name: 'Giappone 2027',
+              destination: 'Kyoto',
+              startDate: DateTime(2027, 4, 10),
+              endDate: DateTime(2027, 4, 20),
+              currency: 'EUR',
+              ownerUid: 'anna',
+              status: TripStatus.active,
+              createdAt: null,
+              updatedAt: null,
+            ),
+          ),
+        ),
       ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      routerConfig: router,
+      child: MaterialApp.router(
+        locale: const Locale('it'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -51,8 +77,16 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await open(tester);
     expect(tester.takeException(), isNull);
-    expect(find.text('Viaggiatori'), findsNothing);
+    // Settimo giro (M33): Viaggiatori is back in the group Viaggio, as the
+    // real page of the trip settings (not the old placeholder).
+    expect(
+      find.text('Viaggiatori'),
+      amaterasuPiccoliEnabled ? findsOneWidget : findsNothing,
+    );
     expect(find.text('Cerca'), findsNothing);
+    if (amaterasuAncoraDaFareEnabled) {
+      expect(find.text('Giappone 2027'), findsWidgets);
+    }
     await reachKey(tester, 'more-search');
     await tester.tap(find.byKey(const Key('more-search')));
     await tester.pumpAndSettle();

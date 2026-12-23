@@ -3,7 +3,6 @@
 // non si disegna nei test: al suo posto un riquadro con le tappe numerate.
 // Di serie è saltato; per rifarla vedi screenshot_kit.dart.
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
@@ -97,5 +96,5 @@ void main() {
         ],
       ),
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 }

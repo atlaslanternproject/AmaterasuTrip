@@ -4,6 +4,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/widgets/trip_cover_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,7 +26,15 @@ void main() {
 
     expect(find.byType(Image), findsNothing);
     expect(find.text('Cambia foto'), findsOneWidget);
-    expect(find.byIcon(Icons.temple_buddhist_rounded), findsOneWidget);
+    // A neutral cover (luggage) for every kind of trip.
+    expect(
+      find.byIcon(
+        amaterasuCopertinaNeutraEnabled
+            ? Icons.luggage_rounded
+            : Icons.temple_buddhist_rounded,
+      ),
+      findsOneWidget,
+    );
     expect(find.byIcon(Icons.landscape_rounded), findsOneWidget);
   });
 

@@ -1,9 +1,8 @@
 // Fotografie dei moduli allineati alle tavole (settimo giro, blocco A):
 // Bucket (gli stessi pezzi comuni della pagina, che legge Firebase da
 // sola), Alloggi e Conti delle Spese, a 390x844 e 1440x900. Di serie è
-// saltato; per rifarle: flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// saltato; per rifarle: flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
@@ -113,7 +112,7 @@ void main() {
   ]) {
     testWidgets('bucket $tag', (tester) async {
       await screenshot(tester, const _BucketBoard(), size, 'bucket_$tag');
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
 
     testWidgets('alloggi $tag', (tester) async {
       final repository = FakeTripStaysRepository();
@@ -141,7 +140,7 @@ void main() {
           amaterasuPlaceInfoProvider.overrideWithValue(FakePlaceInfo()),
         ],
       );
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
 
     testWidgets('spese conti $tag', (tester) async {
       await screenshot(
@@ -150,6 +149,6 @@ void main() {
         size,
         'spese_conti_$tag',
       );
-    }, skip: !amaterasuPreview);
+    }, skip: !amaterasuScreenshots);
   }
 }

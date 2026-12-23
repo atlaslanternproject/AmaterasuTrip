@@ -1,10 +1,9 @@
 // Fotografie dell'anteprima (sesto giro, blocco D): Aspetto, Dati e
 // offline in una pagina e Supporto a 390x844. Di serie è saltato; per
 // rifarle (docs/v2.0.0/screenshot, fuori da Git):
-// flutter test --update-goldens --dart-define=AMATERASU_ANTEPRIMA=true test/screenshots
+// flutter test --update-goldens --dart-define=AMATERASU_SCREENSHOTS=true test/screenshots
 
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/settings/data/services/offline_trips.dart';
 import 'package:amaterasutrip/features/settings/data/services/offline_trips_actions.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/appearance/appearance_page.dart';
@@ -51,7 +50,7 @@ void main() {
         ),
       ],
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 
   testWidgets('dati e offline', (tester) async {
     await screenshot(
@@ -64,7 +63,7 @@ void main() {
         userTripsProvider.overrideWith((ref) => Stream.value([phase.trip])),
       ],
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 
   testWidgets('supporto', (tester) async {
     await screenshot(
@@ -73,5 +72,5 @@ void main() {
       size,
       'impostazioni_supporto_390x844',
     );
-  }, skip: !amaterasuPreview);
+  }, skip: !amaterasuScreenshots);
 }
