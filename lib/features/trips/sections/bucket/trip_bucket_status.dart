@@ -15,6 +15,8 @@ import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dar
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_bucket_transform.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripBucketStatus extends ConsumerWidget {
@@ -56,6 +58,10 @@ class TripBucketStatus extends ConsumerWidget {
           ),
         ],
       );
+    }
+    // Read only (2.1.0): "Già in" stays, "Trasforma in" does not.
+    if (!ref.watch(tripCanProvider((tripId, TripAction.addEdit)))) {
+      return const SizedBox.shrink();
     }
     final guess = tripBucketTargetOf(item);
     final uid = ref.watch(tripSearchUidProvider) ?? '';

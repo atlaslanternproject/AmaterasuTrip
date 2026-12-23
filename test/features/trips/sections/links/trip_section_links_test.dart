@@ -101,6 +101,6 @@ void main() {
   });
 
   test('collegamenti spenti finché non arriva l\'ok', () {
-    expect(amaterasuSectionLinksEnabled, isFalse);
+    expect(amaterasuSectionLinksEnabled, amaterasu210);
   });
 }

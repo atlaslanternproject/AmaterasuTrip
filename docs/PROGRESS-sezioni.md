@@ -12,6 +12,12 @@ interruttore spento).
 
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
+### I - Collegamenti (v21/collegamenti, 2.1.0+241)
+Esiste già? Sì, tutto (1.124.0-1.125.0) dietro amaterasuSectionLinksEnabled;
+regole nel tag v2.0.0 pubblicato. Ora = amaterasu210 (solo anteprima).
+Nuovo: "Trasforma" e "Aggiungi a Shopping" nascosti a Solo lettura.
+Test: collegamenti_210_test (390 px al 100% e 200%, Solo lettura).
+
 ### H - Drive automatico (v21/drive-automatico, 2.1.0+240)
 Esiste già? Sì: GoogleDriveArchiveService (crea la cartella, permesso
 drive.file), AmaterasuLinksDraft, TripSectionLinksBlock, campo ricevuta di
