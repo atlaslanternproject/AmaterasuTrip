@@ -22,6 +22,10 @@ Fai tu le modifiche e spiega in breve cosa hai fatto e perché.
    su main e deploy solo quando lo chiedo io. Prima di modifiche grandi
    ricordami di fare commit.
 3. Nessun deploy su Firebase (hosting, funzioni, regole) senza il mio ok.
+   Quando lo chiedo, si pubblica sempre direttamente sul sito vero
+   (amaterasutrip.web.app), senza canali di anteprima da farmi provare:
+   prima check_all verde, poi segnare il rilascio online per tornare
+   indietro, controllare il sito subito dopo e ripristinarlo se non va.
 4. firestore.rules e storage.rules: mai toccarle senza spiegarmi l'impatto,
    sempre con i loro test (rules-tests/).
 5. Mai chiavi, segreti, .env o credenziali nel codice: il repository è
