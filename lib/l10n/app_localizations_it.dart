@@ -9791,4 +9791,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripRolesError => 'Non è stato possibile cambiare il ruolo. Riprova.';
+
+  @override
+  String get driveUploadAdd => 'Aggiungi un file (foto o PDF)';
+
+  @override
+  String get driveUploadBusy => 'Caricamento nel Drive…';
+
+  @override
+  String get driveUploadDone => 'File caricato nella cartella Drive del viaggio.';
+
+  @override
+  String get driveUploadFailedTitle => 'Caricamento non riuscito';
+
+  @override
+  String get driveUploadFailedBody => 'Il file non è arrivato nel Drive. Puoi riprovare, oppure incollare il link del file a mano: il resto si salva comunque.';
+
+  @override
+  String get driveUploadRetry => 'Riprova';
+
+  @override
+  String get driveUploadPasteLink => 'Incolla un link';
+
+  @override
+  String get driveUploadLinkOnce => 'Collega la cartella una volta: in Impostazioni › Gestione viaggio › Archivio del viaggio fai creare la cartella all’app. Da lì in poi i file si caricano da qui; intanto incolla il link.';
+
+  @override
+  String get driveUploadKeepsFiles => 'Se hai caricato file nella cartella Drive, restano lì: l’app non li cancella.';
 }

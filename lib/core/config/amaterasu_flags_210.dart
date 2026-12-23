@@ -11,3 +11,8 @@ const bool amaterasu210 = bool.fromEnvironment('AMATERASU_210');
 /// accenderlo vanno pubblicate le functions e le regole del blocco G
 /// (docs/v2.0.0/GIRO11-PARTE2-FATTO.md).
 const bool amaterasuRuoliEnabled = amaterasu210;
+
+/// H: "Aggiungi un file" carica foto e PDF nella cartella Drive del viaggio
+/// (Spese, Ricordi/<data>, Prenotazioni), solo per l'Organizzatore con la
+/// cartella creata dall'app. Nessun file passa da Firebase.
+const bool amaterasuDriveCaricaEnabled = amaterasu210;

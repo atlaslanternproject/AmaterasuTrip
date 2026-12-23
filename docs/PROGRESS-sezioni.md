@@ -12,6 +12,15 @@ interruttore spento).
 
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
+### H - Drive automatico (v21/drive-automatico, 2.1.0+240)
+Esiste già? Sì: GoogleDriveArchiveService (crea la cartella, permesso
+drive.file), AmaterasuLinksDraft, TripSectionLinksBlock, campo ricevuta di
+Spese v2, confirmAmaterasuAction. Nuovo: amaterasuPickFile (web),
+google_drive_upload_part (sottocartelle con DriveFolderLock, consenso solo
+se serve), TripDriveUploadButton unico per Spese, Ricordi, Prenotazioni e
+Trasporti. Test: drive_upload_test (390 px al 100% e 200%). Corrette le
+regole di G (limite di 1000 operazioni sul trasporto con 3 fermate).
+
 ### G - Ruoli e privilegi (v21/ruoli-privilegi, 2.1.0+239)
 Esiste già? Sì: TripAccessPolicy (app), isTripMember (functions e
 regole), members/{uid}.role. Nuovo: tabella unica shared/trip-permissions.json

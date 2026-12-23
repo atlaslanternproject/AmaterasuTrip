@@ -15,6 +15,7 @@ possono cambiare: ricontrollare prima di ogni nuova funzione.
 | Stato volo | solo link a un sito pubblico (FlightAware / Flightradar24) dal numero volo | no | nessuna API |
 | 3B Meteo | solo link alla pagina della città | no | nessuna API |
 | Orari e prezzo dei ristoranti | Google Places (stessa richiesta dei contatti) | sì (già in uso) | app, solo su "Orari e prezzi" o scegliendo il luogo |
+| File nella cartella Drive del viaggio (2.1.0, blocco H) | Google Drive API v3, permesso drive.file (già in uso per creare la cartella) | no (token dell'utente) | app, solo al tocco di "Aggiungi un file": una ricerca per sottocartella (poi in memoria) e un caricamento; gratuita, quota dell'utente |
 
 ## Dettaglio
 ### Open-Meteo

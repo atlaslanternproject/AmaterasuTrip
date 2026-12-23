@@ -111,7 +111,11 @@ class _BudgetExpenseControlsState extends State<BudgetExpenseControls> {
                   if (!await confirmAmaterasuAction(
                     context,
                     title: budgetL10n(_it).btControlsConfirmAction,
-                    body: budgetL10n(_it).btControlsTheExpenseWillBe,
+                    // Blocco H: i file nel Drive restano.
+                    body: amaterasuDriveCaricaEnabled
+                        ? '${budgetL10n(_it).btControlsTheExpenseWillBe} '
+                              '${AppLocalizations.of(context)!.driveUploadKeepsFiles}'
+                        : budgetL10n(_it).btControlsTheExpenseWillBe,
                     confirmLabel: budgetL10n(_it).btActionConfirm,
                     destructive: true,
                     icon: (amaterasuRoundedIconsEnabled

@@ -3135,5 +3135,14 @@
   "@tripRolesPassConfirm": {"placeholders":{"name":{"type":"String"}}},
   "tripRolesPassed": "Ora l'Organizzatore è {name}.",
   "@tripRolesPassed": {"placeholders":{"name":{"type":"String"}}},
-  "tripRolesError": "Non è stato possibile cambiare il ruolo. Riprova."
+  "tripRolesError": "Non è stato possibile cambiare il ruolo. Riprova.",
+  "driveUploadAdd": "Aggiungi un file (foto o PDF)",
+  "driveUploadBusy": "Caricamento nel Drive…",
+  "driveUploadDone": "File caricato nella cartella Drive del viaggio.",
+  "driveUploadFailedTitle": "Caricamento non riuscito",
+  "driveUploadFailedBody": "Il file non è arrivato nel Drive. Puoi riprovare, oppure incollare il link del file a mano: il resto si salva comunque.",
+  "driveUploadRetry": "Riprova",
+  "driveUploadPasteLink": "Incolla un link",
+  "driveUploadLinkOnce": "Collega la cartella una volta: in Impostazioni › Gestione viaggio › Archivio del viaggio fai creare la cartella all’app. Da lì in poi i file si caricano da qui; intanto incolla il link.",
+  "driveUploadKeepsFiles": "Se hai caricato file nella cartella Drive, restano lì: l’app non li cancella."
 }

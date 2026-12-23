@@ -9785,4 +9785,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripRolesError => 'The role could not be changed. Try again.';
+
+  @override
+  String get driveUploadAdd => 'Add a file (photo or PDF)';
+
+  @override
+  String get driveUploadBusy => 'Uploading to Drive…';
+
+  @override
+  String get driveUploadDone => 'File uploaded to the trip Drive folder.';
+
+  @override
+  String get driveUploadFailedTitle => 'Upload failed';
+
+  @override
+  String get driveUploadFailedBody => 'The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.';
+
+  @override
+  String get driveUploadRetry => 'Try again';
+
+  @override
+  String get driveUploadPasteLink => 'Paste a link';
+
+  @override
+  String get driveUploadLinkOnce => 'Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.';
+
+  @override
+  String get driveUploadKeepsFiles => 'Files you uploaded to the Drive folder stay there: the app does not delete them.';
 }

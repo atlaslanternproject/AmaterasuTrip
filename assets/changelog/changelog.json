@@ -4,8 +4,8 @@
     {
       "version": "2.1.0",
       "date": "2026-12-24",
-      "it": ["Ruoli nel viaggio: Organizzatore, Può modificare e Solo lettura. Chi è in Solo lettura vede tutto ma non cambia nulla.","Viaggiatori > Ruoli e privilegi mostra cosa può fare ognuno; l'Organizzatore cambia il ruolo dalla scheda del viaggiatore e può passare il suo ruolo a un altro."],
-      "en": ["Trip roles: Organiser, Can edit and Read only. Read only people see everything but change nothing.","Travellers > Roles and permissions shows what everyone can do; the organiser changes a role from the traveller card and can pass the organiser role on."]
+      "it": ["Ruoli nel viaggio: Organizzatore, Può modificare e Solo lettura. Chi è in Solo lettura vede tutto ma non cambia nulla.","Viaggiatori > Ruoli e privilegi mostra cosa può fare ognuno; l'Organizzatore cambia il ruolo dalla scheda del viaggiatore e può passare il suo ruolo a un altro.","Se il viaggio ha la cartella Drive creata dall'app, l'Organizzatore carica foto e PDF da Spese, Ricordi e Prenotazioni: l'app li mette nella sottocartella giusta con un nome chiaro."],
+      "en": ["Trip roles: Organiser, Can edit and Read only. Read only people see everything but change nothing.","Travellers > Roles and permissions shows what everyone can do; the organiser changes a role from the traveller card and can pass the organiser role on.","If the trip has a Drive folder made by the app, the organiser uploads photos and PDFs from Expenses, Memories and Bookings: the app puts them in the right subfolder with a clear name."]
     },
     {
       "version": "2.0.1",

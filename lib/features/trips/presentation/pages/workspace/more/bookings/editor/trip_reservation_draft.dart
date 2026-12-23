@@ -10,6 +10,8 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_catego
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_field.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_links_field.dart';
+import 'package:amaterasutrip/features/trips/data/services/drive_upload_folders.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
 
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation_category.dart';
@@ -133,4 +135,12 @@ class TripReservationDraft {
     place.dispose();
     cost.dispose();
   }
+
+  /// Blocco H: files go to the trip folder / Prenotazioni.
+  TripSectionLinksUpload driveUpload(String tripId) => TripSectionLinksUpload(
+    tripId: tripId,
+    path: () => driveBookingsPath,
+    date: () => date ?? DateTime.now(),
+    title: () => name.text,
+  );
 }

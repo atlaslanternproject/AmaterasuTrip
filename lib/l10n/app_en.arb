@@ -3305,5 +3305,14 @@
   "@tripRolesPassConfirm": {"placeholders":{"name":{"type":"String"}}},
   "tripRolesPassed": "The organiser is now {name}.",
   "@tripRolesPassed": {"placeholders":{"name":{"type":"String"}}},
-  "tripRolesError": "The role could not be changed. Try again."
+  "tripRolesError": "The role could not be changed. Try again.",
+  "driveUploadAdd": "Add a file (photo or PDF)",
+  "driveUploadBusy": "Uploading to Drive…",
+  "driveUploadDone": "File uploaded to the trip Drive folder.",
+  "driveUploadFailedTitle": "Upload failed",
+  "driveUploadFailedBody": "The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.",
+  "driveUploadRetry": "Try again",
+  "driveUploadPasteLink": "Paste a link",
+  "driveUploadLinkOnce": "Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.",
+  "driveUploadKeepsFiles": "Files you uploaded to the Drive folder stay there: the app does not delete them."
 }

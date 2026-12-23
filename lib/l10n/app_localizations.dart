@@ -17500,6 +17500,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The role could not be changed. Try again.'**
   String get tripRolesError;
+
+  /// No description provided for @driveUploadAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a file (photo or PDF)'**
+  String get driveUploadAdd;
+
+  /// No description provided for @driveUploadBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading to Drive…'**
+  String get driveUploadBusy;
+
+  /// No description provided for @driveUploadDone.
+  ///
+  /// In en, this message translates to:
+  /// **'File uploaded to the trip Drive folder.'**
+  String get driveUploadDone;
+
+  /// No description provided for @driveUploadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get driveUploadFailedTitle;
+
+  /// No description provided for @driveUploadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.'**
+  String get driveUploadFailedBody;
+
+  /// No description provided for @driveUploadRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get driveUploadRetry;
+
+  /// No description provided for @driveUploadPasteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link'**
+  String get driveUploadPasteLink;
+
+  /// No description provided for @driveUploadLinkOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.'**
+  String get driveUploadLinkOnce;
+
+  /// No description provided for @driveUploadKeepsFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files you uploaded to the Drive folder stay there: the app does not delete them.'**
+  String get driveUploadKeepsFiles;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

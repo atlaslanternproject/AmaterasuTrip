@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_links_field.dart';
 
+import 'package:amaterasutrip/features/trips/data/services/drive_upload_folders.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
+import 'package:amaterasutrip/features/trips/data/services/drive_upload_naming.dart';
 
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars.dart';
 
@@ -63,6 +65,11 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
   late final _place = TripSectionPlaceDraft(
     widget.initial?.place ?? const TripSectionPlace(),
   );
+
+  /// Day of the Drive subfolder `Ricordi/AAAA-MM-GG` (blocco H).
+  DateTime get _memoryDay =>
+      _date ?? DateUtils.dateOnly(widget.today ?? DateTime.now());
+
   late final _links = AmaterasuLinksDraft(
     widget.initial?.usefulLinks ?? const [],
   );
@@ -207,6 +214,13 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
           keyPrefix: 'memory',
           draft: _links,
           onChanged: () => setState(() {}),
+          upload: TripSectionLinksUpload(
+            tripId: widget.tripId,
+            path: () => driveMemoriesPath(driveDayName(_memoryDay)),
+            date: () => _memoryDay,
+            title: () =>
+                _kind == TripMemoryKind.album ? _title.text : _moment.text,
+          ),
         ),
       ],
     );
