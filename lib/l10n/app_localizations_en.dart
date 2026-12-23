@@ -10049,4 +10049,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readableLinksWhatShows => 'What is shown';
+
+  @override
+  String get budgetReceiptTitle => 'Receipt';
+
+  @override
+  String get budgetReceiptNote => 'The receipt does not change the amounts: nobody needs to approve it.';
+
+  @override
+  String get budgetReceiptSaveLink => 'Save the link';
+
+  @override
+  String get budgetReceiptOpen => 'Open';
+
+  @override
+  String get budgetReceiptRemove => 'Remove';
+
+  @override
+  String get budgetReceiptRemoveTitle => 'Remove the receipt?';
+
+  @override
+  String get budgetReceiptRemoveBody => 'The expense does not change. The file stays in the Drive folder: the app only removes the link.';
+
+  @override
+  String get budgetReceiptSaved => 'Receipt saved';
+
+  @override
+  String get budgetReceiptRemoved => 'Receipt removed';
+
+  @override
+  String get budgetReceiptFailed => 'Could not save the receipt. Try again.';
+
+  @override
+  String get budgetReceiptInvalid => 'The link must start with https://';
+
+  @override
+  String budgetHistReceiptAdded(String actor) {
+    return '$actor added the receipt';
+  }
+
+  @override
+  String budgetHistReceiptRemoved(String actor) {
+    return '$actor removed the receipt';
+  }
 }

@@ -35,3 +35,7 @@ const bool amaterasuPiccoli210Enabled = amaterasu210;
 /// M: ricontrollo delle tavole (titoli dei passi di "Nuovo …" scritti come
 /// domande, come la tavola NuovoFasi).
 const bool amaterasuTavole210Enabled = amaterasu210;
+
+/// Giro 12, A: "Ricevuta" nella spesa (aggiungi o togli il link senza
+/// modifica da approvare, setBudgetExpenseReceipt).
+const bool amaterasuRicevutaModificaEnabled = amaterasu210;

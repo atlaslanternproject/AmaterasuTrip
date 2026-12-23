@@ -1,4 +1,5 @@
 import {DocumentData} from "firebase-admin/firestore";
+import {receiptHistory} from "./budget-receipt-history";
 
 export type HistoryEvent = {
   expenseId: string;
@@ -19,6 +20,8 @@ export type HistorySources = {
   cancellation: DocumentData | null;
   cancellationLog: DocumentData[];
   fxRateChanges: DocumentData[];
+  /** Giro 12 (A): receipt added or removed; older callers omit it. */
+  receiptLog?: DocumentData[];
 };
 
 /**
@@ -26,7 +29,7 @@ export type HistorySources = {
  * @param {unknown} value Stored time.
  * @return {number | null} Milliseconds, or null when unknown.
  */
-function millis(value: unknown): number | null {
+export function millis(value: unknown): number | null {
   if (value && typeof value === "object" &&
       typeof (value as {toMillis?: unknown}).toMillis === "function") {
     return (value as {toMillis: () => number}).toMillis();
@@ -39,7 +42,7 @@ function millis(value: unknown): number | null {
  * @param {unknown} value Candidate.
  * @return {string | null} Text or null.
  */
-function text(value: unknown): string | null {
+export function text(value: unknown): string | null {
   return typeof value === "string" && value.length > 0 ? value : null;
 }
 
@@ -182,6 +185,7 @@ export function buildExpenseHistory(
     });
   }
 
+  events.push(...receiptHistory(expenseId, sources.receiptLog ?? []));
   return sortHistory(events);
 }
 

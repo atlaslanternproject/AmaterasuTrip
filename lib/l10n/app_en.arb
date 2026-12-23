@@ -3392,5 +3392,20 @@
   "memoryBlockKindQ": "What kind of memory?",
   "noteBlockTextQ": "What do you want to write?",
   "checklistBlockListQ": "Which list?",
-  "readableLinksWhatShows": "What is shown"
+  "readableLinksWhatShows": "What is shown",
+  "budgetReceiptTitle": "Receipt",
+  "budgetReceiptNote": "The receipt does not change the amounts: nobody needs to approve it.",
+  "budgetReceiptSaveLink": "Save the link",
+  "budgetReceiptOpen": "Open",
+  "budgetReceiptRemove": "Remove",
+  "budgetReceiptRemoveTitle": "Remove the receipt?",
+  "budgetReceiptRemoveBody": "The expense does not change. The file stays in the Drive folder: the app only removes the link.",
+  "budgetReceiptSaved": "Receipt saved",
+  "budgetReceiptRemoved": "Receipt removed",
+  "budgetReceiptFailed": "Could not save the receipt. Try again.",
+  "budgetReceiptInvalid": "The link must start with https://",
+  "budgetHistReceiptAdded": "{actor} added the receipt",
+  "@budgetHistReceiptAdded": {"placeholders":{"actor":{"type":"String"}}},
+  "budgetHistReceiptRemoved": "{actor} removed the receipt",
+  "@budgetHistReceiptRemoved": {"placeholders":{"actor":{"type":"String"}}}
 }

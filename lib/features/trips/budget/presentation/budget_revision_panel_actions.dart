@@ -94,4 +94,21 @@ extension _BudgetRevisionPanelStateActions on _BudgetRevisionPanelState {
       'decision': ?decision,
     });
   }
+
+  /// Giro 12 (A): "Ricevuta" for the creator or the organiser, never for
+  /// Read only (TripCanGate on adding expenses).
+  Widget _receipt(bool creator) => FutureBuilder<bool>(
+    future: _owner,
+    builder: (context, owner) => creator || owner.data == true
+        ? TripCanGate(
+            tripId: widget.api.tripId,
+            action: TripAction.addExpense,
+            child: BudgetExpenseReceipt(
+              tripId: widget.api.tripId,
+              expenseId: widget.expenseId,
+              expense: widget.expense,
+            ),
+          )
+        : const SizedBox.shrink(),
+  );
 }

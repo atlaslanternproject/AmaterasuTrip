@@ -93,6 +93,9 @@ export {
   setBudgetPrivateExpenseSource,
 } from "./budget/budget-functions";
 
+// Giro 12 (A): receipt of a shared expense, no revision needed.
+export {setBudgetExpenseReceipt} from "./budget/budget-expense-receipt";
+
 // Weather of the trip destination (v1.50.0), shared cache per trip.
 export {getTripWeather} from "./weather/get-trip-weather";
 

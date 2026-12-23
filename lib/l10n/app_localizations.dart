@@ -18004,6 +18004,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is shown'**
   String get readableLinksWhatShows;
+
+  /// No description provided for @budgetReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get budgetReceiptTitle;
+
+  /// No description provided for @budgetReceiptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt does not change the amounts: nobody needs to approve it.'**
+  String get budgetReceiptNote;
+
+  /// No description provided for @budgetReceiptSaveLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the link'**
+  String get budgetReceiptSaveLink;
+
+  /// No description provided for @budgetReceiptOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get budgetReceiptOpen;
+
+  /// No description provided for @budgetReceiptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get budgetReceiptRemove;
+
+  /// No description provided for @budgetReceiptRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the receipt?'**
+  String get budgetReceiptRemoveTitle;
+
+  /// No description provided for @budgetReceiptRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The expense does not change. The file stays in the Drive folder: the app only removes the link.'**
+  String get budgetReceiptRemoveBody;
+
+  /// No description provided for @budgetReceiptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt saved'**
+  String get budgetReceiptSaved;
+
+  /// No description provided for @budgetReceiptRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt removed'**
+  String get budgetReceiptRemoved;
+
+  /// No description provided for @budgetReceiptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the receipt. Try again.'**
+  String get budgetReceiptFailed;
+
+  /// No description provided for @budgetReceiptInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The link must start with https://'**
+  String get budgetReceiptInvalid;
+
+  /// No description provided for @budgetHistReceiptAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} added the receipt'**
+  String budgetHistReceiptAdded(String actor);
+
+  /// No description provided for @budgetHistReceiptRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} removed the receipt'**
+  String budgetHistReceiptRemoved(String actor);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

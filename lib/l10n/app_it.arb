@@ -3220,5 +3220,18 @@
   "memoryBlockKindQ": "Che ricordo è?",
   "noteBlockTextQ": "Cosa vuoi scrivere?",
   "checklistBlockListQ": "Che lista è?",
-  "readableLinksWhatShows": "Cosa si vede"
+  "readableLinksWhatShows": "Cosa si vede",
+  "budgetReceiptTitle": "Ricevuta",
+  "budgetReceiptNote": "La ricevuta non cambia gli importi: non serve l’approvazione di nessuno.",
+  "budgetReceiptSaveLink": "Salva il link",
+  "budgetReceiptOpen": "Apri",
+  "budgetReceiptRemove": "Togli",
+  "budgetReceiptRemoveTitle": "Togliere la ricevuta?",
+  "budgetReceiptRemoveBody": "La spesa non cambia. Il file resta nella cartella Drive: l’app toglie solo il link.",
+  "budgetReceiptSaved": "Ricevuta salvata",
+  "budgetReceiptRemoved": "Ricevuta tolta",
+  "budgetReceiptFailed": "Non sono riuscito a salvare la ricevuta. Riprova.",
+  "budgetReceiptInvalid": "Serve un link che inizia con https://",
+  "budgetHistReceiptAdded": "{actor} ha aggiunto la ricevuta",
+  "budgetHistReceiptRemoved": "{actor} ha tolto la ricevuta"
 }

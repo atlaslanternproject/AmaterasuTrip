@@ -18,13 +18,14 @@ const maxEvents = 500;
 async function loadSources(
   ref: FirebaseFirestore.DocumentReference,
 ): Promise<HistorySources> {
-  const [revisions, reimbursements, cancellation, log, fx] =
+  const [revisions, reimbursements, cancellation, log, fx, receipts] =
     await Promise.all([
       ref.collection("revisions").get(),
       ref.collection("reimbursements").get(),
       ref.collection("cancellation").doc("current").get(),
       ref.collection("cancellationLog").get(),
       ref.collection("fxRateChanges").get(),
+      ref.collection("receiptLog").get(),
     ]);
   const data = (snap: FirebaseFirestore.QuerySnapshot) =>
     snap.docs.map((doc) => doc.data());
@@ -34,6 +35,7 @@ async function loadSources(
     cancellation: cancellation.exists ? cancellation.data()! : null,
     cancellationLog: data(log),
     fxRateChanges: data(fx),
+    receiptLog: data(receipts),
   };
 }
 

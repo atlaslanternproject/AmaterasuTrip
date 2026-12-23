@@ -10,6 +10,20 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 12 = 2.1.0 completata e pubblicata (prompt in docs/v2.0.0/PROMPT-GIRO12.md)
+
+### A - Ricevuta in Modifica spesa (v21/ricevuta-in-modifica, 2.1.0+246)
+Esiste già? Il campo link della spesa e "Aggiungi un file" (Nuova spesa)
+sì; nessun modo di cambiarlo dopo. Nuova function piccola
+setBudgetExpenseReceipt (solo tripId, expenseId, link https; chi ha creato
+la spesa o l'Organizzatore, mai Solo lettura), che scrive solo "link" e
+una voce in receiptLog: lo Storico (Audit Trail > Spese) la mostra.
+Nessuna regola cambiata (le sottoraccolte delle spese le scrive solo il
+server). In app: riquadro "Ricevuta" in "Modifiche e approvazioni"
+(BudgetExpenseReceipt, stesso campo e stesso TripDriveUploadButton di
+Nuova spesa, più Apri e Togli). Test: budget-expense-receipt.test.cjs,
+budget-expense-receipt.emulator.cjs, budget_expense_receipt_test.
+
 ## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
 
 ### M - Ricontrollo tavole (v21/ricontrollo-tavole, 2.1.0+245)
