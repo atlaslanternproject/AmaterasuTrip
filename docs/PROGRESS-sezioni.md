@@ -10,6 +10,23 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 11 (23/12/2026), Parte 1 = 2.0.1
+
+### C - Nuovo e modifica (fix/nuovo-e-modifica, 2.0.1+235)
+Esiste già? Sì: Dialog centrale degli editor, showAmaterasuSheet,
+showAmaterasuMessage. Con amaterasuEditorCentraleEnabled gli editor sono
+sempre al centro; le scelte passano da showAmaterasuChoiceSheet (nuovo, 11
+file) e lo spazio tra i riquadri da AmaterasuBlockStack (nuovo). Test:
+trip_section_editor_centred_test, guardiani bottom_sheet e block_spacing.
+
+### B - Popup e barra (fix/popup-e-barra, 2.0.1+234)
+Esiste già? No la coda: nuova AmaterasuPopupQueue; AppBarTheme unico nel
+tema; AmaterasuActionGrid nuova dentro AmaterasuInfoActions. Test nuovi.
+
+### A - Dati e scorrimento (fix/dati-e-scorrimento, 2.0.1+233)
+Esiste già? Sì: AmaterasuListPage e TripSectionScaffold con lead e
+bodyWhenEmpty, usati identici da Note, Checklist e Luoghi salvati.
+
 ## Sesto giro (16/12/2026): verifica dei 130 punti
 
 ### F - Ancora da fare (v2/ancora-da-fare, 1.180.0)

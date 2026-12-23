@@ -3,6 +3,7 @@
 // dei problemi trovati e pulsanti Annulla / Salva. Con
 // amaterasuSidePanelEditorsEnabled: a tutto schermo sul telefono e pannello
 // a destra sul computer (passo 5e).
+// Giro 11: sempre il popup al centro (amaterasuEditorCentraleEnabled).
 
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,11 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 
 /// Opens [editor] in a dialog; true when it was saved (it pops with true).
 Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
-  if (amaterasuSidePanelEditorsEnabled && amaterasuEditorPanelFits(context)) {
+  // Giro 11 (C1): always the centred popup, never full screen or a side
+  // panel; on the phone with room around it.
+  if (!amaterasuEditorCentraleEnabled &&
+      amaterasuSidePanelEditorsEnabled &&
+      amaterasuEditorPanelFits(context)) {
     return await showAmaterasuEditorPanel<bool>(context, editor) ?? false;
   }
   final narrow = MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
@@ -34,7 +39,11 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
       insetPadding: EdgeInsets.all(
-        narrow ? AmaterasuSpacing.sm : AmaterasuSpacing.lg,
+        narrow
+            ? (amaterasuEditorCentraleEnabled
+                  ? AmaterasuSpacing.md
+                  : AmaterasuSpacing.sm)
+            : AmaterasuSpacing.lg,
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(

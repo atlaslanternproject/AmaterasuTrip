@@ -3,6 +3,7 @@
 // "Crea spesa"; vuoto = nessun costo.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_currency_choice.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
@@ -62,7 +63,7 @@ class TripSectionCostField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Column(
+    return AmaterasuBlockStack(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         BudgetCurrencyButton(

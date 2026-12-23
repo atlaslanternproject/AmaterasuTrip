@@ -10,11 +10,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 import 'package:flutter/services.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_add_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';

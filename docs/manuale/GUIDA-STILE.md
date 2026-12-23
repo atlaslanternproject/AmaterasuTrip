@@ -115,6 +115,10 @@ Cose da sapere sullo stile:
   passaggio per le azioni distruttive), showAmaterasuSheet (pannello dal
   basso, finestra centrale su schermo largo), dialogo delle modifiche non
   salvate. Mai showDialog o SnackBar scritti a mano in una schermata nuova.
+- 2.0.1: showAmaterasuChoiceSheet per le scelte (al centro con le novità
+  accese), showAmaterasuMessage per gli avvisi brevi.
+- AmaterasuBlockStack (lib/core/widgets/layout/): colonna di campi o card
+  con lo spazio standard tra due vicini; niente SizedBox a mano.
 
 ## Errori, interruttori e mascotte
 - AmaterasuErrorBox (lib/core/widgets/feedback/): riquadro di errore unico

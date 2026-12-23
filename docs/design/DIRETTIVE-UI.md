@@ -14,6 +14,10 @@ scuro.
   chiuse e si apre quella toccata.
 - "Salva" pieno arancio sempre visibile in basso; "Annulla" testuale.
 - Un errore apre la sezione che lo contiene e la porta in vista.
+- 2.0.1 (giro 11, amaterasuEditorCentraleEnabled): tra due riquadri
+  vicini (campi, card, pulsanti) lo spazio lo mette solo
+  AmaterasuBlockStack, sempre uguale (12 px); mai spazi a mano. Lo
+  controlla il guardiano test/guardians/block_spacing_test.dart.
 
 ## Popup
 - Oggi: telefono = pannello dal basso con barra di trascinamento;
@@ -31,6 +35,12 @@ scuro.
   passa da una coda unica (AmaterasuPopupQueue): prima il giro di
   benvenuto, poi le Novità, poi l'avviso di nuova versione; mai due
   insieme. Chi si iscrive non vede le Novità al primo accesso.
+- 2.0.1 (giro 11, amaterasuEditorCentraleEnabled): "Nuovo" e "Modifica"
+  sono sempre un popup al centro, anche sul computer (via il pannello di
+  lato) e sul telefono (via il tutto schermo), con margini attorno. Anche
+  le scelte (valuta, foto, fuso) passano da showAmaterasuChoiceSheet, al
+  centro; gli avvisi brevi solo da showAmaterasuMessage. A tutto schermo
+  resta solo il biglietto.
 
 ## Barra in alto
 - 2.0.1: un solo AppBarTheme nel tema, del colore della pagina; non

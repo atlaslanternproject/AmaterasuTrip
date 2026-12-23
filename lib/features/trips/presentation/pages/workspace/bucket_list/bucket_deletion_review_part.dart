@@ -112,7 +112,7 @@ extension _BucketDeletionReview on _TripBucketListPageState {
   }
 
   Future<void> _openDeletionReview(List<_BucketPendingGroup> groups) async {
-    await showModalBottomSheet<void>(
+    await showAmaterasuChoiceSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

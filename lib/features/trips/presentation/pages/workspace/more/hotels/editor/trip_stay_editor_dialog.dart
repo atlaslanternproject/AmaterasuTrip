@@ -2,6 +2,7 @@
 // margini ridotti sul telefono) e dice se il soggiorno è stato salvato.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -30,8 +31,13 @@ Future<bool> showTripStayEditor(
     barrierDismissible: false,
     builder: (_) => Dialog(
       backgroundColor: AmaterasuColors.surfaceCard,
+      // Giro 11 (C1): the same room around it as every editor.
       insetPadding: EdgeInsets.all(
-        narrow ? AmaterasuSpacing.sm : AmaterasuSpacing.lg,
+        narrow
+            ? (amaterasuEditorCentraleEnabled
+                  ? AmaterasuSpacing.md
+                  : AmaterasuSpacing.sm)
+            : AmaterasuSpacing.lg,
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(

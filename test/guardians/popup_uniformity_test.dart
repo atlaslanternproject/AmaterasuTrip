@@ -35,7 +35,6 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_delete_request_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_activity_editor_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/bucket_list/bucket_deletion_review_part.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_export_button.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/expenses/trip_expenses_page_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/bookings/widgets/trip_reservation_ticket.dart', // resta: biglietto a tutto schermo su fondo nero, non una finestra
       'lib/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_editor_dialog.dart', // da sistemare (modulo approvato: dopo il tuo ok)

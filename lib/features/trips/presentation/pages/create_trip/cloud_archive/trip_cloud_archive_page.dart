@@ -3,6 +3,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,7 +42,7 @@ class _TripCloudArchivePageState extends ConsumerState<TripCloudArchivePage> {
 
     final l10n = AppLocalizations.of(context)!;
 
-    final option = await showModalBottomSheet<_GoogleDriveLocationOption>(
+    final option = await showAmaterasuChoiceSheet<_GoogleDriveLocationOption>(
       context: context,
       backgroundColor: AmaterasuColors.surfaceNeutral,
       showDragHandle: true,

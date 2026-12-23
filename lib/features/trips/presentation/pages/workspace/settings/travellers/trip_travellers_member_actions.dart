@@ -11,7 +11,7 @@ extension _TravellersMemberActions on _TripTravellersSettingsPageState {
 
     final canManage = access?.can(TripPermission.manageTravellers) ?? false;
 
-    await showModalBottomSheet<void>(
+    await showAmaterasuChoiceSheet<void>(
       context: context,
       backgroundColor: _surfaceColor,
       isScrollControlled: true,

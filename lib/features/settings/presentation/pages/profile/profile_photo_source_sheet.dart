@@ -3,6 +3,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -16,7 +17,7 @@ Future<ProfilePhotoSourceAction?> showProfilePhotoSourceSheet({
 }) {
   final l10n = AppLocalizations.of(context)!;
 
-  return showModalBottomSheet<ProfilePhotoSourceAction>(
+  return showAmaterasuChoiceSheet<ProfilePhotoSourceAction>(
     context: context,
     backgroundColor: AmaterasuColors.surface,
     showDragHandle: true,

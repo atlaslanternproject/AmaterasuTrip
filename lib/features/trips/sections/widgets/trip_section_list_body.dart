@@ -85,7 +85,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
           separatorBuilder: (_, index) =>
               SizedBox(height: index == 0 ? 0 : AmaterasuSpacing.sm2),
           itemBuilder: (context, index) {
-            if (index == 0) return Column(children: header);
+            if (index == 0) return _top(header);
             final first = (index - 1) * columns;
             return Row(
               key: Key('$keyPrefix-grid-row-${index - 1}'),
@@ -134,7 +134,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
           height: index == 0 ? 0 : (view == TripSectionView.details ? 8 : 12),
         ),
         itemBuilder: (context, index) {
-          if (index == 0) return Column(children: header);
+          if (index == 0) return _top(header);
           final item = items[index - 1];
           final child = _entry(keyPrefix, item, onOpen);
           final group = groupOf?.call(item);
@@ -167,4 +167,16 @@ extension _TripSectionListBody<T extends TripSectionItem>
       ),
     ),
   );
+}
+
+/// Giro 11 (C2): the notes on top, then the standard space before the
+/// first card (before, the two touched), only when they show something.
+Widget _top(List<Widget> header) {
+  final stack = AmaterasuBlockStack(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: header,
+  );
+  return amaterasuEditorCentraleEnabled
+      ? AmaterasuGapAfter(child: stack)
+      : stack;
 }

@@ -2,6 +2,7 @@
 // ordinamento e filtri.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 
 import 'budget_category_picker.dart';
 import 'budget_currency_choice.dart';
@@ -64,7 +65,7 @@ abstract final class BudgetExpensesToolbar {
       ...categoryNames,
     };
 
-    return showModalBottomSheet<BudgetDisplayChoice>(
+    return showAmaterasuChoiceSheet<BudgetDisplayChoice>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

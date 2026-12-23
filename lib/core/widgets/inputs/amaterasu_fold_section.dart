@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 
 class AmaterasuFoldSection extends StatefulWidget {
   const AmaterasuFoldSection({
@@ -122,7 +123,7 @@ class _AmaterasuFoldSectionState extends State<AmaterasuFoldSection> {
                   AmaterasuSpacing.legacy14,
                   AmaterasuSpacing.legacy14,
                 ),
-                child: Column(
+                child: AmaterasuBlockStack(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: widget.children,
                 ),

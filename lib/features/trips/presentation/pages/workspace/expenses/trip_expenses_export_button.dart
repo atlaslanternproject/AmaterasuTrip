@@ -4,6 +4,7 @@
 // amaterasuSpeseV2Enabled restano solo Aggiorna e il report va in Esporta.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/files/amaterasu_files.dart';
@@ -69,7 +70,7 @@ class TripExpensesExportButton extends StatelessWidget {
           : download('spese.csv', 'text/csv;charset=utf-8', writer.csv());
       if (!ok) throw StateError('not available');
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.budgetExportError)));
+      showAmaterasuMessageOn(messenger, l10n.budgetExportError);
     }
   }
 

@@ -166,9 +166,7 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                   onPressed: () {
                     final totalMinor = _parse(amountController.text, currency);
                     if (totalMinor == null || totalMinor <= 0) {
-                      ScaffoldMessenger.of(dialogContext).showSnackBar(
-                        SnackBar(content: Text(l10n.budgetRevisionInvalid)),
-                      );
+                      showAmaterasuMessage(dialogContext, l10n.budgetRevisionInvalid);
                       return;
                     }
                     final nextShares = <String, dynamic>{};
@@ -213,9 +211,7 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                         sharesSum != totalMinor ||
                         advancesSum > totalMinor ||
                         !validStatus) {
-                      ScaffoldMessenger.of(dialogContext).showSnackBar(
-                        SnackBar(content: Text(l10n.budgetRevisionInvalid)),
-                      );
+                      showAmaterasuMessage(dialogContext, l10n.budgetRevisionInvalid);
                       return;
                     }
                     Navigator.pop(dialogContext, <String, dynamic>{

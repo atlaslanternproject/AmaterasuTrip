@@ -4,6 +4,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_search_field.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -79,7 +80,7 @@ class TripSectionPlaceField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Column(
+    return AmaterasuBlockStack(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(

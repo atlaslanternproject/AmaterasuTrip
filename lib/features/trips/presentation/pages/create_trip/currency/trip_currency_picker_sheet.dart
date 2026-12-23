@@ -1,6 +1,7 @@
 // Foglio in basso per cercare e scegliere la valuta.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import '../destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -68,15 +69,18 @@ class _TripCurrencyPickerSheetState extends State<TripCurrencyPickerSheet> {
       heightFactor: 0.78,
       child: Column(
         children: [
-          const SizedBox(height: AmaterasuSpacing.legacy10),
-          Container(
-            width: 42,
-            height: 4,
-            decoration: BoxDecoration(
-              color: _secondaryTextColor.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
+          // Giro 11 (C1): no drag handle in the centred popup.
+          if (!amaterasuEditorCentraleEnabled) ...[
+            const SizedBox(height: AmaterasuSpacing.legacy10),
+            Container(
+              width: 42,
+              height: 4,
+              decoration: BoxDecoration(
+                color: _secondaryTextColor.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(AmaterasuRadius.pill),
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: AmaterasuSpacing.legacy18),
           Padding(
             padding: const EdgeInsets.symmetric(
