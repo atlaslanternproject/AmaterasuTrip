@@ -16,26 +16,28 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   for (final size in [const Size(1280, 900), const Size(390, 844)]) {
-    testWidgets('il + apre la spesa nuova (${size.width.toInt()} px)', (
-      tester,
-    ) async {
-      tester.view.physicalSize = size;
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('it'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: TripExpensesPage(tripId: 'trip1', api: FakeBudgetApi()),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.byType(SpeseV2ExpenseForm), findsNothing);
-      await tester.tap(find.byKey(const Key('expenses-add')).first);
-      await tester.pumpAndSettle();
-      expect(find.byType(SpeseV2ExpenseForm), findsOneWidget);
-    }, skip: !amaterasuPiuFiltriEnabled || !amaterasuSpeseV2Enabled);
+    testWidgets(
+      'il + apre la spesa nuova (${size.width.toInt()} px)',
+      (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('it'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: TripExpensesPage(tripId: 'trip1', api: FakeBudgetApi()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SpeseV2ExpenseForm), findsNothing);
+        await tester.tap(find.byKey(const Key('expenses-add')).first);
+        await tester.pumpAndSettle();
+        expect(find.byType(SpeseV2ExpenseForm), findsOneWidget);
+      },
+      skip: !amaterasuPiuFiltriEnabled || !amaterasuSpeseV2Enabled,
+    );
   }
 }

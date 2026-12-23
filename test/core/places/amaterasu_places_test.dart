@@ -2,6 +2,7 @@
 // impostazioni predefinite che useranno le nuove sezioni.
 // Casi, ad esempio: "search picks a place with default keys", "contact dialog with default keys".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/places/amaterasu_contact_validator.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
 import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
@@ -96,8 +97,15 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('place-photo-placeholder')), findsOneWidget);
-    expect(find.byIcon(Icons.restaurant), findsOneWidget);
+    // Nono giro, blocco C (amaterasuPannelliMappaEnabled): without a photo
+    // and without a place to ask, no empty box at all.
+    if (amaterasuPannelliMappaEnabled) {
+      expect(find.byKey(const Key('place-photo-placeholder')), findsNothing);
+      expect(find.byKey(const Key('place-photo-load')), findsNothing);
+    } else {
+      expect(find.byKey(const Key('place-photo-placeholder')), findsOneWidget);
+      expect(find.byIcon(Icons.restaurant), findsOneWidget);
+    }
     expect(const AmaterasuPlacePhoto(url: 'https://x').authors, isEmpty);
   });
 }

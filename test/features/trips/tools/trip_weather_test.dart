@@ -3,6 +3,7 @@
 // dati finti: giorni del viaggio, scelta del giorno, errori e "Riprova",
 // nessun errore di spazio al 130 % su telefono. Nessuna chiamata di rete.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_data.dart';
 import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_labels.dart';
 import 'package:amaterasutrip/features/trips/tools/weather/trip_weather_page.dart';
@@ -12,6 +13,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../screenshots/screenshot_kit.dart' show screenshotFonts;
 
 import '../sections/support/fake_section_store.dart';
 
@@ -95,7 +97,20 @@ Future<void> open(
   await tester.pumpAndSettle();
 }
 
+/// "Riprova": its own button, or the one of the common error box (settimo
+/// giro, blocco B, amaterasuPiuFiltriEnabled).
+Finder _retry() => amaterasuPiuFiltriEnabled
+    ? find.descendant(
+        of: find.byKey(const Key('weather-error')),
+        matching: find.text('Riprova'),
+      )
+    : find.byKey(const Key('weather-retry'));
+
 void main() {
+  // The real fonts (Roboto), as in the screenshots: the 130 % check must
+  // measure what people see, not the square letters of the test font.
+  setUpAll(screenshotFonts);
+
   test('sky groups and fixed clothing rules', () {
     expect(tripWeatherSkyOf(0), TripWeatherSky.clear);
     expect(tripWeatherSkyOf(63), TripWeatherSky.rain);
@@ -184,6 +199,7 @@ void main() {
     expect(find.textContaining('Graminacee'), findsNothing);
     expect(find.textContaining('massime 15°'), findsOneWidget);
     expect(find.textContaining('Open-Meteo.com'), findsOneWidget);
+    await reachKey(tester, 'weather-day-2026-11-25');
     await tester.tap(find.byKey(const Key('weather-day-2026-11-25')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('weather-wear-light')), findsOneWidget);
@@ -219,7 +235,7 @@ void main() {
     );
     expect(find.textContaining('Meteo non disponibile'), findsOneWidget);
     fail = false;
-    await tester.tap(find.byKey(const Key('weather-retry')));
+    await tester.tap(_retry());
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('weather-page')), findsOneWidget);
 
@@ -231,7 +247,7 @@ void main() {
       ),
     );
     expect(find.textContaining('non ha una destinazione'), findsOneWidget);
-    expect(find.byKey(const Key('weather-retry')), findsNothing);
+    expect(_retry(), findsNothing);
   });
 
   testWidgets('phone at 130% without overflow', (tester) async {

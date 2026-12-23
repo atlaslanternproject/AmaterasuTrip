@@ -96,9 +96,6 @@ void main() {
       ),
       'P 15000 EUR + 1000 USD · S 11388 EUR + 2000 USD',
     );
-    expect(
-      TripPdfCosts.sum([(minor: 1, currency: 'EUR'), null]),
-      {'EUR': 1},
-    );
+    expect(TripPdfCosts.sum([(minor: 1, currency: 'EUR'), null]), {'EUR': 1});
   });
 }

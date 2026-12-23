@@ -7,16 +7,15 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/n
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_status.dart';
 
-TripStay _s(String name, String? address, [TripStayStatus? status]) =>
-    TripStay(
-      tripId: 't',
-      name: name,
-      address: address,
-      checkInDate: DateTime(2027, 4, 12),
-      checkOutDate: DateTime(2027, 4, 16),
-      createdByUid: 'u',
-      status: status ?? TripStayStatus.booked,
-    );
+TripStay _s(String name, String? address, [TripStayStatus? status]) => TripStay(
+  tripId: 't',
+  name: name,
+  address: address,
+  checkInDate: DateTime(2027, 4, 12),
+  checkOutDate: DateTime(2027, 4, 16),
+  createdByUid: 'u',
+  status: status ?? TripStayStatus.booked,
+);
 
 void main() {
   test('indirizzi per il taxi', () {

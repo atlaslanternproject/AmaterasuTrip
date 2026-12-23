@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../support/soldi_v2.dart';
 
 import '../budget/support/fake_budget_api.dart';
 
@@ -121,7 +122,13 @@ void main() {
     expect(find.text('Devi a Hiyori'), findsOneWidget);
     expect(find.text('Yukine ti deve'), findsOneWidget);
     // Each amount appears in the home and in the budget summary.
-    expect(find.textContaining('20,00'), findsAtLeastNWidgets(2));
-    expect(find.textContaining('25,00'), findsAtLeastNWidgets(2));
+    expect(
+      find.textContaining(soldi('20,00', '20${nb}€')),
+      findsAtLeastNWidgets(2),
+    );
+    expect(
+      find.textContaining(soldi('25,00', '25${nb}€')),
+      findsAtLeastNWidgets(2),
+    );
   });
 }

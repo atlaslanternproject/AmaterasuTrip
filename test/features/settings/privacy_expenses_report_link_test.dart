@@ -29,21 +29,17 @@ Future<void> _open(WidgetTester tester, List<Trip> trips) async {
     routes: [
       GoRoute(
         path: '/',
-        builder: (_, _) =>
-            const Scaffold(body: PrivacyExpensesReportLink()),
+        builder: (_, _) => const Scaffold(body: PrivacyExpensesReportLink()),
       ),
       GoRoute(
         path: '/trips/:id/more/export',
-        builder: (_, state) =>
-            Text('export ${state.pathParameters['id']}'),
+        builder: (_, state) => Text('export ${state.pathParameters['id']}'),
       ),
     ],
   );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [
-        userTripsProvider.overrideWith((ref) => Stream.value(trips)),
-      ],
+      overrides: [userTripsProvider.overrideWith((ref) => Stream.value(trips))],
       child: MaterialApp.router(
         locale: const Locale('it'),
         supportedLocales: AppLocalizations.supportedLocales,

@@ -2,6 +2,7 @@
 // editor a tutto schermo a 400 px e pannello a destra a 1280; popup comune
 // al centro anche sul telefono con l'interruttore, dal basso senza.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -68,6 +69,11 @@ void main() {
     await tester.pumpAndSettle();
     showAmaterasuSheet<void>(ctx, centred: false, builder: (_) => _editor);
     await tester.pumpAndSettle();
-    expect(find.byType(BottomSheet), findsOneWidget);
+    // 2.0.0 (amaterasuLucienPopupsEnabled): the common card, centred on
+    // every screen, whatever centred says.
+    expect(
+      find.byType(amaterasuLucienPopupsEnabled ? Dialog : BottomSheet),
+      findsOneWidget,
+    );
   });
 }

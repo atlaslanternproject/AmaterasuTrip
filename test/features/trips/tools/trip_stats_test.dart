@@ -5,6 +5,7 @@
 // tipo, ristoranti provati, luoghi visitati); lettura con le spese annullate
 // escluse come nel cruscotto; pagina e 130 %.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/features/trips/budget/data/budget_fx_service.dart';
@@ -30,6 +31,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../support/soldi_v2.dart';
 
 import '../../../core/appearance/amaterasu_dates_test.dart'
     show FixedAppearance;
@@ -218,6 +220,14 @@ void main() {
     expect(find.byKey(const Key('stats-category-chart')), findsOneWidget);
     expect(find.byKey(const Key('stats-person-anna')), findsOneWidget);
     expect(find.text('Anna'), findsOneWidget);
+    if (amaterasuToolsV2Enabled) {
+      // Stats v2: days of the trip on top; the same numbers of the sample
+      // in "In breve" and in the expenses.
+      expect(find.text('Ristoranti provati: 2 su 3'), findsWidgets);
+      expect(find.text('Luoghi visitati: 1 su 2'), findsWidgets);
+      expect(find.text('Spese condivise: 70${nb}€'), findsOneWidget);
+      return;
+    }
     expect(find.text('5'), findsOneWidget);
   });
 

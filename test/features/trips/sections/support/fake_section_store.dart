@@ -154,6 +154,20 @@ Future<void> tapKey(WidgetTester tester, String key) async {
   // A new item (1.87.0): open "Aggiungi dettagli", as a person would, so
   // that every field can be reached.
   if (key.endsWith('-add')) {
+    // A "+" that first asks "empty or from a template" (Note, 2.0.0): the
+    // template one, which also shows every field of the empty one.
+    final template = find.byKey(Key('$key-template'));
+    if (template.evaluate().isNotEmpty) {
+      await tester.tap(template);
+      await tester.pumpAndSettle();
+    }
+    // A "+" that first asks how to start (sections that search places):
+    // "Inserisci a mano" opens the editor as the "+" did before.
+    final manual = find.byKey(const Key('add-choice-manual'));
+    if (manual.evaluate().isNotEmpty) {
+      await tester.tap(manual);
+      await tester.pumpAndSettle();
+    }
     final details = find.byKey(
       Key('${key.substring(0, key.length - 4)}-details'),
     );

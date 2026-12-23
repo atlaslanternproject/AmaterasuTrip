@@ -4,16 +4,22 @@
 // Casi, ad esempio: "Google place fills name, phone and website", "vote and remove the vote".
 
 import 'package:amaterasutrip/core/places/amaterasu_place_info.dart';
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/restaurants/trip_restaurants_page.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/restaurants/data/trip_restaurant_vote_service.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_status.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/restaurants/providers/trip_restaurants_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../support/amaterasu_expense_dialog.dart';
+import '../../../support/amaterasu_section_expense.dart';
 import '../sections/support/fake_section_store.dart';
 import '../stays/support/fake_trip_stays.dart' show FakePlaceInfo;
 
@@ -89,6 +95,7 @@ void main() {
       ),
     );
     await tapKey(tester, 'restaurant-add');
+    await reachKey(tester, 'restaurant-place-search');
     await tester.enterText(
       find.byKey(const Key('restaurant-place-search')),
       'granvia',
@@ -97,6 +104,7 @@ void main() {
     await tester.tap(find.text('Hotel Granvia'));
     await tester.pumpAndSettle();
     await tapKey(tester, 'restaurant-price-2');
+    await reachKey(tester, 'restaurant-party');
     await tester.enterText(find.byKey(const Key('restaurant-party')), '4');
     await tapKey(tester, 'restaurant-save');
     final item = store.created.single;
@@ -111,7 +119,9 @@ void main() {
   testWidgets('a wrong party size is explained', (tester) async {
     final (store, _) = await open(tester);
     await tapKey(tester, 'restaurant-add');
+    await reachKey(tester, 'restaurant-place-name');
     await tester.enterText(find.byKey(const Key('restaurant-place-name')), 'X');
+    await reachKey(tester, 'restaurant-party');
     await tester.enterText(find.byKey(const Key('restaurant-party')), '0');
     await tapKey(tester, 'restaurant-save');
     expect(find.text('Persone: scrivi un numero da 1 a 100.'), findsOneWidget);
@@ -135,9 +145,24 @@ void main() {
       (tester.widget(cards.first).key! as ValueKey<String>).value,
       'restaurant-card-top',
     );
-    expect(find.text('SS · 1'), findsOneWidget);
-    await tapKey(tester, 'restaurant-vote-low-A');
-    await tapKey(tester, 'restaurant-vote-top-SS');
+    if (amaterasuVotoRistorantiEnabled) {
+      // 2.0.0: the group level (SS and S make SS) and how many voted, with
+      // the same four buttons of the Bucket list.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('restaurant-votes-top')),
+          matching: find.text('SS'),
+        ),
+        findsWidgets,
+      );
+      expect(find.text('2 voti'), findsOneWidget);
+      await tapKey(tester, 'bucket-vote-restaurant-low-a');
+      await tapKey(tester, 'bucket-vote-restaurant-top-ss');
+    } else {
+      expect(find.text('SS · 1'), findsOneWidget);
+      await tapKey(tester, 'restaurant-vote-low-A');
+      await tapKey(tester, 'restaurant-vote-top-SS');
+    }
     expect(votes.calls, [('low', 'anna', 'A'), ('top', 'anna', null)]);
   });
 
@@ -158,20 +183,27 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byKey(const Key('restaurant-view')),
-        matching: find.text('Dettagli'),
+        // 2.0.0: two views, Card and Elenco (no Dettagli any more).
+        matching: find.text(amaterasuSectionsV2Enabled ? 'Elenco' : 'Dettagli'),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('restaurant-row-a')), findsOneWidget);
+    expect(
+      find.byKey(
+        Key(
+          amaterasuSectionsV2Enabled
+              ? 'restaurant-compact-a'
+              : 'restaurant-row-a',
+        ),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Crea spesa starts as a food expense', (tester) async {
     await open(tester, items: [restaurant('a')]);
-    await tapKey(tester, 'restaurant-expense-create-a');
-    final dialog = tester.widget<BudgetCreateDialog>(
-      find.byType(BudgetCreateDialog),
-    );
-    expect(dialog.initialCategory, 'food');
+    await openSectionExpense(tester, 'restaurant', 'a');
+    expect(newExpenseDialog(tester).category, 'food');
   });
 
   testWidgets('allergens to tell: editor, card line and yes/no filter', (
@@ -200,12 +232,14 @@ void main() {
     expect(find.byKey(const Key('restaurant-card-a')), findsNothing);
 
     await tapKey(tester, 'restaurant-add');
+    await reachKey(tester, 'restaurant-place-name');
     await tester.enterText(
       find.byKey(const Key('restaurant-place-name')),
       'Sushi',
     );
     await tapKey(tester, 'restaurant-allergen-fish');
     await tapKey(tester, 'restaurant-diet-vegetarian');
+    await reachKey(tester, 'restaurant-allergen-notes');
     await tester.enterText(
       find.byKey(const Key('restaurant-allergen-notes')),
       'Niente pesce crudo',

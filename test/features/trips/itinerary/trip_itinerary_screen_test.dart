@@ -6,6 +6,7 @@
 // dalle date del viaggio ("Fuori dalle date", invito senza date), vista
 // mappa, 130 %.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
@@ -19,10 +20,13 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:flutter/material.dart';
+
+import '../../../screenshots/screenshot_kit.dart' show screenshotFonts;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../sections/support/fake_section_store.dart';
+import 'support/itinerary_days.dart';
 import 'support/itinerary_fixtures.dart';
 
 /// Maps do not draw in tests: one button per pin.
@@ -93,6 +97,9 @@ Future<FakeSectionStore<TripItineraryItem>> open(
 }
 
 void main() {
+  // The real fonts, as in the screenshots: the 130 % checks must measure
+  // what people see, not the square letters of the test font.
+  setUpAll(screenshotFonts);
   testWidgets('empty itinerary: common empty state with the invitation', (
     tester,
   ) async {
@@ -106,11 +113,21 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    expect(find.byKey(const Key('itinerary-day-1')), findsOneWidget);
+    // 2.0.0: the line lists the days, a touch opens one.
+    expect(
+      find.byKey(
+        Key(
+          amaterasuItineraryV2Enabled ? 'itinerary-line-1' : 'itinerary-day-1',
+        ),
+      ),
+      findsOneWidget,
+    );
+    await showDay(tester, 1);
     // The zone is only a label; items are numbered in the one true order.
     expect(find.textContaining('Gion'), findsWidgets);
     expect(find.byKey(const Key('itinerary-zone-Gion-i2')), findsNothing);
     expect(find.byKey(const Key('itinerary-number-i1')), findsOneWidget);
+    await showDay(tester, 2);
     expect(find.byKey(const Key('itinerary-overlap-i6')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-actual-i8')), findsOneWidget);
     // Linked reservation: name and status from its section.
@@ -119,6 +136,7 @@ void main() {
     expect(find.text('Tenryū-ji'), findsNothing);
     expect(find.byKey(const Key('itinerary-leg-i6')), findsOneWidget);
     // Info without the editor (same window as the Map).
+    await showDay(tester, 1);
     await tapKey(tester, 'itinerary-info-i1');
     expect(find.byKey(const Key('map-info')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-edit-save')), findsNothing);
@@ -128,6 +146,9 @@ void main() {
     tester,
   ) async {
     final store = await open(tester);
+    await showDay(tester, 1);
+    // Bruno's item: Anna is neither its author nor the owner.
+    expect(find.byKey(const Key('itinerary-item-i3')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-delete-i3')), findsNothing);
     await tapKey(tester, 'itinerary-delete-i4');
     await tapKey(tester, 'itinerary-delete-ok');
@@ -148,6 +169,7 @@ void main() {
       ),
     );
     expect(save.onPressed, isNull);
+    await reachKey(tester, 'itinerary-edit-title');
     await tester.enterText(
       find.byKey(const Key('itinerary-edit-title')),
       'Cena a Pontocho',
@@ -166,9 +188,11 @@ void main() {
     await tapKey(tester, 'itinerary-add-section-reservations');
     // Already linked (i7): still listed, with the note.
     expect(find.text("Già nell'itinerario"), findsOneWidget);
+    await reachKey(tester, 'itinerary-search');
     await tester.enterText(find.byKey(const Key('itinerary-search')), 'zzz');
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('itinerary-search-none')), findsOneWidget);
+    await reachKey(tester, 'itinerary-search');
     await tester.enterText(find.byKey(const Key('itinerary-search')), 'tenr');
     await tester.pumpAndSettle();
     await tapKey(tester, 'itinerary-add-existing-ref-i7');
@@ -203,7 +227,11 @@ void main() {
   ) async {
     // The trip now ends on day 1: the free day (day 2) is outside.
     await open(tester, end: itineraryDay(1));
-    expect(find.byKey(const Key('itinerary-outside')), findsOneWidget);
+    // 2.0.0: the line lists only the days of the trip; the items outside
+    // are in their own group of the day strip (checked just below).
+    if (!amaterasuItineraryV2Enabled) {
+      expect(find.byKey(const Key('itinerary-outside')), findsOneWidget);
+    }
     await tapKey(tester, 'itinerary-view-day');
     await tapKey(tester, 'itinerary-strip-outside');
     expect(find.byKey(const Key('itinerary-item-i9')), findsOneWidget);
@@ -225,6 +253,7 @@ void main() {
         entry('t', 0, 'T', time: '09:00'),
       ],
     );
+    await showDay(tester, 1);
     expect(find.byKey(const Key('itinerary-up-t')), findsNothing);
     // The last one cannot go further down.
     expect(
@@ -243,6 +272,7 @@ void main() {
     await tapKey(tester, 'itinerary-filter-section-stays');
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
+    await showDay(tester, 1);
     expect(find.byKey(const Key('itinerary-item-i2')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-item-i3')), findsNothing);
     await tapKey(tester, 'itinerary-view-map');

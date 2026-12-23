@@ -1,6 +1,7 @@
 // Test della fase Prima come la tavola TripHome: prontezza "N di 5" e i tre
 // numeri (giorni mancanti, idee in bucket, prontezza %).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_before_data.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_before_numbers.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_before_ready.dart';
@@ -38,14 +39,24 @@ void main() {
           locale: const Locale('it'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: TripHomeBeforeNumbers(trip: trip, now: now)),
+          home: Scaffold(
+            body: TripHomeBeforeNumbers(trip: trip, now: now),
+          ),
         ),
       ),
     );
     await tester.pumpAndSettle();
     expect(find.text('$days'), findsOneWidget);
     expect(find.text('37'), findsOneWidget);
-    expect(find.text('20%'), findsOneWidget);
-    expect(find.text('idee in bucket'), findsOneWidget);
+    // Ottavo giro, blocco H (amaterasuUnaVoltaEnabled): the readiness is
+    // in its own card below, not a third number.
+    expect(
+      find.text('20%'),
+      amaterasuUnaVoltaEnabled ? findsNothing : findsOneWidget,
+    );
+    expect(
+      find.text(amaterasuIdeeBucketEnabled ? 'idee salvate' : 'idee in bucket'),
+      findsOneWidget,
+    );
   });
 }

@@ -45,10 +45,12 @@ void main() {
   });
 
   test('details are the last step', () {
-    final steps = tripSectionStepsOf(
-      const [Text('a'), Text('d1'), Text('b'), Text('d2')],
-      (w) => w is Text && w.data!.startsWith('d'),
-    );
+    final steps = tripSectionStepsOf(const [
+      Text('a'),
+      Text('d1'),
+      Text('b'),
+      Text('d2'),
+    ], (w) => w is Text && w.data!.startsWith('d'));
     expect(steps.length, 3);
     expect(steps.last, isA<Column>());
   });

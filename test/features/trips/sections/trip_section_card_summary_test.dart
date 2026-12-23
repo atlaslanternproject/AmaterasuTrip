@@ -79,10 +79,23 @@ void main() {
       ),
     );
     await tester.pump();
-    for (final shown in ['Kamakura', 'Via Roma 1', 'mer 18 ago', 'Prenotato']) {
+    // Nono giro, blocco C: the address is in the panel (see below).
+    final address = !amaterasuPannelliMappaEnabled;
+    for (final shown in [
+      'Kamakura',
+      if (address) 'Via Roma 1',
+      'mer 18 ago',
+      'Prenotato',
+    ]) {
       expect(find.text(shown), findsOneWidget);
     }
-    for (final hidden in ['Sushi', 'Una nota', 'azioni', 'spesa']) {
+    for (final hidden in [
+      if (!address) 'Via Roma 1',
+      'Sushi',
+      'Una nota',
+      'azioni',
+      'spesa',
+    ]) {
       expect(find.text(hidden), findsNothing);
     }
     expect(find.byKey(const Key('r-edit-x')), findsNothing);

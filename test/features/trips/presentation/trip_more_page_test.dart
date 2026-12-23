@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import '../../../support/amaterasu_steps.dart';
 
 Future<void> open(WidgetTester tester) async {
   tester.view.physicalSize = const Size(390, 2400);
@@ -52,6 +53,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Viaggiatori'), findsNothing);
     expect(find.text('Cerca'), findsNothing);
+    await reachKey(tester, 'more-search');
     await tester.tap(find.byKey(const Key('more-search')));
     await tester.pumpAndSettle();
     expect(find.text('page search'), findsOneWidget);

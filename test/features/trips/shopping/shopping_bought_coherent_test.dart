@@ -24,26 +24,28 @@ const notebook = TripShoppingItem(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('bought through its expense: no "Segna comprato", counted', (
-    tester,
-  ) async {
-    bigWindow(tester, width: 1000);
-    final shop = FakeSectionStore<TripShoppingItem>(items: const [notebook]);
-    final pack = FakeSectionStore<TripPackingItem>(items: const []);
-    await tester.pumpWidget(
-      sectionsTestApp(
-        const TripShoppingPage(tripId: 't1'),
-        overrides: [
-          tripShoppingStoreProvider.overrideWithValue(shop),
-          tripPackingStoreProvider.overrideWithValue(pack),
-        ],
-      ),
-    );
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-    expect(find.text('Comprato'), findsWidgets);
-    expect(find.text('Segna comprato'), findsNothing);
-    expect(find.textContaining('1 comprata'), findsOneWidget);
-  }, skip: !amaterasuPreview);
+  testWidgets(
+    'bought through its expense: no "Segna comprato", counted',
+    (tester) async {
+      bigWindow(tester, width: 1000);
+      final shop = FakeSectionStore<TripShoppingItem>(items: const [notebook]);
+      final pack = FakeSectionStore<TripPackingItem>(items: const []);
+      await tester.pumpWidget(
+        sectionsTestApp(
+          const TripShoppingPage(tripId: 't1'),
+          overrides: [
+            tripShoppingStoreProvider.overrideWithValue(shop),
+            tripPackingStoreProvider.overrideWithValue(pack),
+          ],
+        ),
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(find.text('Comprato'), findsWidgets);
+      expect(find.text('Segna comprato'), findsNothing);
+      expect(find.textContaining('1 comprata'), findsOneWidget);
+    },
+    skip: !amaterasuPreview,
+  );
 }

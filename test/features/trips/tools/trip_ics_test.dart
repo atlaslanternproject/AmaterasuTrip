@@ -188,15 +188,16 @@ void main() {
     expect(text, isNot(contains('Hotel Kyoto')));
     expect(text, contains('SUMMARY:teamLab'));
     expect(text, contains('DTSTART:20270412T090000Z'));
+    // The toast in the middle closes by itself before the next taps.
+    await tester.pump(const Duration(seconds: 11));
+    await tester.pumpAndSettle();
 
     for (final c in ['transports', 'reservations', 'restaurants']) {
       await tapKey(tester, 'export-ics-$c');
     }
     expect(
       tester
-          .widget<AmaterasuButton>(
-            find.byKey(const Key('export-ics-download')),
-          )
+          .widget<AmaterasuButton>(find.byKey(const Key('export-ics-download')))
           .onPressed,
       isNull,
     );

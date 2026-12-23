@@ -3,9 +3,13 @@
 // categoria, viste ed eliminazione.
 // Casi, ad esempio: "a pasted Maps link fills name and position", "filter by category".
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/saved_places/trip_saved_places_page.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/saved_places/models/trip_saved_place.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/saved_places/models/trip_saved_place_category.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/saved_places/providers/trip_saved_places_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +58,7 @@ void main() {
   testWidgets('a pasted Maps link fills name and position', (tester) async {
     final store = await open(tester);
     await tapKey(tester, 'saved-place-add');
+    await reachKey(tester, 'saved-place-link');
     await tester.enterText(
       find.byKey(const Key('saved-place-link')),
       'https://www.google.com/maps/place/Kinkaku-ji/@35.0394,135.7292,17z',
@@ -73,6 +78,7 @@ void main() {
     await tapKey(tester, 'saved-place-add');
     await tapKey(tester, 'saved-place-save');
     expect(find.text('Compila il campo «Nome del luogo».'), findsOneWidget);
+    await reachKey(tester, 'saved-place-search');
     await tester.enterText(
       find.byKey(const Key('saved-place-search')),
       'granvia',
@@ -96,6 +102,19 @@ void main() {
     await pickFilter(tester, 'saved-place', 'saved-place-filter-kind-food');
     expect(find.byKey(const Key('saved-place-card-b')), findsOneWidget);
     expect(find.byKey(const Key('saved-place-card-a')), findsNothing);
+    if (amaterasuSectionsV2Enabled) {
+      // Blocco D: Elenco / Mappa (Mappa opens the trip map); the card has
+      // its Google Maps link.
+      expect(find.text('Mappa'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('saved-place-card-b')),
+          matching: find.text('Link di Google Maps'),
+        ),
+        findsOneWidget,
+      );
+      return;
+    }
     await tester.tap(
       find.descendant(
         of: find.byKey(const Key('saved-place-view')),
@@ -135,6 +154,7 @@ void main() {
       ),
     );
     await tapKey(tester, 'saved-place-add');
+    await reachKey(tester, 'saved-place-search');
     await tester.enterText(
       find.byKey(const Key('saved-place-search')),
       'granvia',

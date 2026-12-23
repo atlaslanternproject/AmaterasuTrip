@@ -3,7 +3,7 @@
 // (la lista valigia è passata nella sezione Checklist).
 // Casi, ad esempio: "new item with budget and real price".
 
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/shopping/trip_shopping_page.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_packing_item.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../support/amaterasu_expense_dialog.dart';
+import '../../../support/amaterasu_section_expense.dart';
 import '../sections/support/fake_section_store.dart';
 
 typedef Stores = (
@@ -66,10 +68,14 @@ void main() {
   testWidgets('new item with budget and real price', (tester) async {
     final (shop, _) = await open(tester);
     await tapKey(tester, 'shopping-add');
+    await reachKey(tester, 'shopping-name');
     await tester.enterText(find.byKey(const Key('shopping-name')), 'Kimono');
     await tapKey(tester, 'shopping-for-bruno');
+    await reachKey(tester, 'shopping-where');
     await tester.enterText(find.byKey(const Key('shopping-where')), 'Gion');
+    await reachKey(tester, 'shopping-budget-cost');
     await tester.enterText(find.byKey(const Key('shopping-budget-cost')), '80');
+    await reachKey(tester, 'shopping-price-cost');
     await tester.enterText(find.byKey(const Key('shopping-price-cost')), '75');
     await tapKey(tester, 'shopping-save');
     final item = shop.created.single;
@@ -88,12 +94,14 @@ void main() {
       expect(find.textContaining('Prezzo reale:'), findsOneWidget);
       await tapKey(tester, 'shopping-done-tea');
       expect(shop.updated.single.bought, isTrue);
-      await tapKey(tester, 'shopping-expense-create-tea');
-      final dialog = tester.widget<BudgetCreateDialog>(
-        find.byType(BudgetCreateDialog),
-      );
-      expect(dialog.initialCategory, 'shopping');
-      expect(dialog.initialMinorUnits, 1200);
+      // Spese v2: marking it bought opens the expense already filled in;
+      // before, it was "Crea spesa" on the card.
+      if (!amaterasuSpeseV2Enabled) {
+        await openSectionExpense(tester, 'shopping', 'tea');
+      }
+      final dialog = newExpenseDialog(tester);
+      expect(dialog.category, 'shopping');
+      expect(dialog.minorUnits, 1200);
       expect(dialog.currency, 'JPY');
     },
   );
@@ -108,6 +116,20 @@ void main() {
       where: 'Gion',
     );
     await open(tester, shopping: [tea, kimono]);
+    if (amaterasuRitocchiEnabled) {
+      // Giro 2: a purchase is not a stop of the itinerary; with a place
+      // it has Google Maps instead.
+      expect(
+        find.byKey(const Key('shopping-quick-map-kimono')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('shopping-quick-map-tea')), findsNothing);
+      expect(
+        find.byKey(const Key('shopping-quick-itinerary-kimono')),
+        findsNothing,
+      );
+      return;
+    }
     expect(
       find.byKey(const Key('shopping-quick-itinerary-kimono')),
       findsOneWidget,
@@ -145,11 +167,11 @@ void main() {
         ),
       ],
     );
-    // SS before B even if the name comes later.
-    expect(
-      tester.getTopLeft(find.text('Z item')).dy,
-      lessThan(tester.getTopLeft(find.text('B item')).dy),
-    );
+    // SS before B even if the name comes later (reading order: above, or
+    // on the same row on the left, when the cards are side by side).
+    final z = tester.getTopLeft(find.text('Z item'));
+    final b = tester.getTopLeft(find.text('B item'));
+    expect(z.dy < b.dy || (z.dy == b.dy && z.dx < b.dx), isTrue);
     expect(find.text('Per Bruno, Nonna'), findsOneWidget);
     expect(find.text('Comprato da Bruno'), findsOneWidget);
     await tapKey(tester, 'shopping-done-b');
@@ -159,7 +181,9 @@ void main() {
   testWidgets('editor saves recipient text and priority', (tester) async {
     final (shop, _) = await open(tester);
     await tapKey(tester, 'shopping-add');
+    await reachKey(tester, 'shopping-name');
     await tester.enterText(find.byKey(const Key('shopping-name')), 'Ventaglio');
+    await reachKey(tester, 'shopping-for-text');
     await tester.enterText(find.byKey(const Key('shopping-for-text')), 'Nonna');
     await tapKey(tester, 'shopping-priority-S');
     await tapKey(tester, 'shopping-bought');

@@ -3,7 +3,7 @@
 // spesa collegata (categoria attività) ed eliminazione.
 // Casi, ad esempio: "a name is required", "Crea spesa starts as an activity expense".
 
-import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/bookings/trip_bookings_page.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation.dart';
 import 'package:amaterasutrip/features/trips/reservations/models/trip_reservation_category.dart';
@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../support/amaterasu_expense_dialog.dart';
+import '../../../support/amaterasu_section_expense.dart';
 import '../sections/support/fake_section_store.dart';
 
 TripReservation reservation(
@@ -68,12 +70,14 @@ void main() {
     await tapKey(tester, 'reservation-add');
     await tapKey(tester, 'reservation-save');
     expect(find.text('Compila il campo «Nome».'), findsOneWidget);
+    await reachKey(tester, 'reservation-name');
     await tester.enterText(
       find.byKey(const Key('reservation-name')),
       'Museo Ghibli',
     );
     await tapKey(tester, 'reservation-category-tour');
     await tapKey(tester, 'reservation-status-booked');
+    await reachKey(tester, 'reservation-place-search');
     await tester.enterText(
       find.byKey(const Key('reservation-place-search')),
       'granvia',
@@ -82,6 +86,7 @@ void main() {
     await tester.tap(find.text('Hotel Granvia'));
     await tester.pumpAndSettle();
     await tapKey(tester, 'reservation-participant-bruno');
+    await reachKey(tester, 'reservation-policy');
     await tester.enterText(
       find.byKey(const Key('reservation-policy')),
       'Gratis 24h',
@@ -104,7 +109,8 @@ void main() {
     expect(find.text('Cancellazione: Non rimborsabile'), findsOneWidget);
     for (final (label, key) in [
       ('Elenco', 'reservation-compact-a'),
-      ('Dettagli', 'reservation-row-a'),
+      // 2.0.0: two views, Card and Elenco (no Dettagli any more).
+      if (!amaterasuSectionsV2Enabled) ('Dettagli', 'reservation-row-a'),
     ]) {
       await tester.tap(
         find.descendant(
@@ -133,12 +139,10 @@ void main() {
 
   testWidgets('Crea spesa starts as an activity expense', (tester) async {
     await open(tester, items: [reservation('a')]);
-    await tapKey(tester, 'reservation-expense-create-a');
-    final dialog = tester.widget<BudgetCreateDialog>(
-      find.byType(BudgetCreateDialog),
-    );
-    expect(dialog.initialCategory, 'activities');
-    expect(dialog.initialTitle, 'Museo a');
+    await openSectionExpense(tester, 'reservation', 'a');
+    final dialog = newExpenseDialog(tester);
+    expect(dialog.category, 'activities');
+    expect(dialog.title, 'Museo a');
   });
 
   testWidgets('another member cannot delete; the creator can', (tester) async {

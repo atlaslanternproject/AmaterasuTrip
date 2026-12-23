@@ -1,6 +1,7 @@
 // Card in griglia (passo 5c del 15/12/2026): 1 colonna a 400 px, 2 a 800,
 // 3 a 1280; con l'interruttore spento sempre l'elenco di oggi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -54,6 +55,13 @@ void main() {
 
   testWidgets('1280 px: three cards per row', (tester) async {
     await _pump(tester, 1280, true);
+    if (amaterasuCardStretteEnabled) {
+      // Ottavo giro, blocco E (R3): cards at least 360 px wide, so in the
+      // 1050 px of the page two fit per row.
+      expect(_top(tester, 1), _top(tester, 0));
+      expect(_top(tester, 2), greaterThan(_top(tester, 0)));
+      return;
+    }
     expect(_top(tester, 2), _top(tester, 0));
     expect(_top(tester, 3), greaterThan(_top(tester, 0)));
   });

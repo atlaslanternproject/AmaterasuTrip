@@ -2,6 +2,8 @@
 // pixel la barra giusta (in basso, laterale stretta, laterale larga) e, con
 // l'interruttore spento, sempre la barra in basso di oggi.
 
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_logo.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -58,7 +60,12 @@ void main() {
   testWidgets('1280 px: wide side bar with the logo', (tester) async {
     await _pump(tester, 1280, true);
     expect(find.byKey(const Key('amaterasu-side-bar')), findsOneWidget);
-    expect(find.byType(Image), findsOneWidget);
+    // 2.0.0 (amaterasuTransparentLogoEnabled): the drawn logo mark.
+    if (amaterasuTransparentLogoEnabled) {
+      expect(find.byType(AmaterasuLogo), findsOneWidget);
+    } else {
+      expect(find.byType(Image), findsOneWidget);
+    }
   });
 
   testWidgets('switch off: the bottom bar of today at 1280 px', (tester) async {

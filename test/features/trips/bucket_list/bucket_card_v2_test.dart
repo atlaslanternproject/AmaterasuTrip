@@ -2,11 +2,13 @@
 // voti, voto comune del gruppo, "Il mio voto" che chiama onVote e nessuna
 // media in decimi.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/models/bucket_priority.dart';
 import 'package:amaterasutrip/features/trips/bucket_list/presentation/widgets/bucket_card_v2.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../support/amaterasu_steps.dart';
 
 Widget bucketCardSample({
   ValueChanged<BucketPriority>? onVote,
@@ -41,7 +43,11 @@ void main() {
   ) async {
     await tester.pumpWidget(_app(bucketCardSample()));
     expect(find.text('Manca 1 voto'), findsOneWidget);
-    expect(find.text('3 di 4 hanno votato'), findsOneWidget);
+    // Ottavo giro, blocco H: said once, by the pill above.
+    expect(
+      find.text('3 di 4 hanno votato'),
+      amaterasuUnaVoltaEnabled ? findsNothing : findsOneWidget,
+    );
     expect(find.text('Il mio voto'), findsOneWidget);
     expect(find.textContaining('/10'), findsNothing);
   });
@@ -54,6 +60,7 @@ void main() {
       _app(bucketCardSample(voted: 4, onVote: (p) => got = p)),
     );
     expect(find.text('Tutti hanno votato'), findsOneWidget);
+    await reachKey(tester, 'bucket-vote-a1-a');
     await tester.tap(find.byKey(const Key('bucket-vote-a1-a')));
     expect(got, BucketPriority.a);
   });

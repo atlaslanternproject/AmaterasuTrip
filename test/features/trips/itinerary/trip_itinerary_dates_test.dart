@@ -3,6 +3,7 @@
 // giorno e ora, le parti leggono i dati aggiornati, toglierne una le toglie
 // tutte; alloggio su più notti con "fino al"; voci nuove in fondo al giorno.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_logic.dart';
@@ -20,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../sections/support/fake_section_store.dart';
+import 'support/itinerary_days.dart';
 import 'support/itinerary_fixtures.dart';
 
 final flight = TripItineraryRef(
@@ -102,6 +104,8 @@ Future<FakeSectionStore<TripItineraryItem>> open(
     ),
   );
   await tester.pumpAndSettle();
+  // 2.0.0: the line lists the days; open the first one.
+  await showDay(tester, 1);
   return store;
 }
 
@@ -192,8 +196,17 @@ void main() {
     ];
     final store = await open(tester, [entry('a', 0, 'A'), ...parts]);
     expect(find.text('Partenza da Venezia'), findsOneWidget);
-    expect(find.text('Scalo a Doha'), findsOneWidget);
+    // 2.0.0 words of the Itinerario: "Scalo: Doha".
+    expect(
+      find.text(
+        amaterasuParoleItinerarioEnabled ? 'Scalo: Doha' : 'Scalo a Doha',
+      ),
+      findsOneWidget,
+    );
+    // The arrival is on the next day (already open in the old timeline).
+    await showDay(tester, 2);
     expect(find.text('Arrivo a Narita'), findsOneWidget);
+    await showDay(tester, 1);
     await tapKey(tester, 'itinerary-delete-p0');
     expect(find.textContaining('tutte le parti'), findsOneWidget);
     await tapKey(tester, 'itinerary-delete-ok');
@@ -206,6 +219,8 @@ void main() {
       tester,
       ryokan.newItems(tripId: 't1', uid: 'anna', fallbackDay: itineraryDay(0)),
     );
+    // The stay starts on the second day.
+    await showDay(tester, 2);
     expect(find.textContaining('fino al'), findsOneWidget);
     expect(find.byKey(const Key('itinerary-empty-days')), findsOneWidget);
   });

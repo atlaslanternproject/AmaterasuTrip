@@ -1,6 +1,7 @@
 // Spese v2, passo 4 (PDF unico): il report spese dentro il PDF del viaggio,
 // con la spunta nel blocco "PDF del viaggio" (dietro l'interruttore).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -98,7 +99,11 @@ void main() {
     await tapKey(tester, 'export-pdf-open');
     expect(loads, 0);
     expect(printed.single, isNot(contains('Report spese')));
-    await tapKey(tester, 'export-pdf-expenses');
+    // Tools v2: the same choice is a box among the parts of the PDF.
+    await tapKey(
+      tester,
+      amaterasuToolsV2Enabled ? 'export-part-expenses' : 'export-pdf-expenses',
+    );
     await tapKey(tester, 'export-pdf-open');
     expect(loads, 1);
     expect(printed.last, contains('<h2>Report spese</h2>'));

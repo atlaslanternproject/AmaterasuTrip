@@ -3,6 +3,7 @@
 // dopo), riquadro del conto alla rovescia per fase, niente riquadri che
 // ripetono la barra; 130 % su telefono senza errori.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_phase.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/trip_overview_page.dart';
@@ -65,7 +66,14 @@ void main() {
   testWidgets('before: countdown, no repeated tiles', (tester) async {
     await open(tester, DateTime(2027, 3, 29));
     expect(find.byKey(const Key('trip-home-phase-before')), findsOneWidget);
-    expect(find.text('Mancano 12 giorni'), findsOneWidget);
+    // Phases v2: the countdown is the number "12 giorni mancanti".
+    if (amaterasuPhasesV2Enabled) {
+      expect(find.byKey(const Key('trip-home-number-days')), findsOneWidget);
+      expect(find.text('12'), findsOneWidget);
+      expect(find.text('giorni mancanti'), findsOneWidget);
+    } else {
+      expect(find.text('Mancano 12 giorni'), findsOneWidget);
+    }
     expect(find.text('Bucket List'), findsNothing);
   });
 

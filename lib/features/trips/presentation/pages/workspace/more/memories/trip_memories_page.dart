@@ -121,7 +121,11 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
                 _filter,
                 (f) => setState(() => _filter = f),
                 kindTitle: l10n.memoryBlockKind,
-                kinds: [('day', l10n.memoryDiary), ('album', l10n.memoryAlbum)],
+                // 2.0.0: Diario / Foto are the views; the same choice as a
+                // filter could only empty the list.
+                kinds: v2
+                    ? null
+                    : [('day', l10n.memoryDiary), ('album', l10n.memoryAlbum)],
               ),
               view: view,
               onView: changeView,

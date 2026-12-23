@@ -126,6 +126,7 @@ void main() {
     await tapKey(tester, 'note-add');
     await tapKey(tester, 'note-template-phrases');
     expect(find.text('Frasi utili'), findsWidgets);
+    await reachKey(tester, 'note-body');
     await tester.enterText(find.byKey(const Key('note-body')), 'Chiavi');
     await tapKey(tester, 'note-format-list');
     await tapKey(tester, 'note-link-pick');

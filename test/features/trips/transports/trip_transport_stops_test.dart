@@ -90,9 +90,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Scali: Doha 14:05–16:30'), findsOneWidget);
     await tapKey(tester, 'transport-add');
-    await tester.tap(find.text('Scali'));
-    await tester.pumpAndSettle();
+    // The Scali block: folded before, in a step of its own in 2.0.0
+    // (tapKey goes there and opens it).
     await tapKey(tester, 'transport-stop-add');
+    await reachKey(tester, 'transport-stop-0-name');
     await tester.enterText(
       find.byKey(const Key('transport-stop-0-name')),
       'Bangkok',

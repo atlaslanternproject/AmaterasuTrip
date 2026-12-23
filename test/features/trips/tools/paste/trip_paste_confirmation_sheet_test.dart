@@ -8,6 +8,7 @@ import 'package:amaterasutrip/features/trips/tools/paste/trip_paste_confirmation
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../../../support/amaterasu_steps.dart';
 
 void main() {
   testWidgets('trova i voli e li restituisce', (tester) async {
@@ -33,6 +34,7 @@ void main() {
     );
     await tester.tap(find.text('apri'));
     await tester.pumpAndSettle();
+    await reachKey(tester, 'paste-field');
     await tester.enterText(
       find.byKey(const Key('paste-field')),
       'Booking ref: XK7P2Q 12 aprile\nAY1772 VCE 10:40 → HEL 14:45',
@@ -40,6 +42,7 @@ void main() {
     await tester.pump();
     expect(find.textContaining('1 volo, codice XK7P2Q'), findsOneWidget);
     expect(find.textContaining('Va in Trasporti.'), findsOneWidget);
+    await reachKey(tester, 'paste-save');
     await tester.tap(find.byKey(const Key('paste-save')));
     await tester.pumpAndSettle();
     expect(result?.legs, hasLength(1));

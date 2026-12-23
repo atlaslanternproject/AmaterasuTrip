@@ -39,7 +39,10 @@ void main() {
         endDay: DateTime(2027, 4, 16),
       ),
     ];
-    expect(tripItinerarySleepAt(catalog, DateTime(2027, 4, 14)), 'Ryokan Sawanoya');
+    expect(
+      tripItinerarySleepAt(catalog, DateTime(2027, 4, 14)),
+      'Ryokan Sawanoya',
+    );
     expect(tripItinerarySleepAt(catalog, DateTime(2027, 4, 16)), isNull);
   });
 }
