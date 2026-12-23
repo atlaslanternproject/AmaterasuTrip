@@ -39,7 +39,11 @@ summary() {
 # può partire mentre i file di lib/l10n sono in rigenerazione.
 flutter_pub_get() { flutter pub get && flutter gen-l10n; }
 flutter_analyze() { flutter analyze; }
+# I test girano due volte: con le novità accese (come il sito) e spente
+# (AMATERASU_ANTEPRIMA=false, la grafica di prima). Devono essere verdi
+# in tutte e due.
 flutter_tests() { flutter test; }
+flutter_tests_off() { flutter test --dart-define=AMATERASU_ANTEPRIMA=false; }
 l10n_check() { dart run tool/check_l10n.dart; }
 functions_lint() { npm --prefix functions run lint; }
 functions_build() { npm --prefix functions run build; }
@@ -148,7 +152,8 @@ emu_delete_trip_storage_down() {
 
 step "flutter pub get e gen-l10n" flutter_pub_get
 step "flutter analyze" flutter_analyze
-step "flutter test" flutter_tests
+step "flutter test (novità accese)" flutter_tests
+step "flutter test (novità spente)" flutter_tests_off
 step "controllo traduzioni (l10n)" l10n_check
 step "functions: lint" functions_lint
 step "functions: build" functions_build
