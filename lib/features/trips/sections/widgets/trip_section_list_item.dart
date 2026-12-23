@@ -77,6 +77,7 @@ extension _TripSectionListItem<T extends TripSectionItem>
         entry: entry,
         actions: actions,
         status: statusOf?.call(item),
+        expenseLinked: amaterasuUltimiSeiEnabled && target?.expenseId != null,
       ),
       TripSectionView.cards => TripSectionCard(
         keyPrefix: keyPrefix,

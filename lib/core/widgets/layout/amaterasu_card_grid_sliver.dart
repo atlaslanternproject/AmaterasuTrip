@@ -1,5 +1,5 @@
-// Card in righe da 1, 2 o 3 dentro una pagina che scorre (passo 5c del
-// 15/12/2026): il numero di colonne viene da AmaterasuLayout.cardColumns e
+// Card in righe da 1 o 2 dentro una pagina che scorre (passo 5c del
+// 15/12/2026): il numero di colonne viene da AmaterasuLayout.cardColumnsMin e
 // le righe restano centrate e larghe al massimo wideMaxWidth. Con [enabled]
 // spento (amaterasuCardGridEnabled) o in una colonna sola mostra [list],
 // l'elenco di oggi.
@@ -43,10 +43,8 @@ class AmaterasuCardGridSliver extends StatelessWidget {
           box.crossAxisExtent,
           AmaterasuLayout.wideMaxWidth,
         );
-        // Ottavo giro, blocco E: cards at least 360 px wide.
-        final columns = amaterasuCardStretteEnabled
-            ? AmaterasuLayout.cardColumnsMin(width, gap: spacing)
-            : AmaterasuLayout.cardColumns(width);
+        // Ottavo giro, blocco E: cards at least 360 px wide (1 or 2).
+        final columns = AmaterasuLayout.cardColumnsMin(width, gap: spacing);
         if (columns == 1) return list;
         return SliverList.separated(
           itemCount: (itemCount / columns).ceil(),

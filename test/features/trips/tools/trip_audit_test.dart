@@ -116,7 +116,13 @@ void main() {
         find.text('Ex viaggiatore ha eliminato il trasporto «Voce 2»'),
         findsOneWidget,
       );
-      expect(find.text('Cambiati altri dettagli.'), findsOneWidget);
+      // Giro 11 (F2): the number has its own readable name.
+      expect(
+        find.textContaining(
+          amaterasuUltimiSeiEnabled ? 'Numero' : 'Cambiati altri dettagli.',
+        ),
+        findsOneWidget,
+      );
     } else {
       expect(find.text('Anna ha modificato «Voce 0»'), findsOneWidget);
       expect(find.text('Utente eliminato ha creato «Voce 1»'), findsOneWidget);

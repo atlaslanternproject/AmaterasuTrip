@@ -12,6 +12,12 @@ interruttore spento).
 
 ## Giro 11 (23/12/2026), Parte 1 = 2.0.1
 
+### F - Ultimi 6 (fix/ultimi-6, 2.0.1+238)
+Esiste già? Sì per tutti: griglia (tolte le 3 colonne mai raggiunte),
+nomi dell'Audit Trail, riga Dettagli, TripItineraryOutside (riusato nella
+Linea), testo del check-in, avviso breve. Nuovo solo
+TripSectionExpenseLinkedLine. Test: ultimi_sei_test (anche 390 px al 200%).
+
 ### E - Impostazioni (fix/impostazioni, 2.0.1+237)
 Esiste già? Sì, 6 card diverse: ora AmaterasuSettingsTile (nuova) e le
 vecchie la usano con l'interruttore. Tolte le voci finte (Connessione,

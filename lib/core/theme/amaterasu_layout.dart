@@ -68,21 +68,14 @@ abstract final class AmaterasuLayout {
       ? Alignment.topLeft
       : Alignment.topCenter;
 
-  /// Card grids put 3 cards in a row from this width (2 from tabletFrom).
-  static const gridThreeFrom = 960.0;
-
-  /// Cards in a row for the available [width] (1, 2 or 3; step 5c).
-  static int cardColumns(double width) => width >= gridThreeFrom
-      ? 3
-      : width >= tabletFrom
-      ? 2
-      : 1;
-
   /// Ottavo giro, blocco E (R3): as many cards as fit at least
-  /// [cardMinWidth] wide each, from 1 to 3.
+  /// [cardMinWidth] wide each. Giro 11 (F1): at most [cardMaxColumns],
+  /// because in the [wideMaxWidth] of the page a third card of 360 never
+  /// fits (the code for 3 columns was never reached and is gone).
   static const cardMinWidth = 360.0;
+  static const cardMaxColumns = 2;
   static int cardColumnsMin(double width, {double gap = 16}) =>
-      ((width + gap) / (cardMinWidth + gap)).floor().clamp(1, 3);
+      ((width + gap) / (cardMinWidth + gap)).floor().clamp(1, cardMaxColumns);
 
   static AmaterasuFormat formatOf(double width) => width >= desktopFrom
       ? AmaterasuFormat.desktop

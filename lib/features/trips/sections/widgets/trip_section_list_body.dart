@@ -1,7 +1,7 @@
 // Parte di TripSectionList: il corpo dell'elenco. Oggi una colonna larga al
 // massimo 820 punti con titoli di gruppo facoltativi. Con
 // amaterasuCardGridEnabled (passo 5c del 15/12/2026) le card senza gruppi
-// vanno in righe da 1, 2 o 3 secondo la larghezza.
+// vanno in righe da 1 o 2 secondo la larghezza.
 
 part of 'trip_section_list.dart';
 
@@ -23,10 +23,8 @@ extension _TripSectionListBody<T extends TripSectionItem>
     return LayoutBuilder(
       builder: (context, box) {
         final width = math.min(box.maxWidth, AmaterasuLayout.wideMaxWidth);
-        // Ottavo giro, blocco E: cards at least 360 px wide.
-        final columns = amaterasuCardStretteEnabled
-            ? AmaterasuLayout.cardColumnsMin(width)
-            : AmaterasuLayout.cardColumns(width);
+        // Ottavo giro, blocco E: cards at least 360 px wide (1 or 2).
+        final columns = AmaterasuLayout.cardColumnsMin(width);
         return columns == 1
             ? _list(keyPrefix, items, view, header, onOpen, groupOf)
             : _grid(keyPrefix, items, header, onOpen, columns);

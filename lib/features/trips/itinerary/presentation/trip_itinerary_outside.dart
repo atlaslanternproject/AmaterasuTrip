@@ -1,7 +1,7 @@
 // Gruppo "Fuori dalle date" dell'Itinerario (decisione 12): le voci con un
 // giorno fuori dalle date del viaggio (le date sono cambiate), con la loro
 // data e l'invito ad aprirle per scegliere un giorno. Usato da Linea del
-// tempo e Giorno per giorno.
+// tempo, Giorno per giorno e (giro 11, F4) Linea, con il suo [title].
 
 import 'package:flutter/material.dart';
 
@@ -19,10 +19,14 @@ class TripItineraryOutside extends StatelessWidget {
     super.key,
     required this.items,
     required this.actions,
+    this.title,
   });
 
   final List<TripItineraryItem> items;
   final TripItineraryActions actions;
+
+  /// The group title (default "Fuori dalle date").
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,7 @@ class TripItineraryOutside extends StatelessWidget {
             bottom: AmaterasuSpacing.xs,
           ),
           child: Text(
-            l10n.itineraryOutsideDates,
+            title ?? l10n.itineraryOutsideDates,
             style: const TextStyle(
               color: AmaterasuColors.accentGold,
               fontSize: AmaterasuTextSize.section,

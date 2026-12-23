@@ -16967,6 +16967,30 @@ abstract class AppLocalizations {
   /// **'Rating'**
   String get auditFieldRatingV2;
 
+  /// No description provided for @auditFieldNumberV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get auditFieldNumberV2;
+
+  /// No description provided for @sectionsExpenseLinkedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked expense'**
+  String get sectionsExpenseLinkedShort;
+
+  /// No description provided for @itineraryOutsideTripDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the trip dates'**
+  String get itineraryOutsideTripDates;
+
+  /// No description provided for @transportCheckInOpensOnV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in opens on {date}'**
+  String transportCheckInOpensOnV2(String date);
+
   /// No description provided for @auditFieldPaidByV2.
   ///
   /// In en, this message translates to:

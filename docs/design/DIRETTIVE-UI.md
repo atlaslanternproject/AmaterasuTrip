@@ -41,6 +41,11 @@ scuro.
   le scelte (valuta, foto, fuso) passano da showAmaterasuChoiceSheet, al
   centro; gli avvisi brevi solo da showAmaterasuMessage. A tutto schermo
   resta solo il biglietto.
+- 2.0.1 (giro 11, F6, amaterasuUltimiSeiEnabled): l'avviso breve senza
+  pulsante si chiude toccando ovunque, anche sopra la sua card, e il tocco
+  arriva comunque alla pagina sotto (non blocca più quel punto).
+- Card in griglia: al massimo 2 per riga (card larghe almeno 360 nei 1050
+  della pagina); il codice delle 3 colonne, mai raggiunto, è stato tolto.
 
 ## Filtri e viste
 - 2.0.1 (giro 11, amaterasuFiltriRigaEnabled): una riga sola, "Filtri"

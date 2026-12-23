@@ -9384,6 +9384,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get auditFieldRatingV2 => 'Voto';
 
   @override
+  String get auditFieldNumberV2 => 'Numero';
+
+  @override
+  String get sectionsExpenseLinkedShort => 'Spesa collegata';
+
+  @override
+  String get itineraryOutsideTripDates => 'Fuori dalle date del viaggio';
+
+  @override
+  String transportCheckInOpensOnV2(String date) {
+    return 'Il check-in apre il $date';
+  }
+
+  @override
   String get auditFieldPaidByV2 => 'Pagato da';
 
   @override
