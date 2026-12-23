@@ -5,7 +5,7 @@
 // PROVA (conta e stampa). Si lancia solo DOPO il deploy della funzione.
 // Prima: cd functions && npm run build. Credenziali: gcloud ADC.
 const admin = require("../node_modules/firebase-admin");
-const {FieldValue} = require("../node_modules/firebase-admin/firestore");
+const {FieldValue} = require("firebase-admin/firestore");
 const {backfillBudgetSpending} =
   require("../lib/budget/budget-spending-backfill.js");
 
