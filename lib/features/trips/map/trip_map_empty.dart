@@ -1,20 +1,16 @@
 // Nono giro, blocco C (G16): la mappa senza luoghi. Hikari grande al centro
 // con il messaggio e "Aggiungi un posto"; sotto, la mappa centrata sulla
-// destinazione del viaggio. Niente riquadro vuoto enorme.
+// destinazione del viaggio. Niente riquadro vuoto enorme. Giro 14: il
+// messaggio è lo stato vuoto comune (TripSectionEmpty).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
-import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
-import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_canvas.dart';
 import 'trip_map_fallback_center.dart';
@@ -34,48 +30,26 @@ class TripMapEmpty extends ConsumerWidget {
         ?.destinationData;
     final hasCenter =
         place != null && (place.latitude != 0 || place.longitude != 0);
-    final hello = Padding(
-      padding: const EdgeInsets.all(AmaterasuSpacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (amaterasuMascotEnabled)
-            const AmaterasuMascot(
-              key: Key('map-empty-hikari'),
-              mood: HikariMoods.emptySection,
-              size: 112,
-            ),
-          const SizedBox(height: AmaterasuSpacing.sm),
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AmaterasuLayout.messageMaxWidth,
-            ),
-            child: Text(
-              l10n.mapEmptyHikariJ,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AmaterasuColors.textSecondary),
-            ),
-          ),
-          const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuButton.primary(
-            key: const Key('map-empty-add'),
-            icon: Icons.add_location_alt_rounded,
-            label: l10n.mapEmptyAddC,
-            onPressed: () => context.go('/trips/$tripId/more/saved-places'),
-          ),
-        ],
-      ),
+    // Giro 14 (punto 17): the common empty state, the same everywhere.
+    Widget hello({bool inline = true}) => TripSectionEmpty(
+      keyPrefix: 'map',
+      boxKey: const Key('map-empty-hello'),
+      icon: Icons.map_rounded,
+      text: l10n.mapEmptyHikariJ,
+      addLabel: l10n.mapEmptyAddC,
+      actionKey: const Key('map-empty-add'),
+      actionIcon: Icons.add_location_alt_rounded,
+      keepButton: true,
+      inline: inline,
+      onAdd: () => context.go('/trips/$tripId/more/saved-places'),
     );
     if (!hasCenter) {
-      return Center(
-        key: const Key('map-empty'),
-        child: SingleChildScrollView(child: hello),
-      );
+      return Center(key: const Key('map-empty'), child: hello(inline: false));
     }
     return Column(
       key: const Key('map-empty'),
       children: [
-        hello,
+        hello(),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(

@@ -157,6 +157,7 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                   mapToolbarEnabled: false,
                   compassEnabled: false,
                   myLocationButtonEnabled: false,
+                  webCameraControlEnabled: false,
                   myLocationEnabled: false,
                   zoomControlsEnabled: false,
 

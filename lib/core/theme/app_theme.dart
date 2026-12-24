@@ -13,6 +13,7 @@ import 'components/amaterasu_input_theme.dart';
 import 'components/amaterasu_misc_themes.dart';
 import 'components/amaterasu_overlay_themes.dart';
 import 'components/amaterasu_text_theme.dart';
+import 'components/amaterasu_toggle_themes.dart';
 
 final ThemeData _baseTheme = ThemeData(
   useMaterial3: true,
@@ -60,5 +61,8 @@ ThemeData amaterasuFullTheme(ThemeData base) => base.copyWith(
   segmentedButtonTheme: amaterasuSegmentedTheme(),
   datePickerTheme: amaterasuDatePickerTheme(),
   timePickerTheme: amaterasuTimePickerTheme(),
+  switchTheme: amaterasuSwitchTheme(),
+  checkboxTheme: amaterasuCheckboxTheme(),
+  radioTheme: amaterasuRadioTheme(),
   focusColor: AmaterasuColors.accentAmber.withValues(alpha: 0.24),
 );

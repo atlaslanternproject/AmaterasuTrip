@@ -141,4 +141,8 @@ abstract final class AmaterasuLegacyTones {
   static const cFFFFF4E8 = amaterasuNewThemeEnabled
       ? AmaterasuColors.textPrimary
       : Color(0xFFFFF4E8);
+
+  /// Pulsante del popup "Idea già presente" (giro 14, stesso colore).
+  static const cFFF0B6A6 = Color(0xFFF0B6A6);
+  static const cFF33211C = Color(0xFF33211C);
 }

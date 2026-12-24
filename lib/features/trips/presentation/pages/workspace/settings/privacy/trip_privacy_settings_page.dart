@@ -3,6 +3,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import '../travellers/trip_roles_about.dart';
 
 final _tripInviteStatusProvider = FutureProvider.autoDispose
     .family<TripInviteStatus, String>((ref, tripId) {
@@ -105,9 +107,13 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                           _providerLabel(l10n, archive.provider),
                         );
 
-                  final rolesText = canManageRoles
-                      ? l10n.tripPrivacyRolesCurrentAllowed(roleLabel)
-                      : l10n.tripPrivacyRolesCurrentReadOnly(roleLabel);
+                  // Giro 14: il ruolo vero e le frasi della pagina Ruoli.
+                  final rolesText = [
+                    canManageRoles
+                        ? l10n.tripPrivacyRolesCurrentAllowed(roleLabel)
+                        : l10n.tripPrivacyRolesCurrentReadOnly(roleLabel),
+                    ...tripRolesAbout(l10n),
+                  ].join('\n\n');
 
                   return ListView(
                     physics: const ClampingScrollPhysics(),
@@ -133,9 +139,7 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                       AmaterasuSettingsCard(
                         icon: Icons.link_rounded,
                         title: l10n.tripPrivacyInviteLink,
-                        subtitle: l10n.tripPrivacyInviteLinkWithStatus(
-                          inviteStatus,
-                        ),
+                        subtitle: l10n.tripPrivacyInviteLinkTap(inviteStatus),
                         // Giro 11 (E3): a popup in the middle, not Viaggiatori.
                         onTap: () => amaterasuImpostazioniUnicheEnabled
                             ? showTripInviteLinkPopup(
@@ -257,8 +261,8 @@ class TripPrivacySettingsPage extends ConsumerWidget {
 
   String _roleLabel(AppLocalizations l10n, TripRole role) {
     return switch (role) {
-      TripRole.owner => l10n.tripTravellersOwnerRole,
-      TripRole.traveler => l10n.tripTravellersTravelerRole,
+      TripRole.owner => l10n.tripRolesOrganizer,
+      TripRole.traveler => l10n.tripRolesEditor,
       TripRole.viewer => l10n.tripRolesViewer,
     };
   }
@@ -272,7 +276,6 @@ class TripPrivacySettingsPage extends ConsumerWidget {
   }
 }
 
-// TODO(audit): C10 _Header/_SectionTitle simili nelle pagine impostazioni viaggio: valutare un widget condiviso.
 class _Header extends StatelessWidget {
   const _Header({
     required this.title,
@@ -284,54 +287,16 @@ class _Header extends StatelessWidget {
   final String subtitle;
   final VoidCallback onBack;
 
+  // Giro 14 (punto 14): l'intestazione comune di tutte le pagine.
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AmaterasuSpacing.sm2,
-        AmaterasuSpacing.sm2,
-        AmaterasuSpacing.legacy20,
-        AmaterasuSpacing.sm2,
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: onBack,
-            icon: const Icon(
-              Icons.arrow_back_rounded,
-              color: TripPrivacySettingsPage._titleColor,
-            ),
-          ),
-          const SizedBox(width: AmaterasuSpacing.xs),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: TripPrivacySettingsPage._titleColor,
-                    fontSize: AmaterasuTextSize.display,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy2),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: TripPrivacySettingsPage._secondaryTextColor,
-                    fontSize: AmaterasuTextSize.bodySmall,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AmaterasuPageHeader(
+    title: title,
+    subtitle: Text(
+      subtitle,
+      style: const TextStyle(color: AmaterasuColors.textSecondary),
+    ),
+    onBack: onBack,
+  );
 }
 
 class _SectionTitle extends StatelessWidget {

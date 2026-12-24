@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../screenshots/screenshot_kit.dart';
+import '../../../support/amaterasu_broken_words.dart';
 import '../restaurants/trip_restaurants_page_test.dart' show FakeVotes;
 import '../sections/support/fake_section_store.dart';
 
@@ -106,10 +107,10 @@ void main() {
     );
   });
 
-  for (final scale in [1.0, 2.0]) {
-    testWidgets('Ruoli e privilegi at 390 px, text x$scale', (tester) async {
+  for (final (width, scale) in [(360.0, 1.0), (390.0, 1.0), (390.0, 2.0)]) {
+    testWidgets('Ruoli e privilegi at $width px, text x$scale', (tester) async {
       await screenshotFonts();
-      tester.view.physicalSize = const Size(390, 1600);
+      tester.view.physicalSize = Size(width, 1600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
@@ -128,13 +129,15 @@ void main() {
             ).copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
-          home: const TripRolesPage(),
+          home: const TripRolesPage(tripId: 't1'),
         ),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('Solo lettura'), findsOneWidget);
       expect(find.text('Eliminare voci degli altri'), findsOneWidget);
+      // Giro 14 (punto 18): no word broken in the middle.
+      expect(amaterasuBrokenWords(tester), isEmpty);
     });
   }
 }

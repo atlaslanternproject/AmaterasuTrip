@@ -117,4 +117,8 @@ abstract final class AmaterasuLegacySurfaces {
   static const cFF3A302B = amaterasuNewThemeEnabled
       ? AmaterasuColors.borderWarm
       : Color(0xFF3A302B);
+
+  /// Popup "Idea già presente" della bucket list (giro 14: stesso colore
+  /// di prima, spostato qui dal file dell'editor).
+  static const cFF261C17 = Color(0xFF261C17);
 }

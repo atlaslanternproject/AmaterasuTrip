@@ -2870,7 +2870,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementDuplicateSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Copy the trip\'s Firestore content without members, cloud storage or external files'**
+  /// **'Copy the trip\'s content without members, cloud storage or external files'**
   String get tripManagementDuplicateSubtitle;
 
   /// No description provided for @tripManagementDelete.
@@ -3200,7 +3200,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementArchiveAuthorizationRequired.
   ///
   /// In en, this message translates to:
-  /// **'Authorisation required'**
+  /// **'Google Drive asks for permission again. Tap \"Reconnect Google Drive\" and sign in with the account of the storage.'**
   String get tripManagementArchiveAuthorizationRequired;
 
   /// No description provided for @tripManagementArchiveInaccessible.
@@ -3488,13 +3488,13 @@ abstract class AppLocalizations {
   /// No description provided for @tripTravellersOwnerRole.
   ///
   /// In en, this message translates to:
-  /// **'OWNER'**
+  /// **'Organiser'**
   String get tripTravellersOwnerRole;
 
   /// No description provided for @tripTravellersTravelerRole.
   ///
   /// In en, this message translates to:
-  /// **'TRAVELER'**
+  /// **'Can edit'**
   String get tripTravellersTravelerRole;
 
   /// No description provided for @tripTravellersYou.
@@ -3746,7 +3746,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripTravellersOwnerProtected.
   ///
   /// In en, this message translates to:
-  /// **'The OWNER cannot be removed from the trip. Any ownership change must use a dedicated transfer procedure.'**
+  /// **'The organiser cannot be removed from the trip. Before leaving, they can pass the role to someone else.'**
   String get tripTravellersOwnerProtected;
 
   /// No description provided for @tripTravellersOwnerProtectedShort.
@@ -3800,7 +3800,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripPrivacyInviteLinkWithStatus.
   ///
   /// In en, this message translates to:
-  /// **'Status: {status} · create, copy, share, regenerate or revoke the link from the Travellers section'**
+  /// **'Status: {status}'**
   String tripPrivacyInviteLinkWithStatus(String status);
 
   /// No description provided for @tripPrivacyProfileSection.
@@ -3830,13 +3830,13 @@ abstract class AppLocalizations {
   /// No description provided for @tripPrivacyRolesCurrentAllowed.
   ///
   /// In en, this message translates to:
-  /// **'Your role is {role}. At this stage OWNER and TRAVELER have the same trip permissions. Authorisation is determined by the trip\'s central access policy.'**
+  /// **'Your role is {role}.'**
   String tripPrivacyRolesCurrentAllowed(String role);
 
   /// No description provided for @tripPrivacyRolesCurrentReadOnly.
   ///
   /// In en, this message translates to:
-  /// **'Your role is {role}. You can view this information, but the trip policy does not authorise you to manage roles and permissions.'**
+  /// **'Your role is {role}. Only the organiser changes roles.'**
   String tripPrivacyRolesCurrentReadOnly(String role);
 
   /// No description provided for @tripPrivacyExternalSection.
@@ -4028,7 +4028,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementFinalDuplicateConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu will create a new trip by copying the trip document and all Firestore content stored in its subcollections, including subcollections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.'**
+  /// **'Amaterasu will create a new trip by copying all its content, including the sections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.'**
   String get tripManagementFinalDuplicateConfirmBody;
 
   /// No description provided for @tripManagementFinalDuplicateConfirmAction.
@@ -5372,7 +5372,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketGroupHint.
   ///
   /// In en, this message translates to:
-  /// **'Bucket list activities that fit this section: turn them into items to add details. The activity stays as it is.'**
+  /// **'Bucket list ideas that fit this section: turn them into items to add details. The idea stays as it is.'**
   String get bucketGroupHint;
 
   /// No description provided for @bucketTransform.
@@ -6626,8 +6626,8 @@ abstract class AppLocalizations {
   /// No description provided for @btListTravelers.
   ///
   /// In en, this message translates to:
-  /// **'{value1} travelers'**
-  String btListTravelers(Object value1);
+  /// **'{value1, plural, =1{1 traveler} other{{value1} travelers}}'**
+  String btListTravelers(int value1);
 
   /// No description provided for @btDetailsFood.
   ///
@@ -13058,7 +13058,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketDeleteRequestBody.
   ///
   /// In en, this message translates to:
-  /// **'You are about to request deletion of this activity. It will not be deleted immediately: the trip owner must review the request.'**
+  /// **'You are about to request deletion of this idea. It will not be deleted immediately: the Organiser must review the request.'**
   String get bucketDeleteRequestBody;
 
   /// No description provided for @bucketFindPlaceHint.
@@ -13076,25 +13076,25 @@ abstract class AppLocalizations {
   /// No description provided for @bucketNoDuplicateCreated.
   ///
   /// In en, this message translates to:
-  /// **'No duplicate was created. You can change the name or select another place.'**
+  /// **'No second idea was created. You can change the name or select another place.'**
   String get bucketNoDuplicateCreated;
 
   /// No description provided for @bucketProposedDeletions.
   ///
   /// In en, this message translates to:
-  /// **'{count} activities proposed for deletion'**
+  /// **'Ideas proposed for deletion: {count}'**
   String bucketProposedDeletions(int count);
 
   /// No description provided for @bucketDeleteForever.
   ///
   /// In en, this message translates to:
-  /// **'The activity \"{name}\" and its votes will be permanently deleted.'**
+  /// **'The idea \"{name}\" and its votes will be permanently deleted.'**
   String bucketDeleteForever(String name);
 
   /// No description provided for @bucketTotalLoaded.
   ///
   /// In en, this message translates to:
-  /// **'{loaded} of {total} activities shown'**
+  /// **'{loaded} of {total} ideas shown'**
   String bucketTotalLoaded(int total, int loaded);
 
   /// No description provided for @bucketLoadFailed.
@@ -13112,7 +13112,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketEditActivity.
   ///
   /// In en, this message translates to:
-  /// **'Edit activity'**
+  /// **'Edit idea'**
   String get bucketEditActivity;
 
   /// No description provided for @bucketGroup.
@@ -13244,7 +13244,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketRequestSentTheActivity.
   ///
   /// In en, this message translates to:
-  /// **'Request sent. The activity remains visible pending review.'**
+  /// **'Request sent. The idea remains visible pending review.'**
   String get bucketRequestSentTheActivity;
 
   /// No description provided for @bucketRequestFailedOrAlready.
@@ -13256,43 +13256,43 @@ abstract class AppLocalizations {
   /// No description provided for @bucketUnableToSaveThe.
   ///
   /// In en, this message translates to:
-  /// **'Unable to save the activity. Please try again.'**
+  /// **'Unable to save the idea. Please try again.'**
   String get bucketUnableToSaveThe;
 
   /// No description provided for @bucketThisActivityAlreadyExists.
   ///
   /// In en, this message translates to:
-  /// **'This activity already exists in the Bucket List.'**
+  /// **'This idea is already in the Bucket list.'**
   String get bucketThisActivityAlreadyExists;
 
   /// No description provided for @bucketSignInToSave.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to save the activity.'**
+  /// **'Sign in to save the idea.'**
   String get bucketSignInToSave;
 
   /// No description provided for @bucketYouDoNotHave.
   ///
   /// In en, this message translates to:
-  /// **'You do not have permission to create this activity.'**
+  /// **'You do not have permission to create this idea.'**
   String get bucketYouDoNotHave;
 
   /// No description provided for @bucketThisActivityNoLonger.
   ///
   /// In en, this message translates to:
-  /// **'This activity no longer exists. Refresh the Bucket List.'**
+  /// **'This idea no longer exists. Refresh the Bucket list.'**
   String get bucketThisActivityNoLonger;
 
   /// No description provided for @bucketTheActivityWasChanged.
   ///
   /// In en, this message translates to:
-  /// **'The activity was changed elsewhere. Refresh the Bucket List.'**
+  /// **'The idea was changed elsewhere. Refresh the Bucket list.'**
   String get bucketTheActivityWasChanged;
 
   /// No description provided for @bucketSomeProtectedActivityInformation.
   ///
   /// In en, this message translates to:
-  /// **'Some protected activity information cannot be changed.'**
+  /// **'Some protected information of the idea cannot be changed.'**
   String get bucketSomeProtectedActivityInformation;
 
   /// No description provided for @bucketSearchUnavailablePleaseRetry.
@@ -13310,19 +13310,19 @@ abstract class AppLocalizations {
   /// No description provided for @bucketNewActivity.
   ///
   /// In en, this message translates to:
-  /// **'New activity'**
+  /// **'New idea'**
   String get bucketNewActivity;
 
   /// No description provided for @bucketAddV2.
   ///
   /// In en, this message translates to:
-  /// **'Add activity'**
+  /// **'Add idea'**
   String get bucketAddV2;
 
   /// No description provided for @bucketEmptyV2.
   ///
   /// In en, this message translates to:
-  /// **'No ideas yet. Add the first activity you would like to do.'**
+  /// **'No ideas yet. Add the first thing you would like to do.'**
   String get bucketEmptyV2;
 
   /// No description provided for @bucketMyVoteV2.
@@ -13394,13 +13394,13 @@ abstract class AppLocalizations {
   /// No description provided for @bucketActivityDetails.
   ///
   /// In en, this message translates to:
-  /// **'Activity details'**
+  /// **'Idea details'**
   String get bucketActivityDetails;
 
   /// No description provided for @bucketActivityName.
   ///
   /// In en, this message translates to:
-  /// **'Activity name *'**
+  /// **'Idea name *'**
   String get bucketActivityName;
 
   /// No description provided for @bucketCityArea.
@@ -13478,7 +13478,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketActivityAlreadyExists.
   ///
   /// In en, this message translates to:
-  /// **'Activity already exists'**
+  /// **'Idea already exists'**
   String get bucketActivityAlreadyExists;
 
   /// No description provided for @bucketContinueEditing.
@@ -13490,7 +13490,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketOpenExistingActivity.
   ///
   /// In en, this message translates to:
-  /// **'Open existing activity'**
+  /// **'Open the existing idea'**
   String get bucketOpenExistingActivity;
 
   /// No description provided for @bucketSaving.
@@ -13586,7 +13586,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketTheActivityWillRemain.
   ///
   /// In en, this message translates to:
-  /// **'The activity will remain in the Bucket List.'**
+  /// **'The idea will remain in the Bucket list.'**
   String get bucketTheActivityWillRemain;
 
   /// No description provided for @bucketDeletePermanently2.
@@ -13604,7 +13604,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketActivityDeleted.
   ///
   /// In en, this message translates to:
-  /// **'Activity deleted.'**
+  /// **'Idea deleted.'**
   String get bucketActivityDeleted;
 
   /// No description provided for @bucketRequestRejected.
@@ -13628,13 +13628,13 @@ abstract class AppLocalizations {
   /// No description provided for @bucketSearchActivityCityCategory.
   ///
   /// In en, this message translates to:
-  /// **'Search activity, city, category...'**
+  /// **'Search idea, city, category...'**
   String get bucketSearchActivityCityCategory;
 
   /// No description provided for @bucketLoadingActivities.
   ///
   /// In en, this message translates to:
-  /// **'Loading activities...'**
+  /// **'Loading ideas...'**
   String get bucketLoadingActivities;
 
   /// No description provided for @bucketAll.
@@ -13778,13 +13778,13 @@ abstract class AppLocalizations {
   /// No description provided for @bucketCountingActivities.
   ///
   /// In en, this message translates to:
-  /// **'Counting activities…'**
+  /// **'Counting ideas…'**
   String get bucketCountingActivities;
 
   /// No description provided for @bucketFiltersApplyToLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Filters apply to the activities already shown: scroll to see more.'**
+  /// **'Filters apply to the ideas already shown: scroll to see more.'**
   String get bucketFiltersApplyToLoaded;
 
   /// No description provided for @bucketNoResults.
@@ -13796,7 +13796,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketLoadMoreActivities.
   ///
   /// In en, this message translates to:
-  /// **'Load more activities'**
+  /// **'Load more ideas'**
   String get bucketLoadMoreActivities;
 
   /// No description provided for @bucketThisGoogleMapsPlace.
@@ -13808,7 +13808,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucketAnActivityWithThe.
   ///
   /// In en, this message translates to:
-  /// **'An activity with the same name and city already exists.'**
+  /// **'An idea with the same name and city already exists.'**
   String get bucketAnActivityWithThe;
 
   /// No description provided for @bucketVoteNotSavedPlease.
@@ -15806,25 +15806,25 @@ abstract class AppLocalizations {
   /// No description provided for @glossBucketExists.
   ///
   /// In en, this message translates to:
-  /// **'This activity already exists in the Bucket list.'**
+  /// **'This idea is already in the Bucket list.'**
   String get glossBucketExists;
 
   /// No description provided for @glossBucketGone.
   ///
   /// In en, this message translates to:
-  /// **'This activity no longer exists. Refresh the Bucket list.'**
+  /// **'This idea no longer exists. Refresh the Bucket list.'**
   String get glossBucketGone;
 
   /// No description provided for @glossBucketChanged.
   ///
   /// In en, this message translates to:
-  /// **'The activity was changed elsewhere. Refresh the Bucket list.'**
+  /// **'The idea was changed elsewhere. Refresh the Bucket list.'**
   String get glossBucketChanged;
 
   /// No description provided for @glossBucketRemain.
   ///
   /// In en, this message translates to:
-  /// **'The activity will remain in the Bucket list.'**
+  /// **'The idea will remain in the Bucket list.'**
   String get glossBucketRemain;
 
   /// No description provided for @glossBucketPlaceExists.
@@ -18220,6 +18220,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.'**
   String get privacyLinksDrive;
+
+  /// No description provided for @speseStepWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid?'**
+  String get speseStepWho;
+
+  /// No description provided for @speseStepSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'How is it split?'**
+  String get speseStepSplit;
+
+  /// No description provided for @speseKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get speseKind;
+
+  /// No description provided for @speseStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get speseStatus;
+
+  /// No description provided for @speseReceiptLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt link'**
+  String get speseReceiptLink;
+
+  /// No description provided for @speseReceiptHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: the link to the file in the trip Drive folder.'**
+  String get speseReceiptHelp;
+
+  /// No description provided for @tripPrivacyInviteLinkTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}. Tap to create, copy, regenerate or revoke the link.'**
+  String tripPrivacyInviteLinkTap(String status);
+
+  /// No description provided for @tripRolesAboutOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser: does everything, including inviting people, changing roles and settings, closing or deleting the trip. There is only one.'**
+  String get tripRolesAboutOrganizer;
+
+  /// No description provided for @tripRolesAboutEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Can edit: sees everything, adds and edits items, deletes their own and adds expenses.'**
+  String get tripRolesAboutEditor;
+
+  /// No description provided for @tripRolesAboutViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only: sees the whole trip and can export the report, but changes nothing.'**
+  String get tripRolesAboutViewer;
+
+  /// No description provided for @budgetRevisionInfoAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'The change only concerns you: it takes effect when you approve it.'**
+  String get budgetRevisionInfoAlone;
+
+  /// No description provided for @bucketStepWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get bucketStepWhere;
+
+  /// No description provided for @bucketStepWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get bucketStepWhat;
+
+  /// No description provided for @pageNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This page does not exist'**
+  String get pageNotFoundTitle;
+
+  /// No description provided for @pageNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The address is wrong or the page has moved. Go back to your trips from here.'**
+  String get pageNotFoundBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

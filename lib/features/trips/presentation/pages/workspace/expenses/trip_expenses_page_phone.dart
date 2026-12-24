@@ -16,7 +16,8 @@ extension _TripExpensesPagePhone on _TripExpensesPageState {
             AmaterasuSpacing.md,
             AmaterasuSpacing.legacy14,
             AmaterasuSpacing.md,
-            AmaterasuSpacing.legacy40,
+            // Giro 14 (punto 23): the last expense is never under the "+".
+            AmaterasuSpacing.aboveBottomBar,
           ),
           children: amaterasuSpeseMockupEnabled
               ? _mockupPhone(it, currency)

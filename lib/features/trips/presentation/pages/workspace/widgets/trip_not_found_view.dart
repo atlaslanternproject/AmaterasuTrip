@@ -1,7 +1,8 @@
 // Nono giro, blocco B (G17): al posto del sole che gira per sempre, un
 // viaggio cancellato o senza permesso mostra Hikari con "Questo viaggio non
 // esiste più" e il pulsante per tornare ai Viaggi. Vale anche per i link
-// alle sezioni (/more/...), perché sta nella cornice del viaggio.
+// alle sezioni (/more/...), perché sta nella cornice del viaggio. Giro 14
+// (punto 24): con [page] è anche la pagina "Questa pagina non esiste".
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -17,13 +18,16 @@ import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 class TripNotFoundView extends StatelessWidget {
-  const TripNotFoundView({super.key});
+  const TripNotFoundView({super.key, this.page = false});
+
+  /// An address that leads nowhere, not a missing trip.
+  final bool page;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      key: const Key('trip-not-found'),
+      key: Key(page ? 'page-not-found' : 'trip-not-found'),
       backgroundColor: AmaterasuColors.page,
       body: SafeArea(
         child: Center(
@@ -44,7 +48,7 @@ class TripNotFoundView extends StatelessWidget {
                     ),
                   const SizedBox(height: AmaterasuSpacing.md),
                   Text(
-                    l10n.tripNotFoundTitleB,
+                    page ? l10n.pageNotFoundTitle : l10n.tripNotFoundTitleB,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: AmaterasuColors.textPrimary,
@@ -54,7 +58,7 @@ class TripNotFoundView extends StatelessWidget {
                   ),
                   const SizedBox(height: AmaterasuSpacing.sm),
                   Text(
-                    l10n.tripNotFoundBodyB,
+                    page ? l10n.pageNotFoundBody : l10n.tripNotFoundBodyB,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: AmaterasuColors.textSecondary,

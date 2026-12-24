@@ -14,20 +14,23 @@ node -e 'JSON.parse(require("fs").readFileSync(".env.local.json","utf8"))' \
 [[ -z "$(git status --porcelain lib/l10n)" ]] \
   || stop "lib/l10n è già cambiata prima della build"
 
-echo "1/5 flutter clean e pub get"
+echo "1/6 flutter clean e pub get"
 flutter clean > /dev/null
 flutter pub get > /dev/null
 
-echo "2/5 build web (release)"
+echo "2/6 build web (release)"
 flutter build web --release --dart-define-from-file=.env.local.json
 
-echo "3/5 cartelle di hosting"
+echo "3/6 cartelle di hosting"
 for d in account-deletion data-deletion en invite privacy; do
   [[ -d "hosting/$d" ]] || stop "manca hosting/$d"
   cp -r "hosting/$d" build/web/
 done
 
-echo "4/5 controlli"
+echo "4/6 font con l'impronta nel nome (giro 14)"
+node tool/fingerprint_fonts.cjs build/web
+
+echo "5/6 controlli"
 missing=0
 while IFS= read -r f; do
   [[ -f "build/web/$f" ]] || { echo "  manca build/web/$f"; missing=1; }
@@ -36,6 +39,13 @@ for f in main.dart.js flutter.js version.json; do
   [[ -s "build/web/$f" ]] || { echo "  manca build/web/$f"; missing=1; }
 done
 [[ $missing -eq 0 ]] || stop "la build non ha tutti i file di web/"
+node -e '
+  const fs = require("fs");
+  const m = JSON.parse(fs.readFileSync("build/web/assets/FontManifest.json", "utf8"));
+  for (const f of m.flatMap((x) => x.fonts)) {
+    if (!/\.f-[0-9a-f]{12}\.[a-z0-9]+$/.test(f.asset)) throw new Error("senza impronta: " + f.asset);
+    if (!fs.existsSync("build/web/assets/" + f.asset)) throw new Error("manca " + f.asset);
+  }' || stop "FontManifest.json con font senza impronta o mancanti"
 grep -q 'amaterasu_pretty_links.js' build/web/index.html \
   || stop "index.html senza lo script dei link leggibili"
 if grep -qE 'serviceWorkerSettings: *\{' build/web/flutter_bootstrap.js; then
@@ -48,5 +58,5 @@ want="$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
 grep -q "\"version\":\"$want\"" build/web/version.json \
   || stop "version.json non dice $want"
 
-echo "5/5 BUILD PRONTA: $want in build/web"
+echo "6/6 BUILD PRONTA: $want in build/web"
 echo "Poi: firebase deploy --only hosting e bash tool/collaudo_anteprima.sh"

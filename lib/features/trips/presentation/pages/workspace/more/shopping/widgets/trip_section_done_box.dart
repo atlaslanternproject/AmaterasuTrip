@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -30,7 +31,9 @@ class TripSectionDoneBox extends StatelessWidget {
     type: MaterialType.transparency,
     // Sesto giro (G13): a button, like the other actions of the card.
     child: amaterasuShoppingV2Enabled
-        ? Align(
+        // Giro 14 (punto 12): lo spazio standard sopra, non attaccato.
+        ? Container(
+            padding: const EdgeInsets.only(top: AmaterasuBlockStack.gap),
             alignment: Alignment.centerLeft,
             child: value
                 ? AmaterasuButton.secondary(

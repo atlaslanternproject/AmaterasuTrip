@@ -1472,7 +1472,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementDuplicate => 'Duplicate trip';
 
   @override
-  String get tripManagementDuplicateSubtitle => 'Copy the trip\'s Firestore content without members, cloud storage or external files';
+  String get tripManagementDuplicateSubtitle => 'Copy the trip\'s content without members, cloud storage or external files';
 
   @override
   String get tripManagementDelete => 'Delete trip';
@@ -1637,7 +1637,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementArchiveUnchecked => 'Needs checking';
 
   @override
-  String get tripManagementArchiveAuthorizationRequired => 'Authorisation required';
+  String get tripManagementArchiveAuthorizationRequired => 'Google Drive asks for permission again. Tap \"Reconnect Google Drive\" and sign in with the account of the storage.';
 
   @override
   String get tripManagementArchiveInaccessible => 'Storage unavailable';
@@ -1793,10 +1793,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersLoadError => 'Unable to load trip participants.';
 
   @override
-  String get tripTravellersOwnerRole => 'OWNER';
+  String get tripTravellersOwnerRole => 'Organiser';
 
   @override
-  String get tripTravellersTravelerRole => 'TRAVELER';
+  String get tripTravellersTravelerRole => 'Can edit';
 
   @override
   String get tripTravellersYou => 'You';
@@ -1926,7 +1926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersRemoveError => 'Unable to complete the operation.';
 
   @override
-  String get tripTravellersOwnerProtected => 'The OWNER cannot be removed from the trip. Any ownership change must use a dedicated transfer procedure.';
+  String get tripTravellersOwnerProtected => 'The organiser cannot be removed from the trip. Before leaving, they can pass the role to someone else.';
 
   @override
   String get tripTravellersOwnerProtectedShort => 'The organizer cannot be removed from the trip.';
@@ -1954,7 +1954,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tripPrivacyInviteLinkWithStatus(String status) {
-    return 'Status: $status · create, copy, share, regenerate or revoke the link from the Travellers section';
+    return 'Status: $status';
   }
 
   @override
@@ -1971,12 +1971,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tripPrivacyRolesCurrentAllowed(String role) {
-    return 'Your role is $role. At this stage OWNER and TRAVELER have the same trip permissions. Authorisation is determined by the trip\'s central access policy.';
+    return 'Your role is $role.';
   }
 
   @override
   String tripPrivacyRolesCurrentReadOnly(String role) {
-    return 'Your role is $role. You can view this information, but the trip policy does not authorise you to manage roles and permissions.';
+    return 'Your role is $role. Only the organiser changes roles.';
   }
 
   @override
@@ -2075,7 +2075,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalDuplicateConfirmTitle => 'Duplicate this trip?';
 
   @override
-  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu will create a new trip by copying the trip document and all Firestore content stored in its subcollections, including subcollections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.';
+  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu will create a new trip by copying all its content, including the sections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.';
 
   @override
   String get tripManagementFinalDuplicateConfirmAction => 'Duplicate';
@@ -2847,7 +2847,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketGroupTitle => 'From the bucket list';
 
   @override
-  String get bucketGroupHint => 'Bucket list activities that fit this section: turn them into items to add details. The activity stays as it is.';
+  String get bucketGroupHint => 'Bucket list ideas that fit this section: turn them into items to add details. The idea stays as it is.';
 
   @override
   String get bucketTransform => 'Turn into...';
@@ -3514,8 +3514,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btUntitledExpense => 'Untitled expense';
 
   @override
-  String btListTravelers(Object value1) {
-    return '$value1 travelers';
+  String btListTravelers(int value1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      value1,
+      locale: localeName,
+      other: '$value1 travelers',
+      one: '1 traveler',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -7224,7 +7230,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
 
   @override
-  String get bucketDeleteRequestBody => 'You are about to request deletion of this activity. It will not be deleted immediately: the trip owner must review the request.';
+  String get bucketDeleteRequestBody => 'You are about to request deletion of this idea. It will not be deleted immediately: the Organiser must review the request.';
 
   @override
   String get bucketFindPlaceHint => 'Find a place on Google Maps or enter details manually.';
@@ -7233,21 +7239,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketCheckFields => 'Check required fields, duration and links (up to 20 valid URLs).';
 
   @override
-  String get bucketNoDuplicateCreated => 'No duplicate was created. You can change the name or select another place.';
+  String get bucketNoDuplicateCreated => 'No second idea was created. You can change the name or select another place.';
 
   @override
   String bucketProposedDeletions(int count) {
-    return '$count activities proposed for deletion';
+    return 'Ideas proposed for deletion: $count';
   }
 
   @override
   String bucketDeleteForever(String name) {
-    return 'The activity \"$name\" and its votes will be permanently deleted.';
+    return 'The idea \"$name\" and its votes will be permanently deleted.';
   }
 
   @override
   String bucketTotalLoaded(int total, int loaded) {
-    return '$loaded of $total activities shown';
+    return '$loaded of $total ideas shown';
   }
 
   @override
@@ -7257,7 +7263,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketCouldNotOpenGoogle => 'Could not open Google Maps.';
 
   @override
-  String get bucketEditActivity => 'Edit activity';
+  String get bucketEditActivity => 'Edit idea';
 
   @override
   String get bucketGroup => 'Group';
@@ -7333,31 +7339,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketSendRequest => 'Send request';
 
   @override
-  String get bucketRequestSentTheActivity => 'Request sent. The activity remains visible pending review.';
+  String get bucketRequestSentTheActivity => 'Request sent. The idea remains visible pending review.';
 
   @override
   String get bucketRequestFailedOrAlready => 'Request failed or already exists. Check your permissions.';
 
   @override
-  String get bucketUnableToSaveThe => 'Unable to save the activity. Please try again.';
+  String get bucketUnableToSaveThe => 'Unable to save the idea. Please try again.';
 
   @override
-  String get bucketThisActivityAlreadyExists => 'This activity already exists in the Bucket List.';
+  String get bucketThisActivityAlreadyExists => 'This idea is already in the Bucket list.';
 
   @override
-  String get bucketSignInToSave => 'Sign in to save the activity.';
+  String get bucketSignInToSave => 'Sign in to save the idea.';
 
   @override
-  String get bucketYouDoNotHave => 'You do not have permission to create this activity.';
+  String get bucketYouDoNotHave => 'You do not have permission to create this idea.';
 
   @override
-  String get bucketThisActivityNoLonger => 'This activity no longer exists. Refresh the Bucket List.';
+  String get bucketThisActivityNoLonger => 'This idea no longer exists. Refresh the Bucket list.';
 
   @override
-  String get bucketTheActivityWasChanged => 'The activity was changed elsewhere. Refresh the Bucket List.';
+  String get bucketTheActivityWasChanged => 'The idea was changed elsewhere. Refresh the Bucket list.';
 
   @override
-  String get bucketSomeProtectedActivityInformation => 'Some protected activity information cannot be changed.';
+  String get bucketSomeProtectedActivityInformation => 'Some protected information of the idea cannot be changed.';
 
   @override
   String get bucketSearchUnavailablePleaseRetry => 'Search unavailable. Please retry.';
@@ -7366,13 +7372,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketUnableToLoadThis => 'Unable to load this place.';
 
   @override
-  String get bucketNewActivity => 'New activity';
+  String get bucketNewActivity => 'New idea';
 
   @override
-  String get bucketAddV2 => 'Add activity';
+  String get bucketAddV2 => 'Add idea';
 
   @override
-  String get bucketEmptyV2 => 'No ideas yet. Add the first activity you would like to do.';
+  String get bucketEmptyV2 => 'No ideas yet. Add the first thing you would like to do.';
 
   @override
   String get bucketMyVoteV2 => 'My vote';
@@ -7426,10 +7432,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketOpenMap => 'Open map';
 
   @override
-  String get bucketActivityDetails => 'Activity details';
+  String get bucketActivityDetails => 'Idea details';
 
   @override
-  String get bucketActivityName => 'Activity name *';
+  String get bucketActivityName => 'Idea name *';
 
   @override
   String get bucketCityArea => 'City / area *';
@@ -7468,13 +7474,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketDelete2 => 'Delete';
 
   @override
-  String get bucketActivityAlreadyExists => 'Activity already exists';
+  String get bucketActivityAlreadyExists => 'Idea already exists';
 
   @override
   String get bucketContinueEditing => 'Continue editing';
 
   @override
-  String get bucketOpenExistingActivity => 'Open existing activity';
+  String get bucketOpenExistingActivity => 'Open the existing idea';
 
   @override
   String get bucketSaving => 'Saving...';
@@ -7522,7 +7528,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketRejectTheRequest => 'Reject the request?';
 
   @override
-  String get bucketTheActivityWillRemain => 'The activity will remain in the Bucket List.';
+  String get bucketTheActivityWillRemain => 'The idea will remain in the Bucket list.';
 
   @override
   String get bucketDeletePermanently2 => 'Delete permanently';
@@ -7531,7 +7537,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketConfirmRejection => 'Confirm rejection';
 
   @override
-  String get bucketActivityDeleted => 'Activity deleted.';
+  String get bucketActivityDeleted => 'Idea deleted.';
 
   @override
   String get bucketRequestRejected => 'Request rejected.';
@@ -7543,10 +7549,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketEdit => 'Edit';
 
   @override
-  String get bucketSearchActivityCityCategory => 'Search activity, city, category...';
+  String get bucketSearchActivityCityCategory => 'Search idea, city, category...';
 
   @override
-  String get bucketLoadingActivities => 'Loading activities...';
+  String get bucketLoadingActivities => 'Loading ideas...';
 
   @override
   String get bucketAll => 'All';
@@ -7618,22 +7624,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketDetails => 'Details';
 
   @override
-  String get bucketCountingActivities => 'Counting activities…';
+  String get bucketCountingActivities => 'Counting ideas…';
 
   @override
-  String get bucketFiltersApplyToLoaded => 'Filters apply to the activities already shown: scroll to see more.';
+  String get bucketFiltersApplyToLoaded => 'Filters apply to the ideas already shown: scroll to see more.';
 
   @override
   String get bucketNoResults => 'No results.';
 
   @override
-  String get bucketLoadMoreActivities => 'Load more activities';
+  String get bucketLoadMoreActivities => 'Load more ideas';
 
   @override
   String get bucketThisGoogleMapsPlace => 'This Google Maps place is already in the Bucket List.';
 
   @override
-  String get bucketAnActivityWithThe => 'An activity with the same name and city already exists.';
+  String get bucketAnActivityWithThe => 'An idea with the same name and city already exists.';
 
   @override
   String get bucketVoteNotSavedPlease => 'Vote not saved. Please retry.';
@@ -8736,16 +8742,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glossCfrWhy => 'Only the inspiration for the Change log, not a rule for us.';
 
   @override
-  String get glossBucketExists => 'This activity already exists in the Bucket list.';
+  String get glossBucketExists => 'This idea is already in the Bucket list.';
 
   @override
-  String get glossBucketGone => 'This activity no longer exists. Refresh the Bucket list.';
+  String get glossBucketGone => 'This idea no longer exists. Refresh the Bucket list.';
 
   @override
-  String get glossBucketChanged => 'The activity was changed elsewhere. Refresh the Bucket list.';
+  String get glossBucketChanged => 'The idea was changed elsewhere. Refresh the Bucket list.';
 
   @override
-  String get glossBucketRemain => 'The activity will remain in the Bucket list.';
+  String get glossBucketRemain => 'The idea will remain in the Bucket list.';
 
   @override
   String get glossBucketPlaceExists => 'This Google Maps place is already in the Bucket list.';
@@ -10165,4 +10171,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyLinksDrive => 'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.';
+
+  @override
+  String get speseStepWho => 'Who paid?';
+
+  @override
+  String get speseStepSplit => 'How is it split?';
+
+  @override
+  String get speseKind => 'Type';
+
+  @override
+  String get speseStatus => 'Status';
+
+  @override
+  String get speseReceiptLink => 'Receipt link';
+
+  @override
+  String get speseReceiptHelp => 'Optional: the link to the file in the trip Drive folder.';
+
+  @override
+  String tripPrivacyInviteLinkTap(String status) {
+    return 'Status: $status. Tap to create, copy, regenerate or revoke the link.';
+  }
+
+  @override
+  String get tripRolesAboutOrganizer => 'Organiser: does everything, including inviting people, changing roles and settings, closing or deleting the trip. There is only one.';
+
+  @override
+  String get tripRolesAboutEditor => 'Can edit: sees everything, adds and edits items, deletes their own and adds expenses.';
+
+  @override
+  String get tripRolesAboutViewer => 'Read only: sees the whole trip and can export the report, but changes nothing.';
+
+  @override
+  String get budgetRevisionInfoAlone => 'The change only concerns you: it takes effect when you approve it.';
+
+  @override
+  String get bucketStepWhere => 'Where is it?';
+
+  @override
+  String get bucketStepWhat => 'What is it?';
+
+  @override
+  String get pageNotFoundTitle => 'This page does not exist';
+
+  @override
+  String get pageNotFoundBody => 'The address is wrong or the page has moved. Go back to your trips from here.';
 }

@@ -1,6 +1,7 @@
 // Stato vuoto di una sezione: icona grande, un breve testo e il pulsante
 // per aggiungere il primo elemento, centrati come negli alloggi. Con la
-// mascotte accesa Hikari "indica" prende il posto dell'icona.
+// mascotte accesa Hikari "indica" prende il posto dell'icona. Giro 14
+// (punto 17): l'unico stato vuoto dell'app, senza riquadro.
 
 import 'package:flutter/material.dart';
 
@@ -24,7 +25,23 @@ class TripSectionEmpty extends StatelessWidget {
     required this.onAdd,
     this.keepButton = false,
     this.inline = false,
+    this.title,
+    this.boxKey,
+    this.actionKey,
+    this.actionIcon,
   });
+
+  /// Icon of the button, by default "+".
+  final IconData? actionIcon;
+
+  /// Optional bold line above [text] (Alloggi).
+  final String? title;
+
+  /// Key of the column, by default "$keyPrefix-empty".
+  final Key? boxKey;
+
+  /// Key of the button.
+  final Key? actionKey;
 
   final String keyPrefix;
   final IconData icon;
@@ -48,7 +65,7 @@ class TripSectionEmpty extends StatelessWidget {
           maxWidth: AmaterasuLayout.messageMaxWidth,
         ),
         child: Column(
-          key: Key('$keyPrefix-empty'),
+          key: boxKey ?? Key('$keyPrefix-empty'),
           mainAxisSize: MainAxisSize.min,
           children: [
             if (amaterasuMascotEnabled)
@@ -73,6 +90,18 @@ class TripSectionEmpty extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: AmaterasuSpacing.md),
+            if (title != null) ...[
+              Text(
+                title!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AmaterasuColors.textPrimary,
+                  fontSize: AmaterasuTextSize.number,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AmaterasuSpacing.sm),
+            ],
             Text(
               text,
               textAlign: TextAlign.center,
@@ -86,10 +115,13 @@ class TripSectionEmpty extends StatelessWidget {
             if (keepButton || !amaterasuPiuFiltriEnabled) ...[
               const SizedBox(height: AmaterasuSpacing.md),
               AmaterasuButton.primary(
+                key: actionKey,
                 onPressed: onAdd,
-                icon: (amaterasuRoundedIconsEnabled
-                    ? Icons.add_rounded
-                    : Icons.add),
+                icon:
+                    actionIcon ??
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.add_rounded
+                        : Icons.add),
                 label: addLabel,
               ),
             ],

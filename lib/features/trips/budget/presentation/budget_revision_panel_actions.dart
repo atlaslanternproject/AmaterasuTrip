@@ -18,7 +18,8 @@ extension _BudgetRevisionPanelStateActions on _BudgetRevisionPanelState {
     return BudgetMoneyFormatter.format(
       minor,
       currency,
-      decimalSeparator: '.',
+      // Giro 14: la virgola come nel resto dell'app (si legge anche il punto).
+      decimalSeparator: ',',
       includeCurrency: false,
     );
   }

@@ -27,7 +27,10 @@ class _MemberCard extends StatelessWidget {
     final isCurrentUser = currentUser?.uid == member.uid;
 
     // Blocco D (16/12): ruoli in parole semplici, "· tu" per sé.
-    final roleName = member.isAdmin
+    // Giro 14 (punto 5): il ruolo vero, come nella scheda della persona.
+    final roleName = amaterasuRuoliEnabled
+        ? tripMemberRoleName(l10n, member)
+        : member.isAdmin
         ? l10n.tripTravellersOwnerName
         : l10n.tripTravellersTravelerName;
     final roleLabel = !amaterasuSpacesV2Enabled
@@ -42,7 +45,7 @@ class _MemberCard extends StatelessWidget {
         tripMemberShownName(member) ??
         (isCurrentUser
             ? l10n.tripTravellersYou
-            : l10n.tripTravellersTravelerRole);
+            : l10n.tripTravellersTravelerName);
 
     return Material(
       color: _surfaceRaisedColor,

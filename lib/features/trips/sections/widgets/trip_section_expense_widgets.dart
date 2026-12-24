@@ -14,6 +14,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_expense_actions.dart';
 import 'trip_section_personal_expense.dart';
 import 'trip_section_quick_button.dart';
+import 'trip_section_expense_row.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
@@ -75,29 +76,26 @@ class TripSectionExpenseFooter extends StatelessWidget {
         id: id,
         personal: (context, pid, data) => Padding(
           padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
-          child: Wrap(
+          child: TripSectionExpenseRow(
             key: Key('$p-expense-personal-$id'),
-            spacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const Icon(
-                Icons.lock_outline_rounded,
-                size: 18,
-                color: AmaterasuColors.accentBudget,
+            icon: const Icon(
+              Icons.lock_outline_rounded,
+              size: 18,
+              color: AmaterasuColors.accentBudget,
+            ),
+            line: _ExpenseLine(
+              title: l10n.sectionsExpensePersonalTitle(
+                data['title']?.toString() ?? '',
               ),
-              _ExpenseLine(
-                title: l10n.sectionsExpensePersonalTitle(
-                  data['title']?.toString() ?? '',
-                ),
-                expense: data,
-                amount: tripExpenseDocAmount(data),
-              ),
-              TextButton(
-                key: Key('$p-expense-view-$id'),
-                onPressed: () => _view(context, api, pid, data, private: true),
-                child: Text(l10n.sectionsExpenseView, style: accent),
-              ),
-            ],
+              expense: data,
+              amount: tripExpenseDocAmount(data),
+            ),
+            action: TextButton(
+              key: Key('$p-expense-view-$id'),
+              style: tripSectionExpenseActionStyle(),
+              onPressed: () => _view(context, api, pid, data, private: true),
+              child: Text(l10n.sectionsExpenseView, style: accent),
+            ),
           ),
         ),
         none: Padding(
@@ -153,31 +151,28 @@ class TripSectionExpenseFooter extends StatelessWidget {
       final amount = tripSectionExpenseAmount(data);
       return Padding(
         padding: const EdgeInsets.only(top: AmaterasuSpacing.legacy10),
-        child: Wrap(
-          spacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            const Icon(
-              (amaterasuRoundedIconsEnabled
-                  ? Icons.receipt_long_rounded
-                  : Icons.receipt_long_outlined),
-              size: 18,
-              color: AmaterasuColors.accentBudget,
+        child: TripSectionExpenseRow(
+          icon: const Icon(
+            (amaterasuRoundedIconsEnabled
+                ? Icons.receipt_long_rounded
+                : Icons.receipt_long_outlined),
+            size: 18,
+            color: AmaterasuColors.accentBudget,
+          ),
+          line: _ExpenseLine(
+            title: l10n.sectionsExpenseLinkedTitle(
+              data['title']?.toString() ?? '',
             ),
-            _ExpenseLine(
-              title: l10n.sectionsExpenseLinkedTitle(
-                data['title']?.toString() ?? '',
-              ),
-              expense: data,
-              amount: amount,
-              unit: target.keyPrefix == 'shopping' ? target : null,
-            ),
-            TextButton(
-              key: Key('$p-expense-view-$id'),
-              onPressed: () => _view(context, api, expenseId, data),
-              child: Text(l10n.sectionsExpenseView, style: accent),
-            ),
-          ],
+            expense: data,
+            amount: amount,
+            unit: target.keyPrefix == 'shopping' ? target : null,
+          ),
+          action: TextButton(
+            key: Key('$p-expense-view-$id'),
+            style: tripSectionExpenseActionStyle(),
+            onPressed: () => _view(context, api, expenseId, data),
+            child: Text(l10n.sectionsExpenseView, style: accent),
+          ),
         ),
       );
     });

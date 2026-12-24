@@ -1,6 +1,7 @@
 // Parte di SpeseV2ExpenseForm: i passi del popup (Quanto e cosa, Chi ha
 // pagato, Come si divide, Controlla e salva) e il passo unico della Spesa
-// veloce. Parole semplici, testi in lib/l10n.
+// veloce. Giro 14: spazi standard (AmaterasuBlockStack), riepilogo con un
+// dato per riga e importi nel formato dell'app.
 
 part of 'spese_v2_expense_form.dart';
 
@@ -15,6 +16,11 @@ extension _Steps on _FormState {
     ),
   );
 
+  String _money(int minor) => BudgetMoneyFormatter.format(
+    minor,
+    widget.currency,
+  );
+
   Widget _quickStep(AppLocalizations l10n) => AmaterasuBlockStack(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
@@ -24,7 +30,6 @@ extension _Steps on _FormState {
         controller: _title,
         decoration: InputDecoration(labelText: l10n.speseName),
       ),
-      const SizedBox(height: AmaterasuSpacing.sm2),
       Text(l10n.speseQuickHint),
     ],
   );
@@ -38,7 +43,6 @@ extension _Steps on _FormState {
         controller: _title,
         decoration: InputDecoration(labelText: l10n.speseName),
       ),
-      const SizedBox(height: AmaterasuSpacing.sm2),
       BudgetCategoryPicker(
         api: widget.api,
         selected: _category,
@@ -48,7 +52,7 @@ extension _Steps on _FormState {
     ],
   );
 
-  Widget _whoStep(AppLocalizations l10n) => Column(
+  Widget _whoStep(AppLocalizations l10n) => AmaterasuBlockStack(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       SegmentedButton<bool>(
@@ -59,12 +63,10 @@ extension _Steps on _FormState {
         selected: {_shared},
         onSelectionChanged: (v) => _set(() => _shared = v.first),
       ),
-      const SizedBox(height: AmaterasuSpacing.sm2),
-      Text(l10n.speseWhoPaid),
       Text(l10n.speseYouPaid),
-      const SizedBox(height: AmaterasuSpacing.sm2),
       Wrap(
         spacing: AmaterasuSpacing.sm,
+        runSpacing: AmaterasuSpacing.sm,
         children: [
           for (final (value, label) in [
             ('paid', l10n.speseAlreadyPaid),
@@ -84,12 +86,12 @@ extension _Steps on _FormState {
 
   Widget _splitStep(AppLocalizations l10n) {
     final preview = speseV2EqualPreview(_total ?? 0, _chosen.toList());
-    return Column(
+    return AmaterasuBlockStack(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.speseHowSplit),
         Wrap(
           spacing: AmaterasuSpacing.sm,
+          runSpacing: AmaterasuSpacing.sm,
           children: [
             for (final (mode, label) in [
               (SpeseV2SplitMode.equal, l10n.speseSplitEqual),
@@ -105,64 +107,104 @@ extension _Steps on _FormState {
               ),
           ],
         ),
-        const SizedBox(height: AmaterasuSpacing.sm),
         Text(l10n.speseWhoTakesPart),
-        for (final p in _people)
-          Row(
-            children: [
-              Checkbox(
-                value: _chosen.contains(p['uid']),
-                onChanged: (v) => _set(
-                  () => v == true
-                      ? _chosen.add(p['uid']!)
-                      : _chosen.remove(p['uid']),
-                ),
-              ),
-              Expanded(child: Text(p['name'] ?? '')),
-              if (_mode == SpeseV2SplitMode.equal && _chosen.contains(p['uid']))
-                Text(
-                  l10n.speseShareOf(
-                    BudgetMoneyInput.plainText(
-                      preview[p['uid']] ?? 0,
-                      widget.currency,
+        Column(
+          children: [
+            for (final p in _people)
+              Row(
+                children: [
+                  Checkbox(
+                    value: _chosen.contains(p['uid']),
+                    onChanged: (v) => _set(
+                      () => v == true
+                          ? _chosen.add(p['uid']!)
+                          : _chosen.remove(p['uid']),
                     ),
                   ),
-                )
-              else if (_mode != SpeseV2SplitMode.equal)
-                SizedBox.square(
-                  dimension: AmaterasuSpacing.xxl * 2,
-                  child: TextField(
-                    controller: _valueOf(p['uid']!),
-                    onChanged: (_) => _set(() {}),
-                  ),
-                ),
-            ],
-          ),
+                  Expanded(child: Text(p['name'] ?? '')),
+                  if (_mode == SpeseV2SplitMode.equal &&
+                      _chosen.contains(p['uid']))
+                    Text(l10n.speseShareOf(_money(preview[p['uid']] ?? 0)))
+                  else if (_mode != SpeseV2SplitMode.equal)
+                    SizedBox.square(
+                      dimension: AmaterasuSpacing.xxl * 2,
+                      child: TextField(
+                        controller: _valueOf(p['uid']!),
+                        onChanged: (_) => _set(() {}),
+                      ),
+                    ),
+                ],
+              ),
+          ],
+        ),
       ],
     );
   }
 
-  Widget _checkStep(AppLocalizations l10n) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(l10n.speseCheck),
-      Text('${_title.text} · ${_amount.text} ${widget.currency}'),
-      Text(BudgetCategoryPicker.label(_category, l10n.localeName == 'it')),
-      TextField(
-        key: const Key('spese-v2-receipt'),
-        controller: _link,
-        keyboardType: TextInputType.url,
-        decoration: InputDecoration(labelText: l10n.speseReceipt),
-      ),
-      // Blocco H: la ricevuta va in <Cartella del viaggio>/Spese.
-      TripDriveUploadButton(
-        tripId: widget.api.tripId,
-        keyPrefix: 'spese-v2-receipt',
-        path: () => driveExpensesPath,
-        date: () => widget.initialDate ?? DateTime.now(),
-        title: () => _title.text,
-        onUploaded: (link) => _set(() => _link.text = link),
-      ),
-    ],
-  );
+  Widget _checkStep(AppLocalizations l10n) {
+    final total = _total;
+    final names = [
+      for (final p in _people)
+        if (!_shared || _chosen.contains(p['uid'])) p['name'] ?? '',
+    ];
+    final me = _people
+        .where((p) => p['uid'] == widget.api.currentUid)
+        .map((p) => p['name'] ?? '');
+    final status = switch (_status) {
+      'outstanding' => l10n.speseToPay,
+      'planned' => l10n.speseForeseen,
+      _ => l10n.speseAlreadyPaid,
+    };
+    return AmaterasuBlockStack(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Column(
+          key: const Key('spese-v2-summary'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (key, label, value) in [
+              ('name', l10n.speseName, _title.text.trim()),
+              ('amount', l10n.speseAmount, total == null ? '' : _money(total)),
+              (
+                'category',
+                l10n.speseCategory,
+                BudgetCategoryPicker.label(_category, l10n.localeName == 'it'),
+              ),
+              ('kind', l10n.speseKind, _shared ? l10n.speseGroup : l10n.speseMine),
+              (
+                'people',
+                l10n.speseWhoTakesPart,
+                (_shared ? names : me).join(', '),
+              ),
+              ('status', l10n.speseStatus, status),
+            ])
+              SpeseV2SummaryLine(
+                key: Key('spese-v2-summary-$key'),
+                label: label,
+                value: value,
+              ),
+          ],
+        ),
+        TextField(
+          key: const Key('spese-v2-receipt'),
+          controller: _link,
+          keyboardType: TextInputType.url,
+          decoration: InputDecoration(
+            labelText: l10n.speseReceiptLink,
+            helperText: l10n.speseReceiptHelp,
+            helperMaxLines: 3,
+          ),
+        ),
+        // Blocco H: la ricevuta va in <Cartella del viaggio>/Spese.
+        TripDriveUploadButton(
+          tripId: widget.api.tripId,
+          keyPrefix: 'spese-v2-receipt',
+          path: () => driveExpensesPath,
+          date: () => widget.initialDate ?? DateTime.now(),
+          title: () => _title.text,
+          onUploaded: (link) => _set(() => _link.text = link),
+        ),
+      ],
+    );
+  }
 }

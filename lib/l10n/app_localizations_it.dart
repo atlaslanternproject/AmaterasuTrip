@@ -1472,7 +1472,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripManagementDuplicate => 'Duplica viaggio';
 
   @override
-  String get tripManagementDuplicateSubtitle => 'Copia i contenuti Firestore del viaggio senza membri, archivio cloud o file esterni';
+  String get tripManagementDuplicateSubtitle => 'Copia i contenuti del viaggio senza membri, archivio cloud o file esterni';
 
   @override
   String get tripManagementDelete => 'Elimina viaggio';
@@ -1637,7 +1637,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripManagementArchiveUnchecked => 'Da verificare';
 
   @override
-  String get tripManagementArchiveAuthorizationRequired => 'Autorizzazione richiesta';
+  String get tripManagementArchiveAuthorizationRequired => 'Google Drive chiede di nuovo il permesso. Tocca \"Ricollega Google Drive\" e accedi con l\'account dell\'archivio.';
 
   @override
   String get tripManagementArchiveInaccessible => 'Archivio non accessibile';
@@ -1793,10 +1793,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripTravellersLoadError => 'Impossibile caricare i partecipanti.';
 
   @override
-  String get tripTravellersOwnerRole => 'OWNER';
+  String get tripTravellersOwnerRole => 'Organizzatore';
 
   @override
-  String get tripTravellersTravelerRole => 'TRAVELER';
+  String get tripTravellersTravelerRole => 'Può modificare';
 
   @override
   String get tripTravellersYou => 'Tu';
@@ -1926,7 +1926,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripTravellersRemoveError => 'Impossibile completare l\'operazione.';
 
   @override
-  String get tripTravellersOwnerProtected => 'L\'OWNER non può essere rimosso dal viaggio. Un eventuale cambio di proprietà deve avvenire tramite una procedura dedicata.';
+  String get tripTravellersOwnerProtected => 'L\'Organizzatore non può essere tolto dal viaggio. Prima di uscire può passare il ruolo a un altro.';
 
   @override
   String get tripTravellersOwnerProtectedShort => 'L\'organizzatore non può essere tolto dal viaggio.';
@@ -1954,7 +1954,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String tripPrivacyInviteLinkWithStatus(String status) {
-    return 'Stato: $status · crea, copia, condividi, rigenera o revoca il link dalla sezione Viaggiatori';
+    return 'Stato: $status';
   }
 
   @override
@@ -1971,12 +1971,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String tripPrivacyRolesCurrentAllowed(String role) {
-    return 'Il tuo ruolo è $role. In questa fase OWNER e TRAVELER hanno gli stessi permessi sul viaggio. Le autorizzazioni vengono determinate dalla policy centrale del viaggio.';
+    return 'Il tuo ruolo è $role.';
   }
 
   @override
   String tripPrivacyRolesCurrentReadOnly(String role) {
-    return 'Il tuo ruolo è $role. Puoi consultare queste informazioni, ma la policy del viaggio non ti autorizza a gestire ruoli e permessi.';
+    return 'Il tuo ruolo è $role. Solo l\'Organizzatore cambia i ruoli.';
   }
 
   @override
@@ -2075,7 +2075,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripManagementFinalDuplicateConfirmTitle => 'Duplicare il viaggio?';
 
   @override
-  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu creerà un nuovo viaggio copiando il documento e tutti i contenuti Firestore presenti nelle subcollection, comprese quelle che verranno aggiunte in futuro. Non verranno copiati membri, inviti, profili viaggio, archivio Drive/OneDrive/Dropbox, copertina collegata a file o riferimenti a file esterni. Il nuovo viaggio sarà attivo e avrà come unico membro iniziale chi esegue la duplicazione.';
+  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu creerà un nuovo viaggio copiando tutti i suoi contenuti, compresi quelli delle sezioni che verranno aggiunte in futuro. Non verranno copiati membri, inviti, profili viaggio, archivio Drive/OneDrive/Dropbox, copertina collegata a file o riferimenti a file esterni. Il nuovo viaggio sarà attivo e avrà come unico membro iniziale chi esegue la duplicazione.';
 
   @override
   String get tripManagementFinalDuplicateConfirmAction => 'Duplica';
@@ -2847,7 +2847,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketGroupTitle => 'Dalla bucket list';
 
   @override
-  String get bucketGroupHint => 'Attività della bucket list adatte a questa sezione: trasformale per aggiungere i dettagli. L\'attività resta com\'è.';
+  String get bucketGroupHint => 'Idee della bucket list adatte a questa sezione: trasformale per aggiungere i dettagli. L\'idea resta com\'è.';
 
   @override
   String get bucketTransform => 'Trasforma in...';
@@ -3514,8 +3514,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get btUntitledExpense => 'Spesa senza titolo';
 
   @override
-  String btListTravelers(Object value1) {
-    return '$value1 partecipanti';
+  String btListTravelers(int value1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      value1,
+      locale: localeName,
+      other: '$value1 partecipanti',
+      one: '1 partecipante',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -7224,7 +7230,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketLinkOpenFailed => 'Impossibile aprire il link. Puoi copiarlo e aprirlo nel browser.';
 
   @override
-  String get bucketDeleteRequestBody => 'Stai per proporre l’eliminazione di questa attività. Non sarà rimossa immediatamente: servirà la revisione del proprietario del viaggio.';
+  String get bucketDeleteRequestBody => 'Stai per proporre l’eliminazione di questa idea. Non sarà rimossa subito: servirà la revisione dell\'Organizzatore.';
 
   @override
   String get bucketFindPlaceHint => 'Trova un luogo su Google Maps oppure inserisci i dati manualmente.';
@@ -7233,21 +7239,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketCheckFields => 'Controlla campi obbligatori, durata e link (massimo 20 URL validi).';
 
   @override
-  String get bucketNoDuplicateCreated => 'Non è stata creata una seconda attività. Puoi modificare il nome o scegliere un luogo diverso.';
+  String get bucketNoDuplicateCreated => 'Non è stata creata una seconda idea. Puoi cambiare il nome o scegliere un luogo diverso.';
 
   @override
   String bucketProposedDeletions(int count) {
-    return '$count attività con eliminazione proposta';
+    return 'Idee con eliminazione proposta: $count';
   }
 
   @override
   String bucketDeleteForever(String name) {
-    return 'L’attività \"$name\" e i suoi voti saranno eliminati definitivamente.';
+    return 'L’idea \"$name\" e i suoi voti saranno eliminati per sempre.';
   }
 
   @override
   String bucketTotalLoaded(int total, int loaded) {
-    return '$loaded di $total attività mostrate';
+    return '$loaded di $total idee mostrate';
   }
 
   @override
@@ -7257,7 +7263,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketCouldNotOpenGoogle => 'Impossibile aprire Google Maps.';
 
   @override
-  String get bucketEditActivity => 'Modifica attività';
+  String get bucketEditActivity => 'Modifica idea';
 
   @override
   String get bucketGroup => 'Gruppo';
@@ -7333,31 +7339,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketSendRequest => 'Invia richiesta';
 
   @override
-  String get bucketRequestSentTheActivity => 'Richiesta inviata. L’attività rimane visibile in attesa di revisione.';
+  String get bucketRequestSentTheActivity => 'Richiesta inviata. L’idea resta visibile in attesa di revisione.';
 
   @override
   String get bucketRequestFailedOrAlready => 'Richiesta non riuscita o già presente. Verifica le autorizzazioni.';
 
   @override
-  String get bucketUnableToSaveThe => 'Impossibile salvare l’attività. Riprova.';
+  String get bucketUnableToSaveThe => 'Impossibile salvare l’idea. Riprova.';
 
   @override
-  String get bucketThisActivityAlreadyExists => 'Questa attività è già presente nella Bucket List.';
+  String get bucketThisActivityAlreadyExists => 'Questa idea è già nella Bucket list.';
 
   @override
-  String get bucketSignInToSave => 'Accedi al tuo account per salvare l’attività.';
+  String get bucketSignInToSave => 'Accedi al tuo account per salvare l’idea.';
 
   @override
-  String get bucketYouDoNotHave => 'Non hai il permesso di creare questa attività.';
+  String get bucketYouDoNotHave => 'Non hai il permesso di creare questa idea.';
 
   @override
-  String get bucketThisActivityNoLonger => 'L’attività non esiste più. Aggiorna la Bucket List.';
+  String get bucketThisActivityNoLonger => 'L’idea non esiste più. Aggiorna la Bucket list.';
 
   @override
-  String get bucketTheActivityWasChanged => 'L’attività è stata modificata altrove. Aggiorna la Bucket List.';
+  String get bucketTheActivityWasChanged => 'L’idea è stata modificata altrove. Aggiorna la Bucket list.';
 
   @override
-  String get bucketSomeProtectedActivityInformation => 'Alcuni dati protetti dell’attività non possono essere modificati.';
+  String get bucketSomeProtectedActivityInformation => 'Alcuni dati protetti dell’idea non possono essere modificati.';
 
   @override
   String get bucketSearchUnavailablePleaseRetry => 'Ricerca non disponibile. Riprova.';
@@ -7366,13 +7372,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketUnableToLoadThis => 'Impossibile caricare questo luogo.';
 
   @override
-  String get bucketNewActivity => 'Nuova attività';
+  String get bucketNewActivity => 'Nuova idea';
 
   @override
-  String get bucketAddV2 => 'Aggiungi attività';
+  String get bucketAddV2 => 'Aggiungi idea';
 
   @override
-  String get bucketEmptyV2 => 'Nessuna idea per ora. Aggiungi la prima attività che vorresti fare.';
+  String get bucketEmptyV2 => 'Nessuna idea per ora. Aggiungi la prima cosa che vorresti fare.';
 
   @override
   String get bucketMyVoteV2 => 'Il mio voto';
@@ -7426,10 +7432,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketOpenMap => 'Apri mappa';
 
   @override
-  String get bucketActivityDetails => 'Dettagli dell’attività';
+  String get bucketActivityDetails => 'Dettagli dell’idea';
 
   @override
-  String get bucketActivityName => 'Nome attività *';
+  String get bucketActivityName => 'Nome dell\'idea *';
 
   @override
   String get bucketCityArea => 'Città / area *';
@@ -7468,13 +7474,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketDelete2 => 'Elimina';
 
   @override
-  String get bucketActivityAlreadyExists => 'Attività già presente';
+  String get bucketActivityAlreadyExists => 'Idea già presente';
 
   @override
   String get bucketContinueEditing => 'Continua a modificare';
 
   @override
-  String get bucketOpenExistingActivity => 'Apri attività esistente';
+  String get bucketOpenExistingActivity => 'Apri l\'idea che c\'è già';
 
   @override
   String get bucketSaving => 'Salvataggio...';
@@ -7522,7 +7528,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketRejectTheRequest => 'Rifiutare la richiesta?';
 
   @override
-  String get bucketTheActivityWillRemain => 'L’attività rimarrà nella Bucket List.';
+  String get bucketTheActivityWillRemain => 'L’idea resterà nella Bucket list.';
 
   @override
   String get bucketDeletePermanently2 => 'Elimina definitivamente';
@@ -7531,7 +7537,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketConfirmRejection => 'Conferma rifiuto';
 
   @override
-  String get bucketActivityDeleted => 'Attività eliminata.';
+  String get bucketActivityDeleted => 'Idea eliminata.';
 
   @override
   String get bucketRequestRejected => 'Richiesta rifiutata.';
@@ -7543,10 +7549,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketEdit => 'Modifica';
 
   @override
-  String get bucketSearchActivityCityCategory => 'Cerca attività, città, categoria...';
+  String get bucketSearchActivityCityCategory => 'Cerca idea, città, categoria...';
 
   @override
-  String get bucketLoadingActivities => 'Caricamento attività...';
+  String get bucketLoadingActivities => 'Caricamento idee...';
 
   @override
   String get bucketAll => 'Tutte';
@@ -7618,22 +7624,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bucketDetails => 'Dettagli';
 
   @override
-  String get bucketCountingActivities => 'Conteggio attività…';
+  String get bucketCountingActivities => 'Conteggio idee…';
 
   @override
-  String get bucketFiltersApplyToLoaded => 'I filtri valgono per le attività già mostrate: scorri per vederne altre.';
+  String get bucketFiltersApplyToLoaded => 'I filtri valgono per le idee già mostrate: scorri per vederne altre.';
 
   @override
   String get bucketNoResults => 'Nessun risultato.';
 
   @override
-  String get bucketLoadMoreActivities => 'Carica altre attività';
+  String get bucketLoadMoreActivities => 'Carica altre idee';
 
   @override
   String get bucketThisGoogleMapsPlace => 'Questo luogo Google Maps è già nella Bucket List.';
 
   @override
-  String get bucketAnActivityWithThe => 'Un’attività con lo stesso nome e città è già presente.';
+  String get bucketAnActivityWithThe => 'Un’idea con lo stesso nome e città è già presente.';
 
   @override
   String get bucketVoteNotSavedPlease => 'Voto non salvato. Riprova.';
@@ -8736,16 +8742,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get glossCfrWhy => 'Solo l’ispirazione per il Registro modifiche, non una norma per noi.';
 
   @override
-  String get glossBucketExists => 'Questa attività è già presente nella Bucket list.';
+  String get glossBucketExists => 'Questa idea è già nella Bucket list.';
 
   @override
-  String get glossBucketGone => 'L’attività non esiste più. Aggiorna la Bucket list.';
+  String get glossBucketGone => 'L’idea non esiste più. Aggiorna la Bucket list.';
 
   @override
-  String get glossBucketChanged => 'L’attività è stata modificata altrove. Aggiorna la Bucket list.';
+  String get glossBucketChanged => 'L’idea è stata modificata altrove. Aggiorna la Bucket list.';
 
   @override
-  String get glossBucketRemain => 'L’attività rimarrà nella Bucket list.';
+  String get glossBucketRemain => 'L’idea resterà nella Bucket list.';
 
   @override
   String get glossBucketPlaceExists => 'Questo luogo Google Maps è già nella Bucket list.';
@@ -10177,4 +10183,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyLinksDrive => 'Quando usi \"Aggiungi un file\" (per esempio la ricevuta di una spesa), il file va dal tuo browser direttamente a Google Drive, nella cartella del viaggio: non passa dai server di Amaterasu né da Firebase. L\'app chiede a Google solo il permesso di vedere i file e le cartelle che crea o che scegli tu (drive.file) e salva solo il link al file e gli id delle cartelle del viaggio. Chi condivide la cartella in Drive lo fa da Google Drive, dove i partecipanti possono vedere le email degli altri: l\'app non cambia i permessi e non mostra email.';
+
+  @override
+  String get speseStepWho => 'Chi ha pagato?';
+
+  @override
+  String get speseStepSplit => 'Come si divide?';
+
+  @override
+  String get speseKind => 'Tipo';
+
+  @override
+  String get speseStatus => 'Stato';
+
+  @override
+  String get speseReceiptLink => 'Link della ricevuta';
+
+  @override
+  String get speseReceiptHelp => 'Facoltativo: il link al file nella cartella Drive del viaggio.';
+
+  @override
+  String tripPrivacyInviteLinkTap(String status) {
+    return 'Stato: $status. Tocca per creare, copiare, rigenerare o revocare il link.';
+  }
+
+  @override
+  String get tripRolesAboutOrganizer => 'Organizzatore: fa tutto, anche invitare persone, cambiare i ruoli, le impostazioni, chiudere o eliminare il viaggio. È uno solo.';
+
+  @override
+  String get tripRolesAboutEditor => 'Può modificare: vede tutto, aggiunge e modifica voci, elimina le proprie e aggiunge spese.';
+
+  @override
+  String get tripRolesAboutViewer => 'Solo lettura: vede tutto il viaggio e può esportare il report, ma non cambia niente.';
+
+  @override
+  String get budgetRevisionInfoAlone => 'La modifica riguarda solo te: diventa effettiva quando la approvi.';
+
+  @override
+  String get bucketStepWhere => 'Dove si trova?';
+
+  @override
+  String get bucketStepWhat => 'Che cos\'è?';
+
+  @override
+  String get pageNotFoundTitle => 'Questa pagina non esiste';
+
+  @override
+  String get pageNotFoundBody => 'L\'indirizzo è sbagliato o la pagina è stata spostata. Torna ai tuoi viaggi da qui.';
 }

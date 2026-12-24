@@ -57,4 +57,24 @@ for p in /vedi/prova /invito/prova /vedi/prova/ "/invito/prova?x=1"; do
 done
 rm -f "$links_js"
 
+# Giro 14: ogni font di FontManifest.json online si scarica (non HTML) e,
+# se c'è la build, è identico a quello di build/web.
+manifest="$(curl -sS "$url/assets/FontManifest.json")"
+fonts="$(printf '%s' "$manifest" | node -e '
+  let s = ""; process.stdin.on("data", (d) => s += d).on("end", () => {
+    try { for (const f of JSON.parse(s).flatMap((x) => x.fonts)) console.log(f.asset); }
+    catch (_) { console.log("MANIFEST-NON-VALIDO"); }
+  });')"
+check "FontManifest.json leggibile" '[[ -n "$fonts" && "$fonts" != *MANIFEST-NON-VALIDO* ]]'
+while IFS= read -r font; do
+  [[ -z "$font" || "$font" == MANIFEST-NON-VALIDO ]] && continue
+  t="$(curl -s -o /dev/null -w "%{http_code} %{content_type}" "$url/assets/$font")"
+  check "font $font ($t)" '[[ "$t" == 200* && "$t" != *text/html* ]]'
+  if [[ -f "build/web/assets/$font" ]]; then
+    online="$(curl -sS "$url/assets/$font" | sha256sum | cut -d" " -f1)"
+    local_sum="$(sha256sum "build/web/assets/$font" | cut -d" " -f1)"
+    check "font $font uguale alla build" '[[ "$online" == "$local_sum" ]]'
+  fi
+done <<< "$fonts"
+
 if [[ $fail -eq 0 ]]; then echo "COLLAUDO OK"; else echo "COLLAUDO ROSSO"; exit 1; fi

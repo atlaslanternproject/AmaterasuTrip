@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "2.1.2",
+      "date": "2026-12-24",
+      "it": ["Spese: il riepilogo della nuova spesa si riempie mentre scrivi, gli importi si scrivono con la virgola e ogni passo ha il suo titolo.","Nuova idea della bucket list a passi, come gli altri Nuovo; la bucket list parla sempre di idee.","Stesso aspetto ovunque: interruttori arancioni, intestazioni uguali nelle impostazioni, Filtri a sinistra nell'Itinerario, Hikari nello stesso posto nelle pagine vuote.","Ruoli spiegati con parole semplici, nessuna parola spezzata sul telefono, e una pagina chiara quando un indirizzo non esiste.","La pagina di sola lettura mostra le date per esteso e le stesse righe dell'app; le icone non spariscono più dopo un aggiornamento."],
+      "en": ["Expenses: the summary of a new expense fills in as you type, amounts use a comma and every step has its own title.","New bucket list idea in steps, like every other New; the bucket list always speaks of ideas.","The same look everywhere: orange switches, the same headers in settings, Filters on the left in the Itinerary, Hikari in the same place on empty pages.","Roles explained in simple words, no broken words on the phone, and a clear page when an address does not exist.","The read-only page shows dates in words and the same rows as the app; icons no longer disappear after an update."]
+    },
+    {
       "version": "2.1.1",
       "date": "2026-12-24",
       "it": ["I link da condividere (/vedi/ e /invito/) ora si aprono subito, e un link sbagliato lo dice subito, senza attese."],

@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_sources.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
@@ -74,36 +75,47 @@ class TripPlacesCollector extends ConsumerWidget {
     ];
     int countOf(TripSearchSection s) =>
         places.where((p) => p.sections.contains(s)).length;
-    final pills = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.placesAllIntro(places.length),
-            key: const Key('places-intro'),
-            style: const TextStyle(color: AmaterasuColors.textSecondary),
+    // Giro 14 (punto 20): the same edge and width as Filtri and the cards,
+    // the standard gap between the line and the pills.
+    final pills = Align(
+      alignment: AmaterasuLayout.listAlignment,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AmaterasuLayout.listMaxWidth,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.placesAllIntro(places.length),
+                key: const Key('places-intro'),
+                style: const TextStyle(color: AmaterasuColors.textSecondary),
+              ),
+              const SizedBox(height: AmaterasuBlockStack.gap),
+              TripSectionChoices<String>(
+                keyPrefix: 'places-pill',
+                values: ['all', for (final s in sections) s.name],
+                codeOf: (v) => v,
+                labelOf: (v) => v == 'all'
+                    ? '${l10n.placesAll} ${places.length}'
+                    : () {
+                        final s = TripSearchSection.values.byName(v);
+                        // Giro 11 (A3): saved by hand = "Altri luoghi".
+                        final name =
+                            amaterasuDatiScorrimentoEnabled &&
+                                s == TripSearchSection.savedPlaces
+                            ? l10n.placesOther
+                            : s.label(l10n);
+                        return '$name ${countOf(s)}';
+                      }(),
+                selected: pill,
+                onChanged: (v) => onPill(v ?? 'all'),
+              ),
+            ],
           ),
-          TripSectionChoices<String>(
-            keyPrefix: 'places-pill',
-            values: ['all', for (final s in sections) s.name],
-            codeOf: (v) => v,
-            labelOf: (v) => v == 'all'
-                ? '${l10n.placesAll} ${places.length}'
-                : () {
-                    final s = TripSearchSection.values.byName(v);
-                    // Giro 11 (A3): saved by hand = "Altri luoghi".
-                    final name =
-                        amaterasuDatiScorrimentoEnabled &&
-                            s == TripSearchSection.savedPlaces
-                        ? l10n.placesOther
-                        : s.label(l10n);
-                    return '$name ${countOf(s)}';
-                  }(),
-            selected: pill,
-            onChanged: (v) => onPill(v ?? 'all'),
-          ),
-        ],
+        ),
       ),
     );
     if (pill == TripSearchSection.savedPlaces.name) {

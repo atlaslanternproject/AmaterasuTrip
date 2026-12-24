@@ -49,6 +49,7 @@ import '../features/trips/presentation/pages/workspace/settings/trip_settings_pa
 import '../features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/travellers/trip_roles_page.dart';
+import '../features/trips/presentation/pages/workspace/widgets/trip_not_found_view.dart';
 import '../features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/privacy/trip_privacy_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart';
@@ -77,6 +78,9 @@ import '../features/settings/presentation/pages/information/information_page.dar
 // TODO(audit): file di ~546 righe in un'unica espressione: valutare liste di rotte separate per area (accesso, viaggi, impostazioni).
 final amaterasuRouter = GoRouter(
   initialLocation: '/',
+  // Giro 14 (punto 24): an address that leads nowhere shows Hikari with
+  // "Questa pagina non esiste" and the way back to the trips.
+  errorBuilder: (context, state) => const TripNotFoundView(page: true),
 
   // ==========================================================
   // REDIRECT AUTENTICAZIONE
@@ -640,7 +644,8 @@ final amaterasuRouter = GoRouter(
         if (amaterasuRuoliEnabled)
           tripGoRoute(
             path: '/trips/:tripId/more/travellers/roles',
-            builder: (context, state) => const TripRolesPage(),
+            builder: (context, state) =>
+                TripRolesPage(tripId: state.pathParameters['tripId']!),
           ),
         // Giro 11 (J, 2.1.0): readable invite and read-only link.
         if (amaterasuLinkLeggibiliEnabled)
