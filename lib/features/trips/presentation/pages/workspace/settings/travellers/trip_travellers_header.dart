@@ -3,7 +3,6 @@
 
 part of 'trip_travellers_settings_page.dart';
 
-// TODO(audit): C10 _Header simile nelle pagine impostazioni viaggio: valutare un widget condiviso.
 class _Header extends StatelessWidget {
   const _Header({
     required this.title,
@@ -15,51 +14,16 @@ class _Header extends StatelessWidget {
   final String subtitle;
   final VoidCallback onBack;
 
+  // Giro 14 (punto 14): l'intestazione comune di tutte le pagine.
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AmaterasuSpacing.sm2,
-        AmaterasuSpacing.sm2,
-        AmaterasuSpacing.legacy20,
-        AmaterasuSpacing.sm2,
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_rounded, color: _titleColor),
-          ),
-          const SizedBox(width: AmaterasuSpacing.xs),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: _titleColor,
-                    fontSize: AmaterasuTextSize.display,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy2),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: _secondaryTextColor,
-                    fontSize: AmaterasuTextSize.bodySmall,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AmaterasuPageHeader(
+    title: title,
+    subtitle: Text(
+      subtitle,
+      style: const TextStyle(color: AmaterasuColors.textSecondary),
+    ),
+    onBack: onBack,
+  );
 }
 
 class _PrivacyNotice extends StatelessWidget {

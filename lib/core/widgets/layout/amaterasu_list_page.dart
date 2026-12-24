@@ -2,7 +2,8 @@
 // sopra facoltativa (schede), poi caricamento, errore, stato vuoto oppure
 // l'elenco, con "+" fluttuante e tasto N. Con amaterasuKitPaginaEnabled
 // l'errore usa il riquadro comune (con Riprova) e l'attesa quello paziente.
-// Giro 11: "emptyLead" scorre insieme allo stato vuoto (mai fisso in alto).
+// Giro 11: "emptyLead" scorre insieme allo stato vuoto (mai fisso in alto);
+// giro 14: sotto di lui lo stato vuoto sta al centro dello spazio rimasto.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -97,9 +98,36 @@ class AmaterasuListPage<T> extends StatelessWidget {
       data: (list) => list.isEmpty && !bodyWhenEmpty
           ? (emptyLead == null
                 ? empty
-                : ListView(
-                    key: const Key('list-page-empty-lead'),
-                    children: [emptyLead!, empty],
+                // Giro 14 (punto 17): Hikari in the middle of the space
+                // left under the lead, as in every other empty page.
+                : LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      key: const Key('list-page-empty-lead'),
+                      // Point 23: room under the content for the "+".
+                      padding: EdgeInsets.only(
+                        bottom: floatingAdd == null
+                            ? 0
+                            : AmaterasuSpacing.aboveBottomBar,
+                      ),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: floatingAdd == null
+                              ? box.maxHeight
+                              : (box.maxHeight -
+                                        AmaterasuSpacing.aboveBottomBar)
+                                    .clamp(0, double.infinity),
+                        ),
+                        child: IntrinsicHeight(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              emptyLead!,
+                              Expanded(child: Center(child: empty)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ))
           : body(list),
     );

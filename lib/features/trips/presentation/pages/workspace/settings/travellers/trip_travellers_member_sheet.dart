@@ -44,7 +44,7 @@ class _MemberDetailsSheet extends StatelessWidget {
               ? l10n.tripTravellersOwnerRole
               : l10n.tripTravellersTravelerRole);
 
-    final name = tripMemberShownName(member) ?? l10n.tripTravellersTravelerRole;
+    final name = tripMemberShownName(member) ?? l10n.tripTravellersTravelerName;
 
     final joinedAt = member.joinedAt == null
         ? l10n.tripTravellersUnknown

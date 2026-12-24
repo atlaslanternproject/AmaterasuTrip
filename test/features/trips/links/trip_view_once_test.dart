@@ -101,7 +101,10 @@ void main() {
     }
     expect(amaterasuRetry(0, StateError('x')), isNull);
     expect(amaterasuRetry(0, const FormatException('x')), isNull);
-    final offline = FirebaseFunctionsException(message: 'x', code: 'unavailable');
+    final offline = FirebaseFunctionsException(
+      message: 'x',
+      code: 'unavailable',
+    );
     expect(amaterasuRetry(0, offline), isNotNull);
     expect(amaterasuRetry(2, offline), isNotNull);
     expect(amaterasuRetry(3, offline), isNull);

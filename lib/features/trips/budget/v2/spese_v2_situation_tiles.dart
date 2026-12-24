@@ -20,10 +20,14 @@ class SpeseV2SituationTiles extends StatelessWidget {
     super.key,
     required this.balances,
     required this.onConti,
+    this.alone = false,
   });
 
   final BudgetUserBalances balances;
   final VoidCallback onConti;
+
+  /// Giro 14 (punto 11): un solo viaggiatore, niente "Tra voi siete in pari".
+  final bool alone;
 
   static String _total(Map<String, Map<String, int>> byCurrency) {
     final parts = <String>[];
@@ -69,7 +73,9 @@ class SpeseV2SituationTiles extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AmaterasuSpacing.sm2),
-          if (even)
+          if (even && alone)
+            const SizedBox.shrink()
+          else if (even)
             _Tile(
               label: amaterasuBugStatiEnabled
                   ? l10n.speseEvenGroupV2

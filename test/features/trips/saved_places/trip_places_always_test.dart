@@ -89,4 +89,19 @@ void main() {
     },
     skip: !amaterasuDatiScorrimentoEnabled,
   );
+
+  // Giro 14 (punto 20): the line sits on the same edge as the pills, with
+  // the standard gap above them, at 360, 390 and 1280 px.
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets('intro and pills aligned at $width px', (tester) async {
+      await _open(tester, _catalog, width: width);
+      final intro = tester.getRect(find.byKey(const Key('places-intro')));
+      final pill = tester.getRect(find.byKey(const Key('places-pill-all')));
+      final card = tester.getRect(find.text('Ryokan Sakura'));
+      expect(pill.left, closeTo(intro.left, 1));
+      expect(pill.top - intro.bottom, greaterThanOrEqualTo(10));
+      expect(card.left, greaterThanOrEqualTo(intro.left));
+      expect(card.left - intro.left, lessThan(60));
+    }, skip: !amaterasuDatiScorrimentoEnabled);
+  }
 }

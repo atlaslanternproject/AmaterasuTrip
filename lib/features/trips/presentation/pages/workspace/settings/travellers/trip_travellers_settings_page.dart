@@ -7,6 +7,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +36,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_travellers_extra_tiles.dart';
 import 'trip_member_role_actions.dart';
+import 'trip_travellers_info_row.dart';
 
 part 'trip_travellers_invite_link.dart';
 part 'trip_travellers_invite_manage.dart';

@@ -105,45 +105,49 @@ abstract final class BudgetDialogChrome {
         border: Border.all(color: border),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: ThemeData.dark().copyWith(
-          dividerColor: Colors.transparent,
-          splashColor: orange.withValues(alpha: 0.10),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: ExpansionTile(
-            initiallyExpanded: initiallyExpanded,
-            iconColor: gold,
-            collapsedIconColor: muted,
-            tilePadding: const EdgeInsets.symmetric(
-              horizontal: AmaterasuSpacing.legacy14,
-              vertical: AmaterasuSpacing.legacy2,
-            ),
-            childrenPadding: const EdgeInsets.fromLTRB(
-              AmaterasuSpacing.legacy14,
-              0,
-              AmaterasuSpacing.legacy14,
-              AmaterasuSpacing.md,
-            ),
-            leading: Icon(icon, size: 19, color: gold),
-            title: Text(
-              title,
-              style: const TextStyle(
-                color: cream,
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
+      // Giro 14: il tema dell'app (non quello di serie di Flutter, viola),
+      // così anche i popup aperti da qui hanno i colori dell'app.
+      child: Builder(
+        builder: (context) => Theme(
+          data: Theme.of(context).copyWith(
+            dividerColor: Colors.transparent,
+            splashColor: orange.withValues(alpha: 0.10),
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: ExpansionTile(
+              initiallyExpanded: initiallyExpanded,
+              iconColor: gold,
+              collapsedIconColor: muted,
+              tilePadding: const EdgeInsets.symmetric(
+                horizontal: AmaterasuSpacing.legacy14,
+                vertical: AmaterasuSpacing.legacy2,
               ),
-            ),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: children,
+              childrenPadding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy14,
+                0,
+                AmaterasuSpacing.legacy14,
+                AmaterasuSpacing.md,
+              ),
+              leading: Icon(icon, size: 19, color: gold),
+              title: Text(
+                title,
+                style: const TextStyle(
+                  color: cream,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
                 ),
               ),
-            ],
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: children,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

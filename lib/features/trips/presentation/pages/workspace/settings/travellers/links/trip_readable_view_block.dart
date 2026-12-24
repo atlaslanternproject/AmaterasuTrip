@@ -53,6 +53,32 @@ class _State extends ConsumerState<TripReadableViewBlock> {
     Future<void> run(Future<void> Function() action) =>
         runReadableLinkAction(context, ref, tripId, action);
     final p = _parts;
+    Widget create() => AmaterasuButton.primary(
+      key: const Key('readable-view-create'),
+      icon: Icons.visibility_rounded,
+      label: view == null
+          ? l10n.readableLinksCreateView
+          : l10n.readableLinksNewView,
+      onPressed: () => run(() => repo.create(tripId, 'view', parts: _parts)),
+    );
+    Widget off() => AmaterasuButton.destructive(
+      key: const Key('readable-view-off'),
+      icon: Icons.link_off_rounded,
+      label: l10n.readableLinksDisable,
+      onPressed: () async {
+        if (!await confirmAmaterasuAction(
+          context,
+          title: l10n.readableLinksOffTitle,
+          body: l10n.readableLinksOffBody,
+          confirmLabel: l10n.readableLinksDisable,
+          destructive: true,
+          keyPrefix: 'readable-view-confirm',
+        )) {
+          return;
+        }
+        await run(() => repo.revoke(tripId, 'view'));
+      },
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -87,47 +113,16 @@ class _State extends ConsumerState<TripReadableViewBlock> {
           p.copyWith(bookingCodes: !p.bookingCodes),
         ),
         const SizedBox(height: AmaterasuSpacing.sm),
-        if (view != null) ...[
+        // Giro 14 (punto 19): with a link, Copia, Nuovo link and Disattiva
+        // link share the common grid (same height, equal gaps).
+        if (view != null)
           TripReadableLinkRow(
             keyPrefix: 'readable-view',
             url: amaterasuSiteUrl('/vedi/$view'),
-          ),
-          const SizedBox(height: AmaterasuSpacing.sm),
-        ],
-        Wrap(
-          spacing: AmaterasuSpacing.sm,
-          runSpacing: AmaterasuSpacing.sm,
-          children: [
-            AmaterasuButton.primary(
-              key: const Key('readable-view-create'),
-              icon: Icons.visibility_rounded,
-              label: view == null
-                  ? l10n.readableLinksCreateView
-                  : l10n.readableLinksNewView,
-              onPressed: () =>
-                  run(() => repo.create(tripId, 'view', parts: _parts)),
-            ),
-            if (view != null)
-              AmaterasuButton.destructive(
-                key: const Key('readable-view-off'),
-                icon: Icons.link_off_rounded,
-                label: l10n.readableLinksDisable,
-                onPressed: () async {
-                  if (!await confirmAmaterasuAction(
-                    context,
-                    title: l10n.readableLinksOffTitle,
-                    body: l10n.readableLinksOffBody,
-                    confirmLabel: l10n.readableLinksDisable,
-                    destructive: true,
-                    keyPrefix: 'readable-view-confirm',
-                  )) {
-                    return;
-                  }
-                  await run(() => repo.revoke(tripId, 'view'));
-                },
-              ),
-          ],
-        ),
+            actions: [create(), off()],
+          )
+        else
+          create(),
       ],
     );
   }

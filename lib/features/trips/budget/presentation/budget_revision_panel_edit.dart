@@ -51,7 +51,11 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.budgetRevisionInfo),
+                      Text(
+                        people.length <= 1
+                            ? l10n.budgetRevisionInfoAlone
+                            : l10n.budgetRevisionInfo,
+                      ),
                       const SizedBox(height: AmaterasuSpacing.md),
                       TextField(
                         controller: amountController,

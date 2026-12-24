@@ -4,6 +4,8 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -676,6 +678,21 @@ class _TripManagementSettingsPageState
                         title: l10n.tripManagementArchiveStatus,
                         body: _archiveStatusLabel(l10n, hasArchive),
                       ),
+                      // Giro 14 (punto 27): what to do, with the button.
+                      if (hasArchive &&
+                          googleDriveArchive &&
+                          _archiveStatus ==
+                              TripArchiveStatus.authorizationRequired) ...[
+                        const SizedBox(height: AmaterasuSpacing.sm),
+                        AmaterasuButton.primary(
+                          key: const Key('trip-archive-authorize'),
+                          icon: Icons.sync_rounded,
+                          label: l10n.tripManagementArchiveReconnect,
+                          onPressed: _working || !canManageArchive
+                              ? null
+                              : () => _reconnectArchive(archive),
+                        ),
+                      ],
 
                       if (hasArchive) ...[
                         const SizedBox(height: AmaterasuSpacing.legacy10),
@@ -841,6 +858,7 @@ class _TripManagementSettingsPageState
                         subtitle: l10n.tripManagementDeleteSubtitle,
                         onTap: () => _deleteTrip(trip),
                         enabled: !_working && canDelete,
+                        danger: true,
                       ),
                     ],
                   );
@@ -854,7 +872,6 @@ class _TripManagementSettingsPageState
   }
 }
 
-// TODO(audit): C10 _Header/_SectionTitle simili nelle pagine impostazioni viaggio: valutare un widget condiviso.
 class _Header extends StatelessWidget {
   const _Header({
     required this.title,
@@ -866,54 +883,16 @@ class _Header extends StatelessWidget {
   final String subtitle;
   final VoidCallback onBack;
 
+  // Giro 14 (punto 14): l'intestazione comune di tutte le pagine.
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AmaterasuSpacing.sm2,
-        AmaterasuSpacing.sm2,
-        AmaterasuSpacing.legacy20,
-        AmaterasuSpacing.sm2,
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: onBack,
-            icon: const Icon(
-              Icons.arrow_back_rounded,
-              color: TripManagementSettingsPage._titleColor,
-            ),
-          ),
-          const SizedBox(width: AmaterasuSpacing.xs),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: TripManagementSettingsPage._titleColor,
-                    fontSize: AmaterasuTextSize.display,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.legacy2),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: TripManagementSettingsPage._secondaryTextColor,
-                    fontSize: AmaterasuTextSize.bodySmall,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AmaterasuPageHeader(
+    title: title,
+    subtitle: Text(
+      subtitle,
+      style: const TextStyle(color: AmaterasuColors.textSecondary),
+    ),
+    onBack: onBack,
+  );
 }
 
 class _SectionTitle extends StatelessWidget {

@@ -1,6 +1,13 @@
 // Righe del viaggio in sola lettura (giro 11, J, 2.1.0): trasforma i dati
-// che il server manda (solo i campi ammessi) in testi semplici per sezione.
-// Le date arrivano come testo "AAAA-MM-GG" o come millisecondi.
+// che il server manda (solo i campi ammessi) in righe per sezione. Le date
+// arrivano come testo "AAAA-MM-GG" o come millisecondi. Giro 14 (punto 26):
+// ogni riga ha un titolo e una riga sotto, come le righe dell'app, e le
+// date sono scritte come nell'app ("11 ago 2027", "4 – 7 gennaio 2027").
+
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
+
+/// One row: the name and the line under it.
+typedef TripViewRow = ({String title, String subtitle});
 
 /// "AAAA-MM-GG" from a text date or milliseconds; '' when missing.
 String tripViewDay(Object? value) {
@@ -13,6 +20,28 @@ String tripViewDay(Object? value) {
   return value is String ? value : '';
 }
 
+DateTime? _date(Object? value) => DateTime.tryParse(tripViewDay(value));
+
+/// The day as in the app ("mer 11 ago", "11 ago 2027"); '' when missing.
+String tripViewDayText(Object? value, String locale, {DateTime? now}) {
+  final d = _date(value);
+  return d == null ? '' : amaterasuFormatData(d, locale, now: now);
+}
+
+/// "4 – 7 gennaio 2027"; one day alone when the other is missing.
+String tripViewPeriod(
+  Object? start,
+  Object? end,
+  String locale, {
+  DateTime? now,
+}) {
+  final a = _date(start), b = _date(end);
+  if (a == null || b == null) {
+    return tripViewDayText(start ?? end, locale, now: now);
+  }
+  return amaterasuFormatPeriodo(a, b, locale, now: now, fullMonth: true);
+}
+
 String _join(List<Object?> parts, [String glue = ' · ']) => parts
     .map((p) => p?.toString().trim() ?? '')
     .where((p) => p.isNotEmpty)
@@ -23,8 +52,12 @@ List<Map<Object?, Object?>> _items(Object? list) => [
     if (i is Map<Object?, Object?>) i,
 ];
 
-/// Itinerary lines, by day and order.
-List<String> tripViewItinerary(Object? list) {
+/// Itinerary rows, by day and order.
+List<TripViewRow> tripViewItinerary(
+  Object? list,
+  String locale, {
+  DateTime? now,
+}) {
   final items = _items(list)
     ..sort((a, b) {
       final day = tripViewDay(a['day']).compareTo(tripViewDay(b['day']));
@@ -33,36 +66,56 @@ List<String> tripViewItinerary(Object? list) {
     });
   return [
     for (final i in items)
-      _join([tripViewDay(i['day']), i['time'], i['title'], i['placeName']]),
+      (
+        title: _join([i['title']]),
+        subtitle: _join([
+          tripViewDayText(i['day'], locale, now: now),
+          i['time'],
+          i['placeName'],
+        ]),
+      ),
   ];
 }
 
-/// Stay lines: name, dates, city and the code only when shared.
-List<String> tripViewStays(Object? list) => [
+/// Stay rows: name; dates, city and the code only when shared.
+List<TripViewRow> tripViewStays(
+  Object? list,
+  String locale, {
+  DateTime? now,
+}) => [
   for (final s in _items(list))
-    _join([
-      s['name'],
-      _join([
-        tripViewDay(s['checkInDate']),
-        tripViewDay(s['checkOutDate']),
-      ], ' → '),
-      s['city'],
-      s['confirmationCode'],
-    ]),
+    (
+      title: _join([s['name']]),
+      subtitle: _join([
+        tripViewPeriod(s['checkInDate'], s['checkOutDate'], locale, now: now),
+        s['city'],
+        s['confirmationCode'],
+      ]),
+    ),
 ];
 
-/// Transport lines: from → to, date and time, carrier and number.
-List<String> tripViewTransports(Object? list) => [
+/// Transport rows: from → to; date and time, carrier and number, code.
+List<TripViewRow> tripViewTransports(
+  Object? list,
+  String locale, {
+  DateTime? now,
+}) => [
   for (final t in _items(list))
-    _join([
-      _join([t['fromName'], t['toName']], ' → '),
-      _join([tripViewDay(t['departureDate']), t['departureTime']], ' '),
-      _join([t['carrier'], t['number']], ' '),
-      t['bookingCode'],
-    ]),
+    (
+      title: _join([t['fromName'], t['toName']], ' → '),
+      subtitle: _join([
+        _join([
+          tripViewDayText(t['departureDate'], locale, now: now),
+          t['departureTime'],
+        ], ' '),
+        _join([t['carrier'], t['number']], ' '),
+        t['bookingCode'],
+      ]),
+    ),
 ];
 
-/// Bucket list lines: name and city.
-List<String> tripViewBucket(Object? list) => [
-  for (final b in _items(list)) _join([b['name'], b['city']]),
+/// Bucket list rows: name and city.
+List<TripViewRow> tripViewBucket(Object? list) => [
+  for (final b in _items(list))
+    (title: _join([b['name']]), subtitle: _join([b['city']])),
 ];

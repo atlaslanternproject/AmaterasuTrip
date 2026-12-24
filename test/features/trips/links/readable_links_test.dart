@@ -15,6 +15,8 @@ import 'package:amaterasutrip/features/trips/providers/trip_readable_links_provi
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_list_row.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -71,7 +73,12 @@ class _FakeRepo extends TripReadableLinksRepository {
       throw FirebaseFunctionsException(message: 'x', code: 'not-found');
     }
     return {
-      'trip': {'name': 'Giappone 2027', 'destination': 'Giappone'},
+      'trip': {
+        'name': 'Giappone 2027',
+        'destination': 'Giappone',
+        'startDate': '2027-01-04',
+        'endDate': '2027-01-07',
+      },
       'itinerary': [
         {'day': '2027-08-12', 'title': 'Nara', 'order': 0},
         {'day': '2027-08-11', 'time': '09:00', 'title': 'Fushimi Inari'},
@@ -88,9 +95,10 @@ Future<void> _pump(
   _FakeRepo repo,
   Widget home, {
   double scale = 1,
+  double width = 390,
 }) async {
   await screenshotFonts();
-  tester.view.physicalSize = const Size(390, 1400);
+  tester.view.physicalSize = Size(width, 1400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -119,27 +127,48 @@ Future<void> _pump(
 }
 
 void main() {
-  test('read-only lines: by day, dates from milliseconds', () {
+  test('read-only rows: by day, dates as in the app (giro 14)', () async {
+    await initializeDateFormatting('it');
+    final now = DateTime(2026, 12, 24);
     expect(
-      tripViewItinerary([
-        {'day': '2027-08-12', 'title': 'Nara'},
-        {'day': '2027-08-11', 'time': '09:00', 'title': 'Inari'},
-      ]),
-      ['2027-08-11 · 09:00 · Inari', '2027-08-12 · Nara'],
+      tripViewItinerary(
+        [
+          {'day': '2027-08-12', 'title': 'Nara'},
+          {'day': '2027-08-11', 'time': '09:00', 'title': 'Inari'},
+        ],
+        'it',
+        now: now,
+      ),
+      [
+        (title: 'Inari', subtitle: '11 ago 2027 · 09:00'),
+        (title: 'Nara', subtitle: '12 ago 2027'),
+      ],
     );
     final ms = DateTime(2027, 8, 10).millisecondsSinceEpoch;
     expect(tripViewDay(ms), '2027-08-10');
     expect(
-      tripViewStays([
-        {'name': 'Ryokan', 'checkInDate': '2027-08-10', 'city': 'Kyoto'},
-      ]),
-      ['Ryokan · 2027-08-10 · Kyoto'],
+      tripViewPeriod('2027-01-04', '2027-01-07', 'it', now: now),
+      '4 – 7 gennaio 2027',
     );
     expect(
-      tripViewTransports([
-        {'fromName': 'Tokyo', 'toName': 'Kyoto', 'bookingCode': 'TRN9'},
-      ]),
-      ['Tokyo → Kyoto · TRN9'],
+      tripViewStays(
+        [
+          {'name': 'Ryokan', 'checkInDate': '2027-08-10', 'city': 'Kyoto'},
+        ],
+        'it',
+        now: now,
+      ),
+      [(title: 'Ryokan', subtitle: '10 ago 2027 · Kyoto')],
+    );
+    expect(
+      tripViewTransports(
+        [
+          {'fromName': 'Tokyo', 'toName': 'Kyoto', 'bookingCode': 'TRN9'},
+        ],
+        'it',
+        now: now,
+      ),
+      [(title: 'Tokyo → Kyoto', subtitle: 'TRN9')],
     );
   });
 
@@ -210,18 +239,34 @@ void main() {
     });
   }
 
-  testWidgets('/vedi without an account; a wrong link says so', (tester) async {
-    final repo = _FakeRepo();
-    await _pump(tester, repo, const TripViewPage(slug: 'ok-link-12'));
-    expect(find.text('Giappone 2027'), findsOneWidget);
-    expect(find.text('2027-08-11 · 09:00 · Fushimi Inari'), findsOneWidget);
-    expect(find.text('Ryokan · 2027-08-10 · Kyoto'), findsOneWidget);
-    await _pump(tester, repo, const TripViewPage(slug: 'bad'));
-    expect(
-      find.text('Questo link non esiste o è stato disattivato.'),
-      findsOneWidget,
-    );
-  });
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets('/vedi without an account; a wrong link says so ($width px)', (
+      tester,
+    ) async {
+      final repo = _FakeRepo();
+      await _pump(
+        tester,
+        repo,
+        const TripViewPage(slug: 'ok-link-12'),
+        width: width,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Giappone 2027'), findsOneWidget);
+      expect(find.text('Fushimi Inari'), findsOneWidget);
+      expect(find.text('Ryokan'), findsOneWidget);
+      // Giro 14 (punto 26): dates as words, the rows of the app.
+      expect(find.text('Giappone · 4 – 7 gennaio 2027'), findsOneWidget);
+      expect(find.textContaining('2027-0'), findsNothing);
+      expect(find.byType(TripSectionListRow), findsNWidgets(3));
+      await _pump(tester, repo, const TripViewPage(slug: 'bad'), width: width);
+      expect(
+        find.text('Questo link non esiste o è stato disattivato.'),
+        findsOneWidget,
+      );
+      // Giro 14 (punto 25): no technical code for a wrong link.
+      expect(find.textContaining('not-found'), findsNothing);
+    });
+  }
 
   testWidgets('/invito: signed in, ask to join', (tester) async {
     final repo = _FakeRepo();

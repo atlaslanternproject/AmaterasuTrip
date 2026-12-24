@@ -143,7 +143,11 @@ class _BudgetUserSettlementSummaryState
         );
         final onConti = widget.onConti;
         if (onConti != null) {
-          return SpeseV2SituationTiles(balances: balances, onConti: onConti);
+          return SpeseV2SituationTiles(
+            balances: balances,
+            onConti: onConti,
+            alone: names.length <= 1,
+          );
         }
         final incoming = balances.incoming;
         final outgoing = balances.outgoing;

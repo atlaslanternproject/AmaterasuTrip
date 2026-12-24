@@ -10,6 +10,17 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 14 = correzione 2.1.2 (fix/2-1-2, 2.1.2+251)
+Esiste già? Quasi tutto: si riusano i componenti comuni invece delle copie
+(AmaterasuStepper per "Nuova idea", AmaterasuPageHeader nelle pagine delle
+impostazioni, AmaterasuFilterBar nell'Itinerario, TripSectionEmpty come
+unico stato vuoto anche in Alloggi e Mappa, AmaterasuActionGrid per i
+pulsanti dei link, TripSectionListRow nella pagina /vedi/, TripNotFoundView
+per gli indirizzi sbagliati). Nuovi: temi di switch/checkbox/radio in
+core/theme, font con l'impronta nel nome (tool/fingerprint_fonts.cjs) e il
+controllo nel collaudo. Niente functions né regole: la categoria Ristorante
+della bucket list le richiederebbe (vedi docs/v2.0.0/GIRO14-FATTO.md).
+
 ## Correzione 2.1.1 (fix/link-leggibili, 2.1.1+250)
 Esiste già? Il vecchio hosting/invite/ porta già alla versione con #: per
 /vedi/ e /invito/ uno script piccolo in web/ (amaterasu_pretty_links.js)

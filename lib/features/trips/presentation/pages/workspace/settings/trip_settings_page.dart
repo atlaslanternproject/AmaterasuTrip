@@ -2,6 +2,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -93,51 +94,14 @@ class TripSettingsPage extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.sm2,
-                AmaterasuSpacing.legacy20,
-                AmaterasuSpacing.sm2,
+            // Giro 14 (punto 14): l'intestazione comune di tutte le pagine.
+            AmaterasuPageHeader(
+              title: l10n.tripSettingsTitle,
+              subtitle: Text(
+                l10n.tripSettingsSubtitle,
+                style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
-                    onPressed: () => context.go('/trips/$tripId'),
-                    icon: const Icon(
-                      Icons.arrow_back_rounded,
-                      color: _titleColor,
-                    ),
-                  ),
-                  const SizedBox(width: AmaterasuSpacing.xs),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.tripSettingsTitle,
-                          style: const TextStyle(
-                            color: _titleColor,
-                            fontSize: AmaterasuTextSize.display,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: AmaterasuSpacing.legacy2),
-                        Text(
-                          l10n.tripSettingsSubtitle,
-                          style: const TextStyle(
-                            color: _secondaryTextColor,
-                            fontSize: AmaterasuTextSize.bodySmall,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+              onBack: () => context.go('/trips/$tripId'),
             ),
             Expanded(
               child: ListView.separated(

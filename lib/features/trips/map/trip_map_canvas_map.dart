@@ -27,6 +27,12 @@ extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
     // Decimo giro, punto 2: on the phone our buttons, up on the right.
     zoomControlsEnabled: !tripMapOwnZoom(MediaQuery.sizeOf(context).width),
     myLocationButtonEnabled: false,
+    // Giro 14 (punto 23): no white camera control of Google at the bottom
+    // right, under the orange "+".
+    webCameraControlEnabled: false,
+    // Giro 14 (punto 23): below zoom 2 Google shows white beyond the top of
+    // the world (e.g. a trip from Europe to Japan); never that far out.
+    minMaxZoomPreference: const MinMaxZoomPreference(2, null),
     // Same gestures as the destination map: two fingers move, zoom and
     // rotate (also tilt).
     gestureRecognizers: {

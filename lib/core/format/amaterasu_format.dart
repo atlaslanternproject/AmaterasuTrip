@@ -24,18 +24,21 @@ String amaterasuFormatData(DateTime d, String locale, {DateTime? now}) {
 }
 
 /// "13 – 26 ago", "28 ago – 3 set", "28 dic 2026 – 3 gen 2027" (the year
-/// only when it is not the current one).
+/// only when it is not the current one). [fullMonth] writes the month in
+/// full ("4 – 7 gennaio 2027", the public /vedi/ page, giro 14).
 String amaterasuFormatPeriodo(
   DateTime start,
   DateTime end,
   String locale, {
   DateTime? now,
+  bool fullMonth = false,
 }) {
   final tag = _tag(locale);
+  final m = fullMonth ? 'MMMM' : 'MMM';
   final current = (now ?? DateTime.now()).year;
   final year = end.year != current || start.year != end.year;
-  String dm(DateTime d) => DateFormat('d MMM', tag).format(d);
-  String dmy(DateTime d) => DateFormat('d MMM y', tag).format(d);
+  String dm(DateTime d) => DateFormat('d $m', tag).format(d);
+  String dmy(DateTime d) => DateFormat('d $m y', tag).format(d);
   if (start.year != end.year) return '${dmy(start)} – ${dmy(end)}';
   if (start.month == end.month) {
     final tail = year ? dmy(end) : dm(end);

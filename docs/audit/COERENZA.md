@@ -78,5 +78,16 @@ gruppo, test di regressione dei moduli toccati, un rilascio per gruppo.
 | G4 | Stampe (budget, checklist, PDF del viaggio) con tre copie dello stesso stile | Modulo comune di stampa (TODO(audit) in trip_pdf_summary.dart) |
 | G5 | Testi in it/en: controllare che i moduli approvati non abbiano testi scritti nel codice | check_l10n e ricerca dei testi |
 
+## Giro 14 (2.1.2, 24/12/2026): regole che cambiano, con l'ok del prompt
+| # | Regola | Dove |
+|---|---|---|
+| H1 | Un solo stato vuoto (TripSectionEmpty): Hikari, testo e, se serve, il pulsante; mai dentro un riquadro; sotto un contenuto fisso sta al centro dello spazio rimasto | Alloggi, Mappa, Checklist, Note e tutte le sezioni |
+| H2 | Pagine delle impostazioni del viaggio con l'intestazione comune (AmaterasuPageHeader, titolo serif e freccia) | Impostazioni viaggio, Privacy, Viaggiatori, Gestione, Ruoli, Link leggibili |
+| H3 | Filtri sempre con la pillola "Filtri" a sinistra (AmaterasuFilterBar), mai l'icona in alto | Itinerario come le altre sezioni |
+| H4 | Interruttori, caselle e scelte nell'arancio dell'app (tema comune), mai il rosa del colore di partenza | tutta l'app |
+| H5 | Nella vista Elenco lo stato non si taglia mai; si accorcia la data o la zona | TripSectionListRow (anche /vedi/) |
+| H6 | Azioni distruttive nelle impostazioni con l'icona rossa (danger) | Elimina viaggio |
+| H7 | Nessuna parola spezzata a 360 e 390 px (test con amaterasuBrokenWords) | tabella Ruoli, popup del viaggiatore |
+
 Attendo il tuo ok (anche gruppo per gruppo) prima di cambiare l'aspetto
 di questi moduli.

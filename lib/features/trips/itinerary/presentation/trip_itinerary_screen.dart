@@ -14,7 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'trip_itinerary_fab.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_appearance_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
+import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_bar.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_info.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_sources.dart';
@@ -37,8 +37,8 @@ import 'trip_itinerary_filters.dart';
 import 'trip_itinerary_new_element.dart';
 import 'trip_itinerary_view.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
-
 part 'trip_itinerary_screen_actions.dart';
+part 'trip_itinerary_screen_tabs.dart';
 
 class TripItineraryScreen extends ConsumerStatefulWidget {
   const TripItineraryScreen({super.key, required this.tripId});
@@ -166,14 +166,12 @@ class _State extends ConsumerState<TripItineraryScreen> {
               showBack: !amaterasuAncoraDaFareEnabled,
               actions: _headerActions(
                 l10n,
-                filters: f,
-                names: names,
                 days: days,
                 view: view,
                 onAdd: add,
               ),
             ),
-            _tabs(l10n, view),
+            ..._tabsAndFilters(l10n, view, f, names, days),
             Expanded(
               child: TripItineraryBody(
                 tripId: widget.tripId,

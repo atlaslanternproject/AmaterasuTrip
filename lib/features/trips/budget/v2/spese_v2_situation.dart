@@ -108,7 +108,8 @@ class _SituationState extends State<SpeseV2Situation> {
           spacing: AmaterasuSpacing.sm,
           runSpacing: AmaterasuSpacing.sm,
           children: [
-            if (currencies.isEmpty)
+            // Giro 14 (punto 11): da soli non c'è nessuno con cui essere in pari.
+            if (currencies.isEmpty && widget.names.length > 1)
               AmaterasuStatusPill.tone(
                 label: amaterasuBugStatiEnabled
                     ? l10n.speseEvenGroupV2

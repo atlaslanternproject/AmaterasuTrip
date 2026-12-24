@@ -31,7 +31,10 @@ class _InfoSection extends StatelessWidget {
           ),
           const SizedBox(height: AmaterasuSpacing.sm2),
           for (var index = 0; index < rows.length; index++) ...[
-            _InfoRow(data: rows[index]),
+            TripTravellersInfoRow(
+              label: rows[index].label,
+              value: rows[index].value,
+            ),
             if (index != rows.length - 1) const Divider(height: 20),
           ],
         ],
@@ -45,44 +48,6 @@ class _InfoRowData {
 
   final String label;
   final String value;
-}
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.data});
-
-  final _InfoRowData data;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 4,
-          child: Text(
-            data.label,
-            style: const TextStyle(
-              color: _secondaryTextColor,
-              fontSize: AmaterasuTextSize.label,
-            ),
-          ),
-        ),
-        const SizedBox(width: AmaterasuSpacing.sm2),
-        Expanded(
-          flex: 5,
-          child: Text(
-            data.value,
-            textAlign: TextAlign.right,
-            style: const TextStyle(
-              color: _titleColor,
-              fontSize: AmaterasuTextSize.bodySmall,
-              height: 1.3,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 class _MessageCard extends StatelessWidget {

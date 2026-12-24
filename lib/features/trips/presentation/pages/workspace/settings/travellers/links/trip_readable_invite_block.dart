@@ -53,10 +53,7 @@ class TripReadableInviteBlock extends ConsumerWidget {
           TripReadableLinkRow(
             keyPrefix: 'readable-invite',
             url: amaterasuSiteUrl('/invito/$invite'),
-          ),
-          const SizedBox(height: AmaterasuSpacing.sm),
-          AmaterasuActionGrid(
-            buttons: [
+            actions: [
               AmaterasuButton.secondary(
                 key: const Key('readable-invite-regenerate'),
                 icon: Icons.refresh_rounded,

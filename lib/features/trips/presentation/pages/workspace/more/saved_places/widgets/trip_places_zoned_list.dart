@@ -28,7 +28,7 @@ class _ZonedList extends StatelessWidget {
       fontSize: AmaterasuTextSize.label,
     );
     return Align(
-      alignment: Alignment.topCenter,
+      alignment: AmaterasuLayout.listAlignment,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: AmaterasuLayout.listMaxWidth,

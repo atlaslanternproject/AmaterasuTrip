@@ -55,9 +55,14 @@ const _list = TripChecklist(tripId: 't1', createdByUid: 'o', title: 'Valigia');
 const _e1 = TripChecklistEntry(id: 'e1', text: 'Adattatore', category: 'x');
 const _e2 = TripChecklistEntry(id: 'e2', text: 'Ombrello', category: 'x');
 
-Future<void> _pump(WidgetTester tester, TripRole role, double scale) async {
+Future<void> _pump(
+  WidgetTester tester,
+  TripRole role,
+  double scale, {
+  double width = 390,
+}) async {
   await screenshotFonts();
-  tester.view.physicalSize = const Size(390, 1000);
+  tester.view.physicalSize = Size(width, 1000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -101,6 +106,22 @@ Future<void> _pump(WidgetTester tester, TripRole role, double scale) async {
 }
 
 void main() {
+  // Giro 14 (punto 21): the button stands under the name, which keeps the
+  // whole width.
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets('Dalla bucket list: button under the name at $width px', (
+      tester,
+    ) async {
+      await _pump(tester, TripRole.traveler, 1, width: width);
+      if (!amaterasuSectionLinksEnabled) return;
+      final name = tester.getRect(find.byKey(const Key('bucket-ref-b1')));
+      final button = tester.getRect(
+        find.byKey(const Key('bucket-transform-b1')),
+      );
+      expect(button.top, greaterThanOrEqualTo(name.bottom));
+      expect(button.left, closeTo(name.left, 1));
+    });
+  }
   for (final scale in [1.0, 2.0]) {
     testWidgets('links in every place at 390 px, text x$scale', (tester) async {
       await _pump(tester, TripRole.traveler, scale);

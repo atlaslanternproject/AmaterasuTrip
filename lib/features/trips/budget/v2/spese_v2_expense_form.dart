@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_block_stack.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_picker.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
@@ -16,8 +17,10 @@ import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_dri
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_steps.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'spese_v2_split.dart';
+import 'spese_v2_summary_line.dart';
 
 part 'spese_v2_expense_steps.dart';
+part 'spese_v2_expense_values.dart';
 
 class SpeseV2ExpenseForm extends StatefulWidget {
   const SpeseV2ExpenseForm({
@@ -75,6 +78,10 @@ class _FormState extends State<SpeseV2ExpenseForm> {
   @override
   void initState() {
     super.initState();
+    // Giro 14: i passi (parte, riepilogo) seguono quello che si scrive.
+    for (final c in [_amount, _title]) {
+      c.addListener(() => mounted ? setState(() {}) : null);
+    }
     widget.api.travelers().then((people) {
       if (!mounted) return;
       setState(() {
@@ -93,33 +100,6 @@ class _FormState extends State<SpeseV2ExpenseForm> {
   }
 
   void _set(VoidCallback change) => setState(change);
-
-  TextEditingController _valueOf(String uid) =>
-      _values.putIfAbsent(uid, TextEditingController.new);
-
-  int? get _total {
-    try {
-      return BudgetMoneyInput.parse(_amount.text, widget.currency);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Value typed for [uid] in the chosen mode (minor units, basis points
-  /// or parts); 0 when empty or wrong.
-  int _typed(String uid) {
-    final text = _valueOf(uid).text.trim();
-    if (text.isEmpty) return 0;
-    try {
-      return switch (_mode) {
-        SpeseV2SplitMode.parts => int.parse(text),
-        SpeseV2SplitMode.percent => BudgetMoneyInput.parse(text, 'EUR'),
-        _ => BudgetMoneyInput.parse(text, widget.currency, allowZero: true),
-      };
-    } catch (_) {
-      return 0;
-    }
-  }
 
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context)!;
@@ -190,6 +170,14 @@ class _FormState extends State<SpeseV2ExpenseForm> {
               _whoStep(l10n),
               if (_shared) _splitStep(l10n),
               _checkStep(l10n),
+            ],
+      stepLabels: widget.quick
+          ? null
+          : [
+              l10n.speseStepWhat,
+              l10n.speseStepWho,
+              if (_shared) l10n.speseStepSplit,
+              l10n.speseCheck,
             ],
       messages: _messages,
       saving: _saving,

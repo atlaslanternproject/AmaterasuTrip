@@ -1,6 +1,6 @@
 // Pagina Itinerario: "Aggiungi", le azioni delle righe (Info, modifica,
-// elimina, riordina) e i pulsanti della testata (Aggiorna, Filtri,
-// Aggiungi), le schede delle viste (parte di trip_itinerary_screen.dart).
+// elimina, riordina) e i pulsanti della testata (Aggiorna,
+// Aggiungi) (parte di trip_itinerary_screen.dart).
 
 part of 'trip_itinerary_screen.dart';
 
@@ -120,8 +120,6 @@ extension _ItineraryScreenActions on _State {
 
   List<Widget> _headerActions(
     AppLocalizations l10n, {
-    required TripItineraryFilters filters,
-    required Map<String, String> names,
     required List<DateTime> days,
     required TripItineraryView view,
     required Future<void> Function() onAdd,
@@ -134,17 +132,6 @@ extension _ItineraryScreenActions on _State {
         color: AmaterasuColors.textPrimary,
       ),
       onPressed: () => ref.invalidate(tripMapDataProvider(widget.tripId)),
-    ),
-    AmaterasuFilterIconButton(
-      keyPrefix: 'itinerary',
-      activeCount: filters.count,
-      onPressed: () => showTripItineraryFilters(
-        context,
-        filters: _filters,
-        names: names,
-        days: view == TripItineraryView.map ? days : const [],
-        onChanged: _setFilters,
-      ),
     ),
     // Giro 2, blocco D: on computers "Aggiungi voce" written, like the
     // other sections; on phones the "+" stays.
@@ -176,23 +163,4 @@ extension _ItineraryScreenActions on _State {
         onPressed: days.isEmpty ? null : onAdd,
       ),
   ];
-
-  Widget _tabs(AppLocalizations l10n, TripItineraryView view) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      AmaterasuSpacing.md,
-      0,
-      AmaterasuSpacing.md,
-      AmaterasuSpacing.sm,
-    ),
-    child: TripSectionSegments<TripItineraryView>(
-      keyPrefix: 'itinerary',
-      values: tripItineraryTabs,
-      codeOf: (v) => v.name,
-      labelOf: (v) => tripItineraryTabLabel(l10n, v),
-      iconOf: (v) => v.icon,
-      selected: view,
-      onChanged: _setView,
-      compact: !amaterasuItineraryV2Enabled,
-    ),
-  );
 }

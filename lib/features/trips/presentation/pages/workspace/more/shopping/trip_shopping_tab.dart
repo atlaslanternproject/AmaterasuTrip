@@ -88,114 +88,111 @@ class _TripShoppingTabState extends ConsumerState<TripShoppingTab>
     final names = ref.watch(tripStaysMemberNamesProvider(tripId));
     String nameOf(String id) => names[id] ?? l10n.sectionsFormerMember;
 
+    final items = ref.watch(tripShoppingProvider(tripId));
+    final all = items.value ?? const <TripShoppingItem>[];
+    // Giro 14 (punto 13): filtri e Card/Elenco anche a lista vuota, come
+    // la Bucket list (la riga sta in top, non nel corpo).
+    final shown =
+        _filter.apply(
+          all,
+          today: DateTime.now(),
+          dayOf: (_) => null,
+          // Nono giro, blocco A (G8): the same rule as the card.
+          statusOf: (i) =>
+              (amaterasuDatiGiustiEnabled
+                  ? tripShoppingBoughtShown(i)
+                  : i.bought)
+              ? 'done'
+              : 'todo',
+          kindOf: (i) => i.forUid ?? '',
+          categoriesOf: (i) => i.customCategories,
+        )..sort((a, b) {
+          final rank = TripSectionPriority.rank(
+            a.priority,
+          ).compareTo(TripSectionPriority.rank(b.priority));
+          return rank != 0
+              ? rank
+              : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        });
+
     return TripSectionScaffold<TripShoppingItem>(
       tripId: tripId,
       keyPrefix: 'shopping',
       title: l10n.tripShoppingTitle,
       addLabel: l10n.shoppingAdd,
       onAdd: _edit,
-      items: ref.watch(tripShoppingProvider(tripId)),
+      items: items,
       summary: (l) => TripSectionSummaries.shopping(l10n, l),
       emptyIcon: Icons.shopping_bag_rounded,
       emptyText: l10n.shoppingEmpty,
-      body: (items) {
-        final shown =
-            _filter.apply(
-              items,
-              today: DateTime.now(),
-              dayOf: (_) => null,
-              // Nono giro, blocco A (G8): the same rule as the card.
-              statusOf: (i) =>
-                  (amaterasuDatiGiustiEnabled
-                      ? tripShoppingBoughtShown(i)
-                      : i.bought)
-                  ? 'done'
-                  : 'todo',
-              kindOf: (i) => i.forUid ?? '',
-              categoriesOf: (i) => i.customCategories,
-            )..sort((a, b) {
-              final rank = TripSectionPriority.rank(
-                a.priority,
-              ).compareTo(TripSectionPriority.rank(b.priority));
-              return rank != 0
-                  ? rank
-                  : a.name.toLowerCase().compareTo(b.name.toLowerCase());
-            });
-        return Column(
-          children: [
-            TripSectionToolbar(
-              keyPrefix: 'shopping',
-              onClear: () => setState(() => _filter = _filter.cleared()),
-              shown: shown.length,
-              total: items.length,
-              groups: tripSectionFilterGroups(
-                l10n,
-                _filter,
-                (f) => setState(() => _filter = f),
-                statuses: [
-                  ('todo', l10n.shoppingToBuy),
-                  ('done', l10n.shoppingBought),
-                ],
-                kinds: [for (final e in names.entries) (e.key, e.value)],
-                dated: false,
-                kindTitle: l10n.shoppingFor,
-                customCategories: tripSectionUsedCategories(
-                  items,
-                  (i) => i.customCategories,
-                ),
-              ),
-              view: view,
-              onView: changeView,
-            ),
-            Expanded(
-              child: TripSectionList<TripShoppingItem>(
-                // Giro 2: un acquisto non è una tappa (al suo posto Maps).
-                itinerarySection: amaterasuRitocchiEnabled
-                    ? null
-                    : TripSearchSection.shopping,
-                itineraryIf: (i) => (i.where ?? '').trim().isNotEmpty,
-                keyPrefix: 'shopping',
-                items: shown,
-                view: view,
-                header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
-                entryOf: (i) => tripShoppingEntry(context, i, nameOf),
-                extraOf: (i) => TripSectionDoneBox(
-                  key: Key('shopping-done-${i.id}'),
-                  // Giro 11 (A1): the pill says "Comprato", the button
-                  // offers the way back (no second "Comprato").
-                  label: amaterasuDatiScorrimentoEnabled
-                      ? l10n.shoppingUnmarkBought
-                      : l10n.shoppingBought,
-                  value: amaterasuDatiGiustiEnabled
-                      ? tripShoppingBoughtShown(i)
-                      : i.bought,
-                  onChanged: tripShoppingBoughtLocked(i)
-                      ? null
-                      : () => tripShoppingToggleBought(
-                          context,
-                          store: store,
-                          api: ref.read(tripStaysBudgetApiProvider(tripId)),
-                          item: i,
-                          uid: uid,
-                          onFailed: _saveFailed,
-                        ),
-                ),
-                onEdit: _edit,
-                canDelete: (i) =>
-                    uid != null && (uid == i.createdByUid || uid == ownerUid),
-                onDelete: (i) => confirmTripSectionDelete(
-                  context,
-                  keyPrefix: 'shopping',
-                  name: i.name,
-                  delete: () => store.delete(i),
-                ),
-                api: ref.watch(tripStaysBudgetApiProvider(tripId)),
-                expenseOf: (i) => tripShoppingExpenseTarget(store, i),
-              ),
-            ),
+      top: TripSectionToolbar(
+        keyPrefix: 'shopping',
+        onClear: () => setState(() => _filter = _filter.cleared()),
+        shown: shown.length,
+        total: all.length,
+        groups: tripSectionFilterGroups(
+          l10n,
+          _filter,
+          (f) => setState(() => _filter = f),
+          statuses: [
+            ('todo', l10n.shoppingToBuy),
+            ('done', l10n.shoppingBought),
           ],
-        );
-      },
+          kinds: [for (final e in names.entries) (e.key, e.value)],
+          dated: false,
+          kindTitle: l10n.shoppingFor,
+          customCategories: tripSectionUsedCategories(
+            all,
+            (i) => i.customCategories,
+          ),
+        ),
+        view: view,
+        onView: changeView,
+      ),
+      body: (_) => TripSectionList<TripShoppingItem>(
+        // Giro 2: un acquisto non è una tappa (al suo posto Maps).
+        itinerarySection: amaterasuRitocchiEnabled
+            ? null
+            : TripSearchSection.shopping,
+        itineraryIf: (i) => (i.where ?? '').trim().isNotEmpty,
+        keyPrefix: 'shopping',
+        items: shown,
+        view: view,
+        header: [if (shown.isEmpty) Text(l10n.sectionsNoMatch)],
+        entryOf: (i) => tripShoppingEntry(context, i, nameOf),
+        extraOf: (i) => TripSectionDoneBox(
+          key: Key('shopping-done-${i.id}'),
+          // Giro 11 (A1): the pill says "Comprato", the button
+          // offers the way back (no second "Comprato").
+          label: amaterasuDatiScorrimentoEnabled
+              ? l10n.shoppingUnmarkBought
+              : l10n.shoppingBought,
+          value: amaterasuDatiGiustiEnabled
+              ? tripShoppingBoughtShown(i)
+              : i.bought,
+          onChanged: tripShoppingBoughtLocked(i)
+              ? null
+              : () => tripShoppingToggleBought(
+                  context,
+                  store: store,
+                  api: ref.read(tripStaysBudgetApiProvider(tripId)),
+                  item: i,
+                  uid: uid,
+                  onFailed: _saveFailed,
+                ),
+        ),
+        onEdit: _edit,
+        canDelete: (i) =>
+            uid != null && (uid == i.createdByUid || uid == ownerUid),
+        onDelete: (i) => confirmTripSectionDelete(
+          context,
+          keyPrefix: 'shopping',
+          name: i.name,
+          delete: () => store.delete(i),
+        ),
+        api: ref.watch(tripStaysBudgetApiProvider(tripId)),
+        expenseOf: (i) => tripShoppingExpenseTarget(store, i),
+      ),
     );
   }
 }

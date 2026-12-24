@@ -23,6 +23,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
     this.isExpanded = false,
     this.children = const [],
     this.enabled = true,
+    this.danger = false,
   });
 
   final IconData icon;
@@ -32,6 +33,9 @@ class AmaterasuSettingsCard extends StatelessWidget {
   final bool isExpanded;
   final List<Widget> children;
   final bool enabled;
+
+  /// Giro 14 (punto 27): a destructive action (Elimina viaggio), red icon.
+  final bool danger;
 
   static const Color _cardColor = AmaterasuColors.surface;
   static const Color _borderColor = AmaterasuColors.borderWarm;
@@ -58,6 +62,7 @@ class AmaterasuSettingsCard extends StatelessWidget {
         subtitle: subtitle,
         onTap: onTap,
         enabled: enabled,
+        danger: danger,
         expanded: open,
         below: open ? Column(children: _withSpacing(children)) : null,
       );
@@ -66,7 +71,9 @@ class AmaterasuSettingsCard extends StatelessWidget {
 
     final effectiveBorderColor = enabled ? _borderColor : _disabledBorderColor;
 
-    final effectiveIconColor = enabled ? _accentColor : _disabledIconColor;
+    final effectiveIconColor = enabled
+        ? (danger ? AmaterasuColors.error : _accentColor)
+        : _disabledIconColor;
 
     final effectiveTitleColor = enabled ? _titleColor : _disabledTitleColor;
 

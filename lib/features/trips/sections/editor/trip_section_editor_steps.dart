@@ -24,6 +24,7 @@ class TripSectionEditorSteps extends StatelessWidget {
     required this.messages,
     required this.saving,
     required this.onSave,
+    this.stepLabels,
   });
 
   final String keyPrefix;
@@ -32,6 +33,10 @@ class TripSectionEditorSteps extends StatelessWidget {
   final List<String> messages;
   final bool saving;
   final VoidCallback onSave;
+
+  /// Giro 14 (punto 9): il nome di ogni passo, quando il modulo lo sa
+  /// (prima ogni Column diceva "Aggiungi dettagli").
+  final List<String>? stepLabels;
 
   @override
   Widget build(BuildContext context) => AmaterasuStepper(
@@ -42,7 +47,9 @@ class TripSectionEditorSteps extends StatelessWidget {
     saving: saving,
     onSave: onSave,
     // Blocco D (tavola NuovoFasi): "Passo N di M · nome del blocco".
-    stepLabels: amaterasuSectionsV2Enabled ? _labels(context) : null,
+    stepLabels: amaterasuSectionsV2Enabled
+        ? (stepLabels ?? _labels(context))
+        : null,
   );
 
   List<String> _labels(BuildContext context) {

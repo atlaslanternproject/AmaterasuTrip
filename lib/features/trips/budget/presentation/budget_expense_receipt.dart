@@ -155,7 +155,11 @@ class _BudgetExpenseReceiptState extends State<BudgetExpenseReceipt> {
             key: const Key('budget-receipt-field'),
             controller: _field,
             keyboardType: TextInputType.url,
-            decoration: InputDecoration(labelText: l10n.speseReceipt),
+            decoration: InputDecoration(
+              labelText: l10n.speseReceiptLink,
+              helperText: l10n.speseReceiptHelp,
+              helperMaxLines: 3,
+            ),
           ),
           const SizedBox(height: AmaterasuSpacing.sm),
           AmaterasuButton.secondary(

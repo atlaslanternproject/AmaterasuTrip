@@ -83,20 +83,17 @@ class TripBucketGroup extends ConsumerWidget {
           for (final i in shown)
             Padding(
               padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
-              child: Row(
+              // Giro 14 (punto 21): the name has the whole width and the
+              // button stands under it.
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      [
-                        i.name,
-                        if (i.city.trim().isNotEmpty) i.city,
-                      ].join(' · '),
-                      key: Key('bucket-ref-${i.id}'),
-                      style: const TextStyle(
-                        color: AmaterasuColors.textPrimary,
-                      ),
-                    ),
+                  Text(
+                    [i.name, if (i.city.trim().isNotEmpty) i.city].join(' · '),
+                    key: Key('bucket-ref-${i.id}'),
+                    style: const TextStyle(color: AmaterasuColors.textPrimary),
                   ),
+                  const SizedBox(height: AmaterasuSpacing.xs),
                   AmaterasuButton.secondary(
                     key: Key('bucket-transform-${i.id}'),
                     icon: Icons.auto_fix_high_rounded,

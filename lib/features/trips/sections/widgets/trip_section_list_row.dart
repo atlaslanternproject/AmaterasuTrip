@@ -1,6 +1,7 @@
 // Riga della vista "Elenco" (giro 11, D2), uguale in tutte le sezioni:
 // segno a sinistra (icona o voto), nome, data o zona · stato, freccia ›.
 // Niente foto né pulsanti: la riga si tocca tutta e apre la scheda.
+// Lo stato non si taglia mai (giro 14).
 
 import 'package:flutter/material.dart';
 
@@ -43,23 +44,31 @@ class TripSectionListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final line = Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(text: subtitle ?? ''),
-          if (status case (final label, final color))
-            TextSpan(
-              text: (subtitle ?? '').isEmpty ? label : ' · $label',
-              style: TextStyle(color: color, fontWeight: FontWeight.w700),
+    // Giro 14 (punto 21): the status is always whole; when there is no
+    // room the date or area gets shorter, never the status.
+    const small = TextStyle(
+      color: AmaterasuColors.textSecondary,
+      fontSize: AmaterasuTextSize.label,
+    );
+    final hasSubtitle = (subtitle ?? '').isNotEmpty;
+    final line = Row(
+      children: [
+        if (hasSubtitle)
+          Flexible(
+            child: Text(
+              subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: small,
             ),
-        ],
-      ),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        color: AmaterasuColors.textSecondary,
-        fontSize: AmaterasuTextSize.label,
-      ),
+          ),
+        if (status case (final label, final color))
+          Text(
+            hasSubtitle ? ' · $label' : label,
+            maxLines: 1,
+            style: small.copyWith(color: color, fontWeight: FontWeight.w700),
+          ),
+      ],
     );
     final row = AmaterasuCardSurface(
       key: Key('$keyPrefix-listrow-$id'),
