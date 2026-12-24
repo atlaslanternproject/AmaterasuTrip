@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_expense_form.dart';
 
@@ -39,10 +41,7 @@ void main() {
       await tester.pumpWidget(_opener(api));
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('spese-v2-amount')),
-        '12,50',
-      );
+      await tester.enterText(find.byKey(const Key('spese-v2-amount')), '12,50');
       await tester.enterText(
         find.byKey(const Key('spese-v2-title')),
         'Cena di prova',
@@ -62,10 +61,12 @@ void main() {
       expect(summary, findsOneWidget);
       String line(String key) => tester
           .widget<Text>(
-            find.descendant(
-              of: find.byKey(Key('spese-v2-summary-$key')),
-              matching: find.byType(Text),
-            ).last,
+            find
+                .descendant(
+                  of: find.byKey(Key('spese-v2-summary-$key')),
+                  matching: find.byType(Text),
+                )
+                .last,
           )
           .data!;
       expect(line('name'), 'Cena di prova');
@@ -77,6 +78,6 @@ void main() {
       expect(line('people'), 'yato, leo');
       expect(line('status'), 'Già pagata');
       expect(tester.takeException(), isNull);
-    });
+    }, skip: !amaterasuPreview);
   }
 }

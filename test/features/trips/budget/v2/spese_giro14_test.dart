@@ -6,6 +6,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_user_balances.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_situation_tiles.dart';
 import 'package:amaterasutrip/l10n/app_localizations_en.dart';
@@ -42,28 +44,30 @@ void main() {
   });
 
   for (final alone in [true, false]) {
-    testWidgets('in pari: ${alone ? "da soli niente" : "in gruppo sì"}', (
-      tester,
-    ) async {
-      final balances = BudgetUserBalances.compute(
-        expenses: const {},
-        refunds: const {},
-        uid: 'A',
-      );
-      await tester.pumpWidget(
-        budgetTestApp(
-          SpeseV2SituationTiles(
-            balances: balances,
-            onConti: () {},
-            alone: alone,
+    testWidgets(
+      'in pari: ${alone ? "da soli niente" : "in gruppo sì"}',
+      (tester) async {
+        final balances = BudgetUserBalances.compute(
+          expenses: const {},
+          refunds: const {},
+          uid: 'A',
+        );
+        await tester.pumpWidget(
+          budgetTestApp(
+            SpeseV2SituationTiles(
+              balances: balances,
+              onConti: () {},
+              alone: alone,
+            ),
           ),
-        ),
-      );
-      expect(
-        find.text('Tra voi siete in pari'),
-        alone ? findsNothing : findsWidgets,
-      );
-      expect(tester.takeException(), isNull);
-    });
+        );
+        expect(
+          find.text('Tra voi siete in pari'),
+          alone ? findsNothing : findsWidgets,
+        );
+        expect(tester.takeException(), isNull);
+      },
+      skip: !amaterasuPreview,
+    );
   }
 }

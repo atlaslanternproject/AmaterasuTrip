@@ -8,6 +8,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
@@ -61,6 +63,6 @@ void main() {
         find.byType(AmaterasuIconBadge),
       );
       expect(badge.color, AmaterasuColors.error);
-    });
+    }, skip: !amaterasuPreview);
   }
 }

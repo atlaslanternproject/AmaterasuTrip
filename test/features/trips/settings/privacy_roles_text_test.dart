@@ -10,15 +10,17 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   for (final lang in ['it', 'en']) {
     test('testi dei ruoli veri ($lang)', () {
-      final arb = jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
-          as Map<String, dynamic>;
+      final arb =
+          jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
+              as Map<String, dynamic>;
       final bad = RegExp(
         r'\bOWNER\b|\bTRAVELER\b|policy (centrale|del viaggio)|central access policy|trip policy|'
         r'sezione Viaggiatori|Travellers section',
       );
       final offenders = [
         for (final e in arb.entries)
-          if (!e.key.startsWith('@') && e.value is String &&
+          if (!e.key.startsWith('@') &&
+              e.value is String &&
               bad.hasMatch(e.value as String))
             e.key,
       ];
@@ -27,13 +29,18 @@ void main() {
   }
 
   test('Privacy usa le frasi dei ruoli della pagina Ruoli', () {
-    const privacy = 'lib/features/trips/presentation/pages/workspace/'
+    const privacy =
+        'lib/features/trips/presentation/pages/workspace/'
         'settings/privacy/trip_privacy_settings_page.dart';
-    const roles = 'lib/features/trips/presentation/pages/workspace/'
+    const roles =
+        'lib/features/trips/presentation/pages/workspace/'
         'settings/travellers/trip_roles_page.dart';
     for (final path in [privacy, roles]) {
-      expect(File(path).readAsStringSync(), contains('tripRolesAbout('),
-          reason: path);
+      expect(
+        File(path).readAsStringSync(),
+        contains('tripRolesAbout('),
+        reason: path,
+      );
     }
   });
 
