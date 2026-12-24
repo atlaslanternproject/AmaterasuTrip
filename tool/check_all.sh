@@ -70,7 +70,8 @@ node_tests() {
     functions/test/trip-permissions.test.cjs \
     functions/test/link-helpers.test.cjs \
     functions/test/budget-expense-receipt.test.cjs \
-    functions/test/trip-drive-folders.test.cjs || return 1
+    functions/test/trip-drive-folders.test.cjs \
+    test/web/pretty_links.test.cjs || return 1
   # Questi test ricevono il percorso del file compilato come argomento.
   node functions/test/account-deletion-cleanup-orchestrator.test.cjs \
     "$lib/account-deletion-cleanup-orchestrator.js" || return 1

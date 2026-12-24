@@ -8,6 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:amaterasutrip/core/navigation/invite_auth_return.dart';
+import 'package:amaterasutrip/core/web/amaterasu_app_ready.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
@@ -35,6 +36,8 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
   @override
   void initState() {
     super.initState();
+    // 2.1.1: pagina aperta senza account, il sole di caricamento va via.
+    WidgetsBinding.instance.addPostFrameCallback((_) => amaterasuAppReady());
 
     _inviteFuture = ref
         .read(tripInviteRepositoryProvider)

@@ -68,8 +68,6 @@ class _AuthGateState extends ConsumerState<AuthGate> {
             final prefs = snapshot.data!;
             final rememberMe = prefs.getBool('remember_me') ?? false;
 
-            debugPrint('REMEMBER LETTO: $rememberMe');
-
             /*
               Nessun utente Firebase:
               resta nel flusso autenticazione.

@@ -2,9 +2,11 @@
 // 2.1.0): si apre senza account. Mostra solo quello che il server manda
 // (Itinerario, Alloggi e trasporti, Bucket list scelti dall'Organizzatore).
 
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:amaterasutrip/core/web/amaterasu_app_ready.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -21,6 +23,8 @@ class TripViewPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 2.1.1: pagina aperta senza account, il sole di caricamento va via.
+    WidgetsBinding.instance.addPostFrameCallback((_) => amaterasuAppReady());
     final l10n = AppLocalizations.of(context)!;
     final async = ref.watch(tripViewProvider(slug));
     return Scaffold(
@@ -29,15 +33,29 @@ class TripViewPage extends ConsumerWidget {
         kind: AmaterasuPageKind.list,
         child: async.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => Padding(
+          error: (error, _) => Padding(
             padding: const EdgeInsets.all(AmaterasuSpacing.md),
-            child: AmaterasuErrorBox(message: l10n.tripViewNotFound),
+            child: AmaterasuErrorBox(
+              message: tripViewErrorText(l10n, error),
+              code: error is FirebaseFunctionsException ? error.code : null,
+              onRetry: () => ref.invalidate(tripViewProvider(slug)),
+            ),
           ),
           data: (data) => _Body(data: data, l10n: l10n),
         ),
       ),
     );
   }
+}
+
+/// Correzione 2.1.1: link inesistente, troppi tentativi (429) o rete.
+String tripViewErrorText(AppLocalizations l10n, Object error) {
+  final code = error is FirebaseFunctionsException ? error.code : '';
+  return switch (code) {
+    'not-found' || 'invalid-argument' => l10n.tripViewNotFound,
+    'resource-exhausted' => l10n.readableInviteTooMany,
+    _ => l10n.readableLinksError,
+  };
 }
 
 class _Body extends StatelessWidget {

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/navigation/invite_auth_return.dart';
+import 'package:amaterasutrip/core/web/amaterasu_app_ready.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
@@ -40,6 +41,13 @@ class TripReadableInvitePage extends ConsumerStatefulWidget {
 class _State extends ConsumerState<TripReadableInvitePage> {
   bool _busy = false;
   String? _message;
+
+  @override
+  void initState() {
+    super.initState();
+    // 2.1.1: pagina aperta senza account, il sole di caricamento va via.
+    WidgetsBinding.instance.addPostFrameCallback((_) => amaterasuAppReady());
+  }
 
   Future<void> _ask() async {
     final l10n = AppLocalizations.of(context)!;

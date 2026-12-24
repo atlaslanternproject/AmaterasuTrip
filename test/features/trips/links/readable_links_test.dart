@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/view/trip_view_p
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/settings/travellers/links/trip_readable_links_page.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_readable_links_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,7 +67,9 @@ class _FakeRepo extends TripReadableLinksRepository {
 
   @override
   Future<Map<Object?, Object?>> view(String slug) async {
-    if (slug == 'bad') throw StateError('not found');
+    if (slug == 'bad') {
+      throw FirebaseFunctionsException(message: 'x', code: 'not-found');
+    }
     return {
       'trip': {'name': 'Giappone 2027', 'destination': 'Giappone'},
       'itinerary': [

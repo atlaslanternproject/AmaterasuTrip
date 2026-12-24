@@ -26,6 +26,9 @@ Fai tu le modifiche e spiega in breve cosa hai fatto e perché.
    (amaterasutrip.web.app), senza canali di anteprima da farmi provare:
    prima check_all verde, poi segnare il rilascio online per tornare
    indietro, controllare il sito subito dopo e ripristinarlo se non va.
+   La build del sito si fa SEMPRE con bash tool/build_rilascio.sh (cache
+   pulita, controlli; se si ferma non si pubblica), poi
+   bash tool/collaudo_anteprima.sh https://amaterasutrip.web.app.
 4. firestore.rules e storage.rules: mai toccarle senza spiegarmi l'impatto,
    sempre con i loro test (rules-tests/).
 5. Mai chiavi, segreti, .env o credenziali nel codice: il repository è
