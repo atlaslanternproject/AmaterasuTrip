@@ -4,12 +4,14 @@
 # il sito risponda, che la versione sia quella di pubspec.yaml e che le
 # intestazioni di sicurezza ci siano. Non tocca dati. Giro 12: dal 23/12/2026
 # si pubblica direttamente sul sito vero, quindi accetta anche
-# https://amaterasutrip.web.app. Uso: bash tool/collaudo_anteprima.sh URL
+# https://amaterasutrip.web.app. Correzione 2.1.1: anche i file che l'app
+# carica (200 e tipo giusto, mai la pagina HTML) e i link leggibili senza #.
+# Uso: bash tool/collaudo_anteprima.sh URL
 set -u
 url="${1:-}"
-if [[ -z "$url" || ( "$url" != https://amaterasutrip--* && "${url%/}" != https://amaterasutrip.web.app ) ]]; then
+if [[ -z "$url" || ( "$url" != https://amaterasutrip--* && "${url%/}" != https://amaterasutrip.web.app && "$url" != http://127.0.0.1:* ) ]]; then
   echo "Uso: bash tool/collaudo_anteprima.sh https://amaterasutrip.web.app"
-  echo "(oppure un canale https://amaterasutrip--CANALE.web.app)"
+  echo "(oppure un canale https://amaterasutrip--CANALE.web.app o l'emulatore http://127.0.0.1:PORTA)"
   exit 2
 fi
 url="${url%/}"
@@ -28,5 +30,31 @@ check "versione $want (sul sito: ${got:-nessuna})" '[[ "$got" == "$want" ]]'
 
 check "main.dart.js presente" '[[ "$(curl -s -o /dev/null -w "%{http_code}" "$url/main.dart.js")" == 200 ]]'
 check "informativa privacy" '[[ "$(curl -s -o /dev/null -w "%{http_code}" "$url/privacy/")" == 200 ]]'
+
+# 2.1.1: un file che manca viene servito come pagina HTML (200 ma text/html).
+for f in manifest.json amaterasu_drive_oauth.js amaterasu_pretty_links.js \
+  flutter_bootstrap.js flutter_service_worker.js favicon.png; do
+  t="$(curl -s -o /dev/null -w "%{http_code} %{content_type}" "$url/$f")"
+  check "$f ($t)" '[[ "$t" == 200* && "$t" != *text/html* ]]'
+done
+
+# 2.1.1: /vedi/... e /invito/... senza # aprono la pagina dell'app con lo
+# script che le porta alla versione con #. Provato sullo script vero
+# scaricato dal sito, senza far partire l'app (nessuna chiamata al server).
+links_js="$(mktemp).cjs"
+curl -sS "$url/amaterasu_pretty_links.js" -o "$links_js"
+# Su Windows (Git Bash) node vuole il percorso C:/...; altrove resta uguale.
+links_node="$(cygpath -m "$links_js" 2>/dev/null || echo "$links_js")"
+for p in /vedi/prova /invito/prova /vedi/prova/ "/invito/prova?x=1"; do
+  page="$(curl -sS "$url$p")"
+  check "$p carica lo script dei link" '[[ "$page" == *amaterasu_pretty_links.js* ]]'
+  path="${p%%\?*}"
+  query="${p#"$path"}"
+  dest="$(MSYS_NO_PATHCONV=1 node -e 'const {amaterasuHashTarget: t} = require(process.argv[1]);
+    process.stdout.write(String(t(process.argv[2], process.argv[3], "")));' \
+    "$links_node" "$path" "$query" 2>/dev/null)"
+  check "$p porta a $dest" '[[ "$dest" == "/#${path%/}$query" ]]'
+done
+rm -f "$links_js"
 
 if [[ $fail -eq 0 ]]; then echo "COLLAUDO OK"; else echo "COLLAUDO ROSSO"; exit 1; fi

@@ -18,6 +18,7 @@ import 'core/security/firebase_app_check_bootstrap.dart';
 import 'core/maps/google_maps_loader.dart';
 import 'dart:async';
 import 'core/config/amaterasu_flags.dart';
+import 'core/providers/amaterasu_retry.dart';
 import 'features/settings/data/services/offline_cache.dart';
 
 const bool _localFirebaseTest = bool.fromEnvironment(
@@ -100,5 +101,8 @@ void main() async {
     }
   }
   if (kDebugMode) debugPrint("START USER: ${FirebaseAuth.instance.currentUser?.email}");
-  runApp(const ProviderScope(child: AmaterasuTripApp()));
+  // Correzione 2.1.1: si riprova da soli solo quando manca la rete.
+  runApp(
+    const ProviderScope(retry: amaterasuRetry, child: AmaterasuTripApp()),
+  );
 }

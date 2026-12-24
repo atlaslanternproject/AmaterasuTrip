@@ -10,6 +10,19 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Correzione 2.1.1 (fix/link-leggibili, 2.1.1+250)
+Esiste già? Il vecchio hosting/invite/ porta già alla versione con #: per
+/vedi/ e /invito/ uno script piccolo in web/ (amaterasu_pretty_links.js)
+fa lo stesso prima che l'app parta; il sistema di indirizzi resta con #.
+Riverpod 3 riprovava ogni provider fallito 10 volte: una regola unica
+(core/providers/amaterasu_retry.dart) nel ProviderScope riprova solo per
+la rete, max 3. getTripView non cambia: aprire un link giusto dopo il
+blocco direbbe a chi tira a indovinare quali link esistono. Tolto il
+service worker deprecato di Flutter (web/flutter_bootstrap.js), che si
+scavalcava con amaterasu_sw.js. Nuovi: tool/build_rilascio.sh, collaudo con
+tipi dei file e link. Test: trip_view_once_test, invito_return_test,
+test/web/pretty_links.test.cjs.
+
 ## Giro 12 = 2.1.0 completata e pubblicata (prompt in docs/v2.0.0/PROMPT-GIRO12.md)
 
 ### C - Privacy dei link (v21/privacy-link, 2.1.0+248)
