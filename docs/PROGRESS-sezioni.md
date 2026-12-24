@@ -12,6 +12,19 @@ interruttore spento).
 
 ## Giro 12 = 2.1.0 completata e pubblicata (prompt in docs/v2.0.0/PROMPT-GIRO12.md)
 
+### B - Drive per tutti (v21/drive-per-tutti, 2.1.0+247)
+Esiste già? "Aggiungi un file" (H) solo per l'Organizzatore, con
+sottocartelle cercate per nome. Con drive.file chi non ha creato la cartella
+non la vede: cercare per nome creerebbe doppioni. Quindi: l'Organizzatore
+con "Condividi la cartella" prepara Spese/Ricordi/Prenotazioni e ne salva
+gli id dal server (saveTripDriveFolders, cloudArchive.subfolderIds; cambiando
+cartella spariscono); gli altri in "Può modificare" scelgono quelle cartelle
+una volta nel Picker (stesso id controllato) e non creano mai cartelle;
+Ricordi senza sottocartella del giorno (il nome del file ha la data).
+"Collega la cartella" (H4) per la cartella solo-link. CSP già sufficiente.
+Test: trip-drive-folders (node + emulatore), drive_shared_logic_test,
+drive_per_tutti_test. NON provato con due account Google veri.
+
 ### A - Ricevuta in Modifica spesa (v21/ricevuta-in-modifica, 2.1.0+246)
 Esiste già? Il campo link della spesa e "Aggiungi un file" (Nuova spesa)
 sì; nessun modo di cambiarlo dopo. Nuova function piccola

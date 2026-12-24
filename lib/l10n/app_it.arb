@@ -3233,5 +3233,19 @@
   "budgetReceiptFailed": "Non sono riuscito a salvare la ricevuta. Riprova.",
   "budgetReceiptInvalid": "Serve un link che inizia con https://",
   "budgetHistReceiptAdded": "{actor} ha aggiunto la ricevuta",
-  "budgetHistReceiptRemoved": "{actor} ha tolto la ricevuta"
+  "budgetHistReceiptRemoved": "{actor} ha tolto la ricevuta",
+  "drivePickIntroTitle": "Scegli la cartella del viaggio",
+  "drivePickIntroBody": "Solo la prima volta: in Google Drive seleziona «{folder}» e, se le vedi, Spese, Ricordi e Prenotazioni. Così l’app può metterci i tuoi file.",
+  "drivePickIntroGo": "Scegli",
+  "drivePickTitle": "Scegli la cartella del viaggio (solo la prima volta)",
+  "driveWrongFolderTitle": "Non è la cartella del viaggio",
+  "driveWrongFolderBody": "Scegli «{folder}», la cartella che l’Organizzatore ha condiviso con te. Se non la vedi, chiedigli di condividerla.",
+  "driveChooseAgain": "Scegli di nuovo",
+  "driveConnectButton": "Collega la cartella (una volta)",
+  "driveConnectDone": "Cartella collegata: da ora i file si caricano da qui.",
+  "driveConnectFailed": "Non sono riuscito a collegare la cartella. Riprova, oppure incolla un link.",
+  "driveShareTitle": "Condividi la cartella",
+  "driveShareSubtitle": "Si apre Drive: tocca Condividi e dai agli altri viaggiatori il ruolo Editor.",
+  "driveShareEmails": "In Drive chi condivide una cartella vede l’email degli altri. L’app non cambia i permessi da sola e non mostra email.",
+  "driveShareFailed": "Non sono riuscito a preparare la cartella. Riprova."
 }

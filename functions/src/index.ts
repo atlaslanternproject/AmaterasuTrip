@@ -44,6 +44,9 @@ export {
   updateTripCloudArchive,
 } from "./trip-management/update-trip-cloud-archive";
 
+// Giro 12 (B): ids of the Spese, Ricordi and Prenotazioni subfolders.
+export {saveTripDriveFolders} from "./trip-management/save-trip-drive-folders";
+
 export {
   duplicateTrip,
 } from "./trip-management/duplicate-trip";

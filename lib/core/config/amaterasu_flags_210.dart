@@ -39,3 +39,7 @@ const bool amaterasuTavole210Enabled = amaterasu210;
 /// Giro 12, A: "Ricevuta" nella spesa (aggiungi o togli il link senza
 /// modifica da approvare, setBudgetExpenseReceipt).
 const bool amaterasuRicevutaModificaEnabled = amaterasu210;
+
+/// Giro 12, B: Drive per tutti (Google Picker con drive.file, "Condividi la
+/// cartella" per l'Organizzatore, collegare una cartella solo-link).
+const bool amaterasuDrivePerTuttiEnabled = amaterasu210;

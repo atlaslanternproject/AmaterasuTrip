@@ -12,6 +12,7 @@ import '../models/trip_cloud_archive.dart';
 import 'drive_folder_lock.dart';
 
 part 'google_drive_upload_part.dart';
+part 'google_drive_shared_part.dart';
 
 class GoogleDriveArchiveService {
   static const MethodChannel _driveChannel = MethodChannel(

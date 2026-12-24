@@ -18082,6 +18082,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{actor} removed the receipt'**
   String budgetHistReceiptRemoved(String actor);
+
+  /// No description provided for @drivePickIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the trip folder'**
+  String get drivePickIntroTitle;
+
+  /// No description provided for @drivePickIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first time: in Google Drive select “{folder}” and, if you see them, Spese, Ricordi and Prenotazioni. Then the app can put your files there.'**
+  String drivePickIntroBody(String folder);
+
+  /// No description provided for @drivePickIntroGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get drivePickIntroGo;
+
+  /// No description provided for @drivePickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the trip folder (only the first time)'**
+  String get drivePickTitle;
+
+  /// No description provided for @driveWrongFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not the trip folder'**
+  String get driveWrongFolderTitle;
+
+  /// No description provided for @driveWrongFolderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “{folder}”, the folder the organiser shared with you. If you cannot see it, ask them to share it.'**
+  String driveWrongFolderBody(String folder);
+
+  /// No description provided for @driveChooseAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose again'**
+  String get driveChooseAgain;
+
+  /// No description provided for @driveConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder (once)'**
+  String get driveConnectButton;
+
+  /// No description provided for @driveConnectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder linked: from now on files upload from here.'**
+  String get driveConnectDone;
+
+  /// No description provided for @driveConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link the folder. Try again, or paste a link.'**
+  String get driveConnectFailed;
+
+  /// No description provided for @driveShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the folder'**
+  String get driveShareTitle;
+
+  /// No description provided for @driveShareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive opens: tap Share and give the other travellers the Editor role.'**
+  String get driveShareSubtitle;
+
+  /// No description provided for @driveShareEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.'**
+  String get driveShareEmails;
+
+  /// No description provided for @driveShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare the folder. Try again.'**
+  String get driveShareFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

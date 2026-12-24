@@ -10104,4 +10104,50 @@ class AppLocalizationsIt extends AppLocalizations {
   String budgetHistReceiptRemoved(String actor) {
     return '$actor ha tolto la ricevuta';
   }
+
+  @override
+  String get drivePickIntroTitle => 'Scegli la cartella del viaggio';
+
+  @override
+  String drivePickIntroBody(String folder) {
+    return 'Solo la prima volta: in Google Drive seleziona «$folder» e, se le vedi, Spese, Ricordi e Prenotazioni. Così l’app può metterci i tuoi file.';
+  }
+
+  @override
+  String get drivePickIntroGo => 'Scegli';
+
+  @override
+  String get drivePickTitle => 'Scegli la cartella del viaggio (solo la prima volta)';
+
+  @override
+  String get driveWrongFolderTitle => 'Non è la cartella del viaggio';
+
+  @override
+  String driveWrongFolderBody(String folder) {
+    return 'Scegli «$folder», la cartella che l’Organizzatore ha condiviso con te. Se non la vedi, chiedigli di condividerla.';
+  }
+
+  @override
+  String get driveChooseAgain => 'Scegli di nuovo';
+
+  @override
+  String get driveConnectButton => 'Collega la cartella (una volta)';
+
+  @override
+  String get driveConnectDone => 'Cartella collegata: da ora i file si caricano da qui.';
+
+  @override
+  String get driveConnectFailed => 'Non sono riuscito a collegare la cartella. Riprova, oppure incolla un link.';
+
+  @override
+  String get driveShareTitle => 'Condividi la cartella';
+
+  @override
+  String get driveShareSubtitle => 'Si apre Drive: tocca Condividi e dai agli altri viaggiatori il ruolo Editor.';
+
+  @override
+  String get driveShareEmails => 'In Drive chi condivide una cartella vede l’email degli altri. L’app non cambia i permessi da sola e non mostra email.';
+
+  @override
+  String get driveShareFailed => 'Non sono riuscito a preparare la cartella. Riprova.';
 }

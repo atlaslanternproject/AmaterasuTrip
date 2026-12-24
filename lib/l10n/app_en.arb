@@ -3407,5 +3407,21 @@
   "budgetHistReceiptAdded": "{actor} added the receipt",
   "@budgetHistReceiptAdded": {"placeholders":{"actor":{"type":"String"}}},
   "budgetHistReceiptRemoved": "{actor} removed the receipt",
-  "@budgetHistReceiptRemoved": {"placeholders":{"actor":{"type":"String"}}}
+  "@budgetHistReceiptRemoved": {"placeholders":{"actor":{"type":"String"}}},
+  "drivePickIntroTitle": "Choose the trip folder",
+  "drivePickIntroBody": "Only the first time: in Google Drive select “{folder}” and, if you see them, Spese, Ricordi and Prenotazioni. Then the app can put your files there.",
+  "@drivePickIntroBody": {"placeholders":{"folder":{"type":"String"}}},
+  "drivePickIntroGo": "Choose",
+  "drivePickTitle": "Choose the trip folder (only the first time)",
+  "driveWrongFolderTitle": "That is not the trip folder",
+  "driveWrongFolderBody": "Choose “{folder}”, the folder the organiser shared with you. If you cannot see it, ask them to share it.",
+  "@driveWrongFolderBody": {"placeholders":{"folder":{"type":"String"}}},
+  "driveChooseAgain": "Choose again",
+  "driveConnectButton": "Link the folder (once)",
+  "driveConnectDone": "Folder linked: from now on files upload from here.",
+  "driveConnectFailed": "Could not link the folder. Try again, or paste a link.",
+  "driveShareTitle": "Share the folder",
+  "driveShareSubtitle": "Drive opens: tap Share and give the other travellers the Editor role.",
+  "driveShareEmails": "In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.",
+  "driveShareFailed": "Could not prepare the folder. Try again."
 }

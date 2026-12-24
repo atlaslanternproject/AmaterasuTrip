@@ -1,7 +1,7 @@
-// Blocco H (2.1.0): pulsante comune "Aggiungi un file (foto o PDF)" di
-// Spese, Ricordi e Prenotazioni. Carica il file nella cartella Drive del
-// viaggio e passa il link a chi lo usa; se non riesce, popup al centro con
-// "Riprova" e "Incolla un link" (il resto si salva comunque).
+// Blocco H (2.1.0): "Aggiungi un file (foto o PDF)" di Spese, Ricordi e
+// Prenotazioni: carica nella cartella Drive del viaggio; se non riesce, popup
+// al centro "Riprova" / "Incolla un link". Giro 12 (B): anche "Può
+// modificare" (Picker la prima volta) e "Collega la cartella".
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,7 +15,9 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/data/services/drive_upload_naming.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_drive_upload_provider.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_drive_shared_upload.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
+import 'trip_drive_shared_flow.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 class TripDriveUploadButton extends StatelessWidget {
@@ -77,6 +79,14 @@ class _State extends ConsumerState<_Button> {
           style: const TextStyle(color: AmaterasuColors.textMuted),
         ),
       ),
+      TripDriveUploadMode.connect => _padded(
+        AmaterasuButton.secondary(
+          key: Key('${_w.keyPrefix}-drive-connect'),
+          icon: Icons.link_rounded,
+          label: l10n.driveConnectButton,
+          onPressed: _busy ? null : _connect,
+        ),
+      ),
       TripDriveUploadMode.upload => Padding(
         padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
         child: Align(
@@ -92,6 +102,26 @@ class _State extends ConsumerState<_Button> {
     };
   }
 
+  Widget _padded(Widget child) => Padding(
+    padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
+    child: Align(alignment: Alignment.centerLeft, child: child),
+  );
+
+  Future<void> _connect() async {
+    final trip = ref.read(tripProvider(_w.tripId)).asData?.value;
+    final archive = trip?.cloudArchive;
+    if (trip == null || archive == null) return;
+    setState(() => _busy = true);
+    await tripDriveConnectFolder(
+      context,
+      ref,
+      tripId: _w.tripId,
+      tripName: trip.name,
+      archive: archive,
+    );
+    if (mounted) setState(() => _busy = false);
+  }
+
   Future<void> _start() async {
     final file = await ref.read(tripDriveUploaderProvider).pick();
     if (file != null && mounted) await _send(file);
@@ -99,34 +129,56 @@ class _State extends ConsumerState<_Button> {
 
   Future<void> _send(AmaterasuPickedFile file) async {
     final l10n = AppLocalizations.of(context)!;
-    final folderId = ref
+    final archive = ref
         .read(tripProvider(_w.tripId))
         .asData
         ?.value
-        ?.cloudArchive
-        ?.folderId;
+        ?.cloudArchive;
+    final owner = ref.read(tripAccessProvider(_w.tripId))?.isOwner ?? false;
+    final uploader = ref.read(tripDriveUploaderProvider);
+    final fileName = driveFileName(
+      date: _w.date(),
+      title: _w.title(),
+      originalName: file.name,
+      extension: file.extension,
+    );
     setState(() => _busy = true);
     String? link;
+    var wrongFolder = false;
     try {
-      if (folderId == null || folderId.isEmpty) throw StateError('no folder');
-      link = await ref
-          .read(tripDriveUploaderProvider)
-          .upload(
-            folderId: folderId,
-            path: _w.path(),
-            fileName: driveFileName(
-              date: _w.date(),
-              title: _w.title(),
-              originalName: file.name,
-              extension: file.extension,
-            ),
-            file: file,
-          );
+      final folderId = archive?.folderId ?? '';
+      if (folderId.isEmpty) throw StateError('no folder');
+      link = owner
+          ? await uploader.upload(
+              folderId: folderId,
+              path: _w.path(),
+              fileName: fileName,
+              file: file,
+            )
+          : await uploader.uploadShared(
+              archive: archive!,
+              path: _w.path(),
+              fileName: fileName,
+              file: file,
+              pick: (ids) =>
+                  tripDrivePickWithIntro(context, ref, ids, archive.folderName),
+            );
+    } on DrivePickCancelled {
+      // Closed on purpose: the link field is still there.
+      if (mounted) setState(() => _busy = false);
+      return;
+    } on DriveWrongFolder {
+      wrongFolder = true;
     } catch (_) {
       link = null;
     }
     if (!mounted) return;
     setState(() => _busy = false);
+    if (wrongFolder) {
+      final again = await tripDriveWrongFolder(context, archive!.folderName);
+      if (again && mounted) await _send(file);
+      return;
+    }
     if (link != null) {
       _w.onUploaded(link);
       showAmaterasuMessage(context, l10n.driveUploadDone);

@@ -1,4 +1,6 @@
-// Archivio cloud collegato al viaggio (fornitore e cartella).
+// Archivio cloud collegato al viaggio (fornitore e cartella). Giro 12 (B):
+// subfolderIds = id Drive di Spese, Ricordi e Prenotazioni, scritti solo
+// dal server (saveTripDriveFolders); toMap non li manda mai.
 
 enum TripCloudProvider { googleDrive, oneDrive, dropbox }
 
@@ -9,6 +11,7 @@ class TripCloudArchive {
     required this.folderName,
     this.folderUrl,
     this.accountEmail,
+    this.subfolderIds = const {},
   });
 
   final TripCloudProvider provider;
@@ -16,6 +19,9 @@ class TripCloudArchive {
   final String folderName;
   final String? folderUrl;
   final String? accountEmail;
+
+  /// Role (expenses, memories, bookings) -> Drive folder id.
+  final Map<String, String> subfolderIds;
 
   String get providerId {
     switch (provider) {
@@ -58,6 +64,12 @@ class TripCloudArchive {
       folderName: map['folderName'] as String? ?? '',
       folderUrl: map['folderUrl'] as String?,
       accountEmail: map['accountEmail'] as String?,
+      subfolderIds: {
+        if (map['subfolderIds'] case final Map<Object?, Object?> ids)
+          for (final e in ids.entries)
+            if (e.key is String && e.value is String)
+              e.key! as String: e.value! as String,
+      },
     );
   }
 }

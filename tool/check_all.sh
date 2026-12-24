@@ -68,7 +68,8 @@ node_tests() {
     functions/test/app-check-monitor.test.cjs \
     functions/test/trip-permissions.test.cjs \
     functions/test/link-helpers.test.cjs \
-    functions/test/budget-expense-receipt.test.cjs || return 1
+    functions/test/budget-expense-receipt.test.cjs \
+    functions/test/trip-drive-folders.test.cjs || return 1
   # Questi test ricevono il percorso del file compilato come argomento.
   node functions/test/account-deletion-cleanup-orchestrator.test.cjs \
     "$lib/account-deletion-cleanup-orchestrator.js" || return 1
@@ -140,6 +141,14 @@ emu_expense_receipt() {
     "node functions/test/budget-expense-receipt.emulator.cjs"
 }
 
+# Giro 12, B (2.1.0): id delle sottocartelle Drive, solo l'Organizzatore.
+emu_drive_folders() {
+  FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
+    firebase emulators:exec --config "$EMU_CONFIG" \
+    --project demo-amaterasu-drive --only firestore,auth,functions \
+    "node functions/test/trip-drive-folders.emulator.cjs"
+}
+
 emu_settle_revision() {
   FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
     firebase emulators:exec --config "$EMU_CONFIG" \
@@ -190,6 +199,7 @@ step "emulatore: segna come pagato" emu_declared_payment
 step "emulatore: regola dei 3 giorni" emu_settle_revision
 step "emulatore: ruoli e link leggibili (2.1.0)" emu_roles_links
 step "emulatore: ricevuta della spesa (2.1.0)" emu_expense_receipt
+step "emulatore: sottocartelle Drive (2.1.0)" emu_drive_folders
 step "emulatore: cancellazione account e dati di viaggio" emu_account_deletion
 step "emulatore: deleteTrip e copertine" emu_delete_trip_storage
 step "emulatore: deleteTrip con Storage in errore" emu_delete_trip_storage_down

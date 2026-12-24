@@ -10092,4 +10092,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String budgetHistReceiptRemoved(String actor) {
     return '$actor removed the receipt';
   }
+
+  @override
+  String get drivePickIntroTitle => 'Choose the trip folder';
+
+  @override
+  String drivePickIntroBody(String folder) {
+    return 'Only the first time: in Google Drive select “$folder” and, if you see them, Spese, Ricordi and Prenotazioni. Then the app can put your files there.';
+  }
+
+  @override
+  String get drivePickIntroGo => 'Choose';
+
+  @override
+  String get drivePickTitle => 'Choose the trip folder (only the first time)';
+
+  @override
+  String get driveWrongFolderTitle => 'That is not the trip folder';
+
+  @override
+  String driveWrongFolderBody(String folder) {
+    return 'Choose “$folder”, the folder the organiser shared with you. If you cannot see it, ask them to share it.';
+  }
+
+  @override
+  String get driveChooseAgain => 'Choose again';
+
+  @override
+  String get driveConnectButton => 'Link the folder (once)';
+
+  @override
+  String get driveConnectDone => 'Folder linked: from now on files upload from here.';
+
+  @override
+  String get driveConnectFailed => 'Could not link the folder. Try again, or paste a link.';
+
+  @override
+  String get driveShareTitle => 'Share the folder';
+
+  @override
+  String get driveShareSubtitle => 'Drive opens: tap Share and give the other travellers the Editor role.';
+
+  @override
+  String get driveShareEmails => 'In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.';
+
+  @override
+  String get driveShareFailed => 'Could not prepare the folder. Try again.';
 }
