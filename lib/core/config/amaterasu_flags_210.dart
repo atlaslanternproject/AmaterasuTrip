@@ -43,3 +43,6 @@ const bool amaterasuRicevutaModificaEnabled = amaterasu210;
 /// Giro 12, B: Drive per tutti (Google Picker con drive.file, "Condividi la
 /// cartella" per l'Organizzatore, collegare una cartella solo-link).
 const bool amaterasuDrivePerTuttiEnabled = amaterasu210;
+
+/// Giro 12, C: in Privacy la voce "Link, tentativi e file su Drive".
+const bool amaterasuPrivacyLinkEnabled = amaterasu210;

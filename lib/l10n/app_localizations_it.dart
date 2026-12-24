@@ -10150,4 +10150,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get driveShareFailed => 'Non sono riuscito a preparare la cartella. Riprova.';
+
+  @override
+  String get privacyLinksTitle => 'Link, tentativi e file su Drive';
+
+  @override
+  String get privacyLinksSubtitle => 'Cosa si salva con gli inviti, i link di sola lettura e i file caricati.';
+
+  @override
+  String get privacyLinksInviteTitle => 'Link di invito, richieste di entrare e link di sola lettura';
+
+  @override
+  String get privacyLinksInvite => 'L\'Organizzatore di un viaggio può creare un link di invito facile da leggere (per esempio /invito/giappone-2027-volpe-blu). Chi lo apre deve accedere con un account con email verificata e può chiedere di entrare. Salviamo il link (viaggio, chi l\'ha creato, quando, se è attivo) e la richiesta (viaggio, identificativo di chi chiede, link usato, quando). L\'Organizzatore vede solo lo username di chi chiede e decide se farlo entrare. Il link non scade: l\'Organizzatore può rigenerarlo (il vecchio smette di funzionare) o revocarlo.';
+
+  @override
+  String get privacyLinksView => 'L\'Organizzatore può creare anche un link di sola lettura (per esempio /vedi/giappone-2027-luna-verde-42), che si apre senza account. Chi lo apre vede solo nome, destinazione e date del viaggio e le parti scelte dall\'Organizzatore: itinerario, alloggi e trasporti, bucket list e, solo se l\'Organizzatore li accende, i codici di prenotazione. Non vede mai spese, note, checklist, ricordi, codici della porta, Wi-Fi, ospiti, nomi, username o email dei viaggiatori. L\'Organizzatore può disattivare il link in ogni momento.';
+
+  @override
+  String get privacyLinksAttemptsTitle => 'Contatore dei tentativi sbagliati';
+
+  @override
+  String get privacyLinksAttempts => 'Per impedire a qualcuno di indovinare i link provandone tanti, contiamo i tentativi sbagliati: dopo 10 tentativi in un\'ora ci si ferma per il resto dell\'ora. Non salviamo il tuo identificativo né il tuo indirizzo IP, ma solo un\'impronta (hash SHA-256) di uno dei due, da cui non si può risalire al valore, insieme al numero di tentativi e all\'ora del primo. Questi dati si cancellano da soli: scadono 24 ore dopo l\'ultimo tentativo sbagliato e Firestore li elimina di solito entro le 24 ore successive.';
+
+  @override
+  String get privacyLinksDriveTitle => 'File caricati su Google Drive';
+
+  @override
+  String get privacyLinksDrive => 'Quando usi \"Aggiungi un file\" (per esempio la ricevuta di una spesa), il file va dal tuo browser direttamente a Google Drive, nella cartella del viaggio: non passa dai server di Amaterasu né da Firebase. L\'app chiede a Google solo il permesso di vedere i file e le cartelle che crea o che scegli tu (drive.file) e salva solo il link al file e gli id delle cartelle del viaggio. Chi condivide la cartella in Drive lo fa da Google Drive, dove i partecipanti possono vedere le email degli altri: l\'app non cambia i permessi e non mostra email.';
 }

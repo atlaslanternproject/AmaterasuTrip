@@ -148,6 +148,17 @@ const trip = () => db.collection("trips").doc(tripId);
   }
   await rejects("too many attempts", "RESOURCE_EXHAUSTED",
     () => call("requestTripJoin", D, {slug: invite}));
+  // Giro 12 (C): only a hash, and it expires 24 hours after the last try.
+  const attempts = await db.collection("linkAttempts").get();
+  assert.ok(attempts.size >= 1);
+  for (const doc of attempts.docs) {
+    assert.ok(!doc.id.includes(D), "no raw uid in the key");
+    assert.deepEqual(Object.keys(doc.data()).sort(),
+      ["count", "expiresAt", "windowStart"]);
+    const left = doc.get("expiresAt").toMillis() - Date.now();
+    assert.ok(left > 23 * 3600 * 1000 && left <= 24 * 3600 * 1000, `${left}`);
+  }
+  console.log("PASS: the attempts counter keeps a hash and expires in 24 hours");
 
   // Regenerate: the old invite stops working.
   const {slug: invite2} = await call("createReadableLink", A,

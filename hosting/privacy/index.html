@@ -253,6 +253,22 @@
     </section>
 
     <section class="card">
+      <h2 data-i18n="linksTitle"></h2>
+      <p data-i18n="linksBody1"></p>
+      <p data-i18n="linksBody2"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="attemptsTitle"></h2>
+      <p data-i18n="attemptsBody"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="driveTitle"></h2>
+      <p data-i18n="driveBody"></p>
+    </section>
+
+    <section class="card">
       <h2 data-i18n="securityTitle"></h2>
       <p data-i18n="securityBody"></p>
     </section>
@@ -358,6 +374,21 @@
         auditBody2:
           "Il registro lo vedono solo i membri del viaggio, nessuno può modificarlo o cancellarlo e viene eliminato insieme al viaggio. Se cancelli il tuo account, nel registro resta solo l'identificativo e al posto del nome compare «Utente eliminato». Nello stesso registro il filtro «Spese» mostra lo Storico del budget, che non è una copia: lo calcola il server quando lo apri, con le stesse regole di sempre (ognuno vede solo le spese a cui partecipa, le spese private solo chi le ha create).",
 
+        linksTitle:
+          "7.3 Link di invito, richieste di entrare e link di sola lettura",
+        linksBody1:
+          "L'Organizzatore di un viaggio può creare un link di invito facile da leggere (per esempio /invito/giappone-2027-volpe-blu). Chi lo apre deve accedere con un account con email verificata e può chiedere di entrare. Salviamo il link (viaggio, chi l'ha creato, quando, se è attivo) e la richiesta (viaggio, identificativo di chi chiede, link usato, quando). L'Organizzatore vede solo lo username di chi chiede e decide se farlo entrare. Il link non scade: l'Organizzatore può rigenerarlo (il vecchio smette di funzionare) o revocarlo.",
+        linksBody2:
+          "L'Organizzatore può creare anche un link di sola lettura (per esempio /vedi/giappone-2027-luna-verde-42), che si apre senza account. Chi lo apre vede solo nome, destinazione e date del viaggio e le parti scelte dall'Organizzatore: itinerario, alloggi e trasporti, bucket list e, solo se l'Organizzatore li accende, i codici di prenotazione. Non vede mai spese, note, checklist, ricordi, codici della porta, Wi-Fi, ospiti, nomi, username o email dei viaggiatori. L'Organizzatore può disattivare il link in ogni momento.",
+        attemptsTitle:
+          "7.4 Contatore dei tentativi sbagliati",
+        attemptsBody:
+          "Per impedire a qualcuno di indovinare i link provandone tanti, contiamo i tentativi sbagliati: dopo 10 tentativi in un'ora ci si ferma per il resto dell'ora. Non salviamo il tuo identificativo né il tuo indirizzo IP, ma solo un'impronta (hash SHA-256) di uno dei due, da cui non si può risalire al valore, insieme al numero di tentativi e all'ora del primo. Questi dati si cancellano da soli: scadono 24 ore dopo l'ultimo tentativo sbagliato e Firestore li elimina di solito entro le 24 ore successive.",
+        driveTitle:
+          "7.5 File caricati su Google Drive",
+        driveBody:
+          "Quando usi \"Aggiungi un file\" (per esempio la ricevuta di una spesa), il file va dal tuo browser direttamente a Google Drive, nella cartella del viaggio: non passa dai server di Amaterasu né da Firebase. L'app chiede a Google solo il permesso di vedere i file e le cartelle che crea o che scegli tu (drive.file) e salva solo il link al file e gli id delle cartelle del viaggio. Chi condivide la cartella in Drive lo fa da Google Drive, dove i partecipanti possono vedere le email degli altri: l'app non cambia i permessi e non mostra email.",
+
         securityTitle: "8. Sicurezza",
         securityBody:
           "Amaterasu adotta misure tecniche appropriate per limitare l'accesso non autorizzato ai dati e utilizza i sistemi di autenticazione e sicurezza messi a disposizione dai servizi Firebase utilizzati dall'app.",
@@ -392,7 +423,7 @@
         contactBody:
           "Per richieste relative alla privacy o al trattamento dei dati scrivi a atlaslanternproject@gmail.com (Amaterasu Trip) o usa Impostazioni > Assistenza nell'app.",
 
-        lastUpdated: "Ultimo aggiornamento: 8 dicembre 2026",
+        lastUpdated: "Ultimo aggiornamento: 24 dicembre 2026",
       },
 
       en: {
@@ -458,6 +489,21 @@
         auditBody2:
           "Only the trip members can see the log, nobody can change or delete it and it is deleted together with the trip. If you delete your account, only the identifier remains in the log and «Deleted user» is shown instead of the name. In the same log the «Expenses» filter shows the budget history, which is not a copy: the server computes it when you open it, with the usual rules (everyone sees only the expenses they take part in, private expenses only their creator).",
 
+        linksTitle:
+          "7.3 Invite links, join requests and read-only links",
+        linksBody1:
+          "The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.",
+        linksBody2:
+          "The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.",
+        attemptsTitle:
+          "7.4 Wrong-attempt counter",
+        attemptsBody:
+          "To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.",
+        driveTitle:
+          "7.5 Files uploaded to Google Drive",
+        driveBody:
+          "When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu's servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other's emails: the app does not change permissions and shows no emails.",
+
         securityTitle: "8. Security",
         securityBody:
           "Amaterasu uses appropriate technical measures to limit unauthorised access to data and relies on the authentication and security systems provided by the Firebase services used by the app.",
@@ -492,7 +538,7 @@
         contactBody:
           "For requests relating to privacy or personal data processing, write to atlaslanternproject@gmail.com (Amaterasu Trip) or use Settings > Support in the app.",
 
-        lastUpdated: "Last updated: 8 December 2026",
+        lastUpdated: "Last updated: 24 December 2026",
       },
     };
 

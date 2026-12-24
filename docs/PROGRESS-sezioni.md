@@ -12,6 +12,16 @@ interruttore spento).
 
 ## Giro 12 = 2.1.0 completata e pubblicata (prompt in docs/v2.0.0/PROMPT-GIRO12.md)
 
+### C - Privacy dei link (v21/privacy-link, 2.1.0+248)
+Esiste già? L'informativa pubblica (hosting/privacy, it/en) sì, senza link
+leggibili, contatore e Drive; nell'app la Privacy apre quella pagina.
+Aggiunte le sezioni 7.3-7.5 (stessi testi in app, voce "Link, tentativi e
+file su Drive", un test controlla che siano identici) e la data 24/12/2026.
+Il contatore linkAttempts ora ha expiresAt (24 ore dopo l'ultimo tentativo)
+e una regola TTL in firestore.indexes.json (fieldOverrides): si pubblica
+con firestore:indexes. Test: roles-and-links.emulator.cjs (solo impronta,
+scade in 24 ore), privacy_links_card_test.
+
 ### B - Drive per tutti (v21/drive-per-tutti, 2.1.0+247)
 Esiste già? "Aggiungi un file" (H) solo per l'Organizzatore, con
 sottocartelle cercate per nome. Con drive.file chi non ha creato la cartella

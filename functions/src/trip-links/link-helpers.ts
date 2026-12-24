@@ -16,6 +16,12 @@ export const linkMaxFailures = 10;
 export const linkWindowMs = 60 * 60 * 1000;
 
 /**
+ * Giro 12 (C): a counter is deleted 24 hours after its last wrong attempt
+ * (Firestore TTL on linkAttempts.expiresAt, see firestore.indexes.json).
+ */
+export const linkAttemptTtlMs = 24 * 60 * 60 * 1000;
+
+/**
  * The trip name as the start of a link: lowercase letters and digits.
  *
  * @param {string} name Trip name.
@@ -99,6 +105,7 @@ export async function noteWrongAttempt(key: string): Promise<void> {
     tx.set(ref, {
       windowStart: fresh ? Timestamp.now() : data?.windowStart,
       count: fresh ? 1 : (data?.count ?? 0) + 1,
+      expiresAt: Timestamp.fromMillis(Date.now() + linkAttemptTtlMs),
     });
   });
 }

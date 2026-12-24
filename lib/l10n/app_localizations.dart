@@ -18166,6 +18166,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not prepare the folder. Try again.'**
   String get driveShareFailed;
+
+  /// No description provided for @privacyLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Links, attempts and Drive files'**
+  String get privacyLinksTitle;
+
+  /// No description provided for @privacyLinksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is saved with invites, read-only links and uploaded files.'**
+  String get privacyLinksSubtitle;
+
+  /// No description provided for @privacyLinksInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite links, join requests and read-only links'**
+  String get privacyLinksInviteTitle;
+
+  /// No description provided for @privacyLinksInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.'**
+  String get privacyLinksInvite;
+
+  /// No description provided for @privacyLinksView.
+  ///
+  /// In en, this message translates to:
+  /// **'The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.'**
+  String get privacyLinksView;
+
+  /// No description provided for @privacyLinksAttemptsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong-attempt counter'**
+  String get privacyLinksAttemptsTitle;
+
+  /// No description provided for @privacyLinksAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.'**
+  String get privacyLinksAttempts;
+
+  /// No description provided for @privacyLinksDriveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Files uploaded to Google Drive'**
+  String get privacyLinksDriveTitle;
+
+  /// No description provided for @privacyLinksDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.'**
+  String get privacyLinksDrive;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

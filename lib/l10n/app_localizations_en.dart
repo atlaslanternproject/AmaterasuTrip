@@ -10138,4 +10138,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get driveShareFailed => 'Could not prepare the folder. Try again.';
+
+  @override
+  String get privacyLinksTitle => 'Links, attempts and Drive files';
+
+  @override
+  String get privacyLinksSubtitle => 'What is saved with invites, read-only links and uploaded files.';
+
+  @override
+  String get privacyLinksInviteTitle => 'Invite links, join requests and read-only links';
+
+  @override
+  String get privacyLinksInvite => 'The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.';
+
+  @override
+  String get privacyLinksView => 'The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.';
+
+  @override
+  String get privacyLinksAttemptsTitle => 'Wrong-attempt counter';
+
+  @override
+  String get privacyLinksAttempts => 'To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.';
+
+  @override
+  String get privacyLinksDriveTitle => 'Files uploaded to Google Drive';
+
+  @override
+  String get privacyLinksDrive => 'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.';
 }
