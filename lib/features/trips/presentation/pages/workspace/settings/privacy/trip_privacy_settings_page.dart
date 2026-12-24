@@ -259,6 +259,7 @@ class TripPrivacySettingsPage extends ConsumerWidget {
     return switch (role) {
       TripRole.owner => l10n.tripTravellersOwnerRole,
       TripRole.traveler => l10n.tripTravellersTravelerRole,
+      TripRole.viewer => l10n.tripRolesViewer,
     };
   }
 

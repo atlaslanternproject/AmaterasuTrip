@@ -5,7 +5,10 @@
 
 export 'amaterasu_flags_ui.dart';
 export 'amaterasu_flags_201.dart';
+export 'amaterasu_flags_210.dart';
 export 'amaterasu_flags_visible.dart';
+
+import 'amaterasu_flags_210.dart' show amaterasu210;
 
 /// Interfaccia della 2.0.0: nata come anteprima (15/12/2026), accesa per
 /// tutti con il lancio del 22/12/2026. Con
@@ -16,8 +19,10 @@ export 'amaterasu_flags_visible.dart';
 /// Hikari, Spese v2, avviso di versione, pulizia del dispositivo). Non
 /// accende i Collegamenti (servono le regole pubblicate) né Discord.
 /// Elenco completo in docs/v2.0.0/ANTEPRIMA.md (file locale).
-const bool amaterasuPreview =
-    bool.fromEnvironment('AMATERASU_ANTEPRIMA', defaultValue: true);
+const bool amaterasuPreview = bool.fromEnvironment(
+  'AMATERASU_ANTEPRIMA',
+  defaultValue: true,
+);
 
 /// Avviso "Nuova versione disponibile" sul sito (14/12/2026).
 /// Per accenderlo: ok del proprietario dopo una prova su un rilascio vero
@@ -43,8 +48,10 @@ const bool amaterasuMascotEnabled = amaterasuPreview;
 /// Collegamenti tra sezioni (prompt del 14/12/2026): gruppo "Dalla bucket
 /// list" in Ristoranti e Luoghi salvati, "Già in…" / "Trasforma in…" sulla
 /// card della bucket list, "Aggiungi a Shopping" nelle checklist. Per
-/// accenderli: regole di Firestore pubblicate e ok del proprietario.
-const bool amaterasuSectionLinksEnabled = false;
+/// accenderli: regole di Firestore pubblicate e ok del proprietario. Giro
+/// 11, I: le regole sono nella 2.0.0 pubblicata; acceso solo con le novità
+/// 2.1.0 (anteprima), spento nel sito vero finché Yato non lo vede.
+const bool amaterasuSectionLinksEnabled = amaterasu210;
 
 /// Spese v2 (prompt del 11/12/2026): nuova sezione Spese costruita accanto
 /// a quella attuale. Per accenderla: ok del proprietario (accesa in

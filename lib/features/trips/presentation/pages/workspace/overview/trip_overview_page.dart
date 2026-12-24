@@ -131,7 +131,9 @@ class _TripOverviewContent extends StatelessWidget {
               : null,
         ),
       if (phase == TripHomePhase.after) TripHomeAfterTiles(trip: trip),
-      TripHomeDebtsTile(tripId: trip.id, after: phase == TripHomePhase.after),
+      // Giro 11 (L, D15): no accounts card with a single traveller.
+      if (!amaterasuPiccoli210Enabled || trip.memberUids.length > 1)
+        TripHomeDebtsTile(tripId: trip.id, after: phase == TripHomePhase.after),
       if (phase != TripHomePhase.after)
         TripHomeMoneyTiles(
           tripId: trip.id,

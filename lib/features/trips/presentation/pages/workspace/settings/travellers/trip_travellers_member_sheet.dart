@@ -12,7 +12,11 @@ class _MemberDetailsSheet extends StatelessWidget {
     required this.onEdit,
     required this.onRemove,
     this.embedded = false,
+    this.roles,
   });
+
+  /// Giro 11 (G): role change and passing the organiser role.
+  final Widget? roles;
 
   final TripMember member;
   final bool isCurrentUser;
@@ -30,7 +34,9 @@ class _MemberDetailsSheet extends StatelessWidget {
 
     final profile = member.organizationalProfile;
 
-    final role = amaterasuSpacesV2Enabled
+    final role = amaterasuRuoliEnabled
+        ? tripMemberRoleName(l10n, member)
+        : amaterasuSpacesV2Enabled
         ? (member.isAdmin
               ? l10n.tripTravellersOwnerName
               : l10n.tripTravellersTravelerName)
@@ -104,6 +110,7 @@ class _MemberDetailsSheet extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AmaterasuSpacing.legacy18),
+        ?roles,
         if (embedded)
           _panelActions(l10n)
         else ...[

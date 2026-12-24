@@ -1,5 +1,7 @@
 import {createHash} from "crypto";
 
+import {tripCan} from "../shared/trip-permissions";
+
 /**
  * Creates the SHA-256 hash stored for an invitation token.
  *
@@ -25,15 +27,25 @@ export function canManageTripInvitations(
   tripData: {
     ownerUid?: unknown;
     memberUids?: unknown;
+    viewerUids?: unknown;
   } | undefined,
   uid: string,
 ): boolean {
-  if (tripData?.ownerUid === uid) {
-    return true;
-  }
+  // Giro 11 (G, 2.1.0): only the organiser creates and revokes links.
+  return tripCan(tripData, uid, "invite");
+}
 
-  const memberUids = tripData?.memberUids;
-
-  return Array.isArray(memberUids) &&
-    memberUids.includes(uid);
+/**
+ * Whether a member may read the state of the invitation link (any
+ * member: the 2.0.1 app reads it on the Travellers page).
+ *
+ * @param {Object|undefined} tripData Trip document data.
+ * @param {string} uid Authenticated user UID.
+ * @return {boolean} Whether the user is a member.
+ */
+export function canReadTripInviteStatus(
+  tripData: Parameters<typeof tripCan>[0],
+  uid: string,
+): boolean {
+  return tripCan(tripData, uid, "view");
 }

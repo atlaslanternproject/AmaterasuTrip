@@ -75,7 +75,7 @@ void main() {
     _phone(tester);
     await tester.pumpWidget(
       _app(
-        HomePage(today: home.today),
+        HomePage(today: home.today.add(const Duration(hours: 10))),
         overrides: [
           userTripsProvider.overrideWith(
             (ref) => Stream.value([

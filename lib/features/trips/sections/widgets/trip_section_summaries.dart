@@ -71,7 +71,9 @@ abstract final class TripSectionSummaries {
   static String shopping(AppLocalizations l10n, List<TripShoppingItem> l) =>
       // Ottavo giro, blocco G: "1 comprata" in the singular.
       amaterasuBugStatiEnabled
-      ? l10n.sectionsSummaryShoppingV2(
+      ? (amaterasuPiccoli210Enabled
+            ? l10n.sectionsSummaryShopping210
+            : l10n.sectionsSummaryShoppingV2)(
           l.length,
           // Nono giro, blocco A (G8): counted like the card shows it.
           l

@@ -1,7 +1,7 @@
 import {getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {noteAppCheck} from "../shared/app-check-monitor";
-import {canManageTripInvitations} from "./trip-invite-helpers";
+import {canReadTripInviteStatus} from "./trip-invite-helpers";
 
 const db = getFirestore();
 
@@ -49,7 +49,7 @@ export const getTripInviteStatus = onCall(async (request) => {
 
   const tripData = tripSnapshot.data();
 
-  if (!canManageTripInvitations(tripData, uid)) {
+  if (!canReadTripInviteStatus(tripData, uid)) {
     throw new HttpsError(
       "permission-denied",
       "Only trip members can view invitation status.",

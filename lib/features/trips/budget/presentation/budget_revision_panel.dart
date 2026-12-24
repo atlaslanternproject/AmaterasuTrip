@@ -12,6 +12,9 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'budget_api.dart';
+import 'budget_expense_receipt.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 import 'budget_people.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_revision_rule.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -156,6 +159,9 @@ class _BudgetRevisionPanelState extends State<BudgetRevisionPanel> {
                           ),
                         ),
                       ),
+
+                    // Giro 12 (A): receipt without approval.
+                    if (amaterasuRicevutaModificaEnabled) _receipt(canPropose),
 
                     for (final doc in pending) ...[
                       Builder(

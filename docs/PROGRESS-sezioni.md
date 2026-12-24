@@ -10,6 +10,98 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 12 = 2.1.0 completata e pubblicata (prompt in docs/v2.0.0/PROMPT-GIRO12.md)
+
+### C - Privacy dei link (v21/privacy-link, 2.1.0+248)
+Esiste già? L'informativa pubblica (hosting/privacy, it/en) sì, senza link
+leggibili, contatore e Drive; nell'app la Privacy apre quella pagina.
+Aggiunte le sezioni 7.3-7.5 (stessi testi in app, voce "Link, tentativi e
+file su Drive", un test controlla che siano identici) e la data 24/12/2026.
+Il contatore linkAttempts ora ha expiresAt (24 ore dopo l'ultimo tentativo)
+e una regola TTL in firestore.indexes.json (fieldOverrides): si pubblica
+con firestore:indexes. Test: roles-and-links.emulator.cjs (solo impronta,
+scade in 24 ore), privacy_links_card_test.
+
+### B - Drive per tutti (v21/drive-per-tutti, 2.1.0+247)
+Esiste già? "Aggiungi un file" (H) solo per l'Organizzatore, con
+sottocartelle cercate per nome. Con drive.file chi non ha creato la cartella
+non la vede: cercare per nome creerebbe doppioni. Quindi: l'Organizzatore
+con "Condividi la cartella" prepara Spese/Ricordi/Prenotazioni e ne salva
+gli id dal server (saveTripDriveFolders, cloudArchive.subfolderIds; cambiando
+cartella spariscono); gli altri in "Può modificare" scelgono quelle cartelle
+una volta nel Picker (stesso id controllato) e non creano mai cartelle;
+Ricordi senza sottocartella del giorno (il nome del file ha la data).
+"Collega la cartella" (H4) per la cartella solo-link. CSP già sufficiente.
+Test: trip-drive-folders (node + emulatore), drive_shared_logic_test,
+drive_per_tutti_test. NON provato con due account Google veri.
+
+### A - Ricevuta in Modifica spesa (v21/ricevuta-in-modifica, 2.1.0+246)
+Esiste già? Il campo link della spesa e "Aggiungi un file" (Nuova spesa)
+sì; nessun modo di cambiarlo dopo. Nuova function piccola
+setBudgetExpenseReceipt (solo tripId, expenseId, link https; chi ha creato
+la spesa o l'Organizzatore, mai Solo lettura), che scrive solo "link" e
+una voce in receiptLog: lo Storico (Audit Trail > Spese) la mostra.
+Nessuna regola cambiata (le sottoraccolte delle spese le scrive solo il
+server). In app: riquadro "Ricevuta" in "Modifiche e approvazioni"
+(BudgetExpenseReceipt, stesso campo e stesso TripDriveUploadButton di
+Nuova spesa, più Apri e Togli). Test: budget-expense-receipt.test.cjs,
+budget-expense-receipt.emulator.cjs, budget_expense_receipt_test.
+
+## Giro 11, Parte 2 = 2.1.0 (dietro amaterasu_flags_210.dart, spenti)
+
+### M - Ricontrollo tavole (v21/ricontrollo-tavole, 2.1.0+245)
+Esiste già? Il passo a passi (AmaterasuStepper) e i titoli dei blocchi
+c'erano: aggiunta solo una tabella blocco -> domanda in un file nuovo
+(trip_section_step_questions.dart), dietro amaterasuTavole210Enabled.
+Indietro/Avanti in OverflowBar (uguali se c'è spazio). "Cosa si vede"
+nel link di sola lettura. Test: trip_section_step_questions_test,
+readable_links_test.
+
+### L - Piccoli (v21/piccoli, 2.1.0+244)
+Esiste già? Molti punti di VERIFICA-168 risultavano già fatti (parte 1,
+giro 8, K): segnati nel file. Nuovo dietro amaterasuPiccoli210Enabled:
+saluto dopo mezzanotte, "Alloggi" in Cerca/PDF/note, "Aggiungi idea",
+testi di Checklist vuota, Shopping e aeroporto, niente card dei conti con
+un solo viaggiatore. Test: piccoli_210_test e i 3 test con i testi vecchi.
+
+### K - Cose saltate (v21/cose-saltate, 2.1.0+243)
+Esiste già? Info paese già divisa in Prima di partire / Sul posto / Aiuto;
+note automatiche (taxi, emergenze) già fatte. Nuovo dietro
+amaterasuCoseSaltateEnabled: voce Cartella Drive, Bucket/Checklist/Note
+nel PDF (solo condivise), frase del taxi e frasi utili in giapponese.
+Test: cose_saltate_test, trip_pdf_parts_test.
+
+### J - Link leggibili (v21/link-leggibili, 2.1.0+242)
+Esiste già? Invito con codice lungo (/invite/, resta com'è). Nuovo:
+functions in functions/src/trip-links (non pubblicate), pagine /invito,
+/vedi e "Link leggibili" dietro amaterasuLinkLeggibiliEnabled.
+Test: roles-and-links.emulator.cjs, link-helpers.test.cjs,
+readable-links.test.mjs (regole), readable_links_test (390 px, 200%).
+
+### I - Collegamenti (v21/collegamenti, 2.1.0+241)
+Esiste già? Sì, tutto (1.124.0-1.125.0) dietro amaterasuSectionLinksEnabled;
+regole nel tag v2.0.0 pubblicato. Ora = amaterasu210 (solo anteprima).
+Nuovo: "Trasforma" e "Aggiungi a Shopping" nascosti a Solo lettura.
+Test: collegamenti_210_test (390 px al 100% e 200%, Solo lettura).
+
+### H - Drive automatico (v21/drive-automatico, 2.1.0+240)
+Esiste già? Sì: GoogleDriveArchiveService (crea la cartella, permesso
+drive.file), AmaterasuLinksDraft, TripSectionLinksBlock, campo ricevuta di
+Spese v2, confirmAmaterasuAction. Nuovo: amaterasuPickFile (web),
+google_drive_upload_part (sottocartelle con DriveFolderLock, consenso solo
+se serve), TripDriveUploadButton unico per Spese, Ricordi, Prenotazioni e
+Trasporti. Test: drive_upload_test (390 px al 100% e 200%). Corrette le
+regole di G (limite di 1000 operazioni sul trasporto con 3 fermate).
+
+### G - Ruoli e privilegi (v21/ruoli-privilegi, 2.1.0+239)
+Esiste già? Sì: TripAccessPolicy (app), isTripMember (functions e
+regole), members/{uid}.role. Nuovo: tabella unica shared/trip-permissions.json
+con i suoi tre gemelli (Dart, TS, regole) e i test che li confrontano;
+viewerUids nel viaggio (chi manca = Può modificare, nessun dato da
+cambiare); functions setTripMemberRole e transferTripOwnership; pagina
+Ruoli e privilegi; TripCanGate per i "+". Test: trip_roles_test,
+trip-permissions.test.cjs, rules-tests/sections/roles.test.mjs.
+
 ## Giro 11 (23/12/2026), Parte 1 = 2.0.1
 
 ### F - Ultimi 6 (fix/ultimi-6, 2.0.1+238)

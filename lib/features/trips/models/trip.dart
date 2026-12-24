@@ -55,6 +55,7 @@ class Trip {
     this.description,
     required this.ownerUid,
     this.memberUids = const <String>[],
+    this.viewerUids = const <String>[],
     required this.status,
     required this.createdAt,
     required this.updatedAt,
@@ -85,6 +86,10 @@ class Trip {
   final String? description;
   final String ownerUid;
   final List<String> memberUids;
+
+  /// Giro 11 (G, 2.1.0): members in "Solo lettura" (written by the
+  /// server only; missing = may edit).
+  final List<String> viewerUids;
   final TripStatus status;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -145,6 +150,9 @@ class Trip {
       description: data['description'] as String?,
       ownerUid: data['ownerUid'] as String? ?? '',
       memberUids: (data['memberUids'] as List<dynamic>? ?? const <dynamic>[])
+          .whereType<String>()
+          .toList(growable: false),
+      viewerUids: (data['viewerUids'] as List<dynamic>? ?? const <dynamic>[])
           .whereType<String>()
           .toList(growable: false),
       status: _tripStatusFromString(data['status'] as String?),

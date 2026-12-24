@@ -1,0 +1,17 @@
+{
+  "_comment": "Tabella UNICA dei permessi nel viaggio (giro 11, blocco G, 2.1.0). La leggono i test dell'app (test/features/trips/access), delle functions (functions/test/trip-permissions.test.cjs) e delle regole (rules-tests/sections/roles.test.mjs). organizer = chi ha creato il viaggio (ownerUid), uno solo; editor = Puo' modificare (tutti gli altri, anche senza ruolo salvato); viewer = Solo lettura (uid in viewerUids del viaggio).",
+  "roles": ["organizer", "editor", "viewer"],
+  "actions": {
+    "view": ["organizer", "editor", "viewer"],
+    "addEdit": ["organizer", "editor"],
+    "deleteOwn": ["organizer", "editor"],
+    "deleteOthers": ["organizer"],
+    "addExpense": ["organizer", "editor"],
+    "decideExpenseChanges": ["organizer"],
+    "invite": ["organizer"],
+    "changeRoles": ["organizer"],
+    "tripSettings": ["organizer"],
+    "closeDeleteTrip": ["organizer"],
+    "exportReport": ["organizer", "editor", "viewer"]
+  }
+}

@@ -16,6 +16,8 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_list_page.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'trip_section_add_choices.dart';
 import 'trip_section_empty.dart';
 import 'trip_section_header.dart';
@@ -86,16 +88,20 @@ class TripSectionScaffold<T> extends ConsumerWidget {
         : this.onAdd;
     // Redraw when the appearance choices change (date and time formats).
     ref.watch(amaterasuAppearanceProvider);
+    // Giro 11 (G, 2.1.0): "Solo lettura" does not see Aggiungi.
+    final canAdd = ref.watch(tripCanProvider((tripId, TripAction.addEdit)));
     final header = TripSectionHeader(
       tripId: tripId,
       title: title,
       subtitle: _summaryOf(),
-      action: amaterasuHeaderAdd(
-        context,
-        keyPrefix: keyPrefix,
-        label: addLabel,
-        onAdd: onAdd,
-      ),
+      action: canAdd
+          ? amaterasuHeaderAdd(
+              context,
+              keyPrefix: keyPrefix,
+              label: addLabel,
+              onAdd: onAdd,
+            )
+          : null,
     );
     // The common list page (quinto giro, blocco E): same look as before.
     return AmaterasuListPage<T>(
@@ -105,13 +111,15 @@ class TripSectionScaffold<T> extends ConsumerWidget {
       bodyWhenEmpty: bodyWhenEmpty,
       items: items,
       errorText: l10n.sectionsLoadError,
-      onAdd: onAdd,
-      floatingAdd: amaterasuFloatingAdd(
-        context,
-        keyPrefix: keyPrefix,
-        label: addLabel,
-        onAdd: onAdd,
-      ),
+      onAdd: canAdd ? onAdd : null,
+      floatingAdd: canAdd
+          ? amaterasuFloatingAdd(
+              context,
+              keyPrefix: keyPrefix,
+              label: addLabel,
+              onAdd: onAdd,
+            )
+          : null,
       maxWidth: amaterasuCardGridEnabled
           ? AmaterasuLayout.wideMaxWidth
           : AmaterasuLayout.listMaxWidth,

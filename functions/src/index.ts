@@ -24,6 +24,17 @@ export {
   saveMyTripOrganizationalProfile,
 } from "./trip-members/save-my-trip-organizational-profile";
 export {removeTripMember} from "./trip-members/remove-trip-member";
+export {setTripMemberRole} from "./trip-members/set-trip-member-role";
+export {
+  transferTripOwnership,
+} from "./trip-members/transfer-trip-ownership";
+// Giro 11, J (2.1.0): inviti leggibili e link di sola lettura.
+export {createReadableLink} from "./trip-links/create-readable-link";
+export {revokeReadableLink} from "./trip-links/revoke-readable-link";
+export {getReadableLinks} from "./trip-links/get-readable-links";
+export {requestTripJoin} from "./trip-links/request-trip-join";
+export {decideTripJoin} from "./trip-links/decide-trip-join";
+export {getTripView} from "./trip-links/get-trip-view";
 
 export {
   setTripStatus,
@@ -32,6 +43,9 @@ export {
 export {
   updateTripCloudArchive,
 } from "./trip-management/update-trip-cloud-archive";
+
+// Giro 12 (B): ids of the Spese, Ricordi and Prenotazioni subfolders.
+export {saveTripDriveFolders} from "./trip-management/save-trip-drive-folders";
 
 export {
   duplicateTrip,
@@ -81,6 +95,9 @@ export {
   voidBudgetPayment,
   setBudgetPrivateExpenseSource,
 } from "./budget/budget-functions";
+
+// Giro 12 (A): receipt of a shared expense, no revision needed.
+export {setBudgetExpenseReceipt} from "./budget/budget-expense-receipt";
 
 // Weather of the trip destination (v1.50.0), shared cache per trip.
 export {getTripWeather} from "./weather/get-trip-weather";

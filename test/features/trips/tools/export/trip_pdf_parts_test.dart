@@ -1,6 +1,7 @@
 // Test della scelta a spunte del PDF (blocco F): pacchetti pronti, parti
 // escluse dal report e colonna dei codici spenta.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaterasutrip/features/trips/tools/export/trip_export_data.dart';
@@ -29,7 +30,7 @@ String _html({Set<TripPdfPart>? parts, bool codes = true}) =>
 
 void main() {
   test('pacchetti', () {
-    expect(tripPdfPackOf(TripPdfPack.all).$1, TripPdfPart.values.toSet());
+    expect(tripPdfPackOf(TripPdfPack.all).$1, tripPdfVisibleParts.toSet());
     final (parts, expenses) = tripPdfPackOf(TripPdfPack.expenses);
     expect(parts, isEmpty);
     expect(expenses, isTrue);
@@ -56,6 +57,13 @@ void main() {
       escape: (s) => s,
     );
     expect(intro, contains('15 giorni'));
-    expect(intro, contains('Contiene: Hotel e alloggi'));
+    expect(
+      intro,
+      contains(
+        amaterasuPiccoli210Enabled
+            ? 'Contiene: Alloggi'
+            : 'Contiene: Hotel e alloggi',
+      ),
+    );
   });
 }

@@ -154,7 +154,14 @@ void main() {
     } else {
       expect(find.textContaining('Check-in apre tra'), findsNWidgets(2));
     }
-    expect(find.text('Arriva in aeroporto entro le 08:00'), findsOneWidget);
+    expect(
+      find.text(
+        amaterasuPiccoli210Enabled
+            ? 'Essere in aeroporto entro le 08:00'
+            : 'Arriva in aeroporto entro le 08:00',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Stato del volo'), findsNWidgets(2));
   });
 

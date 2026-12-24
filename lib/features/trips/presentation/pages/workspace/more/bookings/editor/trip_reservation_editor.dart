@@ -191,6 +191,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
           keyPrefix: 'reservation',
           draft: _draft.links,
           onChanged: _changed,
+          upload: _draft.driveUpload(widget.tripId),
         ),
       ],
     );

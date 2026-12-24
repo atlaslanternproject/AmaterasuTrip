@@ -33,6 +33,20 @@ class AmaterasuLinksDraft {
 
   void add() => rows.add(TextEditingController());
 
+  /// Puts [link] in the first empty row, or in a new one (blocco H: the
+  /// link of a file just uploaded to Drive). False when full.
+  bool put(String link) {
+    for (final row in rows) {
+      if (row.text.trim().isEmpty) {
+        row.text = link;
+        return true;
+      }
+    }
+    if (rows.length >= max) return false;
+    rows.add(TextEditingController(text: link));
+    return true;
+  }
+
   void removeAt(int index) {
     final removed = rows.removeAt(index);
     // Disposed after the frame that still shows it.

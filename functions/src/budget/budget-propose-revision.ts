@@ -21,7 +21,9 @@ export const proposeBudgetRevision = onCall(
     const proposalRef = ref.collection("proposals").doc(proposalId);
 
     await db.runTransaction(async (tx) => {
-      const active = await checkBudgetMembership(tx, tripId, uid);
+      const active = await checkBudgetMembership(
+        tx, tripId, uid, "addExpense",
+      );
       const expense = await tx.get(ref);
       const existing = await tx.get(proposalRef);
 

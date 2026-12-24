@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_consent_page.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_export_page.dart';
+import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_links_card.dart';
 import 'package:amaterasutrip/features/settings/presentation/pages/privacy/privacy_permissions_page.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -139,6 +140,11 @@ class _PrivacyPageState extends State<PrivacyPage> {
             permissions,
             AmaterasuGroupLabel(l10n.privacyGroupData),
             export,
+            // Giro 12 (C): invites, read-only links, attempts, Drive files.
+            if (amaterasuPrivacyLinkEnabled) ...[
+              const SizedBox(height: AmaterasuSpacing.legacy10),
+              const PrivacyLinksCard(),
+            ],
             AmaterasuGroupLabel(l10n.privacyGroupRules),
             compliance,
             const SizedBox(height: AmaterasuSpacing.legacy10),
@@ -151,6 +157,10 @@ class _PrivacyPageState extends State<PrivacyPage> {
             consent,
             const SizedBox(height: AmaterasuSpacing.legacy10),
             export,
+            if (amaterasuPrivacyLinkEnabled) ...[
+              const SizedBox(height: AmaterasuSpacing.legacy10),
+              const PrivacyLinksCard(),
+            ],
             const SizedBox(height: AmaterasuSpacing.legacy10),
             compliance,
           ],

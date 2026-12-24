@@ -23,8 +23,12 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'home_next_trip.dart';
 
-/// "Buongiorno" until 12, "Buon pomeriggio" until 18, then "Buonasera".
-String homeGreetingOf(AppLocalizations l10n, DateTime now) => now.hour < 12
+/// "Buongiorno" until 12, "Buon pomeriggio" until 18, then "Buonasera";
+/// giro 11 (L, S2): before 5 in the night still "Buonasera".
+String homeGreetingOf(AppLocalizations l10n, DateTime now) =>
+    amaterasuPiccoli210Enabled && now.hour < 5
+    ? l10n.homeGoodEvening
+    : now.hour < 12
     ? l10n.homeGoodMorning
     : now.hour < 18
     ? l10n.homeGoodAfternoon

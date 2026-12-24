@@ -12,6 +12,8 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_recent.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_bucket_transform.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -32,7 +34,9 @@ class TripBucketGroup extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final items = ref.watch(tripBucketItemsProvider(tripId)).asData?.value;
     final done = ref.watch(tripBucketTransformsProvider(tripId)).asData?.value;
-    if (items == null || done == null) return const SizedBox.shrink();
+    // Read only (2.1.0): the group only offers "Trasforma".
+    final can = ref.watch(tripCanProvider((tripId, TripAction.addEdit)));
+    if (items == null || done == null || !can) return const SizedBox.shrink();
     final shown = [
       for (final i in items)
         if (tripBucketTargetOf(i) == target && !done.containsKey(i.id)) i,

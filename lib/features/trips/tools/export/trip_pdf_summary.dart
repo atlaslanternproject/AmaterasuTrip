@@ -3,6 +3,7 @@
 // ristoranti prenotati in ordine di data (annullati esclusi) e i link dei
 // ricordi (cartella del viaggio e album). Solo testo HTML, nessun dato salvato.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/files/amaterasu_print_page.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/widgets/trip_transport_labels.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_booking_status.dart';
@@ -13,6 +14,7 @@ import 'trip_pdf_parts.dart';
 import 'trip_pdf_cost_column.dart';
 import 'trip_pdf_costs.dart';
 import 'trip_pdf_trip.dart';
+import 'trip_pdf_lists.dart';
 
 export 'trip_pdf_trip.dart' show TripPdfTrip;
 
@@ -30,7 +32,9 @@ abstract final class TripPdfSummary {
     String intro = '',
     TripPdfCosts? costs,
   }) {
-    bool want(TripPdfPart p) => parts == null || parts.contains(p);
+    bool want(TripPdfPart p) =>
+        (parts == null && tripPdfVisibleParts.contains(p)) ||
+        (parts?.contains(p) ?? false);
     String when(DateTime? day, String? time) => day == null
         ? ''
         : [dayOf(day), if (time != null) timeOf(time)].join(' ');
@@ -56,7 +60,7 @@ abstract final class TripPdfSummary {
           ..sort((a, b) => a.checkInDate.compareTo(b.checkInDate));
     table(
       TripPdfPart.stays,
-      l10n.tripMoreHotels,
+      amaterasuPiccoli210Enabled ? l10n.tripStaysShort : l10n.tripMoreHotels,
       [
         l10n.exportPdfName,
         'Check-in',
@@ -182,6 +186,7 @@ abstract final class TripPdfSummary {
     if (want(TripPdfPart.memories)) {
       out.write(tripPdfMemories(trip, data.memories, l10n));
     }
+    out.write(tripPdfLists(data, l10n, want));
     // Spese v2: il report spese in coda (HTML già protetto da chi lo scrive).
     out.write(extra);
     return amaterasuPrintPage(

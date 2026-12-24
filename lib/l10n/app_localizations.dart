@@ -17344,6 +17344,882 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, select, 1{first link} 2{second link} 3{third link} 4{fourth link} other{another link}}'**
   String sectionsLinkNthL(String n);
+
+  /// No description provided for @tripRolesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles and permissions'**
+  String get tripRolesTitle;
+
+  /// No description provided for @tripRolesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What everyone can do in the trip'**
+  String get tripRolesSubtitle;
+
+  /// No description provided for @tripRolesOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser'**
+  String get tripRolesOrganizer;
+
+  /// No description provided for @tripRolesEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Can edit'**
+  String get tripRolesEditor;
+
+  /// No description provided for @tripRolesViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get tripRolesViewer;
+
+  /// No description provided for @tripRolesOneOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'A trip always has one organiser. They can pass the role to someone else before leaving.'**
+  String get tripRolesOneOrganizer;
+
+  /// No description provided for @tripRolesActView.
+  ///
+  /// In en, this message translates to:
+  /// **'See the whole trip'**
+  String get tripRolesActView;
+
+  /// No description provided for @tripRolesActAddEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add and edit items'**
+  String get tripRolesActAddEdit;
+
+  /// No description provided for @tripRolesActDeleteOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete own items'**
+  String get tripRolesActDeleteOwn;
+
+  /// No description provided for @tripRolesActDeleteOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete items of others'**
+  String get tripRolesActDeleteOthers;
+
+  /// No description provided for @tripRolesActAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expenses'**
+  String get tripRolesActAddExpense;
+
+  /// No description provided for @tripRolesActDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide changes to expenses'**
+  String get tripRolesActDecide;
+
+  /// No description provided for @tripRolesActInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get tripRolesActInvite;
+
+  /// No description provided for @tripRolesActRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Change roles'**
+  String get tripRolesActRoles;
+
+  /// No description provided for @tripRolesActSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip settings'**
+  String get tripRolesActSettings;
+
+  /// No description provided for @tripRolesActClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close or delete the trip'**
+  String get tripRolesActClose;
+
+  /// No description provided for @tripRolesActExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the report'**
+  String get tripRolesActExport;
+
+  /// No description provided for @tripRolesYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get tripRolesYes;
+
+  /// No description provided for @tripRolesNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get tripRolesNo;
+
+  /// No description provided for @tripRolesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles and permissions'**
+  String get tripRolesOpen;
+
+  /// No description provided for @tripRolesChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role of {name}'**
+  String tripRolesChooseTitle(String name);
+
+  /// No description provided for @tripRolesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Role changed.'**
+  String get tripRolesChanged;
+
+  /// No description provided for @tripRolesPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the organiser role'**
+  String get tripRolesPass;
+
+  /// No description provided for @tripRolesPassConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will become the organiser and you will be able to edit. Continue?'**
+  String tripRolesPassConfirm(String name);
+
+  /// No description provided for @tripRolesPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'The organiser is now {name}.'**
+  String tripRolesPassed(String name);
+
+  /// No description provided for @tripRolesError.
+  ///
+  /// In en, this message translates to:
+  /// **'The role could not be changed. Try again.'**
+  String get tripRolesError;
+
+  /// No description provided for @driveUploadAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a file (photo or PDF)'**
+  String get driveUploadAdd;
+
+  /// No description provided for @driveUploadBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading to Drive…'**
+  String get driveUploadBusy;
+
+  /// No description provided for @driveUploadDone.
+  ///
+  /// In en, this message translates to:
+  /// **'File uploaded to the trip Drive folder.'**
+  String get driveUploadDone;
+
+  /// No description provided for @driveUploadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get driveUploadFailedTitle;
+
+  /// No description provided for @driveUploadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.'**
+  String get driveUploadFailedBody;
+
+  /// No description provided for @driveUploadRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get driveUploadRetry;
+
+  /// No description provided for @driveUploadPasteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link'**
+  String get driveUploadPasteLink;
+
+  /// No description provided for @driveUploadLinkOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.'**
+  String get driveUploadLinkOnce;
+
+  /// No description provided for @driveUploadKeepsFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files you uploaded to the Drive folder stay there: the app does not delete them.'**
+  String get driveUploadKeepsFiles;
+
+  /// No description provided for @readableLinksOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable links'**
+  String get readableLinksOpen;
+
+  /// No description provided for @readableLinksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An invite with easy words and a read-only link'**
+  String get readableLinksSubtitle;
+
+  /// No description provided for @readableLinksInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable invite'**
+  String get readableLinksInviteTitle;
+
+  /// No description provided for @readableLinksInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever opens it asks to join and you approve. It does not expire: you can regenerate or revoke it.'**
+  String get readableLinksInviteHint;
+
+  /// No description provided for @readableLinksCreateInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the invite'**
+  String get readableLinksCreateInvite;
+
+  /// No description provided for @readableLinksRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get readableLinksRegenerate;
+
+  /// No description provided for @readableLinksRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get readableLinksRevoke;
+
+  /// No description provided for @readableLinksCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get readableLinksCopy;
+
+  /// No description provided for @readableLinksCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied.'**
+  String get readableLinksCopied;
+
+  /// No description provided for @readableLinksRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking to join'**
+  String get readableLinksRequestsTitle;
+
+  /// No description provided for @readableLinksNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests.'**
+  String get readableLinksNoRequests;
+
+  /// No description provided for @readableLinksApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get readableLinksApprove;
+
+  /// No description provided for @readableLinksReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get readableLinksReject;
+
+  /// No description provided for @readableLinksViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only link'**
+  String get readableLinksViewTitle;
+
+  /// No description provided for @readableLinksViewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens without an account. Expenses and notes are never in it.'**
+  String get readableLinksViewHint;
+
+  /// No description provided for @readableLinksPartItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Itinerary'**
+  String get readableLinksPartItinerary;
+
+  /// No description provided for @readableLinksPartStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays and transport'**
+  String get readableLinksPartStays;
+
+  /// No description provided for @readableLinksPartBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list'**
+  String get readableLinksPartBucket;
+
+  /// No description provided for @readableLinksPartCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking codes'**
+  String get readableLinksPartCodes;
+
+  /// No description provided for @readableLinksCreateView.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the link'**
+  String get readableLinksCreateView;
+
+  /// No description provided for @readableLinksNewView.
+  ///
+  /// In en, this message translates to:
+  /// **'New link with these parts'**
+  String get readableLinksNewView;
+
+  /// No description provided for @readableLinksDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off link'**
+  String get readableLinksDisable;
+
+  /// No description provided for @readableLinksOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the link?'**
+  String get readableLinksOffTitle;
+
+  /// No description provided for @readableLinksOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People with this link will not be able to use it any more.'**
+  String get readableLinksOffBody;
+
+  /// No description provided for @readableLinksError.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get readableLinksError;
+
+  /// No description provided for @readableInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip invite'**
+  String get readableInviteTitle;
+
+  /// No description provided for @readableInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join: the organiser gets the request and approves you.'**
+  String get readableInviteBody;
+
+  /// No description provided for @readableInviteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get readableInviteAsk;
+
+  /// No description provided for @readableInviteLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to ask to join'**
+  String get readableInviteLogin;
+
+  /// No description provided for @readableInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent for “{name}”. When the organiser approves you, the trip shows up among yours.'**
+  String readableInviteSent(String name);
+
+  /// No description provided for @readableInviteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite does not exist or is no longer active.'**
+  String get readableInviteNotFound;
+
+  /// No description provided for @readableInviteAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in this trip.'**
+  String get readableInviteAlready;
+
+  /// No description provided for @readableInviteTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in an hour.'**
+  String get readableInviteTooMany;
+
+  /// No description provided for @tripViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only trip'**
+  String get tripViewTitle;
+
+  /// No description provided for @tripViewNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This link does not exist or was turned off.'**
+  String get tripViewNotFound;
+
+  /// No description provided for @tripViewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show.'**
+  String get tripViewEmpty;
+
+  /// No description provided for @tripSettingsDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get tripSettingsDrive;
+
+  /// No description provided for @tripSettingsDriveShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Open, link or change the trip folder'**
+  String get tripSettingsDriveShort;
+
+  /// No description provided for @exportPartBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to do, with the city'**
+  String get exportPartBucket;
+
+  /// No description provided for @exportPartChecklists.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared lists, with the items already done'**
+  String get exportPartChecklists;
+
+  /// No description provided for @exportPartNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared notes (not the private ones)'**
+  String get exportPartNotes;
+
+  /// No description provided for @exportPdfBucketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket list'**
+  String get exportPdfBucketTitle;
+
+  /// No description provided for @noteAutoTaxiJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)'**
+  String get noteAutoTaxiJapanese;
+
+  /// No description provided for @noteAutoPhrasesJpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful Japanese phrases'**
+  String get noteAutoPhrasesJpTitle;
+
+  /// No description provided for @noteAutoPhrasesJpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!'**
+  String get noteAutoPhrasesJpBody;
+
+  /// No description provided for @noteAutoPhrasesJpSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on trips to Japan · written by hand'**
+  String get noteAutoPhrasesJpSource;
+
+  /// No description provided for @checklistEmpty210.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet: tap + and pick a ready template, like Packing.'**
+  String get checklistEmpty210;
+
+  /// No description provided for @bucketAdd210.
+  ///
+  /// In en, this message translates to:
+  /// **'Add idea'**
+  String get bucketAdd210;
+
+  /// No description provided for @transportAirportBy210.
+  ///
+  /// In en, this message translates to:
+  /// **'Be at the airport by {time}'**
+  String transportAirportBy210(String time);
+
+  /// No description provided for @sectionsSummaryShopping210.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}} · {other} bought'**
+  String sectionsSummaryShopping210(int count, int other);
+
+  /// No description provided for @itineraryBlockWhatQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you doing?'**
+  String get itineraryBlockWhatQ;
+
+  /// No description provided for @itineraryBlockWhenQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When?'**
+  String get itineraryBlockWhenQ;
+
+  /// No description provided for @itineraryBlockWhereQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where?'**
+  String get itineraryBlockWhereQ;
+
+  /// No description provided for @sectionsBlockCostQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Roughly how much?'**
+  String get sectionsBlockCostQ;
+
+  /// No description provided for @sectionsBlockStatusQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you at?'**
+  String get sectionsBlockStatusQ;
+
+  /// No description provided for @transportBlockTypeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you travelling?'**
+  String get transportBlockTypeQ;
+
+  /// No description provided for @transportBlockRouteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'From where to where?'**
+  String get transportBlockRouteQ;
+
+  /// No description provided for @transportBlockTimesQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you leave and arrive?'**
+  String get transportBlockTimesQ;
+
+  /// No description provided for @transportBlockServiceQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you travelling with?'**
+  String get transportBlockServiceQ;
+
+  /// No description provided for @transportBlockBookingQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked?'**
+  String get transportBlockBookingQ;
+
+  /// No description provided for @reservationBlockMainQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you book?'**
+  String get reservationBlockMainQ;
+
+  /// No description provided for @reservationBlockWhenWhereQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When and where?'**
+  String get reservationBlockWhenWhereQ;
+
+  /// No description provided for @reservationBlockBookingQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming, and with which code?'**
+  String get reservationBlockBookingQ;
+
+  /// No description provided for @restaurantBlockPlaceQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the restaurant'**
+  String get restaurantBlockPlaceQ;
+
+  /// No description provided for @restaurantBlockKindQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of place?'**
+  String get restaurantBlockKindQ;
+
+  /// No description provided for @restaurantBlockReservationQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked?'**
+  String get restaurantBlockReservationQ;
+
+  /// No description provided for @savedPlaceBlockPlaceQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the place'**
+  String get savedPlaceBlockPlaceQ;
+
+  /// No description provided for @savedPlaceBlockCategoryQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of place?'**
+  String get savedPlaceBlockCategoryQ;
+
+  /// No description provided for @savedPlaceBlockVisitQ.
+  ///
+  /// In en, this message translates to:
+  /// **'When are you going?'**
+  String get savedPlaceBlockVisitQ;
+
+  /// No description provided for @shoppingBlockItemQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you buying, and for whom?'**
+  String get shoppingBlockItemQ;
+
+  /// No description provided for @packingBlockItemQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you bringing?'**
+  String get packingBlockItemQ;
+
+  /// No description provided for @memoryBlockKindQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of memory?'**
+  String get memoryBlockKindQ;
+
+  /// No description provided for @noteBlockTextQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to write?'**
+  String get noteBlockTextQ;
+
+  /// No description provided for @checklistBlockListQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Which list?'**
+  String get checklistBlockListQ;
+
+  /// No description provided for @readableLinksWhatShows.
+  ///
+  /// In en, this message translates to:
+  /// **'What is shown'**
+  String get readableLinksWhatShows;
+
+  /// No description provided for @budgetReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get budgetReceiptTitle;
+
+  /// No description provided for @budgetReceiptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt does not change the amounts: nobody needs to approve it.'**
+  String get budgetReceiptNote;
+
+  /// No description provided for @budgetReceiptSaveLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the link'**
+  String get budgetReceiptSaveLink;
+
+  /// No description provided for @budgetReceiptOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get budgetReceiptOpen;
+
+  /// No description provided for @budgetReceiptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get budgetReceiptRemove;
+
+  /// No description provided for @budgetReceiptRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the receipt?'**
+  String get budgetReceiptRemoveTitle;
+
+  /// No description provided for @budgetReceiptRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The expense does not change. The file stays in the Drive folder: the app only removes the link.'**
+  String get budgetReceiptRemoveBody;
+
+  /// No description provided for @budgetReceiptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt saved'**
+  String get budgetReceiptSaved;
+
+  /// No description provided for @budgetReceiptRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt removed'**
+  String get budgetReceiptRemoved;
+
+  /// No description provided for @budgetReceiptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the receipt. Try again.'**
+  String get budgetReceiptFailed;
+
+  /// No description provided for @budgetReceiptInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The link must start with https://'**
+  String get budgetReceiptInvalid;
+
+  /// No description provided for @budgetHistReceiptAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} added the receipt'**
+  String budgetHistReceiptAdded(String actor);
+
+  /// No description provided for @budgetHistReceiptRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} removed the receipt'**
+  String budgetHistReceiptRemoved(String actor);
+
+  /// No description provided for @drivePickIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the trip folder'**
+  String get drivePickIntroTitle;
+
+  /// No description provided for @drivePickIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first time: in Google Drive select “{folder}” and, if you see them, Spese, Ricordi and Prenotazioni. Then the app can put your files there.'**
+  String drivePickIntroBody(String folder);
+
+  /// No description provided for @drivePickIntroGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get drivePickIntroGo;
+
+  /// No description provided for @drivePickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the trip folder (only the first time)'**
+  String get drivePickTitle;
+
+  /// No description provided for @driveWrongFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not the trip folder'**
+  String get driveWrongFolderTitle;
+
+  /// No description provided for @driveWrongFolderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “{folder}”, the folder the organiser shared with you. If you cannot see it, ask them to share it.'**
+  String driveWrongFolderBody(String folder);
+
+  /// No description provided for @driveChooseAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose again'**
+  String get driveChooseAgain;
+
+  /// No description provided for @driveConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder (once)'**
+  String get driveConnectButton;
+
+  /// No description provided for @driveConnectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder linked: from now on files upload from here.'**
+  String get driveConnectDone;
+
+  /// No description provided for @driveConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link the folder. Try again, or paste a link.'**
+  String get driveConnectFailed;
+
+  /// No description provided for @driveShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the folder'**
+  String get driveShareTitle;
+
+  /// No description provided for @driveShareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive opens: tap Share and give the other travellers the Editor role.'**
+  String get driveShareSubtitle;
+
+  /// No description provided for @driveShareEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.'**
+  String get driveShareEmails;
+
+  /// No description provided for @driveShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare the folder. Try again.'**
+  String get driveShareFailed;
+
+  /// No description provided for @privacyLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Links, attempts and Drive files'**
+  String get privacyLinksTitle;
+
+  /// No description provided for @privacyLinksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is saved with invites, read-only links and uploaded files.'**
+  String get privacyLinksSubtitle;
+
+  /// No description provided for @privacyLinksInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite links, join requests and read-only links'**
+  String get privacyLinksInviteTitle;
+
+  /// No description provided for @privacyLinksInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.'**
+  String get privacyLinksInvite;
+
+  /// No description provided for @privacyLinksView.
+  ///
+  /// In en, this message translates to:
+  /// **'The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.'**
+  String get privacyLinksView;
+
+  /// No description provided for @privacyLinksAttemptsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong-attempt counter'**
+  String get privacyLinksAttemptsTitle;
+
+  /// No description provided for @privacyLinksAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.'**
+  String get privacyLinksAttempts;
+
+  /// No description provided for @privacyLinksDriveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Files uploaded to Google Drive'**
+  String get privacyLinksDriveTitle;
+
+  /// No description provided for @privacyLinksDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.'**
+  String get privacyLinksDrive;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

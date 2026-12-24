@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_field.dart';
 
+import 'package:amaterasutrip/features/trips/data/services/drive_upload_folders.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
 
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
@@ -166,6 +167,12 @@ class _TripTransportEditorState extends State<TripTransportEditor>
           keyPrefix: 'transport',
           draft: _draft.links,
           onChanged: _changed,
+          upload: TripSectionLinksUpload(
+            tripId: widget.tripId,
+            path: () => driveBookingsPath,
+            date: () => _draft.departureDate,
+            title: () => '${_draft.carrier.text} ${_draft.number.text}',
+          ),
         ),
       ],
     );

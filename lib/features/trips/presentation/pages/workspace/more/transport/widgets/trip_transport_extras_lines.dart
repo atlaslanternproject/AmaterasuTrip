@@ -117,7 +117,9 @@ List<TripSectionLine> tripTransportExtraLines(
     if (airport != null && item.isActive)
       TripSectionLine(
         Icons.flight_takeoff_rounded,
-        l10n.transportAirportBy(airport),
+        amaterasuPiccoli210Enabled
+            ? l10n.transportAirportBy210(airport)
+            : l10n.transportAirportBy(airport),
       ),
     if (extras.fuelPolicy case final fuel?)
       TripSectionLine(

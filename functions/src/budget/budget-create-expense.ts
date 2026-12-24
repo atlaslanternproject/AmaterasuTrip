@@ -120,7 +120,11 @@ export const createBudgetExpense = onCall(
       {};
 
     await db.runTransaction(async (tx) => {
-      const active = await checkBudgetMembership(tx, tripId, uid);
+      // Giro 11 (G): "Solo lettura" keeps its private expenses only.
+      const active = await checkBudgetMembership(
+        tx, tripId, uid,
+        visibility === "shared" ? "addExpense" : undefined,
+      );
       const existing = await tx.get(expenseRef);
 
       if (existing.exists) {

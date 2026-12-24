@@ -9,6 +9,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -44,11 +46,16 @@ class TripHotelsHeader extends StatelessWidget {
                 key: const Key('stays-summary'),
                 style: const TextStyle(color: AmaterasuColors.textSecondary),
               ),
-        action: amaterasuHeaderAdd(
-          context,
-          keyPrefix: 'stays',
-          label: l10n.staysAdd,
-          onAdd: onAdd,
+        // Giro 11 (G): not for "Solo lettura".
+        action: TripCanGate.wrap(
+          tripId,
+          TripAction.addEdit,
+          amaterasuHeaderAdd(
+            context,
+            keyPrefix: 'stays',
+            label: l10n.staysAdd,
+            onAdd: onAdd,
+          ),
         ),
       );
     }

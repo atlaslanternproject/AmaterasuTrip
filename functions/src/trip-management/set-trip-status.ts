@@ -8,9 +8,7 @@ import {
   onCall,
 } from "firebase-functions/v2/https";
 
-import {
-  isTripMember,
-} from "../shared/trip-access";
+import {tripCan} from "../shared/trip-permissions";
 import {noteAppCheck} from "../shared/app-check-monitor";
 
 const db = getFirestore();
@@ -75,10 +73,10 @@ export const setTripStatus = onCall(
     const tripData =
       tripSnapshot.data();
 
-    if (!isTripMember(tripData, uid)) {
+    if (!tripCan(tripData, uid, "closeDeleteTrip")) {
       throw new HttpsError(
         "permission-denied",
-        "Trip membership is required.",
+        "Only the organiser can do this.",
       );
     }
 

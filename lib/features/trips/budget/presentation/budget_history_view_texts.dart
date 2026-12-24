@@ -38,6 +38,10 @@ String budgetHistoryText(
       return l10n.b86EvCancelled(actor);
     case 'rateChanged':
       return l10n.b86EvRateChanged(actor, '${event.rate ?? '—'}');
+    case 'receiptAdded':
+      return l10n.budgetHistReceiptAdded(actor);
+    case 'receiptRemoved':
+      return l10n.budgetHistReceiptRemoved(actor);
     default:
       return l10n.b86EvUnknown;
   }
@@ -84,6 +88,11 @@ IconData budgetHistoryIcon(String type) {
       return (amaterasuRoundedIconsEnabled
           ? Icons.block_rounded
           : Icons.block_outlined);
+    case 'receiptAdded':
+    case 'receiptRemoved':
+      return (amaterasuRoundedIconsEnabled
+          ? Icons.receipt_long_rounded
+          : Icons.receipt_long_outlined);
     case 'rateChanged':
       return (amaterasuRoundedIconsEnabled
           ? Icons.currency_exchange_rounded

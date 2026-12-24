@@ -31,7 +31,9 @@
     return loader;
   }
 
-  globalThis.amaterasuDriveAuthorize = async clientId => {
+  // Blocco H: quiet = true chiede il consenso solo la prima volta (prompt
+  // vuoto); di serie resta il consenso esplicito di prima.
+  globalThis.amaterasuDriveAuthorize = async (clientId, quiet) => {
     const id = String(clientId || '').trim();
 
     if (!id) {
@@ -56,7 +58,7 @@
         }
       });
 
-      client.requestAccessToken({ prompt: 'consent' });
+      client.requestAccessToken({ prompt: quiet ? '' : 'consent' });
     });
   };
 })();

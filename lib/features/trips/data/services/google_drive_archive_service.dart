@@ -1,5 +1,6 @@
 // Archivio del viaggio su Google Drive: cartelle, creazione
-// e controllo dell'accesso.
+// e controllo dell'accesso. Il caricamento dei file (blocco H) sta in
+// google_drive_upload_part.dart.
 
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -8,6 +9,10 @@ import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:http/http.dart' as http;
 
 import '../models/trip_cloud_archive.dart';
+import 'drive_folder_lock.dart';
+
+part 'google_drive_upload_part.dart';
+part 'google_drive_shared_part.dart';
 
 class GoogleDriveArchiveService {
   static const MethodChannel _driveChannel = MethodChannel(

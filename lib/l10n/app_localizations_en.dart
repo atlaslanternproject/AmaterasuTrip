@@ -9701,4 +9701,468 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tripRolesTitle => 'Roles and permissions';
+
+  @override
+  String get tripRolesSubtitle => 'What everyone can do in the trip';
+
+  @override
+  String get tripRolesOrganizer => 'Organiser';
+
+  @override
+  String get tripRolesEditor => 'Can edit';
+
+  @override
+  String get tripRolesViewer => 'Read only';
+
+  @override
+  String get tripRolesOneOrganizer => 'A trip always has one organiser. They can pass the role to someone else before leaving.';
+
+  @override
+  String get tripRolesActView => 'See the whole trip';
+
+  @override
+  String get tripRolesActAddEdit => 'Add and edit items';
+
+  @override
+  String get tripRolesActDeleteOwn => 'Delete own items';
+
+  @override
+  String get tripRolesActDeleteOthers => 'Delete items of others';
+
+  @override
+  String get tripRolesActAddExpense => 'Add expenses';
+
+  @override
+  String get tripRolesActDecide => 'Decide changes to expenses';
+
+  @override
+  String get tripRolesActInvite => 'Invite people';
+
+  @override
+  String get tripRolesActRoles => 'Change roles';
+
+  @override
+  String get tripRolesActSettings => 'Trip settings';
+
+  @override
+  String get tripRolesActClose => 'Close or delete the trip';
+
+  @override
+  String get tripRolesActExport => 'Export the report';
+
+  @override
+  String get tripRolesYes => 'Yes';
+
+  @override
+  String get tripRolesNo => 'No';
+
+  @override
+  String get tripRolesOpen => 'Roles and permissions';
+
+  @override
+  String tripRolesChooseTitle(String name) {
+    return 'Role of $name';
+  }
+
+  @override
+  String get tripRolesChanged => 'Role changed.';
+
+  @override
+  String get tripRolesPass => 'Pass the organiser role';
+
+  @override
+  String tripRolesPassConfirm(String name) {
+    return '$name will become the organiser and you will be able to edit. Continue?';
+  }
+
+  @override
+  String tripRolesPassed(String name) {
+    return 'The organiser is now $name.';
+  }
+
+  @override
+  String get tripRolesError => 'The role could not be changed. Try again.';
+
+  @override
+  String get driveUploadAdd => 'Add a file (photo or PDF)';
+
+  @override
+  String get driveUploadBusy => 'Uploading to Drive…';
+
+  @override
+  String get driveUploadDone => 'File uploaded to the trip Drive folder.';
+
+  @override
+  String get driveUploadFailedTitle => 'Upload failed';
+
+  @override
+  String get driveUploadFailedBody => 'The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.';
+
+  @override
+  String get driveUploadRetry => 'Try again';
+
+  @override
+  String get driveUploadPasteLink => 'Paste a link';
+
+  @override
+  String get driveUploadLinkOnce => 'Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.';
+
+  @override
+  String get driveUploadKeepsFiles => 'Files you uploaded to the Drive folder stay there: the app does not delete them.';
+
+  @override
+  String get readableLinksOpen => 'Readable links';
+
+  @override
+  String get readableLinksSubtitle => 'An invite with easy words and a read-only link';
+
+  @override
+  String get readableLinksInviteTitle => 'Readable invite';
+
+  @override
+  String get readableLinksInviteHint => 'Whoever opens it asks to join and you approve. It does not expire: you can regenerate or revoke it.';
+
+  @override
+  String get readableLinksCreateInvite => 'Create the invite';
+
+  @override
+  String get readableLinksRegenerate => 'Regenerate';
+
+  @override
+  String get readableLinksRevoke => 'Revoke';
+
+  @override
+  String get readableLinksCopy => 'Copy';
+
+  @override
+  String get readableLinksCopied => 'Link copied.';
+
+  @override
+  String get readableLinksRequestsTitle => 'Asking to join';
+
+  @override
+  String get readableLinksNoRequests => 'No pending requests.';
+
+  @override
+  String get readableLinksApprove => 'Approve';
+
+  @override
+  String get readableLinksReject => 'Reject';
+
+  @override
+  String get readableLinksViewTitle => 'Read-only link';
+
+  @override
+  String get readableLinksViewHint => 'Opens without an account. Expenses and notes are never in it.';
+
+  @override
+  String get readableLinksPartItinerary => 'Itinerary';
+
+  @override
+  String get readableLinksPartStays => 'Stays and transport';
+
+  @override
+  String get readableLinksPartBucket => 'Bucket list';
+
+  @override
+  String get readableLinksPartCodes => 'Booking codes';
+
+  @override
+  String get readableLinksCreateView => 'Create the link';
+
+  @override
+  String get readableLinksNewView => 'New link with these parts';
+
+  @override
+  String get readableLinksDisable => 'Turn off link';
+
+  @override
+  String get readableLinksOffTitle => 'Turn off the link?';
+
+  @override
+  String get readableLinksOffBody => 'People with this link will not be able to use it any more.';
+
+  @override
+  String get readableLinksError => 'That did not work. Try again.';
+
+  @override
+  String get readableInviteTitle => 'Trip invite';
+
+  @override
+  String get readableInviteBody => 'Ask to join: the organiser gets the request and approves you.';
+
+  @override
+  String get readableInviteAsk => 'Ask to join';
+
+  @override
+  String get readableInviteLogin => 'Sign in to ask to join';
+
+  @override
+  String readableInviteSent(String name) {
+    return 'Request sent for “$name”. When the organiser approves you, the trip shows up among yours.';
+  }
+
+  @override
+  String get readableInviteNotFound => 'This invite does not exist or is no longer active.';
+
+  @override
+  String get readableInviteAlready => 'You are already in this trip.';
+
+  @override
+  String get readableInviteTooMany => 'Too many attempts. Try again in an hour.';
+
+  @override
+  String get tripViewTitle => 'Read-only trip';
+
+  @override
+  String get tripViewNotFound => 'This link does not exist or was turned off.';
+
+  @override
+  String get tripViewEmpty => 'Nothing to show.';
+
+  @override
+  String get tripSettingsDrive => 'Drive folder';
+
+  @override
+  String get tripSettingsDriveShort => 'Open, link or change the trip folder';
+
+  @override
+  String get exportPartBucket => 'Things to do, with the city';
+
+  @override
+  String get exportPartChecklists => 'Shared lists, with the items already done';
+
+  @override
+  String get exportPartNotes => 'Shared notes (not the private ones)';
+
+  @override
+  String get exportPdfBucketTitle => 'Bucket list';
+
+  @override
+  String get noteAutoTaxiJapanese => 'この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)';
+
+  @override
+  String get noteAutoPhrasesJpTitle => 'Useful Japanese phrases';
+
+  @override
+  String get noteAutoPhrasesJpBody => 'こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!';
+
+  @override
+  String get noteAutoPhrasesJpSource => 'Shown on trips to Japan · written by hand';
+
+  @override
+  String get checklistEmpty210 => 'No checklists yet: tap + and pick a ready template, like Packing.';
+
+  @override
+  String get bucketAdd210 => 'Add idea';
+
+  @override
+  String transportAirportBy210(String time) {
+    return 'Be at the airport by $time';
+  }
+
+  @override
+  String sectionsSummaryShopping210(int count, int other) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 · $other bought';
+  }
+
+  @override
+  String get itineraryBlockWhatQ => 'What are you doing?';
+
+  @override
+  String get itineraryBlockWhenQ => 'When?';
+
+  @override
+  String get itineraryBlockWhereQ => 'Where?';
+
+  @override
+  String get sectionsBlockCostQ => 'Roughly how much?';
+
+  @override
+  String get sectionsBlockStatusQ => 'Where are you at?';
+
+  @override
+  String get transportBlockTypeQ => 'How are you travelling?';
+
+  @override
+  String get transportBlockRouteQ => 'From where to where?';
+
+  @override
+  String get transportBlockTimesQ => 'When do you leave and arrive?';
+
+  @override
+  String get transportBlockServiceQ => 'Who are you travelling with?';
+
+  @override
+  String get transportBlockBookingQ => 'Already booked?';
+
+  @override
+  String get reservationBlockMainQ => 'What did you book?';
+
+  @override
+  String get reservationBlockWhenWhereQ => 'When and where?';
+
+  @override
+  String get reservationBlockBookingQ => 'Who is coming, and with which code?';
+
+  @override
+  String get restaurantBlockPlaceQ => 'Find the restaurant';
+
+  @override
+  String get restaurantBlockKindQ => 'What kind of place?';
+
+  @override
+  String get restaurantBlockReservationQ => 'Already booked?';
+
+  @override
+  String get savedPlaceBlockPlaceQ => 'Find the place';
+
+  @override
+  String get savedPlaceBlockCategoryQ => 'What kind of place?';
+
+  @override
+  String get savedPlaceBlockVisitQ => 'When are you going?';
+
+  @override
+  String get shoppingBlockItemQ => 'What are you buying, and for whom?';
+
+  @override
+  String get packingBlockItemQ => 'What are you bringing?';
+
+  @override
+  String get memoryBlockKindQ => 'What kind of memory?';
+
+  @override
+  String get noteBlockTextQ => 'What do you want to write?';
+
+  @override
+  String get checklistBlockListQ => 'Which list?';
+
+  @override
+  String get readableLinksWhatShows => 'What is shown';
+
+  @override
+  String get budgetReceiptTitle => 'Receipt';
+
+  @override
+  String get budgetReceiptNote => 'The receipt does not change the amounts: nobody needs to approve it.';
+
+  @override
+  String get budgetReceiptSaveLink => 'Save the link';
+
+  @override
+  String get budgetReceiptOpen => 'Open';
+
+  @override
+  String get budgetReceiptRemove => 'Remove';
+
+  @override
+  String get budgetReceiptRemoveTitle => 'Remove the receipt?';
+
+  @override
+  String get budgetReceiptRemoveBody => 'The expense does not change. The file stays in the Drive folder: the app only removes the link.';
+
+  @override
+  String get budgetReceiptSaved => 'Receipt saved';
+
+  @override
+  String get budgetReceiptRemoved => 'Receipt removed';
+
+  @override
+  String get budgetReceiptFailed => 'Could not save the receipt. Try again.';
+
+  @override
+  String get budgetReceiptInvalid => 'The link must start with https://';
+
+  @override
+  String budgetHistReceiptAdded(String actor) {
+    return '$actor added the receipt';
+  }
+
+  @override
+  String budgetHistReceiptRemoved(String actor) {
+    return '$actor removed the receipt';
+  }
+
+  @override
+  String get drivePickIntroTitle => 'Choose the trip folder';
+
+  @override
+  String drivePickIntroBody(String folder) {
+    return 'Only the first time: in Google Drive select “$folder” and, if you see them, Spese, Ricordi and Prenotazioni. Then the app can put your files there.';
+  }
+
+  @override
+  String get drivePickIntroGo => 'Choose';
+
+  @override
+  String get drivePickTitle => 'Choose the trip folder (only the first time)';
+
+  @override
+  String get driveWrongFolderTitle => 'That is not the trip folder';
+
+  @override
+  String driveWrongFolderBody(String folder) {
+    return 'Choose “$folder”, the folder the organiser shared with you. If you cannot see it, ask them to share it.';
+  }
+
+  @override
+  String get driveChooseAgain => 'Choose again';
+
+  @override
+  String get driveConnectButton => 'Link the folder (once)';
+
+  @override
+  String get driveConnectDone => 'Folder linked: from now on files upload from here.';
+
+  @override
+  String get driveConnectFailed => 'Could not link the folder. Try again, or paste a link.';
+
+  @override
+  String get driveShareTitle => 'Share the folder';
+
+  @override
+  String get driveShareSubtitle => 'Drive opens: tap Share and give the other travellers the Editor role.';
+
+  @override
+  String get driveShareEmails => 'In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.';
+
+  @override
+  String get driveShareFailed => 'Could not prepare the folder. Try again.';
+
+  @override
+  String get privacyLinksTitle => 'Links, attempts and Drive files';
+
+  @override
+  String get privacyLinksSubtitle => 'What is saved with invites, read-only links and uploaded files.';
+
+  @override
+  String get privacyLinksInviteTitle => 'Invite links, join requests and read-only links';
+
+  @override
+  String get privacyLinksInvite => 'The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.';
+
+  @override
+  String get privacyLinksView => 'The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.';
+
+  @override
+  String get privacyLinksAttemptsTitle => 'Wrong-attempt counter';
+
+  @override
+  String get privacyLinksAttempts => 'To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.';
+
+  @override
+  String get privacyLinksDriveTitle => 'Files uploaded to Google Drive';
+
+  @override
+  String get privacyLinksDrive => 'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.';
 }

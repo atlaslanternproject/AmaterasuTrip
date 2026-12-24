@@ -18,6 +18,7 @@ import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/settings/management/trip_delete_confirmation_dialog.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_cloud_archive_provider.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_share_card.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_management_provider.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -731,6 +732,12 @@ class _TripManagementSettingsPageState
                           enabled: !_working && canManageArchive,
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy10),
+                        // Giro 12 (B): the organiser shares the folder.
+                        if (amaterasuDrivePerTuttiEnabled &&
+                            canManageArchive) ...[
+                          TripDriveShareCard(tripId: trip.id, archive: archive),
+                          const SizedBox(height: AmaterasuSpacing.legacy10),
+                        ],
                       ],
 
                       if (hasArchive && !googleDriveArchive) ...[

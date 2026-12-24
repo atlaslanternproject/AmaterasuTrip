@@ -12,6 +12,8 @@ import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/shopping/editor/trip_shopping_editors.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_origin.dart';
@@ -109,6 +111,10 @@ class TripChecklistShoppingLink extends ConsumerWidget {
         ),
         label: Text(l10n.checklistInShopping),
       );
+    }
+    // Read only (2.1.0): no new Shopping item.
+    if (!ref.watch(tripCanProvider((list.tripId, TripAction.addEdit)))) {
+      return const SizedBox.shrink();
     }
     return IconButton(
       key: Key('checklist-to-shopping-${entry.id}'),

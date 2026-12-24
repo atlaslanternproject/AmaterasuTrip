@@ -154,6 +154,15 @@ extension _Steps on _FormState {
         keyboardType: TextInputType.url,
         decoration: InputDecoration(labelText: l10n.speseReceipt),
       ),
+      // Blocco H: la ricevuta va in <Cartella del viaggio>/Spese.
+      TripDriveUploadButton(
+        tripId: widget.api.tripId,
+        keyPrefix: 'spese-v2-receipt',
+        path: () => driveExpensesPath,
+        date: () => widget.initialDate ?? DateTime.now(),
+        title: () => _title.text,
+        onUploaded: (link) => _set(() => _link.text = link),
+      ),
     ],
   );
 }

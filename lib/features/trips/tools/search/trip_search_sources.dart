@@ -70,7 +70,9 @@ enum TripSearchSection {
   };
 
   String label(AppLocalizations l10n) => switch (this) {
-    stays => l10n.tripMoreHotels,
+    // Giro 11 (L, S93): the section is called Alloggi.
+    stays =>
+      amaterasuPiccoli210Enabled ? l10n.tripStaysShort : l10n.tripMoreHotels,
     transports => l10n.tripMoreTransport,
     reservations => l10n.tripMoreBookings,
     restaurants => l10n.tripMoreRestaurants,

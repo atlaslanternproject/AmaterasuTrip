@@ -42,7 +42,7 @@ export const revokeTripInvite = onCall(async (request) => {
   if (!canManageTripInvitations(tripData, uid)) {
     throw new HttpsError(
       "permission-denied",
-      "Only trip members can manage invitations.",
+      "Only the organiser can manage invitations.",
     );
   }
 

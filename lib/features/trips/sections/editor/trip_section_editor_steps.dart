@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_stepper.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_block.dart';
+import 'trip_section_step_questions.dart';
 
 /// Involucro del componente comune [AmaterasuStepper], con gli stessi
 /// argomenti di prima.
@@ -45,10 +46,15 @@ class TripSectionEditorSteps extends StatelessWidget {
   );
 
   List<String> _labels(BuildContext context) {
-    final details = AppLocalizations.of(context)!.sectionsAddDetails;
+    final l10n = AppLocalizations.of(context)!;
+    final details = l10n.sectionsAddDetails;
+    // Giro 11 (M): the steps ask a question, like the NuovoFasi board.
+    String name(String title) => amaterasuTavole210Enabled
+        ? tripSectionStepQuestion(l10n, title)
+        : title;
     return [
       for (final s in steps)
-        s is TripSectionBlock ? s.title : (s is Column ? details : ''),
+        s is TripSectionBlock ? name(s.title) : (s is Column ? details : ''),
     ];
   }
 }

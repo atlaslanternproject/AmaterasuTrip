@@ -33,6 +33,8 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
+import 'trip_travellers_extra_tiles.dart';
+import 'trip_member_role_actions.dart';
 
 part 'trip_travellers_invite_link.dart';
 part 'trip_travellers_invite_manage.dart';
@@ -164,6 +166,11 @@ class _TripTravellersSettingsPageState
                       ),
                       const SizedBox(height: AmaterasuSpacing.legacy10),
                       _members(l10n, membersAsync, access),
+                      // Giro 11 (2.1.0): Ruoli e privilegi, Link leggibili.
+                      TripTravellersExtraTiles(
+                        tripId: widget.tripId,
+                        access: access,
+                      ),
                       if (v2) ...[
                         const SizedBox(height: AmaterasuSpacing.lg),
                         invite,

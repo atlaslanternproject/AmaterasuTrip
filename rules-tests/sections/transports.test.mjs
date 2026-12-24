@@ -136,4 +136,15 @@ test('transports: up to 3 stops with place and times (v1.75.0)', async () => {
     updatedByUid: 'carol', updatedAt: serverTimestamp(),
     'extras.stops': [{placeName: 'Doha~x'}],
   }));
+  // Coordinates must stay numbers (one combined check since 2.1.0).
+  for (const bad of [{placeLatitude: '25'}, {placeLongitude: '51'}, {placeLatitude: null}]) {
+    await assertFails(updateDoc(ref('carol', 'stops'), {
+      updatedByUid: 'carol', updatedAt: serverTimestamp(),
+      'extras.stops': [{placeName: 'Doha', ...bad}],
+    }));
+  }
+  // Author, trip and creation time cannot change (one diff() since 2.1.0).
+  await assertFails(updateDoc(ref('carol', 'stops'), {
+    updatedByUid: 'carol', updatedAt: serverTimestamp(), createdByUid: 'carol',
+  }));
 });

@@ -9,13 +9,18 @@ part of 'trip_expenses_page.dart';
 extension _TripExpensesPageHeaderV2 on _TripExpensesPageState {
   Future<void> _addNow() async => _addExpense(await _currency);
 
+  // Giro 11 (G): "Solo lettura" adds no expenses.
   Widget? _fabV2(AppLocalizations l10n) => !amaterasuPiuFiltriEnabled
       ? null
-      : amaterasuFloatingAdd(
-          context,
-          keyPrefix: 'expenses',
-          label: l10n.budgetAddExpense,
-          onAdd: _addNow,
+      : TripCanGate.wrap(
+          widget.tripId,
+          TripAction.addExpense,
+          amaterasuFloatingAdd(
+            context,
+            keyPrefix: 'expenses',
+            label: l10n.budgetAddExpense,
+            onAdd: _addNow,
+          ),
         );
 
   Widget _kindSwitchV2(bool it) => TripSectionSegments<bool>(
@@ -39,11 +44,15 @@ extension _TripExpensesPageHeaderV2 on _TripExpensesPageState {
           TripSectionHeader(
             tripId: widget.tripId,
             title: l10n.speseTitle,
-            action: amaterasuHeaderAdd(
-              context,
-              keyPrefix: 'expenses',
-              label: l10n.budgetAddExpense,
-              onAdd: _addNow,
+            action: TripCanGate.wrap(
+              widget.tripId,
+              TripAction.addExpense,
+              amaterasuHeaderAdd(
+                context,
+                keyPrefix: 'expenses',
+                label: l10n.budgetAddExpense,
+                onAdd: _addNow,
+              ),
             ),
             actions: [
               TripExpensesExportButton(

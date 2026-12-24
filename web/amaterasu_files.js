@@ -108,4 +108,25 @@
       input.click();
     });
   };
+
+  // Blocco H (2.1.0): sceglie una foto o un PDF e ne restituisce nome, tipo
+  // e byte, per caricarlo nella cartella Drive del viaggio. Null se annullato
+  // o troppo grande.
+  window.amaterasuPickFile = function (accept, maxBytes) {
+    return new Promise(function (resolve) {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = accept;
+      input.onchange = async function () {
+        const file = input.files && input.files[0];
+        if (!file || file.size > maxBytes) { resolve(null); return; }
+        try {
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          resolve({ name: file.name, type: file.type || "application/octet-stream", bytes: bytes });
+        } catch (e) { resolve(null); }
+      };
+      input.oncancel = function () { resolve(null); };
+      input.click();
+    });
+  };
 })();

@@ -68,7 +68,7 @@ void main() {
   testWidgets('anteprima: I miei viaggi', (tester) async {
     await _show(
       tester,
-      HomePage(today: home.today),
+      HomePage(today: home.today.add(const Duration(hours: 10))),
       'home',
       overrides: [
         userTripsProvider.overrideWith(

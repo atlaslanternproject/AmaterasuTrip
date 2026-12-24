@@ -41,6 +41,21 @@ extension _TravellersMemberActions on _TripTravellersSettingsPageState {
     canManage: canManage,
     busy: _busyMemberUid == member.uid,
     embedded: embedded,
+    // Giro 11 (G, 2.1.0): only the organiser, on someone else.
+    roles:
+        amaterasuRuoliEnabled &&
+            !member.isAdmin &&
+            !isCurrentUser &&
+            (ref
+                    .read(tripAccessProvider(widget.tripId))
+                    ?.can(TripPermission.manageRoles) ??
+                false)
+        ? TripMemberRoleActions(
+            tripId: widget.tripId,
+            member: member,
+            onDone: close,
+          )
+        : null,
     // Step 6y: no profile inside the trip (the page is only hidden, its
     // data stays).
     onEdit: isCurrentUser && !amaterasuSettingsTidyEnabled

@@ -7,6 +7,10 @@
 part of 'trip_bucket_list_page.dart';
 
 extension _BucketV2Page on _TripBucketListPageState {
+  /// Giro 11 (L, S48): the page talks about ideas.
+  String get _add =>
+      amaterasuPiccoli210Enabled ? _l.bucketAdd210 : _l.bucketAddV2;
+
   TripSectionView get _bucketView =>
       _viewMode == 'list' ? TripSectionView.list : TripSectionView.cards;
 
@@ -114,11 +118,16 @@ extension _BucketV2Page on _TripBucketListPageState {
       title: _l.glossBucketList,
       showBack: false,
       subtitle: _bucketSummaryV2(),
-      action: amaterasuHeaderAdd(
-        context,
-        keyPrefix: 'bucket',
-        label: _l.bucketAddV2,
-        onAdd: add,
+      // Giro 11 (G): not for "Solo lettura".
+      action: TripCanGate.wrap(
+        widget.tripId,
+        TripAction.addEdit,
+        amaterasuHeaderAdd(
+          context,
+          keyPrefix: 'bucket',
+          label: _add,
+          onAdd: add,
+        ),
       ),
       actions: amaterasuFiltriRigaEnabled
           ? [_bucketPageMenu()]
@@ -158,18 +167,22 @@ extension _BucketV2Page on _TripBucketListPageState {
       errorText: _l.bucketLoadFailed,
       onRetry: _refresh,
       onAdd: add,
-      floatingAdd: amaterasuFloatingAdd(
-        context,
-        keyPrefix: 'bucket',
-        label: _l.bucketAddV2,
-        onAdd: add,
+      floatingAdd: TripCanGate.wrap(
+        widget.tripId,
+        TripAction.addEdit,
+        amaterasuFloatingAdd(
+          context,
+          keyPrefix: 'bucket',
+          label: _add,
+          onAdd: add,
+        ),
       ),
       maxWidth: AmaterasuLayout.wideMaxWidth,
       empty: TripSectionEmpty(
         keyPrefix: 'bucket',
         icon: Icons.favorite_rounded,
         text: _l.bucketEmptyV2,
-        addLabel: _l.bucketAddV2,
+        addLabel: _add,
         onAdd: add,
       ),
       body: (list) => _withBucketPanel(list, _bucketListV2(list)),
