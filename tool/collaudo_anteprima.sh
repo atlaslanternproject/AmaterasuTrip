@@ -2,13 +2,14 @@
 # Collaudo del canale di anteprima (quinto giro, blocco M): SOLO LETTURA di
 # pagine pubbliche (nessun accesso, nessun dato del viaggio). Controlla che
 # il sito risponda, che la versione sia quella di pubspec.yaml e che le
-# intestazioni di sicurezza ci siano. NON lanciarlo sui dati veri: non li
-# tocca, ma lancialo tu quando vuoi. Uso: bash tool/collaudo_anteprima.sh URL
+# intestazioni di sicurezza ci siano. Non tocca dati. Giro 12: dal 23/12/2026
+# si pubblica direttamente sul sito vero, quindi accetta anche
+# https://amaterasutrip.web.app. Uso: bash tool/collaudo_anteprima.sh URL
 set -u
 url="${1:-}"
-if [[ -z "$url" || "$url" != https://amaterasutrip--* ]]; then
-  echo "Uso: bash tool/collaudo_anteprima.sh https://amaterasutrip--CANALE.web.app"
-  echo "(solo canali di anteprima, mai il sito vero)"
+if [[ -z "$url" || ( "$url" != https://amaterasutrip--* && "${url%/}" != https://amaterasutrip.web.app ) ]]; then
+  echo "Uso: bash tool/collaudo_anteprima.sh https://amaterasutrip.web.app"
+  echo "(oppure un canale https://amaterasutrip--CANALE.web.app)"
   exit 2
 fi
 url="${url%/}"

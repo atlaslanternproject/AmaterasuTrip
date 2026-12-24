@@ -46,7 +46,8 @@ flutter_tests() { flutter test; }
 flutter_tests_off() { flutter test --dart-define=AMATERASU_ANTEPRIMA=false; }
 # Giro 11, Parte 2: le novità della 2.1.0 (spente di serie) accese, come
 # nella build di anteprima.
-flutter_tests_210() { flutter test --dart-define=AMATERASU_210=true; }
+# Giro 12 (D): la 2.1.0 è accesa di serie; questo giro prova lo stato spento.
+flutter_tests_210() { flutter test --dart-define=AMATERASU_210=false; }
 l10n_check() { dart run tool/check_l10n.dart; }
 functions_lint() { npm --prefix functions run lint; }
 functions_build() { npm --prefix functions run build; }
@@ -185,7 +186,7 @@ step "flutter pub get e gen-l10n" flutter_pub_get
 step "flutter analyze" flutter_analyze
 step "flutter test (novità accese)" flutter_tests
 step "flutter test (novità spente)" flutter_tests_off
-step "flutter test (novità 2.1.0 accese)" flutter_tests_210
+step "flutter test (novità 2.1.0 spente)" flutter_tests_210
 step "controllo traduzioni (l10n)" l10n_check
 step "functions: lint" functions_lint
 step "functions: build" functions_build

@@ -51,9 +51,9 @@ Fai tu le modifiche e spiega in breve cosa hai fatto e perché.
     studiano le sue soluzioni e si riscrivono qui con nomi e token Amaterasu;
     mai modificarne i file né copiarne chiavi o configurazioni Firebase.
 12. Decisioni fisse: nessuna AI, solo web (Android deprecato), solo tema
-    scuro, solo ruoli OWNER e TRAVELER (2.1.0 in anteprima, dietro
-    amaterasuRuoliEnabled: Organizzatore, Può modificare, Solo lettura;
-    tabella unica shared/trip-permissions.json), nessun registro errori né statistiche
+    scuro, ruoli Organizzatore, Può modificare e Solo lettura (2.1.0,
+    accesi di serie dal 24/12/2026; solo l'Organizzatore invita; tabella
+    unica shared/trip-permissions.json), nessun registro errori né statistiche
     d'uso, l'app non è un navigatore (i percorsi aprono Google Maps), sempre e
     solo lo username delle persone.
 13. Novità visibili dietro un interruttore in lib/core/config/amaterasu_flags.dart

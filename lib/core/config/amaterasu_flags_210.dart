@@ -1,10 +1,13 @@
-// Interruttori della 2.1.0 (giro 11, Parte 2): SPENTI di serie, accesi solo
-// nella build di anteprima con --dart-define=AMATERASU_210=true. Il sito
-// vero non cambia finché Yato non li accende. Importare sempre
-// amaterasu_flags.dart, che riesporta questo file.
+// Interruttori della 2.1.0 (giro 11 Parte 2 e giro 12). Giro 12, D: ACCESI
+// di serie per decisione di Yato (pubblicazione 2.1.0 del 24/12/2026); si
+// spengono solo con --dart-define=AMATERASU_210=false (lo usa check_all per
+// provare anche lo stato spento). Importare sempre amaterasu_flags.dart.
 
-/// Tutte le novità della 2.1.0 insieme (solo anteprima).
-const bool amaterasu210 = bool.fromEnvironment('AMATERASU_210');
+/// Tutte le novità della 2.1.0 insieme.
+const bool amaterasu210 = bool.fromEnvironment(
+  'AMATERASU_210',
+  defaultValue: true,
+);
 
 /// G: ruoli Organizzatore / Può modificare / Solo lettura, pagina "Ruoli e
 /// privilegi", cambio di ruolo e passaggio dell'Organizzatore. Prima di

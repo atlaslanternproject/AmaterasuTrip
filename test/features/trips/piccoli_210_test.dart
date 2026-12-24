@@ -39,8 +39,10 @@ void main() {
       TripShoppingItem(id: 'b', tripId: 't', createdByUid: 'u', name: 'Kit'),
     ];
     final text = TripSectionSummaries.shopping(it, items);
-    expect(text.contains('acquisti'), on);
-    expect(text.contains('cose'), !on);
+    // The new text sits on the v2 summary (amaterasuBugStatiEnabled).
+    const shown = on && amaterasuBugStatiEnabled;
+    expect(text.contains('acquisti'), shown);
+    if (amaterasuBugStatiEnabled) expect(text.contains('cose'), !shown);
   });
 
   test('S69, S84, S48: testi nuovi', () {
