@@ -20,10 +20,12 @@ void main() {
     }
   });
 
-  test('zoom minimo 2 sulla mappa del viaggio', () {
+  // Giro 16 (punto 2): lo zoom minimo non è più fisso a 2; al massimo 2,
+  // più basso solo se i luoghi lo chiedono (giro16_map_test).
+  test('zoom minimo calcolato sulla mappa del viaggio', () {
     expect(
       File('lib/features/trips/map/trip_map_canvas_map.dart').readAsStringSync(),
-      contains('MinMaxZoomPreference(2, null)'),
+      contains('tripMapMinZoom('),
     );
   });
 }

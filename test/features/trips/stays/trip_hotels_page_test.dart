@@ -24,7 +24,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('stays-empty')), findsOneWidget);
-    expect(find.text('Nessun alloggio per ora'), findsOneWidget);
+    // Giro 16 (punto 5): only the text, no bold title.
+    expect(find.textContaining('Aggiungi hotel, appartamenti'), findsOneWidget);
   });
 
   testWidgets('stays are ordered by check-in', (tester) async {

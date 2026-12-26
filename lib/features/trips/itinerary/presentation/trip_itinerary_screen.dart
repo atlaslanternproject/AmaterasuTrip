@@ -37,6 +37,7 @@ import 'trip_itinerary_filters.dart';
 import 'trip_itinerary_new_element.dart';
 import 'trip_itinerary_view.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_fit_row.dart';
 part 'trip_itinerary_screen_actions.dart';
 part 'trip_itinerary_screen_tabs.dart';
 
@@ -164,12 +165,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
               backRoute: '/trips/${widget.tripId}',
               // Sesto giro, blocco F: pagina della barra, niente freccia.
               showBack: !amaterasuAncoraDaFareEnabled,
-              actions: _headerActions(
-                l10n,
-                days: days,
-                view: view,
-                onAdd: add,
-              ),
+              actions: _headerActions(l10n, days: days, view: view, onAdd: add),
             ),
             ..._tabsAndFilters(l10n, view, f, names, days),
             Expanded(

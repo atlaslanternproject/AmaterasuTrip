@@ -1,7 +1,8 @@
 // Stato vuoto di una sezione: icona grande, un breve testo e il pulsante
 // per aggiungere il primo elemento, centrati come negli alloggi. Con la
 // mascotte accesa Hikari "indica" prende il posto dell'icona. Giro 14
-// (punto 17): l'unico stato vuoto dell'app, senza riquadro.
+// (punto 17): l'unico stato vuoto dell'app, senza riquadro. Giro 16 (punto
+// 5): Hikari sempre grande (144) e solo il testo, mai un titolo.
 
 import 'package:flutter/material.dart';
 
@@ -25,7 +26,6 @@ class TripSectionEmpty extends StatelessWidget {
     required this.onAdd,
     this.keepButton = false,
     this.inline = false,
-    this.title,
     this.boxKey,
     this.actionKey,
     this.actionIcon,
@@ -33,9 +33,6 @@ class TripSectionEmpty extends StatelessWidget {
 
   /// Icon of the button, by default "+".
   final IconData? actionIcon;
-
-  /// Optional bold line above [text] (Alloggi).
-  final String? title;
 
   /// Key of the column, by default "$keyPrefix-empty".
   final Key? boxKey;
@@ -53,7 +50,7 @@ class TripSectionEmpty extends StatelessWidget {
   final bool keepButton;
 
   /// Giro 11 (A2): under other content in the same scrolling area (no
-  /// centring, no scroll view of its own, a smaller Hikari).
+  /// centring, no scroll view of its own; giro 16: Hikari as big).
   final bool inline;
 
   @override
@@ -72,8 +69,9 @@ class TripSectionEmpty extends StatelessWidget {
               AmaterasuMascot(
                 key: Key('$keyPrefix-empty-hikari'),
                 mood: HikariMoods.emptySection,
-                // P41: larger in empty pages (settimo giro).
-                size: inline ? 96 : (amaterasuPiccoliEnabled ? 144 : 96),
+                // P41: larger in empty pages (settimo giro); giro 16: the
+                // same size also under other content (Checklist, Note).
+                size: amaterasuPiccoliEnabled ? 144 : 96,
               )
             else
               Container(
@@ -90,18 +88,6 @@ class TripSectionEmpty extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: AmaterasuSpacing.md),
-            if (title != null) ...[
-              Text(
-                title!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: AmaterasuColors.textPrimary,
-                  fontSize: AmaterasuTextSize.number,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AmaterasuSpacing.sm),
-            ],
             Text(
               text,
               textAlign: TextAlign.center,

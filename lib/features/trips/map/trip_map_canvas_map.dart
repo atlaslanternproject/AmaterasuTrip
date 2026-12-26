@@ -4,7 +4,7 @@
 part of 'trip_map_canvas.dart';
 
 extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
-  Widget _map() => GoogleMap(
+  Widget _map(Size size) => GoogleMap(
     initialCameraPosition: CameraPosition(
       target: widget.points.isEmpty
           ? _fallback ?? const LatLng(0, 0)
@@ -30,9 +30,17 @@ extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
     // Giro 14 (punto 23): no white camera control of Google at the bottom
     // right, under the orange "+".
     webCameraControlEnabled: false,
-    // Giro 14 (punto 23): below zoom 2 Google shows white beyond the top of
-    // the world (e.g. a trip from Europe to Japan); never that far out.
-    minMaxZoomPreference: const MinMaxZoomPreference(2, null),
+    // Giro 16 (punto 2): the world as tall as the map, lower only when the
+    // places need it (Italy and Japan on the phone); behind the world the
+    // dark colour of web/index.html, never white.
+    minMaxZoomPreference: MinMaxZoomPreference(
+      tripMapMinZoom(
+        [for (final p in widget.points) (p.latitude, p.longitude)],
+        size.width,
+        size.height,
+      ),
+      null,
+    ),
     // Same gestures as the destination map: two fingers move, zoom and
     // rotate (also tilt).
     gestureRecognizers: {

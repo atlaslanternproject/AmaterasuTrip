@@ -15,6 +15,19 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_map_canvas.dart';
 import 'trip_map_fallback_center.dart';
 
+/// Giro 16 (punto 1): the trip destination with real coordinates (never
+/// 0,0), or null.
+({double latitude, double longitude})? tripMapDestination(
+  WidgetRef ref,
+  String tripId,
+) {
+  final place = ref.watch(tripProvider(tripId)).asData?.value?.destinationData;
+  if (place == null || (place.latitude == 0 && place.longitude == 0)) {
+    return null;
+  }
+  return (latitude: place.latitude, longitude: place.longitude);
+}
+
 class TripMapEmpty extends ConsumerWidget {
   const TripMapEmpty({super.key, required this.tripId});
 
@@ -23,13 +36,7 @@ class TripMapEmpty extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final place = ref
-        .watch(tripProvider(tripId))
-        .asData
-        ?.value
-        ?.destinationData;
-    final hasCenter =
-        place != null && (place.latitude != 0 || place.longitude != 0);
+    final place = tripMapDestination(ref, tripId);
     // Giro 14 (punto 17): the common empty state, the same everywhere.
     Widget hello({bool inline = true}) => TripSectionEmpty(
       keyPrefix: 'map',
@@ -43,7 +50,7 @@ class TripMapEmpty extends ConsumerWidget {
       inline: inline,
       onAdd: () => context.go('/trips/$tripId/more/saved-places'),
     );
-    if (!hasCenter) {
+    if (place == null) {
       return Center(key: const Key('map-empty'), child: hello(inline: false));
     }
     return Column(

@@ -10,6 +10,13 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 16 = 2.1.5, rifiniture (fix/2-1-5, 2.1.5+254)
+Esiste già? Sì: si riusano TripMapFallbackCenter e TripMapEmpty in ogni mappa
+senza luoghi, AmaterasuFitRow + AmaterasuFilterBar come la Bucket list, una
+cornice unica dei Nuovo (AmaterasuNewDialog), TripSectionListRow per tutti.
+Nuovi: trip_map_zoom (zoom minimo), sfondo scuro della mappa in web/index.html.
+Test: giro16_map, giro16_itinerary_row, giro16_expense_edit, giro16_finish.
+
 ## Giro 15 = 2.1.4, un solo invito (fix/2-1-4, 2.1.4+253)
 Esiste già? Sì: resta solo l'invito leggibile (createReadableLink) e un
 componente unico TripInviteActions (Copia, Condividi, Rigenera, Revoca) in

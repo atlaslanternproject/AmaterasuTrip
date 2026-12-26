@@ -1,7 +1,8 @@
 // Stato vuoto di Hotel/Alloggi: titolo, spiegazione e, se serve, il
 // pulsante. Con testi e pulsante diversi serve anche per "nessun alloggio
 // con questi filtri". Giro 14 (punto 17): è lo stato vuoto comune
-// (TripSectionEmpty), stessa posizione e forma, senza riquadro.
+// (TripSectionEmpty), stessa posizione e forma, senza riquadro. Giro 16
+// (punto 5): solo il testo, senza titolo in grassetto.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,6 @@ class TripStaysEmpty extends StatelessWidget {
     this.onAdd,
     this.boxKey = const Key('stays-empty'),
     this.icon = Icons.hotel_rounded,
-    this.title,
     this.body,
     this.actionKey = const Key('stays-empty-add'),
     this.actionIcon = (amaterasuRoundedIconsEnabled
@@ -29,7 +29,6 @@ class TripStaysEmpty extends StatelessWidget {
   final VoidCallback? onAdd;
   final Key boxKey;
   final IconData icon;
-  final String? title;
   final String? body;
   final Key actionKey;
   final IconData actionIcon;
@@ -46,7 +45,6 @@ class TripStaysEmpty extends StatelessWidget {
       keyPrefix: 'stays',
       boxKey: boxKey,
       icon: icon,
-      title: title ?? l10n.staysEmptyTitle,
       text: body ?? l10n.staysEmptyBody,
       addLabel: actionLabel ?? l10n.staysAdd,
       onAdd: action,

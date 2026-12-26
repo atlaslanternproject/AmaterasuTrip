@@ -5,8 +5,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_new_dialog.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_create_dialog.dart';
@@ -37,11 +36,9 @@ Widget speseV2CreateDialog({
       onCreatedShared: onCreatedShared,
     );
   }
-  return Dialog(
-    backgroundColor: AmaterasuColors.surfaceRaised,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
-    ),
+  // Giro 16 (punto 6): the same frame and width as the other "Nuovo",
+  // also from Shopping.
+  return AmaterasuNewDialog(
     child: SpeseV2ExpenseForm(
       api: api,
       currency: currency,

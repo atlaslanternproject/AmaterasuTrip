@@ -2,6 +2,12 @@
   "_comment": "Novità per gli utenti, una voce per versione, la più recente in alto. A ogni rilascio si aggiunge la voce della nuova versione (it ed en): tool/release lo controlla.",
   "versions": [
     {
+      "version": "2.1.5",
+      "date": "2026-12-26",
+      "it": ["Mappa: senza luoghi da mostrare si apre sulla destinazione del viaggio, mai una mappa nera; un viaggio dall'Italia al Giappone si vede intero anche sul telefono.","Itinerario: Filtri a sinistra e Giorni / Linea / Mappa a destra, sulla stessa riga come nelle altre sezioni.","Nuova spesa ha la stessa cornice degli altri Nuovo; con un solo viaggiatore Modifica spesa non parla più di approvazioni degli altri.","Pagine vuote tutte uguali, con Hikari grande e solo il testo; in Elenco degli Alloggi niente più puntini doppi e nella pagina di sola lettura il nome non si ripete."],
+      "en": ["Map: with nothing to show it opens on the trip destination, never a black map; a trip from Italy to Japan is shown whole also on the phone.","Itinerary: Filters on the left and Days / Line / Map on the right, on one row as in the other sections.","New expense has the same frame as every other New; with only one traveller Edit expense no longer speaks of others approving.","Empty pages all alike, with a big Hikari and only the text; no more double dots in the Stays list, and the read-only page no longer repeats the name."]
+    },
+    {
       "version": "2.1.4",
       "date": "2026-12-26",
       "it": ["Un solo link di invito per viaggio: copiarlo dà sempre lo stesso link, cambia solo con Rigenera, e Revoca lo spegne davvero.","Chi apre un vecchio link di invito ora chiede di entrare: l'Organizzatore vede le richieste in cima a Viaggiatori e decide con Approva o Rifiuta.","Altro › Viaggiatori mostra quante richieste di entrare aspettano. «Link leggibili» ora si chiama «Inviti e link»."],

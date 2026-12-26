@@ -123,7 +123,7 @@ void main() {
     await pick(tester, 'stays-filter-type-camping');
     await pick(tester, 'stays-sheet-done');
     expect(find.byKey(const Key('stays-no-match')), findsOneWidget);
-    expect(find.text('Nessun alloggio con questi filtri'), findsOneWidget);
+    expect(find.textContaining('Prova a cambiare o azzerare'), findsOneWidget);
     expect(find.byKey(const Key('stays-empty')), findsNothing);
 
     await pick(tester, 'stays-no-match-clear');

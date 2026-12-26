@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_editor_panel.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_new_dialog.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
@@ -36,22 +37,25 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
   final saved = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => Dialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(
-        narrow
-            ? (amaterasuEditorCentraleEnabled
-                  ? AmaterasuSpacing.md
-                  : AmaterasuSpacing.sm)
-            : AmaterasuSpacing.lg,
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AmaterasuLayout.formMaxWidth,
-        ),
-        child: editor,
-      ),
-    ),
+    // Giro 16 (punto 6): the one frame of every "Nuovo".
+    builder: (_) => amaterasuEditorCentraleEnabled
+        ? AmaterasuNewDialog(child: editor)
+        : Dialog(
+            backgroundColor: AmaterasuColors.surfaceCard,
+            insetPadding: EdgeInsets.all(
+              narrow
+                  ? (amaterasuEditorCentraleEnabled
+                        ? AmaterasuSpacing.md
+                        : AmaterasuSpacing.sm)
+                  : AmaterasuSpacing.lg,
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AmaterasuLayout.formMaxWidth,
+              ),
+              child: editor,
+            ),
+          ),
   );
   return saved ?? false;
 }
