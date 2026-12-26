@@ -1,26 +1,18 @@
-// Impostazioni del viaggio - Gestione: stato, archivio, duplicazione
-// e cancellazione.
+// Impostazioni del viaggio - Gestione: stato, duplicazione e cancellazione.
+// La cartella Drive ha una pagina sua dal giro 18 (settings/drive).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart';
-import 'package:amaterasutrip/features/trips/data/models/trip_cloud_archive.dart';
-import 'package:amaterasutrip/features/trips/data/models/trip_cloud_archive_selection.dart';
-import 'package:amaterasutrip/features/trips/data/services/trip_archive_management_service.dart';
-import 'package:amaterasutrip/features/trips/data/services/trip_archive_naming_service.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_access.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/settings/management/trip_delete_confirmation_dialog.dart';
-import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/cloud_archive/trip_cloud_archive_page.dart';
-import 'package:amaterasutrip/features/trips/providers/trip_cloud_archive_provider.dart';
-import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_share_card.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_management_provider.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -56,12 +48,6 @@ class TripManagementSettingsPage extends ConsumerStatefulWidget {
 
 class _TripManagementSettingsPageState
     extends ConsumerState<TripManagementSettingsPage> {
-  TripArchiveStatus _archiveStatus = TripArchiveStatus.unchecked;
-
-  String? _verifiedFolderName;
-
-  bool _initialVerificationStarted = false;
-
   bool _working = false;
 
   // TODO(audit): C9 _showMessage (SnackBar) ripetuto in 6 file: valutare una funzione condivisa.
@@ -71,245 +57,6 @@ class _TripManagementSettingsPageState
     }
 
     showAmaterasuMessage(context, text, replace: true);
-  }
-
-  void _startInitialVerification(TripCloudArchive archive) {
-    if (_initialVerificationStarted ||
-        archive.provider != TripCloudProvider.googleDrive) {
-      return;
-    }
-
-    _initialVerificationStarted = true;
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        _verifyArchive(archive);
-      }
-    });
-  }
-
-  Future<void> _verifyArchive(
-    TripCloudArchive archive, {
-    bool showSuccess = false,
-  }) async {
-    if (_working) {
-      return;
-    }
-
-    setState(() {
-      _working = true;
-    });
-
-    try {
-      final result = await ref
-          .read(tripArchiveManagementServiceProvider)
-          .verify(archive, requestAuthorization: showSuccess);
-
-      if (!mounted) {
-        return;
-      }
-
-      setState(() {
-        _archiveStatus = result.status;
-        _verifiedFolderName = result.folderName;
-      });
-
-      if (showSuccess && result.status == TripArchiveStatus.available) {
-        _showMessage(
-          AppLocalizations.of(context)!.tripManagementArchiveVerified,
-        );
-      }
-    } catch (_) {
-      if (!mounted) {
-        return;
-      }
-
-      setState(() {
-        _archiveStatus = TripArchiveStatus.error;
-      });
-
-      _showMessage(AppLocalizations.of(context)!.tripManagementOperationError);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _working = false;
-        });
-      }
-    }
-  }
-
-  Future<void> _openArchive(TripCloudArchive archive) async {
-    if (_working) {
-      return;
-    }
-
-    final l10n = AppLocalizations.of(context)!;
-
-    setState(() {
-      _working = true;
-    });
-
-    try {
-      await ref.read(tripArchiveManagementServiceProvider).open(archive);
-    } catch (_) {
-      _showMessage(l10n.tripManagementOperationError);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _working = false;
-        });
-      }
-    }
-  }
-
-  Future<void> _reconnectArchive(TripCloudArchive archive) async {
-    if (_working) {
-      return;
-    }
-
-    final l10n = AppLocalizations.of(context)!;
-
-    setState(() {
-      _working = true;
-    });
-
-    try {
-      final result = await ref
-          .read(tripArchiveManagementServiceProvider)
-          .reconnect(archive);
-
-      if (!mounted) {
-        return;
-      }
-
-      setState(() {
-        _archiveStatus = result.status;
-        _verifiedFolderName = result.folderName;
-      });
-
-      if (result.status == TripArchiveStatus.available) {
-        _showMessage(l10n.tripManagementArchiveReconnectSuccess);
-      } else {
-        _showMessage(l10n.tripManagementArchiveReconnectUnavailable);
-      }
-    } catch (_) {
-      _showMessage(l10n.tripManagementOperationError);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _working = false;
-        });
-      }
-    }
-  }
-
-  Future<void> _configureOrChangeArchive(Trip trip) async {
-    if (_working) {
-      return;
-    }
-
-    final l10n = AppLocalizations.of(context)!;
-
-    final hasCurrentArchive =
-        trip.cloudArchive != null &&
-        trip.cloudArchive!.folderId.trim().isNotEmpty;
-
-    if (hasCurrentArchive) {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) {
-          return AmaterasuDialogFrame(
-            mood: HikariMoods.choice,
-            backgroundColor: TripManagementSettingsPage._surfaceColor,
-            surfaceTintColor: Colors.transparent,
-            title: Text(
-              l10n.tripManagementArchiveChangeTitle,
-              style: const TextStyle(
-                color: TripManagementSettingsPage._titleColor,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            content: Text(
-              l10n.tripManagementArchiveChangeBody,
-              style: const TextStyle(
-                color: TripManagementSettingsPage._secondaryTextColor,
-                height: 1.4,
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(l10n.tripManagementCancel),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(l10n.tripManagementArchiveChangeConfirm),
-              ),
-            ],
-          );
-        },
-      );
-
-      if (confirmed != true || !mounted) {
-        return;
-      }
-    }
-
-    final selection = await Navigator.of(context)
-        .push<TripCloudArchiveSelection>(
-          MaterialPageRoute<TripCloudArchiveSelection>(
-            builder: (_) =>
-                TripCloudArchivePage(currentArchive: trip.cloudArchive),
-          ),
-        );
-
-    if (selection == null || !mounted) {
-      return;
-    }
-
-    setState(() {
-      _working = true;
-    });
-
-    try {
-      final folderName = const TripArchiveNamingService().buildTripFolderName(
-        tripName: trip.name,
-        destination: trip.destination,
-        startDate: trip.startDate,
-        endDate: trip.endDate,
-      );
-
-      final archive = await ref
-          .read(googleDriveArchiveServiceProvider)
-          .createTripArchive(
-            tripName: folderName,
-            parentFolderId: selection.parentFolderId,
-          );
-
-      await ref
-          .read(tripManagementRepositoryProvider)
-          .updateCloudArchive(tripId: trip.id, archive: archive);
-
-      if (!mounted) {
-        return;
-      }
-
-      setState(() {
-        _archiveStatus = TripArchiveStatus.available;
-        _verifiedFolderName = archive.folderName;
-        _initialVerificationStarted = true;
-      });
-
-      _showMessage(l10n.tripManagementArchiveChanged);
-    } catch (_) {
-      _showMessage(l10n.tripManagementOperationError);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _working = false;
-        });
-      }
-    }
   }
 
   Future<void> _changeStatus(Trip trip) async {
@@ -559,38 +306,6 @@ class _TripManagementSettingsPageState
     }
   }
 
-  String _archiveStatusLabel(AppLocalizations l10n, bool hasArchive) {
-    if (!hasArchive) {
-      return l10n.tripManagementArchiveNotConfigured;
-    }
-
-    if (_working && _archiveStatus == TripArchiveStatus.unchecked) {
-      return l10n.tripManagementArchiveChecking;
-    }
-
-    return switch (_archiveStatus) {
-      TripArchiveStatus.available => l10n.tripManagementArchiveAvailable,
-      TripArchiveStatus.unchecked => l10n.tripManagementArchiveUnchecked,
-      TripArchiveStatus.authorizationRequired =>
-        l10n.tripManagementArchiveAuthorizationRequired,
-      TripArchiveStatus.inaccessible => l10n.tripManagementArchiveInaccessible,
-      TripArchiveStatus.notFound => l10n.tripManagementArchiveNotFound,
-      TripArchiveStatus.insufficientSpace =>
-        l10n.tripManagementArchiveInsufficientSpace,
-      TripArchiveStatus.networkUnavailable =>
-        l10n.tripManagementArchiveNetworkUnavailable,
-      TripArchiveStatus.error => l10n.tripManagementArchiveError,
-    };
-  }
-
-  String _providerLabel(AppLocalizations l10n, TripCloudProvider provider) {
-    return switch (provider) {
-      TripCloudProvider.googleDrive => l10n.tripCloudGoogleDrive,
-      TripCloudProvider.oneDrive => l10n.tripCloudOneDrive,
-      TripCloudProvider.dropbox => l10n.tripCloudDropbox,
-    };
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -630,9 +345,6 @@ class _TripManagementSettingsPageState
                     );
                   }
 
-                  final canManageArchive =
-                      access?.can(TripPermission.manageArchive) ?? false;
-
                   final canManageStatus =
                       access?.can(TripPermission.manageStatus) ?? false;
 
@@ -641,19 +353,6 @@ class _TripManagementSettingsPageState
 
                   final canDelete =
                       access?.can(TripPermission.deleteTrip) ?? false;
-
-                  final archive = trip.cloudArchive;
-
-                  final hasArchive =
-                      archive != null && archive.folderId.trim().isNotEmpty;
-
-                  final googleDriveArchive =
-                      hasArchive &&
-                      archive.provider == TripCloudProvider.googleDrive;
-
-                  if (hasArchive && googleDriveArchive) {
-                    _startInitialVerification(archive);
-                  }
 
                   return ListView(
                     physics: const ClampingScrollPhysics(),
@@ -664,132 +363,6 @@ class _TripManagementSettingsPageState
                       AmaterasuSpacing.xl,
                     ),
                     children: [
-                      _SectionTitle(l10n.tripManagementArchiveSection),
-                      const SizedBox(height: AmaterasuSpacing.sm),
-
-                      _InfoCard(
-                        icon: hasArchive
-                            ? (amaterasuRoundedIconsEnabled
-                                  ? Icons.cloud_done_rounded
-                                  : Icons.cloud_done_outlined)
-                            : (amaterasuRoundedIconsEnabled
-                                  ? Icons.cloud_off_rounded
-                                  : Icons.cloud_off_outlined),
-                        title: l10n.tripManagementArchiveStatus,
-                        body: _archiveStatusLabel(l10n, hasArchive),
-                      ),
-                      // Giro 14 (punto 27): what to do, with the button.
-                      if (hasArchive &&
-                          googleDriveArchive &&
-                          _archiveStatus ==
-                              TripArchiveStatus.authorizationRequired) ...[
-                        const SizedBox(height: AmaterasuSpacing.sm),
-                        AmaterasuButton.primary(
-                          key: const Key('trip-archive-authorize'),
-                          icon: Icons.sync_rounded,
-                          label: l10n.tripManagementArchiveReconnect,
-                          onPressed: _working || !canManageArchive
-                              ? null
-                              : () => _reconnectArchive(archive),
-                        ),
-                      ],
-
-                      if (hasArchive) ...[
-                        const SizedBox(height: AmaterasuSpacing.legacy10),
-                        _InfoCard(
-                          icon: (amaterasuRoundedIconsEnabled
-                              ? Icons.folder_rounded
-                              : Icons.folder_outlined),
-                          title: l10n.tripManagementArchiveFolder,
-                          body:
-                              '${_providerLabel(l10n, archive.provider)}\n'
-                              '${_verifiedFolderName ?? archive.folderName}',
-                        ),
-                      ],
-
-                      const SizedBox(height: AmaterasuSpacing.legacy10),
-
-                      if (!hasArchive)
-                        AmaterasuSettingsCard(
-                          icon: (amaterasuRoundedIconsEnabled
-                              ? Icons.cloud_upload_rounded
-                              : Icons.cloud_upload_outlined),
-                          title: l10n.tripManagementFinalConfigureArchive,
-                          subtitle:
-                              l10n.tripManagementFinalConfigureArchiveSubtitle,
-                          onTap: () => _configureOrChangeArchive(trip),
-                          enabled: !_working && canManageArchive,
-                        ),
-
-                      if (googleDriveArchive) ...[
-                        AmaterasuSettingsCard(
-                          icon: (amaterasuRoundedIconsEnabled
-                              ? Icons.verified_rounded
-                              : Icons.verified_outlined),
-                          title: l10n.tripManagementArchiveVerify,
-                          subtitle: l10n.tripManagementArchiveVerifySubtitle,
-                          onTap: () =>
-                              _verifyArchive(archive, showSuccess: true),
-                          enabled: !_working && canManageArchive,
-                        ),
-                        const SizedBox(height: AmaterasuSpacing.legacy10),
-                        AmaterasuSettingsCard(
-                          icon: Icons.open_in_new_rounded,
-                          title: l10n.tripManagementArchiveOpen,
-                          subtitle: l10n.tripManagementArchiveOpenSubtitle,
-                          onTap: () => _openArchive(archive),
-                          enabled: !_working && canManageArchive,
-                        ),
-                        const SizedBox(height: AmaterasuSpacing.legacy10),
-                        AmaterasuSettingsCard(
-                          icon: Icons.sync_rounded,
-                          title: l10n.tripManagementArchiveReconnect,
-                          subtitle: l10n.tripManagementArchiveReconnectSubtitle,
-                          onTap: () => _reconnectArchive(archive),
-                          enabled: !_working && canManageArchive,
-                        ),
-                        const SizedBox(height: AmaterasuSpacing.legacy10),
-                        // Giro 12 (B): the organiser shares the folder.
-                        if (amaterasuDrivePerTuttiEnabled &&
-                            canManageArchive) ...[
-                          TripDriveShareCard(tripId: trip.id, archive: archive),
-                          const SizedBox(height: AmaterasuSpacing.legacy10),
-                        ],
-                      ],
-
-                      if (hasArchive && !googleDriveArchive) ...[
-                        _InfoCard(
-                          icon: Icons.info_outline_rounded,
-                          title: l10n.tripManagementArchiveStatus,
-                          body: l10n
-                              .tripManagementFinalArchiveProviderUnsupported,
-                        ),
-                        const SizedBox(height: AmaterasuSpacing.legacy10),
-                      ],
-
-                      if (hasArchive)
-                        AmaterasuSettingsCard(
-                          icon: (amaterasuRoundedIconsEnabled
-                              ? Icons.drive_file_move_rounded
-                              : Icons.drive_file_move_outline),
-                          title: l10n.tripManagementArchiveChange,
-                          subtitle: l10n.tripManagementArchiveChangeSubtitle,
-                          onTap: () => _configureOrChangeArchive(trip),
-                          enabled: !_working && canManageArchive,
-                        ),
-
-                      const SizedBox(height: AmaterasuSpacing.legacy10),
-
-                      _InfoCard(
-                        icon: (amaterasuRoundedIconsEnabled
-                            ? Icons.shield_rounded
-                            : Icons.shield_outlined),
-                        title: l10n.tripManagementFinalArchiveOwnershipTitle,
-                        body: l10n.tripManagementFinalArchiveOwnershipBody,
-                      ),
-
-                      const SizedBox(height: AmaterasuSpacing.legacy26),
-
                       _SectionTitle(l10n.tripManagementFinalStatusSection),
 
                       const SizedBox(height: AmaterasuSpacing.sm),

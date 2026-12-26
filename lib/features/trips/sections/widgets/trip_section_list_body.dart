@@ -81,7 +81,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
           ),
           itemCount: rows + 1,
           separatorBuilder: (_, index) =>
-              SizedBox(height: index == 0 ? 0 : AmaterasuSpacing.sm2),
+              SizedBox(height: index == 0 ? 0 : AmaterasuSpacing.cardGap),
           itemBuilder: (context, index) {
             if (index == 0) return _top(header);
             final first = (index - 1) * columns;
@@ -90,7 +90,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (var c = 0; c < columns; c++) ...[
-                  if (c > 0) const SizedBox(width: AmaterasuSpacing.sm2),
+                  if (c > 0) const SizedBox(width: AmaterasuSpacing.cardGap),
                   Expanded(
                     child: first + c < items.length
                         ? _entry(keyPrefix, items[first + c], onOpen)
@@ -129,7 +129,7 @@ extension _TripSectionListBody<T extends TripSectionItem>
         ),
         itemCount: items.length + 1,
         separatorBuilder: (_, index) => SizedBox(
-          height: index == 0 ? 0 : (view == TripSectionView.details ? 8 : 12),
+          height: index == 0 ? 0 : AmaterasuSpacing.cardGap,
         ),
         itemBuilder: (context, index) {
           if (index == 0) return _top(header);

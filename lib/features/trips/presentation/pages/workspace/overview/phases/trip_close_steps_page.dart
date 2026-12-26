@@ -76,7 +76,7 @@ class _TripCloseStepsPageState extends State<TripCloseStepsPage> {
       'folder': (
         l10n.tripCloseFolder,
         l10n.tripCloseFolderHint,
-        'settings/management',
+        'settings/drive',
         Icons.folder_rounded,
       ),
       'report': (

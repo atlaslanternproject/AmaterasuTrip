@@ -147,7 +147,7 @@ extension _TripsPageParts on TripsPage {
         list: SliverList.separated(
           itemCount: trips.length,
           separatorBuilder: (context, index) =>
-              const SizedBox(height: AmaterasuSpacing.md),
+              const SizedBox(height: AmaterasuSpacing.cardGap),
           itemBuilder: (context, index) {
             // Shared card (also on the global Home), unchanged.
             return tripCardFor(

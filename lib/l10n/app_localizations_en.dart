@@ -1397,7 +1397,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripSettingsManagement => 'Trip management';
 
   @override
-  String get tripSettingsManagementSubtitle => 'Cloud storage, trip status, duplication and deletion';
+  String get tripSettingsManagementSubtitle => 'Trip status, archiving, duplication and deletion';
 
   @override
   String get tripSettingsInformationShort => 'Name, dates, destination, cover';
@@ -1431,42 +1431,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripManagementLoadError => 'Unable to load trip management information.';
-
-  @override
-  String get tripManagementArchiveSection => 'Trip storage';
-
-  @override
-  String get tripManagementArchiveStatus => 'Storage status';
-
-  @override
-  String get tripManagementArchiveNotConfigured => 'No storage configured';
-
-  @override
-  String get tripManagementArchiveFolder => 'Storage folder';
-
-  @override
-  String get tripManagementArchiveVerify => 'Verify storage';
-
-  @override
-  String get tripManagementArchiveVerifySubtitle => 'Check that the storage is still available and accessible';
-
-  @override
-  String get tripManagementArchiveOpen => 'Open storage';
-
-  @override
-  String get tripManagementArchiveOpenSubtitle => 'Open the trip folder in the connected provider';
-
-  @override
-  String get tripManagementArchiveChange => 'Change storage';
-
-  @override
-  String get tripManagementArchiveChangeSubtitle => 'Connect the trip to a new storage location';
-
-  @override
-  String get tripManagementArchiveReconnect => 'Reconnect Google Drive';
-
-  @override
-  String get tripManagementArchiveReconnectSubtitle => 'Restore authorisation without moving trip files';
 
   @override
   String get tripManagementDuplicate => 'Duplicate trip';
@@ -1626,54 +1590,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createTripCreationError => 'The trip could not be created. Please try again.';
-
-  @override
-  String get tripManagementArchiveChecking => 'Checking...';
-
-  @override
-  String get tripManagementArchiveAvailable => 'Configured and accessible';
-
-  @override
-  String get tripManagementArchiveUnchecked => 'Needs checking';
-
-  @override
-  String get tripManagementArchiveAuthorizationRequired => 'Google Drive asks for permission again. Tap \"Reconnect Google Drive\" and sign in with the account of the storage.';
-
-  @override
-  String get tripManagementArchiveInaccessible => 'Storage unavailable';
-
-  @override
-  String get tripManagementArchiveNotFound => 'Storage deleted or not found';
-
-  @override
-  String get tripManagementArchiveInsufficientSpace => 'Insufficient Google Drive storage';
-
-  @override
-  String get tripManagementArchiveNetworkUnavailable => 'Needs checking · connection unavailable';
-
-  @override
-  String get tripManagementArchiveError => 'Synchronisation error';
-
-  @override
-  String get tripManagementArchiveVerified => 'Storage checked successfully.';
-
-  @override
-  String get tripManagementArchiveReconnectSuccess => 'Google Drive has been reconnected. The trip storage is accessible.';
-
-  @override
-  String get tripManagementArchiveReconnectUnavailable => 'Google Drive is connected, but the trip storage is not accessible with this account.';
-
-  @override
-  String get tripManagementArchiveChangeTitle => 'Change storage?';
-
-  @override
-  String get tripManagementArchiveChangeBody => 'A new storage folder will be created and connected. Files in the current folder will not be moved, deleted or modified.';
-
-  @override
-  String get tripManagementArchiveChangeConfirm => 'Change storage';
-
-  @override
-  String get tripManagementArchiveChanged => 'New storage connected successfully.';
 
   @override
   String get tripManagementDeleteTitle => 'Delete trip?';
@@ -2001,21 +1917,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripPrivacyLoadError => 'Unable to load privacy and sharing settings.';
-
-  @override
-  String get tripManagementFinalConfigureArchive => 'Configure storage';
-
-  @override
-  String get tripManagementFinalConfigureArchiveSubtitle => 'Link personal cloud storage to this trip';
-
-  @override
-  String get tripManagementFinalArchiveOwnershipTitle => 'Personal cloud storage';
-
-  @override
-  String get tripManagementFinalArchiveOwnershipBody => 'Amaterasu stores the link to the archive, but the files remain under the control of the user\'s Google Drive, OneDrive or Dropbox account.';
-
-  @override
-  String get tripManagementFinalArchiveProviderUnsupported => 'This provider is registered for the trip, but verification, opening and reconnection are not yet available. You can still change the archive.';
 
   @override
   String get tripManagementFinalStatusSection => 'Trip status';
@@ -9814,7 +9715,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveUploadPasteLink => 'Paste a link';
 
   @override
-  String get driveUploadLinkOnce => 'Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.';
+  String get driveUploadLinkOnce => 'Link the folder once: in Settings › Drive folder choose the folder with Google Drive. From then on files upload from here; for now paste the link.';
 
   @override
   String get driveUploadKeepsFiles => 'Files you uploaded to the Drive folder stay there: the app does not delete them.';
@@ -10218,4 +10119,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pageNotFoundBody => 'The address is wrong or the page has moved. Go back to your trips from here.';
+
+  @override
+  String get tripDriveFolderSubtitle => 'Where the trip files go';
+
+  @override
+  String get tripDriveFolderNone => 'No folder chosen';
+
+  @override
+  String get tripDriveFolderOk => 'Linked and checked';
+
+  @override
+  String get tripDriveFolderChecking => 'Checking…';
+
+  @override
+  String get tripDriveFolderUnchecked => 'Linked, not checked yet';
+
+  @override
+  String get tripDriveFolderNeedsPermission => 'Google asks for permission again: tap \"Reconnect Google Drive\" and sign in with the account of the folder.';
+
+  @override
+  String get tripDriveFolderNoAccess => 'This Google account can’t open the folder';
+
+  @override
+  String get tripDriveFolderNotFound => 'Folder deleted or not found';
+
+  @override
+  String get tripDriveFolderNoSpace => 'Google Drive storage is full';
+
+  @override
+  String get tripDriveFolderOffline => 'Not checked: no connection';
+
+  @override
+  String get tripDriveFolderError => 'The check failed';
+
+  @override
+  String get tripDriveFolderUnsupported => 'This folder is not on Google Drive: choose one on Google Drive.';
+
+  @override
+  String get tripDriveFolderOpen => 'Open the folder';
+
+  @override
+  String get tripDriveFolderReconnect => 'Reconnect Google Drive';
+
+  @override
+  String get tripDriveFolderChoose => 'Choose with Google Drive';
+
+  @override
+  String get tripDriveFolderCheck => 'Check';
+
+  @override
+  String get tripDriveFolderCheckHint => 'See whether the folder still opens';
+
+  @override
+  String get tripDriveFolderChange => 'Change folder';
+
+  @override
+  String get tripDriveFolderChangeHint => 'Pick another one with Google Drive';
+
+  @override
+  String get tripDriveFolderChecked => 'Folder checked: all good.';
+
+  @override
+  String get tripDriveFolderReconnected => 'Google Drive reconnected: the folder opens.';
+
+  @override
+  String get tripDriveFolderReconnectNoAccess => 'Google Drive is connected, but this account can’t open the trip folder.';
+
+  @override
+  String get tripDriveFolderChangeTitle => 'Change folder?';
+
+  @override
+  String get tripDriveFolderChangeBody => 'We link a new one. The files in the current folder stay where they are: we don’t move or delete them.';
+
+  @override
+  String get tripDriveFolderChanged => 'New folder linked.';
+
+  @override
+  String get tripDriveFolderYoursTitle => 'The folder stays yours';
+
+  @override
+  String get tripDriveFolderYoursBody => 'The app keeps only the link: the files stay in your Google Drive and we only see the folder you choose.';
+
+  @override
+  String get tripDriveFolderReadOnly => 'You can see the folder, but not change it.';
 }

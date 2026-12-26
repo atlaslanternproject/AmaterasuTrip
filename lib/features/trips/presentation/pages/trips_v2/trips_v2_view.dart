@@ -164,7 +164,8 @@ class _TripsV2ViewState extends State<TripsV2View> {
     if (_view == TripSectionView.list) {
       return SliverList.separated(
         itemCount: trips.length,
-        separatorBuilder: (_, _) => const SizedBox(height: AmaterasuSpacing.sm),
+        separatorBuilder: (_, _) =>
+            const SizedBox(height: AmaterasuSpacing.cardGap),
         itemBuilder: (context, i) => TripListRow(trip: trips[i], today: today),
       );
     }
@@ -185,7 +186,8 @@ class _TripsV2ViewState extends State<TripsV2View> {
       itemBuilder: card,
       list: SliverList.separated(
         itemCount: trips.length,
-        separatorBuilder: (_, _) => const SizedBox(height: AmaterasuSpacing.md),
+        separatorBuilder: (_, _) =>
+            const SizedBox(height: AmaterasuSpacing.cardGap),
         itemBuilder: card,
       ),
     );

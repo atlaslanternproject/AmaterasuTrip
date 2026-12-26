@@ -53,6 +53,7 @@ import '../features/trips/presentation/pages/workspace/widgets/trip_not_found_vi
 import '../features/trips/presentation/pages/workspace/settings/travellers/trip_traveller_profile_edit_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/privacy/trip_privacy_settings_page.dart';
 import '../features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart';
+import '../features/trips/presentation/pages/workspace/settings/drive/trip_drive_folder_page.dart';
 
 import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/settings/presentation/pages/profile/profile_page.dart';
@@ -692,6 +693,13 @@ final amaterasuRouter = GoRouter(
 
             return TripManagementSettingsPage(tripId: tripId);
           },
+        ),
+
+        // IMPOSTAZIONI VIAGGIO > CARTELLA DRIVE (giro 18)
+        tripGoRoute(
+          path: '/trips/:tripId/settings/drive',
+          builder: (context, state) =>
+              TripDriveFolderPage(tripId: state.pathParameters['tripId']!),
         ),
       ],
     ),

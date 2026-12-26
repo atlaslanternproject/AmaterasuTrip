@@ -2720,7 +2720,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripSettingsManagementSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Cloud storage, trip status, duplication and deletion'**
+  /// **'Trip status, archiving, duplication and deletion'**
   String get tripSettingsManagementSubtitle;
 
   /// No description provided for @tripSettingsInformationShort.
@@ -2788,78 +2788,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load trip management information.'**
   String get tripManagementLoadError;
-
-  /// No description provided for @tripManagementArchiveSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip storage'**
-  String get tripManagementArchiveSection;
-
-  /// No description provided for @tripManagementArchiveStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage status'**
-  String get tripManagementArchiveStatus;
-
-  /// No description provided for @tripManagementArchiveNotConfigured.
-  ///
-  /// In en, this message translates to:
-  /// **'No storage configured'**
-  String get tripManagementArchiveNotConfigured;
-
-  /// No description provided for @tripManagementArchiveFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage folder'**
-  String get tripManagementArchiveFolder;
-
-  /// No description provided for @tripManagementArchiveVerify.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify storage'**
-  String get tripManagementArchiveVerify;
-
-  /// No description provided for @tripManagementArchiveVerifySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Check that the storage is still available and accessible'**
-  String get tripManagementArchiveVerifySubtitle;
-
-  /// No description provided for @tripManagementArchiveOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open storage'**
-  String get tripManagementArchiveOpen;
-
-  /// No description provided for @tripManagementArchiveOpenSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the trip folder in the connected provider'**
-  String get tripManagementArchiveOpenSubtitle;
-
-  /// No description provided for @tripManagementArchiveChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change storage'**
-  String get tripManagementArchiveChange;
-
-  /// No description provided for @tripManagementArchiveChangeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect the trip to a new storage location'**
-  String get tripManagementArchiveChangeSubtitle;
-
-  /// No description provided for @tripManagementArchiveReconnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconnect Google Drive'**
-  String get tripManagementArchiveReconnect;
-
-  /// No description provided for @tripManagementArchiveReconnectSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore authorisation without moving trip files'**
-  String get tripManagementArchiveReconnectSubtitle;
 
   /// No description provided for @tripManagementDuplicate.
   ///
@@ -3178,102 +3106,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trip could not be created. Please try again.'**
   String get createTripCreationError;
-
-  /// No description provided for @tripManagementArchiveChecking.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking...'**
-  String get tripManagementArchiveChecking;
-
-  /// No description provided for @tripManagementArchiveAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Configured and accessible'**
-  String get tripManagementArchiveAvailable;
-
-  /// No description provided for @tripManagementArchiveUnchecked.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs checking'**
-  String get tripManagementArchiveUnchecked;
-
-  /// No description provided for @tripManagementArchiveAuthorizationRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Drive asks for permission again. Tap \"Reconnect Google Drive\" and sign in with the account of the storage.'**
-  String get tripManagementArchiveAuthorizationRequired;
-
-  /// No description provided for @tripManagementArchiveInaccessible.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage unavailable'**
-  String get tripManagementArchiveInaccessible;
-
-  /// No description provided for @tripManagementArchiveNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage deleted or not found'**
-  String get tripManagementArchiveNotFound;
-
-  /// No description provided for @tripManagementArchiveInsufficientSpace.
-  ///
-  /// In en, this message translates to:
-  /// **'Insufficient Google Drive storage'**
-  String get tripManagementArchiveInsufficientSpace;
-
-  /// No description provided for @tripManagementArchiveNetworkUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs checking · connection unavailable'**
-  String get tripManagementArchiveNetworkUnavailable;
-
-  /// No description provided for @tripManagementArchiveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Synchronisation error'**
-  String get tripManagementArchiveError;
-
-  /// No description provided for @tripManagementArchiveVerified.
-  ///
-  /// In en, this message translates to:
-  /// **'Storage checked successfully.'**
-  String get tripManagementArchiveVerified;
-
-  /// No description provided for @tripManagementArchiveReconnectSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Drive has been reconnected. The trip storage is accessible.'**
-  String get tripManagementArchiveReconnectSuccess;
-
-  /// No description provided for @tripManagementArchiveReconnectUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Drive is connected, but the trip storage is not accessible with this account.'**
-  String get tripManagementArchiveReconnectUnavailable;
-
-  /// No description provided for @tripManagementArchiveChangeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Change storage?'**
-  String get tripManagementArchiveChangeTitle;
-
-  /// No description provided for @tripManagementArchiveChangeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A new storage folder will be created and connected. Files in the current folder will not be moved, deleted or modified.'**
-  String get tripManagementArchiveChangeBody;
-
-  /// No description provided for @tripManagementArchiveChangeConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Change storage'**
-  String get tripManagementArchiveChangeConfirm;
-
-  /// No description provided for @tripManagementArchiveChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'New storage connected successfully.'**
-  String get tripManagementArchiveChanged;
 
   /// No description provided for @tripManagementDeleteTitle.
   ///
@@ -3880,36 +3712,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load privacy and sharing settings.'**
   String get tripPrivacyLoadError;
-
-  /// No description provided for @tripManagementFinalConfigureArchive.
-  ///
-  /// In en, this message translates to:
-  /// **'Configure storage'**
-  String get tripManagementFinalConfigureArchive;
-
-  /// No description provided for @tripManagementFinalConfigureArchiveSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Link personal cloud storage to this trip'**
-  String get tripManagementFinalConfigureArchiveSubtitle;
-
-  /// No description provided for @tripManagementFinalArchiveOwnershipTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Personal cloud storage'**
-  String get tripManagementFinalArchiveOwnershipTitle;
-
-  /// No description provided for @tripManagementFinalArchiveOwnershipBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Amaterasu stores the link to the archive, but the files remain under the control of the user\'s Google Drive, OneDrive or Dropbox account.'**
-  String get tripManagementFinalArchiveOwnershipBody;
-
-  /// No description provided for @tripManagementFinalArchiveProviderUnsupported.
-  ///
-  /// In en, this message translates to:
-  /// **'This provider is registered for the trip, but verification, opening and reconnection are not yet available. You can still change the archive.'**
-  String get tripManagementFinalArchiveProviderUnsupported;
 
   /// No description provided for @tripManagementFinalStatusSection.
   ///
@@ -17546,7 +17348,7 @@ abstract class AppLocalizations {
   /// No description provided for @driveUploadLinkOnce.
   ///
   /// In en, this message translates to:
-  /// **'Link the folder once: in Settings › Trip management › Trip archive let the app create the folder. From then on files upload from here; for now paste the link.'**
+  /// **'Link the folder once: in Settings › Drive folder choose the folder with Google Drive. From then on files upload from here; for now paste the link.'**
   String get driveUploadLinkOnce;
 
   /// No description provided for @driveUploadKeepsFiles.
@@ -18310,6 +18112,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The address is wrong or the page has moved. Go back to your trips from here.'**
   String get pageNotFoundBody;
+
+  /// No description provided for @tripDriveFolderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the trip files go'**
+  String get tripDriveFolderSubtitle;
+
+  /// No description provided for @tripDriveFolderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder chosen'**
+  String get tripDriveFolderNone;
+
+  /// No description provided for @tripDriveFolderOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked and checked'**
+  String get tripDriveFolderOk;
+
+  /// No description provided for @tripDriveFolderChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get tripDriveFolderChecking;
+
+  /// No description provided for @tripDriveFolderUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked, not checked yet'**
+  String get tripDriveFolderUnchecked;
+
+  /// No description provided for @tripDriveFolderNeedsPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Google asks for permission again: tap \"Reconnect Google Drive\" and sign in with the account of the folder.'**
+  String get tripDriveFolderNeedsPermission;
+
+  /// No description provided for @tripDriveFolderNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google account can’t open the folder'**
+  String get tripDriveFolderNoAccess;
+
+  /// No description provided for @tripDriveFolderNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder deleted or not found'**
+  String get tripDriveFolderNotFound;
+
+  /// No description provided for @tripDriveFolderNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive storage is full'**
+  String get tripDriveFolderNoSpace;
+
+  /// No description provided for @tripDriveFolderOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked: no connection'**
+  String get tripDriveFolderOffline;
+
+  /// No description provided for @tripDriveFolderError.
+  ///
+  /// In en, this message translates to:
+  /// **'The check failed'**
+  String get tripDriveFolderError;
+
+  /// No description provided for @tripDriveFolderUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is not on Google Drive: choose one on Google Drive.'**
+  String get tripDriveFolderUnsupported;
+
+  /// No description provided for @tripDriveFolderOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the folder'**
+  String get tripDriveFolderOpen;
+
+  /// No description provided for @tripDriveFolderReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect Google Drive'**
+  String get tripDriveFolderReconnect;
+
+  /// No description provided for @tripDriveFolderChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose with Google Drive'**
+  String get tripDriveFolderChoose;
+
+  /// No description provided for @tripDriveFolderCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get tripDriveFolderCheck;
+
+  /// No description provided for @tripDriveFolderCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See whether the folder still opens'**
+  String get tripDriveFolderCheckHint;
+
+  /// No description provided for @tripDriveFolderChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change folder'**
+  String get tripDriveFolderChange;
+
+  /// No description provided for @tripDriveFolderChangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another one with Google Drive'**
+  String get tripDriveFolderChangeHint;
+
+  /// No description provided for @tripDriveFolderChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder checked: all good.'**
+  String get tripDriveFolderChecked;
+
+  /// No description provided for @tripDriveFolderReconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive reconnected: the folder opens.'**
+  String get tripDriveFolderReconnected;
+
+  /// No description provided for @tripDriveFolderReconnectNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive is connected, but this account can’t open the trip folder.'**
+  String get tripDriveFolderReconnectNoAccess;
+
+  /// No description provided for @tripDriveFolderChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change folder?'**
+  String get tripDriveFolderChangeTitle;
+
+  /// No description provided for @tripDriveFolderChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We link a new one. The files in the current folder stay where they are: we don’t move or delete them.'**
+  String get tripDriveFolderChangeBody;
+
+  /// No description provided for @tripDriveFolderChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder linked.'**
+  String get tripDriveFolderChanged;
+
+  /// No description provided for @tripDriveFolderYoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The folder stays yours'**
+  String get tripDriveFolderYoursTitle;
+
+  /// No description provided for @tripDriveFolderYoursBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app keeps only the link: the files stay in your Google Drive and we only see the folder you choose.'**
+  String get tripDriveFolderYoursBody;
+
+  /// No description provided for @tripDriveFolderReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You can see the folder, but not change it.'**
+  String get tripDriveFolderReadOnly;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1397,7 +1397,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripSettingsManagement => 'Gestione viaggio';
 
   @override
-  String get tripSettingsManagementSubtitle => 'Archivio cloud, stato, duplicazione ed eliminazione del viaggio';
+  String get tripSettingsManagementSubtitle => 'Stato, archiviazione, duplicazione ed eliminazione del viaggio';
 
   @override
   String get tripSettingsInformationShort => 'Nome, date, destinazione, copertina';
@@ -1409,7 +1409,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripSettingsPrivacyShort => 'Accesso, link di invito, archivio';
 
   @override
-  String get tripSettingsManagementShort => 'Stato, archivio, duplica, elimina';
+  String get tripSettingsManagementShort => 'Stato, archivia, duplica, elimina';
 
   @override
   String get tripPrivacyIntro => 'Controlla accesso, inviti e condivisione di questo viaggio.';
@@ -1431,42 +1431,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripManagementLoadError => 'Impossibile caricare le informazioni di gestione del viaggio.';
-
-  @override
-  String get tripManagementArchiveSection => 'Archivio del viaggio';
-
-  @override
-  String get tripManagementArchiveStatus => 'Stato archivio';
-
-  @override
-  String get tripManagementArchiveNotConfigured => 'Nessun archivio configurato';
-
-  @override
-  String get tripManagementArchiveFolder => 'Cartella archivio';
-
-  @override
-  String get tripManagementArchiveVerify => 'Verifica archivio';
-
-  @override
-  String get tripManagementArchiveVerifySubtitle => 'Controlla che l\'archivio sia ancora disponibile e accessibile';
-
-  @override
-  String get tripManagementArchiveOpen => 'Apri archivio';
-
-  @override
-  String get tripManagementArchiveOpenSubtitle => 'Apri la cartella del viaggio nel provider collegato';
-
-  @override
-  String get tripManagementArchiveChange => 'Cambia archivio';
-
-  @override
-  String get tripManagementArchiveChangeSubtitle => 'Collega il viaggio a una nuova posizione di archiviazione';
-
-  @override
-  String get tripManagementArchiveReconnect => 'Ricollega Google Drive';
-
-  @override
-  String get tripManagementArchiveReconnectSubtitle => 'Ripristina l\'autorizzazione senza spostare i file del viaggio';
 
   @override
   String get tripManagementDuplicate => 'Duplica viaggio';
@@ -1626,54 +1590,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get createTripCreationError => 'Non è stato possibile creare il viaggio. Riprova.';
-
-  @override
-  String get tripManagementArchiveChecking => 'Verifica in corso...';
-
-  @override
-  String get tripManagementArchiveAvailable => 'Configurato e accessibile';
-
-  @override
-  String get tripManagementArchiveUnchecked => 'Da verificare';
-
-  @override
-  String get tripManagementArchiveAuthorizationRequired => 'Google Drive chiede di nuovo il permesso. Tocca \"Ricollega Google Drive\" e accedi con l\'account dell\'archivio.';
-
-  @override
-  String get tripManagementArchiveInaccessible => 'Archivio non accessibile';
-
-  @override
-  String get tripManagementArchiveNotFound => 'Archivio eliminato o non trovato';
-
-  @override
-  String get tripManagementArchiveInsufficientSpace => 'Spazio Google Drive insufficiente';
-
-  @override
-  String get tripManagementArchiveNetworkUnavailable => 'Da verificare · connessione non disponibile';
-
-  @override
-  String get tripManagementArchiveError => 'Errore di sincronizzazione';
-
-  @override
-  String get tripManagementArchiveVerified => 'Archivio verificato correttamente.';
-
-  @override
-  String get tripManagementArchiveReconnectSuccess => 'Google Drive ricollegato. L\'archivio è accessibile.';
-
-  @override
-  String get tripManagementArchiveReconnectUnavailable => 'Google Drive è collegato, ma l\'archivio del viaggio non è accessibile con questo account.';
-
-  @override
-  String get tripManagementArchiveChangeTitle => 'Cambiare archivio?';
-
-  @override
-  String get tripManagementArchiveChangeBody => 'Verrà creato e collegato un nuovo archivio. I file presenti nella cartella attuale non verranno spostati, eliminati o modificati.';
-
-  @override
-  String get tripManagementArchiveChangeConfirm => 'Cambia archivio';
-
-  @override
-  String get tripManagementArchiveChanged => 'Nuovo archivio collegato correttamente.';
 
   @override
   String get tripManagementDeleteTitle => 'Eliminare il viaggio?';
@@ -2001,21 +1917,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripPrivacyLoadError => 'Impossibile caricare le impostazioni di privacy e condivisione.';
-
-  @override
-  String get tripManagementFinalConfigureArchive => 'Configura archivio';
-
-  @override
-  String get tripManagementFinalConfigureArchiveSubtitle => 'Collega un archivio cloud personale a questo viaggio';
-
-  @override
-  String get tripManagementFinalArchiveOwnershipTitle => 'Archivio personale';
-
-  @override
-  String get tripManagementFinalArchiveOwnershipBody => 'Amaterasu conserva il collegamento all\'archivio, ma i file restano sotto il controllo dell\'account Google Drive, OneDrive o Dropbox dell\'utente.';
-
-  @override
-  String get tripManagementFinalArchiveProviderUnsupported => 'Questo provider è registrato sul viaggio, ma le operazioni di verifica, apertura e riconnessione non sono ancora disponibili. Puoi comunque cambiare archivio.';
 
   @override
   String get tripManagementFinalStatusSection => 'Stato del viaggio';
@@ -9820,7 +9721,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get driveUploadPasteLink => 'Incolla un link';
 
   @override
-  String get driveUploadLinkOnce => 'Collega la cartella una volta: in Impostazioni › Gestione viaggio › Archivio del viaggio fai creare la cartella all’app. Da lì in poi i file si caricano da qui; intanto incolla il link.';
+  String get driveUploadLinkOnce => 'Collega la cartella una volta: in Impostazioni › Cartella Drive scegli la cartella con Google Drive. Da lì in poi i file si caricano da qui; intanto incolla il link.';
 
   @override
   String get driveUploadKeepsFiles => 'Se hai caricato file nella cartella Drive, restano lì: l’app non li cancella.';
@@ -10230,4 +10131,88 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pageNotFoundBody => 'L\'indirizzo è sbagliato o la pagina è stata spostata. Torna ai tuoi viaggi da qui.';
+
+  @override
+  String get tripDriveFolderSubtitle => 'Dove finiscono i file del viaggio';
+
+  @override
+  String get tripDriveFolderNone => 'Nessuna cartella scelta';
+
+  @override
+  String get tripDriveFolderOk => 'Collegata e controllata';
+
+  @override
+  String get tripDriveFolderChecking => 'Controllo in corso…';
+
+  @override
+  String get tripDriveFolderUnchecked => 'Collegata, non ancora controllata';
+
+  @override
+  String get tripDriveFolderNeedsPermission => 'Google chiede di nuovo il permesso: tocca \"Ricollega Google Drive\" e accedi con l’account della cartella.';
+
+  @override
+  String get tripDriveFolderNoAccess => 'Questo account Google non apre la cartella';
+
+  @override
+  String get tripDriveFolderNotFound => 'Cartella eliminata o non trovata';
+
+  @override
+  String get tripDriveFolderNoSpace => 'Lo spazio su Google Drive è finito';
+
+  @override
+  String get tripDriveFolderOffline => 'Non controllata: manca la rete';
+
+  @override
+  String get tripDriveFolderError => 'Controllo non riuscito';
+
+  @override
+  String get tripDriveFolderUnsupported => 'Questa cartella non è su Google Drive: scegline una su Google Drive.';
+
+  @override
+  String get tripDriveFolderOpen => 'Apri la cartella';
+
+  @override
+  String get tripDriveFolderReconnect => 'Ricollega Google Drive';
+
+  @override
+  String get tripDriveFolderChoose => 'Scegli con Google Drive';
+
+  @override
+  String get tripDriveFolderCheck => 'Controlla';
+
+  @override
+  String get tripDriveFolderCheckHint => 'Guarda se la cartella si apre ancora';
+
+  @override
+  String get tripDriveFolderChange => 'Cambia cartella';
+
+  @override
+  String get tripDriveFolderChangeHint => 'Scegline un’altra con Google Drive';
+
+  @override
+  String get tripDriveFolderChecked => 'Cartella controllata: tutto a posto.';
+
+  @override
+  String get tripDriveFolderReconnected => 'Google Drive ricollegato: la cartella si apre.';
+
+  @override
+  String get tripDriveFolderReconnectNoAccess => 'Google Drive è collegato, ma questo account non apre la cartella del viaggio.';
+
+  @override
+  String get tripDriveFolderChangeTitle => 'Cambiare cartella?';
+
+  @override
+  String get tripDriveFolderChangeBody => 'Ne colleghiamo una nuova. I file nella cartella di adesso restano dove sono: non li spostiamo e non li cancelliamo.';
+
+  @override
+  String get tripDriveFolderChanged => 'Nuova cartella collegata.';
+
+  @override
+  String get tripDriveFolderYoursTitle => 'La cartella resta tua';
+
+  @override
+  String get tripDriveFolderYoursBody => 'L’app tiene solo il collegamento: i file restano nel tuo Google Drive e vediamo solo la cartella che scegli.';
+
+  @override
+  String get tripDriveFolderReadOnly => 'Puoi vedere la cartella, ma non cambiarla.';
 }

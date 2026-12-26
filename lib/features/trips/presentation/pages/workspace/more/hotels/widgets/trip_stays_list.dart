@@ -140,7 +140,6 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
     }
     final w = widget;
     final stays = w.stays;
-    final view = w.view;
     final overlaps = TripStayOverlaps.pairs(stays);
 
     final list = Align(
@@ -160,7 +159,7 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
           ),
           itemCount: stays.length + 1,
           separatorBuilder: (_, index) => SizedBox(
-            height: index == 0 ? 0 : (view == TripStaysView.details ? 8 : 12),
+            height: index == 0 ? 0 : AmaterasuSpacing.cardGap,
           ),
           itemBuilder: (context, index) => _marked(
             index == 0 ? null : stays[index - 1],

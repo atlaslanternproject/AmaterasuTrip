@@ -17,6 +17,9 @@ class AmaterasuSpacing {
   static const xl = 32.0;
   static const xxl = 48.0;
 
+  /// Gap between two cards, the same down and across (giro 17: 12).
+  static const cardGap = sm2;
+
   /// Room above the bottom bar for cards floating at the bottom (88 today).
   static const aboveBottomBar = 88.0;
 

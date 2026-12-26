@@ -62,7 +62,7 @@ extension _BucketV2Card on _TripBucketListPageState {
       ),
     );
     return Padding(
-      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
+      padding: const EdgeInsets.only(bottom: AmaterasuSpacing.cardGap),
       child: BucketCardV2(
         id: item.id,
         name: item.name,
@@ -86,7 +86,7 @@ extension _BucketV2Card on _TripBucketListPageState {
   /// Giro 11 (D2): the one row of every section (vote, name, line, ›).
   Widget _bucketRowV2(BucketListItem item) => amaterasuFiltriRigaEnabled
       ? Padding(
-          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.cardGap),
           child: TripSectionListRow(
             keyPrefix: 'bucket',
             id: item.id,
@@ -105,7 +105,7 @@ extension _BucketV2Card on _TripBucketListPageState {
         )
       : Padding(
           key: Key('bucket-row-${item.id}'),
-          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.cardGap),
           child: AmaterasuCardSurface(
             today: bucketCardLook,
             padding: const EdgeInsets.all(AmaterasuSpacing.sm2),

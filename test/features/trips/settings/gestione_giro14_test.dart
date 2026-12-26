@@ -1,6 +1,7 @@
 // Giro 14, punto 27: Gestione viaggio non parla di "Firestore", "Elimina
 // viaggio" ha l'icona rossa e con "Autorizzazione richiesta" dice cosa fare
-// e mostra il pulsante "Ricollega Google Drive". 360, 390 e 1280 px.
+// e mostra il pulsante "Ricollega Google Drive" (dal giro 18 nella pagina
+// Cartella Drive). 360, 390 e 1280 px.
 
 import 'dart:convert';
 import 'dart:io';
@@ -25,18 +26,20 @@ void main() {
     }
   });
 
-  test('Autorizzazione richiesta: testo che dice cosa fare e pulsante', () {
+  // Giro 18: la cartella ha una pagina sua (trip_drive_folder_test prova
+  // il pulsante "Ricollega Google Drive"); qui resta Elimina in rosso.
+  test('Autorizzazione richiesta: testo che dice cosa fare; Elimina rosso', () {
     final it = jsonDecode(File('lib/l10n/app_it.arb').readAsStringSync());
     expect(
-      it['tripManagementArchiveAuthorizationRequired'],
+      it['tripDriveFolderNeedsPermission'],
       contains('Ricollega Google Drive'),
     );
     final page = File(
       'lib/features/trips/presentation/pages/workspace/settings/management/'
       'trip_management_settings_page.dart',
     ).readAsStringSync();
-    expect(page, contains("Key('trip-archive-authorize')"));
     expect(page, contains('danger: true'));
+    expect(page, isNot(contains('cloudArchive')));
   });
 
   for (final width in [360.0, 390.0, 1280.0]) {
