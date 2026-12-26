@@ -2,6 +2,7 @@
 // oggi presente una volta, due colonne su schermo largo, una sul telefono.
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
@@ -9,6 +10,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/t
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_grid.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_items.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/trip_more_groups.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/l10n/app_localizations_it.dart';
 
@@ -16,12 +18,16 @@ Future<void> _pump(WidgetTester tester, double width) async {
   tester.view.physicalSize = Size(width, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  // Giro 15: the Viaggiatori badge reads the role (nobody signed in here).
   await tester.pumpWidget(
-    const MaterialApp(
-      locale: Locale('it'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: TripMoreGrid(tripId: 't1')),
+    ProviderScope(
+      overrides: [tripAccessProvider.overrideWith((ref, id) => null)],
+      child: const MaterialApp(
+        locale: Locale('it'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: TripMoreGrid(tripId: 't1')),
+      ),
     ),
   );
 }

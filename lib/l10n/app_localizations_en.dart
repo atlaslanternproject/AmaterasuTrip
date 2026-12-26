@@ -1235,9 +1235,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripCreatedEnterTrip => 'Enter trip';
 
   @override
-  String get tripCreatedLinkCopied => 'Invitation link copied';
-
-  @override
   String tripCreatedDaysLeft(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1652,7 +1649,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripInviteHikari => 'Come in and you will find the group’s itinerary, stays and bucket list.';
 
   @override
-  String get tripInviteJoin => 'Join the trip';
+  String get tripInviteJoin => 'Ask to join';
 
   @override
   String get tripInviteOnlyUsername => 'The others will only see your username.';
@@ -1686,7 +1683,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersInvite => 'Invite traveller';
 
   @override
-  String get tripTravellersInviteSubtitle => 'Create and share a private invitation link';
+  String get tripTravellersInviteSubtitle => 'Copy or share the link: whoever opens it asks to join';
 
   @override
   String get tripTravellersParticipants => 'Participants';
@@ -1751,9 +1748,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripTravellersInviteRevoked => 'Invitation link revoked.';
-
-  @override
-  String get tripTravellersInviteActionError => 'Unable to manage the invitation link.';
 
   @override
   String get tripTravellersRevokeInviteTitle => 'Revoke the invitation link?';
@@ -1861,9 +1855,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripPrivacyInviteStatusActive => 'Active';
-
-  @override
-  String get tripPrivacyInviteStatusRevoked => 'Revoked';
 
   @override
   String get tripPrivacyInviteStatusUnavailable => 'Status unavailable';
@@ -9721,37 +9712,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveUploadKeepsFiles => 'Files you uploaded to the Drive folder stay there: the app does not delete them.';
 
   @override
-  String get readableLinksOpen => 'Readable links';
+  String get readableLinksOpen => 'Invites and links';
 
   @override
-  String get readableLinksSubtitle => 'An invite with easy words and a read-only link';
+  String get readableLinksSubtitle => 'Invite link and read-only link';
 
   @override
-  String get readableLinksInviteTitle => 'Readable invite';
+  String get readableLinksInviteTitle => 'Invite link';
 
   @override
-  String get readableLinksInviteHint => 'Whoever opens it asks to join and you approve. It does not expire: you can regenerate or revoke it.';
-
-  @override
-  String get readableLinksCreateInvite => 'Create the invite';
-
-  @override
-  String get readableLinksRegenerate => 'Regenerate';
-
-  @override
-  String get readableLinksRevoke => 'Revoke';
+  String get readableLinksInviteHint => 'Whoever opens the link asks to join. You decide whether to approve.';
 
   @override
   String get readableLinksCopy => 'Copy';
 
   @override
   String get readableLinksCopied => 'Link copied.';
-
-  @override
-  String get readableLinksRequestsTitle => 'Asking to join';
-
-  @override
-  String get readableLinksNoRequests => 'No pending requests.';
 
   @override
   String get readableLinksApprove => 'Approve';
@@ -10203,4 +10179,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripDriveFolderReadOnly => 'You can see the folder, but not change it.';
+
+  @override
+  String get tripInviteOldActive => 'An old invite link is still active.';
+
+  @override
+  String get tripInviteOldOff => 'Switch off the old link';
+
+  @override
+  String get tripInviteOldOffDone => 'Old link switched off.';
+
+  @override
+  String tripJoinAsks(String username) {
+    return '@$username asks to join';
+  }
+
+  @override
+  String get tripJoinRequestSent => 'Request sent. When the Organiser approves you, the trip appears among yours.';
 }

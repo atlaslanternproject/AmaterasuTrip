@@ -191,7 +191,7 @@ void main() {
   });
 
   for (final scale in [1.0, 2.0]) {
-    testWidgets('Link leggibili at 390 px, text x$scale', (tester) async {
+    testWidgets('Inviti e link at 390 px, text x$scale', (tester) async {
       final repo = _FakeRepo();
       await _pump(
         tester,
@@ -204,12 +204,9 @@ void main() {
         find.textContaining('/invito/giappone-2027-volpe-blu'),
         findsOneWidget,
       );
-      expect(find.text('@kenji'), findsOneWidget);
-      await tester.ensureVisible(find.byKey(const Key('readable-approve-u2')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('readable-approve-u2')));
-      await tester.pumpAndSettle();
-      expect(repo.calls, contains('decide:u2:true'));
+      // Giro 15 (2.1.4): the one invite component; requests in Viaggiatori.
+      expect(find.byKey(const Key('invite-actions')), findsOneWidget);
+      expect(find.text('@kenji'), findsNothing);
       // Giro 11 (M): "Cosa si vede" above the parts, like the board.
       expect(
         find.textContaining(RegExp('cosa si vede', caseSensitive: false)),

@@ -16,6 +16,7 @@ class TripMoreItem {
     required this.icon,
     required this.id,
     required this.route,
+    this.requestsOf,
   });
 
   final String title;
@@ -25,6 +26,9 @@ class TripMoreItem {
   /// Last part of the route (e.g. 'hotels'), used by the groups.
   final String id;
   final String route;
+
+  /// Giro 15 (2.1.4): the trip whose join requests the icon counts.
+  final String? requestsOf;
 }
 
 /// Every voice of "Altro", in the order of today.
@@ -164,6 +168,7 @@ List<TripMoreItem> tripMoreItems(AppLocalizations l10n, String tripId) => [
       subtitle: l10n.tripSettingsTravellersShort,
       icon: _round ? Icons.group_rounded : Icons.group_outlined,
       id: 'travellers',
+      requestsOf: tripId,
       route: amaterasuImpostazioniUnicheEnabled
           ? '/trips/$tripId/more/travellers'
           : '/trips/$tripId/settings/travellers',

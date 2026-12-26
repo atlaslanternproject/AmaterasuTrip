@@ -4,6 +4,8 @@
 // riga sul telefono, fino a 6 sul computer. Stesse voci e stesse rotte.
 
 import 'package:flutter/material.dart';
+
+import 'package:amaterasutrip/features/trips/presentation/widgets/invite/trip_join_request_badge.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:go_router/go_router.dart';
@@ -110,9 +112,12 @@ class _Tile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AmaterasuIconBadge(
-              icon: item.icon,
-              color: AmaterasuColors.accentBudget,
+            TripJoinRequestBadge(
+              tripId: item.requestsOf,
+              child: AmaterasuIconBadge(
+                icon: item.icon,
+                color: AmaterasuColors.accentBudget,
+              ),
             ),
             const SizedBox(height: AmaterasuSpacing.sm),
             Flexible(

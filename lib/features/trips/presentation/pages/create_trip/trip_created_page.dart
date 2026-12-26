@@ -2,16 +2,12 @@
 // Con amaterasuNewTripStepsEnabled è come la tavola (trip_created_v2.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
 
-import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
-import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/invite/trip_invite_link.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -60,98 +56,22 @@ class _TripCreatedPageState extends ConsumerState<TripCreatedPage> {
   static const Color _creamColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
 
-  TripInviteCredentials? _activeInvite;
-  Future<TripInviteCredentials>? _inviteRequest;
-
-  Future<TripInviteCredentials> _ensureInvite() async {
-    final cached = _activeInvite;
-
-    if (cached != null) {
-      return cached;
-    }
-
-    final pending = _inviteRequest;
-
-    if (pending != null) {
-      return pending;
-    }
-
-    final request = ref
-        .read(tripInviteRepositoryProvider)
-        .createTripInvite(tripId: widget.tripId);
-
-    _inviteRequest = request;
-
-    try {
-      final invite = await request;
-      _activeInvite = invite;
-      return invite;
-    } finally {
-      if (identical(_inviteRequest, request)) {
-        _inviteRequest = null;
-      }
-    }
-  }
-
-  String _buildInvitationUrl(TripInviteCredentials invite) {
-    final encodedTripId = Uri.encodeComponent(invite.tripId);
-    final encodedToken = Uri.encodeQueryComponent(invite.token);
-
-    return 'https://amaterasutrip.web.app/invite/'
-        '$encodedTripId?token=$encodedToken';
-  }
-
-  Future<String> _ensureInvitationUrl() async {
-    final invite = await _ensureInvite();
-    return _buildInvitationUrl(invite);
-  }
-
+  // Giro 15 (2.1.4): the one invite (readable), as everywhere else.
   Future<void> _copyInvitation() async {
-    final l10n = AppLocalizations.of(context)!;
-
     try {
-      final url = await _ensureInvitationUrl();
-
-      await Clipboard.setData(ClipboardData(text: url));
-
-      if (!mounted) {
-        return;
-      }
-
-      showAmaterasuMessage(context, l10n.tripCreatedLinkCopied, replace: true);
+      final url = await ensureTripInvite(ref, widget.tripId);
+      if (!mounted) return;
+      await copyTripInvite(context, url);
     } catch (_) {
       _showInviteError();
     }
   }
 
   Future<void> _shareInvitation() async {
-    final l10n = AppLocalizations.of(context)!;
-
     try {
-      final url = await _ensureInvitationUrl();
-
-      if (!mounted) {
-        return;
-      }
-
-      if (kIsWeb) {
-        await Clipboard.setData(ClipboardData(text: url));
-        if (!mounted) return;
-
-        showAmaterasuMessage(
-          context,
-          l10n.tripCreatedLinkCopied,
-          replace: true,
-        );
-        return;
-      }
-
-      await SharePlus.instance.share(
-        ShareParams(
-          subject: l10n.tripCreatedInviteShareSubject(widget.tripName),
-          text: l10n.tripCreatedInviteShareText(widget.tripName, url),
-        ),
-      );
+      final url = await ensureTripInvite(ref, widget.tripId);
+      if (!mounted) return;
+      await shareTripInvite(context, url, widget.tripName);
     } catch (_) {
       _showInviteError();
     }

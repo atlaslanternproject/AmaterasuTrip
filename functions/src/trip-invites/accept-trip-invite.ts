@@ -1,3 +1,9 @@
+// Vecchio link di invito /invite/<viaggio>?token=... (giro 15, 2.1.4): con
+// un codice valido NON aggiunge piu' la persona al viaggio. Scrive una
+// richiesta di entrare (tripJoinRequests/{tripId}_{uid}, come
+// requestTripJoin ma senza slug): l'Organizzatore la approva o la rifiuta
+// con decideTripJoin. Nessun cambio a memberUids, membri o ruoli.
+
 import {getFirestore, FieldValue} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {noteAppCheck} from "../shared/app-check-monitor";
@@ -56,8 +62,9 @@ export const acceptTripInvite = onCall(async (request) => {
   const inviteRef = db.collection("tripInvites").doc(tripId);
   const tripRef = db.collection("trips").doc(tripId);
   const memberRef = tripRef.collection("members").doc(uid);
+  const requestRef = db.collection("tripJoinRequests").doc(`${tripId}_${uid}`);
 
-  await db.runTransaction(async (transaction) => {
+  const trip = await db.runTransaction(async (transaction) => {
     const [inviteSnapshot, tripSnapshot, memberSnapshot] = await Promise.all([
       transaction.get(inviteRef),
       transaction.get(tripRef),
@@ -99,28 +106,30 @@ export const acceptTripInvite = onCall(async (request) => {
       );
     }
 
-    if (memberSnapshot.exists) {
+    const memberUids = Array.isArray(tripData?.memberUids) ?
+      tripData.memberUids : [];
+    if (memberSnapshot.exists || memberUids.includes(uid)) {
       throw new HttpsError(
         "already-exists",
         "The user is already a member of this trip.",
       );
     }
 
-    transaction.update(tripRef, {
-      memberUids: FieldValue.arrayUnion(uid),
-      updatedAt: FieldValue.serverTimestamp(),
+    transaction.set(requestRef, {
+      tripId,
+      uid,
+      createdAt: FieldValue.serverTimestamp(),
     });
 
-    transaction.set(memberRef, {
-      uid,
-      role: "traveler",
-      joinedAt: FieldValue.serverTimestamp(),
-    });
+    return {
+      name: String(tripData?.name ?? ""),
+      destination: String(tripData?.destination ?? ""),
+    };
   });
 
   return {
-    accepted: true,
-    tripId,
-    role: "traveler",
+    accepted: false,
+    requested: true,
+    trip,
   };
 });

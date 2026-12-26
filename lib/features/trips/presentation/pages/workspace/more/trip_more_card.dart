@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/features/trips/presentation/widgets/invite/trip_join_request_badge.dart';
+
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -30,9 +32,12 @@ class TripMoreCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          AmaterasuIconBadge(
-            icon: item.icon,
-            color: AmaterasuColors.accentBudget,
+          TripJoinRequestBadge(
+            tripId: item.requestsOf,
+            child: AmaterasuIconBadge(
+              icon: item.icon,
+              color: AmaterasuColors.accentBudget,
+            ),
           ),
           const SizedBox(width: AmaterasuSpacing.legacy14),
           Expanded(

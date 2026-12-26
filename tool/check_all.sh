@@ -136,6 +136,14 @@ emu_roles_links() {
     "node functions/test/roles-and-links.emulator.cjs"
 }
 
+# Giro 15 (2.1.4): il vecchio link di invito crea una richiesta di entrare.
+emu_old_invite() {
+  FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
+    firebase emulators:exec --config "$EMU_CONFIG" \
+    --project demo-amaterasu-oldinvite --only firestore,auth,functions \
+    "node functions/test/old-invite-request.emulator.cjs"
+}
+
 # Giro 12, A (2.1.0): ricevuta della spesa senza modifica da approvare.
 emu_expense_receipt() {
   FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:15001 \
@@ -201,6 +209,7 @@ step "emulatore: regole Firestore e soggiorni" emu_firestore_rules
 step "emulatore: segna come pagato" emu_declared_payment
 step "emulatore: regola dei 3 giorni" emu_settle_revision
 step "emulatore: ruoli e link leggibili (2.1.0)" emu_roles_links
+step "emulatore: vecchio link di invito (2.1.4)" emu_old_invite
 step "emulatore: ricevuta della spesa (2.1.0)" emu_expense_receipt
 step "emulatore: sottocartelle Drive (2.1.0)" emu_drive_folders
 step "emulatore: cancellazione account e dati di viaggio" emu_account_deletion

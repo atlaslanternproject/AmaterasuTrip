@@ -10,6 +10,13 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 15 = 2.1.4, un solo invito (fix/2-1-4, 2.1.4+253)
+Esiste già? Sì: resta solo l'invito leggibile (createReadableLink) e un
+componente unico TripInviteActions (Copia, Condividi, Rigenera, Revoca) in
+widgets/invite/ sostituisce le tre copie. Tocca Viaggiatori, Privacy,
+Inviti e link, Viaggio creato, Altro, acceptTripInvite (unica function).
+Test: one_invite_test, readable_links_test, old-invite-request.emulator.
+
 ## Giri 17 e 18 = correzione 2.1.3 (fix/2-1-3, 2.1.3+252)
 Esiste già? Sì: si toglie ensureSemantics (main.dart) e si riusa una costante
 unica AmaterasuSpacing.cardGap (12) negli elenchi comuni; la sezione della
