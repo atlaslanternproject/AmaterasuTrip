@@ -1,21 +1,17 @@
-// Impostazioni del viaggio - Viaggiatori: elenco, inviti, profili
-// e rimozione.
+// Impostazioni del viaggio - Viaggiatori: elenco, richieste di entrare,
+// invito (popup comune), profili e rimozione.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_header.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_sheet.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
 
 import 'package:amaterasutrip/features/auth/providers/auth_provider.dart';
-import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_access.dart';
 import 'package:amaterasutrip/features/trips/models/trip_member.dart';
 import 'package:amaterasutrip/features/trips/models/trip_member_name.dart';
@@ -34,12 +30,12 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/invite/trip_join_requests.dart';
+import '../privacy/trip_invite_link_popup.dart';
 import 'trip_travellers_extra_tiles.dart';
 import 'trip_member_role_actions.dart';
 import 'trip_travellers_info_row.dart';
 
-part 'trip_travellers_invite_link.dart';
-part 'trip_travellers_invite_manage.dart';
 part 'trip_travellers_member_actions.dart';
 part 'trip_travellers_members_list.dart';
 part 'trip_travellers_header.dart';
@@ -60,8 +56,6 @@ class TripTravellersSettingsPage extends ConsumerStatefulWidget {
       _TripTravellersSettingsPageState();
 }
 
-enum _InviteAction { copy, share, regenerate, revoke }
-
 const Color _backgroundColor = AmaterasuColors.page;
 const Color _surfaceColor = AmaterasuColors.surfaceWarm;
 const Color _surfaceRaisedColor = AmaterasuLegacySurfaces.cFF221915;
@@ -73,11 +67,7 @@ const Color _dangerColor = AmaterasuLegacyTones.cFFE05A54;
 
 class _TripTravellersSettingsPageState
     extends ConsumerState<TripTravellersSettingsPage> {
-  TripInviteCredentials? _activeInvite;
-  Future<TripInviteCredentials>? _inviteRequest;
-
   String? _busyMemberUid;
-  bool _inviteBusy = false;
 
   /// Member shown in the info panel (computer); null: the first one.
   String? _pickedUid;
@@ -99,16 +89,18 @@ class _TripTravellersSettingsPageState
     final trip = tripAsync.asData?.value;
 
     final v2 = amaterasuViaggiatoriV2Enabled;
+    // Giro 15 (2.1.4): the card opens the popup with the one invite.
     final invite = _InviteCard(
       enabled: canInvite && trip != null,
-      busy: _inviteBusy,
       title: l10n.tripTravellersInvite,
       subtitle: l10n.tripTravellersInviteSubtitle,
-      onTap: trip == null ? null : () => _shareInvitation(trip.name),
-      onAction: trip == null
+      onTap: trip == null
           ? null
-          : (action) =>
-                _handleInviteAction(action: action, tripName: trip.name),
+          : () => showTripInviteLinkPopup(
+              context,
+              tripId: widget.tripId,
+              tripName: trip.name,
+            ),
     );
     final count = membersAsync.asData?.value.length;
 
@@ -144,6 +136,9 @@ class _TripTravellersSettingsPageState
                       AmaterasuSpacing.xl,
                     ),
                     children: [
+                      // Giro 15 (2.1.4): who asks to join, on top, for the
+                      // Organiser only (read when the page opens).
+                      if (canInvite) TripJoinRequests(tripId: widget.tripId),
                       // Tavola ImpViaggioViaggiatori: the invite at the end.
                       if (!v2) ...[
                         invite,

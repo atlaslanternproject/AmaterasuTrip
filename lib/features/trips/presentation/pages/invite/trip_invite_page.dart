@@ -1,4 +1,5 @@
-// Pagina di un invito ricevuto: controlla il link e permette di unirsi.
+// Pagina di un invito ricevuto (vecchio link /invite/): controlla il link e,
+// dal giro 15 (2.1.4), chiede di entrare: poi "richiesta mandata".
 // Con amaterasuAuthV2Enabled il contenuto è come la tavola (trip_invite_v2).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
@@ -32,6 +33,9 @@ class TripInvitePage extends ConsumerStatefulWidget {
 
 class _TripInvitePageState extends ConsumerState<TripInvitePage> {
   late final Future<ValidatedTripInvite> _inviteFuture;
+
+  /// True once the request to join is sent.
+  bool _sent = false;
 
   @override
   void initState() {
@@ -75,6 +79,19 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
 
             final invite = snapshot.data;
 
+            if (_sent) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(AmaterasuSpacing.lg),
+                  child: Text(
+                    l10n.tripJoinRequestSent,
+                    key: const Key('trip-invite-sent'),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              );
+            }
+
             if (invite == null) {
               return const _InviteError();
             }
@@ -107,13 +124,17 @@ class _TripInvitePageState extends ConsumerState<TripInvitePage> {
                 }
 
                 try {
-                  await ref
+                  final outcome = await ref
                       .read(tripInviteRepositoryProvider)
                       .joinTripInvite(
                         tripId: widget.tripId,
                         token: widget.token,
                       );
                   if (!mounted) return;
+                  if (outcome == TripJoinOutcome.requested) {
+                    setState(() => _sent = true);
+                    return;
+                  }
                   this.context.go('/trips/${widget.tripId}');
                 } on FirebaseFunctionsException catch (error) {
                   if (!mounted) return;
@@ -236,11 +257,7 @@ class _InviteContent extends StatelessWidget {
               const SizedBox(height: AmaterasuSpacing.lg),
               FilledButton(
                 onPressed: onContinue,
-                child: Text(
-                  Localizations.localeOf(context).languageCode == 'it'
-                      ? 'Partecipa al viaggio'
-                      : 'Join the trip',
-                ),
+                child: Text(AppLocalizations.of(context)!.tripInviteJoin),
               ),
             ],
           ),

@@ -1,6 +1,6 @@
-// Pagina "Link leggibili" dell'Organizzatore (giro 11, J, 2.1.0): invito
-// leggibile con le richieste di entrare e link di sola lettura. Si apre da
-// Viaggiatori. Tutto passa dalle functions del blocco J.
+// Pagina "Inviti e link" dell'Organizzatore (giro 11, J; nome nuovo nel giro
+// 15): il link di invito (componente unico) e il link di sola lettura. Si
+// apre da Viaggiatori. Tutto passa dalle functions.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,7 +66,7 @@ class TripReadableLinksPage extends ConsumerWidget {
                   padding: const EdgeInsets.all(AmaterasuSpacing.md),
                   children: [
                     title(l10n.readableLinksInviteTitle),
-                    TripReadableInviteBlock(tripId: tripId, links: links),
+                    TripReadableInviteBlock(tripId: tripId),
                     title(l10n.readableLinksViewTitle),
                     TripReadableViewBlock(
                       key: ValueKey(links.view),

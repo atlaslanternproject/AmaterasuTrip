@@ -1,9 +1,24 @@
-// Inviti al viaggio: creazione, revoca, stato, validazione
-// e accettazione tramite Cloud Functions.
+// Vecchio invito /invite/ (tramite Cloud Functions): revoca, stato,
+// validazione e richiesta di entrare. Dal giro 15 (2.1.4) non si crea più:
+// l'invito unico è quello leggibile (TripReadableLinksRepository).
 
 import 'package:cloud_functions/cloud_functions.dart';
 
 enum TripInviteStatus { missing, active, revoked }
+
+/// What the old link did: a request was sent, or (old server) joined.
+enum TripJoinOutcome { requested, joined }
+
+/// Reads both answers of acceptTripInvite, the new and the old one.
+TripJoinOutcome tripJoinOutcomeOf(Map<String, dynamic> data, String tripId) {
+  if (data['requested'] == true) return TripJoinOutcome.requested;
+  if (data['accepted'] == true &&
+      data['tripId'] == tripId &&
+      data['role'] == 'traveler') {
+    return TripJoinOutcome.joined;
+  }
+  throw StateError('Invalid invitation acceptance response.');
+}
 
 class TripInviteRepository {
   TripInviteRepository({FirebaseFunctions? functions})
@@ -11,30 +26,6 @@ class TripInviteRepository {
           functions ?? FirebaseFunctions.instanceFor(region: 'europe-west1');
 
   final FirebaseFunctions _functions;
-
-  Future<TripInviteCredentials> createTripInvite({
-    required String tripId,
-  }) async {
-    final callable = _functions.httpsCallable('createTripInvite');
-
-    final result = await callable.call<Map<String, dynamic>>({
-      'tripId': tripId,
-    });
-
-    final data = result.data;
-    final inviteId = data['inviteId'];
-    final token = data['token'];
-
-    if (inviteId is! String || token is! String) {
-      throw StateError('Invalid createTripInvite response.');
-    }
-
-    return TripInviteCredentials(
-      inviteId: inviteId,
-      tripId: tripId,
-      token: token,
-    );
-  }
 
   Future<bool> revokeTripInvite({required String tripId}) async {
     final callable = _functions.httpsCallable('revokeTripInvite');
@@ -100,8 +91,9 @@ class TripInviteRepository {
     );
   }
 
-  /// Accept trip membership without uploading health information.
-  Future<void> joinTripInvite({
+  /// Old /invite/ link: since 2.1.4 it asks to join (the server answers
+  /// requested); a server still on the old code answers accepted.
+  Future<TripJoinOutcome> joinTripInvite({
     required String tripId,
     required String token,
   }) async {
@@ -111,12 +103,7 @@ class TripInviteRepository {
       'token': token,
       'presenceConfirmed': true,
     });
-
-    if (result.data['accepted'] != true ||
-        result.data['tripId'] != tripId ||
-        result.data['role'] != 'traveler') {
-      throw StateError('Invalid invitation acceptance response.');
-    }
+    return tripJoinOutcomeOf(result.data, tripId);
   }
 
   Future<int> migrateOwnedTripsMembership() async {
@@ -140,18 +127,6 @@ class TripInviteRepository {
 
     return DateTime.fromMillisecondsSinceEpoch(value.toInt());
   }
-}
-
-class TripInviteCredentials {
-  const TripInviteCredentials({
-    required this.inviteId,
-    required this.tripId,
-    required this.token,
-  });
-
-  final String inviteId;
-  final String tripId;
-  final String token;
 }
 
 class ValidatedTripInvite {

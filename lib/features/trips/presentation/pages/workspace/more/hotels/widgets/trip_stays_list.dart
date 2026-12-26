@@ -158,9 +158,8 @@ class _TripStaysListState extends ConsumerState<TripStaysList> {
             AmaterasuSpacing.xl,
           ),
           itemCount: stays.length + 1,
-          separatorBuilder: (_, index) => SizedBox(
-            height: index == 0 ? 0 : AmaterasuSpacing.cardGap,
-          ),
+          separatorBuilder: (_, index) =>
+              SizedBox(height: index == 0 ? 0 : AmaterasuSpacing.cardGap),
           itemBuilder: (context, index) => _marked(
             index == 0 ? null : stays[index - 1],
             Builder(

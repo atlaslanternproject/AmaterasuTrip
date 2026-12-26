@@ -2411,12 +2411,6 @@ abstract class AppLocalizations {
   /// **'Enter trip'**
   String get tripCreatedEnterTrip;
 
-  /// No description provided for @tripCreatedLinkCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Invitation link copied'**
-  String get tripCreatedLinkCopied;
-
   /// No description provided for @tripCreatedDaysLeft.
   ///
   /// In en, this message translates to:
@@ -3230,7 +3224,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripInviteJoin.
   ///
   /// In en, this message translates to:
-  /// **'Join the trip'**
+  /// **'Ask to join'**
   String get tripInviteJoin;
 
   /// No description provided for @tripInviteOnlyUsername.
@@ -3290,7 +3284,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripTravellersInviteSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Create and share a private invitation link'**
+  /// **'Copy or share the link: whoever opens it asks to join'**
   String get tripTravellersInviteSubtitle;
 
   /// No description provided for @tripTravellersParticipants.
@@ -3400,12 +3394,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation link revoked.'**
   String get tripTravellersInviteRevoked;
-
-  /// No description provided for @tripTravellersInviteActionError.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to manage the invitation link.'**
-  String get tripTravellersInviteActionError;
 
   /// No description provided for @tripTravellersRevokeInviteTitle.
   ///
@@ -3616,12 +3604,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active'**
   String get tripPrivacyInviteStatusActive;
-
-  /// No description provided for @tripPrivacyInviteStatusRevoked.
-  ///
-  /// In en, this message translates to:
-  /// **'Revoked'**
-  String get tripPrivacyInviteStatusRevoked;
 
   /// No description provided for @tripPrivacyInviteStatusUnavailable.
   ///
@@ -17360,44 +17342,26 @@ abstract class AppLocalizations {
   /// No description provided for @readableLinksOpen.
   ///
   /// In en, this message translates to:
-  /// **'Readable links'**
+  /// **'Invites and links'**
   String get readableLinksOpen;
 
   /// No description provided for @readableLinksSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'An invite with easy words and a read-only link'**
+  /// **'Invite link and read-only link'**
   String get readableLinksSubtitle;
 
   /// No description provided for @readableLinksInviteTitle.
   ///
   /// In en, this message translates to:
-  /// **'Readable invite'**
+  /// **'Invite link'**
   String get readableLinksInviteTitle;
 
   /// No description provided for @readableLinksInviteHint.
   ///
   /// In en, this message translates to:
-  /// **'Whoever opens it asks to join and you approve. It does not expire: you can regenerate or revoke it.'**
+  /// **'Whoever opens the link asks to join. You decide whether to approve.'**
   String get readableLinksInviteHint;
-
-  /// No description provided for @readableLinksCreateInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Create the invite'**
-  String get readableLinksCreateInvite;
-
-  /// No description provided for @readableLinksRegenerate.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate'**
-  String get readableLinksRegenerate;
-
-  /// No description provided for @readableLinksRevoke.
-  ///
-  /// In en, this message translates to:
-  /// **'Revoke'**
-  String get readableLinksRevoke;
 
   /// No description provided for @readableLinksCopy.
   ///
@@ -17410,18 +17374,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link copied.'**
   String get readableLinksCopied;
-
-  /// No description provided for @readableLinksRequestsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Asking to join'**
-  String get readableLinksRequestsTitle;
-
-  /// No description provided for @readableLinksNoRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'No pending requests.'**
-  String get readableLinksNoRequests;
 
   /// No description provided for @readableLinksApprove.
   ///
@@ -18280,6 +18232,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can see the folder, but not change it.'**
   String get tripDriveFolderReadOnly;
+
+  /// No description provided for @tripInviteOldActive.
+  ///
+  /// In en, this message translates to:
+  /// **'An old invite link is still active.'**
+  String get tripInviteOldActive;
+
+  /// No description provided for @tripInviteOldOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off the old link'**
+  String get tripInviteOldOff;
+
+  /// No description provided for @tripInviteOldOffDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Old link switched off.'**
+  String get tripInviteOldOffDone;
+
+  /// No description provided for @tripJoinAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'@{username} asks to join'**
+  String tripJoinAsks(String username);
+
+  /// No description provided for @tripJoinRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. When the Organiser approves you, the trip appears among yours.'**
+  String get tripJoinRequestSent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

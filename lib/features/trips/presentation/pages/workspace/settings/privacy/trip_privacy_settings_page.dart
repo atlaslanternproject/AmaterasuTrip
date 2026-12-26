@@ -12,7 +12,8 @@ import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_card.dart
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
 import 'trip_invite_link_popup.dart';
 import 'package:amaterasutrip/features/trips/data/models/trip_cloud_archive.dart';
-import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
+import 'package:amaterasutrip/features/trips/data/repositories/trip_readable_links_repository.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_readable_links_provider.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_access.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -21,13 +22,6 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import '../travellers/trip_roles_about.dart';
-
-final _tripInviteStatusProvider = FutureProvider.autoDispose
-    .family<TripInviteStatus, String>((ref, tripId) {
-      return ref
-          .watch(tripInviteRepositoryProvider)
-          .getTripInviteStatus(tripId: tripId);
-    });
 
 class TripPrivacySettingsPage extends ConsumerWidget {
   const TripPrivacySettingsPage({super.key, required this.tripId});
@@ -54,7 +48,11 @@ class TripPrivacySettingsPage extends ConsumerWidget {
 
     final access = ref.watch(tripAccessProvider(tripId));
 
-    final inviteStatusAsync = ref.watch(_tripInviteStatusProvider(tripId));
+    // Giro 15 (2.1.4): the one invite (readable), read by the Organiser only.
+    final canInvite = access?.can(TripPermission.manageInvitations) ?? false;
+    final inviteStatusAsync = canInvite
+        ? ref.watch(tripReadableLinksProvider(tripId))
+        : const AsyncValue<TripReadableLinks>.loading();
 
     return Scaffold(
       backgroundColor: _backgroundColor,
@@ -134,23 +132,26 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                         body: l10n.tripPrivacyAccessPrivateDetail,
                       ),
 
-                      const SizedBox(height: AmaterasuSpacing.legacy10),
+                      if (canManageInvitations) ...[
+                        const SizedBox(height: AmaterasuSpacing.legacy10),
 
-                      AmaterasuSettingsCard(
-                        icon: Icons.link_rounded,
-                        title: l10n.tripPrivacyInviteLink,
-                        subtitle: l10n.tripPrivacyInviteLinkTap(inviteStatus),
-                        // Giro 11 (E3): a popup in the middle, not Viaggiatori.
-                        onTap: () => amaterasuImpostazioniUnicheEnabled
-                            ? showTripInviteLinkPopup(
-                                context,
-                                tripId: tripId,
-                                tripName: trip.name,
-                                status: inviteStatus,
-                              )
-                            : context.go('/trips/$tripId/settings/travellers'),
-                        enabled: canManageInvitations,
-                      ),
+                        AmaterasuSettingsCard(
+                          key: const Key('privacy-invite'),
+                          icon: Icons.link_rounded,
+                          title: l10n.tripPrivacyInviteLink,
+                          subtitle: l10n.tripPrivacyInviteLinkTap(inviteStatus),
+                          // Giro 11 (E3): a popup in the middle, not Viaggiatori.
+                          onTap: () => amaterasuImpostazioniUnicheEnabled
+                              ? showTripInviteLinkPopup(
+                                  context,
+                                  tripId: tripId,
+                                  tripName: trip.name,
+                                )
+                              : context.go(
+                                  '/trips/$tripId/settings/travellers',
+                                ),
+                        ),
+                      ],
 
                       // Giro 11 (E3): Viaggiatori and Dati profilo led to the
                       // same page: one road only, Altro > Viaggiatori.
@@ -244,18 +245,14 @@ class TripPrivacySettingsPage extends ConsumerWidget {
 
   String _inviteStatusLabel(
     AppLocalizations l10n,
-    AsyncValue<TripInviteStatus> status,
+    AsyncValue<TripReadableLinks> status,
   ) {
     return status.when(
       loading: () => l10n.tripPrivacyInviteStatusChecking,
       error: (error, stackTrace) => l10n.tripPrivacyInviteStatusUnavailable,
-      data: (value) {
-        return switch (value) {
-          TripInviteStatus.missing => l10n.tripPrivacyInviteStatusMissing,
-          TripInviteStatus.active => l10n.tripPrivacyInviteStatusActive,
-          TripInviteStatus.revoked => l10n.tripPrivacyInviteStatusRevoked,
-        };
-      },
+      data: (links) => links.invite == null
+          ? l10n.tripPrivacyInviteStatusMissing
+          : l10n.tripPrivacyInviteStatusActive,
     );
   }
 

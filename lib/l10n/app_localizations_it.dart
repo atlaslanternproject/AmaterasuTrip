@@ -1235,9 +1235,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripCreatedEnterTrip => 'Entra nel viaggio';
 
   @override
-  String get tripCreatedLinkCopied => 'Link di invito copiato';
-
-  @override
   String tripCreatedDaysLeft(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -1652,7 +1649,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripInviteHikari => 'Entra e trovi già itinerario, alloggi e bucket list del gruppo.';
 
   @override
-  String get tripInviteJoin => 'Unisciti al viaggio';
+  String get tripInviteJoin => 'Chiedi di entrare';
 
   @override
   String get tripInviteOnlyUsername => 'Gli altri vedranno solo il tuo username.';
@@ -1686,7 +1683,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripTravellersInvite => 'Invita viaggiatore';
 
   @override
-  String get tripTravellersInviteSubtitle => 'Crea e condividi un link privato di invito';
+  String get tripTravellersInviteSubtitle => 'Copia o condividi il link: chi lo apre chiede di entrare';
 
   @override
   String get tripTravellersParticipants => 'Partecipanti';
@@ -1751,9 +1748,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripTravellersInviteRevoked => 'Link di invito revocato.';
-
-  @override
-  String get tripTravellersInviteActionError => 'Impossibile gestire il link di invito.';
 
   @override
   String get tripTravellersRevokeInviteTitle => 'Revocare il link di invito?';
@@ -1861,9 +1855,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripPrivacyInviteStatusActive => 'Attivo';
-
-  @override
-  String get tripPrivacyInviteStatusRevoked => 'Revocato';
 
   @override
   String get tripPrivacyInviteStatusUnavailable => 'Stato non disponibile';
@@ -9727,37 +9718,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get driveUploadKeepsFiles => 'Se hai caricato file nella cartella Drive, restano lì: l’app non li cancella.';
 
   @override
-  String get readableLinksOpen => 'Link leggibili';
+  String get readableLinksOpen => 'Inviti e link';
 
   @override
-  String get readableLinksSubtitle => 'Invito con parole facili e link di sola lettura';
+  String get readableLinksSubtitle => 'Link di invito e link di sola lettura';
 
   @override
-  String get readableLinksInviteTitle => 'Invito leggibile';
+  String get readableLinksInviteTitle => 'Link di invito';
 
   @override
-  String get readableLinksInviteHint => 'Chi lo apre chiede di entrare e lo approvi tu. Non scade: puoi rigenerarlo o revocarlo.';
-
-  @override
-  String get readableLinksCreateInvite => 'Crea l’invito';
-
-  @override
-  String get readableLinksRegenerate => 'Rigenera';
-
-  @override
-  String get readableLinksRevoke => 'Revoca';
+  String get readableLinksInviteHint => 'Chi apre il link chiede di entrare. Decidi tu se approvarlo.';
 
   @override
   String get readableLinksCopy => 'Copia';
 
   @override
   String get readableLinksCopied => 'Link copiato.';
-
-  @override
-  String get readableLinksRequestsTitle => 'Chiedono di entrare';
-
-  @override
-  String get readableLinksNoRequests => 'Nessuna richiesta in attesa.';
 
   @override
   String get readableLinksApprove => 'Approva';
@@ -10215,4 +10191,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripDriveFolderReadOnly => 'Puoi vedere la cartella, ma non cambiarla.';
+
+  @override
+  String get tripInviteOldActive => 'C’è ancora un vecchio link di invito attivo.';
+
+  @override
+  String get tripInviteOldOff => 'Spegni il vecchio link';
+
+  @override
+  String get tripInviteOldOffDone => 'Vecchio link spento.';
+
+  @override
+  String tripJoinAsks(String username) {
+    return '@$username chiede di entrare';
+  }
+
+  @override
+  String get tripJoinRequestSent => 'Richiesta mandata. Quando l’Organizzatore ti approva, il viaggio compare tra i tuoi.';
 }

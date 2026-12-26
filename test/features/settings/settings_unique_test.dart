@@ -1,46 +1,18 @@
 // Giro 11, blocco E (2.0.1): una sola card per le impostazioni (freccia,
 // interruttore, solo testo, spenta, pericolosa) con la stessa altezza;
-// Impostazioni viaggio senza "Viaggiatori"; "Link di invito" in un popup
-// al centro con Copia, Condividi, Rigenera e Revoca.
+// Impostazioni viaggio senza "Viaggiatori" (il popup dell'invito è in
+// test/features/trips/invite/one_invite_test.dart).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/settings/amaterasu_settings_tile.dart';
-import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_access.dart';
-import 'package:amaterasutrip/features/trips/presentation/pages/workspace/settings/privacy/trip_invite_link_popup.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/settings/trip_settings_page.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../trips/sections/support/fake_section_store.dart';
-
-class _FakeInvites implements TripInviteRepository {
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-
-  final calls = <String>[];
-
-  @override
-  Future<TripInviteCredentials> createTripInvite({
-    required String tripId,
-  }) async {
-    calls.add('create');
-    return TripInviteCredentials(
-      inviteId: 'i${calls.length}',
-      tripId: tripId,
-      token: 'tok${calls.length}',
-    );
-  }
-
-  @override
-  Future<bool> revokeTripInvite({required String tripId}) async {
-    calls.add('revoke');
-    return true;
-  }
-}
 
 void main() {
   const skip = !amaterasuImpostazioniUnicheEnabled;
@@ -120,76 +92,5 @@ void main() {
       findsNWidgets(amaterasuCoseSaltateEnabled ? 4 : 3),
     );
   });
-
-  testWidgets(
-    'Link di invito: popup al centro con le quattro azioni',
-    skip: skip,
-    (tester) async {
-      final invites = _FakeInvites();
-      String? copied;
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        (call) async {
-          if (call.method == 'Clipboard.setData') {
-            copied = (call.arguments as Map)['text'] as String?;
-          }
-          return null;
-        },
-      );
-      await tester.pumpWidget(
-        sectionsTestApp(
-          Builder(
-            builder: (context) => TextButton(
-              onPressed: () => showTripInviteLinkPopup(
-                context,
-                tripId: 't1',
-                tripName: 'Giappone',
-                status: 'attivo',
-              ),
-              child: const Text('apri'),
-            ),
-          ),
-          overrides: [tripInviteRepositoryProvider.overrideWithValue(invites)],
-        ),
-      );
-      await tester.tap(find.text('apri'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('invite-popup')), findsOneWidget);
-      for (final k in ['copy', 'share', 'regenerate', 'revoke']) {
-        expect(find.byKey(Key('invite-popup-$k')), findsOneWidget, reason: k);
-      }
-
-      await tester.tap(find.byKey(const Key('invite-popup-copy')));
-      await tester.pumpAndSettle();
-      expect(invites.calls, ['create']);
-      expect(copied, contains('/invite/t1?token=tok1'));
-      expect(find.byKey(const Key('invite-popup-url')), findsOneWidget);
-
-      // The "Copiato" notice in the middle closes by itself.
-      await tester.pump(const Duration(seconds: 11));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('invite-popup-regenerate')));
-      await tester.pumpAndSettle();
-      expect(invites.calls, ['create', 'revoke', 'create']);
-      expect(copied, contains('token=tok3'));
-
-      // The notices ("rigenerato", "copiato") close one after the other.
-      for (var i = 0; i < 5; i++) {
-        if (find.byKey(const Key('amaterasu-toast')).evaluate().isEmpty) break;
-        await tester.pump(const Duration(seconds: 11));
-        await tester.pumpAndSettle();
-      }
-      await tester.tap(find.byKey(const Key('invite-popup-revoke')));
-      await tester.pumpAndSettle();
-      // Destructive: confirmed twice, as every delete.
-      for (var i = 0; i < 2; i++) {
-        final ok = find.byKey(const Key('invite-revoke-ok'));
-        if (ok.evaluate().isEmpty) break;
-        await tester.tap(ok);
-        await tester.pumpAndSettle();
-      }
-      expect(invites.calls.last, 'revoke');
-      expect(find.byKey(const Key('invite-popup-url')), findsNothing);
-    },
-  );
+  // Giro 15 (2.1.4): il popup dell'invito è provato in one_invite_test.
 }
