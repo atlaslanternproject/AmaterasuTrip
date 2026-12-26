@@ -47,13 +47,13 @@ class TripSettingsPage extends ConsumerWidget {
             : TripPermission.viewInformation,
       ),
       // Giro 11 (K, 2.1.0): the Drive folder of the trip has its own entry;
-      // it opens Gestione viaggio, where the folder is linked or changed.
+      // giro 18: it opens its own page (Cartella Drive).
       if (amaterasuCoseSaltateEnabled)
         _TripSettingsItem(
           title: l10n.tripSettingsDrive,
           subtitle: l10n.tripSettingsDriveShort,
           icon: Icons.folder_rounded,
-          route: '/trips/$tripId/settings/management',
+          route: '/trips/$tripId/settings/drive',
           permission: TripPermission.viewManagement,
         ),
       // Giro 11 (E3): Viaggiatori has one road only, Altro > Viaggiatori.

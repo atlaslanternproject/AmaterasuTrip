@@ -10,6 +10,13 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giri 17 e 18 = correzione 2.1.3 (fix/2-1-3, 2.1.3+252)
+Esiste già? Sì: si toglie ensureSemantics (main.dart) e si riusa una costante
+unica AmaterasuSpacing.cardGap (12) negli elenchi comuni; la sezione della
+cartella si sposta (non si copia) da Gestione viaggio a una pagina sua.
+Tocca main.dart, gli elenchi comuni, settings/drive/, router, testi. Test:
+no_ensure_semantics_test, card_gap_test, trip_drive_folder_test.
+
 ## Giro 14 = correzione 2.1.2 (fix/2-1-2, 2.1.2+251)
 Esiste già? Quasi tutto: si riusano i componenti comuni invece delle copie
 (AmaterasuStepper per "Nuova idea", AmaterasuPageHeader nelle pagine delle
