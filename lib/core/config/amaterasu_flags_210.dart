@@ -49,3 +49,7 @@ const bool amaterasuDrivePerTuttiEnabled = amaterasu210;
 
 /// Giro 12, C: in Privacy la voce "Link, tentativi e file su Drive".
 const bool amaterasuPrivacyLinkEnabled = amaterasu210;
+
+/// Giro 19 (2.1.6): nelle schede il file parte quando si salva (non appena
+/// scelto) e il suo nome nel Drive segue titolo e data della voce.
+const bool amaterasuDriveAlSalvataggioEnabled = amaterasu210;

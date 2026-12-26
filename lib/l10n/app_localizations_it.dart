@@ -10202,4 +10202,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripJoinRequestSent => 'Richiesta mandata. Quando l’Organizzatore ti approva, il viaggio compare tra i tuoi.';
+
+  @override
+  String driveUploadOnSave(String name) {
+    return '$name · si carica quando salvi';
+  }
+
+  @override
+  String get driveUploadRemove => 'Togli';
+
+  @override
+  String get driveSavingUpload => 'Caricamento nel Drive…';
+
+  @override
+  String get driveSaveUploadFailedTitle => 'Il file non è arrivato nel Drive';
+
+  @override
+  String get driveSaveUploadFailedBody => 'Puoi riprovare, salvare la scheda senza il file o tornare alla scheda.';
+
+  @override
+  String get driveSaveWithoutFile => 'Salva senza file';
+
+  @override
+  String get driveSaveBackToForm => 'Torna alla scheda';
+
+  @override
+  String get driveSaveFailedTitle => 'La scheda non si è salvata';
+
+  @override
+  String get driveSaveFailedBody => 'Il file è già nel Drive: Riprova salva con lo stesso file. Se chiudi la scheda, il file caricato adesso va nel cestino del Drive.';
+
+  @override
+  String get driveSaveClose => 'Chiudi la scheda';
+
+  @override
+  String get driveRenameKept => 'Salvato. Il file su Drive tiene il nome di prima.';
 }

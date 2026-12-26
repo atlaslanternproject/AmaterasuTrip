@@ -2,7 +2,8 @@
 // viaggio. L'Organizzatore con la cartella creata dall'app (id salvato);
 // con la cartella solo come link: "Collega la cartella" (giro 12, H4, con il
 // Picker) o, senza Picker, il testo di prima. Giro 12 (H3): con il Picker
-// anche chi è in "Può modificare"; Solo lettura mai.
+// anche chi è in "Può modificare"; Solo lettura mai. Giro 19: anche
+// rinominare, spostare e mettere nel cestino i file caricati.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +13,7 @@ import 'package:amaterasutrip/core/files/amaterasu_picked_file.dart';
 
 import '../data/models/trip_cloud_archive.dart';
 import '../data/services/drive_picker.dart';
+import '../data/services/drive_web_authorization.dart';
 import '../data/services/google_drive_archive_service.dart';
 import '../domain/access/trip_permission_table.dart';
 import 'trip_drive_shared_upload.dart';
@@ -98,6 +100,34 @@ class TripDriveUploader {
         fileIds: fileIds,
         title: title,
       );
+
+  /// Giro 19: the Google permission, asked right after the tap on Save.
+  Future<void> prepare() => _service.prepareDrive();
+
+  /// Giro 19: the Google script is loaded when a file is chosen.
+  void preload() => preloadGoogleDriveWeb();
+
+  Future<DriveFileInfo> fileInfo(String fileId) => _service.fileInfo(fileId);
+
+  Future<Set<String>> fileNamesIn(String folderId) =>
+      _service.fileNamesIn(folderId);
+
+  Future<void> updateFile(
+    String fileId, {
+    required String name,
+    String? addParent,
+    String? removeParent,
+  }) => _service.updateTripFile(
+    fileId,
+    name: name,
+    addParent: addParent,
+    removeParent: removeParent,
+  );
+
+  Future<void> trash(String fileId) => _service.trashTripFile(fileId);
+
+  Future<String> folderAt(String rootFolderId, List<String> path) =>
+      _service.tripFolderAt(rootFolderId, path);
 
   /// Organiser: the three subfolders (found or created); role -> id.
   Future<Map<String, String>> ensureSubfolders(String rootId) =>

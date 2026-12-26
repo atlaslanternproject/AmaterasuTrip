@@ -13,6 +13,9 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_api.dart
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_category_picker.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_money_input.dart';
 import 'package:amaterasutrip/features/trips/data/services/drive_upload_folders.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_pending.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_save_flow.dart';
 import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_upload_button.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_steps.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -21,6 +24,7 @@ import 'spese_v2_summary_line.dart';
 
 part 'spese_v2_expense_steps.dart';
 part 'spese_v2_expense_values.dart';
+part 'spese_v2_expense_save.dart';
 
 class SpeseV2ExpenseForm extends StatefulWidget {
   const SpeseV2ExpenseForm({
@@ -75,6 +79,12 @@ class _FormState extends State<SpeseV2ExpenseForm> {
   List<String> _messages = const [];
   bool _saving = false;
 
+  /// Giro 19: the receipt file waits for Save (one file, as the link).
+  final _receipt = TripDrivePending(max: 1);
+
+  /// Giro 19: Save says "Caricamento nel Drive…" while it uploads.
+  String? _savingLabel;
+
   @override
   void initState() {
     super.initState();
@@ -96,66 +106,11 @@ class _FormState extends State<SpeseV2ExpenseForm> {
     for (final c in [_amount, _title, _link, ..._values.values]) {
       c.dispose();
     }
+    _receipt.dispose();
     super.dispose();
   }
 
   void _set(VoidCallback change) => setState(change);
-
-  Future<void> _save() async {
-    final l10n = AppLocalizations.of(context)!;
-    final total = _total;
-    final me = widget.api.currentUid;
-    final participants = _shared ? _chosen.toList() : [me];
-    final title = _title.text.trim().isEmpty && widget.quick
-        ? l10n.speseQuickTitle
-        : _title.text.trim();
-    final problems = [
-      if (total == null || total <= 0) l10n.speseErrorAmount,
-      if (title.isEmpty) l10n.speseErrorName,
-      if (participants.isEmpty) l10n.speseErrorPeople,
-    ];
-    Map<String, int>? shares;
-    if (problems.isEmpty && _shared) {
-      try {
-        shares = speseV2Shares(
-          mode: _mode,
-          total: total!,
-          participants: participants,
-          values: {for (final uid in participants) uid: _typed(uid)},
-        );
-      } catch (_) {
-        problems.add(l10n.speseErrorSplit);
-      }
-    }
-    if (problems.isNotEmpty) return setState(() => _messages = problems);
-    setState(() {
-      _saving = true;
-      _messages = const [];
-    });
-    try {
-      final id = await widget.api.create(
-        title: title,
-        expenseDate: widget.initialDate ?? DateTime.now(),
-        category: _category,
-        notes: '',
-        shared: _shared,
-        currency: widget.currency,
-        minorUnits: total!,
-        status: _status,
-        participants: participants,
-        customShares: shares,
-        source: widget.source,
-        link: _link.text.trim().isEmpty ? null : _link.text.trim(),
-      );
-      widget.onCreated?.call(id);
-      widget.onCreatedShared?.call(_shared);
-      if (mounted) Navigator.pop(context, true);
-    } catch (_) {
-      if (mounted) setState(() => _messages = [l10n.speseSaveError]);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -181,6 +136,7 @@ class _FormState extends State<SpeseV2ExpenseForm> {
             ],
       messages: _messages,
       saving: _saving,
+      savingLabel: _savingLabel,
       onSave: _save,
     );
   }

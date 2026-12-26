@@ -1,7 +1,8 @@
 // Blocco H (2.1.0): "Aggiungi un file (foto o PDF)" di Spese, Ricordi e
 // Prenotazioni: carica nella cartella Drive del viaggio; se non riesce, popup
 // al centro "Riprova" / "Incolla un link". Giro 12 (B): anche "Può
-// modificare" (Picker la prima volta) e "Collega la cartella".
+// modificare" (Picker la prima volta) e "Collega la cartella". Giro 19: con
+// [pending] il file resta nella scheda e parte quando si salva.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,13 +11,13 @@ import 'package:amaterasutrip/core/files/amaterasu_picked_file.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
-import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
-import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/data/services/drive_upload_naming.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_drive_upload_provider.dart';
-import 'package:amaterasutrip/features/trips/providers/trip_drive_shared_upload.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
+import 'trip_drive_pending.dart';
+import 'trip_drive_pending_rows.dart';
+import 'trip_drive_send.dart';
 import 'trip_drive_shared_flow.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -29,6 +30,8 @@ class TripDriveUploadButton extends StatelessWidget {
     required this.date,
     required this.title,
     required this.onUploaded,
+    this.pending,
+    this.canAdd,
   });
 
   final String tripId;
@@ -39,6 +42,13 @@ class TripDriveUploadButton extends StatelessWidget {
   final DateTime Function() date;
   final String Function() title;
   final ValueChanged<String> onUploaded;
+
+  /// Giro 19: the chosen files wait here until Save (null: upload now, as
+  /// the receipt of a saved expense, where choosing the file is the save).
+  final TripDrivePending? pending;
+
+  /// Room for one more file (links and files together, at most 10).
+  final bool Function()? canAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +76,21 @@ class _State extends ConsumerState<_Button> {
 
   bool _busy = false;
 
+  // Giro 19: "Aggiungi un file" turns grey at 10 links and files.
+  void _redraw() => mounted ? setState(() {}) : null;
+
+  @override
+  void initState() {
+    super.initState();
+    _w.pending?.addListener(_redraw);
+  }
+
+  @override
+  void dispose() {
+    _w.pending?.removeListener(_redraw);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -87,17 +112,20 @@ class _State extends ConsumerState<_Button> {
           onPressed: _busy ? null : _connect,
         ),
       ),
-      TripDriveUploadMode.upload => Padding(
-        padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: AmaterasuButton.secondary(
-            key: Key('${_w.keyPrefix}-drive-upload'),
-            icon: Icons.upload_file_rounded,
-            label: _busy ? l10n.driveUploadBusy : l10n.driveUploadAdd,
-            onPressed: _busy ? null : _start,
+      TripDriveUploadMode.upload => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_w.pending case final p?)
+            TripDrivePendingRows(keyPrefix: _w.keyPrefix, pending: p),
+          _padded(
+            AmaterasuButton.secondary(
+              key: Key('${_w.keyPrefix}-drive-upload'),
+              icon: Icons.upload_file_rounded,
+              label: _busy ? l10n.driveUploadBusy : l10n.driveUploadAdd,
+              onPressed: _busy || !(_w.canAdd?.call() ?? true) ? null : _start,
+            ),
           ),
-        ),
+        ],
       ),
     };
   }
@@ -123,19 +151,17 @@ class _State extends ConsumerState<_Button> {
   }
 
   Future<void> _start() async {
-    final file = await ref.read(tripDriveUploaderProvider).pick();
-    if (file != null && mounted) await _send(file);
+    final uploader = ref.read(tripDriveUploaderProvider);
+    final file = await uploader.pick();
+    if (file == null || !mounted) return;
+    final pending = _w.pending;
+    if (pending == null) return _send(file);
+    uploader.preload();
+    pending.add(file);
   }
 
   Future<void> _send(AmaterasuPickedFile file) async {
     final l10n = AppLocalizations.of(context)!;
-    final archive = ref
-        .read(tripProvider(_w.tripId))
-        .asData
-        ?.value
-        ?.cloudArchive;
-    final owner = ref.read(tripAccessProvider(_w.tripId))?.isOwner ?? false;
-    final uploader = ref.read(tripDriveUploaderProvider);
     final fileName = driveFileName(
       date: _w.date(),
       title: _w.title(),
@@ -144,56 +170,28 @@ class _State extends ConsumerState<_Button> {
     );
     setState(() => _busy = true);
     String? link;
-    var wrongFolder = false;
+    var failed = false;
     try {
-      final folderId = archive?.folderId ?? '';
-      if (folderId.isEmpty) throw StateError('no folder');
-      link = owner
-          ? await uploader.upload(
-              folderId: folderId,
-              path: _w.path(),
-              fileName: fileName,
-              file: file,
-            )
-          : await uploader.uploadShared(
-              archive: archive!,
-              path: _w.path(),
-              fileName: fileName,
-              file: file,
-              pick: (ids) =>
-                  tripDrivePickWithIntro(context, ref, ids, archive.folderName),
-            );
-    } on DrivePickCancelled {
-      // Closed on purpose: the link field is still there.
-      if (mounted) setState(() => _busy = false);
-      return;
-    } on DriveWrongFolder {
-      wrongFolder = true;
+      link = await tripDriveSend(
+        context,
+        tripId: _w.tripId,
+        path: _w.path(),
+        fileName: fileName,
+        file: file,
+      );
     } catch (_) {
-      link = null;
+      failed = true;
     }
     if (!mounted) return;
     setState(() => _busy = false);
-    if (wrongFolder) {
-      final again = await tripDriveWrongFolder(context, archive!.folderName);
-      if (again && mounted) await _send(file);
-      return;
-    }
+    // Closed on purpose: the link field is still there.
+    if (!failed && link == null) return;
     if (link != null) {
       _w.onUploaded(link);
       showAmaterasuMessage(context, l10n.driveUploadDone);
       return;
     }
-    final retry = await confirmAmaterasuAction(
-      context,
-      title: l10n.driveUploadFailedTitle,
-      body: l10n.driveUploadFailedBody,
-      confirmLabel: l10n.driveUploadRetry,
-      cancelLabel: l10n.driveUploadPasteLink,
-      icon: Icons.cloud_off_rounded,
-      mascot: HikariMoods.networkError,
-      keyPrefix: '${_w.keyPrefix}-drive-failed',
-    );
+    final retry = await tripDriveAskRetry(context, _w.keyPrefix);
     if (retry && mounted) await _send(file);
   }
 }

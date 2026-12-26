@@ -29,6 +29,7 @@ import 'trip_transport_draft.dart';
 import 'trip_transport_extras_block.dart';
 import 'trip_transport_stops_block.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_drive_files.dart';
 
 part 'trip_transport_editor_blocks.dart';
 
@@ -64,8 +65,22 @@ class _TripTransportEditorState extends State<TripTransportEditor>
     defaultCurrency: widget.defaultCurrency,
   );
 
+  // Giro 19: the files wait for Save; their names follow the item.
+  late final _drive = TripSectionDriveFiles(
+    upload: TripSectionLinksUpload(
+      tripId: widget.tripId,
+      path: () => driveBookingsPath,
+      date: () => _draft.departureDate,
+      title: () => '${_draft.carrier.text} ${_draft.number.text}',
+    ),
+    links: _draft.links,
+    initial: widget.initial,
+    authorUid: widget.authorUid,
+  );
+
   @override
   void dispose() {
+    _drive.dispose();
     _draft.dispose();
     super.dispose();
   }
@@ -98,7 +113,11 @@ class _TripTransportEditorState extends State<TripTransportEditor>
         for (final p in const TripTransportCodec().problems(item))
           _problemText(p, l10n),
       ],
-      save: () => widget.onSave(item),
+      // Giro 19: built again, with the links of the files just uploaded.
+      save: () => widget.onSave(
+        _draft.toItem(tripId: widget.tripId, authorUid: widget.authorUid),
+      ),
+      drive: _drive,
     );
   }
 
@@ -113,6 +132,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
           : l10n.transportEditorEditTitle,
       messages: messages,
       saving: saving,
+      savingLabel: savingLabel,
       onSave: _save,
       children: [
         _typeBlock(l10n),
@@ -167,12 +187,7 @@ class _TripTransportEditorState extends State<TripTransportEditor>
           keyPrefix: 'transport',
           draft: _draft.links,
           onChanged: _changed,
-          upload: TripSectionLinksUpload(
-            tripId: widget.tripId,
-            path: () => driveBookingsPath,
-            date: () => _draft.departureDate,
-            title: () => '${_draft.carrier.text} ${_draft.number.text}',
-          ),
+          files: _drive,
         ),
       ],
     );

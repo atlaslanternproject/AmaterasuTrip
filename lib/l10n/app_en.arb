@@ -3439,5 +3439,17 @@
   "tripInviteOldOffDone": "Old link switched off.",
   "tripJoinAsks": "@{username} asks to join",
   "@tripJoinAsks": {"placeholders":{"username":{"type":"String"}}},
-  "tripJoinRequestSent": "Request sent. When the Organiser approves you, the trip appears among yours."
+  "tripJoinRequestSent": "Request sent. When the Organiser approves you, the trip appears among yours.",
+  "driveUploadOnSave": "{name} · uploads when you save",
+  "@driveUploadOnSave": {"placeholders":{"name":{"type":"String"}}},
+  "driveUploadRemove": "Remove",
+  "driveSavingUpload": "Uploading to Drive…",
+  "driveSaveUploadFailedTitle": "The file did not reach Drive",
+  "driveSaveUploadFailedBody": "You can try again, save the form without the file or go back to the form.",
+  "driveSaveWithoutFile": "Save without the file",
+  "driveSaveBackToForm": "Back to the form",
+  "driveSaveFailedTitle": "The form was not saved",
+  "driveSaveFailedBody": "The file is already in Drive: Try again saves with the same file. If you close the form, the file just uploaded goes to the Drive trash.",
+  "driveSaveClose": "Close the form",
+  "driveRenameKept": "Saved. The file on Drive keeps its old name."
 }

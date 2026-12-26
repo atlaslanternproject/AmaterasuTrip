@@ -60,6 +60,8 @@ extension GoogleDriveUpload on GoogleDriveArchiveService {
       final created = await api.files.create(
         drive.File()
           ..name = fileName
+          // Giro 19: the app's name, to rename only what the app named.
+          ..appProperties = {driveAppNameKey: fileName}
           ..parents = <String>[parent],
         uploadMedia: drive.Media(
           Stream<List<int>>.value(bytes),
