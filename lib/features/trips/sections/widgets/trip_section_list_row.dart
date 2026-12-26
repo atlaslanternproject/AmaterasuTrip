@@ -1,7 +1,8 @@
 // Riga della vista "Elenco" (giro 11, D2), uguale in tutte le sezioni:
 // segno a sinistra (icona o voto), nome, data o zona · stato, freccia ›.
 // Niente foto né pulsanti: la riga si tocca tutta e apre la scheda.
-// Lo stato non si taglia mai (giro 14).
+// Lo stato non si taglia mai (giro 14); la riga sotto tiene solo parti
+// intere (giro 16, trip_section_list_line.dart).
 
 import 'package:flutter/material.dart';
 
@@ -12,6 +13,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_section_list_line.dart';
 import 'trip_section_quick_button.dart';
 
 class TripSectionListRow extends StatelessWidget {
@@ -51,24 +53,54 @@ class TripSectionListRow extends StatelessWidget {
       fontSize: AmaterasuTextSize.label,
     );
     final hasSubtitle = (subtitle ?? '').isNotEmpty;
-    final line = Row(
-      children: [
-        if (hasSubtitle)
-          Flexible(
-            child: Text(
-              subtitle!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: small,
-            ),
-          ),
-        if (status case (final label, final color))
-          Text(
-            hasSubtitle ? ' · $label' : label,
+    final statusText = switch (status) {
+      (final label, _) => hasSubtitle ? ' · $label' : label,
+      null => null,
+    };
+    final statusStyle = small.copyWith(
+      color: status?.$2,
+      fontWeight: FontWeight.w700,
+    );
+    // Giro 16 (punto 8): whole parts only; what does not fit goes away
+    // with its dot (never "Su… ·").
+    final line = LayoutBuilder(
+      builder: (context, box) {
+        final scaler = MediaQuery.textScalerOf(context);
+        // Measured with the real font of the page, as it is drawn.
+        final base = DefaultTextStyle.of(context).style;
+        var room = box.maxWidth;
+        if (statusText != null) {
+          final painter = TextPainter(
+            text: TextSpan(text: statusText, style: base.merge(statusStyle)),
+            textScaler: scaler,
+            textDirection: TextDirection.ltr,
             maxLines: 1,
-            style: small.copyWith(color: color, fontWeight: FontWeight.w700),
-          ),
-      ],
+          )..layout();
+          room -= painter.width;
+          painter.dispose();
+        }
+        return Row(
+          children: [
+            if (hasSubtitle)
+              Flexible(
+                child: Text(
+                  tripSectionFitLine(
+                    subtitle!,
+                    room,
+                    base.merge(small),
+                    scaler,
+                  ),
+                  key: Key('$keyPrefix-listrow-sub-$id'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: small,
+                ),
+              ),
+            if (statusText != null)
+              Text(statusText, maxLines: 1, style: statusStyle),
+          ],
+        );
+      },
     );
     final row = AmaterasuCardSurface(
       key: Key('$keyPrefix-listrow-$id'),

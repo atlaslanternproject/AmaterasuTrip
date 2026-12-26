@@ -128,9 +128,8 @@ extension _TripSectionListBody<T extends TripSectionItem>
               : AmaterasuSpacing.xl,
         ),
         itemCount: items.length + 1,
-        separatorBuilder: (_, index) => SizedBox(
-          height: index == 0 ? 0 : AmaterasuSpacing.cardGap,
-        ),
+        separatorBuilder: (_, index) =>
+            SizedBox(height: index == 0 ? 0 : AmaterasuSpacing.cardGap),
         itemBuilder: (context, index) {
           if (index == 0) return _top(header);
           final item = items[index - 1];

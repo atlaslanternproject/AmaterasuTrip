@@ -3,6 +3,7 @@
 // arrivano come testo "AAAA-MM-GG" o come millisecondi. Giro 14 (punto 26):
 // ogni riga ha un titolo e una riga sotto, come le righe dell'app, e le
 // date sono scritte come nell'app ("11 ago 2027", "4 – 7 gennaio 2027").
+// Giro 16 (punto 7): nell'Itinerario mai il nome due volte.
 
 import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 
@@ -52,7 +53,14 @@ List<Map<Object?, Object?>> _items(Object? list) => [
     if (i is Map<Object?, Object?>) i,
 ];
 
-/// Itinerary rows, by day and order.
+/// Giro 16 (punto 7): the place, unless it is the name again.
+String? _placeNotName(Object? place, Object? title) {
+  final p = place?.toString().trim() ?? '';
+  final t = title?.toString().trim() ?? '';
+  return p.toLowerCase() == t.toLowerCase() ? null : p;
+}
+
+/// Itinerary rows, by day and order: the name, then day, time and place.
 List<TripViewRow> tripViewItinerary(
   Object? list,
   String locale, {
@@ -71,7 +79,7 @@ List<TripViewRow> tripViewItinerary(
         subtitle: _join([
           tripViewDayText(i['day'], locale, now: now),
           i['time'],
-          i['placeName'],
+          _placeNotName(i['placeName'], i['title']),
         ]),
       ),
   ];

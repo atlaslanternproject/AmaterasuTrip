@@ -1,6 +1,7 @@
-// Pagina Itinerario: le schede delle viste e, sotto, la riga comune dei
-// filtri con la pillola "Filtri" a sinistra, come nelle altre sezioni
-// (giro 14, punto 16; parte di trip_itinerary_screen.dart).
+// Pagina Itinerario: la riga comune dei filtri con la pillola "Filtri" a
+// sinistra e Giorni / Linea / Mappa a destra, sulla stessa riga come nella
+// Bucket list (giro 16, punto 3: AmaterasuFitRow). Senza spazio il
+// selettore toglie prima le icone; mai a capo a 360 px.
 
 part of 'trip_itinerary_screen.dart';
 
@@ -11,11 +12,11 @@ extension _ItineraryScreenTabs on _State {
     TripItineraryFilters filters,
     Map<String, String> names,
     List<DateTime> days,
-  ) => [
-    _tabs(l10n, view),
-    AmaterasuFilterBar(
+  ) {
+    Widget bar({EdgeInsets? padding}) => AmaterasuFilterBar(
       keyPrefix: 'itinerary',
       activeCount: filters.count,
+      padding: padding ?? EdgeInsets.zero,
       onOpen: () => showTripItineraryFilters(
         context,
         filters: _filters,
@@ -24,8 +25,50 @@ extension _ItineraryScreenTabs on _State {
         onChanged: _setFilters,
       ),
       onClear: () => _setFilters(const TripItineraryFilters()),
-    ),
-  ];
+    );
+    if (!amaterasuFiltriRigaEnabled) {
+      return [
+        _tabs(l10n, view),
+        bar(
+          padding: const EdgeInsets.fromLTRB(
+            AmaterasuSpacing.md,
+            0,
+            AmaterasuSpacing.md,
+            AmaterasuSpacing.legacy10,
+          ),
+        ),
+      ];
+    }
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AmaterasuSpacing.md,
+          0,
+          AmaterasuSpacing.md,
+          AmaterasuSpacing.legacy10,
+        ),
+        child: AmaterasuFitRow(
+          squeezeEnd: true,
+          gap: AmaterasuSpacing.sm,
+          start: bar(),
+          end: _segments(l10n, view),
+        ),
+      ),
+    ];
+  }
+
+  Widget _segments(AppLocalizations l10n, TripItineraryView view) =>
+      TripSectionSegments<TripItineraryView>(
+        keyPrefix: 'itinerary',
+        values: tripItineraryTabs,
+        codeOf: (v) => v.name,
+        labelOf: (v) => tripItineraryTabLabel(l10n, v),
+        iconOf: (v) => v.icon,
+        selected: view,
+        onChanged: _setView,
+        compact: true,
+        wordsFirst: true,
+      );
 
   Widget _tabs(AppLocalizations l10n, TripItineraryView view) => Padding(
     padding: const EdgeInsets.fromLTRB(

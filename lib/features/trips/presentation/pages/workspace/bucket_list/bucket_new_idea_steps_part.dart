@@ -11,38 +11,28 @@ extension _BucketNewIdeaSteps on _TripBucketListPageState {
     required bool saving,
     required Future<void> Function() onSave,
   }) {
-    final narrow =
-        MediaQuery.sizeOf(dialogContext).width < AmaterasuLayout.tabletFrom;
-    return Dialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(
-        narrow ? AmaterasuSpacing.md : AmaterasuSpacing.lg,
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AmaterasuLayout.formMaxWidth,
-        ),
-        child: AmaterasuStepper(
-          keyPrefix: 'bucket-new',
-          title: _l.bucketNewActivity,
-          steps: [
-            for (final group in steps)
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: group,
-              ),
-          ],
-          stepLabels: [
-            _l.bucketStepWhere,
-            _l.bucketStepWhat,
-            _l.sectionsAddDetails,
-          ],
-          messages: const [],
-          saving: saving,
-          onSave: onSave,
-          onCancel: () => Navigator.pop(dialogContext),
-        ),
+    // Giro 16 (punto 6): the one frame of every "Nuovo".
+    return AmaterasuNewDialog(
+      child: AmaterasuStepper(
+        keyPrefix: 'bucket-new',
+        title: _l.bucketNewActivity,
+        steps: [
+          for (final group in steps)
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: group,
+            ),
+        ],
+        stepLabels: [
+          _l.bucketStepWhere,
+          _l.bucketStepWhat,
+          _l.sectionsAddDetails,
+        ],
+        messages: const [],
+        saving: saving,
+        onSave: onSave,
+        onCancel: () => Navigator.pop(dialogContext),
       ),
     );
   }

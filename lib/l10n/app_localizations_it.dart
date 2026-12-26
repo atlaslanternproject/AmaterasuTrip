@@ -5976,9 +5976,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonMapsOpenFailed => 'Impossibile aprire Google Maps.';
 
   @override
-  String get staysEmptyTitle => 'Nessun alloggio per ora';
-
-  @override
   String get staysEmptyBody => 'Aggiungi hotel, appartamenti e altri alloggi del viaggio: date, prenotazione e link in un unico posto.';
 
   @override
@@ -6218,9 +6215,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get staysSortDesc => 'Check-in: dal più lontano';
-
-  @override
-  String get staysNoMatchTitle => 'Nessun alloggio con questi filtri';
 
   @override
   String get staysNoMatchBody => 'Prova a cambiare o azzerare i filtri per vedere gli altri alloggi.';

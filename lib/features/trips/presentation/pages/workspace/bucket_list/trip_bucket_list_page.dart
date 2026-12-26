@@ -2,6 +2,7 @@
 // ricerca e richieste di cancellazione. Il codice è diviso in file "part".
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_new_dialog.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'dart:convert';

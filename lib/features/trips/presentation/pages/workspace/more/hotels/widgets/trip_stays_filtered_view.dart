@@ -139,7 +139,6 @@ class _TripStaysFilteredViewState extends State<TripStaysFilteredView> {
                   icon: (amaterasuRoundedIconsEnabled
                       ? Icons.filter_alt_off_rounded
                       : Icons.filter_alt_off_outlined),
-                  title: l10n.staysNoMatchTitle,
                   body: l10n.staysNoMatchBody,
                   actionKey: const Key('stays-no-match-clear'),
                   actionIcon: Icons.close_rounded,

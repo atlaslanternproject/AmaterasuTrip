@@ -23,6 +23,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'trip_map_empty.dart';
+import 'trip_map_fallback_center.dart';
 
 int _minutes(String? t) => t == null || t.length < 5
     ? 24 * 60
@@ -119,18 +120,35 @@ class _TripMapViewState extends ConsumerState<TripMapView> {
         ),
       );
     }
+    // Giro 16 (punto 1): nothing to show (places without position, or
+    // filters): the map of the destination; without it Hikari, never 0,0.
+    final center = widget.points.isEmpty
+        ? tripMapDestination(ref, widget.tripId)
+        : null;
+    if (amaterasuPannelliMappaEnabled &&
+        widget.points.isEmpty &&
+        center == null) {
+      return TripMapEmpty(tripId: widget.tripId);
+    }
+    final drawn = canvas(
+      widget.points,
+      widget.routes,
+      (p) => setState(() {
+        _group = tripMapSamePlace(widget.points, p);
+        _index = 0;
+      }),
+      widget.dimmed,
+    );
     final map = Stack(
       children: [
         Positioned.fill(
-          child: canvas(
-            widget.points,
-            widget.routes,
-            (p) => setState(() {
-              _group = tripMapSamePlace(widget.points, p);
-              _index = 0;
-            }),
-            widget.dimmed,
-          ),
+          child: center == null
+              ? drawn
+              : TripMapFallbackCenter(
+                  latitude: center.latitude,
+                  longitude: center.longitude,
+                  child: drawn,
+                ),
         ),
         Positioned(
           top: 8,

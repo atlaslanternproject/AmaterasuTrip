@@ -131,13 +131,15 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
                       ],
-                      Text(
-                        l10n.budgetMultiPayerApproval,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AmaterasuColors.textSecondary,
+                      // Giro 16 (punto 4): alone, nobody else approves.
+                      if (people.length > 1)
+                        Text(
+                          l10n.budgetMultiPayerApproval,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AmaterasuColors.textSecondary,
+                          ),
                         ),
-                      ),
                       const SizedBox(height: AmaterasuSpacing.legacy18),
                       Text(
                         l10n.budgetRevisionShares,
@@ -170,7 +172,10 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                   onPressed: () {
                     final totalMinor = _parse(amountController.text, currency);
                     if (totalMinor == null || totalMinor <= 0) {
-                      showAmaterasuMessage(dialogContext, l10n.budgetRevisionInvalid);
+                      showAmaterasuMessage(
+                        dialogContext,
+                        l10n.budgetRevisionInvalid,
+                      );
                       return;
                     }
                     final nextShares = <String, dynamic>{};
@@ -215,7 +220,10 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                         sharesSum != totalMinor ||
                         advancesSum > totalMinor ||
                         !validStatus) {
-                      showAmaterasuMessage(dialogContext, l10n.budgetRevisionInvalid);
+                      showAmaterasuMessage(
+                        dialogContext,
+                        l10n.budgetRevisionInvalid,
+                      );
                       return;
                     }
                     Navigator.pop(dialogContext, <String, dynamic>{

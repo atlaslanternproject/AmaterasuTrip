@@ -20,6 +20,7 @@ import 'trip_map_markers.dart';
 import 'trip_map_point.dart';
 import 'package:amaterasutrip/core/maps/amaterasu_map_problem.dart';
 import 'trip_map_fallback_center.dart';
+import 'trip_map_zoom.dart';
 import 'trip_map_zoom_buttons.dart';
 
 part 'trip_map_canvas_map.dart';
@@ -118,7 +119,13 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
   /// Frames every visible pin with some margin (one pin: close up).
   void _fit() {
     final c = _controller;
-    if (c == null || widget.points.isEmpty) return;
+    if (c == null) return;
+    // Giro 16 (punto 1): filters leave nothing: back to the destination.
+    if (widget.points.isEmpty) {
+      final at = _fallback;
+      if (at != null) c.animateCamera(CameraUpdate.newLatLngZoom(at, 11));
+      return;
+    }
     final lats = widget.points.map((p) => p.latitude);
     final lngs = widget.points.map((p) => p.longitude);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -134,7 +141,7 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
             southwest: LatLng(lats.reduce(math.min), lngs.reduce(math.min)),
             northeast: LatLng(lats.reduce(math.max), lngs.reduce(math.max)),
           ),
-          60,
+          tripMapFitPadding,
         ),
       );
     });
@@ -158,7 +165,9 @@ class _GoogleTripMapCanvasState extends State<GoogleTripMapCanvas> {
   @override
   Widget build(BuildContext context) => Stack(
     children: [
-      Positioned.fill(child: _map()),
+      Positioned.fill(
+        child: LayoutBuilder(builder: (context, box) => _map(box.biggest)),
+      ),
       Positioned(
         right: 8,
         top: 8,

@@ -16,10 +16,8 @@ extension _Steps on _FormState {
     ),
   );
 
-  String _money(int minor) => BudgetMoneyFormatter.format(
-    minor,
-    widget.currency,
-  );
+  String _money(int minor) =>
+      BudgetMoneyFormatter.format(minor, widget.currency);
 
   Widget _quickStep(AppLocalizations l10n) => AmaterasuBlockStack(
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -170,7 +168,11 @@ extension _Steps on _FormState {
                 l10n.speseCategory,
                 BudgetCategoryPicker.label(_category, l10n.localeName == 'it'),
               ),
-              ('kind', l10n.speseKind, _shared ? l10n.speseGroup : l10n.speseMine),
+              (
+                'kind',
+                l10n.speseKind,
+                _shared ? l10n.speseGroup : l10n.speseMine,
+              ),
               (
                 'people',
                 l10n.speseWhoTakesPart,

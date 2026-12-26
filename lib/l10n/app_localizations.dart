@@ -11045,12 +11045,6 @@ abstract class AppLocalizations {
   /// **'Could not open Google Maps.'**
   String get commonMapsOpenFailed;
 
-  /// No description provided for @staysEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No accommodation yet'**
-  String get staysEmptyTitle;
-
   /// No description provided for @staysEmptyBody.
   ///
   /// In en, this message translates to:
@@ -11482,12 +11476,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check-in: latest first'**
   String get staysSortDesc;
-
-  /// No description provided for @staysNoMatchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No stays match these filters'**
-  String get staysNoMatchTitle;
 
   /// No description provided for @staysNoMatchBody.
   ///

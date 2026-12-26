@@ -19,8 +19,7 @@ class AmaterasuPopupQueue {
   // own zone).
   static Future<void>? _tail;
   static Completer<void>? _welcomeOrNull;
-  static Completer<void> get _welcome =>
-      _welcomeOrNull ??= Completer<void>();
+  static Completer<void> get _welcome => _welcomeOrNull ??= Completer<void>();
 
   /// The welcome tour knows whether it shows: the others can queue.
   static void welcomeDecided() {
