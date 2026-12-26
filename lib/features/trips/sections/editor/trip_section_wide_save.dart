@@ -13,11 +13,15 @@ class TripSectionWideSave extends StatelessWidget {
     required this.keyPrefix,
     required this.saving,
     required this.onSave,
+    this.savingLabel,
   });
 
   final String keyPrefix;
   final bool saving;
   final VoidCallback onSave;
+
+  /// Giro 19: "Caricamento nel Drive…" while the files upload.
+  final String? savingLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -34,9 +38,10 @@ class TripSectionWideSave extends StatelessWidget {
         children: [
           AmaterasuButton.large(
             key: Key('$keyPrefix-save'),
-            label: l10n.sectionsSave,
-            loading: saving,
-            onPressed: onSave,
+            label: savingLabel ?? l10n.sectionsSave,
+            loading: saving && savingLabel == null,
+            // Never a second tap while saving (giro 19).
+            onPressed: saving ? null : onSave,
           ),
           AmaterasuButton.tertiary(
             label: l10n.sectionsCancel,

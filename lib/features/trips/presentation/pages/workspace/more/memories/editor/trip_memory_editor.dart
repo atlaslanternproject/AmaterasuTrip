@@ -26,6 +26,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/dest
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_drive_files.dart';
 
 class TripMemoryEditor extends StatefulWidget {
   const TripMemoryEditor({
@@ -74,8 +75,28 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
     widget.initial?.usefulLinks ?? const [],
   );
 
+  // Giro 19: the files wait for Save; their names follow the item.
+  late final TripSectionDriveFiles _drive;
+
+  @override
+  void initState() {
+    super.initState();
+    _drive = TripSectionDriveFiles(
+      upload: TripSectionLinksUpload(
+        tripId: widget.tripId,
+        path: () => driveMemoriesPath(driveDayName(_memoryDay)),
+        date: () => _memoryDay,
+        title: () => _kind == TripMemoryKind.album ? _title.text : _moment.text,
+      ),
+      links: _links,
+      initial: widget.initial,
+      authorUid: widget.authorUid,
+    );
+  }
+
   @override
   void dispose() {
+    _drive.dispose();
     _links.dispose();
     _place.dispose();
     for (final c in [_moment, _text, _title, _url]) {
@@ -88,7 +109,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
     final l10n = AppLocalizations.of(context)!;
     final album = _kind == TripMemoryKind.album;
     String? clean(TextEditingController c) => TripSectionFields.clean(c.text);
-    final item = TripMemory(
+    TripMemory build() => TripMemory(
       id: _i?.id ?? '',
       tripId: widget.tripId,
       createdByUid: _i?.createdByUid ?? widget.authorUid,
@@ -102,6 +123,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
       usefulLinks: _links.links,
       place: album ? const TripSectionPlace() : _place.toPlace(),
     );
+    final item = build();
     return saveWith(
       problems: [
         for (final p in const TripMemoryCodec().problems(item))
@@ -113,7 +135,9 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
             other: (_) => l10n.memoryErrDate,
           ),
       ],
-      save: () => widget.onSave(item),
+      // Giro 19: built again, with the links of the files just uploaded.
+      save: () => widget.onSave(build()),
+      drive: _drive,
     );
   }
 
@@ -144,6 +168,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
           : l10n.memoryEditorEditTitle,
       messages: messages,
       saving: saving,
+      savingLabel: savingLabel,
       onSave: _save,
       children: [
         TripSectionBlock(
@@ -214,13 +239,7 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
           keyPrefix: 'memory',
           draft: _links,
           onChanged: () => setState(() {}),
-          upload: TripSectionLinksUpload(
-            tripId: widget.tripId,
-            path: () => driveMemoriesPath(driveDayName(_memoryDay)),
-            date: () => _memoryDay,
-            title: () =>
-                _kind == TripMemoryKind.album ? _title.text : _moment.text,
-          ),
+          files: _drive,
         ),
       ],
     );

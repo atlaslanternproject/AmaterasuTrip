@@ -33,6 +33,12 @@
 
   // Blocco H: quiet = true chiede il consenso solo la prima volta (prompt
   // vuoto); di serie resta il consenso esplicito di prima.
+  // Giro 19: load the Google script early (a file was chosen), so that the
+  // permission asked on Save is still right after the tap.
+  globalThis.amaterasuDrivePreload = () => {
+    ensureGoogleIdentityServices().catch(() => {});
+  };
+
   globalThis.amaterasuDriveAuthorize = async (clientId, quiet) => {
     const id = String(clientId || '').trim();
 

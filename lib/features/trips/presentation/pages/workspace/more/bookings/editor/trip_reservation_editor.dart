@@ -25,6 +25,9 @@ import 'trip_reservation_draft.dart';
 import 'trip_reservation_tickets_block.dart';
 import 'trip_reservation_when_block.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_drive_files.dart';
+
+part 'trip_reservation_editor_save.dart';
 
 class TripReservationEditor extends StatefulWidget {
   const TripReservationEditor({
@@ -57,8 +60,17 @@ class _TripReservationEditorState extends State<TripReservationEditor>
     defaultCurrency: widget.defaultCurrency,
   );
 
+  // Giro 19: the files wait for Save; their names follow the item.
+  late final _drive = TripSectionDriveFiles(
+    upload: _draft.driveUpload(widget.tripId),
+    links: _draft.links,
+    initial: widget.initial,
+    authorUid: widget.authorUid,
+  );
+
   @override
   void dispose() {
+    _drive.dispose();
     _draft.dispose();
     super.dispose();
   }
@@ -66,28 +78,6 @@ class _TripReservationEditorState extends State<TripReservationEditor>
   void _changed() => setState(() {});
 
   static const _text = tripReservationText;
-
-  Future<void> _save() {
-    final l10n = AppLocalizations.of(context)!;
-    final item = _draft.toItem(
-      tripId: widget.tripId,
-      authorUid: widget.authorUid,
-    );
-    return saveWith(
-      problems: [
-        for (final p in const TripReservationCodec().problems(item))
-          TripSectionLabels.problem(
-            p,
-            l10n,
-            fieldLabel: (_) => l10n.reservationName,
-            other: (p) => p.field == 'tickets'
-                ? l10n.reservationErrTickets
-                : l10n.transportErrTime,
-          ),
-      ],
-      save: () => widget.onSave(item),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +91,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
           : l10n.reservationEditorEditTitle,
       messages: messages,
       saving: saving,
+      savingLabel: savingLabel,
       onSave: _save,
       children: [
         TripSectionBlock(
@@ -191,7 +182,7 @@ class _TripReservationEditorState extends State<TripReservationEditor>
           keyPrefix: 'reservation',
           draft: _draft.links,
           onChanged: _changed,
-          upload: _draft.driveUpload(widget.tripId),
+          files: _drive,
         ),
       ],
     );

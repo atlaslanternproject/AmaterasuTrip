@@ -69,6 +69,7 @@ class TripSectionEditorFrame extends StatelessWidget {
     required this.messages,
     required this.saving,
     required this.onSave,
+    this.savingLabel,
     this.isNew = false,
   });
 
@@ -82,6 +83,9 @@ class TripSectionEditorFrame extends StatelessWidget {
   final List<String> messages;
   final bool saving;
   final VoidCallback onSave;
+
+  /// Giro 19: Save says "Caricamento nel Drive…" while files upload.
+  final String? savingLabel;
 
   static bool _isDetail(Widget w) =>
       w is TripSectionDetailBlock || (w is TripSectionBlock && w.detail);
@@ -119,6 +123,7 @@ class TripSectionEditorFrame extends StatelessWidget {
         messages: messages,
         saving: saving,
         onSave: onSave,
+        savingLabel: savingLabel,
       );
     }
     final column = amaterasuSectionsV2Enabled && !isNew
@@ -182,6 +187,7 @@ class TripSectionEditorFrame extends StatelessWidget {
             keyPrefix: keyPrefix,
             saving: saving,
             onSave: onSave,
+            savingLabel: savingLabel,
           )
         else
           Padding(

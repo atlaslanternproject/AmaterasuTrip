@@ -10190,4 +10190,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripJoinRequestSent => 'Request sent. When the Organiser approves you, the trip appears among yours.';
+
+  @override
+  String driveUploadOnSave(String name) {
+    return '$name · uploads when you save';
+  }
+
+  @override
+  String get driveUploadRemove => 'Remove';
+
+  @override
+  String get driveSavingUpload => 'Uploading to Drive…';
+
+  @override
+  String get driveSaveUploadFailedTitle => 'The file did not reach Drive';
+
+  @override
+  String get driveSaveUploadFailedBody => 'You can try again, save the form without the file or go back to the form.';
+
+  @override
+  String get driveSaveWithoutFile => 'Save without the file';
+
+  @override
+  String get driveSaveBackToForm => 'Back to the form';
+
+  @override
+  String get driveSaveFailedTitle => 'The form was not saved';
+
+  @override
+  String get driveSaveFailedBody => 'The file is already in Drive: Try again saves with the same file. If you close the form, the file just uploaded goes to the Drive trash.';
+
+  @override
+  String get driveSaveClose => 'Close the form';
+
+  @override
+  String get driveRenameKept => 'Saved. The file on Drive keeps its old name.';
 }

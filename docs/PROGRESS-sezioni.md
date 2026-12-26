@@ -10,6 +10,12 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 19 = 2.1.6, i file partono al salvataggio (fix/2-1-6, 2.1.6+255)
+Esiste già? Sì: si riusa TripDriveUploadButton (con i file in attesa), un invio unico
+(tripDriveSend), un flusso unico di salvataggio e una sola funzione di rinomina
+(tripDriveRenameFiles) per Spese, Ricordi, Prenotazioni e Trasporti. Solo sito.
+Test: drive_on_save, drive_expense_on_save, drive_rename (Drive finto, 360/390/1280).
+
 ## Giro 16 = 2.1.5, rifiniture (fix/2-1-5, 2.1.5+254)
 Esiste già? Sì: si riusano TripMapFallbackCenter e TripMapEmpty in ogni mappa
 senza luoghi, AmaterasuFitRow + AmaterasuFilterBar come la Bucket list, una

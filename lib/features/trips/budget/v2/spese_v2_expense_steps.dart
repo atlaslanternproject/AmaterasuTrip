@@ -205,6 +205,9 @@ extension _Steps on _FormState {
           date: () => widget.initialDate ?? DateTime.now(),
           title: () => _title.text,
           onUploaded: (link) => _set(() => _link.text = link),
+          // Giro 19: the file waits for Save; one receipt, file or link.
+          pending: amaterasuDriveAlSalvataggioEnabled ? _receipt : null,
+          canAdd: () => _link.text.trim().isEmpty && _receipt.files.isEmpty,
         ),
       ],
     );

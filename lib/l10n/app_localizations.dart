@@ -18250,6 +18250,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request sent. When the Organiser approves you, the trip appears among yours.'**
   String get tripJoinRequestSent;
+
+  /// No description provided for @driveUploadOnSave.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · uploads when you save'**
+  String driveUploadOnSave(String name);
+
+  /// No description provided for @driveUploadRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get driveUploadRemove;
+
+  /// No description provided for @driveSavingUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading to Drive…'**
+  String get driveSavingUpload;
+
+  /// No description provided for @driveSaveUploadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The file did not reach Drive'**
+  String get driveSaveUploadFailedTitle;
+
+  /// No description provided for @driveSaveUploadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can try again, save the form without the file or go back to the form.'**
+  String get driveSaveUploadFailedBody;
+
+  /// No description provided for @driveSaveWithoutFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save without the file'**
+  String get driveSaveWithoutFile;
+
+  /// No description provided for @driveSaveBackToForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the form'**
+  String get driveSaveBackToForm;
+
+  /// No description provided for @driveSaveFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The form was not saved'**
+  String get driveSaveFailedTitle;
+
+  /// No description provided for @driveSaveFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is already in Drive: Try again saves with the same file. If you close the form, the file just uploaded goes to the Drive trash.'**
+  String get driveSaveFailedBody;
+
+  /// No description provided for @driveSaveClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the form'**
+  String get driveSaveClose;
+
+  /// No description provided for @driveRenameKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The file on Drive keeps its old name.'**
+  String get driveRenameKept;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -17,7 +17,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 /// Explains the choice, then opens the Picker; [] when the person stops.
 Future<List<String>> tripDrivePickWithIntro(
   BuildContext context,
-  WidgetRef ref,
+  TripDriveUploader uploader,
   List<String> fileIds,
   String folderName,
 ) async {
@@ -31,9 +31,7 @@ Future<List<String>> tripDrivePickWithIntro(
     keyPrefix: 'drive-pick-intro',
   );
   if (!go) return const [];
-  return ref
-      .read(tripDriveUploaderProvider)
-      .pickFolders(fileIds, l10n.drivePickTitle);
+  return uploader.pickFolders(fileIds, l10n.drivePickTitle);
 }
 
 /// The chosen folder was another one: true to choose again.
@@ -68,7 +66,12 @@ Future<void> tripDriveConnectFolder(
       ? tripName
       : archive.folderName;
   try {
-    final picked = await tripDrivePickWithIntro(context, ref, [?known], name);
+    final picked = await tripDrivePickWithIntro(
+      context,
+      ref.read(tripDriveUploaderProvider),
+      [?known],
+      name,
+    );
     if (picked.isEmpty || !context.mounted) return;
     final folderId = known ?? picked.first;
     if (!picked.contains(folderId)) {

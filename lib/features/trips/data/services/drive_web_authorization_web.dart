@@ -10,6 +10,17 @@ external JSPromise<JSString> _authorizeGoogleDrive(
   JSBoolean quiet,
 );
 
+@JS('amaterasuDrivePreload')
+external void _preloadGoogleDrive();
+
+/// Giro 19: loads the Google script when a file is chosen, so that the
+/// permission on Save opens right after the tap (no popup blocked).
+void preloadGoogleDriveWeb() {
+  try {
+    _preloadGoogleDrive();
+  } catch (_) {}
+}
+
 Future<String> authorizeGoogleDriveWeb({bool quiet = false}) async {
   const clientId = String.fromEnvironment('GOOGLE_DRIVE_WEB_CLIENT_ID');
 

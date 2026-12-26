@@ -3263,5 +3263,17 @@
   "tripInviteOldOffDone": "Vecchio link spento.",
   "tripJoinAsks": "@{username} chiede di entrare",
   "@tripJoinAsks": {"placeholders":{"username":{"type":"String"}}},
-  "tripJoinRequestSent": "Richiesta mandata. Quando l’Organizzatore ti approva, il viaggio compare tra i tuoi."
+  "tripJoinRequestSent": "Richiesta mandata. Quando l’Organizzatore ti approva, il viaggio compare tra i tuoi.",
+  "driveUploadOnSave": "{name} · si carica quando salvi",
+  "@driveUploadOnSave": {"placeholders":{"name":{"type":"String"}}},
+  "driveUploadRemove": "Togli",
+  "driveSavingUpload": "Caricamento nel Drive…",
+  "driveSaveUploadFailedTitle": "Il file non è arrivato nel Drive",
+  "driveSaveUploadFailedBody": "Puoi riprovare, salvare la scheda senza il file o tornare alla scheda.",
+  "driveSaveWithoutFile": "Salva senza file",
+  "driveSaveBackToForm": "Torna alla scheda",
+  "driveSaveFailedTitle": "La scheda non si è salvata",
+  "driveSaveFailedBody": "Il file è già nel Drive: Riprova salva con lo stesso file. Se chiudi la scheda, il file caricato adesso va nel cestino del Drive.",
+  "driveSaveClose": "Chiudi la scheda",
+  "driveRenameKept": "Salvato. Il file su Drive tiene il nome di prima."
 }
