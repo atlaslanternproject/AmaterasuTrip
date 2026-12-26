@@ -177,7 +177,7 @@ class TripMorePage extends StatelessWidget {
                       ),
                       itemCount: items.length,
                       separatorBuilder: (context, index) =>
-                          const SizedBox(height: AmaterasuSpacing.legacy10),
+                          const SizedBox(height: AmaterasuSpacing.cardGap),
                       itemBuilder: (context, index) {
                         final item = items[index];
 

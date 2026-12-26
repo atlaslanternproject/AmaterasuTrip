@@ -18,7 +18,7 @@ class AmaterasuCardGridSliver extends StatelessWidget {
     required this.itemCount,
     required this.itemBuilder,
     required this.list,
-    this.spacing = AmaterasuSpacing.md,
+    this.spacing = AmaterasuSpacing.cardGap,
     this.enabled = amaterasuCardGridEnabled,
     this.alignStart = false,
   });

@@ -102,7 +102,7 @@ class TripItineraryTile extends StatelessWidget {
     final title = tripItineraryTitle(l10n, i);
     return Container(
       key: Key('itinerary-item-${i.id}'),
-      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+      margin: const EdgeInsets.only(bottom: AmaterasuSpacing.cardGap),
       padding: const EdgeInsets.fromLTRB(
         AmaterasuSpacing.legacy10,
         AmaterasuSpacing.legacy10,

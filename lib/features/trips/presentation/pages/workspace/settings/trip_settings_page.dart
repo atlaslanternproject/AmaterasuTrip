@@ -113,7 +113,7 @@ class TripSettingsPage extends ConsumerWidget {
                 ),
                 itemCount: items.length,
                 separatorBuilder: (context, index) =>
-                    const SizedBox(height: AmaterasuSpacing.legacy10),
+                    const SizedBox(height: AmaterasuSpacing.cardGap),
                 itemBuilder: (context, index) {
                   final item = items[index];
                   final enabled = access?.can(item.permission) ?? false;

@@ -19,7 +19,7 @@ class AmaterasuBlockStack extends StatelessWidget {
   });
 
   /// The one space between two blocks next to each other.
-  static const gap = AmaterasuSpacing.sm2;
+  static const gap = AmaterasuSpacing.cardGap;
 
   final List<Widget> children;
   final CrossAxisAlignment crossAxisAlignment;

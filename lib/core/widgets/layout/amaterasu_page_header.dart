@@ -51,12 +51,12 @@ class AmaterasuPageHeader extends StatelessWidget {
             IconButton(
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               onPressed: back,
-              // Blocco C: the arrow itself on the edge, still 48 px high.
+              // Blocco C: the arrow itself on the edge; giro 17: 48x48 to tap.
               style: amaterasuMarginiEnabled
                   ? IconButton.styleFrom(
                       padding: EdgeInsets.zero,
                       alignment: Alignment.centerLeft,
-                      minimumSize: const Size(40, 48),
+                      minimumSize: const Size(48, 48),
                       visualDensity: VisualDensity.standard,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     )
@@ -66,7 +66,8 @@ class AmaterasuPageHeader extends StatelessWidget {
                 color: AmaterasuColors.textPrimary,
               ),
             ),
-            const SizedBox(width: AmaterasuSpacing.xs),
+            if (!amaterasuMarginiEnabled)
+              const SizedBox(width: AmaterasuSpacing.xs),
           ],
           Expanded(
             child: Column(
