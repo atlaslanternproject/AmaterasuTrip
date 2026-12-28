@@ -70,6 +70,7 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_header.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_quick_actions.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_guard.dart';
 
 part 'bucket_activity_editor_part.dart';
 part 'bucket_new_idea_steps_part.dart';

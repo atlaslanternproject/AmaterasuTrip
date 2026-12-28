@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_scan.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -39,6 +40,7 @@ class TripSectionDayButton extends StatelessWidget {
         ? l10n.sectionsDateNone
         : AmaterasuDates.day(context, day);
     return _Picker(
+      value: day,
       button: OutlinedButton.icon(
         key: Key(fieldKey),
         onPressed: () async {
@@ -84,6 +86,7 @@ class TripSectionTimeButton extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final time = value;
     return _Picker(
+      value: value,
       button: TextButton.icon(
         key: Key(fieldKey),
         onPressed: () async {
@@ -118,8 +121,15 @@ class TripSectionTimeButton extends StatelessWidget {
 }
 
 class _Picker extends StatelessWidget {
-  const _Picker({required this.button, this.onClear, required this.clearKey});
+  const _Picker({
+    required this.value,
+    required this.button,
+    this.onClear,
+    required this.clearKey,
+  });
 
+  /// Giro 20: compared by the unsaved guard of the form.
+  final Object? value;
   final Widget button;
   final VoidCallback? onClear;
   final String clearKey;
@@ -128,7 +138,7 @@ class _Picker extends StatelessWidget {
   Widget build(BuildContext context) => Wrap(
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      button,
+      AmaterasuGuardValue(value: value, child: button),
       if (onClear != null)
         IconButton(
           key: Key(clearKey),

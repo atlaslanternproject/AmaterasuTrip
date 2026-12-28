@@ -41,6 +41,12 @@ extension _Steps on _FormState {
         controller: _title,
         decoration: InputDecoration(labelText: l10n.speseName),
       ),
+      TripSectionDayButton(
+        fieldKey: 'spese-v2-date',
+        label: l10n.speseTableDate,
+        value: _date,
+        onChanged: (d) => _set(() => _date = DateUtils.dateOnly(d)),
+      ),
       BudgetCategoryPicker(
         api: widget.api,
         selected: _category,
@@ -163,6 +169,7 @@ extension _Steps on _FormState {
             for (final (key, label, value) in [
               ('name', l10n.speseName, _title.text.trim()),
               ('amount', l10n.speseAmount, total == null ? '' : _money(total)),
+              ('date', l10n.speseTableDate, AmaterasuDates.day(context, _date)),
               (
                 'category',
                 l10n.speseCategory,
@@ -202,7 +209,7 @@ extension _Steps on _FormState {
           tripId: widget.api.tripId,
           keyPrefix: 'spese-v2-receipt',
           path: () => driveExpensesPath,
-          date: () => widget.initialDate ?? DateTime.now(),
+          date: () => _date,
           title: () => _title.text,
           onUploaded: (link) => _set(() => _link.text = link),
           // Giro 19: the file waits for Save; one receipt, file or link.

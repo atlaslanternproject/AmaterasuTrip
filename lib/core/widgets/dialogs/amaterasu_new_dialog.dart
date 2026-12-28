@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'amaterasu_unsaved_guard.dart';
 
 class AmaterasuNewDialog extends StatelessWidget {
   const AmaterasuNewDialog({super.key, required this.child});
@@ -18,17 +19,21 @@ class AmaterasuNewDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final narrow =
         MediaQuery.sizeOf(context).width < AmaterasuLayout.tabletFrom;
-    return Dialog(
-      key: const Key('new-dialog'),
-      backgroundColor: AmaterasuColors.surfaceCard,
-      insetPadding: EdgeInsets.all(
-        narrow ? AmaterasuSpacing.md : AmaterasuSpacing.lg,
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AmaterasuLayout.formMaxWidth,
+    // Giro 20 (punto 3): it asks before throwing away what was written.
+    return AmaterasuUnsavedGuard(
+      outside: true,
+      child: Dialog(
+        key: const Key('new-dialog'),
+        backgroundColor: AmaterasuColors.surfaceCard,
+        insetPadding: EdgeInsets.all(
+          narrow ? AmaterasuSpacing.md : AmaterasuSpacing.lg,
         ),
-        child: child,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.formMaxWidth,
+          ),
+          child: child,
+        ),
       ),
     );
   }

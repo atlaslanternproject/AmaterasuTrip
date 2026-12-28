@@ -751,139 +751,152 @@ extension _BucketActivityEditor on _TripBucketListPageState {
               );
             }
 
-            return AmaterasuDialogFrame(
-              mood: HikariMoods.form,
-              backgroundColor: AmaterasuColors.surfaceSheet,
-              elevation: 16,
-              insetPadding: const EdgeInsets.symmetric(
-                horizontal: AmaterasuSpacing.sm2,
-                vertical: AmaterasuSpacing.legacy20,
-              ),
-              shape: RoundedRectangleBorder(
-                side: const BorderSide(
-                  color: AmaterasuColors.borderOrange,
-                  width: 1.4,
+            // Giro 20 (punto 3): asks before throwing away the changes.
+            return AmaterasuUnsavedGuard(
+              outside: true,
+              onSave: saving || selecting ? null : save,
+              child: AmaterasuDialogFrame(
+                mood: HikariMoods.form,
+                backgroundColor: AmaterasuColors.surfaceSheet,
+                elevation: 16,
+                insetPadding: const EdgeInsets.symmetric(
+                  horizontal: AmaterasuSpacing.sm2,
+                  vertical: AmaterasuSpacing.legacy20,
                 ),
-                borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
-              ),
-              titlePadding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy20,
-                AmaterasuSpacing.legacy22,
-                AmaterasuSpacing.legacy20,
-                AmaterasuSpacing.sm,
-              ),
-              contentPadding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy20,
-                AmaterasuSpacing.xs,
-                AmaterasuSpacing.legacy20,
-                AmaterasuSpacing.sm2,
-              ),
-              actionsPadding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.legacy10,
-                0,
-                AmaterasuSpacing.legacy10,
-                AmaterasuSpacing.legacy10,
-              ),
-              scrollable: false,
-              title: Row(
-                children: [
-                  const Icon(
-                    (amaterasuRoundedIconsEnabled
-                        ? Icons.auto_awesome_rounded
-                        : Icons.auto_awesome_outlined),
-                    color: AmaterasuColors.accentAmber,
+                shape: RoundedRectangleBorder(
+                  side: const BorderSide(
+                    color: AmaterasuColors.borderOrange,
+                    width: 1.4,
                   ),
-                  const SizedBox(width: AmaterasuSpacing.sm2),
-                  Expanded(
-                    child: Text(
-                      existing == null
-                          ? _l.bucketNewActivity
-                          : _l.bucketEditActivity,
-                      style: const TextStyle(
-                        color: AmaterasuColors.textCream,
-                        fontSize: AmaterasuTextSize.legacy21,
-                        fontWeight: FontWeight.w700,
+                  borderRadius: BorderRadius.circular(AmaterasuRadius.legacy22),
+                ),
+                titlePadding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.legacy22,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.sm,
+                ),
+                contentPadding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.xs,
+                  AmaterasuSpacing.legacy20,
+                  AmaterasuSpacing.sm2,
+                ),
+                actionsPadding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.legacy10,
+                  0,
+                  AmaterasuSpacing.legacy10,
+                  AmaterasuSpacing.legacy10,
+                ),
+                scrollable: false,
+                title: Row(
+                  children: [
+                    const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.auto_awesome_rounded
+                          : Icons.auto_awesome_outlined),
+                      color: AmaterasuColors.accentAmber,
+                    ),
+                    const SizedBox(width: AmaterasuSpacing.sm2),
+                    Expanded(
+                      child: Text(
+                        existing == null
+                            ? _l.bucketNewActivity
+                            : _l.bucketEditActivity,
+                        style: const TextStyle(
+                          color: AmaterasuColors.textCream,
+                          fontSize: AmaterasuTextSize.legacy21,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
+                    ),
+                  ],
+                ),
+                content: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight:
+                        (MediaQuery.sizeOf(dialogContext).height -
+                                MediaQuery.viewInsetsOf(dialogContext).bottom -
+                                180)
+                            .clamp(160.0, 620.0),
+                  ),
+                  child: SizedBox(
+                    width: 560,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ...placeGroup,
+                          ...whatGroup,
+                          ...detailsGroup,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                actions: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: Row(
+                      children: [
+                        if (existing != null)
+                          Expanded(
+                            child: TextButton.icon(
+                              onPressed: saving || selecting
+                                  ? null
+                                  : () async {
+                                      final requested =
+                                          await _confirmDeletionRequest(
+                                            dialogContext,
+                                            existing,
+                                          );
+                                      if (requested && dialogContext.mounted) {
+                                        Navigator.pop(dialogContext);
+                                      }
+                                    },
+                              icon: const Icon(
+                                (amaterasuRoundedIconsEnabled
+                                    ? Icons.delete_rounded
+                                    : Icons.delete_outline),
+                                color: AmaterasuColors.accentSalmon,
+                              ),
+                              label: Text(
+                                _l.bucketDelete2,
+                                style: const TextStyle(
+                                  color: AmaterasuColors.accentSalmon,
+                                ),
+                              ),
+                            ),
+                          ),
+                        Expanded(
+                          child: Builder(
+                            builder: (inner) => TextButton(
+                              onPressed: saving
+                                  ? null
+                                  : () => AmaterasuUnsavedGuard.close(inner),
+                              child: Text(_l.bucketCancel),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: saving || selecting ? null : save,
+                            icon: const Icon(
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.check_rounded
+                                  : Icons.check),
+                            ),
+                            label: Text(
+                              saving ? _l.bucketSaving : _l.bucketSave,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-              content: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight:
-                      (MediaQuery.sizeOf(dialogContext).height -
-                              MediaQuery.viewInsetsOf(dialogContext).bottom -
-                              180)
-                          .clamp(160.0, 620.0),
-                ),
-                child: SizedBox(
-                  width: 560,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [...placeGroup, ...whatGroup, ...detailsGroup],
-                    ),
-                  ),
-                ),
-              ),
-              actions: [
-                SizedBox(
-                  width: double.infinity,
-                  child: Row(
-                    children: [
-                      if (existing != null)
-                        Expanded(
-                          child: TextButton.icon(
-                            onPressed: saving || selecting
-                                ? null
-                                : () async {
-                                    final requested =
-                                        await _confirmDeletionRequest(
-                                          dialogContext,
-                                          existing,
-                                        );
-                                    if (requested && dialogContext.mounted) {
-                                      Navigator.pop(dialogContext);
-                                    }
-                                  },
-                            icon: const Icon(
-                              (amaterasuRoundedIconsEnabled
-                                  ? Icons.delete_rounded
-                                  : Icons.delete_outline),
-                              color: AmaterasuColors.accentSalmon,
-                            ),
-                            label: Text(
-                              _l.bucketDelete2,
-                              style: const TextStyle(
-                                color: AmaterasuColors.accentSalmon,
-                              ),
-                            ),
-                          ),
-                        ),
-                      Expanded(
-                        child: TextButton(
-                          onPressed: saving
-                              ? null
-                              : () => Navigator.pop(dialogContext),
-                          child: Text(_l.bucketCancel),
-                        ),
-                      ),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: saving || selecting ? null : save,
-                          icon: const Icon(
-                            (amaterasuRoundedIconsEnabled
-                                ? Icons.check_rounded
-                                : Icons.check),
-                          ),
-                          label: Text(saving ? _l.bucketSaving : _l.bucketSave),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
             );
           },
         ),

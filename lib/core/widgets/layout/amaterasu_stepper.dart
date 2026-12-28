@@ -15,6 +15,7 @@ import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/interaction/amaterasu_shortcuts.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_guard.dart';
 import 'amaterasu_stepper_progress.dart';
 
 class AmaterasuStepper extends StatefulWidget {
@@ -74,7 +75,7 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
 
   void _cancel() => widget.onCancel != null
       ? widget.onCancel!()
-      : Navigator.pop(context, false);
+      : AmaterasuUnsavedGuard.close(context);
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +87,7 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
         ? l10n.sectionsStepOf(_step + 1, total)
         : '${l10n.sectionsStepOf(_step + 1, total)} · ${labels[_step]}';
     final missing = _ready ? null : widget.missingOf?.call(_step);
+    AmaterasuUnsavedGuard.saveWith(context, widget.onSave);
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.enter): () {
@@ -131,7 +133,11 @@ class _AmaterasuStepperState extends State<AmaterasuStepper> {
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AmaterasuSpacing.md),
-                  child: widget.steps[_step],
+                  // Giro 20: one scope per step for the unsaved guard.
+                  child: KeyedSubtree(
+                    key: ValueKey('step-$_step'),
+                    child: widget.steps[_step],
+                  ),
                 ),
               ),
               for (final message in widget.messages)

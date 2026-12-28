@@ -32,7 +32,6 @@ extension _BucketNewIdeaSteps on _TripBucketListPageState {
         messages: const [],
         saving: saving,
         onSave: onSave,
-        onCancel: () => Navigator.pop(dialogContext),
       ),
     );
   }

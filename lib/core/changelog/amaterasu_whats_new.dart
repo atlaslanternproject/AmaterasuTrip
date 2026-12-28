@@ -64,7 +64,12 @@ abstract final class AmaterasuWhatsNew {
           final lang = Localizations.localeOf(sheetContext).languageCode;
           return SingleChildScrollView(
             key: const Key('whats-new'),
-            padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.lg, AmaterasuSpacing.sm, AmaterasuSpacing.lg, AmaterasuSpacing.lg),
+            padding: const EdgeInsets.fromLTRB(
+              AmaterasuSpacing.lg,
+              AmaterasuSpacing.sm,
+              AmaterasuSpacing.lg,
+              AmaterasuSpacing.lg,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -133,7 +138,12 @@ abstract final class AmaterasuWhatsNew {
             child: ListView(
               key: const Key('versions-list'),
               shrinkWrap: true,
-              padding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, AmaterasuSpacing.sm, AmaterasuSpacing.md, AmaterasuSpacing.lg),
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.md,
+                AmaterasuSpacing.sm,
+                AmaterasuSpacing.md,
+                AmaterasuSpacing.lg,
+              ),
               children: [
                 Text(
                   l10n.versionsTitle,
@@ -151,7 +161,12 @@ abstract final class AmaterasuWhatsNew {
                     subtitle: entry.date == null
                         ? null
                         : Text(AmaterasuDates.day(sheetContext, entry.date!)),
-                    childrenPadding: const EdgeInsets.fromLTRB(AmaterasuSpacing.md, 0, AmaterasuSpacing.md, AmaterasuSpacing.sm),
+                    childrenPadding: const EdgeInsets.fromLTRB(
+                      AmaterasuSpacing.md,
+                      0,
+                      AmaterasuSpacing.md,
+                      AmaterasuSpacing.sm,
+                    ),
                     expandedCrossAxisAlignment: CrossAxisAlignment.start,
                     children: _lines(entry.linesFor(lang)),
                   ),

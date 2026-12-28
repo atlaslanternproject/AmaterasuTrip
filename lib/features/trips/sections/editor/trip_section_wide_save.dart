@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_guard.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 class TripSectionWideSave extends StatelessWidget {
@@ -45,7 +46,9 @@ class TripSectionWideSave extends StatelessWidget {
           ),
           AmaterasuButton.tertiary(
             label: l10n.sectionsCancel,
-            onPressed: saving ? null : () => Navigator.pop(context, false),
+            onPressed: saving
+                ? null
+                : () => AmaterasuUnsavedGuard.close(context),
           ),
         ],
       ),

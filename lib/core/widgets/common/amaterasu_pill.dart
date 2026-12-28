@@ -25,7 +25,10 @@ class AmaterasuPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: AmaterasuSpacing.legacy10, vertical: AmaterasuSpacing.legacy7),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AmaterasuSpacing.legacy10,
+      vertical: AmaterasuSpacing.legacy7,
+    ),
     decoration: BoxDecoration(
       color: AmaterasuColors.surfacePill,
       borderRadius: BorderRadius.circular(AmaterasuRadius.lg2),

@@ -44,7 +44,7 @@ extension _SpeseV2ExpenseSave on _FormState {
     // Read at the call: the link of the receipt just uploaded is in _link.
     Future<void> create() async => id = await widget.api.create(
       title: title,
-      expenseDate: widget.initialDate ?? DateTime.now(),
+      expenseDate: _date,
       category: _category,
       notes: '',
       shared: _shared,
@@ -64,7 +64,7 @@ extension _SpeseV2ExpenseSave on _FormState {
         tripId: widget.api.tripId,
         pending: _receipt,
         path: driveExpensesPath,
-        date: widget.initialDate ?? DateTime.now(),
+        date: _date,
         title: title,
         addLink: (link) => _link.text = link,
         save: create,
