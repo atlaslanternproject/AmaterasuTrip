@@ -81,8 +81,7 @@ class AccountDeletionService {
         .toList();
 
     if (kDebugMode) debugPrint('[ACCOUNT DELETE] UID: $uid');
-    if (kDebugMode)
-      debugPrint('[ACCOUNT DELETE] Email: ${user.email ?? 'null'}');
+    if (kDebugMode) debugPrint('[ACCOUNT DELETE] Email: ${user.email ?? 'null'}');
     debugPrint('[ACCOUNT DELETE] Providers: ${providerIds.join(', ')}');
 
     debugPrint('');
@@ -131,8 +130,7 @@ class AccountDeletionService {
       final profileSnapshot = await profileRef.get();
 
       if (!profileSnapshot.exists) {
-        if (kDebugMode)
-          debugPrint('[4] ERROR: profile not found: viaggiatori/$uid');
+        if (kDebugMode) debugPrint('[4] ERROR: profile not found: viaggiatori/$uid');
         debugPrint('[4] Username index cannot be safely resolved.');
         debugPrint('[4] PROCESS STOPPED before any deletion.');
 
@@ -159,33 +157,28 @@ class AccountDeletionService {
 
       usernameRef = firestore.collection('usernames').doc(usernameLower);
 
-      if (kDebugMode)
-        debugPrint('[4] Reading username index: usernames/$usernameLower');
+      if (kDebugMode) debugPrint('[4] Reading username index: usernames/$usernameLower');
 
       final usernameSnapshot = await usernameRef.get();
 
       if (!usernameSnapshot.exists) {
-        if (kDebugMode)
-          debugPrint('[4] Username index not found: usernames/$usernameLower');
+        if (kDebugMode) debugPrint('[4] Username index not found: usernames/$usernameLower');
         debugPrint('[4] No username index deletion will be required.');
       } else {
-        if (kDebugMode)
-          debugPrint('[4] Username index found: usernames/$usernameLower');
+        if (kDebugMode) debugPrint('[4] Username index found: usernames/$usernameLower');
 
         final usernameData = usernameSnapshot.data();
 
         final indexedUid = usernameData?['uid'] as String?;
 
-        if (kDebugMode)
-          debugPrint('[4] Username index UID: ${indexedUid ?? 'null'}');
+        if (kDebugMode) debugPrint('[4] Username index UID: ${indexedUid ?? 'null'}');
 
         if (indexedUid != uid) {
           debugPrint(
             '[4] ERROR: username index UID does not match current user.',
           );
           if (kDebugMode) debugPrint('[4] Current UID: $uid');
-          if (kDebugMode)
-            debugPrint('[4] Indexed UID: ${indexedUid ?? 'null'}');
+          if (kDebugMode) debugPrint('[4] Indexed UID: ${indexedUid ?? 'null'}');
           debugPrint('[4] PROCESS STOPPED before any deletion.');
 
           throw StateError('Username index UID does not match current user.');
@@ -228,8 +221,7 @@ class AccountDeletionService {
       final batch = firestore.batch();
 
       if (usernameSnapshot.exists) {
-        if (kDebugMode)
-          debugPrint('[4] Queue DELETE: usernames/$usernameLower');
+        if (kDebugMode) debugPrint('[4] Queue DELETE: usernames/$usernameLower');
 
         batch.delete(usernameRef);
       }
@@ -268,8 +260,7 @@ class AccountDeletionService {
         throw StateError('User profile still exists after Firestore deletion.');
       }
 
-      if (kDebugMode)
-        debugPrint('[4] Verified: viaggiatori/$uid no longer exists.');
+      if (kDebugMode) debugPrint('[4] Verified: viaggiatori/$uid no longer exists.');
 
       if (usernameSnapshot.exists) {
         debugPrint('[4] Verifying username index deletion...');
@@ -285,10 +276,7 @@ class AccountDeletionService {
           );
         }
 
-        if (kDebugMode)
-          debugPrint(
-            '[4] Verified: usernames/$usernameLower no longer exists.',
-          );
+        if (kDebugMode) debugPrint('[4] Verified: usernames/$usernameLower no longer exists.');
       } else {
         debugPrint('[4] Username index did not exist before deletion.');
       }
@@ -424,8 +412,7 @@ class AccountDeletionService {
         .toList();
 
     if (kDebugMode) debugPrint('[ACCOUNT DELETE] UID: ${user.uid}');
-    if (kDebugMode)
-      debugPrint('[ACCOUNT DELETE] Email: ${user.email ?? 'null'}');
+    if (kDebugMode) debugPrint('[ACCOUNT DELETE] Email: ${user.email ?? 'null'}');
     debugPrint('[ACCOUNT DELETE] Providers: ${providerIds.join(', ')}');
 
     debugPrint('');
@@ -448,8 +435,7 @@ class AccountDeletionService {
 
     debugPrint('');
     debugPrint('[2] GROUPS / TRIPS REFERENCES');
-    if (kDebugMode)
-      debugPrint('[2] Would search for references to UID ${user.uid}.');
+    if (kDebugMode) debugPrint('[2] Would search for references to UID ${user.uid}.');
     debugPrint('[2] Would remove user from shared groups and trips.');
     debugPrint('[2] DRY RUN: no Firestore document modified.');
 
@@ -457,8 +443,7 @@ class AccountDeletionService {
 
     debugPrint('');
     debugPrint('[3] USER-OWNED DATA');
-    if (kDebugMode)
-      debugPrint('[3] Would search for data owned by UID ${user.uid}.');
+    if (kDebugMode) debugPrint('[3] Would search for data owned by UID ${user.uid}.');
     debugPrint('[3] Would delete user-owned Firestore data.');
     debugPrint('[3] DRY RUN: no Firestore document deleted.');
 
@@ -474,12 +459,10 @@ class AccountDeletionService {
           .get();
 
       if (!profileSnapshot.exists) {
-        if (kDebugMode)
-          debugPrint('[4] Profile not found: viaggiatori/${user.uid}.');
+        if (kDebugMode) debugPrint('[4] Profile not found: viaggiatori/${user.uid}.');
         debugPrint('[4] No username index can be resolved from the profile.');
       } else {
-        if (kDebugMode)
-          debugPrint('[4] Profile found: viaggiatori/${user.uid}.');
+        if (kDebugMode) debugPrint('[4] Profile found: viaggiatori/${user.uid}.');
 
         final profileData = profileSnapshot.data();
         final usernameLower = profileData?['usernameLower'] as String?;
@@ -500,8 +483,7 @@ class AccountDeletionService {
               '[4] Username index not found: usernames/$usernameLower.',
             );
           } else {
-            if (kDebugMode)
-              debugPrint('[4] Username index found: usernames/$usernameLower.');
+            if (kDebugMode) debugPrint('[4] Username index found: usernames/$usernameLower.');
 
             final usernameData = usernameSnapshot.data();
             final indexedUid = usernameData?['uid'] as String?;
@@ -514,8 +496,7 @@ class AccountDeletionService {
                 'current user.',
               );
               if (kDebugMode) debugPrint('[4] Current UID: ${user.uid}');
-              if (kDebugMode)
-                debugPrint('[4] Indexed UID: ${indexedUid ?? 'null'}');
+              if (kDebugMode) debugPrint('[4] Indexed UID: ${indexedUid ?? 'null'}');
             }
           }
         }
@@ -541,8 +522,7 @@ class AccountDeletionService {
 
     debugPrint('');
     debugPrint('[5] FIREBASE AUTH');
-    if (kDebugMode)
-      debugPrint('[5] Would delete Firebase Auth user ${user.uid}.');
+    if (kDebugMode) debugPrint('[5] Would delete Firebase Auth user ${user.uid}.');
     debugPrint('[5] DRY RUN: Firebase Auth user not deleted.');
 
     await Future<void>.delayed(const Duration(milliseconds: 200));

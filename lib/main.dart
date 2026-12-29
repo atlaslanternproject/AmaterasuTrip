@@ -95,8 +95,9 @@ void main() async {
       await initializeGoogleMaps();
     }
   }
-  if (kDebugMode)
-    debugPrint("START USER: ${FirebaseAuth.instance.currentUser?.email}");
+  if (kDebugMode) debugPrint("START USER: ${FirebaseAuth.instance.currentUser?.email}");
   // Correzione 2.1.1: si riprova da soli solo quando manca la rete.
-  runApp(const ProviderScope(retry: amaterasuRetry, child: AmaterasuTripApp()));
+  runApp(
+    const ProviderScope(retry: amaterasuRetry, child: AmaterasuTripApp()),
+  );
 }

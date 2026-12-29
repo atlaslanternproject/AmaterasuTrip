@@ -24,10 +24,7 @@ mixin TripSectionEditorSave<W extends StatefulWidget> on State<W> {
   /// as a field is right again.
   void keepOnly(List<String> now) {
     if (!amaterasuModuliChiariEnabled || messages.isEmpty) return;
-    final kept = [
-      for (final m in messages)
-        if (now.contains(m)) m,
-    ];
+    final kept = [for (final m in messages) if (now.contains(m)) m];
     if (kept.length != messages.length) setState(() => messages = kept);
   }
 

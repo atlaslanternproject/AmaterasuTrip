@@ -40,7 +40,9 @@ String? driveFileIdOf(String link) {
   final path = RegExp(r'/file/d/([A-Za-z0-9_-]{10,})').firstMatch(uri.path);
   if (path != null) return path.group(1);
   final id = uri.queryParameters['id'];
-  return id != null && RegExp(r'^[A-Za-z0-9_-]{10,}$').hasMatch(id) ? id : null;
+  return id != null && RegExp(r'^[A-Za-z0-9_-]{10,}$').hasMatch(id)
+      ? id
+      : null;
 }
 
 /// The extension of [name] with its dot (".jpg"), or ''.
