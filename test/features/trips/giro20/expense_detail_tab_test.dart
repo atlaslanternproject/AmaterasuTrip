@@ -8,6 +8,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/expenses/trip_expenses_page.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -86,34 +88,38 @@ Future<_LiveApi> _open(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('Personali: the detail of a shared expense goes away', (
-    tester,
-  ) async {
-    await _open(tester);
-    await tester.tap(find.text('Personali').first);
-    await tester.pumpAndSettle();
-    // An expense of this tab (the first one) or nothing, never the hotel.
-    expect(find.byKey(const Key('spese-info-hotel')), findsNothing);
-    expect(find.byKey(const Key('spese-info-gelato')), findsOneWidget);
-    await tester.tap(find.text('Condivise').first);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('spese-info-gelato')), findsNothing);
-    expect(find.byKey(const Key('spese-info-hotel')), findsOneWidget);
-  });
+  // The giro 20 changes are behind the 2.1.0 and preview switches: with
+  // them off (check_all) these tests have nothing to check.
+  group('giro 20', () {
+    testWidgets('Personali: the detail of a shared expense goes away', (
+      tester,
+    ) async {
+      await _open(tester);
+      await tester.tap(find.text('Personali').first);
+      await tester.pumpAndSettle();
+      // An expense of this tab (the first one) or nothing, never the hotel.
+      expect(find.byKey(const Key('spese-info-hotel')), findsNothing);
+      expect(find.byKey(const Key('spese-info-gelato')), findsOneWidget);
+      await tester.tap(find.text('Condivise').first);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('spese-info-gelato')), findsNothing);
+      expect(find.byKey(const Key('spese-info-hotel')), findsOneWidget);
+    });
 
-  testWidgets('the open expense is cancelled: the detail closes', (
-    tester,
-  ) async {
-    final api = await _open(tester);
-    api.push(
-      FakeQuery([
-        FakeDoc(
-          'hotel',
-          _data('Hotel Mundial', 'shared', lifecycle: 'cancelled'),
-        ),
-      ]),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('spese-info-hotel')), findsNothing);
-  });
+    testWidgets('the open expense is cancelled: the detail closes', (
+      tester,
+    ) async {
+      final api = await _open(tester);
+      api.push(
+        FakeQuery([
+          FakeDoc(
+            'hotel',
+            _data('Hotel Mundial', 'shared', lifecycle: 'cancelled'),
+          ),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('spese-info-hotel')), findsNothing);
+    });
+  }, skip: !(amaterasu210 && amaterasuPreview));
 }
