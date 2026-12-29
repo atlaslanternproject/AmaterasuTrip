@@ -10237,4 +10237,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get driveRenameKept => 'Salvato. Il file su Drive tiene il nome di prima.';
+
+  @override
+  String get itineraryTimeBad => 'Scrivi l\'ora come 21:30.';
+
+  @override
+  String get itineraryEndBeforeStart => 'La fine è prima dell\'inizio.';
+
+  @override
+  String get itineraryEndWithoutStart => 'Scrivi anche l\'ora di inizio.';
 }

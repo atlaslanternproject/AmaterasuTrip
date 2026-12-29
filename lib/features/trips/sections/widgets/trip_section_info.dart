@@ -131,7 +131,7 @@ Future<void> _oldInfo(
             const SizedBox(height: AmaterasuSpacing.sm),
             Wrap(spacing: 7, runSpacing: 7, children: entry.chips),
           ],
-          for (final line in entry.lines) TripSectionCardLine(line),
+          for (final line in entry.lines) TripSectionCardLine(line, full: true),
           if (entry.links.isNotEmpty) ...[
             const SizedBox(height: AmaterasuSpacing.legacy10),
             Wrap(

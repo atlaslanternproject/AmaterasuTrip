@@ -7,3 +7,7 @@ import 'amaterasu_flags_210.dart';
 /// Punto 3: Annulla, Esc, Indietro e il tocco fuori chiedono prima di
 /// buttare via quello che si è scritto.
 const bool amaterasuAvvisoModificheEnabled = amaterasu210;
+
+/// Punto 9: un'ora scritta male non sparisce: "2130" diventa 21:30, se non
+/// è chiaro c'è l'errore sotto il campo; la fine non va prima dell'inizio.
+const bool amaterasuOreScritteEnabled = amaterasu210;

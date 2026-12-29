@@ -6,6 +6,8 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/format/amaterasu_time_text.dart';
+
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
@@ -79,6 +81,13 @@ class _EditorState extends State<_Editor> {
 
   static final _hhmm = RegExp(r'^([01]\d|2[0-3]):[0-5]\d$');
 
+  /// Before giro 20: a wrong time was dropped without a word.
+  static String? _old(TextEditingController c) =>
+      _hhmm.hasMatch(c.text.trim()) ? c.text.trim() : null;
+
+  /// Giro 20 (punto 9): errors under the time fields (null: fine).
+  String? _timeError, _endError;
+
   @override
   void dispose() {
     for (final c in [_title, _time, _end, _zone, _note, _actual]) {
@@ -90,8 +99,46 @@ class _EditorState extends State<_Editor> {
   String? _text(TextEditingController c) =>
       c.text.trim().isEmpty ? null : c.text.trim();
 
+  /// Both times as "HH:MM"; null (and the errors shown) when wrong.
+  ({String? time, String? end})? _times(AppLocalizations l10n) {
+    final start = AmaterasuTimeText.of(_time.text);
+    final end = AmaterasuTimeText.of(_end.text);
+    String? time, until, timeError, endError;
+    switch (start) {
+      case AmaterasuTimeBad():
+        timeError = l10n.itineraryTimeBad;
+      case AmaterasuTimeOk(:final value):
+        time = value;
+      case AmaterasuTimeEmpty():
+        break;
+    }
+    switch (end) {
+      case AmaterasuTimeBad():
+        endError = l10n.itineraryTimeBad;
+      case AmaterasuTimeOk(:final value):
+        until = value;
+        if (start is AmaterasuTimeEmpty) {
+          endError = l10n.itineraryEndWithoutStart;
+        } else if (time != null && value.compareTo(time) < 0) {
+          endError = l10n.itineraryEndBeforeStart;
+        }
+      case AmaterasuTimeEmpty():
+        break;
+    }
+    setState(() {
+      _timeError = timeError;
+      _endError = endError;
+    });
+    if (timeError != null || endError != null) return null;
+    return (time: time, end: until);
+  }
+
   void _save() {
     final i = widget.item;
+    final times = amaterasuOreScritteEnabled
+        ? _times(AppLocalizations.of(context)!)
+        : (time: _old(_time), end: _old(_end));
+    if (times == null) return;
     final place = i.place;
     final zone = _text(_zone);
     Navigator.pop(
@@ -99,10 +146,8 @@ class _EditorState extends State<_Editor> {
       i.copyWith(
         title: _text(_title) ?? i.title,
         day: _day,
-        time: () =>
-            _hhmm.hasMatch(_time.text.trim()) ? _time.text.trim() : null,
-        endTime: () =>
-            _hhmm.hasMatch(_end.text.trim()) ? _end.text.trim() : null,
+        time: () => times.time,
+        endTime: () => times.end,
         note: () => _text(_note),
         actual: () => _text(_actual),
         actualRef: () => _actualIds,
@@ -160,6 +205,7 @@ class _EditorState extends State<_Editor> {
                   ? Icons.schedule_rounded
                   : Icons.schedule_outlined),
               initiallyOpen: false,
+              forceOpen: _timeError != null || _endError != null,
               children: [
                 if (widget.datesFromElement)
                   Text(
@@ -187,7 +233,11 @@ class _EditorState extends State<_Editor> {
                     TextField(
                       key: const Key('itinerary-edit-time'),
                       controller: _time,
+                      onChanged: (_) => _timeError == null
+                          ? null
+                          : setState(() => _timeError = null),
                       decoration: InputDecoration(
+                        errorText: _timeError,
                         labelText: amaterasuPiccoli2Enabled
                             ? l10n.itineraryFieldTimeK
                             : l10n.itineraryFieldTime,
@@ -197,7 +247,11 @@ class _EditorState extends State<_Editor> {
                     TextField(
                       key: const Key('itinerary-edit-end'),
                       controller: _end,
+                      onChanged: (_) => _endError == null
+                          ? null
+                          : setState(() => _endError = null),
                       decoration: InputDecoration(
+                        errorText: _endError,
                         labelText: amaterasuPiccoli2Enabled
                             ? l10n.itineraryFieldEndTimeK
                             : l10n.itineraryFieldEndTime,

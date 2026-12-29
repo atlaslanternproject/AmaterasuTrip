@@ -18316,6 +18316,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved. The file on Drive keeps its old name.'**
   String get driveRenameKept;
+
+  /// No description provided for @itineraryTimeBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the time like 21:30.'**
+  String get itineraryTimeBad;
+
+  /// No description provided for @itineraryEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start.'**
+  String get itineraryEndBeforeStart;
+
+  /// No description provided for @itineraryEndWithoutStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the start time too.'**
+  String get itineraryEndWithoutStart;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

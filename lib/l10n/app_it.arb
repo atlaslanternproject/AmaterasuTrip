@@ -3275,5 +3275,8 @@
   "driveSaveFailedTitle": "La scheda non si è salvata",
   "driveSaveFailedBody": "Il file è già nel Drive: Riprova salva con lo stesso file. Se chiudi la scheda, il file caricato adesso va nel cestino del Drive.",
   "driveSaveClose": "Chiudi la scheda",
-  "driveRenameKept": "Salvato. Il file su Drive tiene il nome di prima."
+  "driveRenameKept": "Salvato. Il file su Drive tiene il nome di prima.",
+  "itineraryTimeBad": "Scrivi l'ora come 21:30.",
+  "itineraryEndBeforeStart": "La fine è prima dell'inizio.",
+  "itineraryEndWithoutStart": "Scrivi anche l'ora di inizio."
 }

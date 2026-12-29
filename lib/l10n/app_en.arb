@@ -3451,5 +3451,8 @@
   "driveSaveFailedTitle": "The form was not saved",
   "driveSaveFailedBody": "The file is already in Drive: Try again saves with the same file. If you close the form, the file just uploaded goes to the Drive trash.",
   "driveSaveClose": "Close the form",
-  "driveRenameKept": "Saved. The file on Drive keeps its old name."
+  "driveRenameKept": "Saved. The file on Drive keeps its old name.",
+  "itineraryTimeBad": "Write the time like 21:30.",
+  "itineraryEndBeforeStart": "The end is before the start.",
+  "itineraryEndWithoutStart": "Write the start time too."
 }
