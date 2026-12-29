@@ -13,6 +13,7 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_segments.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_evening_memory_sheet.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_upload_missing.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
 import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 
@@ -99,8 +100,16 @@ class TripMemoriesDriveButton extends ConsumerWidget {
         ?.value
         ?.cloudArchive
         ?.folderUrl;
-    if (url == null || url.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context)!;
+    if (url == null || url.isEmpty) {
+      // Giro 20 (punto 25): the button stays and says what is missing.
+      return TripDriveUploadMissing(
+        tripId: tripId,
+        keyPrefix: 'memory',
+        label: label ?? l10n.memoryOpenDrive,
+        icon: Icons.folder_open_rounded,
+      );
+    }
     return Align(
       alignment: Alignment.centerLeft,
       child: AmaterasuButton.secondary(

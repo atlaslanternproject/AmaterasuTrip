@@ -3459,5 +3459,19 @@
   "tripInformationRemoveCityTitle": "Remove {city}?",
   "tripInformationRemoveCityBody": "The items of the trip in this city stay.",
   "memoryLinkAlbum": "Link an album",
-  "memoryPhotosEmpty": "No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here."
+  "memoryPhotosEmpty": "No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.",
+  "driveUseFolder": "Use the Drive folder",
+  "driveUseFolderShareLine": "Others can open it only if the folder is shared with them.",
+  "driveUseFolderTitle": "Drive folder",
+  "driveUseFolderNoneOwner": "This trip has no Drive folder yet.",
+  "driveUseFolderNoneOther": "Ask the Organiser to link the Drive folder.",
+  "driveUseFolderConnect": "Link the folder",
+  "driveUseFolderPopupClosed": "The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.",
+  "driveUseFolderAdded": "Folder link added.",
+  "driveUseFolderAlready": "This folder is already among the links.",
+  "driveUseFolderFull": "There is no room for another link.",
+  "driveFolderLinkName": "Drive folder · {name}",
+  "driveFolderLinkPlain": "Drive folder",
+  "memoryAlbumDefaultName": "Trip photos",
+  "@driveFolderLinkName": {"placeholders":{"name":{"type":"String"}}}
 }

@@ -3,31 +3,28 @@
 // (nome e link). Nessuna foto viene caricata.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:flutter/material.dart';
-
 import 'package:amaterasutrip/core/links/amaterasu_links_field.dart';
-
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/data/services/drive_upload_folders.dart';
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
 import 'package:amaterasutrip/features/trips/data/services/drive_upload_naming.dart';
-
-import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars.dart';
-
 import 'package:amaterasutrip/features/trips/memories/models/trip_memory.dart';
 import 'package:amaterasutrip/features/trips/memories/models/trip_memory_codec.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_use_folder_button.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_pickers.dart';
-import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
-import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
-import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
-import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_drive_files.dart';
-import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_pickers.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_field.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars.dart';
+import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 
 part 'trip_memory_editor_blocks.dart';
 
@@ -75,10 +72,6 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
     widget.initial?.place ?? const TripSectionPlace(),
   );
 
-  /// Day of the Drive subfolder `Ricordi/AAAA-MM-GG` (blocco H).
-  DateTime get _memoryDay =>
-      _date ?? DateUtils.dateOnly(widget.today ?? DateTime.now());
-
   late final _links = AmaterasuLinksDraft(
     widget.initial?.usefulLinks ?? const [],
   );
@@ -101,10 +94,6 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
       authorUid: widget.authorUid,
     );
   }
-
-  void _refresh() => setState(() {});
-  void _setDate(DateTime? d) => setState(() => _date = d);
-  void _setRating(int? r) => setState(() => _rating = r);
 
   @override
   void dispose() {
@@ -196,6 +185,10 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
           draft: _links,
           onChanged: () => setState(() {}),
           files: _drive,
+          // Giro 20 (punto 55): Album in Ricordi, Diario in its day.
+          folderPath: () => _kind == TripMemoryKind.album
+              ? const ['Ricordi']
+              : driveMemoriesPath(driveDayName(_memoryDay)),
         ),
       ],
     );

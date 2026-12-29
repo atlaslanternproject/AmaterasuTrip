@@ -68,6 +68,29 @@ String? amaterasuLinkError(String text, AppLocalizations l10n) =>
     : l10n.commonLinkInvalid;
 
 class AmaterasuLinksField extends StatelessWidget {
+  /// Giro 20 (punto 55): a Drive folder put by "Usa la cartella del
+  /// Drive" shows its readable name, not the address.
+  Widget? _folder(String text, int i, AppLocalizations l10n) {
+    final name = amaterasuUsaCartellaEnabled
+        ? AmaterasuWebLink.driveFolderName(text)
+        : null;
+    if (name == null) return null;
+    return InputDecorator(
+      key: Key('$keyPrefix-link-folder-$i'),
+      decoration: InputDecoration(
+        labelText: l10n.commonLinkNumber(i + 1),
+        prefixIcon: const Icon(Icons.folder_shared_rounded),
+      ),
+      child: Text(
+        name.isEmpty
+            ? l10n.driveFolderLinkPlain
+            : l10n.driveFolderLinkName(name),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+
   const AmaterasuLinksField({
     super.key,
     required this.keyPrefix,
@@ -90,22 +113,24 @@ class AmaterasuLinksField extends StatelessWidget {
             key: ObjectKey(draft.rows[i]),
             children: [
               Expanded(
-                child: TextField(
-                  key: Key('$keyPrefix-link-$i'),
-                  controller: draft.rows[i],
-                  keyboardType: TextInputType.url,
-                  onChanged: (_) => onChanged(),
-                  decoration: InputDecoration(
-                    labelText: l10n.commonLinkNumber(i + 1),
-                    // Giro 20 (punto 54): the error under the field.
-                    errorText: amaterasuLinkError(draft.rows[i].text, l10n),
-                    prefixIcon: const Icon(
-                      (amaterasuRoundedIconsEnabled
-                          ? Icons.link_rounded
-                          : Icons.link_outlined),
+                child:
+                    _folder(draft.rows[i].text, i, l10n) ??
+                    TextField(
+                      key: Key('$keyPrefix-link-$i'),
+                      controller: draft.rows[i],
+                      keyboardType: TextInputType.url,
+                      onChanged: (_) => onChanged(),
+                      decoration: InputDecoration(
+                        labelText: l10n.commonLinkNumber(i + 1),
+                        // Giro 20 (punto 54): the error under the field.
+                        errorText: amaterasuLinkError(draft.rows[i].text, l10n),
+                        prefixIcon: const Icon(
+                          (amaterasuRoundedIconsEnabled
+                              ? Icons.link_rounded
+                              : Icons.link_outlined),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
               ),
               IconButton(
                 key: Key('$keyPrefix-link-remove-$i'),

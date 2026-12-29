@@ -185,6 +185,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
         ),
         TripSectionLinksBlock(
           keyPrefix: 'shopping',
+          tripId: widget.tripId,
           draft: _d.links,
           onChanged: changed,
         ),

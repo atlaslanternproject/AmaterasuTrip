@@ -10263,4 +10263,45 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memoryPhotosEmpty => 'Nessun album ancora. Tocca \"Collega un album\" e incolla il link di Google Foto, iCloud o di un altro sito: qui si salva solo il link.';
+
+  @override
+  String get driveUseFolder => 'Usa la cartella del Drive';
+
+  @override
+  String get driveUseFolderShareLine => 'Gli altri la aprono solo se la cartella è condivisa con loro.';
+
+  @override
+  String get driveUseFolderTitle => 'Cartella Drive';
+
+  @override
+  String get driveUseFolderNoneOwner => 'Questo viaggio non ha ancora una cartella Drive.';
+
+  @override
+  String get driveUseFolderNoneOther => 'Chiedi all\'Organizzatore di collegare la cartella Drive.';
+
+  @override
+  String get driveUseFolderConnect => 'Collega la cartella';
+
+  @override
+  String get driveUseFolderPopupClosed => 'La finestra di Google si è chiusa o il browser l\'ha bloccata. Se il browser blocca i popup, consentili per questo sito e riprova.';
+
+  @override
+  String get driveUseFolderAdded => 'Link della cartella aggiunto.';
+
+  @override
+  String get driveUseFolderAlready => 'Questa cartella è già tra i link.';
+
+  @override
+  String get driveUseFolderFull => 'Non c\'è più posto per un altro link.';
+
+  @override
+  String driveFolderLinkName(String name) {
+    return 'Cartella Drive · $name';
+  }
+
+  @override
+  String get driveFolderLinkPlain => 'Cartella Drive';
+
+  @override
+  String get memoryAlbumDefaultName => 'Foto del viaggio';
 }

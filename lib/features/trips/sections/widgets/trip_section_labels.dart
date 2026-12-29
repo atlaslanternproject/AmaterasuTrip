@@ -60,13 +60,23 @@ abstract final class TripSectionLabels {
     if (!amaterasuShoppingV2Enabled) {
       return [
         for (final link in links)
-          (AmaterasuWebLink.label(link, l10n.commonLinkOpen), link),
+          (
+            !amaterasuUsaCartellaEnabled ||
+                    AmaterasuWebLink.driveFolderName(link) == null
+                ? AmaterasuWebLink.label(link, l10n.commonLinkOpen)
+                : tripSectionFolderName(
+                    AmaterasuWebLink.driveFolderName(link)!,
+                    l10n,
+                  ),
+            link,
+          ),
       ];
     }
     return uniqueLinks(
       links,
       l10n.commonLinkOpen,
       nth: (n) => l10n.sectionsLinkNthL('$n'),
+      folder: (name) => tripSectionFolderName(name, l10n),
     );
   }
 
@@ -76,7 +86,18 @@ abstract final class TripSectionLabels {
     List<String> links,
     String fallback, {
     String Function(int n)? nth,
+    String Function(String name)? folder,
   }) {
+    // Giro 20 (punto 55): "Cartella Drive · Ricordi" instead of the site.
+    String nameOf(String link) {
+      final name = folder == null || !amaterasuUsaCartellaEnabled
+          ? null
+          : AmaterasuWebLink.driveFolderName(link);
+      return name == null
+          ? AmaterasuWebLink.label(link, fallback)
+          : folder!(name);
+    }
+
     String key(String raw) => raw
         .trim()
         .toLowerCase()
@@ -89,7 +110,7 @@ abstract final class TripSectionLabels {
       return tripSectionClearLinks([
         for (final link in links)
           if (link.trim().isNotEmpty && seen.add(key(link)))
-            (AmaterasuWebLink.label(link, fallback), link),
+            (nameOf(link), link),
       ], nth);
     }
     if (amaterasuLinkPaginaEnabled) {
@@ -97,7 +118,7 @@ abstract final class TripSectionLabels {
       final unique = [
         for (final link in links)
           if (link.trim().isNotEmpty && seen.add(key(link)))
-            (AmaterasuWebLink.label(link, fallback), link),
+            (nameOf(link), link),
       ];
       final count = <String, int>{};
       for (final (label, _) in unique) {
@@ -112,7 +133,7 @@ abstract final class TripSectionLabels {
     final result = <(String, String)>[];
     for (final link in links) {
       if (link.trim().isEmpty || !seen.add(key(link))) continue;
-      final label = AmaterasuWebLink.label(link, fallback);
+      final label = nameOf(link);
       final n = labels[label] = (labels[label] ?? 0) + 1;
       result.add((n == 1 ? label : '$label ($n)', link));
     }
@@ -140,3 +161,7 @@ abstract final class TripSectionLabels {
       other?.call(problem) ?? l10n.sectionsSaveError,
   };
 }
+
+/// "Cartella Drive · Ricordi" (or "Cartella Drive" without a name).
+String tripSectionFolderName(String name, AppLocalizations l10n) =>
+    name.isEmpty ? l10n.driveFolderLinkPlain : l10n.driveFolderLinkName(name);

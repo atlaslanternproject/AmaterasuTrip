@@ -205,6 +205,7 @@ class _TripNoteEditorState extends State<TripNoteEditor>
         ),
         TripSectionLinksBlock(
           keyPrefix: 'note',
+          tripId: widget.tripId,
           draft: _links,
           onChanged: () => setState(() {}),
         ),

@@ -18364,6 +18364,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.'**
   String get memoryPhotosEmpty;
+
+  /// No description provided for @driveUseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the Drive folder'**
+  String get driveUseFolder;
+
+  /// No description provided for @driveUseFolderShareLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Others can open it only if the folder is shared with them.'**
+  String get driveUseFolderShareLine;
+
+  /// No description provided for @driveUseFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get driveUseFolderTitle;
+
+  /// No description provided for @driveUseFolderNoneOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip has no Drive folder yet.'**
+  String get driveUseFolderNoneOwner;
+
+  /// No description provided for @driveUseFolderNoneOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the Organiser to link the Drive folder.'**
+  String get driveUseFolderNoneOther;
+
+  /// No description provided for @driveUseFolderConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder'**
+  String get driveUseFolderConnect;
+
+  /// No description provided for @driveUseFolderPopupClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.'**
+  String get driveUseFolderPopupClosed;
+
+  /// No description provided for @driveUseFolderAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder link added.'**
+  String get driveUseFolderAdded;
+
+  /// No description provided for @driveUseFolderAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is already among the links.'**
+  String get driveUseFolderAlready;
+
+  /// No description provided for @driveUseFolderFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room for another link.'**
+  String get driveUseFolderFull;
+
+  /// No description provided for @driveFolderLinkName.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder · {name}'**
+  String driveFolderLinkName(String name);
+
+  /// No description provided for @driveFolderLinkPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get driveFolderLinkPlain;
+
+  /// No description provided for @memoryAlbumDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip photos'**
+  String get memoryAlbumDefaultName;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

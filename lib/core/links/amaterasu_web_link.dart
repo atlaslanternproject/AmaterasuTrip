@@ -52,6 +52,22 @@ abstract final class AmaterasuWebLink {
     return text;
   }
 
+  /// Giro 20 (punto 55): a Google Drive folder link gives its readable
+  /// name (after #, "" when none); null for any other link.
+  static String? driveFolderName(String raw) {
+    final uri = Uri.tryParse(raw.trim());
+    if (uri == null ||
+        uri.host != 'drive.google.com' ||
+        !uri.path.contains('/folders/')) {
+      return null;
+    }
+    try {
+      return Uri.decodeComponent(uri.fragment);
+    } on ArgumentError {
+      return uri.fragment;
+    }
+  }
+
   /// Text shown on a link chip: the site name (host), or [fallback].
   static String label(String raw, String fallback) =>
       Uri.tryParse(raw.trim())?.host.isNotEmpty == true

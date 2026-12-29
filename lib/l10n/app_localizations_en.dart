@@ -10251,4 +10251,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryPhotosEmpty => 'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.';
+
+  @override
+  String get driveUseFolder => 'Use the Drive folder';
+
+  @override
+  String get driveUseFolderShareLine => 'Others can open it only if the folder is shared with them.';
+
+  @override
+  String get driveUseFolderTitle => 'Drive folder';
+
+  @override
+  String get driveUseFolderNoneOwner => 'This trip has no Drive folder yet.';
+
+  @override
+  String get driveUseFolderNoneOther => 'Ask the Organiser to link the Drive folder.';
+
+  @override
+  String get driveUseFolderConnect => 'Link the folder';
+
+  @override
+  String get driveUseFolderPopupClosed => 'The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.';
+
+  @override
+  String get driveUseFolderAdded => 'Folder link added.';
+
+  @override
+  String get driveUseFolderAlready => 'This folder is already among the links.';
+
+  @override
+  String get driveUseFolderFull => 'There is no room for another link.';
+
+  @override
+  String driveFolderLinkName(String name) {
+    return 'Drive folder · $name';
+  }
+
+  @override
+  String get driveFolderLinkPlain => 'Drive folder';
+
+  @override
+  String get memoryAlbumDefaultName => 'Trip photos';
 }

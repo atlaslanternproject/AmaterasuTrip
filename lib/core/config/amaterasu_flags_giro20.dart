@@ -15,3 +15,7 @@ const bool amaterasuOreScritteEnabled = amaterasu210;
 /// Punto 10: tutte le città del viaggio in Home, Informazioni (dove si
 /// aggiungono e si tolgono) e Statistiche.
 const bool amaterasuCittaViaggioEnabled = amaterasu210;
+
+/// Punti 55 e 25: "Usa la cartella del Drive" accanto ai link, e i
+/// pulsanti Drive sempre visibili a chi modifica, con il motivo se non vanno.
+const bool amaterasuUsaCartellaEnabled = amaterasu210;

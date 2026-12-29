@@ -3,6 +3,7 @@
 // conferma. Restituisce la voce cambiata, "elimina" oppure niente.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_use_folder_button.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_links_field.dart';
 
@@ -23,9 +24,11 @@ Future<TripChecklistEntryEdit?> showTripChecklistEntrySheet(
   required TripChecklistEntry entry,
   required List<String> categories,
   required Map<String, String> memberNames,
+  String? tripId,
 }) => showAmaterasuSheet<TripChecklistEntryEdit>(
   context,
   builder: (_) => _EntrySheet(
+    tripId: tripId,
     entry: entry,
     categories: categories,
     memberNames: memberNames,
@@ -37,8 +40,11 @@ class _EntrySheet extends StatefulWidget {
     required this.entry,
     required this.categories,
     required this.memberNames,
+    this.tripId,
   });
 
+  /// Giro 20 (punto 55): "Usa la cartella del Drive" (trip folder).
+  final String? tripId;
   final TripChecklistEntry entry;
   final List<String> categories;
   final Map<String, String> memberNames;
@@ -148,6 +154,18 @@ class _EntrySheetState extends State<_EntrySheet> {
             draft: _links,
             onChanged: () => setState(() {}),
           ),
+          if (widget.tripId case final trip?)
+            TripDriveUseFolderButton(
+              tripId: trip,
+              keyPrefix: 'checklist-entry',
+              path: () => const [],
+              links: () => _links.links,
+              onLink: (link) {
+                final ok = _links.put(link);
+                if (ok) setState(() {});
+                return ok;
+              },
+            ),
           const SizedBox(height: AmaterasuSpacing.legacy20),
           Wrap(
             alignment: WrapAlignment.end,

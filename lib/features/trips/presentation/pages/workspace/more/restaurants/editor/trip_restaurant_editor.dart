@@ -176,6 +176,7 @@ class _TripRestaurantEditorState extends State<TripRestaurantEditor>
         ),
         TripSectionLinksBlock(
           keyPrefix: 'restaurant',
+          tripId: widget.tripId,
           draft: _draft.links,
           onChanged: _changed,
         ),

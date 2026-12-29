@@ -38,6 +38,7 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
   ) async {
     final result = await showTripChecklistEntrySheet(
       context,
+      tripId: list.tripId,
       entry: entry,
       categories: list.shownCategories,
       memberNames: names,

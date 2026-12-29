@@ -3283,5 +3283,19 @@
   "tripInformationRemoveCityTitle": "Togliere {city}?",
   "tripInformationRemoveCityBody": "Le voci del viaggio in questa città restano.",
   "memoryLinkAlbum": "Collega un album",
-  "memoryPhotosEmpty": "Nessun album ancora. Tocca \"Collega un album\" e incolla il link di Google Foto, iCloud o di un altro sito: qui si salva solo il link."
+  "memoryPhotosEmpty": "Nessun album ancora. Tocca \"Collega un album\" e incolla il link di Google Foto, iCloud o di un altro sito: qui si salva solo il link.",
+  "driveUseFolder": "Usa la cartella del Drive",
+  "driveUseFolderShareLine": "Gli altri la aprono solo se la cartella è condivisa con loro.",
+  "driveUseFolderTitle": "Cartella Drive",
+  "driveUseFolderNoneOwner": "Questo viaggio non ha ancora una cartella Drive.",
+  "driveUseFolderNoneOther": "Chiedi all'Organizzatore di collegare la cartella Drive.",
+  "driveUseFolderConnect": "Collega la cartella",
+  "driveUseFolderPopupClosed": "La finestra di Google si è chiusa o il browser l'ha bloccata. Se il browser blocca i popup, consentili per questo sito e riprova.",
+  "driveUseFolderAdded": "Link della cartella aggiunto.",
+  "driveUseFolderAlready": "Questa cartella è già tra i link.",
+  "driveUseFolderFull": "Non c'è più posto per un altro link.",
+  "driveFolderLinkName": "Cartella Drive · {name}",
+  "driveFolderLinkPlain": "Cartella Drive",
+  "memoryAlbumDefaultName": "Foto del viaggio",
+  "@driveFolderLinkName": {"placeholders":{"name":{"type":"String"}}}
 }
