@@ -57,7 +57,6 @@ class AmaterasuStepper extends StatefulWidget {
 
   /// What is still missing on [step] (shown under a grey "Avanti").
   final String? Function(int step)? missingOf;
-
   @override
   State<AmaterasuStepper> createState() => _AmaterasuStepperState();
 }

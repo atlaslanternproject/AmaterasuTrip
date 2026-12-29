@@ -10,6 +10,12 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 20 (A-D) = 2.1.7, collaudo dal vivo (fix/2-1-7, 2.1.7+256)
+Esiste già? Sì: si correggono le cause comuni (AmaterasuStepper con missingOf,
+AmaterasuUnsavedGuard, AmaterasuActionRow, TripCanBuilder per la sola lettura,
+amaterasuZoneGrouper, amaterasuCountryZone). Solo sito, dietro le flag giro 20.
+Test: giro20/ (forms_say_what_is_missing, forms_more, data_and_texts, ...).
+
 ## Giro 19 = 2.1.6, i file partono al salvataggio (fix/2-1-6, 2.1.6+255)
 Esiste già? Sì: si riusa TripDriveUploadButton (con i file in attesa), un invio unico
 (tripDriveSend), un flusso unico di salvataggio e una sola funzione di rinomina

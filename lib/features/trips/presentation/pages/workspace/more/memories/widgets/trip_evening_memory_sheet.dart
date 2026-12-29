@@ -22,28 +22,11 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_memories_v2.dart';
 import '../editor/trip_memory_editor_open.dart';
+import 'trip_evening_memory_of.dart';
 
-/// Caratteri del ricordo della sera.
-const tripEveningMemoryMax = 500;
+export 'trip_evening_memory_of.dart';
 
-/// La pagina di oggi di [uid] da aggiornare (solo se corta), oppure null.
-TripMemory? tripEveningMemoryOf(
-  List<TripMemory> items,
-  String uid,
-  DateTime today,
-) {
-  for (final m in items) {
-    final d = m.date;
-    if (m.kind != TripMemoryKind.day || m.createdByUid != uid || d == null) {
-      continue;
-    }
-    if (d.year != today.year || d.month != today.month || d.day != today.day) {
-      continue;
-    }
-    if ((m.text ?? '').length <= tripEveningMemoryMax) return m;
-  }
-  return null;
-}
+part 'trip_evening_memory_actions.dart';
 
 Future<void> showTripEveningMemory(
   BuildContext context,
@@ -204,31 +187,7 @@ class _EveningState extends ConsumerState<_Evening> {
             tripId: widget.tripId,
             label: l10n.memoryEveningPhotos,
           ),
-          // Giro 20 (punto 54): the album opens over this panel, so the
-          // text already written stays.
-          const SizedBox(height: AmaterasuSpacing.sm),
-          TripMemoriesLinkAlbumButton(
-            tripId: widget.tripId,
-            onPressed: () => showTripMemoryEditor(
-              context,
-              ref,
-              tripId: widget.tripId,
-              today: widget.today,
-              album: true,
-            ),
-          ),
-          const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuButton.primary(
-            key: const Key('evening-save'),
-            label: l10n.memoryEveningSave,
-            onPressed: _saving ? null : _save,
-          ),
-          const SizedBox(height: AmaterasuSpacing.sm),
-          AmaterasuButton.tertiary(
-            key: const Key('evening-cancel'),
-            label: l10n.sectionsCancel,
-            onPressed: _saving ? null : () => Navigator.pop(context),
-          ),
+          ..._actions(l10n),
         ],
       ),
     );
