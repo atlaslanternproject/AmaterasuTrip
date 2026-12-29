@@ -2,6 +2,7 @@
 // vivo. Seguono amaterasu210 (acceso di serie, come il giro 19), così
 // check_all prova anche lo stato spento. Importare amaterasu_flags.dart.
 
+import 'amaterasu_flags.dart' show amaterasuPreview;
 import 'amaterasu_flags_210.dart';
 
 /// Punto 3: Annulla, Esc, Indietro e il tocco fuori chiedono prima di
@@ -37,5 +38,6 @@ const bool amaterasuModuliChiariEnabled = amaterasu210;
 const bool amaterasuDatiTestiEnabled = amaterasu210;
 
 /// Gruppo E (2.1.8): i punti minori di VERIFICA-168 (margini, date, barre,
-/// frecce, Aggiorna, doppioni e testi nelle sezioni).
-const bool amaterasuPuntiMinoriEnabled = amaterasu210;
+/// frecce, Aggiorna, doppioni e testi nelle sezioni). Ritocchi della
+/// grafica nuova: anche con l'anteprima accesa.
+const bool amaterasuPuntiMinoriEnabled = amaterasu210 && amaterasuPreview;

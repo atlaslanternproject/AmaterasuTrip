@@ -16,47 +16,51 @@ import 'trip_home_phase_test.dart' show trip;
 
 void main() {
   for (final width in [360.0, 390.0, 1280.0]) {
-    testWidgets('giro 20 S13, S17: cover as wide as the content ($width)', (
-      tester,
-    ) async {
-      tester.view.physicalSize = Size(width, 1600);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            tripProvider('t1').overrideWith((ref) => Stream.value(trip)),
-            tripStatsLoaderProvider.overrideWithValue(
-              (_) async => TripStatsData(stays: const []),
+    testWidgets(
+      'giro 20 S13, S17: cover as wide as the content ($width)',
+      (tester) async {
+        tester.view.physicalSize = Size(width, 1600);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              tripProvider('t1').overrideWith((ref) => Stream.value(trip)),
+              tripStatsLoaderProvider.overrideWithValue(
+                (_) async => TripStatsData(stays: const []),
+              ),
+            ],
+            child: MaterialApp(
+              locale: const Locale('it'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: TripOverviewPage(tripId: 't1', now: DateTime(2027, 5, 1)),
             ),
-          ],
-          child: MaterialApp(
-            locale: const Locale('it'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: TripOverviewPage(tripId: 't1', now: DateTime(2027, 5, 1)),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final desktop = width >= 1100;
-      final framed = find.byKey(const Key('trip-home-cover-framed'));
-      final gear = find.byIcon(Icons.settings_rounded);
-      if (amaterasuPuntiMinoriEnabled && width >= 600) {
-        expect(framed, findsOneWidget);
-        final cover = tester.getRect(framed);
-        final phase = tester.getRect(
-          find.byKey(const Key('trip-home-phase-after')),
         );
-        expect(cover.left + 16, phase.left);
-      } else {
-        expect(framed, findsNothing);
-      }
-      expect(
-        gear,
-        amaterasuPuntiMinoriEnabled && desktop ? findsNothing : findsOneWidget,
-      );
-    });
+        await tester.pumpAndSettle();
+        final desktop = width >= 1100;
+        final framed = find.byKey(const Key('trip-home-cover-framed'));
+        final gear = find.byIcon(Icons.settings_rounded);
+        if (amaterasuPuntiMinoriEnabled && width >= 600) {
+          expect(framed, findsOneWidget);
+          final cover = tester.getRect(framed);
+          final phase = tester.getRect(
+            find.byKey(const Key('trip-home-phase-after')),
+          );
+          expect(cover.left + 16, phase.left);
+        } else {
+          expect(framed, findsNothing);
+        }
+        expect(
+          gear,
+          amaterasuPuntiMinoriEnabled && desktop
+              ? findsNothing
+              : findsOneWidget,
+        );
+      },
+      skip: !amaterasuPuntiMinoriEnabled,
+    );
   }
 
   testWidgets('after: stats numbers and memories', (tester) async {

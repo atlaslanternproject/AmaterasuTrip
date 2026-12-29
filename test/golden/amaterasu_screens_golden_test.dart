@@ -64,6 +64,11 @@ Future<void> _golden(WidgetTester tester, String name) async {
   );
 }
 
+/// Giro 20 (E): these screens have the 2.1.8 touches; with amaterasu210
+/// off and the preview on they differ on purpose (the old look stays
+/// covered by the goldens without the preview).
+const _giro20Look = amaterasuPreview && !amaterasuPuntiMinoriEnabled;
+
 void main() {
   testWidgets('accesso', (tester) async {
     _phone(tester);
@@ -96,7 +101,7 @@ void main() {
       ),
     );
     await _golden(tester, 'home');
-  });
+  }, skip: _giro20Look);
 
   testWidgets('home del viaggio (Prima)', (tester) async {
     _phone(tester);
@@ -112,7 +117,7 @@ void main() {
       ),
     );
     await _golden(tester, 'home_viaggio_prima');
-  });
+  }, skip: _giro20Look);
 
   testWidgets('alloggi', (tester) async {
     _phone(tester);
@@ -144,5 +149,5 @@ void main() {
   testWidgets('impostazioni > aspetto', (tester) async {
     await appearance.open(tester);
     await _golden(tester, 'impostazioni_aspetto');
-  });
+  }, skip: _giro20Look);
 }
