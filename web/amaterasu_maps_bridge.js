@@ -144,6 +144,7 @@
   globalThis.amaterasuPlacesSearch = async (
     query,
     languageCode,
+    kind,
   ) => {
     const normalizedQuery = String(query || '').trim();
 
@@ -166,6 +167,8 @@
         input: normalizedQuery,
 language: normalizeLanguage(languageCode),
         sessionToken: autocompleteSessionToken,
+        // Giro 20 (punto 36): "Aggiungi un'altra città" cerca solo città.
+        ...(kind === 'cities' ? { includedPrimaryTypes: ['(cities)'] } : {}),
       });
 
     const predictions = [];

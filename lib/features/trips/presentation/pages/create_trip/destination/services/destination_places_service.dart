@@ -12,6 +12,8 @@ class DestinationPlacesService {
   Future<List<DestinationPrediction>> search(
     String query, {
     required String languageCode,
+    // Giro 20 (punto 36): only cities, for "Aggiungi un'altra città".
+    bool citiesOnly = false,
   }) async {
     final normalizedQuery = query.trim();
 
@@ -22,6 +24,7 @@ class DestinationPlacesService {
     final result = await platform.search(
       normalizedQuery,
       languageCode: languageCode,
+      citiesOnly: citiesOnly,
     );
 
     return result.map(DestinationPrediction.fromMap).toList(growable: false);

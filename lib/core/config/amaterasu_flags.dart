@@ -6,6 +6,7 @@
 export 'amaterasu_flags_ui.dart';
 export 'amaterasu_flags_201.dart';
 export 'amaterasu_flags_210.dart';
+export 'amaterasu_flags_giro20.dart';
 export 'amaterasu_flags_visible.dart';
 
 import 'amaterasu_flags_210.dart' show amaterasu210;

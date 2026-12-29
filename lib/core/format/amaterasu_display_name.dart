@@ -16,6 +16,11 @@ String amaterasuShownName(String name) => amaterasuDisplayName(
   mixed: amaterasuAncoraVeriEnabled || amaterasuTestiLancioEnabled,
 );
 
+final _word = RegExp(r'[A-Za-zÀ-ÿ]+');
+
+bool _onlyCodes(String name) =>
+    _word.allMatches(name).every((m) => m[0]!.length == 3);
+
 String amaterasuDisplayName(
   String name, {
   required bool soften,
@@ -35,6 +40,8 @@ String amaterasuDisplayName(
         .join(' ');
   }
   if (!soften || !hasLower || name != name.toUpperCase()) return name;
+  // Giro 20 (punto 44): only airport codes ("LIS → VCE") stay as they are.
+  if (amaterasuDatiTestiEnabled && _onlyCodes(name)) return name;
   return name
       .split(' ')
       .map((w) => w.length <= 2 ? w : w[0] + w.substring(1).toLowerCase())

@@ -26,9 +26,7 @@ class TripSectionDriveFiles {
     required this.links,
     required TripSectionItem? initial,
     required String authorUid,
-  }) : before = initial == null || initial.id.isEmpty
-           ? null
-           : _naming(upload),
+  }) : before = initial == null || initial.id.isEmpty ? null : _naming(upload),
        creator = initial == null || initial.createdByUid == authorUid,
        pending = TripDrivePending(max: links.max);
 

@@ -1,9 +1,11 @@
 // Giro 16 (punto 2): zoom minimo della mappa del viaggio. Di solito il
 // mondo resta alto almeno quanto la mappa (niente fascia sopra o sotto);
-// se i luoghi non ci stanno (Italia e Giappone sul telefono) lo zoom scende
-// quanto serve e dietro il mondo c'è lo sfondo scuro (web/index.html).
+// dal giro 20 (punto 39) non scende mai sotto: la vista resta dentro il
+// mondo e dietro c'è lo sfondo scuro (web/index.html).
 
 import 'dart:math' as math;
+
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 /// Margin around the points when the map frames them (as in _fit).
 const double tripMapFitPadding = 60;
@@ -46,7 +48,11 @@ double tripMapMinZoom(
   List<(double, double)> points,
   double width,
   double height,
-) => math.min(
-  math.min(2.0, tripMapFillZoom(height)),
-  tripMapFitZoom(points, width, height),
-);
+) => amaterasuDatiTestiEnabled
+    // Giro 20 (punto 39): never lower than the world as tall as the map:
+    // on the phone a lower zoom showed a white strip above the world.
+    ? tripMapFillZoom(height)
+    : math.min(
+        math.min(2.0, tripMapFillZoom(height)),
+        tripMapFitZoom(points, width, height),
+      );

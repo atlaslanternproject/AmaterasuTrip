@@ -47,9 +47,18 @@ extension _TripSavedPlacesFilters on _TripSavedPlacesPageState {
   }
 
   /// Group titles when grouping by area or by day.
-  String Function(TripSavedPlace)? _groupOf(BuildContext context) {
+  String Function(TripSavedPlace)? _groupOf(
+    BuildContext context, [
+    List<TripSavedPlace> items = const [],
+  ]) {
     final l10n = AppLocalizations.of(context)!;
+    // Giro 20 (punto 45): one group for "Lisboa" and "Lisbona".
+    final group = amaterasuZoneGrouper([for (final p in items) p.area]);
     return switch (_sort) {
+      'area' when amaterasuDatiTestiEnabled =>
+        (p) =>
+            group(p.area, '${p.name} ${p.place.address ?? ''}') ??
+            l10n.savedPlaceNoArea,
       'area' => (p) => p.area ?? l10n.savedPlaceNoArea,
       'day' =>
         (p) => p.plannedDay == null
@@ -106,8 +115,12 @@ extension _TripSavedPlacesFilters on _TripSavedPlacesPageState {
   /// Blocco D (tavola LuoghiSalvati): il raccoglitore attorno all'elenco.
   /// Giro 11 (A3): with [_always] the collector also shows the toolbar
   /// and decides about the empty state (no place anywhere).
-  Widget _collect(Widget list, {Widget? toolbar, Widget? empty}) =>
-      amaterasuSectionsV2Enabled
+  Widget _collect(
+    Widget list, {
+    Widget? toolbar,
+    Widget? empty,
+    List<TripSavedPlace> items = const [],
+  }) => amaterasuSectionsV2Enabled
       ? TripPlacesCollector(
           tripId: widget.tripId,
           pill: _pill,
@@ -115,6 +128,13 @@ extension _TripSavedPlacesFilters on _TripSavedPlacesPageState {
           savedList: list,
           toolbar: _always ? toolbar : null,
           empty: _always ? empty : null,
+          onOwn: amaterasuPulsantiVeriEnabled
+              ? (id) {
+                  for (final p in items) {
+                    if (p.id == id) _edit(p);
+                  }
+                }
+              : null,
         )
       : list;
 

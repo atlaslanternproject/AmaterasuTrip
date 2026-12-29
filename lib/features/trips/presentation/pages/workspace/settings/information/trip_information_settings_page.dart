@@ -19,6 +19,7 @@ import 'package:amaterasutrip/features/trips/providers/trip_cloud_archive_provid
 import 'package:amaterasutrip/features/trips/providers/trip_management_provider.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/currency/trip_currency_picker_sheet.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/models/trip_destination.dart';
+import 'trip_other_places_rows.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/trip_destination_page.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
@@ -34,6 +35,7 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'trip_dates_outside_check.dart';
+import 'trip_dates_shift.dart';
 
 class TripInformationSettingsPage extends ConsumerStatefulWidget {
   const TripInformationSettingsPage({super.key, required this.tripId});
@@ -210,6 +212,8 @@ class _TripInformationSettingsPageState
             onTap: () => _editDestination(trip),
             value: trip.destination,
           ),
+          // Giro 20 (punto 10): the other cities, added and removed here.
+          if (amaterasuCittaViaggioEnabled) TripOtherPlacesRows(trip: trip),
           _InformationRow(
             icon: Icons.flight_takeoff_rounded,
             label: l10n.tripInformationStartDate,
@@ -357,12 +361,31 @@ class _TripInformationSettingsPageState
     await _saveTripInformation(trip: trip, description: result);
   }
 
+  /// Giro 20 (punto 37): the place saved with the trip, if it has one.
+  TripDestination? _current(Trip trip) {
+    final d = trip.destinationData;
+    if (d == null || d.placeId.isEmpty) return null;
+    return TripDestination(
+      placeId: d.placeId,
+      displayName: d.displayName,
+      formattedAddress: d.formattedAddress,
+      latitude: d.latitude,
+      longitude: d.longitude,
+      country: d.country,
+      countryCode: d.countryCode,
+      administrativeArea: d.administrativeArea,
+      locality: d.locality,
+    );
+  }
+
   Future<void> _editDestination(Trip trip) async {
     final selectedDestination = await Navigator.of(context)
         .push<TripDestination>(
           MaterialPageRoute(
-            builder: (context) =>
-                TripDestinationPage(initialDestination: trip.destination),
+            builder: (context) => TripDestinationPage(
+              initialDestination: trip.destination,
+              initial: _current(trip),
+            ),
           ),
         );
 
@@ -403,6 +426,12 @@ class _TripInformationSettingsPageState
 
     if (endDate.isBefore(selectedDate)) {
       endDate = selectedDate;
+      // Giro 20 (punto 38): keep the length of the trip, and say it.
+      if (amaterasuModuliChiariEnabled) {
+        endDate = tripShiftedEnd(trip.startDate, trip.endDate, selectedDate);
+        final go = await tripDatesShiftConfirm(context, selectedDate, endDate);
+        if (!go || !mounted) return;
+      }
     }
 
     await _saveTripInformation(

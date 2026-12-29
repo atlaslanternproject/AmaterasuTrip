@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_bottom_bar.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_phase.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_missing_provider.dart';
@@ -86,10 +88,17 @@ class TripWorkspaceShell extends ConsumerWidget {
   List<TripPhaseVoice>? _phaseVoices(BuildContext context, WidgetRef ref) {
     final trip = ref.watch(tripProvider(tripId)).asData?.value;
     if (trip == null) return null;
-    return tripPhaseVoices(
+    final voices = tripPhaseVoices(
       AppLocalizations.of(context)!,
       tripHomePhaseOf(trip, DateTime.now()),
       tripId,
+    );
+    // Giro 20 (punto 52): no "Al volo" for Solo lettura.
+    return tripPhaseVoicesFor(
+      voices,
+      canAdd:
+          !amaterasuDatiTestiEnabled ||
+          ref.watch(tripCanProvider((tripId, TripAction.addEdit))),
     );
   }
 

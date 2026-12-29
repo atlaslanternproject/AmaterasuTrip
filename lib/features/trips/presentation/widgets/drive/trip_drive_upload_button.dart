@@ -6,7 +6,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:amaterasutrip/core/files/amaterasu_picked_file.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -19,6 +18,7 @@ import 'trip_drive_pending.dart';
 import 'trip_drive_pending_rows.dart';
 import 'trip_drive_send.dart';
 import 'trip_drive_shared_flow.dart';
+import 'trip_drive_upload_missing.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 class TripDriveUploadButton extends StatelessWidget {
@@ -75,8 +75,7 @@ class _State extends ConsumerState<_Button> {
   TripDriveUploadButton get _w => super.widget.widget;
 
   bool _busy = false;
-
-  // Giro 19: "Aggiungi un file" turns grey at 10 links and files.
+  // Giro 19: grey at 10 links and files.
   void _redraw() => mounted ? setState(() {}) : null;
 
   @override
@@ -95,7 +94,10 @@ class _State extends ConsumerState<_Button> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return switch (ref.watch(tripDriveUploadModeProvider(_w.tripId))) {
-      TripDriveUploadMode.none => const SizedBox.shrink(),
+      TripDriveUploadMode.none => TripDriveUploadMissing(
+        tripId: _w.tripId,
+        keyPrefix: _w.keyPrefix,
+      ),
       TripDriveUploadMode.linkOnce => Padding(
         padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
         child: Text(

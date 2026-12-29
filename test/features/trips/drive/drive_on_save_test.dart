@@ -226,6 +226,13 @@ void main() {
     await _pickFile(tester);
     await tester.tap(find.text('Annulla').last);
     await tester.pumpAndSettle();
+    // Giro 20: a file chosen and not saved is a change: it asks first.
+    if (amaterasuAvvisoModificheEnabled) {
+      expect(find.text('Hai delle modifiche non salvate.'), findsOneWidget);
+      await tester.tap(find.text('Esci senza salvare'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byType(TripMemoryEditor), findsNothing);
     expect(drive.sent, isEmpty);
     expect(run.saved, isEmpty);
     expect(drive.trashed, isEmpty);

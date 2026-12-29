@@ -3,6 +3,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_scan.dart';
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -29,6 +31,8 @@ class TripDrivePendingRows extends StatelessWidget {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Giro 20: a file chosen and not saved is a change of the form.
+          AmaterasuGuardValue(value: pending.files.length),
           for (final (i, file) in pending.files.indexed)
             Padding(
               key: Key('$keyPrefix-drive-pending-$i'),

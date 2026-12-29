@@ -77,10 +77,16 @@ class BudgetFxQuote {
 /// Public daily FX observations; no hard-coded or fabricated rates.
 /// These are presentation-only; never change original settlement amounts.
 class BudgetFxService {
-  BudgetFxService({Future<String> Function(Uri)? load})
-    : _load = load ?? _loadNetwork;
+  BudgetFxService({
+    Future<String> Function(Uri)? load,
+    DateTime Function()? now,
+  }) : _load = load ?? _loadNetwork,
+       _now = now ?? DateTime.now;
 
   final Future<String> Function(Uri) _load;
+
+  /// The clock (tests set it).
+  final DateTime Function() _now;
   final Map<String, ({DateTime at, Future<BudgetFxQuote> value})> _cache = {};
 
   static bool validCurrency(String code) =>
@@ -121,7 +127,7 @@ class BudgetFxService {
     if (!validCurrency(base) || !validCurrency(quote) || base == quote) {
       return Future.error(ArgumentError('Invalid FX pair.'));
     }
-    if (date != null && isoDate(date).compareTo(isoDate(DateTime.now())) > 0) {
+    if (date != null && isoDate(date).compareTo(isoDate(_now())) > 0) {
       return Future.error(ArgumentError('FX date is in the future.'));
     }
     final dateKey = date == null ? 'latest' : isoDate(date);
@@ -129,8 +135,7 @@ class BudgetFxService {
     final current = _cache[key];
     if (current != null &&
         (date != null ||
-            DateTime.now().difference(current.at) <
-                const Duration(minutes: 30))) {
+            _now().difference(current.at) < const Duration(minutes: 30))) {
       return current.value;
     }
     late final Future<BudgetFxQuote> requested;
@@ -143,7 +148,7 @@ class BudgetFxService {
       }
       Error.throwWithStackTrace(error, stack);
     });
-    _cache[key] = (at: DateTime.now(), value: requested);
+    _cache[key] = (at: _now(), value: requested);
     return requested;
   }
 
@@ -170,7 +175,7 @@ class BudgetFxService {
         observed == null ||
         !rate.isFinite ||
         rate <= 0 ||
-        isoDate(observed).compareTo(isoDate(DateTime.now())) > 0 ||
+        isoDate(observed).compareTo(isoDate(_lastDay(requestedDate))) > 0 ||
         (requestedDate != null &&
             isoDate(observed).compareTo(isoDate(requestedDate)) > 0)) {
       throw const FormatException('Unusable provider FX rate.');
@@ -183,6 +188,17 @@ class BudgetFxService {
       requestedDate: requestedDate,
       source: 'Frankfurter',
     );
+  }
+
+  /// Latest day a rate may carry. The latest rate (no day asked) may be
+  /// dated tomorrow: in the evening the provider already publishes the
+  /// next day (seen at 20:42 with date tomorrow). A rate of an asked day
+  /// never comes after today.
+  DateTime _lastDay(DateTime? requestedDate) {
+    final today = _now();
+    return requestedDate == null
+        ? DateTime(today.year, today.month, today.day + 1)
+        : today;
   }
 
   static int? convertMinor(

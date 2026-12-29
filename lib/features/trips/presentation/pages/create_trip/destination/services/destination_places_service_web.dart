@@ -7,6 +7,7 @@ import 'dart:js_interop';
 external JSPromise<JSString> _placesSearch(
   JSString query,
   JSString languageCode,
+  JSString kind,
 );
 
 @JS('amaterasuPlaceDetails')
@@ -28,8 +29,13 @@ external JSPromise<JSString> _getCurrencies(JSString languageCode);
 Future<List<Map<Object?, Object?>>> search(
   String query, {
   required String languageCode,
+  bool citiesOnly = false,
 }) async {
-  final response = await _placesSearch(query.toJS, languageCode.toJS).toDart;
+  final response = await _placesSearch(
+    query.toJS,
+    languageCode.toJS,
+    (citiesOnly ? 'cities' : '').toJS,
+  ).toDart;
 
   return _decodeList(response.toDart);
 }

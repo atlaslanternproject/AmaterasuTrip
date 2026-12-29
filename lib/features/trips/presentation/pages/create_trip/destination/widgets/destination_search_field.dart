@@ -13,7 +13,11 @@ class DestinationSearchField extends StatelessWidget {
     required this.controller,
     required this.hint,
     required this.onChanged,
+    this.autofocus = false,
   });
+
+  /// Giro 20 (punto 36): the cursor already in the field.
+  final bool autofocus;
 
   final TextEditingController controller;
   final String hint;
@@ -29,6 +33,7 @@ class DestinationSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      autofocus: autofocus,
       onChanged: onChanged,
       textInputAction: TextInputAction.search,
       style: const TextStyle(

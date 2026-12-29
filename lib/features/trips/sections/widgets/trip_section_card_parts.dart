@@ -38,9 +38,13 @@ const _lineStyle = TextStyle(
 );
 
 class TripSectionCardLine extends StatelessWidget {
-  const TripSectionCardLine(this.line, {super.key});
+  const TripSectionCardLine(this.line, {super.key, this.full = false});
 
   final TripSectionLine line;
+
+  /// Giro 20 (punto 8): the whole text (detail and info panel), never
+  /// cut to two lines as on the cards.
+  final bool full;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -75,16 +79,16 @@ class TripSectionCardLine extends StatelessWidget {
                       );
                     },
                   ),
-                  maxLines: amaterasuCardStretteEnabled ? 2 : null,
-                  overflow: amaterasuCardStretteEnabled
+                  maxLines: amaterasuCardStretteEnabled && !full ? 2 : null,
+                  overflow: amaterasuCardStretteEnabled && !full
                       ? TextOverflow.ellipsis
                       : null,
                 )
               : Text(
                   line.text,
                   style: _lineStyle,
-                  maxLines: amaterasuCardStretteEnabled ? 2 : null,
-                  overflow: amaterasuCardStretteEnabled
+                  maxLines: amaterasuCardStretteEnabled && !full ? 2 : null,
+                  overflow: amaterasuCardStretteEnabled && !full
                       ? TextOverflow.ellipsis
                       : null,
                 ),

@@ -202,9 +202,15 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
             ],
           ),
         ),
-        if (widget.filtered)
+        if (widget.filtered ||
+            (amaterasuPulsantiVeriEnabled &&
+                items.isNotEmpty &&
+                items.where((i) => i.time == null).length < 2))
           Text(
-            l10n.itineraryReorderFilters,
+            // Giro 20 (punto 27): why "Riordina" is grey.
+            widget.filtered
+                ? l10n.itineraryReorderFilters
+                : l10n.itineraryReorderFew,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
               fontSize: AmaterasuTextSize.label,
@@ -230,7 +236,11 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
                       )
                     else if (items.isEmpty)
                       Text(
-                        l10n.itineraryEmpty,
+                        // Giro 20 (punto 42): no filters, the day is empty.
+                        amaterasuDatiTestiEnabled && !widget.filtered
+                            ? l10n.itineraryDayStillEmpty
+                            : l10n.itineraryEmpty,
+                        key: const Key('itinerary-day-empty'),
                         style: const TextStyle(
                           color: AmaterasuColors.textSecondary,
                         ),

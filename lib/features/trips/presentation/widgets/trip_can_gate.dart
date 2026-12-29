@@ -46,3 +46,35 @@ class TripCanGate extends StatelessWidget {
     );
   }
 }
+
+/// Giro 20 (punto 52): like [TripCanGate], but the page chooses what to
+/// show: [builder] gets true when the person may do [action]. Without the
+/// roles (or outside the app, in some tests) it is always true.
+class TripCanBuilder extends StatelessWidget {
+  const TripCanBuilder({
+    super.key,
+    required this.tripId,
+    required this.action,
+    required this.builder,
+  });
+
+  final String tripId;
+  final TripAction action;
+  final Widget Function(BuildContext context, bool can) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!amaterasuDatiTestiEnabled || tripId.isEmpty) {
+      return builder(context, true);
+    }
+    try {
+      ProviderScope.containerOf(context, listen: false);
+    } on StateError {
+      return builder(context, true);
+    }
+    return Consumer(
+      builder: (context, ref, _) =>
+          builder(context, ref.watch(tripCanProvider((tripId, action)))),
+    );
+  }
+}

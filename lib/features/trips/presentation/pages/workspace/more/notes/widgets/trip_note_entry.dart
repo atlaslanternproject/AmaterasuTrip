@@ -6,6 +6,10 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
@@ -111,7 +115,7 @@ TripSectionEntry tripNoteEntry(BuildContext context, TripNote note) {
 }
 
 /// Checklist of a note with tappable boxes (big card only).
-class TripNoteChecklist extends StatelessWidget {
+class TripNoteChecklist extends ConsumerWidget {
   const TripNoteChecklist({
     super.key,
     required this.note,
@@ -122,8 +126,12 @@ class TripNoteChecklist extends StatelessWidget {
   final void Function(int index) onToggle;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (note.checklist.isEmpty) return const SizedBox.shrink();
+    // Giro 20 (punto 52): Solo lettura sees the boxes, does not tick them.
+    final can =
+        !amaterasuDatiTestiEnabled ||
+        ref.watch(tripCanProvider((note.tripId, TripAction.addEdit)));
     return Padding(
       padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
       // Transparent Material so the tiles paint their ink inside the card.
@@ -139,7 +147,7 @@ class TripNoteChecklist extends StatelessWidget {
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: AmaterasuColors.accentBudget,
                 value: item.done,
-                onChanged: (_) => onToggle(index),
+                onChanged: can ? (_) => onToggle(index) : null,
                 title: Text(
                   item.text,
                   style: TextStyle(

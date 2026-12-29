@@ -32,7 +32,7 @@ extension _TripExpensesPageHeaderV2 on _TripExpensesPageState {
     iconOf: (personal) =>
         personal ? Icons.lock_outline_rounded : Icons.groups_rounded,
     selected: _showPersonal,
-    onChanged: (personal) => setState(() => _showPersonal = personal),
+    onChanged: _showKind,
   );
 
   /// [body] under the common header and the Filtri row.

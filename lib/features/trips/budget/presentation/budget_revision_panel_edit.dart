@@ -34,6 +34,14 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
     // Wait for the dialog transition to complete before disposing controllers.
     ModalRoute<dynamic>? dialogRoute;
     var status = snapshot['status']?.toString() ?? 'planned';
+    var lastTotal = _units(total);
+    String nameOf(String uid) =>
+        names[uid] ??
+        BudgetPeople.recorded(widget.expense)[uid] ??
+        l10n.b86FormerTraveler;
+    Map<String, int?> read(Map<String, TextEditingController> fields) => {
+      for (final f in fields.entries) f.key: _parse(f.value.text, currency),
+    };
     try {
       final proposed = await showDialog<Map<String, dynamic>>(
         context: context,
@@ -64,6 +72,23 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                         ),
                         onChanged: (text) {
                           final units = _parse(text, currency);
+                          // Giro 20 (punto 32): ha pagato una persona sola?
+                          // Il suo importo segue il nuovo totale.
+                          if (amaterasuModuliChiariEnabled &&
+                              units != null &&
+                              units > 0) {
+                            final one = BudgetRevisionCheck.singlePayer(
+                              read(payerControllers),
+                              lastTotal,
+                            );
+                            if (one != null) {
+                              payerControllers[one]!.text = _formatted(
+                                units,
+                                currency,
+                              );
+                            }
+                            lastTotal = units;
+                          }
                           if (units == null ||
                               units <= 0 ||
                               shareControllers.isEmpty) {
@@ -171,6 +196,22 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
                 FilledButton(
                   onPressed: () {
                     final totalMinor = _parse(amountController.text, currency);
+                    final why = amaterasuModuliChiariEnabled
+                        ? BudgetRevisionCheck.problem(
+                            l10n: l10n,
+                            total: totalMinor,
+                            shares: read(shareControllers),
+                            payers: read(payerControllers),
+                            status: status,
+                            nameOf: nameOf,
+                            money: (m) =>
+                                '${_formatted(m, currency)} $currency',
+                          )
+                        : null;
+                    if (why != null) {
+                      showAmaterasuMessage(dialogContext, why);
+                      return;
+                    }
                     if (totalMinor == null || totalMinor <= 0) {
                       showAmaterasuMessage(
                         dialogContext,
@@ -253,6 +294,19 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
         'proposalId': proposalId,
         'snapshot': proposed,
       });
+      // Giro 20 (punto 51): alone in the expense, nobody else approves:
+      // the change is approved at once with the existing function.
+      final alone = {
+        ...people,
+        ...(proposed['shares'] as Map).keys.cast<String>(),
+        ...(proposed['advances'] as Map).keys.cast<String>(),
+      };
+      if (amaterasuModuliChiariEnabled &&
+          alone.length == 1 &&
+          alone.contains(widget.api.currentUid) &&
+          mounted) {
+        await _decide(proposalId, true);
+      }
     } finally {
       // showDialog resolves on pop, before the reverse transition ends.
       // Disposing before Route.completed causes use-after-dispose on Flutter Web.

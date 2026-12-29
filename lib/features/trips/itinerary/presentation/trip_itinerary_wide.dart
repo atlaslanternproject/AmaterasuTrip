@@ -28,6 +28,14 @@ const double tripItineraryWideMin = 1100;
 /// Larghezza da cui c'è anche la mappa del giorno.
 const double tripItineraryMapColumnMin = 1400;
 
+/// Giro 20 (punto 4): the day in the middle is never narrower than this;
+/// without room the list of days goes first (the day shows its pills).
+const double tripItineraryMiddleMin = 420;
+
+/// Whether the list of days fits beside the day and a [right] column.
+bool tripItineraryLineFits(double width, double right) =>
+    width - 340 - right >= tripItineraryMiddleMin;
+
 class TripItineraryWide extends StatefulWidget {
   const TripItineraryWide({
     super.key,
@@ -85,99 +93,108 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
     final withMap = panel
         ? width >= tripItineraryMapColumnMin + AmaterasuLayout.infoPanelWidth
         : width >= tripItineraryMapColumnMin;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 340,
-          child: TripItineraryLine(
-            all: all,
-            days: days,
-            sleepOf: actions.sleepOf ?? (_) => null,
-            transitOf: actions.transitOf,
-            onOpenDay: onOpenDay,
-          ),
-        ),
-        Expanded(
-          child: TripItineraryDayView(
-            key: ValueKey(day),
-            tripId: tripId,
-            all: all,
-            shown: shown,
-            days: days,
-            actions: actions,
-            filtered: filtered,
-            onReorder: onReorder,
-            strip: !amaterasuDoppioniEnabled,
-          ),
-        ),
-        if (board)
-          picked == null
-              ? Padding(
-                  // Same edge as the info panel that takes its place.
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AmaterasuSpacing.sm2,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
-                    child: SizedBox(
-                      width: AmaterasuLayout.infoPanelWidth,
-                      child: TripMapView(
-                        key: const Key('itinerary-wide-map'),
-                        tripId: tripId,
-                        points: dayPoints,
-                        routes: tripMapRoutes(dayPoints),
+    final right = board || (panel && picked != null)
+        ? AmaterasuLayout.infoPanelWidth
+        : (withMap ? 380.0 : 0.0);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final line = tripItineraryLineFits(box.maxWidth, right);
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (line)
+              SizedBox(
+                width: 340,
+                child: TripItineraryLine(
+                  all: all,
+                  days: days,
+                  sleepOf: actions.sleepOf ?? (_) => null,
+                  transitOf: actions.transitOf,
+                  onOpenDay: onOpenDay,
+                ),
+              ),
+            Expanded(
+              child: TripItineraryDayView(
+                key: ValueKey(day),
+                tripId: tripId,
+                all: all,
+                shown: shown,
+                days: days,
+                actions: actions,
+                filtered: filtered,
+                onReorder: onReorder,
+                strip: !amaterasuDoppioniEnabled || !line,
+              ),
+            ),
+            if (board)
+              picked == null
+                  ? Padding(
+                      // Same edge as the info panel that takes its place.
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AmaterasuSpacing.sm2,
                       ),
-                    ),
-                  ),
-                )
-              : AmaterasuInfoPanel(
-                  key: const Key('itinerary-info-panel'),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TextButton.icon(
-                        key: const Key('itinerary-back-to-map'),
-                        onPressed: () => setState(() => _picked = null),
-                        icon: const Icon(Icons.map_rounded),
-                        label: Text(
-                          AppLocalizations.of(context)!.itineraryBackToMap,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+                        child: SizedBox(
+                          width: AmaterasuLayout.infoPanelWidth,
+                          child: TripMapView(
+                            key: const Key('itinerary-wide-map'),
+                            tripId: tripId,
+                            points: dayPoints,
+                            routes: tripMapRoutes(dayPoints),
+                          ),
                         ),
                       ),
-                      TripItineraryInfoSheet(
-                        tripId: tripId,
-                        item: picked,
-                        actions: actions,
-                        previous: ofDay.indexOf(picked) > 0
-                            ? ofDay[ofDay.indexOf(picked) - 1]
-                            : null,
+                    )
+                  : AmaterasuInfoPanel(
+                      key: const Key('itinerary-info-panel'),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          TextButton.icon(
+                            key: const Key('itinerary-back-to-map'),
+                            onPressed: () => setState(() => _picked = null),
+                            icon: const Icon(Icons.map_rounded),
+                            label: Text(
+                              AppLocalizations.of(context)!.itineraryBackToMap,
+                            ),
+                          ),
+                          TripItineraryInfoSheet(
+                            tripId: tripId,
+                            item: picked,
+                            actions: actions,
+                            previous: ofDay.indexOf(picked) > 0
+                                ? ofDay[ofDay.indexOf(picked) - 1]
+                                : null,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                )
-        else if (panel && picked != null)
-          AmaterasuInfoPanel(
-            key: const Key('itinerary-info-panel'),
-            child: TripItineraryInfoSheet(
-              tripId: tripId,
-              item: picked,
-              actions: actions,
-              previous: ofDay.indexOf(picked) > 0
-                  ? ofDay[ofDay.indexOf(picked) - 1]
-                  : null,
-            ),
-          ),
-        if (withMap && !board)
-          SizedBox(
-            width: 380,
-            child: TripMapView(
-              key: const Key('itinerary-wide-map'),
-              tripId: tripId,
-              points: dayPoints,
-              routes: tripMapRoutes(dayPoints),
-            ),
-          ),
-      ],
+                    )
+            else if (panel && picked != null)
+              AmaterasuInfoPanel(
+                key: const Key('itinerary-info-panel'),
+                child: TripItineraryInfoSheet(
+                  tripId: tripId,
+                  item: picked,
+                  actions: actions,
+                  previous: ofDay.indexOf(picked) > 0
+                      ? ofDay[ofDay.indexOf(picked) - 1]
+                      : null,
+                ),
+              ),
+            if (withMap && !board)
+              SizedBox(
+                width: 380,
+                child: TripMapView(
+                  key: const Key('itinerary-wide-map'),
+                  tripId: tripId,
+                  points: dayPoints,
+                  routes: tripMapRoutes(dayPoints),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

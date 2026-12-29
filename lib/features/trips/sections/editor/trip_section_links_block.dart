@@ -12,6 +12,7 @@ import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_dri
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_section_block.dart';
 import 'trip_section_drive_files.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_use_folder_button.dart';
 
 /// Where "Aggiungi un file" uploads, read at the tap.
 class TripSectionLinksUpload {
@@ -36,6 +37,8 @@ class TripSectionLinksBlock extends StatelessWidget {
     required this.onChanged,
     this.upload,
     this.files,
+    this.tripId,
+    this.folderPath,
   });
 
   final String keyPrefix;
@@ -46,32 +49,53 @@ class TripSectionLinksBlock extends StatelessWidget {
   /// Giro 19: the files wait for Save (it takes the place of [upload]).
   final TripSectionDriveFiles? files;
 
+  /// Giro 20 (punto 55): the trip for "Usa la cartella del Drive" when
+  /// there is no upload, and the folder of the section (trip folder when
+  /// null and without upload).
+  final String? tripId;
+  final List<String> Function()? folderPath;
+
   @override
-  Widget build(BuildContext context) => TripSectionBlock(
-    title: AppLocalizations.of(context)!.commonUsefulLinks,
-    icon: Icons.link_rounded,
-    initiallyOpen:
-        draft.links.isNotEmpty || (files?.pending.files.isNotEmpty ?? false),
-    children: [
-      AmaterasuLinksField(
-        keyPrefix: keyPrefix,
-        draft: draft,
-        onChanged: onChanged,
-      ),
-      if ((files?.upload ?? upload) case final u?
-          when amaterasuDriveCaricaEnabled)
-        TripDriveUploadButton(
-          tripId: u.tripId,
+  Widget build(BuildContext context) {
+    final u = files?.upload ?? upload;
+    final trip = tripId ?? u?.tripId;
+    return TripSectionBlock(
+      title: AppLocalizations.of(context)!.commonUsefulLinks,
+      icon: Icons.link_rounded,
+      initiallyOpen:
+          draft.links.isNotEmpty || (files?.pending.files.isNotEmpty ?? false),
+      children: [
+        AmaterasuLinksField(
           keyPrefix: keyPrefix,
-          path: u.path,
-          date: u.date,
-          title: u.title,
-          onUploaded: (link) {
-            if (draft.put(link)) onChanged();
-          },
-          pending: amaterasuDriveAlSalvataggioEnabled ? files?.pending : null,
-          canAdd: files == null ? null : () => files!.canAdd,
+          draft: draft,
+          onChanged: onChanged,
         ),
-    ],
-  );
+        if (trip != null)
+          TripDriveUseFolderButton(
+            tripId: trip,
+            keyPrefix: keyPrefix,
+            path: folderPath ?? u?.path ?? () => const [],
+            links: () => draft.links,
+            onLink: (link) {
+              final ok = draft.put(link);
+              if (ok) onChanged();
+              return ok;
+            },
+          ),
+        if (u != null && amaterasuDriveCaricaEnabled)
+          TripDriveUploadButton(
+            tripId: u.tripId,
+            keyPrefix: keyPrefix,
+            path: u.path,
+            date: u.date,
+            title: u.title,
+            onUploaded: (link) {
+              if (draft.put(link)) onChanged();
+            },
+            pending: amaterasuDriveAlSalvataggioEnabled ? files?.pending : null,
+            canAdd: files == null ? null : () => files!.canAdd,
+          ),
+      ],
+    );
+  }
 }

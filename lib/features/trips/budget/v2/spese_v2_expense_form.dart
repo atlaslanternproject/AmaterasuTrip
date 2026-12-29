@@ -18,11 +18,15 @@ import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_dri
 import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_save_flow.dart';
 import 'package:amaterasutrip/features/trips/presentation/widgets/drive/trip_drive_upload_button.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_steps.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_pickers.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'spese_v2_split.dart';
 import 'spese_v2_summary_line.dart';
 
 part 'spese_v2_expense_steps.dart';
+part 'spese_v2_expense_checks.dart';
+part 'spese_v2_expense_split_step.dart';
 part 'spese_v2_expense_values.dart';
 part 'spese_v2_expense_save.dart';
 
@@ -71,6 +75,11 @@ class _FormState extends State<SpeseV2ExpenseForm> {
   final _link = TextEditingController();
   final _values = <String, TextEditingController>{};
   late String _category = widget.initialCategory ?? 'other';
+
+  /// Giro 20: the day of the expense, today unless chosen (step 1).
+  late DateTime _date = DateUtils.dateOnly(
+    widget.initialDate ?? DateTime.now(),
+  );
   bool _shared = true;
   String _status = 'paid';
   SpeseV2SplitMode _mode = SpeseV2SplitMode.equal;
@@ -134,7 +143,10 @@ class _FormState extends State<SpeseV2ExpenseForm> {
               if (_shared) l10n.speseStepSplit,
               l10n.speseCheck,
             ],
-      messages: _messages,
+      messages: _stillTrue(l10n),
+      missingOf: amaterasuModuliChiariEnabled
+          ? (step) => _missingAt(step, l10n)
+          : null,
       saving: _saving,
       savingLabel: _savingLabel,
       onSave: _save,

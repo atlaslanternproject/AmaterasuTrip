@@ -23,7 +23,11 @@ class TripChecklistEntryRow extends StatefulWidget {
     required this.onQuantity,
     required this.onOpen,
     this.trailing,
+    this.readOnly = false,
   });
+
+  /// Giro 20 (punto 52): Solo lettura sees the entry, changes nothing.
+  final bool readOnly;
 
   final TripChecklistEntry entry;
   final String? assigneeName;
@@ -77,12 +81,12 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
           key: Key('checklist-check-$id'),
           value: entry.done,
           activeColor: AmaterasuColors.accentBudget,
-          onChanged: (_) => widget.onToggle(),
+          onChanged: widget.readOnly ? null : (_) => widget.onToggle(),
         ),
         Expanded(
           child: InkWell(
             key: Key('checklist-entry-$id'),
-            onTap: widget.onOpen,
+            onTap: widget.readOnly ? null : widget.onOpen,
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 vertical: AmaterasuSpacing.sm,
@@ -124,7 +128,8 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
           ),
         ),
         SizedBox(
-          width: 52,
+          // Giro 20 (punto 23): room for "×12".
+          width: amaterasuPulsantiVeriEnabled ? 76 : 52,
           child: Focus(
             onFocusChange: (focused) {
               if (!focused) _saveQuantity();
@@ -132,6 +137,7 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
             child: TextField(
               key: Key('checklist-qty-$id'),
               controller: _quantity,
+              readOnly: widget.readOnly,
               textAlign: TextAlign.center,
               keyboardType: TextInputType.number,
               inputFormatters: [

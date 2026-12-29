@@ -33,6 +33,7 @@ import 'trip_stay_editor_steps.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_guard.dart';
 
 class TripStayEditor extends StatefulWidget {
   const TripStayEditor({
@@ -166,6 +167,7 @@ class _TripStayEditorState extends State<TripStayEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    AmaterasuUnsavedGuard.saveWith(context, _save);
     if (amaterasuNuovoAlloggioEnabled && _draft.isNew) {
       final s = _sections(context);
       return TripStayEditorStepsV2(
@@ -237,7 +239,9 @@ class _TripStayEditorState extends State<TripStayEditor> {
             children: [
               AmaterasuButton.tertiary(
                 label: l10n.staysCancel,
-                onPressed: _saving ? null : () => Navigator.pop(context, false),
+                onPressed: _saving
+                    ? null
+                    : () => AmaterasuUnsavedGuard.close(context),
               ),
               const SizedBox(width: AmaterasuSpacing.sm),
               AmaterasuButton.primary(

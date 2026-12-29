@@ -733,25 +733,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyExportSubtitle => 'Scarica in un file una copia dei tuoi dati.';
 
   @override
-  String get privacyPermissionsIntro => 'Amaterasu richiede solamente i permessi necessari alle funzionalità che utilizzi. Alcuni permessi potranno essere introdotti quando saranno disponibili nuove funzioni.';
+  String get privacyPermissionsIntro => 'Amaterasu è un sito web: chiede un permesso al browser solo quando usi la funzione che ne ha bisogno, mai all\'apertura.';
 
   @override
   String get privacyPermissionsNotificationsTitle => 'Notifiche';
 
   @override
-  String get privacyPermissionsNotificationsBody => 'Amaterasu potrà richiedere l\'autorizzazione alle notifiche per ricordarti prenotazioni, scadenze e informazioni relative ai tuoi viaggi. Il permesso potrà essere revocato dalle impostazioni del dispositivo.';
+  String get privacyPermissionsNotificationsBody => 'Amaterasu oggi non invia notifiche e non chiede il permesso per farlo.';
 
   @override
   String get privacyPermissionsMediaTitle => 'Foto e contenuti multimediali';
 
   @override
-  String get privacyPermissionsMediaBody => 'Quando saranno disponibili le funzionalità dedicate a foto, video e documenti di viaggio, Amaterasu potrà richiedere l\'accesso ai contenuti selezionati dall\'utente. L\'app non accederà ai contenuti senza un\'azione dell\'utente.';
+  String get privacyPermissionsMediaBody => 'Foto e documenti li scegli tu dal tuo dispositivo. Vanno nel tuo Google Drive, nella cartella del viaggio, con il permesso Google drive.file: l\'app vede solo i file che ha creato o che hai scelto tu, non il resto del tuo Drive.';
 
   @override
   String get privacyPermissionsLocationTitle => 'Posizione';
 
   @override
-  String get privacyPermissionsLocationBody => 'Amaterasu non utilizza attualmente la posizione del dispositivo. Qualora una futura funzione richiedesse l\'accesso alla posizione, il permesso verrà richiesto esplicitamente prima dell\'utilizzo.';
+  String get privacyPermissionsLocationBody => 'La posizione si usa solo quando tocchi \"Vicino a me\" nella Mappa: il browser ti chiede il permesso, la posizione serve a mostrare i luoghi vicini e non viene salvata.';
 
   @override
   String get privacyConsentIntro => 'Le funzionalità necessarie al funzionamento dell\'account non richiedono consensi di marketing. Eventuali funzionalità opzionali che richiederanno un consenso specifico saranno presentate separatamente.';
@@ -1433,7 +1433,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripManagementDuplicate => 'Duplica viaggio';
 
   @override
-  String get tripManagementDuplicateSubtitle => 'Copia i contenuti del viaggio senza membri, archivio cloud o file esterni';
+  String get tripManagementDuplicateSubtitle => 'Copia nome, date, destinazione e bucket list';
 
   @override
   String get tripManagementDelete => 'Elimina viaggio';
@@ -1967,7 +1967,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripManagementFinalDuplicateConfirmTitle => 'Duplicare il viaggio?';
 
   @override
-  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu creerà un nuovo viaggio copiando tutti i suoi contenuti, compresi quelli delle sezioni che verranno aggiunte in futuro. Non verranno copiati membri, inviti, profili viaggio, archivio Drive/OneDrive/Dropbox, copertina collegata a file o riferimenti a file esterni. Il nuovo viaggio sarà attivo e avrà come unico membro iniziale chi esegue la duplicazione.';
+  String get tripManagementFinalDuplicateConfirmBody => 'Copia nome, date, destinazione e bucket list. Alloggi, trasporti, prenotazioni, itinerario, note, checklist, ricordi e spese non si copiano. Il nuovo viaggio avrà come unico membro chi lo duplica.';
 
   @override
   String get tripManagementFinalDuplicateConfirmAction => 'Duplica';
@@ -6632,7 +6632,13 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$count tratte',
       one: '1 tratta',
     );
-    return '$_temp0 · $other prenotate';
+    String _temp1 = intl.Intl.pluralLogic(
+      other,
+      locale: localeName,
+      other: '$other prenotate',
+      one: '1 prenotata',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -6730,7 +6736,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String placesAllIntro(int count) {
-    return 'Tutti i $count luoghi del viaggio, da ogni sezione';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tutti i $count luoghi del viaggio, da ogni sezione',
+      one: 'L\'unico luogo del viaggio, da ogni sezione',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -10237,4 +10249,214 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get driveRenameKept => 'Salvato. Il file su Drive tiene il nome di prima.';
+
+  @override
+  String get itineraryTimeBad => 'Scrivi l\'ora come 21:30.';
+
+  @override
+  String get itineraryEndBeforeStart => 'La fine è prima dell\'inizio.';
+
+  @override
+  String get itineraryEndWithoutStart => 'Scrivi anche l\'ora di inizio.';
+
+  @override
+  String get tripInformationOtherCity => 'Altra città';
+
+  @override
+  String tripInformationRemoveCityTitle(Object city) {
+    return 'Togliere $city?';
+  }
+
+  @override
+  String get tripInformationRemoveCityBody => 'Le voci del viaggio in questa città restano.';
+
+  @override
+  String get memoryLinkAlbum => 'Collega un album';
+
+  @override
+  String get memoryPhotosEmpty => 'Nessun album ancora. Tocca \"Collega un album\" e incolla il link di Google Foto, iCloud o di un altro sito: qui si salva solo il link.';
+
+  @override
+  String get driveUseFolder => 'Usa la cartella del Drive';
+
+  @override
+  String get driveUseFolderShareLine => 'Gli altri la aprono solo se la cartella è condivisa con loro.';
+
+  @override
+  String get driveUseFolderTitle => 'Cartella Drive';
+
+  @override
+  String get driveUseFolderNoneOwner => 'Questo viaggio non ha ancora una cartella Drive.';
+
+  @override
+  String get driveUseFolderNoneOther => 'Chiedi all\'Organizzatore di collegare la cartella Drive.';
+
+  @override
+  String get driveUseFolderConnect => 'Collega la cartella';
+
+  @override
+  String get driveUseFolderPopupClosed => 'La finestra di Google si è chiusa o il browser l\'ha bloccata. Se il browser blocca i popup, consentili per questo sito e riprova.';
+
+  @override
+  String get driveUseFolderAdded => 'Link della cartella aggiunto.';
+
+  @override
+  String get driveUseFolderAlready => 'Questa cartella è già tra i link.';
+
+  @override
+  String get driveUseFolderFull => 'Non c\'è più posto per un altro link.';
+
+  @override
+  String driveFolderLinkName(String name) {
+    return 'Cartella Drive · $name';
+  }
+
+  @override
+  String get driveFolderLinkPlain => 'Cartella Drive';
+
+  @override
+  String get memoryAlbumDefaultName => 'Foto del viaggio';
+
+  @override
+  String get checklistDragHandle => 'Tieni premuto e trascina per spostare';
+
+  @override
+  String get itineraryReorderFew => 'Riordina sposta le voci senza orario: ne servono almeno due. Quelle con l\'orario restano in ordine di ora.';
+
+  @override
+  String get tripInviteNotCopied => 'Link creato, ma non copiato. Tocca Copia di nuovo.';
+
+  @override
+  String get itineraryShareCopied => 'Questo browser non condivide: il programma del giorno è stato copiato, incollalo dove vuoi.';
+
+  @override
+  String get itineraryShareFailed => 'Non è stato possibile né condividere né copiare il programma.';
+
+  @override
+  String speseSplitPercentLeft(String percent) {
+    return 'Per arrivare a 100% manca: $percent%';
+  }
+
+  @override
+  String get speseSplitPercentDone => 'Totale 100%: torna.';
+
+  @override
+  String speseSplitPercentOver(String percent) {
+    return 'Supera 100% di: $percent%';
+  }
+
+  @override
+  String get budgetRevisionBadTotal => 'Il totale non è un importo valido.';
+
+  @override
+  String budgetRevisionBadAmount(String name) {
+    return 'L\'importo di $name non è valido.';
+  }
+
+  @override
+  String budgetRevisionOverTotal(String name, String total) {
+    return 'L\'importo di $name supera il totale $total.';
+  }
+
+  @override
+  String budgetRevisionSharesOff(String shares, String total) {
+    return 'Le quote fanno $shares, ma il totale è $total.';
+  }
+
+  @override
+  String budgetRevisionPaidOver(String paid, String total) {
+    return 'Chi ha pagato fa $paid, più del totale $total.';
+  }
+
+  @override
+  String get budgetRevisionPlannedPaid => 'Lo stato è «Prevista»: nessuno deve aver già pagato. Metti 0 in chi ha pagato o cambia lo stato.';
+
+  @override
+  String budgetRevisionOutstandingFull(String total) {
+    return 'Lo stato è «Da saldare»: chi ha pagato deve fare meno di $total.';
+  }
+
+  @override
+  String budgetRevisionPaidShort(String paid, String total) {
+    return 'Lo stato è «Saldata»: chi ha pagato fa $paid, ma deve fare $total.';
+  }
+
+  @override
+  String tripDatesOutsideStays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alloggi',
+      one: '1 alloggio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideTransports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trasporti',
+      one: '1 trasporto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenotazioni',
+      one: '1 prenotazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripDatesShiftTitle => 'Si sposta anche il ritorno';
+
+  @override
+  String tripDatesShiftBody(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    return 'La partenza va dopo il vecchio ritorno: il ritorno passa al $date, così il viaggio resta di $_temp0.';
+  }
+
+  @override
+  String get itineraryDayStillEmpty => 'Giornata ancora vuota. Aggiungi con il +.';
+
+  @override
+  String sectionsSummaryNotesAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count note',
+      one: '1 nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteAddTemplateHintV2 => 'Info utili, frasi, contatti';
+
+  @override
+  String get faqA5V2 => 'Invita solo l\'organizzatore. Nel viaggio apri Altro > Viaggiatori e tocca \"Invita viaggiatore\", poi condividi il link. Chi lo apre chiede di entrare: l\'organizzatore accetta la richiesta in Viaggiatori. Puoi spegnere il link o crearne uno nuovo.';
+
+  @override
+  String get faqA6V2 => 'Dipende dal ruolo. L\'organizzatore può fare tutto; \"Può modificare\" aggiunge e cambia le voci; \"Solo lettura\" guarda soltanto. I ruoli li vedi in Altro > Viaggiatori > Ruoli e privilegi. Solo l\'organizzatore elimina il viaggio.';
+
+  @override
+  String get faqA7V2 => 'In Altro > Viaggiatori tocca il tuo nome e poi \"Lascia il viaggio\". L\'organizzatore prima passa il ruolo a un altro, oppure elimina il viaggio.';
+
+  @override
+  String get faqA10V2 => 'In Spese tocca \"Conti\": vedi chi deve a chi. Quando un rimborso è fatto, anche fuori dall\'app, chi ha dato i soldi tocca \"Ho pagato\" e chi li ha ricevuti tocca \"Confermo\".';
+
+  @override
+  String get faqA14V2 => 'In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.';
 }

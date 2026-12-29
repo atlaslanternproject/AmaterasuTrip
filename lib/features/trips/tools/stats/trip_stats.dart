@@ -12,6 +12,7 @@ import 'trip_stats_data.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/features/trips/stays/models/trip_stay_dates.dart';
+import 'package:amaterasutrip/features/trips/models/trip_places.dart';
 
 class TripStats {
   const TripStats({
@@ -66,11 +67,22 @@ class TripStats {
     if (!amaterasuDuranteDopoEnabled || trip == null) return this;
     final place = trip.destinationData?.locality ?? trip.destination;
     final country = trip.destinationData?.country;
+    // Giro 20 (punto 10): every city of the trip counts (Lisbona and
+    // Porto are 2), also with stays in only one of them.
+    final all = <String>{...cities};
+    if (amaterasuCittaViaggioEnabled) {
+      for (final label in tripPlaceLabels(trip)) {
+        final city = tripPlaceCity(label);
+        if (!all.any((c) => amaterasuSameCity(c, city))) all.add(city);
+      }
+    }
     return TripStats(
       nights: nights > 0
           ? nights
           : TripStayDates.nights(trip.startDate, trip.endDate).clamp(0, 366),
-      cities: cities.isNotEmpty || place.trim().isEmpty
+      cities: amaterasuCittaViaggioEnabled
+          ? all
+          : cities.isNotEmpty || place.trim().isEmpty
           ? cities
           : {place.trim()},
       countries: countries.isNotEmpty || country == null

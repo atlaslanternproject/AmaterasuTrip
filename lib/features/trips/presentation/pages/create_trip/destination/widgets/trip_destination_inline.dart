@@ -25,7 +25,12 @@ class TripDestinationInline extends StatefulWidget {
     required this.keyPrefix,
     required this.onPicked,
     this.service = const DestinationPlacesService(),
+    this.citiesOnly = false,
   });
+
+  /// Giro 20 (punto 36): another city of the trip: cursor in the field,
+  /// only cities in the results.
+  final bool citiesOnly;
 
   final String keyPrefix;
   final ValueChanged<TripDestination> onPicked;
@@ -60,7 +65,11 @@ class _TripDestinationInlineState extends State<TripDestinationInline> {
   Future<void> _find(String text) async {
     setState(() => _busy = true);
     try {
-      final found = await widget.service.search(text, languageCode: _lang);
+      final found = await widget.service.search(
+        text,
+        languageCode: _lang,
+        citiesOnly: widget.citiesOnly,
+      );
       if (!mounted || text != _search.text) return;
       setState(() {
         _results = found;
@@ -119,6 +128,7 @@ class _TripDestinationInlineState extends State<TripDestinationInline> {
             controller: _search,
             hint: l10n.createTripSearchPlace,
             onChanged: _changed,
+            autofocus: widget.citiesOnly,
           ),
           if (_busy) const LinearProgressIndicator(minHeight: 2),
           // Nono giro, blocco D: at most about four rows, the rest scrolls.
@@ -133,24 +143,7 @@ class _TripDestinationInlineState extends State<TripDestinationInline> {
               ),
             )
           else
-            for (final r in _results.take(6))
-              ListTile(
-                key: Key('$p-result-${r.placeId}'),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(
-                  Icons.place_rounded,
-                  color: AmaterasuColors.accentBudget,
-                ),
-                title: Text(r.primaryText, maxLines: 1),
-                subtitle: r.secondaryText.isEmpty
-                    ? null
-                    : Text(
-                        r.secondaryText,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                onTap: () => _pick(r),
-              ),
+            for (final r in _results.take(6)) _result(p, r),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(

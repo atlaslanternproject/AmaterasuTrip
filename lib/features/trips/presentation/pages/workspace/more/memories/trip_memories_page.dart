@@ -3,7 +3,6 @@
 // ordine per giorno, tre viste ricordate, editor ed eliminazione.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
 import 'widgets/trip_memories_v2.dart';
@@ -12,7 +11,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/features/trips/memories/models/trip_memory.dart';
 import 'package:amaterasutrip/features/trips/memories/providers/trip_memories_provider.dart';
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_filter.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_delete.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_filter_groups.dart';
@@ -22,10 +20,9 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_summa
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_toolbar.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
-import 'editor/trip_memory_editor.dart';
+import 'editor/trip_memory_editor_open.dart';
 import 'widgets/trip_memory_entry.dart';
 import 'widgets/trip_memories_map.dart';
-import 'package:amaterasutrip/core/places/amaterasu_place_providers.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 
 class TripMemoriesPage extends ConsumerStatefulWidget {
@@ -58,26 +55,20 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
   @override
   String? get viewUid => ref.read(tripMemoriesStoreProvider).currentUid;
 
-  Future<void> _edit([TripMemory? initial]) async {
-    final store = ref.read(tripMemoriesStoreProvider);
-    final uid = store.currentUid;
-    if (uid == null) return;
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final saved = await showTripSectionEditor(
+  // Giro 20 (punto 54): "+" from Foto starts on Album; after saving, the
+  // page shows the view of the saved memory (an album lives in Foto).
+  Future<void> _edit([TripMemory? initial, bool album = false]) async {
+    final saved = await showTripMemoryEditor(
       context,
-      TripMemoryEditor(
-        tripId: widget.tripId,
-        authorUid: uid,
-        initial: initial,
-        today: widget.today,
-        places: ref.read(amaterasuPlaceSearchProvider),
-        onSave: (item) =>
-            initial == null ? store.create(item) : store.update(item),
-      ),
+      ref,
+      tripId: widget.tripId,
+      initial: initial,
+      today: widget.today,
+      album:
+          initial == null && (album || _photos && amaterasuSectionsV2Enabled),
     );
-    if (saved) {
-      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
+    if (saved != null && mounted && amaterasuSectionsV2Enabled) {
+      setState(() => _photos = saved.isAlbum);
     }
   }
 
@@ -101,6 +92,13 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
       summary: (l) => TripSectionSummaries.memories(l10n, l),
       emptyIcon: Icons.auto_stories_rounded,
       emptyText: l10n.memoryEmpty,
+      // Giro 20 (punto 54): with no memories yet the album link is here.
+      lead: amaterasuSectionsV2Enabled
+          ? TripMemoriesLinkAlbumButton(
+              tripId: tripId,
+              onPressed: () => _edit(null, true),
+            )
+          : null,
       body: (items) {
         final v2 = amaterasuSectionsV2Enabled;
         final shown = _filter.apply(
@@ -147,11 +145,16 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
                       tripId: tripId,
                       today: widget.today,
                     ),
-                  if (v2 && _photos)
+                  if (v2 && _photos) ...[
+                    TripMemoriesLinkAlbumButton(
+                      tripId: tripId,
+                      onPressed: () => _edit(null, true),
+                    ),
                     TripMemoriesDriveButton(
                       tripId: tripId,
                       launch: widget.launch,
                     ),
+                  ],
                   if (!v2 && tripMemoryPoints(items).isNotEmpty)
                     Align(
                       alignment: Alignment.centerLeft,
@@ -168,7 +171,12 @@ class _TripMemoriesPageState extends ConsumerState<TripMemoriesPage>
                         ),
                       ),
                     ),
-                  if (shown.isEmpty) Text(l10n.sectionsNoMatch),
+                  if (shown.isEmpty)
+                    Text(
+                      v2 && _photos && !items.any((m) => m.isAlbum)
+                          ? l10n.memoryPhotosEmpty
+                          : l10n.sectionsNoMatch,
+                    ),
                 ],
                 entryOf: (m) => tripMemoryEntry(context, m, nameOf),
                 onEdit: _edit,

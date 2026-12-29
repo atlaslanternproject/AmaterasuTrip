@@ -8,6 +8,7 @@ import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_group.d
 import 'package:amaterasutrip/features/trips/sections/bucket/trip_bucket_transform.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/models/trip_places.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'widgets/trip_places_collector.dart';
 import 'widgets/trip_places_views.dart';
@@ -149,7 +150,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
               if (shown.isEmpty) Text(l10n.sectionsNoMatch),
             ],
             entryOf: (p) => tripSavedPlaceEntry(context, p, nameOf),
-            groupOf: _groupOf(context),
+            groupOf: _groupOf(context, shown),
             extraOf: (p) => p.place.placeId == null
                 ? null
                 : TripSectionHoursButton(
@@ -173,6 +174,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
             launch: widget.launch,
           ),
           toolbar: toolbar,
+          items: items,
           empty: TripSectionEmpty(
             keyPrefix: 'saved-place',
             icon: Icons.bookmark_rounded,

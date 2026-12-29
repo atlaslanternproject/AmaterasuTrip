@@ -53,6 +53,10 @@ class TripStayQuickActions extends StatelessWidget {
     // A second line only when the icons do not fit (phone, 1.107.0).
     return Wrap(
       alignment: WrapAlignment.end,
+      // Giro 20 (punto 53): buttons of different heights on one line.
+      crossAxisAlignment: amaterasuDatiTestiEnabled
+          ? WrapCrossAlignment.center
+          : WrapCrossAlignment.start,
       children: [
         if (onDetail == null)
           TripStayQuickButton(

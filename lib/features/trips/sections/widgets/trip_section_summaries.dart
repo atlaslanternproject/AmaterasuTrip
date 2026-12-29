@@ -57,7 +57,10 @@ abstract final class TripSectionSummaries {
       l10n.sectionsSummaryChecklists(l.length);
 
   static String notes(AppLocalizations l10n, List<TripNote> l) =>
-      l10n.sectionsSummaryNotes(l.length);
+      // Giro 20 (punto 48): private notes are counted too, so just "note".
+      amaterasuDatiTestiEnabled
+      ? l10n.sectionsSummaryNotesAll(l.length)
+      : l10n.sectionsSummaryNotes(l.length);
 
   static String memories(AppLocalizations l10n, List<TripMemory> l) {
     final days = {

@@ -82,8 +82,9 @@ extension _TripCreatedV2 on _TripCreatedPageState {
                     icon: Icons.hotel_rounded,
                     title: l10n.tripCreatedFirstStay,
                     subtitle: l10n.tripCreatedFirstStayHint,
-                    onTap: () =>
-                        context.go('/trips/${widget.tripId}/more/hotels'),
+                    onTap: () => context.go(
+                      amaterasuAddRoute('/trips/${widget.tripId}/more/hotels'),
+                    ),
                   ),
                   if (amaterasuSectionsV2Enabled)
                     _firstStep(

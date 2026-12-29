@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+
 import 'package:amaterasutrip/core/links/amaterasu_link_opener.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -16,7 +18,18 @@ Widget tripItineraryPickable(
   Widget child,
 ) {
   final pick = actions.onPick;
-  if (pick == null) return child;
+  if (pick == null) {
+    // Giro 20 (punto 21): on the phone the whole row opens the item, as
+    // in the other sections (detail, or the editor without one).
+    if (!amaterasuPulsantiVeriEnabled) return child;
+    final info = actions.onInfo;
+    return InkWell(
+      key: Key('itinerary-open-${i.id}'),
+      borderRadius: BorderRadius.circular(AmaterasuRadius.md),
+      onTap: () => info == null ? actions.onEdit(i) : info(i),
+      child: child,
+    );
+  }
   return GestureDetector(
     key: Key('itinerary-pick-${i.id}'),
     onTap: () => pick(i),

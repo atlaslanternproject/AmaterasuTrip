@@ -1502,7 +1502,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu only requests permissions required by the features you choose to use. Additional permissions may be introduced when new features become available.'**
+  /// **'Amaterasu is a website: it asks the browser for a permission only when you use the feature that needs it, never on opening.'**
   String get privacyPermissionsIntro;
 
   /// No description provided for @privacyPermissionsNotificationsTitle.
@@ -1514,7 +1514,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsNotificationsBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu may request permission to send notifications for bookings, deadlines and information relating to your trips. You can revoke this permission from your device settings.'**
+  /// **'Amaterasu does not send notifications today and does not ask for permission to do so.'**
   String get privacyPermissionsNotificationsBody;
 
   /// No description provided for @privacyPermissionsMediaTitle.
@@ -1526,7 +1526,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsMediaBody.
   ///
   /// In en, this message translates to:
-  /// **'When features for photos, videos and travel documents become available, Amaterasu may request access to content selected by the user. The app will not access such content without an action from the user.'**
+  /// **'You choose photos and documents from your device. They go to your Google Drive, in the trip folder, with the Google drive.file permission: the app only sees files it created or that you picked, not the rest of your Drive.'**
   String get privacyPermissionsMediaBody;
 
   /// No description provided for @privacyPermissionsLocationTitle.
@@ -1538,7 +1538,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsLocationBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu does not currently use the device\'s location. If a future feature requires location access, permission will be requested explicitly before it is used.'**
+  /// **'Location is used only when you tap \"Near me\" in the Map: the browser asks for permission, the position is used to show nearby places and is not saved.'**
   String get privacyPermissionsLocationBody;
 
   /// No description provided for @privacyConsentIntro.
@@ -2792,7 +2792,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementDuplicateSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Copy the trip\'s content without members, cloud storage or external files'**
+  /// **'Copies name, dates, destination and bucket list'**
   String get tripManagementDuplicateSubtitle;
 
   /// No description provided for @tripManagementDelete.
@@ -3812,7 +3812,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementFinalDuplicateConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu will create a new trip by copying all its content, including the sections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.'**
+  /// **'Copies name, dates, destination and bucket list. Stays, transport, bookings, itinerary, notes, checklists, memories and expenses are not copied. The person duplicating it will be the only member of the new trip.'**
   String get tripManagementFinalDuplicateConfirmBody;
 
   /// No description provided for @tripManagementFinalDuplicateConfirmAction.
@@ -12254,7 +12254,7 @@ abstract class AppLocalizations {
   /// No description provided for @placesAllIntro.
   ///
   /// In en, this message translates to:
-  /// **'All {count} places of the trip, from every section'**
+  /// **'{count, plural, =1{The only place of the trip, from every section} other{All {count} places of the trip, from every section}}'**
   String placesAllIntro(int count);
 
   /// No description provided for @placesAll.
@@ -18316,6 +18316,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved. The file on Drive keeps its old name.'**
   String get driveRenameKept;
+
+  /// No description provided for @itineraryTimeBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the time like 21:30.'**
+  String get itineraryTimeBad;
+
+  /// No description provided for @itineraryEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start.'**
+  String get itineraryEndBeforeStart;
+
+  /// No description provided for @itineraryEndWithoutStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the start time too.'**
+  String get itineraryEndWithoutStart;
+
+  /// No description provided for @tripInformationOtherCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Other city'**
+  String get tripInformationOtherCity;
+
+  /// No description provided for @tripInformationRemoveCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {city}?'**
+  String tripInformationRemoveCityTitle(Object city);
+
+  /// No description provided for @tripInformationRemoveCityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The items of the trip in this city stay.'**
+  String get tripInformationRemoveCityBody;
+
+  /// No description provided for @memoryLinkAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an album'**
+  String get memoryLinkAlbum;
+
+  /// No description provided for @memoryPhotosEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.'**
+  String get memoryPhotosEmpty;
+
+  /// No description provided for @driveUseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the Drive folder'**
+  String get driveUseFolder;
+
+  /// No description provided for @driveUseFolderShareLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Others can open it only if the folder is shared with them.'**
+  String get driveUseFolderShareLine;
+
+  /// No description provided for @driveUseFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get driveUseFolderTitle;
+
+  /// No description provided for @driveUseFolderNoneOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip has no Drive folder yet.'**
+  String get driveUseFolderNoneOwner;
+
+  /// No description provided for @driveUseFolderNoneOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the Organiser to link the Drive folder.'**
+  String get driveUseFolderNoneOther;
+
+  /// No description provided for @driveUseFolderConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder'**
+  String get driveUseFolderConnect;
+
+  /// No description provided for @driveUseFolderPopupClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.'**
+  String get driveUseFolderPopupClosed;
+
+  /// No description provided for @driveUseFolderAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder link added.'**
+  String get driveUseFolderAdded;
+
+  /// No description provided for @driveUseFolderAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is already among the links.'**
+  String get driveUseFolderAlready;
+
+  /// No description provided for @driveUseFolderFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room for another link.'**
+  String get driveUseFolderFull;
+
+  /// No description provided for @driveFolderLinkName.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder · {name}'**
+  String driveFolderLinkName(String name);
+
+  /// No description provided for @driveFolderLinkPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get driveFolderLinkPlain;
+
+  /// No description provided for @memoryAlbumDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip photos'**
+  String get memoryAlbumDefaultName;
+
+  /// No description provided for @checklistDragHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold and drag to move'**
+  String get checklistDragHandle;
+
+  /// No description provided for @itineraryReorderFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.'**
+  String get itineraryReorderFew;
+
+  /// No description provided for @tripInviteNotCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link created, but not copied. Tap Copy again.'**
+  String get tripInviteNotCopied;
+
+  /// No description provided for @itineraryShareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser cannot share: the day plan was copied, paste it where you like.'**
+  String get itineraryShareCopied;
+
+  /// No description provided for @itineraryShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan could not be shared or copied.'**
+  String get itineraryShareFailed;
+
+  /// No description provided for @speseSplitPercentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to reach 100%: {percent}%'**
+  String speseSplitPercentLeft(String percent);
+
+  /// No description provided for @speseSplitPercentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Total 100%: it adds up.'**
+  String get speseSplitPercentDone;
+
+  /// No description provided for @speseSplitPercentOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 100% by: {percent}%'**
+  String speseSplitPercentOver(String percent);
+
+  /// No description provided for @budgetRevisionBadTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'The total is not a valid amount.'**
+  String get budgetRevisionBadTotal;
+
+  /// No description provided for @budgetRevisionBadAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount for {name} is not valid.'**
+  String budgetRevisionBadAmount(String name);
+
+  /// No description provided for @budgetRevisionOverTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount for {name} is more than the total {total}.'**
+  String budgetRevisionOverTotal(String name, String total);
+
+  /// No description provided for @budgetRevisionSharesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The shares add up to {shares}, but the total is {total}.'**
+  String budgetRevisionSharesOff(String shares, String total);
+
+  /// No description provided for @budgetRevisionPaidOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid adds up to {paid}, more than the total {total}.'**
+  String budgetRevisionPaidOver(String paid, String total);
+
+  /// No description provided for @budgetRevisionPlannedPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The status is “Planned”: nobody should have paid yet. Set who paid to 0 or change the status.'**
+  String get budgetRevisionPlannedPaid;
+
+  /// No description provided for @budgetRevisionOutstandingFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The status is “Outstanding”: who paid must add up to less than {total}.'**
+  String budgetRevisionOutstandingFull(String total);
+
+  /// No description provided for @budgetRevisionPaidShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The status is “Paid”: who paid adds up to {paid}, but it must be {total}.'**
+  String budgetRevisionPaidShort(String paid, String total);
+
+  /// No description provided for @tripDatesOutsideStays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stay} other{{count} stays}}'**
+  String tripDatesOutsideStays(int count);
+
+  /// No description provided for @tripDatesOutsideTransports.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transport} other{{count} transports}}'**
+  String tripDatesOutsideTransports(int count);
+
+  /// No description provided for @tripDatesOutsideBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 booking} other{{count} bookings}}'**
+  String tripDatesOutsideBookings(int count);
+
+  /// No description provided for @tripDatesShiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The return moves too'**
+  String get tripDatesShiftTitle;
+
+  /// No description provided for @tripDatesShiftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The departure is after the old return: the return moves to {date}, so the trip stays {days, plural, =1{1 day} other{{days} days}} long.'**
+  String tripDatesShiftBody(String date, int days);
+
+  /// No description provided for @itineraryDayStillEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Day still empty. Add with the +.'**
+  String get itineraryDayStillEmpty;
+
+  /// No description provided for @sectionsSummaryNotesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 note} other{{count} notes}}'**
+  String sectionsSummaryNotesAll(int count);
+
+  /// No description provided for @noteAddTemplateHintV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful info, phrases, contacts'**
+  String get noteAddTemplateHintV2;
+
+  /// No description provided for @faqA5V2.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the organiser invites. In the trip open More > Travellers and tap \"Invite traveller\", then share the link. Whoever opens it asks to join: the organiser accepts the request in Travellers. You can turn the link off or make a new one.'**
+  String get faqA5V2;
+
+  /// No description provided for @faqA6V2.
+  ///
+  /// In en, this message translates to:
+  /// **'It depends on the role. The organiser can do everything; \"Can edit\" adds and changes items; \"Read only\" only looks. You see the roles in More > Travellers > Roles and permissions. Only the organiser deletes the trip.'**
+  String get faqA6V2;
+
+  /// No description provided for @faqA7V2.
+  ///
+  /// In en, this message translates to:
+  /// **'In More > Travellers tap your name, then \"Leave trip\". The organiser first passes the role to someone else, or deletes the trip.'**
+  String get faqA7V2;
+
+  /// No description provided for @faqA10V2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Expenses tap \"Accounts\": you see who owes whom. When a refund is done, also outside the app, whoever gave the money taps \"I paid\" and whoever got it taps \"I confirm\".'**
+  String get faqA10V2;
+
+  /// No description provided for @faqA14V2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.'**
+  String get faqA14V2;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

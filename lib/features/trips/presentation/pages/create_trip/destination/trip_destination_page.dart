@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'models/trip_destination.dart';
 import 'services/destination_places_service.dart';
 import 'widgets/destination_result_card.dart';
@@ -20,9 +21,20 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
 
 class TripDestinationPage extends StatefulWidget {
-  const TripDestinationPage({super.key, this.initialDestination});
+  const TripDestinationPage({
+    super.key,
+    this.initialDestination,
+    this.initial,
+    this.citiesOnly = false,
+  });
 
   final String? initialDestination;
+
+  /// Giro 20 (punto 37): the place already chosen; the page opens on it.
+  final TripDestination? initial;
+
+  /// Giro 20 (punto 36): another city: cursor in the field, only cities.
+  final bool citiesOnly;
 
   @override
   State<TripDestinationPage> createState() => _TripDestinationPageState();
@@ -66,6 +78,11 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
     if (initialDestination != null && initialDestination.isNotEmpty) {
       _searchController.text = initialDestination;
     }
+    final initial = widget.initial;
+    if (amaterasuModuliChiariEnabled && initial != null) {
+      _selectedDestination = initial;
+      _searchController.text = initial.displayName;
+    }
   }
 
   @override
@@ -106,6 +123,7 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
       final results = await _placesService.search(
         query,
         languageCode: _languageCode,
+        citiesOnly: widget.citiesOnly,
       );
 
       if (!mounted || query != _searchController.text.trim()) {
@@ -278,6 +296,8 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                     controller: _searchController,
                     hint: l10n.destinationPickerSearchHint,
                     onChanged: _onSearchChanged,
+                    autofocus:
+                        amaterasuModuliChiariEnabled && widget.citiesOnly,
                   ),
                   const SizedBox(height: AmaterasuSpacing.legacy18),
 

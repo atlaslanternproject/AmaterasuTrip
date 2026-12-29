@@ -156,7 +156,7 @@ class TripSectionDetail extends StatelessWidget {
         if (entry.lines.isNotEmpty) ...[
           const SizedBox(height: AmaterasuSpacing.sm2),
           const Divider(color: AmaterasuColors.borderWarm),
-          for (final line in entry.lines) TripSectionCardLine(line),
+          for (final line in entry.lines) TripSectionCardLine(line, full: true),
         ],
         if (entry.links.isNotEmpty) ...[
           const SizedBox(height: AmaterasuSpacing.sm2),

@@ -21,6 +21,7 @@ List<SupportFaqGroup> supportFaq(
   AppLocalizations l, {
   bool offline = amaterasuOfflineEnabled,
   bool revisionRule = amaterasuSpeseV2Enabled,
+  bool faqTrue = amaterasuDatiTestiEnabled,
 }) => [
   (
     l.faqGroup1,
@@ -34,9 +35,10 @@ List<SupportFaqGroup> supportFaq(
   (
     l.faqGroup2,
     [
-      (l.faqQ5, l.faqA5),
-      (l.faqQ6, l.faqA6),
-      (l.faqQ7, l.faqA7),
+      // Giro 20 (punto 49): the answers that were no longer true.
+      (l.faqQ5, faqTrue ? l.faqA5V2 : l.faqA5),
+      (l.faqQ6, faqTrue ? l.faqA6V2 : l.faqA6),
+      (l.faqQ7, faqTrue ? l.faqA7V2 : l.faqA7),
       (l.faqQ8, l.faqA8),
     ],
   ),
@@ -44,7 +46,7 @@ List<SupportFaqGroup> supportFaq(
     l.faqGroup3,
     [
       (l.faqQ9, l.faqA9),
-      (l.faqQ10, l.faqA10),
+      (l.faqQ10, faqTrue ? l.faqA10V2 : l.faqA10),
       (l.faqQ11, l.faqA11),
       (l.faqQ12, l.faqA12),
       if (revisionRule) (l.faqQ20, l.faqA20),
@@ -54,7 +56,7 @@ List<SupportFaqGroup> supportFaq(
     l.faqGroup4,
     [
       (l.faqQ13, l.faqA13),
-      (l.faqQ14, l.faqA14),
+      (l.faqQ14, faqTrue ? l.faqA14V2 : l.faqA14),
       (l.faqQ15, l.faqA15),
       (l.faqQ16, l.faqA16),
     ],

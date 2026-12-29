@@ -733,25 +733,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportSubtitle => 'Download a copy of your data in a file.';
 
   @override
-  String get privacyPermissionsIntro => 'Amaterasu only requests permissions required by the features you choose to use. Additional permissions may be introduced when new features become available.';
+  String get privacyPermissionsIntro => 'Amaterasu is a website: it asks the browser for a permission only when you use the feature that needs it, never on opening.';
 
   @override
   String get privacyPermissionsNotificationsTitle => 'Notifications';
 
   @override
-  String get privacyPermissionsNotificationsBody => 'Amaterasu may request permission to send notifications for bookings, deadlines and information relating to your trips. You can revoke this permission from your device settings.';
+  String get privacyPermissionsNotificationsBody => 'Amaterasu does not send notifications today and does not ask for permission to do so.';
 
   @override
   String get privacyPermissionsMediaTitle => 'Photos and media';
 
   @override
-  String get privacyPermissionsMediaBody => 'When features for photos, videos and travel documents become available, Amaterasu may request access to content selected by the user. The app will not access such content without an action from the user.';
+  String get privacyPermissionsMediaBody => 'You choose photos and documents from your device. They go to your Google Drive, in the trip folder, with the Google drive.file permission: the app only sees files it created or that you picked, not the rest of your Drive.';
 
   @override
   String get privacyPermissionsLocationTitle => 'Location';
 
   @override
-  String get privacyPermissionsLocationBody => 'Amaterasu does not currently use the device\'s location. If a future feature requires location access, permission will be requested explicitly before it is used.';
+  String get privacyPermissionsLocationBody => 'Location is used only when you tap \"Near me\" in the Map: the browser asks for permission, the position is used to show nearby places and is not saved.';
 
   @override
   String get privacyConsentIntro => 'Features required for account operation do not involve marketing consent. Any optional feature requiring specific consent will be presented separately.';
@@ -1433,7 +1433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementDuplicate => 'Duplicate trip';
 
   @override
-  String get tripManagementDuplicateSubtitle => 'Copy the trip\'s content without members, cloud storage or external files';
+  String get tripManagementDuplicateSubtitle => 'Copies name, dates, destination and bucket list';
 
   @override
   String get tripManagementDelete => 'Delete trip';
@@ -1967,7 +1967,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalDuplicateConfirmTitle => 'Duplicate this trip?';
 
   @override
-  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu will create a new trip by copying all its content, including the sections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.';
+  String get tripManagementFinalDuplicateConfirmBody => 'Copies name, dates, destination and bucket list. Stays, transport, bookings, itinerary, notes, checklists, memories and expenses are not copied. The person duplicating it will be the only member of the new trip.';
 
   @override
   String get tripManagementFinalDuplicateConfirmAction => 'Duplicate';
@@ -6730,7 +6730,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String placesAllIntro(int count) {
-    return 'All $count places of the trip, from every section';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count places of the trip, from every section',
+      one: 'The only place of the trip, from every section',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -10225,4 +10231,214 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get driveRenameKept => 'Saved. The file on Drive keeps its old name.';
+
+  @override
+  String get itineraryTimeBad => 'Write the time like 21:30.';
+
+  @override
+  String get itineraryEndBeforeStart => 'The end is before the start.';
+
+  @override
+  String get itineraryEndWithoutStart => 'Write the start time too.';
+
+  @override
+  String get tripInformationOtherCity => 'Other city';
+
+  @override
+  String tripInformationRemoveCityTitle(Object city) {
+    return 'Remove $city?';
+  }
+
+  @override
+  String get tripInformationRemoveCityBody => 'The items of the trip in this city stay.';
+
+  @override
+  String get memoryLinkAlbum => 'Link an album';
+
+  @override
+  String get memoryPhotosEmpty => 'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.';
+
+  @override
+  String get driveUseFolder => 'Use the Drive folder';
+
+  @override
+  String get driveUseFolderShareLine => 'Others can open it only if the folder is shared with them.';
+
+  @override
+  String get driveUseFolderTitle => 'Drive folder';
+
+  @override
+  String get driveUseFolderNoneOwner => 'This trip has no Drive folder yet.';
+
+  @override
+  String get driveUseFolderNoneOther => 'Ask the Organiser to link the Drive folder.';
+
+  @override
+  String get driveUseFolderConnect => 'Link the folder';
+
+  @override
+  String get driveUseFolderPopupClosed => 'The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.';
+
+  @override
+  String get driveUseFolderAdded => 'Folder link added.';
+
+  @override
+  String get driveUseFolderAlready => 'This folder is already among the links.';
+
+  @override
+  String get driveUseFolderFull => 'There is no room for another link.';
+
+  @override
+  String driveFolderLinkName(String name) {
+    return 'Drive folder · $name';
+  }
+
+  @override
+  String get driveFolderLinkPlain => 'Drive folder';
+
+  @override
+  String get memoryAlbumDefaultName => 'Trip photos';
+
+  @override
+  String get checklistDragHandle => 'Hold and drag to move';
+
+  @override
+  String get itineraryReorderFew => 'Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.';
+
+  @override
+  String get tripInviteNotCopied => 'Link created, but not copied. Tap Copy again.';
+
+  @override
+  String get itineraryShareCopied => 'This browser cannot share: the day plan was copied, paste it where you like.';
+
+  @override
+  String get itineraryShareFailed => 'The plan could not be shared or copied.';
+
+  @override
+  String speseSplitPercentLeft(String percent) {
+    return 'Left to reach 100%: $percent%';
+  }
+
+  @override
+  String get speseSplitPercentDone => 'Total 100%: it adds up.';
+
+  @override
+  String speseSplitPercentOver(String percent) {
+    return 'Over 100% by: $percent%';
+  }
+
+  @override
+  String get budgetRevisionBadTotal => 'The total is not a valid amount.';
+
+  @override
+  String budgetRevisionBadAmount(String name) {
+    return 'The amount for $name is not valid.';
+  }
+
+  @override
+  String budgetRevisionOverTotal(String name, String total) {
+    return 'The amount for $name is more than the total $total.';
+  }
+
+  @override
+  String budgetRevisionSharesOff(String shares, String total) {
+    return 'The shares add up to $shares, but the total is $total.';
+  }
+
+  @override
+  String budgetRevisionPaidOver(String paid, String total) {
+    return 'Who paid adds up to $paid, more than the total $total.';
+  }
+
+  @override
+  String get budgetRevisionPlannedPaid => 'The status is “Planned”: nobody should have paid yet. Set who paid to 0 or change the status.';
+
+  @override
+  String budgetRevisionOutstandingFull(String total) {
+    return 'The status is “Outstanding”: who paid must add up to less than $total.';
+  }
+
+  @override
+  String budgetRevisionPaidShort(String paid, String total) {
+    return 'The status is “Paid”: who paid adds up to $paid, but it must be $total.';
+  }
+
+  @override
+  String tripDatesOutsideStays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stays',
+      one: '1 stay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideTransports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transports',
+      one: '1 transport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripDatesShiftTitle => 'The return moves too';
+
+  @override
+  String tripDatesShiftBody(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'The departure is after the old return: the return moves to $date, so the trip stays $_temp0 long.';
+  }
+
+  @override
+  String get itineraryDayStillEmpty => 'Day still empty. Add with the +.';
+
+  @override
+  String sectionsSummaryNotesAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteAddTemplateHintV2 => 'Useful info, phrases, contacts';
+
+  @override
+  String get faqA5V2 => 'Only the organiser invites. In the trip open More > Travellers and tap \"Invite traveller\", then share the link. Whoever opens it asks to join: the organiser accepts the request in Travellers. You can turn the link off or make a new one.';
+
+  @override
+  String get faqA6V2 => 'It depends on the role. The organiser can do everything; \"Can edit\" adds and changes items; \"Read only\" only looks. You see the roles in More > Travellers > Roles and permissions. Only the organiser deletes the trip.';
+
+  @override
+  String get faqA7V2 => 'In More > Travellers tap your name, then \"Leave trip\". The organiser first passes the role to someone else, or deletes the trip.';
+
+  @override
+  String get faqA10V2 => 'In Expenses tap \"Accounts\": you see who owes whom. When a refund is done, also outside the app, whoever gave the money taps \"I paid\" and whoever got it taps \"I confirm\".';
+
+  @override
+  String get faqA14V2 => 'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.';
 }

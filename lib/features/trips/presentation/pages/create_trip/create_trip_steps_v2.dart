@@ -105,6 +105,7 @@ extension _CreateTripStepsV2 on _CreateTripPageState {
           if (_addingCity)
             TripDestinationInline(
               keyPrefix: 'create-trip-city',
+              citiesOnly: amaterasuModuliChiariEnabled,
               onPicked: (place) => _set(() {
                 _otherPlaces.add(place);
                 _addingCity = false;

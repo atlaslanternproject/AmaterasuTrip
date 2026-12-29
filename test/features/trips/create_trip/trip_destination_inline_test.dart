@@ -18,6 +18,7 @@ class _DownService extends DestinationPlacesService {
   Future<List<DestinationPrediction>> search(
     String query, {
     required String languageCode,
+    bool citiesOnly = false,
   }) => Future.error(Exception('down'));
 }
 

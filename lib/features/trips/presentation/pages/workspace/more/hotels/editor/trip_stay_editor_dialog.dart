@@ -11,6 +11,7 @@ import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'trip_stay_editor.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_guard.dart';
 
 /// Opens the editor; returns true when the stay was saved.
 Future<bool> showTripStayEditor(
@@ -29,30 +30,34 @@ Future<bool> showTripStayEditor(
   final saved = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => Dialog(
-      backgroundColor: AmaterasuColors.surfaceCard,
-      // Giro 11 (C1): the same room around it as every editor.
-      insetPadding: EdgeInsets.all(
-        narrow
-            ? (amaterasuEditorCentraleEnabled
-                  ? AmaterasuSpacing.md
-                  : AmaterasuSpacing.sm)
-            : AmaterasuSpacing.lg,
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AmaterasuLayout.formMaxWidth,
+    // Giro 20 (punto 3): asks before throwing away what was written.
+    builder: (_) => AmaterasuUnsavedGuard(
+      outside: true,
+      child: Dialog(
+        backgroundColor: AmaterasuColors.surfaceCard,
+        // Giro 11 (C1): the same room around it as every editor.
+        insetPadding: EdgeInsets.all(
+          narrow
+              ? (amaterasuEditorCentraleEnabled
+                    ? AmaterasuSpacing.md
+                    : AmaterasuSpacing.sm)
+              : AmaterasuSpacing.lg,
         ),
-        child: TripStayEditor(
-          tripId: tripId,
-          authorUid: authorUid,
-          memberNames: memberNames,
-          places: places,
-          placeInfo: placeInfo,
-          onSave: onSave,
-          initial: initial,
-          defaultCurrency: defaultCurrency,
-          suggested: suggested,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AmaterasuLayout.formMaxWidth,
+          ),
+          child: TripStayEditor(
+            tripId: tripId,
+            authorUid: authorUid,
+            memberNames: memberNames,
+            places: places,
+            placeInfo: placeInfo,
+            onSave: onSave,
+            initial: initial,
+            defaultCurrency: defaultCurrency,
+            suggested: suggested,
+          ),
         ),
       ),
     ),

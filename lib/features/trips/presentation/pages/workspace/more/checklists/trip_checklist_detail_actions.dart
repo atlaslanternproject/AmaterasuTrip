@@ -38,6 +38,7 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
   ) async {
     final result = await showTripChecklistEntrySheet(
       context,
+      tripId: list.tripId,
       entry: entry,
       categories: list.shownCategories,
       memberNames: names,
@@ -168,8 +169,12 @@ extension _TripChecklistDetailActions on _TripChecklistDetailPageState {
     },
     itemBuilder: (_) => [
       for (final (code, label) in [
-        ('reset', l10n.checklistReset),
-        ('duplicate', l10n.checklistDuplicate),
+        // Giro 20 (punto 52): only print and CSV for Solo lettura.
+        if (!amaterasuDatiTestiEnabled ||
+            ref.read(tripCanProvider((widget.tripId, TripAction.addEdit)))) ...[
+          ('reset', l10n.checklistReset),
+          ('duplicate', l10n.checklistDuplicate),
+        ],
         ('print', l10n.checklistPrint),
         ('csv', l10n.checklistExport),
       ])

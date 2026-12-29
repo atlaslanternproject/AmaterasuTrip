@@ -4,6 +4,7 @@
 
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/features/trips/tools/paste/trip_paste_confirmation_button.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_view.dart';
 import 'widgets/trip_transport_line_view.dart';
@@ -110,6 +111,10 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
       summary: (l) => TripSectionSummaries.transport(l10n, l),
       emptyIcon: Icons.train_rounded,
       emptyText: l10n.transportEmpty,
+      // Giro 20 (punto 24): "Incolla una conferma" here too.
+      lead: amaterasuSectionsV2Enabled && amaterasuPulsantiVeriEnabled
+          ? TripPasteConfirmationButton(tripId: tripId)
+          : null,
       body: (items) {
         final shown = _filter.apply(items, widget.today ?? DateTime.now());
         final layovers = TripTransportSchedule.layovers(items);
@@ -134,7 +139,11 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
                   ? TripTransportLineView(
                       items: shown,
                       onOpen: _edit,
-                      header: [TripTransportWarnings(items: items)],
+                      header: [
+                        if (amaterasuPulsantiVeriEnabled)
+                          TripPasteConfirmationButton(tripId: tripId),
+                        TripTransportWarnings(items: items),
+                      ],
                     )
                   : TripSectionList<TripTransport>(
                       itinerarySection: TripSearchSection.transports,
@@ -142,6 +151,8 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
                       items: shown,
                       view: view,
                       header: [
+                        if (amaterasuPulsantiVeriEnabled)
+                          TripPasteConfirmationButton(tripId: tripId),
                         TripTransportWarnings(items: items),
                         if (shown.isEmpty) Text(l10n.sectionsNoMatch),
                       ],

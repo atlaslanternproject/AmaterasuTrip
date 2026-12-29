@@ -188,6 +188,7 @@ class _TripSavedPlaceEditorState extends State<TripSavedPlaceEditor>
         ),
         TripSectionLinksBlock(
           keyPrefix: 'saved-place',
+          tripId: widget.tripId,
           draft: _draft.links,
           onChanged: _changed,
         ),

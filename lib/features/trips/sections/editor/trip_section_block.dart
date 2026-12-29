@@ -18,7 +18,12 @@ class TripSectionBlock extends StatelessWidget {
     this.initiallyOpen = true,
     this.forceOpen = false,
     this.detail = false,
+    this.missing,
   });
+
+  /// Giro 20 (punto 28): what is still missing here (a required field
+  /// empty); a new item does not go past this step.
+  final String? missing;
 
   final String title;
   final IconData icon;

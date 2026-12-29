@@ -29,3 +29,10 @@ DateTime? budgetExpenseDay(Map<String, dynamic> expense) {
   final created = expense['createdAt'];
   return created is Timestamp ? created.toDate() : null;
 }
+
+/// Giro 20 (punto 47): when the expense was written (milliseconds), to put
+/// the last one first among the expenses of the same day; 0 if unknown.
+int budgetExpenseCreatedMs(Map<String, dynamic> expense) {
+  final created = expense['createdAt'];
+  return created is Timestamp ? created.millisecondsSinceEpoch : 0;
+}

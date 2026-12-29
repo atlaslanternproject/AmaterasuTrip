@@ -1,5 +1,6 @@
 // Filtri delle spese condivisi da lista e dashboard (categoria, stato, periodo).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'budget_expense_day.dart';
 
 /// Shared filter contract: dashboard and expense list always agree.
@@ -70,7 +71,12 @@ class BudgetExpenseFilters {
     final bDate = budgetExpenseDay(b);
     final left = aDate?.millisecondsSinceEpoch ?? 0;
     final right = bDate?.millisecondsSinceEpoch ?? 0;
-    return sort == 'oldest' ? left.compareTo(right) : right.compareTo(left);
+    // Giro 20 (punto 47): same day, the one written last is the newest.
+    final days = left.compareTo(right);
+    final order = days != 0 || !amaterasuDatiTestiEnabled
+        ? days
+        : budgetExpenseCreatedMs(a).compareTo(budgetExpenseCreatedMs(b));
+    return sort == 'oldest' ? order : -order;
   }
 
   // Codice valuta del totale originale, senza conversioni implicite.

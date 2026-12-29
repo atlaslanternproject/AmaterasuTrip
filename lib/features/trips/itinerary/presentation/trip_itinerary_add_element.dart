@@ -77,7 +77,9 @@ Future<void> addElementToTripItinerary(
     for (final i in TripItineraryLogic.atEnd(existing, items)) {
       await repo.save(i);
     }
-    TripItineraryDayMemory.remember(tripId, items.last.day);
+    TripItineraryDayMemory.rememberAdded(tripId, [
+      for (final i in items) i.day,
+    ]);
     say(l10n.itineraryAdded, open: true);
   } catch (_) {
     say(l10n.sectionsSaveError);

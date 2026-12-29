@@ -44,7 +44,9 @@ extension _ItineraryScreenActions on _State {
     }
     // The day just used is the default of the next addition.
     if (items != null && items.isNotEmpty) {
-      TripItineraryDayMemory.remember(widget.tripId, items.last.day);
+      TripItineraryDayMemory.rememberAdded(widget.tripId, [
+        for (final i in items) i.day,
+      ]);
     }
   });
 
@@ -118,6 +120,11 @@ extension _ItineraryScreenActions on _State {
     );
   }
 
+  /// Giro 20 (punto 52): may this person add and change items?
+  bool get _canAdd =>
+      !amaterasuDatiTestiEnabled ||
+      ref.watch(tripCanProvider((widget.tripId, TripAction.addEdit)));
+
   List<Widget> _headerActions(
     AppLocalizations l10n, {
     required List<DateTime> days,
@@ -136,7 +143,10 @@ extension _ItineraryScreenActions on _State {
     // Giro 2, blocco D: on computers "Aggiungi voce" written, like the
     // other sections; on phones the "+" stays.
     // Settimo giro, blocco B: on the phone the "+" is at the bottom.
-    if (amaterasuPiuFiltriEnabled &&
+    // Giro 20 (punto 52): none for Solo lettura.
+    if (!_canAdd)
+      const SizedBox.shrink()
+    else if (amaterasuPiuFiltriEnabled &&
         amaterasuAddIsFloating(context, adaptive: true))
       const SizedBox.shrink()
     else if (amaterasuModuliApprovati2Enabled &&

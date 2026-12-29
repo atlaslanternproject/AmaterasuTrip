@@ -120,5 +120,16 @@ extension _BucketMethodSaveActivity on _TripBucketListPageState {
 
       await _activities.update(updated);
     }
+    // Giro 20 (punto 6): Mappa, Itinerario and Luoghi salvati read again.
+    if (mounted) {
+      try {
+        ProviderScope.containerOf(
+          context,
+          listen: false,
+        ).invalidate(tripMapDataProvider(widget.tripId));
+      } on StateError {
+        // A page shown without providers (some tests).
+      }
+    }
   }
 }

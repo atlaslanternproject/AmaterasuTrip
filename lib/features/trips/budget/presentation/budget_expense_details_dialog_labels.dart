@@ -22,7 +22,8 @@ extension _BudgetExpenseDetailsDialogLabels on BudgetExpenseDetailsDialog {
       return BudgetMoneyFormatter.format(
         minor,
         currency,
-        decimalSeparator: '.',
+        // Giro 20 (punto 50): the comma, as in the rest of the app.
+        decimalSeparator: amaterasuDatiTestiEnabled ? ',' : '.',
       );
     } catch (_) {
       return '$minor · $currency';

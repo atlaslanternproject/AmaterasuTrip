@@ -43,6 +43,18 @@ class _SearchFieldState extends State<AmaterasuPlaceSearchField> {
   bool _busy = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Giro 20 (punto 34): the name from a pasted link is searched at once
+    // (one search, asked by the person who pasted it).
+    if (amaterasuModuliChiariEnabled && _search.text.trim().isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _find();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _search.dispose();
     super.dispose();

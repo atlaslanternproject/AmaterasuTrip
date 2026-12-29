@@ -12,6 +12,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_editor_panel.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_new_dialog.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_unsaved_guard.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/inputs/amaterasu_fold_section.dart';
 import 'trip_section_block.dart';
@@ -40,20 +41,23 @@ Future<bool> showTripSectionEditor(BuildContext context, Widget editor) async {
     // Giro 16 (punto 6): the one frame of every "Nuovo".
     builder: (_) => amaterasuEditorCentraleEnabled
         ? AmaterasuNewDialog(child: editor)
-        : Dialog(
-            backgroundColor: AmaterasuColors.surfaceCard,
-            insetPadding: EdgeInsets.all(
-              narrow
-                  ? (amaterasuEditorCentraleEnabled
-                        ? AmaterasuSpacing.md
-                        : AmaterasuSpacing.sm)
-                  : AmaterasuSpacing.lg,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AmaterasuLayout.formMaxWidth,
+        : AmaterasuUnsavedGuard(
+            outside: true,
+            child: Dialog(
+              backgroundColor: AmaterasuColors.surfaceCard,
+              insetPadding: EdgeInsets.all(
+                narrow
+                    ? (amaterasuEditorCentraleEnabled
+                          ? AmaterasuSpacing.md
+                          : AmaterasuSpacing.sm)
+                    : AmaterasuSpacing.lg,
               ),
-              child: editor,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AmaterasuLayout.formMaxWidth,
+                ),
+                child: editor,
+              ),
             ),
           ),
   );
@@ -111,6 +115,7 @@ class TripSectionEditorFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    AmaterasuUnsavedGuard.saveWith(context, onSave);
     // Step 6l: a new item is created step by step (one block per step).
     final steps = amaterasuStepperEditorsEnabled && isNew
         ? tripSectionStepsOf(children, _isDetail)
@@ -204,7 +209,7 @@ class TripSectionEditorFrame extends StatelessWidget {
                   label: l10n.sectionsCancel,
                   onPressed: saving
                       ? null
-                      : () => Navigator.pop(context, false),
+                      : () => AmaterasuUnsavedGuard.close(context),
                 ),
                 const SizedBox(width: AmaterasuSpacing.sm),
                 AmaterasuButton.primary(

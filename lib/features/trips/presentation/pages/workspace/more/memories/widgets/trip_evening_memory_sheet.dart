@@ -10,6 +10,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/memories/models/trip_memory.dart';
@@ -20,28 +21,12 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_memories_v2.dart';
+import '../editor/trip_memory_editor_open.dart';
+import 'trip_evening_memory_of.dart';
 
-/// Caratteri del ricordo della sera.
-const tripEveningMemoryMax = 500;
+export 'trip_evening_memory_of.dart';
 
-/// La pagina di oggi di [uid] da aggiornare (solo se corta), oppure null.
-TripMemory? tripEveningMemoryOf(
-  List<TripMemory> items,
-  String uid,
-  DateTime today,
-) {
-  for (final m in items) {
-    final d = m.date;
-    if (m.kind != TripMemoryKind.day || m.createdByUid != uid || d == null) {
-      continue;
-    }
-    if (d.year != today.year || d.month != today.month || d.day != today.day) {
-      continue;
-    }
-    if ((m.text ?? '').length <= tripEveningMemoryMax) return m;
-  }
-  return null;
-}
+part 'trip_evening_memory_actions.dart';
 
 Future<void> showTripEveningMemory(
   BuildContext context,
@@ -64,16 +49,24 @@ class _Evening extends ConsumerStatefulWidget {
 
 class _EveningState extends ConsumerState<_Evening> {
   late final _store = ref.read(tripMemoriesStoreProvider);
-  late final TripMemory? _existing = _store.currentUid == null
-      ? null
-      : tripEveningMemoryOf(
-          ref.read(tripMemoriesProvider(widget.tripId)).asData?.value ??
-              const [],
-          _store.currentUid!,
-          widget.today,
-        );
-  late final _text = TextEditingController(text: _existing?.text ?? '');
-  late int? _rating = _existing?.rating;
+  // Giro 20 (punto 5): today's page is looked for only once the memories
+  // are loaded (from Al volo or Oggi they were not yet), so the text of
+  // today comes back and no second page of the same day is made.
+  TripMemory? _existing;
+  bool _ready = false;
+  final _text = TextEditingController();
+  int? _rating;
+
+  void _load(List<TripMemory> items) {
+    _ready = true;
+    final uid = _store.currentUid;
+    _existing = uid == null
+        ? null
+        : tripEveningMemoryOf(items, uid, widget.today);
+    _text.text = _existing?.text ?? '';
+    _rating = _existing?.rating;
+  }
+
   var _saving = false;
 
   @override
@@ -84,7 +77,7 @@ class _EveningState extends ConsumerState<_Evening> {
 
   Future<void> _save() async {
     final uid = _store.currentUid;
-    if (uid == null || _saving) return;
+    if (uid == null || _saving || !_ready) return;
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
     final text = _text.text.trim();
@@ -116,6 +109,19 @@ class _EveningState extends ConsumerState<_Evening> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final memories = ref.watch(tripMemoriesProvider(widget.tripId));
+    if (!_ready) {
+      if (memories.hasValue) {
+        _load(memories.requireValue);
+      } else if (memories.hasError) {
+        _load(const []);
+      } else {
+        return const Padding(
+          padding: EdgeInsets.all(AmaterasuSpacing.lg),
+          child: AmaterasuLoader(),
+        );
+      }
+    }
     final start = ref
         .watch(tripProvider(widget.tripId))
         .asData
@@ -181,12 +187,7 @@ class _EveningState extends ConsumerState<_Evening> {
             tripId: widget.tripId,
             label: l10n.memoryEveningPhotos,
           ),
-          const SizedBox(height: AmaterasuSpacing.md),
-          AmaterasuButton.primary(
-            key: const Key('evening-save'),
-            label: l10n.memoryEveningSave,
-            onPressed: _saving ? null : _save,
-          ),
+          ..._actions(l10n),
         ],
       ),
     );

@@ -32,6 +32,11 @@ abstract final class HikariMoods {
 
   /// Short messages (step 6q): happy, the closest is "festeggia".
   static const toast = HikariMood.festeggia;
+
+  /// Giro 20 (punto 30): a message that is not a success (an error, a
+  /// warning) never has Hikari celebrating.
+  static const toastInfo = HikariMood.neutra;
+  static const toastWarning = HikariMood.preoccupata;
   static const countdown = HikariMood.pronta;
   static const deadlineSoon = HikariMood.sorpresa;
 

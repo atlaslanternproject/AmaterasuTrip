@@ -3,7 +3,9 @@
 // per apertura) ogni luogo una volta sola, con le sezioni dove compare, e
 // raggruppato per zona ("Altri luoghi" senza zona).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
+import 'package:amaterasutrip/features/trips/models/trip_places.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 
 class TripCollectedPlace {
@@ -42,8 +44,14 @@ List<(String?, List<TripCollectedPlace>)> tripPlacesByZone(
   List<TripCollectedPlace> places,
 ) {
   final zones = <String?, List<TripCollectedPlace>>{};
+  // Giro 20 (punto 45): "Lisboa" and "Lisbona" are one zone.
+  final group = amaterasuZoneGrouper([for (final p in places) p.zone]);
   for (final p in places) {
-    final zone = (p.zone?.trim().isEmpty ?? true) ? null : p.zone!.trim();
+    final zone = amaterasuDatiTestiEnabled
+        ? group(p.zone, p.name)
+        : (p.zone?.trim().isEmpty ?? true)
+        ? null
+        : p.zone!.trim();
     (zones[zone] ??= []).add(p);
   }
   final named = zones.keys.whereType<String>().toList()..sort();

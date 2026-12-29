@@ -33,7 +33,11 @@ class TripPlacesCollector extends ConsumerWidget {
     required this.savedList,
     this.toolbar,
     this.empty,
+    this.onOwn,
   });
+
+  /// Giro 20 (punto 20): a place saved here opens on this page.
+  final ValueChanged<String>? onOwn;
 
   final String tripId;
 
@@ -53,7 +57,7 @@ class TripPlacesCollector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final data = ref.watch(tripMapDataProvider(tripId));
-    final catalog = data.asData?.value.catalog;
+    final catalog = data.value?.catalog;
     if (catalog == null) {
       // Lancio 2.0.0: if the other sections cannot be read, the saved
       // places of always (their own data) instead of a sun that never stops.
@@ -138,7 +142,7 @@ class TripPlacesCollector extends ConsumerWidget {
         ?toolbar,
         pills,
         Expanded(
-          child: _ZonedList(tripId: tripId, places: shown),
+          child: _ZonedList(tripId: tripId, places: shown, onOwn: onOwn),
         ),
       ],
     );

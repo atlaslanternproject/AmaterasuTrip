@@ -1,7 +1,7 @@
 // Riquadro in basso della Mappa al tocco di un pin, come una card: una foto
 // del luogo (solo al tocco, regole di costo), nome, sezione, giorno e ora;
-// "Apri la sezione" apre prima la finestra Info (trip_map_info.dart), poi
-// "Portami alla selezione"; "Apri su Maps". Chiudibile.
+// "Apri la sezione" porta alla voce nella sua sezione (giro 20; prima la
+// finestra Info, trip_map_info.dart); "Apri su Maps". Chiudibile.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
@@ -115,8 +115,10 @@ class TripMapPanel extends StatelessWidget {
                   key: const Key('map-open-section'),
                   icon: section.icon,
                   label: l10n.mapOpenSection,
-                  onPressed: () =>
-                      showTripMapInfo(context, tripId: tripId, point: p),
+                  // Giro 20 (punto 19): straight to the element.
+                  onPressed: () => amaterasuPulsantiVeriEnabled
+                      ? tripMapGoTo(context, tripId, p)
+                      : showTripMapInfo(context, tripId: tripId, point: p),
                 ),
               AmaterasuButton.tertiary(
                 key: const Key('map-open-maps'),

@@ -4,6 +4,8 @@
 // pagina che esiste già; le foto aprono la cartella Drive se c'è.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_auto_add.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -76,15 +78,18 @@ Future<String?> showTripQuickAddChoices(BuildContext context, String tripId) {
               Icons.add_location_alt_rounded,
               l10n.tripQuickPlace,
               l10n.tripQuickPlaceHint,
-              '$base/more/saved-places',
+              amaterasuAddRoute('$base/more/saved-places'),
             ),
-            choice(
-              'quick-done',
-              Icons.task_alt_rounded,
-              l10n.tripQuickDone,
-              l10n.tripQuickDoneHint,
-              '$base/itinerary',
-            ),
+            // Giro 20 (punto 13): an item cannot be marked done (the rules
+            // take no new field), so "Segna fatto" is gone.
+            if (!amaterasuApriNuovoEnabled)
+              choice(
+                'quick-done',
+                Icons.task_alt_rounded,
+                l10n.tripQuickDone,
+                l10n.tripQuickDoneHint,
+                '$base/itinerary',
+              ),
             choice(
               'quick-photos',
               Icons.photo_library_rounded,

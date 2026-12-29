@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
 import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
@@ -46,9 +47,17 @@ part 'trip_expenses_page_phone.dart';
 part 'trip_expenses_page_header_v2.dart';
 
 class TripExpensesPage extends StatefulWidget {
-  const TripExpensesPage({super.key, required this.tripId, this.api});
+  const TripExpensesPage({
+    super.key,
+    required this.tripId,
+    this.api,
+    this.openConti = false,
+  });
 
   final String tripId;
+
+  /// Giro 20 (punto 18): "Conti" of the Dopo bar opens Conti right away.
+  final bool openConti;
 
   /// Defaults to the Firebase-backed API; replaceable in widget tests.
   final BudgetApi? api;
@@ -67,6 +76,10 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
 
   String? _pickedId; // giro 2: expense in the info panel (computer)
   Map<String, dynamic>? _pickedData;
+
+  /// Giro 20 (punto 7): the tab and the live list of the picked expense.
+  bool _pickedPersonal = false;
+  Stream<QuerySnapshot<Map<String, dynamic>>>? _pickedList;
   BudgetExpenseFilters _filters = const BudgetExpenseFilters();
   String? _displayCurrency;
 
@@ -75,6 +88,11 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _restoreDisplayCurrency();
+      if (mounted && widget.openConti) {
+        _currency.then((c) {
+          if (mounted) _openConti(_displayCurrency ?? c);
+        });
+      }
     });
     // B8.6: keep traveler names inside shared expenses (best effort).
     _api.syncParticipantNames;

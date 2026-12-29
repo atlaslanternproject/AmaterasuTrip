@@ -46,6 +46,7 @@ void main() {
         find.byKey(const Key('spese-v2-title')),
         'Cena di prova',
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('spese-v2-step-next')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('spese-v2-step-next')));

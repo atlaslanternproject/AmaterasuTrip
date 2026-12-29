@@ -1,7 +1,7 @@
 // "Chiudi il viaggio" come la tavola DopoChiusura (amaterasuPhasesV2Enabled):
 // Hikari, quattro passi con la spunta ricordata sul dispositivo (conti,
 // voti ai posti, cartella dei ricordi, report), poi "Archivia il viaggio"
-// che porta in Gestione, dove l'archiviazione c'è già (stessa conferma).
+// (giro 20: conferma e archivia qui, TripCloseArchiveButton).
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -11,12 +11,12 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/core/widgets/cards/amaterasu_card_surface.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'trip_close_archive.dart';
 
 class TripCloseStepsPage extends StatefulWidget {
   const TripCloseStepsPage({super.key, required this.trip, required this.now});
@@ -174,12 +174,7 @@ class _TripCloseStepsPageState extends State<TripCloseStepsPage> {
               const SizedBox(height: AmaterasuSpacing.sm),
               Text(l10n.tripCloseFooter, style: muted),
               const SizedBox(height: AmaterasuSpacing.md),
-              AmaterasuButton.primary(
-                key: const Key('trip-close-archive'),
-                label: l10n.tripCloseArchive,
-                onPressed: () =>
-                    context.go('/trips/${trip.id}/settings/management'),
-              ),
+              TripCloseArchiveButton(trip: trip),
             ],
           ),
         ),

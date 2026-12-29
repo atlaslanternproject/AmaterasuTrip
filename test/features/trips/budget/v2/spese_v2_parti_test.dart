@@ -53,6 +53,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('spese-v2-amount')), '100');
     await tester.enterText(find.byKey(const Key('spese-v2-title')), 'Cena');
+    await tester.pumpAndSettle();
     await _next(tester);
     await _next(tester);
     await tester.tap(find.byKey(const Key('spese-v2-split-parts')));
