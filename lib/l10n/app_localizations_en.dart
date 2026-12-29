@@ -10453,4 +10453,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripHomeExportHint => 'The trip PDF, to keep or to share.';
+
+  @override
+  String get staysTypeToChoose => 'To choose';
 }

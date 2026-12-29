@@ -3519,5 +3519,6 @@
   "searchFilterSection": "Section",
   "searchFilterAll": "All",
   "tripHomeMemoriesHint": "Read the diary again and open the trip albums.",
-  "tripHomeExportHint": "The trip PDF, to keep or to share."
+  "tripHomeExportHint": "The trip PDF, to keep or to share.",
+  "staysTypeToChoose": "To choose"
 }

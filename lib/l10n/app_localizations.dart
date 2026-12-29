@@ -18640,6 +18640,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trip PDF, to keep or to share.'**
   String get tripHomeExportHint;
+
+  /// No description provided for @staysTypeToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'To choose'**
+  String get staysTypeToChoose;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

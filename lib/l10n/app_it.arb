@@ -3330,5 +3330,6 @@
   "searchFilterSection": "Sezione",
   "searchFilterAll": "Tutte",
   "tripHomeMemoriesHint": "Rileggi il diario e apri gli album del viaggio.",
-  "tripHomeExportHint": "Il PDF del viaggio, da tenere o da condividere."
+  "tripHomeExportHint": "Il PDF del viaggio, da tenere o da condividere.",
+  "staysTypeToChoose": "Da scegliere"
 }

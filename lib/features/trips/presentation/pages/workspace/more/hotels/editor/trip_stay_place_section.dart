@@ -116,7 +116,14 @@ class _TripStayPlaceSectionState extends State<TripStayPlaceSection> {
           maxLength: TripStayValidator.addressMax,
           decoration: InputDecoration(labelText: l10n.staysAddress).noCounterV2,
         ),
-        if (!amaterasuNuovoAlloggioEnabled || !draft.isNew) ...[
+        // Giro 20 (S29): in Modifica too, City and Country only when
+        // Google did not give them.
+        if (!amaterasuNuovoAlloggioEnabled ||
+            (!draft.isNew &&
+                (!amaterasuPuntiMinoriEnabled ||
+                    draft.googlePlaceId == null ||
+                    draft.city.text.trim().isEmpty ||
+                    draft.country.text.trim().isEmpty))) ...[
           TextField(
             controller: draft.city,
             maxLength: TripStayValidator.placeMax,

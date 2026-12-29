@@ -10471,4 +10471,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripHomeExportHint => 'Il PDF del viaggio, da tenere o da condividere.';
+
+  @override
+  String get staysTypeToChoose => 'Da scegliere';
 }

@@ -19,7 +19,14 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_extras.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_draft.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_place_section.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/hotels/editor/trip_stay_type_section.dart';
+import 'package:amaterasutrip/features/trips/stays/models/trip_stay.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+
+import '../stays/support/fake_places.dart';
+import '../stays/support/fake_trip_stays.dart' show FakePlaceInfo;
 
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
 
@@ -202,5 +209,54 @@ void main() {
       expect(find.text('Hikari'), findsNothing);
       expect(find.text('Ciao'), findsOneWidget);
     });
+
+    for (final width in [360.0, 390.0, 1280.0]) {
+      testWidgets(
+        '63 stays: Modifica asks City and Country only if Google gave none ($width)',
+        (tester) async {
+          await _size(tester, width);
+          final draft = TripStayDraft(
+            today: DateTime(2027, 4, 1),
+            initial: TripStay(
+              id: 's1',
+              tripId: 't1',
+              name: 'Ryokan',
+              checkInDate: DateTime(2027, 4, 10),
+              checkOutDate: DateTime(2027, 4, 12),
+              createdByUid: 'anna',
+              googlePlaceId: 'g1',
+              city: 'Kyoto',
+              country: 'Giappone',
+            ),
+          );
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: const Locale('it'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      TripStayPlaceSection(
+                        draft: draft,
+                        places: FakePlaces(),
+                        placeInfo: FakePlaceInfo(),
+                        onChanged: () {},
+                      ),
+                      TripStayTypeSection(draft: draft, onChanged: () {}),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+          expect(find.text('Città (facoltativa)'), findsNothing);
+          expect(find.text('Paese (facoltativo)'), findsNothing);
+          expect(find.byKey(const Key('stay-type-none')), findsOneWidget);
+          expect(find.text('Da scegliere'), findsOneWidget);
+        },
+      );
+    }
   }, skip: !(amaterasu210 && amaterasuPreview));
 }
