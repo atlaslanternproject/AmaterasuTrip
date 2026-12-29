@@ -136,8 +136,12 @@ void main() {
       final points = [_italy, _japan];
       final min = tripMapMinZoom(points, w, h);
       final fit = tripMapFitZoom(points, w, h);
-      expect(min, lessThanOrEqualTo(fit), reason: '$w');
-      final (sw, sh) = _span(points, fit);
+      // Giro 20 (punto 39): the map never goes below the world as tall as
+      // the map, so the zoom used is the larger one: both still fit.
+      if (!amaterasuDatiTestiEnabled) {
+        expect(min, lessThanOrEqualTo(fit), reason: '$w');
+      }
+      final (sw, sh) = _span(points, math.max(min, fit));
       expect(sw, lessThanOrEqualTo(w - 2 * tripMapFitPadding), reason: '$w');
       expect(sh, lessThanOrEqualTo(h - 2 * tripMapFitPadding), reason: '$w');
     }
