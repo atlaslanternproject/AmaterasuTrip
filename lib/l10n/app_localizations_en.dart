@@ -733,25 +733,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportSubtitle => 'Download a copy of your data in a file.';
 
   @override
-  String get privacyPermissionsIntro => 'Amaterasu only requests permissions required by the features you choose to use. Additional permissions may be introduced when new features become available.';
+  String get privacyPermissionsIntro => 'Amaterasu is a website: it asks the browser for a permission only when you use the feature that needs it, never on opening.';
 
   @override
   String get privacyPermissionsNotificationsTitle => 'Notifications';
 
   @override
-  String get privacyPermissionsNotificationsBody => 'Amaterasu may request permission to send notifications for bookings, deadlines and information relating to your trips. You can revoke this permission from your device settings.';
+  String get privacyPermissionsNotificationsBody => 'Amaterasu does not send notifications today and does not ask for permission to do so.';
 
   @override
   String get privacyPermissionsMediaTitle => 'Photos and media';
 
   @override
-  String get privacyPermissionsMediaBody => 'When features for photos, videos and travel documents become available, Amaterasu may request access to content selected by the user. The app will not access such content without an action from the user.';
+  String get privacyPermissionsMediaBody => 'You choose photos and documents from your device. They go to your Google Drive, in the trip folder, with the Google drive.file permission: the app only sees files it created or that you picked, not the rest of your Drive.';
 
   @override
   String get privacyPermissionsLocationTitle => 'Location';
 
   @override
-  String get privacyPermissionsLocationBody => 'Amaterasu does not currently use the device\'s location. If a future feature requires location access, permission will be requested explicitly before it is used.';
+  String get privacyPermissionsLocationBody => 'Location is used only when you tap \"Near me\" in the Map: the browser asks for permission, the position is used to show nearby places and is not saved.';
 
   @override
   String get privacyConsentIntro => 'Features required for account operation do not involve marketing consent. Any optional feature requiring specific consent will be presented separately.';
@@ -1433,7 +1433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementDuplicate => 'Duplicate trip';
 
   @override
-  String get tripManagementDuplicateSubtitle => 'Copy the trip\'s content without members, cloud storage or external files';
+  String get tripManagementDuplicateSubtitle => 'Copies name, dates, destination and bucket list';
 
   @override
   String get tripManagementDelete => 'Delete trip';
@@ -1967,7 +1967,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalDuplicateConfirmTitle => 'Duplicate this trip?';
 
   @override
-  String get tripManagementFinalDuplicateConfirmBody => 'Amaterasu will create a new trip by copying all its content, including the sections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.';
+  String get tripManagementFinalDuplicateConfirmBody => 'Copies name, dates, destination and bucket list. Stays, transport, bookings, itinerary, notes, checklists, memories and expenses are not copied. The person duplicating it will be the only member of the new trip.';
 
   @override
   String get tripManagementFinalDuplicateConfirmAction => 'Duplicate';

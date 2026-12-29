@@ -1502,7 +1502,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu only requests permissions required by the features you choose to use. Additional permissions may be introduced when new features become available.'**
+  /// **'Amaterasu is a website: it asks the browser for a permission only when you use the feature that needs it, never on opening.'**
   String get privacyPermissionsIntro;
 
   /// No description provided for @privacyPermissionsNotificationsTitle.
@@ -1514,7 +1514,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsNotificationsBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu may request permission to send notifications for bookings, deadlines and information relating to your trips. You can revoke this permission from your device settings.'**
+  /// **'Amaterasu does not send notifications today and does not ask for permission to do so.'**
   String get privacyPermissionsNotificationsBody;
 
   /// No description provided for @privacyPermissionsMediaTitle.
@@ -1526,7 +1526,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsMediaBody.
   ///
   /// In en, this message translates to:
-  /// **'When features for photos, videos and travel documents become available, Amaterasu may request access to content selected by the user. The app will not access such content without an action from the user.'**
+  /// **'You choose photos and documents from your device. They go to your Google Drive, in the trip folder, with the Google drive.file permission: the app only sees files it created or that you picked, not the rest of your Drive.'**
   String get privacyPermissionsMediaBody;
 
   /// No description provided for @privacyPermissionsLocationTitle.
@@ -1538,7 +1538,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPermissionsLocationBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu does not currently use the device\'s location. If a future feature requires location access, permission will be requested explicitly before it is used.'**
+  /// **'Location is used only when you tap \"Near me\" in the Map: the browser asks for permission, the position is used to show nearby places and is not saved.'**
   String get privacyPermissionsLocationBody;
 
   /// No description provided for @privacyConsentIntro.
@@ -2792,7 +2792,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementDuplicateSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Copy the trip\'s content without members, cloud storage or external files'**
+  /// **'Copies name, dates, destination and bucket list'**
   String get tripManagementDuplicateSubtitle;
 
   /// No description provided for @tripManagementDelete.
@@ -3812,7 +3812,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripManagementFinalDuplicateConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Amaterasu will create a new trip by copying all its content, including the sections added in the future. Members, invitations, trip profiles, Drive/OneDrive/Dropbox storage, file-backed cover references and external file references will not be copied. The new trip will be active and the person creating the duplicate will be its only initial member.'**
+  /// **'Copies name, dates, destination and bucket list. Stays, transport, bookings, itinerary, notes, checklists, memories and expenses are not copied. The person duplicating it will be the only member of the new trip.'**
   String get tripManagementFinalDuplicateConfirmBody;
 
   /// No description provided for @tripManagementFinalDuplicateConfirmAction.
