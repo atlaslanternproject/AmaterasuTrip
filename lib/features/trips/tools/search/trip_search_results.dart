@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
+import 'trip_search_filter.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'trip_search_parts.dart';
@@ -95,7 +96,21 @@ class _TripSearchResultsState extends ConsumerState<TripSearchResults> {
             AmaterasuSpacing.xl,
           ),
           children: [
-            if (counts.length > 1) ...[
+            // Giro 20 (S94): the common Filtri pill, not a row of chips.
+            if (counts.length > 1 && amaterasuPuntiMinoriEnabled) ...[
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TripSearchFilter(
+                  counts: counts,
+                  selected: section,
+                  onChanged: (s) => setState(() {
+                    _section = s;
+                    _shown = _page;
+                  }),
+                ),
+              ),
+              const SizedBox(height: AmaterasuSpacing.sm),
+            ] else if (counts.length > 1) ...[
               TripSectionChoices<TripSearchSection>(
                 keyPrefix: 'search-section',
                 values: [

@@ -61,6 +61,19 @@ extension _ItineraryScreenActions on _State {
   }) {
     TripItineraryItem liveOf(TripItineraryItem i) =>
         live['${i.section?.name}/${i.refId}']?.applyTo(i) ?? i;
+    bool canDelete(TripItineraryItem i) =>
+        i.createdByUid == _uid || ownerUid == _uid;
+    // A transport part takes the other parts of the same transport along.
+    void delete(TripItineraryItem i) => _run(() async {
+      for (final x
+          in i.part == null
+              ? [i]
+              : saved.where(
+                  (x) => x.section == i.section && x.refId == i.refId,
+                )) {
+        await repo.delete(x);
+      }
+    });
     return TripItineraryActions(
       units: ref.watch(amaterasuAppearanceProvider).units,
       // Quick reorder with the arrows, only without filters.
@@ -79,8 +92,14 @@ extension _ItineraryScreenActions on _State {
           time: i.time,
           status: i.status,
         ),
+        // Giro 20 (S57): Elimina is here, with the confirmation.
+        onDelete: !amaterasuPuntiMinoriEnabled || !canDelete(i)
+            ? null
+            : () async {
+                if (await confirmTripItineraryDelete(context, i)) delete(i);
+              },
       ),
-      canDelete: (i) => i.createdByUid == _uid || ownerUid == _uid,
+      canDelete: canDelete,
       sleepOf: (d) => switch (tripItinerarySleepAt(catalog, d)) {
         final s? => amaterasuShownName(s),
         null => null,
@@ -106,17 +125,7 @@ extension _ItineraryScreenActions on _State {
           TripItineraryDayMemory.remember(widget.tripId, changed.day);
         }
       }),
-      // A transport part takes the other parts of the same transport along.
-      onDelete: (i) => _run(() async {
-        for (final x
-            in i.part == null
-                ? [i]
-                : saved.where(
-                    (x) => x.section == i.section && x.refId == i.refId,
-                  )) {
-          await repo.delete(x);
-        }
-      }),
+      onDelete: delete,
     );
   }
 
@@ -131,15 +140,19 @@ extension _ItineraryScreenActions on _State {
     required TripItineraryView view,
     required Future<void> Function() onAdd,
   }) => [
-    IconButton(
-      key: const Key('itinerary-refresh'),
-      tooltip: l10n.searchRefresh,
-      icon: const Icon(
-        (amaterasuRoundedIconsEnabled ? Icons.refresh_rounded : Icons.refresh),
-        color: AmaterasuColors.textPrimary,
+    // Giro 20 (S61): the data follow the sections by themselves.
+    if (!amaterasuPuntiMinoriEnabled)
+      IconButton(
+        key: const Key('itinerary-refresh'),
+        tooltip: l10n.searchRefresh,
+        icon: const Icon(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.refresh_rounded
+              : Icons.refresh),
+          color: AmaterasuColors.textPrimary,
+        ),
+        onPressed: () => ref.invalidate(tripMapDataProvider(widget.tripId)),
       ),
-      onPressed: () => ref.invalidate(tripMapDataProvider(widget.tripId)),
-    ),
     // Giro 2, blocco D: on computers "Aggiungi voce" written, like the
     // other sections; on phones the "+" stays.
     // Settimo giro, blocco B: on the phone the "+" is at the bottom.

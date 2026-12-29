@@ -88,3 +88,26 @@ class _HeroButton extends StatelessWidget {
     );
   }
 }
+
+/// Giro 20 (S17): on tablet and computer the cover is as wide as the
+/// content below, with the same edge and rounded corners.
+Widget _tripHomeCover(BuildContext context, Widget cover) {
+  if (!amaterasuPuntiMinoriEnabled ||
+      AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+          AmaterasuFormat.phone) {
+    return cover;
+  }
+  return Padding(
+    key: const Key('trip-home-cover-framed'),
+    padding: const EdgeInsets.fromLTRB(
+      AmaterasuSpacing.pageEdge,
+      AmaterasuSpacing.md,
+      AmaterasuSpacing.pageEdge,
+      0,
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
+      child: cover,
+    ),
+  );
+}

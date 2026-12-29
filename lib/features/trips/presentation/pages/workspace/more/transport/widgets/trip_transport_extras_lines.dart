@@ -57,7 +57,8 @@ List<TripSectionLine> tripTransportExtraLines(
   final airport = TripTransportSchedule.airportBy(item);
   final seats = [
     for (final e in extras.seats.entries)
-      if (!e.value.isEmpty) '${nameOf(e.key)} ${e.value.label}',
+      if (!e.value.isEmpty)
+        TripTransportLabels.seats('${nameOf(e.key)} ${e.value.label}'),
   ];
   String stop(TripTransportStop s) => [
     s.name ?? '',
@@ -73,7 +74,10 @@ List<TripSectionLine> tripTransportExtraLines(
     if (layover != null)
       TripSectionLine(
         Icons.connecting_airports_rounded,
-        layover.place == null
+        // Giro 20 (S65): the airport of the stop is written once.
+        layover.place == null ||
+                (amaterasuPuntiMinoriEnabled &&
+                    extras.stops.any((s) => s.name == layover.place))
             ? l10n.transportLayover(
                 TripTransportLabels.duration(layover.minutes),
               )

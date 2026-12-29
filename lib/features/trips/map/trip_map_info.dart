@@ -19,6 +19,8 @@ import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 import 'trip_map_point.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -37,6 +39,7 @@ Future<void> showTripMapInfo(
   BuildContext context, {
   required String tripId,
   required TripMapPoint point,
+  VoidCallback? onDelete,
 }) {
   final l10n = AppLocalizations.of(context)!;
   final p = point;
@@ -133,6 +136,29 @@ Future<void> showTripMapInfo(
                 ),
               ),
             ],
+            // Giro 20 (S57): Elimina in the detail of an itinerary item.
+            // Solo lettura never sees it (same gate as the rows).
+            if (onDelete != null)
+              TripCanBuilder(
+                tripId: tripId,
+                action: TripAction.addEdit,
+                builder: (_, can) => !can
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.sm,
+                        ),
+                        child: AmaterasuButton.destructive(
+                          key: const Key('map-info-delete'),
+                          icon: Icons.delete_outline_rounded,
+                          label: l10n.sectionsDelete,
+                          onPressed: () {
+                            Navigator.pop(sheet);
+                            onDelete();
+                          },
+                        ),
+                      ),
+              ),
           ],
         ),
       ),

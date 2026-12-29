@@ -4,6 +4,8 @@
 // resto sta nella scheda o nel pannello; niente cestino sulla card.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
@@ -25,7 +27,9 @@ String tripStayLineV2(BuildContext context, TripStay stay) {
   final l10n = AppLocalizations.of(context)!;
   final locale = Localizations.localeOf(context).toLanguageTag();
   return [
-    amaterasuFormatPeriodo(stay.checkInDate, stay.checkOutDate, locale),
+    amaterasuPuntiMinoriEnabled
+        ? AmaterasuDates.period(context, stay.checkInDate, stay.checkOutDate)
+        : amaterasuFormatPeriodo(stay.checkInDate, stay.checkOutDate, locale),
     l10n.staysNights(stay.nights),
     ?stay.city,
   ].where((v) => v.trim().isNotEmpty).join(' · ');

@@ -172,7 +172,12 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
               Text(
                 showOutside
                     ? l10n.itineraryOutsideDates
-                    : tripItineraryDayTitle(context, widget.days, _day),
+                    : tripItineraryDayTitle(
+                        context,
+                        widget.days,
+                        _day,
+                        withDate: false,
+                      ),
                 style: const TextStyle(
                   color: AmaterasuColors.accentGold,
                   fontSize: AmaterasuTextSize.legacy16,

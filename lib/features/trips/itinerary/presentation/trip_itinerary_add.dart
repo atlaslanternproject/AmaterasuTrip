@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_tile.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -55,15 +56,23 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
   );
   Widget choice(String key, IconData icon, String label, Object value) =>
       Builder(
-        builder: (sheet) => Padding(
-          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
-          child: AmaterasuButton.secondary(
-            key: Key('itinerary-add-$key'),
-            icon: icon,
-            label: label,
-            onPressed: () => Navigator.pop(sheet, value),
-          ),
-        ),
+        // Giro 20 (D21): the same choices as "Al volo".
+        builder: (sheet) => amaterasuPuntiMinoriEnabled
+            ? AmaterasuChoiceTile(
+                key: Key('itinerary-add-$key'),
+                icon: icon,
+                title: label,
+                onTap: () => Navigator.pop(sheet, value),
+              )
+            : Padding(
+                padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm),
+                child: AmaterasuButton.secondary(
+                  key: Key('itinerary-add-$key'),
+                  icon: icon,
+                  label: label,
+                  onPressed: () => Navigator.pop(sheet, value),
+                ),
+              ),
       );
   final picked = await showAmaterasuSheet<Object>(
     context,
@@ -81,9 +90,11 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
           children: [
             Text(
               l10n.itineraryAdd,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AmaterasuColors.textPrimary,
-                fontSize: AmaterasuTextSize.legacy18,
+                fontSize: amaterasuPuntiMinoriEnabled
+                    ? AmaterasuTextSize.title
+                    : AmaterasuTextSize.legacy18,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -113,11 +124,27 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
               ),
             ),
             for (final s in tripItineraryRefSections)
-              choice(
-                'section-${s.name}',
-                s.icon,
-                tripItinerarySectionName(l10n, s),
-                s,
+              // Giro 20 (D23): Shopping is not added to the itinerary
+              // (items already saved stay).
+              if (!amaterasuPuntiMinoriEnabled ||
+                  s != TripSearchSection.shopping)
+                choice(
+                  'section-${s.name}',
+                  s.icon,
+                  tripItinerarySectionName(l10n, s),
+                  s,
+                ),
+            // Giro 20 (D22): "Chiudi" like "Al volo".
+            if (amaterasuPuntiMinoriEnabled)
+              Builder(
+                builder: (sheet) => Padding(
+                  padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
+                  child: AmaterasuButton.tertiary(
+                    key: const Key('itinerary-add-close'),
+                    label: l10n.tripQuickClose,
+                    onPressed: () => Navigator.pop(sheet),
+                  ),
+                ),
               ),
           ],
         ),
@@ -148,6 +175,11 @@ Future<List<TripItineraryItem>?> addTripItineraryItem(
     start = items.single;
   }
   if (!context.mounted) return null;
-  final edited = await editTripItineraryItem(context, item: start, days: days);
+  final edited = await editTripItineraryItem(
+    context,
+    item: start,
+    days: days,
+    isNew: picked is TripItineraryKind,
+  );
   return edited == null ? null : [edited];
 }

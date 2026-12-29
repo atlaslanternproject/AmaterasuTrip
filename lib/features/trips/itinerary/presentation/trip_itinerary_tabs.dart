@@ -9,6 +9,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_itinerary_view.dart';
+import 'trip_itinerary_wide.dart';
 
 /// Le viste nell'ordine mostrato.
 List<TripItineraryView> get tripItineraryTabs => amaterasuItineraryV2Enabled
@@ -18,6 +19,22 @@ List<TripItineraryView> get tripItineraryTabs => amaterasuItineraryV2Enabled
         TripItineraryView.map,
       ]
     : TripItineraryView.values;
+
+/// Giro 20 (S55): where the map already sits in the right column, the
+/// "Mappa" view would show it twice, so the selector leaves it out.
+List<TripItineraryView> tripItineraryTabsFor(double width) =>
+    amaterasuPuntiMinoriEnabled &&
+        amaterasuItineraryV2Enabled &&
+        width >= tripItineraryMapColumnMin
+    ? [
+        for (final v in tripItineraryTabs)
+          if (v != TripItineraryView.map) v,
+      ]
+    : tripItineraryTabs;
+
+/// The view to show: the day view when the chosen one is not offered.
+TripItineraryView tripItineraryViewFor(double width, TripItineraryView v) =>
+    tripItineraryTabsFor(width).contains(v) ? v : TripItineraryView.day;
 
 String tripItineraryTabLabel(AppLocalizations l10n, TripItineraryView v) =>
     !amaterasuItineraryV2Enabled

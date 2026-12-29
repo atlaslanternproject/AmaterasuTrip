@@ -17,6 +17,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'trip_home_phase_test.dart' show trip;
 
@@ -119,8 +120,10 @@ void main() {
     expect(find.text('Check-out: Ryokan'), findsOneWidget);
     expect(find.text('Annullata'), findsNothing);
     expect(find.byKey(const Key('trip-home-local-time')), findsOneWidget);
-    expect(find.byKey(const Key('trip-home-add-expense')), findsOneWidget);
-    expect(find.byKey(const Key('trip-home-add-note')), findsOneWidget);
+    // Giro 20 (D13): Spesa and Nota are in Al volo, not repeated here.
+    final quick = amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget;
+    expect(find.byKey(const Key('trip-home-add-expense')), quick);
+    expect(find.byKey(const Key('trip-home-add-note')), quick);
   });
 
   testWidgets('during tiles, empty', (tester) async {

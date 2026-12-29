@@ -62,6 +62,9 @@ extension _BucketInfoPanel on _TripBucketListPageState {
               key: Key('bucket-info-${shown.id}'),
               keyPrefix: 'bucket',
               entry: _bucketEntry(shown),
+              // Giro 20 (S49, S51): like the card, no empty photo box;
+              // the room goes to the text, the links and the votes.
+              photoBox: !amaterasuPuntiMinoriEnabled,
               extra: _bucketPanelVotes(shown),
               actions: [
                 tripSectionDetailActions(

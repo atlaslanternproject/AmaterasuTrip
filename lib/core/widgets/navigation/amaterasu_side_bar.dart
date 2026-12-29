@@ -128,8 +128,10 @@ class _Item extends StatelessWidget {
       selected: selected,
       button: true,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AmaterasuSpacing.sm,
+        padding: EdgeInsets.symmetric(
+          horizontal: !wide && amaterasuPuntiMinoriEnabled
+              ? AmaterasuSpacing.xs
+              : AmaterasuSpacing.sm,
           vertical: AmaterasuSpacing.xs,
         ),
         child: Material(
@@ -145,7 +147,12 @@ class _Item extends StatelessWidget {
                 minHeight: AmaterasuLayout.minTouch,
               ),
               child: Padding(
-                padding: const EdgeInsets.all(AmaterasuSpacing.sm),
+                padding: EdgeInsets.symmetric(
+                  horizontal: !wide && amaterasuPuntiMinoriEnabled
+                      ? AmaterasuSpacing.xs
+                      : AmaterasuSpacing.sm,
+                  vertical: AmaterasuSpacing.sm,
+                ),
                 child: wide
                     ? Row(
                         children: [
@@ -159,7 +166,20 @@ class _Item extends StatelessWidget {
                         children: [
                           icon,
                           const SizedBox(height: AmaterasuSpacing.xs),
-                          label,
+                          // Giro 20 (S110, D16, D33): the whole word, a
+                          // little smaller, never "Impost…".
+                          if (amaterasuPuntiMinoriEnabled)
+                            FittedBox(
+                              key: const Key('side-bar-label-fit'),
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                destination.label,
+                                maxLines: 1,
+                                style: label.style,
+                              ),
+                            )
+                          else
+                            label,
                         ],
                       ),
               ),

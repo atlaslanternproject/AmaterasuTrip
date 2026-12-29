@@ -14,6 +14,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'amaterasu_action_grid.dart';
+import 'amaterasu_more_actions.dart';
 
 class AmaterasuInfoLayout extends StatelessWidget {
   const AmaterasuInfoLayout({
@@ -126,7 +127,12 @@ class AmaterasuInfoActions extends StatelessWidget {
     this.primary,
     this.secondary = const [],
     this.delete,
+    this.fold = false,
   });
+
+  /// Giro 20 (S77): at most 3 in view, the others under "Altre azioni"
+  /// (the sections of TripSectionList; not the approved modules).
+  final bool fold;
 
   static const double height = 44;
 
@@ -138,6 +144,13 @@ class AmaterasuInfoActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final remove = delete;
     // Giro 11 (B3): one tidy grid, Elimina last and never alone.
+    final all = [?primary, ...secondary, ?remove];
+    // Giro 20 (S77): at most 3 in view, the others under "Altre azioni".
+    if (amaterasuPopupBarraEnabled &&
+        fold &&
+        all.length > amaterasuActionsInView) {
+      return AmaterasuMoreActions(key: key, minHeight: height, buttons: all);
+    }
     if (amaterasuPopupBarraEnabled) {
       return AmaterasuActionGrid(
         key: key,

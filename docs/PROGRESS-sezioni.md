@@ -10,6 +10,12 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Giro 20 (E) = 2.1.8, punti minori di VERIFICA-168 (fix/2-1-8, 2.1.8+257)
+Esiste già? Sì: cause comuni (AmaterasuPageFrame, AmaterasuDates.keepTogether,
+TripSectionList con shortCards, AmaterasuInfoActions con fold, AmaterasuChoiceTile
+per Al volo e Aggiungi voce, tripSectionTitleColor). Flag amaterasuPuntiMinoriEnabled.
+Test: giro20/minor_points, minor_points_more, transport_short, restaurant_short.
+
 ## Giro 20 (A-D) = 2.1.7, collaudo dal vivo (fix/2-1-7, 2.1.7+256)
 Esiste già? Sì: si correggono le cause comuni (AmaterasuStepper con missingOf,
 AmaterasuUnsavedGuard, AmaterasuActionRow, TripCanBuilder per la sola lettura,

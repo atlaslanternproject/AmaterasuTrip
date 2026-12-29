@@ -71,6 +71,15 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     ),
   );
 
+  bool get _fixed => amaterasuSettingsV2Enabled && amaterasuPuntiMinoriEnabled;
+
+  void _cancel() => setState(() => _draft = null);
+
+  Future<void> _confirm(AmaterasuAppearance a) async {
+    await _save(a);
+    if (mounted) setState(() => _draft = null);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -78,6 +87,19 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     final a = _draft ?? saved;
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
+      // Giro 20 (S116): Annulla / Conferma always in view, above the bar.
+      bottomNavigationBar: !_fixed
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(AmaterasuSpacing.md),
+                child: AppearanceActions(
+                  changed: _draft != null,
+                  onCancel: _cancel,
+                  onConfirm: () => _confirm(a),
+                ),
+              ),
+            ),
       appBar: AppBar(
         backgroundColor: AmaterasuColors.page,
         elevation: 0,
@@ -160,11 +182,9 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
             AppearancePreview(
               draft: a,
               changed: _draft != null,
-              onCancel: () => setState(() => _draft = null),
-              onConfirm: () async {
-                await _save(a);
-                if (mounted) setState(() => _draft = null);
-              },
+              onCancel: _cancel,
+              onConfirm: () => _confirm(a),
+              withButtons: !_fixed,
             ),
         ],
       ),

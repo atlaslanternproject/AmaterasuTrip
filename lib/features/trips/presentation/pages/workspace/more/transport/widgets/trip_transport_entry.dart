@@ -22,6 +22,7 @@ TripSectionEntry tripTransportEntry(
   String Function(String uid) nameOf, {
   DateTime? now,
   TripTransportLayover? layover,
+  bool sharedExpense = false,
 }) {
   final l10n = AppLocalizations.of(context)!;
   // Without a city (older transports) the text is the same as before.
@@ -84,7 +85,7 @@ TripSectionEntry tripTransportEntry(
           (amaterasuRoundedIconsEnabled
               ? Icons.event_seat_rounded
               : Icons.event_seat_outlined),
-          l10n.transportSeatsValue(seats),
+          l10n.transportSeatsValue(TripTransportLabels.seats(seats)),
         ),
       if (item.bookingCode case final code?)
         TripSectionLine(
@@ -123,6 +124,13 @@ TripSectionEntry tripTransportEntry(
           key: Key('transport-cost-${item.id}'),
           money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
           moneyText: l10n.sectionsCostEstimated,
+        ),
+      // Giro 20 (S67): one expense for the outbound and the return.
+      if (amaterasuPuntiMinoriEnabled && sharedExpense)
+        TripSectionLine(
+          Icons.receipt_long_rounded,
+          l10n.transportSharedExpense,
+          key: Key('transport-shared-expense-${item.id}'),
         ),
       ...tripTransportExtraLines(
         l10n,

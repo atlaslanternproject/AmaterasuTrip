@@ -484,6 +484,18 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   );
                 }
 
+                // Giro 20 (S112): the word "Modifica", not a lone pencil.
+                if (amaterasuPuntiMinoriEnabled) {
+                  return TextButton.icon(
+                    key: const Key('profile-edit'),
+                    onPressed: () => _startEditing(profile),
+                    icon: const Icon(Icons.edit_rounded, color: _accentColor),
+                    label: Text(
+                      l10n.uiEdit,
+                      style: const TextStyle(color: _accentColor),
+                    ),
+                  );
+                }
                 return IconButton(
                   tooltip: l10n.profileEditTitle,
                   onPressed: () {

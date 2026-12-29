@@ -10441,4 +10441,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA14V2 => 'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.';
+
+  @override
+  String get searchFilterSection => 'Section';
+
+  @override
+  String get searchFilterAll => 'All';
+
+  @override
+  String get tripHomeMemoriesHint => 'Read the diary again and open the trip albums.';
+
+  @override
+  String get tripHomeExportHint => 'The trip PDF, to keep or to share.';
+
+  @override
+  String get staysTypeToChoose => 'To choose';
+
+  @override
+  String get speseNotPaidYet => 'Not paid yet';
+
+  @override
+  String get b6MineTitle => 'My expenses';
+
+  @override
+  String b6AmountsIn(String symbol) {
+    return 'Amounts in $symbol';
+  }
+
+  @override
+  String get itineraryEditTitle => 'Edit item';
+
+  @override
+  String get itineraryBlockActualReal => 'How it really went';
+
+  @override
+  String get itineraryTimePick => 'Pick a time';
+
+  @override
+  String get itineraryEmptyStateNamed => 'You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.';
+
+  @override
+  String get transportSharedExpense => 'One expense for the outbound and return';
+
+  @override
+  String get destinationPickerMapLabelK => 'World map';
+
+  @override
+  String get destinationPickerConfirmK => 'Confirm';
+
+  @override
+  String get tripSettingsPrivacyShortK => 'Access, invite link, Drive folder';
+
+  @override
+  String get tripPrivacyExternalArchiveK => 'Drive folder';
+
+  @override
+  String get tripPrivacyExternalArchiveNoneK => 'No Drive folder is linked to this trip.';
 }

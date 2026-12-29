@@ -10459,4 +10459,60 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA14V2 => 'In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.';
+
+  @override
+  String get searchFilterSection => 'Sezione';
+
+  @override
+  String get searchFilterAll => 'Tutte';
+
+  @override
+  String get tripHomeMemoriesHint => 'Rileggi il diario e apri gli album del viaggio.';
+
+  @override
+  String get tripHomeExportHint => 'Il PDF del viaggio, da tenere o da condividere.';
+
+  @override
+  String get staysTypeToChoose => 'Da scegliere';
+
+  @override
+  String get speseNotPaidYet => 'Non ancora pagata';
+
+  @override
+  String get b6MineTitle => 'Le mie spese';
+
+  @override
+  String b6AmountsIn(String symbol) {
+    return 'Importi in $symbol';
+  }
+
+  @override
+  String get itineraryEditTitle => 'Modifica voce';
+
+  @override
+  String get itineraryBlockActualReal => 'Com\'è andata davvero';
+
+  @override
+  String get itineraryTimePick => 'Scegli l\'ora';
+
+  @override
+  String get itineraryEmptyStateNamed => 'L\'itinerario lo costruisci tu: aggiungi le voci che vuoi, una alla volta, con \"Aggiungi voce\" o dalle card delle sezioni.';
+
+  @override
+  String get transportSharedExpense => 'Spesa unica per andata e ritorno';
+
+  @override
+  String get destinationPickerMapLabelK => 'Mappa del mondo';
+
+  @override
+  String get destinationPickerConfirmK => 'Conferma';
+
+  @override
+  String get tripSettingsPrivacyShortK => 'Accesso, link di invito, cartella Drive';
+
+  @override
+  String get tripPrivacyExternalArchiveK => 'Cartella Drive';
+
+  @override
+  String get tripPrivacyExternalArchiveNoneK => 'Nessuna cartella Drive è collegata a questo viaggio.';
 }

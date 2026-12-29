@@ -40,9 +40,54 @@ void main() {
   testWidgets('ogni voce ha il suo riquadro', (tester) async {
     await _pump(tester, 1440, const TripMoreTiles(tripId: 't1'));
     for (final item in tripMoreItems(AppLocalizationsIt(), 't1')) {
-      expect(find.byKey(Key('more-tile-${item.id}')), findsOneWidget);
+      // Giro 20 (S88): on the computer Impostazioni viaggio is in the bar.
+      final inBar = amaterasuPuntiMinoriEnabled && item.id == 'settings';
+      expect(
+        find.byKey(Key('more-tile-${item.id}')),
+        inBar ? findsNothing : findsOneWidget,
+      );
     }
   });
+
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets(
+      'giro 20 (S90): no holes, names on one line at $width',
+      (tester) async {
+        await _pump(tester, width, const TripMoreTiles(tripId: 't1'));
+        expect(
+          find.byType(Tooltip).evaluate().where((e) {
+            final t = e.widget as Tooltip;
+            return (t.message ?? '').isNotEmpty;
+          }),
+          isEmpty,
+        );
+        final tiles = find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('more-tile-'),
+        );
+        // Every row reaches the right edge of the grid.
+        final right = tiles.evaluate().map(
+          (e) => tester.getRect(find.byWidget(e.widget)).right,
+        );
+        final edge = right.reduce((a, b) => a > b ? a : b);
+        final rows = <double, double>{};
+        for (final e in tiles.evaluate()) {
+          final r = tester.getRect(find.byWidget(e.widget));
+          rows[r.top] = (rows[r.top] ?? 0) > r.right ? rows[r.top]! : r.right;
+        }
+        for (final end in rows.values) {
+          expect(end, closeTo(edge, 1));
+        }
+        for (final text in tester.widgetList<Text>(
+          find.descendant(of: tiles, matching: find.byType(Text)),
+        )) {
+          expect(text.maxLines, 1);
+        }
+      },
+      skip: !amaterasuPuntiMinoriEnabled,
+    );
+  }
 
   testWidgets('telefono: 3 per riga', (tester) async {
     await _pump(tester, 390, const TripMoreTiles(tripId: 't1'));

@@ -71,7 +71,10 @@ class TripItineraryBody extends StatelessWidget {
       return TripSectionEmpty(
         keyPrefix: 'itinerary',
         icon: Icons.route_rounded,
-        text: l10n.itineraryEmptyState,
+        // Giro 20 (D20): the button is not always below the text.
+        text: amaterasuPuntiMinoriEnabled
+            ? l10n.itineraryEmptyStateNamed
+            : l10n.itineraryEmptyState,
         addLabel: l10n.itineraryAdd,
         onAdd: onAdd,
       );

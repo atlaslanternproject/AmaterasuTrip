@@ -101,6 +101,8 @@ extension _TripSectionListDetail<T extends TripSectionItem>
       onDelete: remove,
       itinerary: itinerary,
       launch: w.launch,
+      // Giro 20 (S77): at most 3 actions in view.
+      fold: amaterasuPuntiMinoriEnabled,
     );
   }
 

@@ -5,6 +5,8 @@
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_editor.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_screen.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_share.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_canvas.dart';
@@ -78,9 +80,16 @@ Future<FakeSectionStore<TripItineraryItem>> open(
 
 void main() {
   testWidgets('"Fatto invece" with an element of the trip', (tester) async {
-    final store = await open(tester, [entry('a', 0, 'Pranzo da Shoraian')]);
+    // Giro 20 (D27): "Com'è andata davvero" shows from the day of the
+    // item, or when something is already written there.
+    final minor = amaterasuPuntiMinoriEnabled;
+    final store = await open(tester, [
+      entry('a', 0, 'Pranzo da Shoraian', actual: minor ? 'Ramen' : null),
+    ]);
     await tapKey(tester, 'itinerary-edit-a');
-    await tester.tap(find.text('Previsto / fatto'));
+    await tester.tap(
+      find.text(minor ? "Com'è andata davvero" : 'Previsto / fatto'),
+    );
     await tester.pumpAndSettle();
     await tapKey(tester, 'itinerary-edit-actual-link');
     await tapKey(tester, 'itinerary-actual-pick-p1');
@@ -91,8 +100,35 @@ void main() {
       (saved.actualSection, saved.actualRefId),
       (TripSearchSection.savedPlaces, 'p1'),
     );
-    expect(saved.actual, isNull);
+    expect(saved.actual, minor ? 'Ramen' : isNull);
   });
+
+  testWidgets(
+    'giro 20 (D27): not before the day of the item',
+    (tester) async {
+      await open(tester, [entry('a', 0, 'Pranzo')]);
+      await tapKey(tester, 'itinerary-edit-a');
+      final happened = tripItineraryHappened(itineraryDay(0), DateTime.now());
+      expect(
+        find
+                .byKey(const Key('itinerary-edit-actual'))
+                .hitTestable()
+                .evaluate()
+                .isNotEmpty ||
+            find.text("Com'è andata davvero").evaluate().isNotEmpty,
+        happened,
+      );
+      expect(
+        tripItineraryHappened(DateTime(2027, 4, 10), DateTime(2027, 4, 9, 23)),
+        isFalse,
+      );
+      expect(
+        tripItineraryHappened(DateTime(2027, 4, 10), DateTime(2027, 4, 10, 8)),
+        isTrue,
+      );
+    },
+    skip: !amaterasuPuntiMinoriEnabled,
+  );
 
   testWidgets('the row shows the name of the linked element', (tester) async {
     await open(tester, [

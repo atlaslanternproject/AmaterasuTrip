@@ -207,7 +207,13 @@ void main() {
     await showDay(tester, 2);
     expect(find.text('Arrivo a Narita'), findsOneWidget);
     await showDay(tester, 1);
-    await tapKey(tester, 'itinerary-delete-p0');
+    // Giro 20 (S57): Elimina is in the info window, not on the row.
+    if (amaterasuPuntiMinoriEnabled) {
+      await tapKey(tester, 'itinerary-info-p0');
+      await tapKey(tester, 'map-info-delete');
+    } else {
+      await tapKey(tester, 'itinerary-delete-p0');
+    }
     expect(find.textContaining('tutte le parti'), findsOneWidget);
     await tapKey(tester, 'itinerary-delete-ok');
     await tapKey(tester, 'itinerary-delete-ok');
@@ -223,5 +229,10 @@ void main() {
     await showDay(tester, 2);
     expect(find.textContaining('fino al'), findsOneWidget);
     expect(find.byKey(const Key('itinerary-empty-days')), findsOneWidget);
+    // Giro 20 (S61): no Aggiorna, the data follow the sections.
+    expect(
+      find.byKey(const Key('itinerary-refresh')),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
   });
 }

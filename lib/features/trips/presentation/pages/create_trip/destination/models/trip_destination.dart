@@ -145,3 +145,11 @@ class DestinationPrediction {
     );
   }
 }
+
+/// Giro 20 (D3): the country is already in the name or the address.
+bool tripDestinationCountryShown(TripDestination d) {
+  final country = (d.country ?? '').trim().toLowerCase();
+  if (country.isEmpty) return true;
+  return d.displayName.toLowerCase().contains(country) ||
+      d.formattedAddress.toLowerCase().contains(country);
+}

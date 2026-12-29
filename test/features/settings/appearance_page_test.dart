@@ -25,8 +25,9 @@ Future<FakeAppearanceStore> open(
   WidgetTester tester, [
   AmaterasuAppearance? remote,
   double width = 900,
+  double height = 1600,
 ]) async {
-  tester.view.physicalSize = Size(width, 1600);
+  tester.view.physicalSize = Size(width, height);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
@@ -138,4 +139,17 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
+
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets(
+      'giro 20 (S116): Annulla and Conferma in view at $width',
+      (tester) async {
+        await open(tester, null, width, 640);
+        for (final key in ['appearance-cancel', 'appearance-confirm']) {
+          expect(find.byKey(Key(key)).hitTestable(), findsOneWidget);
+        }
+      },
+      skip: !(amaterasuSettingsV2Enabled && amaterasuPuntiMinoriEnabled),
+    );
+  }
 }

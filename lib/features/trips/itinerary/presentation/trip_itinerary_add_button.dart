@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/trips/tools/search/trip_search_sources.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -72,6 +73,25 @@ class TripItineraryAddButton extends ConsumerWidget {
       section: section,
       refId: refId,
     );
+    // Giro 20 (S23): already there is a state, not a button.
+    if (labeled && linked && amaterasuPuntiMinoriEnabled) {
+      return Row(
+        key: Key('itinerary-info-status-$refId'),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.playlist_add_check_rounded,
+            size: 18,
+            color: AmaterasuColors.success,
+          ),
+          const SizedBox(width: AmaterasuSpacing.xs),
+          Text(
+            l10n.itineraryAlreadyIn,
+            style: const TextStyle(color: AmaterasuColors.success),
+          ),
+        ],
+      );
+    }
     if (labeled) {
       return AmaterasuButton.secondary(
         key: Key('itinerary-info-${linked ? 'open' : 'add'}-$refId'),

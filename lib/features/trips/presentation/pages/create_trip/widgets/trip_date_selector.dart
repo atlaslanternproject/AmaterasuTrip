@@ -2,6 +2,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/features/trips/presentation/utils/trip_date_formatter.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -78,6 +79,9 @@ class _DateBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final formattedDate = date == null
         ? '—'
+        // Giro 20 (S105): the same date format as the rest of the app.
+        : amaterasuPuntiMinoriEnabled
+        ? AmaterasuDates.day(context, date!)
         : formatTripDateWithYear(date!, Localizations.localeOf(context));
 
     return Material(

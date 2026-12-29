@@ -18616,6 +18616,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.'**
   String get faqA14V2;
+
+  /// No description provided for @searchFilterSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get searchFilterSection;
+
+  /// No description provided for @searchFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchFilterAll;
+
+  /// No description provided for @tripHomeMemoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the diary again and open the trip albums.'**
+  String get tripHomeMemoriesHint;
+
+  /// No description provided for @tripHomeExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip PDF, to keep or to share.'**
+  String get tripHomeExportHint;
+
+  /// No description provided for @staysTypeToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'To choose'**
+  String get staysTypeToChoose;
+
+  /// No description provided for @speseNotPaidYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get speseNotPaidYet;
+
+  /// No description provided for @b6MineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My expenses'**
+  String get b6MineTitle;
+
+  /// No description provided for @b6AmountsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts in {symbol}'**
+  String b6AmountsIn(String symbol);
+
+  /// No description provided for @itineraryEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get itineraryEditTitle;
+
+  /// No description provided for @itineraryBlockActualReal.
+  ///
+  /// In en, this message translates to:
+  /// **'How it really went'**
+  String get itineraryBlockActualReal;
+
+  /// No description provided for @itineraryTimePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get itineraryTimePick;
+
+  /// No description provided for @itineraryEmptyStateNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.'**
+  String get itineraryEmptyStateNamed;
+
+  /// No description provided for @transportSharedExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'One expense for the outbound and return'**
+  String get transportSharedExpense;
+
+  /// No description provided for @destinationPickerMapLabelK.
+  ///
+  /// In en, this message translates to:
+  /// **'World map'**
+  String get destinationPickerMapLabelK;
+
+  /// No description provided for @destinationPickerConfirmK.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get destinationPickerConfirmK;
+
+  /// No description provided for @tripSettingsPrivacyShortK.
+  ///
+  /// In en, this message translates to:
+  /// **'Access, invite link, Drive folder'**
+  String get tripSettingsPrivacyShortK;
+
+  /// No description provided for @tripPrivacyExternalArchiveK.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get tripPrivacyExternalArchiveK;
+
+  /// No description provided for @tripPrivacyExternalArchiveNoneK.
+  ///
+  /// In en, this message translates to:
+  /// **'No Drive folder is linked to this trip.'**
+  String get tripPrivacyExternalArchiveNoneK;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

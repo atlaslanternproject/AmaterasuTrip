@@ -20,10 +20,17 @@ extension _TripSectionListItem<T extends TripSectionItem>
     final canEdit = _canEdit(item);
     final remove = canEdit && w.canDelete(item) ? () => w.onDelete(item) : null;
     final compact = view != TripSectionView.cards;
+    // Giro 20 (S63, S76, S78): on the phone a short card; the rest, and
+    // the expense buttons, only in the detail.
+    final short =
+        amaterasuPuntiMinoriEnabled &&
+        w.shortCards &&
+        AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+            AmaterasuFormat.phone;
     final actions = TripSectionQuickActions(
       keyPrefix: keyPrefix,
       entry: entry,
-      expense: compact && target != null && api != null
+      expense: compact && target != null && api != null && !short
           ? TripSectionExpenseButton(target: target, api: api)
           : null,
       onEdit: compact && canEdit ? () => onEdit(item) : null,
@@ -69,6 +76,11 @@ extension _TripSectionListItem<T extends TripSectionItem>
         onOpen: _rowOpensSheet ? () => _openDetail(item) : null,
       );
     }
+    final summary =
+        amaterasuPannelloAggiungeEnabled &&
+        amaterasuInfoPanelEnabled &&
+        AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+            AmaterasuFormat.desktop;
     return switch (view) {
       TripSectionView.list => TripSectionCompactCard(
         keyPrefix: keyPrefix,
@@ -84,24 +96,22 @@ extension _TripSectionListItem<T extends TripSectionItem>
       ),
       TripSectionView.cards => TripSectionCard(
         keyPrefix: keyPrefix,
-        entry: entry,
+        entry: short ? entry.short : entry,
         actions: actions,
         launch: launch,
         onEdit: canEdit ? () => onEdit(item) : null,
         // Ottavo giro, blocco F: the panel on the right adds the rest.
-        summary:
-            amaterasuPannelloAggiungeEnabled &&
-            amaterasuInfoPanelEnabled &&
-            AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
-                AmaterasuFormat.desktop,
-        footer: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ?extraOf?.call(item),
-            if (target != null && api != null)
-              TripSectionExpenseFooter(target: target, api: api),
-          ],
-        ),
+        summary: summary,
+        footer: short
+            ? null
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ?extraOf?.call(item),
+                  if (target != null && api != null)
+                    TripSectionExpenseFooter(target: target, api: api),
+                ],
+              ),
       ),
     };
   }

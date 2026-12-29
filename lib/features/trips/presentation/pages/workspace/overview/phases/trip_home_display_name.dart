@@ -5,8 +5,21 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
 
 String tripHomeDisplayName(
   String name, {
   bool soften = amaterasuAncoraDaFareEnabled,
 }) => amaterasuDisplayName(name, soften: soften);
+
+/// Name of a transport in the trip home: the cities ("Venezia → Tokyo",
+/// M21), else the route or the carrier. The same in Prontezza and in
+/// Scadenze (giro 20, S4).
+String tripHomeLegName(TripTransport t) {
+  final cities = [
+    t.extras.departureCity ?? t.from.name,
+    t.extras.arrivalCity ?? t.to.name,
+  ].whereType<String>().join(' → ');
+  if (amaterasuPiccoliEnabled && cities.isNotEmpty) return cities;
+  return t.route.isNotEmpty ? t.route : (t.carrier ?? '');
+}

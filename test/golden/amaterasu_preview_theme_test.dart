@@ -60,6 +60,11 @@ Future<void> _show(
   );
 }
 
+/// Giro 20 (E): these screens have the 2.1.8 touches; with amaterasu210
+/// off and the preview on they differ on purpose (the old look stays
+/// covered by the goldens without the preview).
+const _giro20Look = amaterasuPreview && !amaterasuPuntiMinoriEnabled;
+
 void main() {
   testWidgets('anteprima: accesso', (tester) async {
     await _show(tester, const AuthPage(), 'accesso');
@@ -81,7 +86,7 @@ void main() {
         ),
       ],
     );
-  });
+  }, skip: _giro20Look);
 
   testWidgets('anteprima: home del viaggio (Prima)', (tester) async {
     await _show(
@@ -95,5 +100,5 @@ void main() {
         ),
       ],
     );
-  });
+  }, skip: _giro20Look);
 }

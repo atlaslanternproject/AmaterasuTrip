@@ -4,6 +4,7 @@
 // notte e il tempo a piedi dalla voce prima (solo tra luoghi vicini).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_distance.dart';
 
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
@@ -14,6 +15,7 @@ import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
 import '../models/trip_itinerary_walk.dart';
 import 'trip_itinerary_actions.dart';
+import 'trip_itinerary_delete_confirm.dart';
 import 'trip_itinerary_leg.dart';
 
 class TripItineraryInfoSheet extends StatelessWidget {
@@ -71,7 +73,15 @@ class TripItineraryInfoSheet extends StatelessWidget {
           ),
       ],
       onEdit: () => actions.onEdit(i),
-      onDelete: actions.canDelete(i) ? () => actions.onDelete(i) : null,
+      onDelete: !actions.canDelete(i)
+          ? null
+          : () async {
+              // Giro 20 (S57): never deleted with one tap.
+              if (!amaterasuPuntiMinoriEnabled ||
+                  await confirmTripItineraryDelete(context, i)) {
+                actions.onDelete(i);
+              }
+            },
       launch: actions.launch,
     );
   }

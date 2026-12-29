@@ -5,6 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
+
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail_page.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
@@ -70,4 +73,26 @@ void main() {
     expect(find.byKey(const Key('transport-detail-page')), findsOneWidget);
     expect(find.byKey(const Key('transport-detail-a')), findsOneWidget);
   });
+
+  testWidgets(
+    'giro 20 S49: without a photo the panel can skip the box',
+    (tester) async {
+      await tester.pumpWidget(
+        _app(
+          const TripSectionDetail(
+            keyPrefix: 'bucket',
+            entry: _entry,
+            photoBox: false,
+          ),
+        ),
+      );
+      expect(find.byType(AmaterasuInfoPlaceholder), findsNothing);
+      expect(find.text('Volo Emirates'), findsOneWidget);
+      await tester.pumpWidget(
+        _app(const TripSectionDetail(keyPrefix: 'bucket', entry: _entry)),
+      );
+      expect(find.byType(AmaterasuInfoPlaceholder), findsOneWidget);
+    },
+    skip: !amaterasuInfoPanelV2Enabled,
+  );
 }

@@ -14,8 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import '../../../support/amaterasu_steps.dart';
 
-Future<void> open(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(390, 2400);
+Future<void> open(WidgetTester tester, {double width = 390}) async {
+  tester.view.physicalSize = Size(width, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(
@@ -77,6 +77,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await open(tester);
     expect(tester.takeException(), isNull);
+    // Giro 20 (S89): Altro is a page of the bar, no back arrow.
+    expect(
+      find.byIcon(Icons.arrow_back_rounded),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
     // Settimo giro (M33): Viaggiatori is back in the group Viaggio, as the
     // real page of the trip settings (not the old placeholder).
     expect(
@@ -92,4 +97,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('page search'), findsOneWidget);
   });
+
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets(
+      'giro 20 (S87): the search bar only off the computer, $width',
+      (tester) async {
+        await open(tester, width: width);
+        expect(
+          find.byKey(const Key('more-search')),
+          width >= 1100 ? findsNothing : findsOneWidget,
+        );
+      },
+      skip: !amaterasuPuntiMinoriEnabled,
+    );
+  }
 }

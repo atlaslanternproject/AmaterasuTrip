@@ -4,6 +4,7 @@
 // identificativo a schermo; 130 % su telefono senza errori.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'package:amaterasutrip/features/home/presentation/pages/home_page.dart';
 import 'package:amaterasutrip/features/profile/models/user_profile.dart';
 import 'package:amaterasutrip/features/profile/providers/user_provider.dart';
@@ -110,5 +111,19 @@ void main() {
     await open(tester, const []);
     expect(find.byKey(const Key('home-empty')), findsOneWidget);
     expect(find.byKey(const Key('home-new')), findsOneWidget);
+    // Giro 20 (S7): a real button, not a text link.
+    if (amaterasuPuntiMinoriEnabled) {
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('home-new')),
+          matching: find.byType(TextButton),
+        ),
+        findsNothing,
+      );
+      expect(
+        tester.widget(find.byKey(const Key('home-new'))),
+        isA<AmaterasuButton>(),
+      );
+    }
   });
 }

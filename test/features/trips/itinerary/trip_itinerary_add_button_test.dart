@@ -8,6 +8,8 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 
 Future<void> open(WidgetTester tester, Set<String> linked) => tester.pumpWidget(
   ProviderScope(
@@ -54,7 +56,15 @@ void main() {
     await open(tester, {'stays/s1'});
     await tester.pumpAndSettle();
     expect(find.byTooltip("Già nell'itinerario"), findsOneWidget);
-    expect(find.byKey(const Key('itinerary-info-open-s1')), findsOneWidget);
+    // Giro 20 (S23): a state, not a button.
+    expect(
+      find.byKey(const Key('itinerary-info-open-s1')),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
+    if (amaterasuPuntiMinoriEnabled) {
+      expect(find.byKey(const Key('itinerary-info-status-s1')), findsOneWidget);
+      expect(find.byType(AmaterasuButton), findsNothing);
+    }
     expect(find.text("Già nell'itinerario"), findsOneWidget);
   });
 }

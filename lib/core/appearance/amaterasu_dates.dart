@@ -32,7 +32,25 @@ abstract final class AmaterasuDates {
   /// The calendar day; [full] uses the long form when it follows the
   /// language (e.g. "lunedì 12 aprile 2027").
   static String day(BuildContext context, DateTime d, {bool full = false}) =>
-      withFormat(context, _appearance(context).dateFormat, d, full: full);
+      keepTogether(
+        withFormat(context, _appearance(context).dateFormat, d, full: full),
+      );
+
+  /// Giro 20 (S6, S24): a period is always written the same way
+  /// ("12 – 16 apr"), never in the middle of a line.
+  static String period(BuildContext context, DateTime start, DateTime end) =>
+      keepTogether(
+        amaterasuFormatPeriodo(
+          start,
+          end,
+          Localizations.localeOf(context).toLanguageTag(),
+        ),
+      );
+
+  /// Giro 20 (S3, S109): a date never breaks in the middle ("4 /
+  /// settembre 2027"): its spaces do not wrap.
+  static String keepTogether(String text) =>
+      amaterasuPuntiMinoriEnabled ? text.replaceAll(' ', ' ') : text;
 
   /// The day with its weekday ("ven 13 ago"), the weekday written once:
   /// the language format already has it (quinto giro, blocco B).

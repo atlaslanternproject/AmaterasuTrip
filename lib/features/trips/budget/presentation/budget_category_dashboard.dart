@@ -2,6 +2,7 @@
 // solo per le spese a cui l'utente partecipa.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_patient_loader.dart';
 import 'budget_expense_day.dart';
@@ -180,8 +181,13 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                           ),
                           const SizedBox(height: AmaterasuSpacing.legacy15),
                         ],
+                        // Giro 20 (S34): these tiles are not per category.
                         Text(
-                          _chartPersonal
+                          amaterasuPuntiMinoriEnabled
+                              ? (_chartPersonal
+                                    ? l10n.b6MineTitle
+                                    : l10n.b6Group)
+                              : _chartPersonal
                               ? l10n.b6PersonalByCategory
                               : l10n.b6GroupByCategory,
                           style: const TextStyle(
@@ -191,8 +197,13 @@ class _BudgetCategoryDashboardState extends State<BudgetCategoryDashboard> {
                           ),
                         ),
                         const SizedBox(height: AmaterasuSpacing.sm),
+                        // Giro 20 (S35): never "EUR" alone.
                         Text(
-                          target,
+                          amaterasuPuntiMinoriEnabled
+                              ? l10n.b6AmountsIn(
+                                  amaterasuCurrencySymbol(target),
+                                )
+                              : target,
                           style: const TextStyle(color: _gold, fontSize: 12),
                         ),
                         const SizedBox(height: AmaterasuSpacing.legacy10),

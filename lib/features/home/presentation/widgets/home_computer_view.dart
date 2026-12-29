@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
@@ -48,7 +49,10 @@ class HomeComputerView extends StatelessWidget {
       ),
     );
     return Align(
-      alignment: AmaterasuLayout.listAlignment,
+      // Giro 20 (S1): la Home app sta al centro, come le altre pagine.
+      alignment: amaterasuPuntiMinoriEnabled
+          ? Alignment.topCenter
+          : AmaterasuLayout.listAlignment,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: next == null

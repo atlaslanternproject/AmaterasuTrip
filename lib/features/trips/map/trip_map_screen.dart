@@ -72,6 +72,8 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
             TripSectionHeader(
               tripId: widget.tripId,
               title: l10n.tripMapTitle,
+              // Giro 20 (D19): the map is a voice of the bar, no arrow.
+              showBack: !amaterasuPuntiMinoriEnabled,
               subtitle: amaterasuItineraryV2Enabled
                   ? Text(
                       l10n.mapSubtitle,
@@ -94,18 +96,20 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                       data.value?.points ?? const [],
                     ),
                   ),
-                IconButton(
-                  key: const Key('map-refresh'),
-                  tooltip: l10n.searchRefresh,
-                  icon: const Icon(
-                    (amaterasuRoundedIconsEnabled
-                        ? Icons.refresh_rounded
-                        : Icons.refresh),
-                    color: AmaterasuColors.textPrimary,
+                // Giro 20 (D19): the map follows the sections by itself.
+                if (!amaterasuPuntiMinoriEnabled)
+                  IconButton(
+                    key: const Key('map-refresh'),
+                    tooltip: l10n.searchRefresh,
+                    icon: const Icon(
+                      (amaterasuRoundedIconsEnabled
+                          ? Icons.refresh_rounded
+                          : Icons.refresh),
+                      color: AmaterasuColors.textPrimary,
+                    ),
+                    onPressed: () =>
+                        ref.invalidate(tripMapDataProvider(widget.tripId)),
                   ),
-                  onPressed: () =>
-                      ref.invalidate(tripMapDataProvider(widget.tripId)),
-                ),
                 if (!amaterasuPiuFiltriEnabled)
                   AmaterasuFilterIconButton(
                     keyPrefix: 'itinerary',

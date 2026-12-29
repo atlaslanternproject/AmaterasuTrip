@@ -10,7 +10,7 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
+import 'trip_itinerary_delete_confirm.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
@@ -68,19 +68,7 @@ class TripItineraryTile extends StatelessWidget {
   final VoidCallback? onDelete;
 
   Future<void> _confirmDelete(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    final ok = await confirmAmaterasuAction(
-      context,
-      title: l10n.itineraryDeleteTitle,
-      body: item.part == null
-          ? l10n.itineraryDeleteBody(item.title)
-          : l10n.itineraryDeleteLegsBody,
-      confirmLabel: l10n.itineraryDelete,
-      destructive: true,
-      icon: Icons.delete_outline_rounded,
-      keyPrefix: 'itinerary-delete',
-    );
-    if (ok) onDelete?.call();
+    if (await confirmTripItineraryDelete(context, item)) onDelete?.call();
   }
 
   @override
@@ -138,7 +126,8 @@ class TripItineraryTile extends StatelessWidget {
               onUp: can ? onUp : null,
               onDown: can ? onDown : null,
               onInfo: onInfo,
-              onDelete: onDelete == null || !can
+              // Giro 20 (S57): Elimina is in the detail, not on the row.
+              onDelete: onDelete == null || !can || amaterasuPuntiMinoriEnabled
                   ? null
                   : () => _confirmDelete(context),
             ),

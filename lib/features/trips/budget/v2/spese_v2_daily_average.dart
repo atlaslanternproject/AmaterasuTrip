@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_status_pill.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
@@ -31,7 +32,11 @@ class SpeseV2DailyAverage extends StatelessWidget {
     required this.currency,
     required this.personal,
     this.tripDays,
+    this.alone = false,
   });
+
+  /// Giro 20 (D29): one traveller only, so only "Tu … al giorno".
+  final bool alone;
 
   /// Days of the trip (start to end); used when amaterasuSoldiEnabled.
   final int? tripDays;
@@ -60,7 +65,7 @@ class SpeseV2DailyAverage extends StatelessWidget {
         spacing: AmaterasuSpacing.sm,
         runSpacing: AmaterasuSpacing.sm,
         children: [
-          if (personal)
+          if (personal || alone)
             AmaterasuStatusPill.tone(
               label: l10n.speseDailyMine(perDay(total)),
               tone: AmaterasuStatusTone.neutral,
@@ -75,12 +80,25 @@ class SpeseV2DailyAverage extends StatelessWidget {
               tone: AmaterasuStatusTone.neutral,
             ),
           ],
-          AmaterasuStatusPill.tone(
-            label: onTrip
-                ? l10n.soldiDailyTripDays(days)
-                : l10n.speseDailyDays(days),
-            tone: AmaterasuStatusTone.neutral,
-          ),
+          // Giro 20 (S37): the days are a fact, not a chip like a filter.
+          if (amaterasuPuntiMinoriEnabled)
+            Padding(
+              key: const Key('spese-v2-daily-days'),
+              padding: const EdgeInsets.only(top: AmaterasuSpacing.xs),
+              child: Text(
+                onTrip
+                    ? l10n.soldiDailyTripDays(days)
+                    : l10n.speseDailyDays(days),
+                style: const TextStyle(color: AmaterasuColors.textSecondary),
+              ),
+            )
+          else
+            AmaterasuStatusPill.tone(
+              label: onTrip
+                  ? l10n.soldiDailyTripDays(days)
+                  : l10n.speseDailyDays(days),
+              tone: AmaterasuStatusTone.neutral,
+            ),
         ],
       ),
     );

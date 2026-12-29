@@ -21,7 +21,11 @@ class AppearancePreview extends StatelessWidget {
     required this.changed,
     required this.onCancel,
     required this.onConfirm,
+    this.withButtons = true,
   });
+
+  /// Giro 20 (S116): false when the buttons stay fixed at the bottom.
+  final bool withButtons;
 
   final AmaterasuAppearance draft;
   final bool changed;
@@ -95,25 +99,50 @@ class AppearancePreview extends StatelessWidget {
               style: const TextStyle(color: AmaterasuColors.accentGold),
             ),
           ),
-        const SizedBox(height: AmaterasuSpacing.md),
-        Row(
-          children: [
-            Expanded(
-              child: AmaterasuButton.secondary(
-                key: const Key('appearance-cancel'),
-                label: l10n.appearanceCancel,
-                onPressed: changed ? onCancel : null,
-              ),
-            ),
-            const SizedBox(width: AmaterasuSpacing.sm),
-            Expanded(
-              child: AmaterasuButton.primary(
-                key: const Key('appearance-confirm'),
-                label: l10n.appearanceConfirm,
-                onPressed: changed ? onConfirm : null,
-              ),
-            ),
-          ],
+        if (withButtons) ...[
+          const SizedBox(height: AmaterasuSpacing.md),
+          AppearanceActions(
+            changed: changed,
+            onCancel: onCancel,
+            onConfirm: onConfirm,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Annulla / Conferma of Aspetto (the choices count only after Conferma).
+class AppearanceActions extends StatelessWidget {
+  const AppearanceActions({
+    super.key,
+    required this.changed,
+    required this.onCancel,
+    required this.onConfirm,
+  });
+
+  final bool changed;
+  final VoidCallback onCancel, onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Row(
+      children: [
+        Expanded(
+          child: AmaterasuButton.secondary(
+            key: const Key('appearance-cancel'),
+            label: l10n.appearanceCancel,
+            onPressed: changed ? onCancel : null,
+          ),
+        ),
+        const SizedBox(width: AmaterasuSpacing.sm),
+        Expanded(
+          child: AmaterasuButton.primary(
+            key: const Key('appearance-confirm'),
+            label: l10n.appearanceConfirm,
+            onPressed: changed ? onConfirm : null,
+          ),
         ),
       ],
     );

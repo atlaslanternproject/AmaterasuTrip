@@ -12,6 +12,11 @@ import 'package:amaterasutrip/features/trips/budget/calculations/currency_minor_
 /// Symbols written after the number; the other currencies keep the code.
 const _symbols = {'EUR': '€', 'JPY': '¥', 'USD': '\$', 'GBP': '£'};
 
+/// The symbol of [currency] ("€"), or its code when there is none
+/// (giro 20, S35: never "EUR" alone).
+String amaterasuCurrencySymbol(String currency) =>
+    _symbols[currency] ?? currency;
+
 String _tag(String locale) => locale.split(RegExp('[-_]')).first;
 
 /// "ven 13 ago"; "13 ago 2027" when the year is not the current one.

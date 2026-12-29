@@ -1,6 +1,7 @@
 // Card di un risultato della ricerca destinazioni.
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
@@ -79,10 +80,20 @@ class DestinationResultCard extends StatelessWidget {
                         : _borderColor,
                   ),
                 ),
-                child: Text(
-                  flag,
-                  style: const TextStyle(fontSize: AmaterasuTextSize.legacy25),
-                ),
+                // Giro 20 (D2): a neutral icon, never an empty black box
+                // (and Windows does not draw the flags).
+                child: amaterasuPuntiMinoriEnabled
+                    ? const Icon(
+                        Icons.place_rounded,
+                        key: Key('destination-result-icon'),
+                        color: AmaterasuColors.accentBudget,
+                      )
+                    : Text(
+                        flag,
+                        style: const TextStyle(
+                          fontSize: AmaterasuTextSize.legacy25,
+                        ),
+                      ),
               ),
               const SizedBox(width: AmaterasuSpacing.legacy14),
               Expanded(

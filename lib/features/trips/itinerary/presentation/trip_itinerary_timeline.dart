@@ -19,13 +19,17 @@ import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 String tripItineraryDayTitle(
   BuildContext context,
   List<DateTime> days,
-  DateTime day,
-) {
+  DateTime day, {
+  bool withDate = true,
+}) {
   final l10n = AppLocalizations.of(context)!;
-  final title = l10n.itineraryDayTitle(
-    days.indexOf(day) + 1,
-    AmaterasuDates.day(context, day, full: amaterasuGiorniDataEnabled),
-  );
+  // Giro 20 (S54): where the strip already shows the date, only the day.
+  final title = !withDate && amaterasuPuntiMinoriEnabled
+      ? l10n.itineraryDayNumberK2(days.indexOf(day) + 1)
+      : l10n.itineraryDayTitle(
+          days.indexOf(day) + 1,
+          AmaterasuDates.day(context, day, full: amaterasuGiorniDataEnabled),
+        );
   final today = TripItineraryLogic.dateOnly(DateTime.now());
   return day == today ? '$title · ${l10n.itineraryToday}' : title;
 }
