@@ -150,7 +150,18 @@ void main() {
     // Bruno's item: Anna is neither its author nor the owner.
     expect(find.byKey(const Key('itinerary-item-i3')), findsOneWidget);
     expect(find.byKey(const Key('itinerary-delete-i3')), findsNothing);
-    await tapKey(tester, 'itinerary-delete-i4');
+    if (amaterasuPuntiMinoriEnabled) {
+      // Giro 20 (S57): no bin on the row; Elimina sits in the info window.
+      expect(find.byKey(const Key('itinerary-delete-i4')), findsNothing);
+      await tapKey(tester, 'itinerary-info-i3');
+      expect(find.byKey(const Key('map-info-delete')), findsNothing);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'itinerary-info-i4');
+      await tapKey(tester, 'map-info-delete');
+    } else {
+      await tapKey(tester, 'itinerary-delete-i4');
+    }
     await tapKey(tester, 'itinerary-delete-ok');
     await tapKey(tester, 'itinerary-delete-ok');
     expect(store.deleted.single.id, 'i4');

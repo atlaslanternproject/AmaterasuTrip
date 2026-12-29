@@ -60,7 +60,7 @@ extension _ItineraryScreenTabs on _State {
   Widget _segments(AppLocalizations l10n, TripItineraryView view) =>
       TripSectionSegments<TripItineraryView>(
         keyPrefix: 'itinerary',
-        values: tripItineraryTabs,
+        values: tripItineraryTabsFor(MediaQuery.sizeOf(context).width),
         codeOf: (v) => v.name,
         labelOf: (v) => tripItineraryTabLabel(l10n, v),
         iconOf: (v) => v.icon,
@@ -79,7 +79,7 @@ extension _ItineraryScreenTabs on _State {
     ),
     child: TripSectionSegments<TripItineraryView>(
       keyPrefix: 'itinerary',
-      values: tripItineraryTabs,
+      values: tripItineraryTabsFor(MediaQuery.sizeOf(context).width),
       codeOf: (v) => v.name,
       labelOf: (v) => tripItineraryTabLabel(l10n, v),
       iconOf: (v) => v.icon,

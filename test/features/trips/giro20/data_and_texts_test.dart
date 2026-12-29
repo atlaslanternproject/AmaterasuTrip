@@ -244,7 +244,11 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(find.byKey(const Key('itinerary-edit-i1')), shown);
-          expect(find.byKey(const Key('itinerary-delete-i1')), shown);
+          // Giro 20 (S57): the bin moved to the info window.
+          expect(
+            find.byKey(const Key('itinerary-delete-i1')),
+            amaterasuPuntiMinoriEnabled ? findsNothing : shown,
+          );
         });
 
         testWidgets('Note, ${role.name}', (tester) async {

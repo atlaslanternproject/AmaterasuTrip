@@ -38,6 +38,7 @@ import 'trip_itinerary_editor.dart';
 import 'trip_itinerary_filters.dart';
 import 'trip_itinerary_new_element.dart';
 import 'trip_itinerary_view.dart';
+import 'trip_itinerary_delete_confirm.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_fit_row.dart';
 part 'trip_itinerary_screen_actions.dart';
@@ -128,11 +129,14 @@ class _State extends ConsumerState<TripItineraryScreen> {
     ];
     final f = _filters.value;
     final today = TripItineraryLogic.dateOnly(DateTime.now());
-    final view =
-        _view ??
-        (days.contains(today)
-            ? TripItineraryView.day
-            : TripItineraryView.timeline);
+    // Giro 20 (S55): no Mappa view where the map has its own column.
+    final view = tripItineraryViewFor(
+      MediaQuery.sizeOf(context).width,
+      _view ??
+          (days.contains(today)
+              ? TripItineraryView.day
+              : TripItineraryView.timeline),
+    );
     Future<void> add() => _add(
       repo: repo,
       days: days,
