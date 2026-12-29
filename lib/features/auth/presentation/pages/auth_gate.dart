@@ -60,9 +60,7 @@ class _AuthGateState extends ConsumerState<AuthGate> {
           future: SharedPreferences.getInstance(),
           builder: (context, snapshot) {
             if (!snapshot.hasData) {
-              return const Scaffold(
-                body: Center(child: AmaterasuLoader()),
-              );
+              return const Scaffold(body: Center(child: AmaterasuLoader()));
             }
 
             final prefs = snapshot.data!;
@@ -138,9 +136,7 @@ class _AuthGateState extends ConsumerState<AuthGate> {
               });
             }
 
-            return const Scaffold(
-              body: Center(child: AmaterasuLoader()),
-            );
+            return const Scaffold(body: Center(child: AmaterasuLoader()));
           },
         );
       },

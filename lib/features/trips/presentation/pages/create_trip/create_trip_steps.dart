@@ -171,7 +171,10 @@ extension _CreateTripSteps on _CreateTripPageState {
 
   Future<void> _addCity() async {
     final place = await Navigator.of(context).push<TripDestination>(
-      MaterialPageRoute(builder: (context) => const TripDestinationPage()),
+      MaterialPageRoute(
+        builder: (context) =>
+            TripDestinationPage(citiesOnly: amaterasuModuliChiariEnabled),
+      ),
     );
     if (!mounted || place == null) return;
     _set(() => _otherPlaces.add(place));

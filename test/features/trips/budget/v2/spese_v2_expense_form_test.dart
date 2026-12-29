@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_expense_form.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_split.dart';
@@ -125,6 +126,12 @@ void main() {
     expect(find.byKey(const Key('spese-v2-amount')), findsOneWidget);
     await tester.tap(find.byKey(const Key('spese-v2-step-next')));
     await tester.pumpAndSettle();
+    // Giro 20 (punto 28): Avanti now stops on the step with the amount.
+    if (amaterasuModuliChiariEnabled) {
+      expect(find.byKey(const Key('spese-v2-amount')), findsOneWidget);
+      expect(api.createdExpenses, isEmpty);
+      return;
+    }
     expect(find.byKey(const Key('spese-v2-status-paid')), findsOneWidget);
     await tester.tap(find.byKey(const Key('spese-v2-status-planned')));
     await tester.tap(find.byKey(const Key('spese-v2-step-next')));

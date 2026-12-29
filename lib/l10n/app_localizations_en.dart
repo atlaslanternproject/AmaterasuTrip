@@ -15,10 +15,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountRecoveryStatus => 'In development';
 
   @override
-  String get accountRecoveryStatusTitle => 'Encrypted recovery is not yet active';
+  String get accountRecoveryStatusTitle =>
+      'Encrypted recovery is not yet active';
 
   @override
-  String get accountRecoveryStatusDescription => 'This feature is being developed. No backup of your data has been created through this screen.';
+  String get accountRecoveryStatusDescription =>
+      'This feature is being developed. No backup of your data has been created through this screen.';
 
   @override
   String get accountRecoverySectionTitle => 'How it will work';
@@ -27,34 +29,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountRecoveryCodeTitle => 'Personal recovery code';
 
   @override
-  String get accountRecoveryCodeDescription => 'You will be able to generate a recovery code and keep it somewhere safe.';
+  String get accountRecoveryCodeDescription =>
+      'You will be able to generate a recovery code and keep it somewhere safe.';
 
   @override
   String get accountRecoveryStorageTitle => 'Protected data';
 
   @override
-  String get accountRecoveryStorageDescription => 'The code will help recover keys for data your account is still allowed to access.';
+  String get accountRecoveryStorageDescription =>
+      'The code will help recover keys for data your account is still allowed to access.';
 
   @override
   String get accountRecoveryDeviceTitle => 'New device';
 
   @override
-  String get accountRecoveryDeviceDescription => 'Security checks will be required before a new device can be authorised.';
+  String get accountRecoveryDeviceDescription =>
+      'Security checks will be required before a new device can be authorised.';
 
   @override
-  String get accountRecoveryNotice => 'Password recovery and encrypted data recovery are two different processes.';
+  String get accountRecoveryNotice =>
+      'Password recovery and encrypted data recovery are two different processes.';
 
   @override
   String get webMediaCameraTitle => 'Open the camera?';
 
   @override
-  String get webMediaCameraBody => 'Amaterasu will open the camera if supported by your browser. Otherwise, you can choose an image from your device. No photo will be used without your choice.';
+  String get webMediaCameraBody =>
+      'Amaterasu will open the camera if supported by your browser. Otherwise, you can choose an image from your device. No photo will be used without your choice.';
 
   @override
   String get webMediaGalleryTitle => 'Select a photo?';
 
   @override
-  String get webMediaGalleryBody => 'You can choose a photo from your device. Amaterasu will only use the file you select, without accessing your entire gallery.';
+  String get webMediaGalleryBody =>
+      'You can choose a photo from your device. Amaterasu will only use the file you select, without accessing your entire gallery.';
 
   @override
   String get webMediaContinue => 'Continue';
@@ -72,7 +80,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authContinueGoogle => 'Continue with Google';
 
   @override
-  String get authRegisterSubtitle => 'Free. We only ask for a username, an email and a password.';
+  String get authRegisterSubtitle =>
+      'Free. We only ask for a username, an email and a password.';
 
   @override
   String get authPasswordHint => 'Password';
@@ -87,7 +96,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCancel => 'Cancel';
 
   @override
-  String get authPasswordResetEmailSent => 'We\'ve sent you an email to reset your password. Check your inbox and, if you can\'t find it, your Spam or Junk folder.';
+  String get authPasswordResetEmailSent =>
+      'We\'ve sent you an email to reset your password. Check your inbox and, if you can\'t find it, your Spam or Junk folder.';
 
   @override
   String get authContinue => 'Continue';
@@ -108,13 +118,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authNoAccountRegister => 'Don\'t have an account? Register';
 
   @override
-  String get authLoginErrorUserNotFound => 'No traveler found with these credentials.';
+  String get authLoginErrorUserNotFound =>
+      'No traveler found with these credentials.';
 
   @override
-  String get authLoginErrorWrongPassword => 'The password you entered is incorrect.';
+  String get authLoginErrorWrongPassword =>
+      'The password you entered is incorrect.';
 
   @override
-  String get authLoginErrorInvalidEmail => 'This email doesn\'t seem to be valid.';
+  String get authLoginErrorInvalidEmail =>
+      'This email doesn\'t seem to be valid.';
 
   @override
   String get authLoginErrorGeneric => 'Access denied. Try again.';
@@ -141,16 +154,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authRegisterPasswordsMismatch => 'The passwords do not match.';
 
   @override
-  String get authRegisterEmailAlreadyInUse => 'An account already exists with this email address.';
+  String get authRegisterEmailAlreadyInUse =>
+      'An account already exists with this email address.';
 
   @override
   String get authRegisterWeakPassword => 'The password you chose is too weak.';
 
   @override
-  String get authRegisterInvalidEmail => 'The email address you entered is not valid.';
+  String get authRegisterInvalidEmail =>
+      'The email address you entered is not valid.';
 
   @override
-  String get authRegisterGenericError => 'Unable to complete registration. Please try again.';
+  String get authRegisterGenericError =>
+      'Unable to complete registration. Please try again.';
 
   @override
   String get authAlreadyHaveAccountSignIn => 'Already have an account? Sign in';
@@ -165,16 +181,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authRetry => 'Try again';
 
   @override
-  String get authVerifyEmailNotVerified => 'Your email address has not been verified yet. Check your inbox and, if you can\'t find the email, your Spam or Junk folder.';
+  String get authVerifyEmailNotVerified =>
+      'Your email address has not been verified yet. Check your inbox and, if you can\'t find the email, your Spam or Junk folder.';
 
   @override
-  String get authVerifyEmailSent => 'Verification email sent. Check your inbox and, if you can\'t find it, your Spam or Junk folder.';
+  String get authVerifyEmailSent =>
+      'Verification email sent. Check your inbox and, if you can\'t find it, your Spam or Junk folder.';
 
   @override
   String get authVerifyEmailTitle => 'Verify your email address';
 
   @override
-  String get authVerifyEmailDescription => 'We sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.\n\nIf you don\'t find it, check your Spam or Junk folder!';
+  String get authVerifyEmailDescription =>
+      'We sent a verification email to your address.\n\nOpen it and confirm your account before entering the Tavern.\n\nIf you don\'t find it, check your Spam or Junk folder!';
 
   @override
   String get authVerifyEmailConfirmed => 'I\'ve verified it';
@@ -191,7 +210,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get authVerifyHikari => 'If you can’t find it, look in Spam or Promotions too.';
+  String get authVerifyHikari =>
+      'If you can’t find it, look in Spam or Promotions too.';
 
   @override
   String get authVerifyContinue => 'I’ve verified, continue';
@@ -217,16 +237,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createUsernameRequired => 'Enter a username';
 
   @override
-  String get createUsernameGoogleUserNotFound => 'Google user not found. Try again';
+  String get createUsernameGoogleUserNotFound =>
+      'Google user not found. Try again';
 
   @override
-  String get createUsernameAlreadyTaken => 'This username is already in use. Choose another one.';
+  String get createUsernameAlreadyTaken =>
+      'This username is already in use. Choose another one.';
 
   @override
   String get createUsernameAsk => 'What should we call you?';
 
   @override
-  String get createUsernameOnlyThis => 'Other travellers will only see this name. Never your full name.';
+  String get createUsernameOnlyThis =>
+      'Other travellers will only see this name. Never your full name.';
 
   @override
   String get createUsernameLabel => 'Username';
@@ -241,7 +264,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createUsernameTaken => 'Already taken';
 
   @override
-  String get createUsernameHikari => 'Nice to meet you! I’m Hikari, I’ll travel with you.';
+  String get createUsernameHikari =>
+      'Nice to meet you! I’m Hikari, I’ll travel with you.';
 
   @override
   String get createUsernameStart => 'Start';
@@ -272,14 +296,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsLanguageName(String languageCode) {
-    String _temp0 = intl.Intl.selectLogic(
-      languageCode,
-      {
-        'it': 'Italian',
-        'en': 'English',
-        'other': 'Language',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(languageCode, {
+      'it': 'Italian',
+      'en': 'English',
+      'other': 'Language',
+    });
     return '$_temp0';
   }
 
@@ -299,7 +320,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get settingsAccountSubtitle => 'Manage your account, password and data';
+  String get settingsAccountSubtitle =>
+      'Manage your account, password and data';
 
   @override
   String get settingsLanguageSubtitle => 'Choose the app language';
@@ -308,7 +330,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsProfileSubtitle => 'Personalize your profile';
 
   @override
-  String get settingsPrivacySubtitle => 'Policy, permissions, consents, export and compliance';
+  String get settingsPrivacySubtitle =>
+      'Policy, permissions, consents, export and compliance';
 
   @override
   String get settingsDataSyncSubtitle => 'Manage data and synchronization';
@@ -349,7 +372,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageSystem => 'Same as the system';
 
   @override
-  String get languageNote => 'Only the language of the texts changes. Date format and display currency are chosen in Appearance.';
+  String get languageNote =>
+      'Only the language of the texts changes. Date format and display currency are chosen in Appearance.';
 
   @override
   String get licensesSearch => 'Search a library';
@@ -361,10 +385,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineTitle => 'No connection.';
 
   @override
-  String get offlineBody => 'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.';
+  String get offlineBody =>
+      'What you have already opened stays readable. Changes are sent when the connection is back; expenses need the connection.';
 
   @override
-  String get infoHikari => 'Hi! Here you find what is new in every version. When a new one comes out, I will show it to you.';
+  String get infoHikari =>
+      'Hi! Here you find what is new in every version. When a new one comes out, I will show it to you.';
 
   @override
   String get infoHistory => 'Version history';
@@ -466,7 +492,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLinkedAccountsSubtitle => 'Manage your linked accounts';
 
   @override
-  String get accountGoogleManaged => 'You sign in with Google: change it in your Google account';
+  String get accountGoogleManaged =>
+      'You sign in with Google: change it in your Google account';
 
   @override
   String accountSignInWith(String ways) {
@@ -489,7 +516,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDelete => 'Delete account';
 
   @override
-  String get accountDeleteDescription => 'Deleting your account is permanent and will remove the associated data.';
+  String get accountDeleteDescription =>
+      'Deleting your account is permanent and will remove the associated data.';
 
   @override
   String get accountLogout => 'Sign out';
@@ -498,43 +526,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountEmailCurrentPassword => 'Current password';
 
   @override
-  String get accountEmailVerificationSent => 'Verification email sent. Also check your Spam or Junk folder.';
+  String get accountEmailVerificationSent =>
+      'Verification email sent. Also check your Spam or Junk folder.';
 
   @override
-  String get accountEmailVerifiedDescription => 'Your email address is verified.';
+  String get accountEmailVerifiedDescription =>
+      'Your email address is verified.';
 
   @override
-  String get accountEmailChangeDescription => 'Change the email address associated with your account.';
+  String get accountEmailChangeDescription =>
+      'Change the email address associated with your account.';
 
   @override
   String get accountEmailUnavailable => 'Email address unavailable';
 
   @override
-  String get accountEmailErrorInvalidPassword => 'The current password is incorrect.';
+  String get accountEmailErrorInvalidPassword =>
+      'The current password is incorrect.';
 
   @override
-  String get accountEmailErrorAlreadyInUse => 'This email address is already associated with an account.';
+  String get accountEmailErrorAlreadyInUse =>
+      'This email address is already associated with an account.';
 
   @override
   String get accountEmailErrorInvalidEmail => 'Enter a valid email address.';
 
   @override
-  String get accountEmailErrorRecentLogin => 'For security reasons, please sign in again and try again.';
+  String get accountEmailErrorRecentLogin =>
+      'For security reasons, please sign in again and try again.';
 
   @override
-  String get accountEmailErrorTooManyRequests => 'Too many requests have been made. Please try again later.';
+  String get accountEmailErrorTooManyRequests =>
+      'Too many requests have been made. Please try again later.';
 
   @override
   String get accountEmailErrorUserNotFound => 'The account could not be found.';
 
   @override
-  String get accountEmailErrorGeneric => 'The operation could not be completed.';
+  String get accountEmailErrorGeneric =>
+      'The operation could not be completed.';
 
   @override
   String get cancel => 'Cancel';
 
   @override
-  String get accountEmailChangeLogoutWarning => 'After changing your email address, you will be signed out for security reasons. You will need to sign in again with your new email address.';
+  String get accountEmailChangeLogoutWarning =>
+      'After changing your email address, you will be signed out for security reasons. You will need to sign in again with your new email address.';
 
   @override
   String get accountEmailChangeContinue => 'Continue';
@@ -543,7 +580,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLogoutTitle => 'Log out of Amaterasu Trip?';
 
   @override
-  String get accountLogoutDescription => 'Your session will be closed on this device.';
+  String get accountLogoutDescription =>
+      'Your session will be closed on this device.';
 
   @override
   String get accountLogoutStay => 'Stay';
@@ -552,10 +590,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLogoutConfirm => 'Log out';
 
   @override
-  String get accountPasswordChangeDescription => 'Change the password associated with your account';
+  String get accountPasswordChangeDescription =>
+      'Change the password associated with your account';
 
   @override
-  String get accountPasswordRecoverSubtitle => 'Send an email to reset your password';
+  String get accountPasswordRecoverSubtitle =>
+      'Send an email to reset your password';
 
   @override
   String get accountPasswordCurrent => 'Current password';
@@ -584,46 +624,57 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get accountPasswordResetSent => 'Password recovery email sent. Check your inbox and also your Spam or Junk folder.';
+  String get accountPasswordResetSent =>
+      'Password recovery email sent. Check your inbox and also your Spam or Junk folder.';
 
   @override
-  String get accountPasswordManagedByProvider => 'This account does not use an Amaterasu Trip password. Your password is managed by the provider you used to sign in.';
+  String get accountPasswordManagedByProvider =>
+      'This account does not use an Amaterasu Trip password. Your password is managed by the provider you used to sign in.';
 
   @override
   String get accountPasswordErrorEmptyFields => 'Please fill in all fields.';
 
   @override
-  String get accountPasswordErrorWeak => 'The new password must be at least 6 characters long.';
+  String get accountPasswordErrorWeak =>
+      'The new password must be at least 6 characters long.';
 
   @override
   String get accountPasswordErrorMismatch => 'The new passwords do not match.';
 
   @override
-  String get accountPasswordErrorSamePassword => 'The new password must be different from your current password.';
+  String get accountPasswordErrorSamePassword =>
+      'The new password must be different from your current password.';
 
   @override
-  String get accountPasswordErrorWrongCurrent => 'The current password is incorrect.';
+  String get accountPasswordErrorWrongCurrent =>
+      'The current password is incorrect.';
 
   @override
-  String get accountPasswordErrorRecentLogin => 'For security reasons, please sign in again and try again.';
+  String get accountPasswordErrorRecentLogin =>
+      'For security reasons, please sign in again and try again.';
 
   @override
-  String get accountPasswordErrorTooManyRequests => 'Too many requests have been made. Please try again later.';
+  String get accountPasswordErrorTooManyRequests =>
+      'Too many requests have been made. Please try again later.';
 
   @override
-  String get accountPasswordErrorUserNotFound => 'The account could not be found.';
+  String get accountPasswordErrorUserNotFound =>
+      'The account could not be found.';
 
   @override
-  String get accountPasswordErrorNoEmail => 'No email address is available for this account.';
+  String get accountPasswordErrorNoEmail =>
+      'No email address is available for this account.';
 
   @override
-  String get accountPasswordErrorGeneric => 'The operation could not be completed.';
+  String get accountPasswordErrorGeneric =>
+      'The operation could not be completed.';
 
   @override
   String get accountDeleteIntro => 'Permanently delete your Amaterasu account.';
 
   @override
-  String get accountDeleteWarning => 'This action is irreversible. The data associated with your account will be removed and cannot be recovered.';
+  String get accountDeleteWarning =>
+      'This action is irreversible. The data associated with your account will be removed and cannot be recovered.';
 
   @override
   String get accountDeleteButton => 'Delete account';
@@ -632,16 +683,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteDialogTitle => 'Delete account';
 
   @override
-  String get accountDeleteDialogIntro => 'You are about to permanently delete your Amaterasu account.';
+  String get accountDeleteDialogIntro =>
+      'You are about to permanently delete your Amaterasu account.';
 
   @override
-  String get accountDeleteDialogData => 'Your account\'s personal data will be deleted and, in the trips where you are a traveller, your notes, personal checklists and private budget; shared expenses stay with your name.';
+  String get accountDeleteDialogData =>
+      'Your account\'s personal data will be deleted and, in the trips where you are a traveller, your notes, personal checklists and private budget; shared expenses stay with your name.';
 
   @override
-  String get accountDeleteDialogIrreversible => 'This action is irreversible and deleted data cannot be recovered.';
+  String get accountDeleteDialogIrreversible =>
+      'This action is irreversible and deleted data cannot be recovered.';
 
   @override
-  String get accountDeleteDialogConfirmation => 'I understand that the deletion is permanent.';
+  String get accountDeleteDialogConfirmation =>
+      'I understand that the deletion is permanent.';
 
   @override
   String get accountDeleteTypeWord => 'DELETE';
@@ -664,7 +719,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteReauthenticationTitle => 'Confirm your identity';
 
   @override
-  String get accountDeleteReauthenticationPasswordDescription => 'To continue deleting your account, enter your current password.';
+  String get accountDeleteReauthenticationPasswordDescription =>
+      'To continue deleting your account, enter your current password.';
 
   @override
   String get accountDeleteReauthenticationPasswordLabel => 'Current password';
@@ -673,31 +729,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteReauthenticationConfirm => 'Confirm';
 
   @override
-  String get accountDeleteReauthenticationWrongPassword => 'The password you entered is incorrect.';
+  String get accountDeleteReauthenticationWrongPassword =>
+      'The password you entered is incorrect.';
 
   @override
-  String get accountDeleteReauthenticationCancelled => 'Identity verification was cancelled.';
+  String get accountDeleteReauthenticationCancelled =>
+      'Identity verification was cancelled.';
 
   @override
-  String get accountDeleteReauthenticationGoogleMismatch => 'You must use the same Google account linked to Amaterasu.';
+  String get accountDeleteReauthenticationGoogleMismatch =>
+      'You must use the same Google account linked to Amaterasu.';
 
   @override
-  String get accountDeleteReauthenticationFailed => 'We could not verify your identity. Please try again.';
+  String get accountDeleteReauthenticationFailed =>
+      'We could not verify your identity. Please try again.';
 
   @override
-  String get accountDeleteReauthenticationUnsupported => 'This sign-in method is not yet supported for identity verification.';
+  String get accountDeleteReauthenticationUnsupported =>
+      'This sign-in method is not yet supported for identity verification.';
 
   @override
-  String get accountDeleteError => 'We could not complete the account deletion. No further data will be deleted. Please try again.';
+  String get accountDeleteError =>
+      'We could not complete the account deletion. No further data will be deleted. Please try again.';
 
   @override
-  String get accountDeleteBlockedByTrips => 'Before deleting your account, delete the trips you organise. You will leave the other trips automatically.';
+  String get accountDeleteBlockedByTrips =>
+      'Before deleting your account, delete the trips you organise. You will leave the other trips automatically.';
 
   @override
   String get privacyTitle => 'Privacy and legal';
 
   @override
-  String get privacyIntro => 'Learn how Amaterasu manages your data, app permissions and privacy choices.';
+  String get privacyIntro =>
+      'Learn how Amaterasu manages your data, app permissions and privacy choices.';
 
   @override
   String get privacyGroupConsents => 'Consents and permissions';
@@ -712,19 +776,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyDataTitle => 'Privacy Policy';
 
   @override
-  String get privacyDataSubtitle => 'Learn what data Amaterasu uses and how it is managed.';
+  String get privacyDataSubtitle =>
+      'Learn what data Amaterasu uses and how it is managed.';
 
   @override
   String get privacyPermissionsTitle => 'Permissions';
 
   @override
-  String get privacyPermissionsSubtitle => 'Information about permissions the app may request.';
+  String get privacyPermissionsSubtitle =>
+      'Information about permissions the app may request.';
 
   @override
   String get privacyConsentTitle => 'Consent';
 
   @override
-  String get privacyConsentSubtitle => 'Learn how consent and optional features are managed.';
+  String get privacyConsentSubtitle =>
+      'Learn how consent and optional features are managed.';
 
   @override
   String get privacyExportTitle => 'Data export';
@@ -733,52 +800,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportSubtitle => 'Download a copy of your data in a file.';
 
   @override
-  String get privacyPermissionsIntro => 'Amaterasu is a website: it asks the browser for a permission only when you use the feature that needs it, never on opening.';
+  String get privacyPermissionsIntro =>
+      'Amaterasu is a website: it asks the browser for a permission only when you use the feature that needs it, never on opening.';
 
   @override
   String get privacyPermissionsNotificationsTitle => 'Notifications';
 
   @override
-  String get privacyPermissionsNotificationsBody => 'Amaterasu does not send notifications today and does not ask for permission to do so.';
+  String get privacyPermissionsNotificationsBody =>
+      'Amaterasu does not send notifications today and does not ask for permission to do so.';
 
   @override
   String get privacyPermissionsMediaTitle => 'Photos and media';
 
   @override
-  String get privacyPermissionsMediaBody => 'You choose photos and documents from your device. They go to your Google Drive, in the trip folder, with the Google drive.file permission: the app only sees files it created or that you picked, not the rest of your Drive.';
+  String get privacyPermissionsMediaBody =>
+      'You choose photos and documents from your device. They go to your Google Drive, in the trip folder, with the Google drive.file permission: the app only sees files it created or that you picked, not the rest of your Drive.';
 
   @override
   String get privacyPermissionsLocationTitle => 'Location';
 
   @override
-  String get privacyPermissionsLocationBody => 'Location is used only when you tap \"Near me\" in the Map: the browser asks for permission, the position is used to show nearby places and is not saved.';
+  String get privacyPermissionsLocationBody =>
+      'Location is used only when you tap \"Near me\" in the Map: the browser asks for permission, the position is used to show nearby places and is not saved.';
 
   @override
-  String get privacyConsentIntro => 'Features required for account operation do not involve marketing consent. Any optional feature requiring specific consent will be presented separately.';
+  String get privacyConsentIntro =>
+      'Features required for account operation do not involve marketing consent. Any optional feature requiring specific consent will be presented separately.';
 
   @override
   String get privacyConsentRequiredTitle => 'Required services';
 
   @override
-  String get privacyConsentRequiredBody => 'Authentication and account management use the data required to provide the service requested by the user.';
+  String get privacyConsentRequiredBody =>
+      'Authentication and account management use the data required to provide the service requested by the user.';
 
   @override
   String get privacyConsentOptionalTitle => 'Optional consent';
 
   @override
-  String get privacyConsentOptionalBody => 'Amaterasu does not currently use consent for personalised advertising, marketing or the sale of personal data.';
+  String get privacyConsentOptionalBody =>
+      'Amaterasu does not currently use consent for personalised advertising, marketing or the sale of personal data.';
 
   @override
   String get privacyConsentFutureTitle => 'Future features';
 
   @override
-  String get privacyConsentFutureBody => 'If services requiring optional consent are introduced in the future, you will be able to accept or refuse them separately without affecting consent choices already made.';
+  String get privacyConsentFutureBody =>
+      'If services requiring optional consent are introduced in the future, you will be able to accept or refuse them separately without affecting consent choices already made.';
 
   @override
   String get privacyExportHeading => 'A copy of your data';
 
   @override
-  String get privacyExportBody => 'The file (JSON format) contains your profile, your reports and, for every trip you are part of, the data you see in the app: sections, shared notes and checklists plus your private ones, the expenses you take part in, your private expenses and budget. It is created in the browser and goes through no server: keep it as a backup.';
+  String get privacyExportBody =>
+      'The file (JSON format) contains your profile, your reports and, for every trip you are part of, the data you see in the app: sections, shared notes and checklists plus your private ones, the expenses you take part in, your private expenses and budget. It is created in the browser and goes through no server: keep it as a backup.';
 
   @override
   String get profileUsername => 'Username';
@@ -817,7 +893,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileBioTooLong => 'Your bio can contain up to 200 characters.';
 
   @override
-  String get unsavedChangesTitle => 'Are you sure you want to leave without saving?';
+  String get unsavedChangesTitle =>
+      'Are you sure you want to leave without saving?';
 
   @override
   String get unsavedChangesMessage => 'You have unsaved changes.';
@@ -856,7 +933,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileUsernameChanging => 'Updating...';
 
   @override
-  String get profileEmailReadOnly => 'Your email address can be changed from the Account section.';
+  String get profileEmailReadOnly =>
+      'Your email address can be changed from the Account section.';
 
   @override
   String get profilePhotoCamera => 'Take a photo';
@@ -883,7 +961,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get informationCredits => 'Credits and licenses';
 
   @override
-  String get informationCreditsSubtitle => 'Who develops it, technologies and open source licenses';
+  String get informationCreditsSubtitle =>
+      'Who develops it, technologies and open source licenses';
 
   @override
   String get informationAppName => 'Application name';
@@ -898,7 +977,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get informationOpenSourceLicenses => 'Open-source licences';
 
   @override
-  String get informationOpenSourceLicensesSubtitle => 'View licences for the software used';
+  String get informationOpenSourceLicensesSubtitle =>
+      'View licences for the software used';
 
   @override
   String get informationCreditsDevelopedBy => 'Developed by';
@@ -910,7 +990,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get informationCreditsTechnologies => 'Technologies and services';
 
   @override
-  String get informationCreditsTechnologiesSubtitle => 'Technologies and services used by Amaterasu Trip';
+  String get informationCreditsTechnologiesSubtitle =>
+      'Technologies and services used by Amaterasu Trip';
 
   @override
   String get dataSyncSection => 'Synchronisation';
@@ -922,19 +1003,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataStorageSection => 'Storage';
 
   @override
-  String get dataStorageSectionSubtitle => 'Manage offline data and storage usage';
+  String get dataStorageSectionSubtitle =>
+      'Manage offline data and storage usage';
 
   @override
   String get dataConnectionSection => 'Connection';
 
   @override
-  String get dataConnectionSectionSubtitle => 'Manage how Amaterasu Trip uses your connection';
+  String get dataConnectionSectionSubtitle =>
+      'Manage how Amaterasu Trip uses your connection';
 
   @override
   String get dataSyncEnabled => 'Data synchronisation';
 
   @override
-  String get dataSyncEnabledSubtitle => 'Allow data to synchronise when you are online';
+  String get dataSyncEnabledSubtitle =>
+      'Allow data to synchronise when you are online';
 
   @override
   String get dataSyncNow => 'Sync now';
@@ -958,7 +1042,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataOfflineAvailable => 'Offline data';
 
   @override
-  String get dataOfflineAvailableSubtitle => 'View content saved on this device';
+  String get dataOfflineAvailableSubtitle =>
+      'View content saved on this device';
 
   @override
   String get dataStorageUsed => 'Storage used';
@@ -970,13 +1055,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataManageOffline => 'Manage offline data';
 
   @override
-  String get dataManageOfflineSubtitle => 'Manage content available without an internet connection';
+  String get dataManageOfflineSubtitle =>
+      'Manage content available without an internet connection';
 
   @override
   String get dataClearOffline => 'Clear offline data';
 
   @override
-  String get dataClearOfflineSubtitle => 'Remove already synchronised offline copies from this device';
+  String get dataClearOfflineSubtitle =>
+      'Remove already synchronised offline copies from this device';
 
   @override
   String get dataWifiOnly => 'Sync on Wi-Fi only';
@@ -988,13 +1075,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataMobileData => 'Use mobile data';
 
   @override
-  String get dataMobileDataSubtitle => 'Allow synchronisation over a mobile network';
+  String get dataMobileDataSubtitle =>
+      'Allow synchronisation over a mobile network';
 
   @override
   String get dataAutomaticDownloads => 'Automatic downloads';
 
   @override
-  String get dataAutomaticDownloadsSubtitle => 'Automatically download content available offline';
+  String get dataAutomaticDownloadsSubtitle =>
+      'Automatically download content available offline';
 
   @override
   String get tripsTitle => 'My trips';
@@ -1117,10 +1206,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripStorageRequirementsTitle => 'Complete your trip first';
 
   @override
-  String get createTripStorageRequirementsMessage => 'To configure storage, complete the following first:';
+  String get createTripStorageRequirementsMessage =>
+      'To configure storage, complete the following first:';
 
   @override
-  String get createTripStorageSubtitle => 'Connect Google Drive, OneDrive or Dropbox.';
+  String get createTripStorageSubtitle =>
+      'Connect Google Drive, OneDrive or Dropbox.';
 
   @override
   String get createTripCreate => 'CREATE TRIP';
@@ -1173,7 +1264,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get createTripCoverHint => 'Ready-made covers (theme colours) or your own photo.';
+  String get createTripCoverHint =>
+      'Ready-made covers (theme colours) or your own photo.';
 
   @override
   String get createTripCoverOwn => 'Upload your own photo';
@@ -1203,7 +1295,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripCoverSand => 'Sand';
 
   @override
-  String get createTripFolderHikari => 'Memory photos, receipts, bookings, tickets and PDFs go in the trip’s Google Drive folder. The app only saves the link.';
+  String get createTripFolderHikari =>
+      'Memory photos, receipts, bookings, tickets and PDFs go in the trip’s Google Drive folder. The app only saves the link.';
 
   @override
   String get createTripFolderChoose => 'Choose or create the folder';
@@ -1220,7 +1313,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripCreatedSubtitle => 'Your trip has been created. Invite your travel companions or enter the trip and start organising it.';
+  String get tripCreatedSubtitle =>
+      'Your trip has been created. Invite your travel companions or enter the trip and start organising it.';
 
   @override
   String get tripCreatedInviteTravellers => 'Invite travellers';
@@ -1247,7 +1341,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripCreatedImportant => 'Shall we start with the important things?';
+  String get tripCreatedImportant =>
+      'Shall we start with the important things?';
 
   @override
   String get tripCreatedInviteHint => 'A link to send to the group';
@@ -1289,7 +1384,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreRestaurants => 'Restaurants';
 
   @override
-  String get tripMoreRestaurantsSubtitle => 'Organise restaurants and places to eat';
+  String get tripMoreRestaurantsSubtitle =>
+      'Organise restaurants and places to eat';
 
   @override
   String get tripMoreHotels => 'Hotels and accommodation';
@@ -1319,13 +1415,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreSavedPlaces => 'Saved places';
 
   @override
-  String get tripMoreSavedPlacesSubtitle => 'Keep useful places for your trip together';
+  String get tripMoreSavedPlacesSubtitle =>
+      'Keep useful places for your trip together';
 
   @override
   String get tripMoreMemories => 'Memories';
 
   @override
-  String get tripMoreMemoriesSubtitle => 'Photos, videos and moments from your trip';
+  String get tripMoreMemoriesSubtitle =>
+      'Photos, videos and moments from your trip';
 
   @override
   String get tripMoreNotes => 'Notes';
@@ -1337,7 +1435,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreSettings => 'Trip settings';
 
   @override
-  String get tripMoreSettingsSubtitle => 'Manage trip information, privacy and options';
+  String get tripMoreSettingsSubtitle =>
+      'Manage trip information, privacy and options';
 
   @override
   String get tripRestaurantsTitle => 'Restaurants';
@@ -1376,25 +1475,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripSettingsInformation => 'Information';
 
   @override
-  String get tripSettingsInformationSubtitle => 'Name, destination, dates and trip details';
+  String get tripSettingsInformationSubtitle =>
+      'Name, destination, dates and trip details';
 
   @override
   String get tripSettingsTravellers => 'Travellers';
 
   @override
-  String get tripSettingsTravellersSubtitle => 'Manage travellers, invitations and roles';
+  String get tripSettingsTravellersSubtitle =>
+      'Manage travellers, invitations and roles';
 
   @override
   String get tripSettingsPrivacy => 'Privacy and sharing';
 
   @override
-  String get tripSettingsPrivacySubtitle => 'Manage trip visibility and sharing';
+  String get tripSettingsPrivacySubtitle =>
+      'Manage trip visibility and sharing';
 
   @override
   String get tripSettingsManagement => 'Trip management';
 
   @override
-  String get tripSettingsManagementSubtitle => 'Trip status, archiving, duplication and deletion';
+  String get tripSettingsManagementSubtitle =>
+      'Trip status, archiving, duplication and deletion';
 
   @override
   String get tripSettingsInformationShort => 'Name, dates, destination, cover';
@@ -1406,10 +1509,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripSettingsPrivacyShort => 'Access, invite link, archive';
 
   @override
-  String get tripSettingsManagementShort => 'Status, archive, duplicate, delete';
+  String get tripSettingsManagementShort =>
+      'Status, archive, duplicate, delete';
 
   @override
-  String get tripPrivacyIntro => 'Control access, invitations and sharing for this trip.';
+  String get tripPrivacyIntro =>
+      'Control access, invitations and sharing for this trip.';
 
   @override
   String get tripPrivacyAccess => 'Trip access';
@@ -1421,25 +1526,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripPrivacyTravellers => 'Travellers';
 
   @override
-  String get tripPrivacyTravellersSubtitle => 'View and manage trip participants';
+  String get tripPrivacyTravellersSubtitle =>
+      'View and manage trip participants';
 
   @override
   String get tripPrivacyRoles => 'Roles and permissions';
 
   @override
-  String get tripManagementLoadError => 'Unable to load trip management information.';
+  String get tripManagementLoadError =>
+      'Unable to load trip management information.';
 
   @override
   String get tripManagementDuplicate => 'Duplicate trip';
 
   @override
-  String get tripManagementDuplicateSubtitle => 'Copies name, dates, destination and bucket list';
+  String get tripManagementDuplicateSubtitle =>
+      'Copies name, dates, destination and bucket list';
 
   @override
   String get tripManagementDelete => 'Delete trip';
 
   @override
-  String get tripManagementDeleteSubtitle => 'Permanently delete the trip data from Amaterasu; personal cloud files remain untouched';
+  String get tripManagementDeleteSubtitle =>
+      'Permanently delete the trip data from Amaterasu; personal cloud files remain untouched';
 
   @override
   String get tripMapTitle => 'Map';
@@ -1451,13 +1560,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersTitle => 'Travellers';
 
   @override
-  String get tripTravellersSubtitle => 'View the people taking part in the trip';
+  String get tripTravellersSubtitle =>
+      'View the people taking part in the trip';
 
   @override
   String get tripMapSubtitle => 'View and organise places for your trip';
 
   @override
-  String get tripExpensesSubtitle => 'Manage expenses, splits and reimbursements';
+  String get tripExpensesSubtitle =>
+      'Manage expenses, splits and reimbursements';
 
   @override
   String get tripOverviewNotFound => 'Trip not found';
@@ -1517,13 +1628,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get destinationPickerNoResults => 'No destinations found';
 
   @override
-  String get destinationGenericError => 'The search could not be completed. Please try again.';
+  String get destinationGenericError =>
+      'The search could not be completed. Please try again.';
 
   @override
   String get destinationMapResolving => 'Identifying location...';
 
   @override
-  String get destinationMapNoPlace => 'No geographic location was found at this point.';
+  String get destinationMapNoPlace =>
+      'No geographic location was found at this point.';
 
   @override
   String get destinationMapTapToExplore => 'Tap the map to explore';
@@ -1544,13 +1657,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripCloudHeading => 'Where would you like to keep your memories?';
 
   @override
-  String get tripCloudDescription => 'Connect your cloud service. Amaterasu will create the trip folder inside the main folder you choose.';
+  String get tripCloudDescription =>
+      'Connect your cloud service. Amaterasu will create the trip folder inside the main folder you choose.';
 
   @override
   String get tripCloudGoogleDrive => 'Google Drive';
 
   @override
-  String get tripCloudGoogleDriveSubtitle => 'Connect Drive and choose the main folder';
+  String get tripCloudGoogleDriveSubtitle =>
+      'Connect Drive and choose the main folder';
 
   @override
   String get tripCloudOneDrive => 'OneDrive';
@@ -1562,31 +1677,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripCloudProviderComingSoon => 'Setup coming soon';
 
   @override
-  String get tripCloudPrivacyNote => 'Amaterasu will only request access required for files and folders used with the app.';
+  String get tripCloudPrivacyNote =>
+      'Amaterasu will only request access required for files and folders used with the app.';
 
   @override
-  String get tripCloudGoogleDriveLocationTitle => 'Where should the archive be created?';
+  String get tripCloudGoogleDriveLocationTitle =>
+      'Where should the archive be created?';
 
   @override
-  String get tripCloudGoogleDriveLocationDescription => 'Choose My Drive or a specific folder. The trip folder will only be created when you create the trip.';
+  String get tripCloudGoogleDriveLocationDescription =>
+      'Choose My Drive or a specific folder. The trip folder will only be created when you create the trip.';
 
   @override
   String get tripCloudGoogleDriveRoot => 'My Drive';
 
   @override
-  String get tripCloudGoogleDriveRootSubtitle => 'Create the trip folder directly in your Drive';
+  String get tripCloudGoogleDriveRootSubtitle =>
+      'Create the trip folder directly in your Drive';
 
   @override
   String get tripCloudGoogleDriveChooseFolder => 'Choose a folder';
 
   @override
-  String get tripCloudGoogleDriveChooseFolderSubtitle => 'Open Google Drive and select the parent folder';
+  String get tripCloudGoogleDriveChooseFolderSubtitle =>
+      'Open Google Drive and select the parent folder';
 
   @override
-  String get tripCloudGoogleDriveError => 'Google Drive could not be configured. Please try again.';
+  String get tripCloudGoogleDriveError =>
+      'Google Drive could not be configured. Please try again.';
 
   @override
-  String get createTripCreationError => 'The trip could not be created. Please try again.';
+  String get createTripCreationError =>
+      'The trip could not be created. Please try again.';
 
   @override
   String get tripManagementDeleteTitle => 'Delete trip?';
@@ -1598,7 +1720,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementCancel => 'Cancel';
 
   @override
-  String get tripManagementOperationError => 'The operation failed. Please try again.';
+  String get tripManagementOperationError =>
+      'The operation failed. Please try again.';
 
   @override
   String get tripInformationSectionTitle => 'Trip information';
@@ -1634,7 +1757,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripInformationUpdated => 'Trip information updated.';
 
   @override
-  String get tripInformationUpdateError => 'Unable to update the trip information.';
+  String get tripInformationUpdateError =>
+      'Unable to update the trip information.';
 
   @override
   String get tripInviteAppBarTitle => 'Trip invitation';
@@ -1646,19 +1770,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripInviteInvited => 'You are invited';
 
   @override
-  String get tripInviteHikari => 'Come in and you will find the group’s itinerary, stays and bucket list.';
+  String get tripInviteHikari =>
+      'Come in and you will find the group’s itinerary, stays and bucket list.';
 
   @override
   String get tripInviteJoin => 'Ask to join';
 
   @override
-  String get tripInviteOnlyUsername => 'The others will only see your username.';
+  String get tripInviteOnlyUsername =>
+      'The others will only see your username.';
 
   @override
   String get tripInviteUnavailableTitle => 'Invitation unavailable';
 
   @override
-  String get tripInviteUnavailableBody => 'The link may be invalid, revoked or replaced by a newer invitation.';
+  String get tripInviteUnavailableBody =>
+      'The link may be invalid, revoked or replaced by a newer invitation.';
 
   @override
   String get tripInviteRetry => 'Try again';
@@ -1674,16 +1801,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripCreatedInviteError => 'The invitation could not be prepared. Please try again.';
+  String get tripCreatedInviteError =>
+      'The invitation could not be prepared. Please try again.';
 
   @override
-  String get tripTravellersSettingsIntro => 'Manage trip participants, invitations and profiles.';
+  String get tripTravellersSettingsIntro =>
+      'Manage trip participants, invitations and profiles.';
 
   @override
   String get tripTravellersInvite => 'Invite traveller';
 
   @override
-  String get tripTravellersInviteSubtitle => 'Copy or share the link: whoever opens it asks to join';
+  String get tripTravellersInviteSubtitle =>
+      'Copy or share the link: whoever opens it asks to join';
 
   @override
   String get tripTravellersParticipants => 'Participants';
@@ -1700,7 +1830,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripTravellersEmpty => 'There are no participants in this trip yet.';
+  String get tripTravellersEmpty =>
+      'There are no participants in this trip yet.';
 
   @override
   String get tripTravellersLoadError => 'Unable to load trip participants.';
@@ -1726,7 +1857,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripTravellersSensitiveDataNotice => 'The trip profile contains organisational information, such as Internet connectivity and baggage preferences. Answers are visible to trip participants and can be updated by the person they belong to.';
+  String get tripTravellersSensitiveDataNotice =>
+      'The trip profile contains organisational information, such as Internet connectivity and baggage preferences. Answers are visible to trip participants and can be updated by the person they belong to.';
 
   @override
   String get tripTravellersCopyInvite => 'Copy invitation link';
@@ -1744,7 +1876,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersInviteCopied => 'Invitation link copied.';
 
   @override
-  String get tripTravellersInviteRegenerated => 'A new invitation link has been generated. The previous link is no longer valid.';
+  String get tripTravellersInviteRegenerated =>
+      'A new invitation link has been generated. The previous link is no longer valid.';
 
   @override
   String get tripTravellersInviteRevoked => 'Invitation link revoked.';
@@ -1753,7 +1886,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersRevokeInviteTitle => 'Revoke the invitation link?';
 
   @override
-  String get tripTravellersRevokeInviteBody => 'Anyone with the current link will no longer be able to use it to join the trip.';
+  String get tripTravellersRevokeInviteBody =>
+      'Anyone with the current link will no longer be able to use it to join the trip.';
 
   @override
   String get tripTravellersRevoke => 'Revoke';
@@ -1798,7 +1932,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersEditMyProfile => 'Edit my trip profile';
 
   @override
-  String get tripTravellersEditProfileNote => 'This information belongs to this trip. Only you can edit your personal trip-profile information.';
+  String get tripTravellersEditProfileNote =>
+      'This information belongs to this trip. Only you can edit your personal trip-profile information.';
 
   @override
   String get tripTravellersProfileUpdated => 'Trip profile updated.';
@@ -1824,7 +1959,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersLeaveTitle => 'Leave the trip?';
 
   @override
-  String get tripTravellersLeaveBody => 'You will lose access to the trip and to data shared with participants. You will only be able to rejoin through a new invitation.';
+  String get tripTravellersLeaveBody =>
+      'You will lose access to the trip and to data shared with participants. You will only be able to rejoin through a new invitation.';
 
   @override
   String get tripTravellersLeaveConfirm => 'Leave trip';
@@ -1836,16 +1972,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellersRemoveError => 'Unable to complete the operation.';
 
   @override
-  String get tripTravellersOwnerProtected => 'The organiser cannot be removed from the trip. Before leaving, they can pass the role to someone else.';
+  String get tripTravellersOwnerProtected =>
+      'The organiser cannot be removed from the trip. Before leaving, they can pass the role to someone else.';
 
   @override
-  String get tripTravellersOwnerProtectedShort => 'The organizer cannot be removed from the trip.';
+  String get tripTravellersOwnerProtectedShort =>
+      'The organizer cannot be removed from the trip.';
 
   @override
   String get tripPrivacyAccessSection => 'Access and invitations';
 
   @override
-  String get tripPrivacyAccessPrivateDetail => 'This trip is private. Only authorised trip members can access it. Amaterasu does not provide a \"public trip\" mode: the invitation link only starts the joining process and does not automatically make someone a member.';
+  String get tripPrivacyAccessPrivateDetail =>
+      'This trip is private. Only authorised trip members can access it. Amaterasu does not provide a \"public trip\" mode: the invitation link only starts the joining process and does not automatically make someone a member.';
 
   @override
   String get tripPrivacyInviteStatusChecking => 'Checking';
@@ -1871,7 +2010,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripPrivacyProfileData => 'Travellers\' trip profiles';
 
   @override
-  String get tripPrivacyProfileDataSubtitle => 'Travellers\' organisational information';
+  String get tripPrivacyProfileDataSubtitle =>
+      'Travellers\' organisational information';
 
   @override
   String get tripPrivacyRolesSection => 'Roles and permissions';
@@ -1893,7 +2033,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripPrivacyExternalArchive => 'External cloud archive';
 
   @override
-  String get tripPrivacyExternalArchiveNone => 'No external cloud archive is currently linked to this trip.';
+  String get tripPrivacyExternalArchiveNone =>
+      'No external cloud archive is currently linked to this trip.';
 
   @override
   String tripPrivacyExternalArchiveConnected(String provider) {
@@ -1901,13 +2042,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripPrivacyExternalControl => 'Amaterasu invitation links and the cloud archive are separate. Files, available storage and Google Drive, OneDrive or Dropbox permissions remain under the control of the external provider account and are not made public by Amaterasu.';
+  String get tripPrivacyExternalControl =>
+      'Amaterasu invitation links and the cloud archive are separate. Files, available storage and Google Drive, OneDrive or Dropbox permissions remain under the control of the external provider account and are not made public by Amaterasu.';
 
   @override
-  String get tripPrivacyAccessDenied => 'You do not have access to this trip\'s privacy and sharing settings.';
+  String get tripPrivacyAccessDenied =>
+      'You do not have access to this trip\'s privacy and sharing settings.';
 
   @override
-  String get tripPrivacyLoadError => 'Unable to load privacy and sharing settings.';
+  String get tripPrivacyLoadError =>
+      'Unable to load privacy and sharing settings.';
 
   @override
   String get tripManagementFinalStatusSection => 'Trip status';
@@ -1922,37 +2066,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalStatusClosed => 'Archived';
 
   @override
-  String get tripManagementFinalStatusActiveBody => 'The trip is active and appears normally among current or upcoming trips.';
+  String get tripManagementFinalStatusActiveBody =>
+      'The trip is active and appears normally among current or upcoming trips.';
 
   @override
-  String get tripManagementFinalStatusClosedBody => 'The trip is archived, but remains fully viewable and editable.';
+  String get tripManagementFinalStatusClosedBody =>
+      'The trip is archived, but remains fully viewable and editable.';
 
   @override
   String get tripManagementFinalArchiveAction => 'Archive trip';
 
   @override
-  String get tripManagementFinalArchiveActionSubtitle => 'Move the trip to archived trips without preventing viewing or editing';
+  String get tripManagementFinalArchiveActionSubtitle =>
+      'Move the trip to archived trips without preventing viewing or editing';
 
   @override
   String get tripManagementFinalReactivateAction => 'Reactivate trip';
 
   @override
-  String get tripManagementFinalReactivateActionSubtitle => 'Return the trip to active status';
+  String get tripManagementFinalReactivateActionSubtitle =>
+      'Return the trip to active status';
 
   @override
   String get tripManagementFinalArchiveConfirmTitle => 'Archive this trip?';
 
   @override
-  String get tripManagementFinalArchiveConfirmBody => 'The trip will be marked as archived. All data will remain available and you will still be able to view and edit it.';
+  String get tripManagementFinalArchiveConfirmBody =>
+      'The trip will be marked as archived. All data will remain available and you will still be able to view and edit it.';
 
   @override
   String get tripManagementFinalArchiveConfirmAction => 'Archive';
 
   @override
-  String get tripManagementFinalReactivateConfirmTitle => 'Reactivate this trip?';
+  String get tripManagementFinalReactivateConfirmTitle =>
+      'Reactivate this trip?';
 
   @override
-  String get tripManagementFinalReactivateConfirmBody => 'The trip will return to active status without losing or changing any content.';
+  String get tripManagementFinalReactivateConfirmBody =>
+      'The trip will return to active status without losing or changing any content.';
 
   @override
   String get tripManagementFinalReactivateConfirmAction => 'Reactivate';
@@ -1967,7 +2118,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalDuplicateConfirmTitle => 'Duplicate this trip?';
 
   @override
-  String get tripManagementFinalDuplicateConfirmBody => 'Copies name, dates, destination and bucket list. Stays, transport, bookings, itinerary, notes, checklists, memories and expenses are not copied. The person duplicating it will be the only member of the new trip.';
+  String get tripManagementFinalDuplicateConfirmBody =>
+      'Copies name, dates, destination and bucket list. Stays, transport, bookings, itinerary, notes, checklists, memories and expenses are not copied. The person duplicating it will be the only member of the new trip.';
 
   @override
   String get tripManagementFinalDuplicateConfirmAction => 'Duplicate';
@@ -1995,7 +2147,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalDangerSection => 'Danger zone';
 
   @override
-  String get tripManagementFinalDeleteCloudWarning => 'Deleting the trip from Amaterasu does NOT delete personal files stored in Google Drive, OneDrive or Dropbox. Those files remain under the control of the external cloud account.';
+  String get tripManagementFinalDeleteCloudWarning =>
+      'Deleting the trip from Amaterasu does NOT delete personal files stored in Google Drive, OneDrive or Dropbox. Those files remain under the control of the external cloud account.';
 
   @override
   String tripManagementFinalDeleteConfirmInstruction(String name) {
@@ -2006,7 +2159,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripManagementFinalDeleteInputLabel => 'Trip name';
 
   @override
-  String get tripManagementFinalAccessDenied => 'You do not have access to manage this trip.';
+  String get tripManagementFinalAccessDenied =>
+      'You do not have access to manage this trip.';
 
   @override
   String get budgetScreenTitle => 'Budget & Expenses';
@@ -2060,13 +2214,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetEven => 'You are even: nothing to pay back or to receive.';
 
   @override
-  String get budgetMyShareInfo => 'The sum of your shares in the shared expenses you take part in.';
+  String get budgetMyShareInfo =>
+      'The sum of your shares in the shared expenses you take part in.';
 
   @override
-  String get budgetGroupTotalInfo => 'The total of the shared expenses you take part in, for the whole group.';
+  String get budgetGroupTotalInfo =>
+      'The total of the shared expenses you take part in, for the whole group.';
 
   @override
-  String get budgetIPaidInfo => 'How much you paid out of your pocket for the group.';
+  String get budgetIPaidInfo =>
+      'How much you paid out of your pocket for the group.';
 
   @override
   String get budgetPlanGroupTitle => 'Group budget by category';
@@ -2112,7 +2269,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get budgetPlanPartial => 'Partial: some amounts have no exchange rate.';
+  String get budgetPlanPartial =>
+      'Partial: some amounts have no exchange rate.';
 
   @override
   String get budgetSplitAmounts => 'Amounts';
@@ -2127,16 +2285,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetSplitPartsSuffix => 'parts';
 
   @override
-  String get budgetSplitPercentSum => 'Percentages must add up to 100 % (up to two decimals).';
+  String get budgetSplitPercentSum =>
+      'Percentages must add up to 100 % (up to two decimals).';
 
   @override
-  String get budgetSplitPartsInvalid => 'Write a whole number of parts for each person (at least one part in total).';
+  String get budgetSplitPartsInvalid =>
+      'Write a whole number of parts for each person (at least one part in total).';
 
   @override
   String get privacyExportButton => 'Download my data';
 
   @override
-  String get privacyExpensesReportBody => 'A trip expenses report is downloaded from the trip Export.';
+  String get privacyExpensesReportBody =>
+      'A trip expenses report is downloaded from the trip Export.';
 
   @override
   String privacyExpensesReportOpen(String trip) {
@@ -2147,10 +2308,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyExportBusy => 'Preparing the file...';
 
   @override
-  String get privacyExportDone => 'File downloaded: keep it as a copy of your data.';
+  String get privacyExportDone =>
+      'File downloaded: keep it as a copy of your data.';
 
   @override
-  String get privacyExportError => 'The file could not be created. Please try again.';
+  String get privacyExportError =>
+      'The file could not be created. Please try again.';
 
   @override
   String get memoryPlace => 'Place (optional)';
@@ -2171,13 +2334,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCreateAccountButton => 'Create account';
 
   @override
-  String get authConsent => 'I have read the privacy policy and accept the terms.';
+  String get authConsent =>
+      'I have read the privacy policy and accept the terms.';
 
   @override
   String get authConsentRead => 'Read the policy';
 
   @override
-  String get authConsentMissing => 'To create the account tick \"I have read the privacy policy\".';
+  String get authConsentMissing =>
+      'To create the account tick \"I have read the privacy policy\".';
 
   @override
   String authRegisterMissing(String fields) {
@@ -2201,7 +2366,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get speseRevisionDue => '3 days have passed with no rejections: the change can be applied.';
+  String get speseRevisionDue =>
+      '3 days have passed with no rejections: the change can be applied.';
 
   @override
   String get speseRevisionApply => 'Apply the change';
@@ -2216,7 +2382,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportExpensesTitle => 'Expenses report';
 
   @override
-  String get exportExpensesBody => 'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.';
+  String get exportExpensesBody =>
+      'All the trip expenses with reimbursements and totals: CSV for Excel or a PDF to print. Read only.';
 
   @override
   String get exportPdfWithExpenses => 'Add the expenses report';
@@ -2289,15 +2456,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseShortestNone => 'No reimbursements needed';
 
   @override
-  String get speseShortestNote => 'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".';
+  String get speseShortestNote =>
+      'It is a suggestion: each reimbursement is then marked below with \"I paid\" and \"I confirm\".';
 
   @override
   String speseHikariShortest(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'With $count refunds you are all even. I already worked out the shortest settle-up.',
-      one: 'With 1 refund you are all even. I already worked out the shortest settle-up.',
+      other:
+          'With $count refunds you are all even. I already worked out the shortest settle-up.',
+      one:
+          'With 1 refund you are all even. I already worked out the shortest settle-up.',
     );
     return '$_temp0';
   }
@@ -2419,7 +2589,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseWhoPaid => 'Who paid';
 
   @override
-  String get speseYouPaid => 'You paid. If someone else paid, they will record it.';
+  String get speseYouPaid =>
+      'You paid. If someone else paid, they will record it.';
 
   @override
   String get speseAlreadyPaid => 'Already paid';
@@ -2457,10 +2628,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseCheck => 'Check and save';
 
   @override
-  String get speseReceipt => 'Attach receipt (link to the trip Drive folder, optional)';
+  String get speseReceipt =>
+      'Attach receipt (link to the trip Drive folder, optional)';
 
   @override
-  String get speseQuickHint => 'Split equally among everyone; complete the rest later.';
+  String get speseQuickHint =>
+      'Split equally among everyone; complete the rest later.';
 
   @override
   String get speseErrorAmount => 'Write a valid amount.';
@@ -2487,16 +2660,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataClearCache => 'Clear cache';
 
   @override
-  String get dataClearCacheSubtitle => 'Photos and maps saved on this device. Your data stays on the server.';
+  String get dataClearCacheSubtitle =>
+      'Photos and maps saved on this device. Your data stays on the server.';
 
   @override
-  String get dataClearCacheOfflineSubtitle => 'Photos, maps and the copy of your trips on this device. Your data stays on the server.';
+  String get dataClearCacheOfflineSubtitle =>
+      'Photos, maps and the copy of your trips on this device. Your data stays on the server.';
 
   @override
   String get dataClearCacheConfirmTitle => 'Clear the cache?';
 
   @override
-  String get dataClearCacheConfirmBody => 'Photos, maps and the copy of your trips on this device are erased, then the page reloads. Your data stays on the server.';
+  String get dataClearCacheConfirmBody =>
+      'Photos, maps and the copy of your trips on this device are erased, then the page reloads. Your data stays on the server.';
 
   @override
   String get dataClearCacheConfirm => 'Clear';
@@ -2524,16 +2700,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dataOfflineFailed => 'I could not download it. Try again with a connection.';
+  String get dataOfflineFailed =>
+      'I could not download it. Try again with a connection.';
 
   @override
   String get dataOfflineRemoveTitle => 'Remove the trip from this device?';
 
   @override
-  String get dataOfflineRemoveBody => 'The copy on this device is erased and the page reloads. The other downloaded trips download again by themselves.';
+  String get dataOfflineRemoveBody =>
+      'The copy on this device is erased and the page reloads. The other downloaded trips download again by themselves.';
 
   @override
-  String get dataOfflineLimits => 'Offline, downloaded trips can be viewed while the page stays open; changes are sent when the connection is back, expenses need a connection. Google Maps and place photos do not work offline.';
+  String get dataOfflineLimits =>
+      'Offline, downloaded trips can be viewed while the page stays open; changes are sent when the connection is back, expenses need a connection. Google Maps and place photos do not work offline.';
 
   @override
   String get dataOfflineSpace => 'Space used';
@@ -2679,7 +2858,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellerQuizUnsavedTitle => 'Unsaved changes';
 
   @override
-  String get tripTravellerQuizUnsavedBody => 'Leave without saving your answers?';
+  String get tripTravellerQuizUnsavedBody =>
+      'Leave without saving your answers?';
 
   @override
   String get tripTravellerQuizStay => 'Stay';
@@ -2700,22 +2880,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTravellerQuizLoadError => 'Unable to load trip information.';
 
   @override
-  String get tripTravellerQuizNotMember => 'You are not an active member of this trip.';
+  String get tripTravellerQuizNotMember =>
+      'You are not an active member of this trip.';
 
   @override
   String get tripTravellerQuizHeading => 'Plan your journey';
 
   @override
-  String get tripTravellerQuizIntro => 'Three simple questions to help you plan with your fellow travelers.';
+  String get tripTravellerQuizIntro =>
+      'Three simple questions to help you plan with your fellow travelers.';
 
   @override
-  String get tripTravellerQuizQuestionInternet => 'Will you have Internet access or an eSIM?';
+  String get tripTravellerQuizQuestionInternet =>
+      'Will you have Internet access or an eSIM?';
 
   @override
-  String get tripTravellerQuizQuestionChecked => 'Will you bring checked baggage?';
+  String get tripTravellerQuizQuestionChecked =>
+      'Will you bring checked baggage?';
 
   @override
-  String get tripTravellerQuizQuestionCabin => 'Will you bring 10 kg cabin baggage?';
+  String get tripTravellerQuizQuestionCabin =>
+      'Will you bring 10 kg cabin baggage?';
 
   @override
   String get tripTravellerQuizSaving => 'Saving...';
@@ -2739,7 +2924,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketGroupTitle => 'From the bucket list';
 
   @override
-  String get bucketGroupHint => 'Bucket list ideas that fit this section: turn them into items to add details. The idea stays as it is.';
+  String get bucketGroupHint =>
+      'Bucket list ideas that fit this section: turn them into items to add details. The idea stays as it is.';
 
   @override
   String get bucketTransform => 'Turn into...';
@@ -2769,10 +2955,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mascotTipOk => 'Got it';
 
   @override
-  String get mapProblemKey => 'The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.';
+  String get mapProblemKey =>
+      'The map does not open: Google did not accept the request from this address. The rest of the trip works; Directions still opens Google Maps.';
 
   @override
-  String get mapProblemLoad => 'The map did not load. Check your connection and tap Retry.';
+  String get mapProblemLoad =>
+      'The map did not load. Check your connection and tap Retry.';
 
   @override
   String votoSemantics(String level) {
@@ -2780,37 +2968,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get listSlowLoading => 'This is taking longer than usual. Check your connection: the list will arrive as soon as possible.';
+  String get listSlowLoading =>
+      'This is taking longer than usual. Check your connection: the list will arrive as soon as possible.';
 
   @override
   String get welcomeTitle1 => 'Hi, I am Hikari';
 
   @override
-  String get welcomeBody1 => 'I will keep you company on your trip: here you write, organise and find everything in one place.';
+  String get welcomeBody1 =>
+      'I will keep you company on your trip: here you write, organise and find everything in one place.';
 
   @override
   String get welcomeTitle2 => 'First, create the trip';
 
   @override
-  String get welcomeBody2 => 'In Trips tap \"New trip\": name, dates and destination. You can add the rest whenever you like.';
+  String get welcomeBody2 =>
+      'In Trips tap \"New trip\": name, dates and destination. You can add the rest whenever you like.';
 
   @override
   String get welcomeTitle3 => 'Before, During, After';
 
   @override
-  String get welcomeBody3 => 'The trip Home changes with the dates: before it helps you get ready, during it shows the day, after it gathers your memories.';
+  String get welcomeBody3 =>
+      'The trip Home changes with the dates: before it helps you get ready, during it shows the day, after it gathers your memories.';
 
   @override
   String get welcomeTitle4 => 'Expenses and Balances';
 
   @override
-  String get welcomeBody4 => 'Note group and personal expenses. In Balances you see who owes whom and record the reimbursements.';
+  String get welcomeBody4 =>
+      'Note group and personal expenses. In Balances you see who owes whom and record the reimbursements.';
 
   @override
   String get welcomeTitle5 => 'All set';
 
   @override
-  String get welcomeBody5 => 'If you have a doubt, Support has the frequently asked questions. Have a good trip!';
+  String get welcomeBody5 =>
+      'If you have a doubt, Support has the frequently asked questions. Have a good trip!';
 
   @override
   String get welcomeNext => 'Next';
@@ -2827,82 +3021,107 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tipHome => 'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.';
+  String get tipHome =>
+      'Here you find the trip in progress or the next one, with what you need today. Tap a card to enter the trip.';
 
   @override
-  String get tipTrips => 'All your trips, split into in progress, upcoming and past. With New trip you create one in four steps.';
+  String get tipTrips =>
+      'All your trips, split into in progress, upcoming and past. With New trip you create one in four steps.';
 
   @override
-  String get tipSettings => 'Here you choose language, appearance and accessibility, and manage your account and privacy.';
+  String get tipSettings =>
+      'Here you choose language, appearance and accessibility, and manage your account and privacy.';
 
   @override
-  String get tipTrip => 'The trip Home changes with the dates: before it helps you prepare, during it shows the day, after it lets you look back.';
+  String get tipTrip =>
+      'The trip Home changes with the dates: before it helps you prepare, during it shows the day, after it lets you look back.';
 
   @override
-  String get tipItinerary => 'The trip day by day. Add stops from the other sections or write new ones, then put them in the right order.';
+  String get tipItinerary =>
+      'The trip day by day. Add stops from the other sections or write new ones, then put them in the right order.';
 
   @override
-  String get tipBucketList => 'The group\'s ideas: the people travelling with you can vote on them and the best ones go into the itinerary.';
+  String get tipBucketList =>
+      'The group\'s ideas: the people travelling with you can vote on them and the best ones go into the itinerary.';
 
   @override
-  String get tipMore => 'All the sections of the trip in one place: organise, tools and settings.';
+  String get tipMore =>
+      'All the sections of the trip in one place: organise, tools and settings.';
 
   @override
-  String get tipMap => 'All the places of the trip on a map. Tap a pin for the details and the directions, which open in Google Maps.';
+  String get tipMap =>
+      'All the places of the trip on a map. Tap a pin for the details and the directions, which open in Google Maps.';
 
   @override
-  String get tipExpenses => 'Write down who paid for what: the app does the maths and tells you who owes whom, with as few refunds as possible.';
+  String get tipExpenses =>
+      'Write down who paid for what: the app does the maths and tells you who owes whom, with as few refunds as possible.';
 
   @override
-  String get tipRestaurants => 'The places to eat, with opening hours and bookings. One tap and they go into the itinerary.';
+  String get tipRestaurants =>
+      'The places to eat, with opening hours and bookings. One tap and they go into the itinerary.';
 
   @override
-  String get tipHotels => 'The stays of the trip, with check-in and check-out dates and the linked expense.';
+  String get tipHotels =>
+      'The stays of the trip, with check-in and check-out dates and the linked expense.';
 
   @override
-  String get tipShopping => 'The things to buy. When you mark one as bought you can add the expense right away.';
+  String get tipShopping =>
+      'The things to buy. When you mark one as bought you can add the expense right away.';
 
   @override
-  String get tipConvert => 'Convert amounts between your currency and the local one, with the most common values ready.';
+  String get tipConvert =>
+      'Convert amounts between your currency and the local one, with the most common values ready.';
 
   @override
-  String get tipWeather => 'The weather for the days of the trip, with the hours of the day.';
+  String get tipWeather =>
+      'The weather for the days of the trip, with the hours of the day.';
 
   @override
-  String get tipCountryInfo => 'Useful information about the country, grouped by topic.';
+  String get tipCountryInfo =>
+      'Useful information about the country, grouped by topic.';
 
   @override
-  String get tipSearch => 'Search the whole trip: notes, places, bookings, expenses and more.';
+  String get tipSearch =>
+      'Search the whole trip: notes, places, bookings, expenses and more.';
 
   @override
-  String get tipExport => 'Prepare the trip PDF, the calendar file or the expense report. You choose what goes in.';
+  String get tipExport =>
+      'Prepare the trip PDF, the calendar file or the expense report. You choose what goes in.';
 
   @override
-  String get tipCalendar => 'Add the trip dates to your calendar, choosing which categories to bring.';
+  String get tipCalendar =>
+      'Add the trip dates to your calendar, choosing which categories to bring.';
 
   @override
-  String get tipStats => 'The trip in numbers: days, places, kilometres on foot and a summary of the expenses.';
+  String get tipStats =>
+      'The trip in numbers: days, places, kilometres on foot and a summary of the expenses.';
 
   @override
   String get tipAudit => 'Who did what in the trip, day by day.';
 
   @override
-  String get tipChecklists => 'Lists to tick off, like the suitcase. You can start from a template.';
+  String get tipChecklists =>
+      'Lists to tick off, like the suitcase. You can start from a template.';
 
   @override
-  String get tipTransport => 'Flights, trains and transfers, with times and seats. Each leg can go into the itinerary.';
+  String get tipTransport =>
+      'Flights, trains and transfers, with times and seats. Each leg can go into the itinerary.';
 
   @override
-  String get tipBookings => 'Bookings with their codes. Paste a confirmation and the details fill in by themselves.';
+  String get tipBookings =>
+      'Bookings with their codes. Paste a confirmation and the details fill in by themselves.';
 
   @override
-  String get tipSavedPlaces => 'The collection of places that caught your eye: decide later whether to put them in the itinerary.';
+  String get tipSavedPlaces =>
+      'The collection of places that caught your eye: decide later whether to put them in the itinerary.';
 
   @override
-  String get tipMemories => 'The trip diary: write how the day went and link the photos.';
+  String get tipMemories =>
+      'The trip diary: write how the day went and link the photos.';
 
   @override
-  String get tipNotes => 'The trip notes. With the + choose an empty note or start from a template.';
+  String get tipNotes =>
+      'The trip notes. With the + choose an empty note or start from a template.';
 
   @override
   String get appearanceHikariTips => 'Hikari\'s tips';
@@ -2934,13 +3153,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiErrorDetails => 'Details';
 
   @override
-  String get tripsLoadFailed => 'I can\'t load your trips. Please try again shortly.';
+  String get tripsLoadFailed =>
+      'I can\'t load your trips. Please try again shortly.';
 
   @override
   String get updateNoticeTitle => 'New version available';
 
   @override
-  String get updateNoticeBody => 'A newer version of Amaterasu Trip is out. Reload the page to use it: everything you saved stays as it is.';
+  String get updateNoticeBody =>
+      'A newer version of Amaterasu Trip is out. Reload the page to use it: everything you saved stays as it is.';
 
   @override
   String get updateNoticeReload => 'Reload';
@@ -2964,16 +3185,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetRevisionEdit => 'Edit expense';
 
   @override
-  String get budgetRevisionInfo => 'Financial changes must be approved by affected travelers before taking effect.';
+  String get budgetRevisionInfo =>
+      'Financial changes must be approved by affected travelers before taking effect.';
 
   @override
-  String get budgetRevisionInvalid => 'Check amounts, shares and payment status for consistency.';
+  String get budgetRevisionInvalid =>
+      'Check amounts, shares and payment status for consistency.';
 
   @override
   String get budgetRevisionLoadError => 'Unable to load proposed changes.';
 
   @override
-  String get budgetRevisionLocked => 'This expense has recorded reimbursements. Financial revisions are locked to preserve history.';
+  String get budgetRevisionLocked =>
+      'This expense has recorded reimbursements. Financial revisions are locked to preserve history.';
 
   @override
   String get budgetRevisionOutstanding => 'Outstanding';
@@ -3000,7 +3224,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetRevisionSection => 'Changes and approvals';
 
   @override
-  String get budgetRevisionSent => 'Request recorded. The status will update after approval.';
+  String get budgetRevisionSent =>
+      'Request recorded. The status will update after approval.';
 
   @override
   String get budgetRevisionShares => 'Individual shares';
@@ -3015,7 +3240,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetMultiPayerHeading => 'Who actually paid the supplier';
 
   @override
-  String get budgetMultiPayerApproval => 'Every affected traveler, including each named payer, must approve the change.';
+  String get budgetMultiPayerApproval =>
+      'Every affected traveler, including each named payer, must approve the change.';
 
   @override
   String get b6Group => 'Group expenses';
@@ -3051,7 +3277,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b6GroupTotal => 'Group total';
 
   @override
-  String get b6PartialTotal => 'Partial total: some currencies are unavailable.';
+  String get b6PartialTotal =>
+      'Partial total: some currencies are unavailable.';
 
   @override
   String get b6ExpenseCount => 'Expense count';
@@ -3080,10 +3307,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get b6RateDoesNotChangeDebts => 'FX is for information only: shares, debts and repayments remain in the original currency.';
+  String get b6RateDoesNotChangeDebts =>
+      'FX is for information only: shares, debts and repayments remain in the original currency.';
 
   @override
-  String get b6MissingRate => 'Exchange rate unavailable. Amounts excluded, no invented values:';
+  String get b6MissingRate =>
+      'Exchange rate unavailable. Amounts excluded, no invented values:';
 
   @override
   String get b6ExcludedCount => 'expenses not converted.';
@@ -3119,7 +3348,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b86CloseDebtTitle => 'Close a former traveler\'s debt';
 
   @override
-  String get b86CloseDebtExplain => 'The original debt stays in the history. Who closed it, when and why will be recorded.';
+  String get b86CloseDebtExplain =>
+      'The original debt stays in the history. Who closed it, when and why will be recorded.';
 
   @override
   String get b86CloseDebtReason => 'Reason (required)';
@@ -3150,7 +3380,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b86HistoryError => 'Unable to load the history.';
 
   @override
-  String get b86HistoryVisibility => 'Only travelers who take part in an expense see its operations. Private expenses are visible only to you.';
+  String get b86HistoryVisibility =>
+      'Only travelers who take part in an expense see its operations. Private expenses are visible only to you.';
 
   @override
   String b86EvCreated(String actor) {
@@ -3229,7 +3460,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get b85TrendByMonth => 'Total per month';
 
   @override
-  String get b85ChartsExcludeMissingRates => 'Charts do not include expenses without an exchange rate.';
+  String get b85ChartsExcludeMissingRates =>
+      'Charts do not include expenses without an exchange rate.';
 
   @override
   String b85ChartSemantics(String description) {
@@ -3246,7 +3478,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btAmountEstimatedExchangeRate => 'Estimated rate';
 
   @override
-  String get btAmountEstimatedInfo => 'The expense is in a future date: the latest available rate is used. When the date arrives, the rate of that day is locked.';
+  String get btAmountEstimatedInfo =>
+      'The expense is in a future date: the latest available rate is used. When the date arrives, the rate of that day is locked.';
 
   @override
   String get budgetKindPersonal => 'Personal';
@@ -3255,13 +3488,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetKindGroup => 'Group';
 
   @override
-  String get sectionsExpensePersonalCreated => 'Personal expense created and linked (only you can see it).';
+  String get sectionsExpensePersonalCreated =>
+      'Personal expense created and linked (only you can see it).';
 
   @override
   String get sectionsExpensePickAnyTitle => 'Choose an expense';
 
   @override
-  String get sectionsExpensePersonalLinked => 'Personal expense linked (only you can see it).';
+  String get sectionsExpensePersonalLinked =>
+      'Personal expense linked (only you can see it).';
 
   @override
   String sectionsExpensePersonalTitle(String title) {
@@ -3323,7 +3558,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btMethodsPaymentMethods => 'Payment methods';
 
   @override
-  String get btMethodsRecordHowYouPaid => 'Record how you paid, using multiple methods if needed.';
+  String get btMethodsRecordHowYouPaid =>
+      'Record how you paid, using multiple methods if needed.';
 
   @override
   String get btMethodsMethod => 'Method';
@@ -3353,7 +3589,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btControlsConfirmAction => 'Confirm action';
 
   @override
-  String get btControlsTheExpenseWillBe => 'The expense will be cancelled only after required approvals. History is preserved.';
+  String get btControlsTheExpenseWillBe =>
+      'The expense will be cancelled only after required approvals. History is preserved.';
 
   @override
   String get btActionCancel => 'Cancel';
@@ -3362,7 +3599,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btActionConfirm => 'Confirm';
 
   @override
-  String get btControlsCancelledExpenseHistoryRetained => 'Cancelled expense · history retained';
+  String get btControlsCancelledExpenseHistoryRetained =>
+      'Cancelled expense · history retained';
 
   @override
   String get btControlsExpenseManagement => 'Expense management';
@@ -3474,13 +3712,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btRefundsDeclaredTotal => 'Declared total';
 
   @override
-  String get btRefundsAddValidMethodsThe => 'Add valid methods. The total must be positive and within the maximum.';
+  String get btRefundsAddValidMethodsThe =>
+      'Add valid methods. The total must be positive and within the maximum.';
 
   @override
   String get btRefundsSubmitRequest => 'Submit request';
 
   @override
-  String get btRefundsReimbursementMethodNotRecorded => 'Reimbursement method not recorded';
+  String get btRefundsReimbursementMethodNotRecorded =>
+      'Reimbursement method not recorded';
 
   @override
   String get btRefundsDetailsUnavailable => 'Details unavailable';
@@ -3489,22 +3729,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btRefundsDeclaredMethods => 'Declared methods';
 
   @override
-  String get btRefundsDebtsBetweenTravelersBecome => 'Debts between travelers become final only once the supplier has been paid.';
+  String get btRefundsDebtsBetweenTravelersBecome =>
+      'Debts between travelers become final only once the supplier has been paid.';
 
   @override
   String get btRefundsUnableToLoadTraveler => 'Unable to load traveler names.';
 
   @override
-  String get btRefundsUnableToLoadReimbursements => 'Unable to load reimbursements.';
+  String get btRefundsUnableToLoadReimbursements =>
+      'Unable to load reimbursements.';
 
   @override
   String get btRefundsDebtsAndReimbursements => 'Debts and reimbursements';
 
   @override
-  String get btRefundsWhoOwesMoneyCan => 'Who owes money can report a reimbursement. Who should receive it must confirm it.';
+  String get btRefundsWhoOwesMoneyCan =>
+      'Who owes money can report a reimbursement. Who should receive it must confirm it.';
 
   @override
-  String get btRefundsRequestsWaitingForYour => 'Requests waiting for your confirmation';
+  String get btRefundsRequestsWaitingForYour =>
+      'Requests waiting for your confirmation';
 
   @override
   String get btRefundsRequested => 'Requested';
@@ -3549,7 +3793,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btNoCurrenciesFound => 'No currencies found';
 
   @override
-  String get btPersonalFirestoreDeniedTheWrite => 'Firestore denied the write. B7 rules must be deployed to the Firebase project in use.';
+  String get btPersonalFirestoreDeniedTheWrite =>
+      'Firestore denied the write. B7 rules must be deployed to the Firebase project in use.';
 
   @override
   String get btPersonalInvalidAmountOrCurrency => 'Invalid amount or currency.';
@@ -3563,7 +3808,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btPersonalMyTravelBudget => 'My travel budget';
 
   @override
-  String get btPersonalOnlyYouCanSee => 'Only you can see this budget. Exceeding it never blocks new expenses.';
+  String get btPersonalOnlyYouCanSee =>
+      'Only you can see this budget. Exceeding it never blocks new expenses.';
 
   @override
   String get btPersonalPlannedAmount => 'Planned amount';
@@ -3578,13 +3824,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btPersonalBudgetLoadError => 'Budget load error.';
 
   @override
-  String get btPersonalSetAnOptionalPersonal => 'Set an optional personal budget visible only to you.';
+  String get btPersonalSetAnOptionalPersonal =>
+      'Set an optional personal budget visible only to you.';
 
   @override
   String get btPersonalSetBudget => 'Set budget';
 
   @override
-  String get btPersonalUnableToLoadPersonal => 'Unable to load personal expenses.';
+  String get btPersonalUnableToLoadPersonal =>
+      'Unable to load personal expenses.';
 
   @override
   String get btPersonalEditBudget => 'Edit budget';
@@ -3596,7 +3844,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btPersonalYourSharePaidAnd => 'My share (paid and outstanding)';
 
   @override
-  String get btPersonalRemainingUnavailableAnAmount => 'Remaining unavailable: an amount or exchange rate is missing.';
+  String get btPersonalRemainingUnavailableAnAmount =>
+      'Remaining unavailable: an amount or exchange rate is missing.';
 
   @override
   String get btPersonalOverBudget => 'Over budget';
@@ -3605,7 +3854,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btPersonalRemaining => 'Remaining';
 
   @override
-  String get btPersonalPlannedExpensesAreExcluded => 'Planned expenses are excluded. Exceeding the budget never blocks expenses.';
+  String get btPersonalPlannedExpensesAreExcluded =>
+      'Planned expenses are excluded. Exceeding the budget never blocks expenses.';
 
   @override
   String get btToolbarEn => 'en';
@@ -3623,7 +3873,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btToolbarCustomizeHowYouView => 'Customize how you view expenses.';
 
   @override
-  String get btToolbarOriginalAmountsRemainUnchanged => 'Original amounts remain unchanged.';
+  String get btToolbarOriginalAmountsRemainUnchanged =>
+      'Original amounts remain unchanged.';
 
   @override
   String get btToolbarSortExpenses => 'Sort expenses';
@@ -3668,7 +3919,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btToolbarApply => 'Apply';
 
   @override
-  String get btToolbarAmountsSortedWithinEach => 'Amounts sorted within each original currency.';
+  String get btToolbarAmountsSortedWithinEach =>
+      'Amounts sorted within each original currency.';
 
   @override
   String get btCreateEn => 'en';
@@ -3701,7 +3953,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btCreateRemaining => 'Remaining';
 
   @override
-  String get btCreateCompleteTheAmountParticipants => 'Complete the amount, participants and shares to see the preview.';
+  String get btCreateCompleteTheAmountParticipants =>
+      'Complete the amount, participants and shares to see the preview.';
 
   @override
   String get btCreateConfirmNewExpense => 'Confirm new expense';
@@ -3740,7 +3993,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btCreateLinkOptional => 'Link (optional)';
 
   @override
-  String get btCreateLinkInvalid => 'The link must start with http:// or https://.';
+  String get btCreateLinkInvalid =>
+      'The link must start with http:// or https://.';
 
   @override
   String get btDetailsSourceLinks => 'Source and link';
@@ -3761,7 +4015,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btGoToShopping => 'Go to shopping';
 
   @override
-  String get btCreatePaymentsRecordedInThis => 'Payments recorded in this version must have been made by you.';
+  String get btCreatePaymentsRecordedInThis =>
+      'Payments recorded in this version must have been made by you.';
 
   @override
   String get btCreateBackToEditing => 'Back to editing';
@@ -3835,7 +4090,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btCreateHowWasItPaid => 'How was it paid?';
 
   @override
-  String get btCreateRecordOnlyPaymentsYou => 'Record only payments you actually made.';
+  String get btCreateRecordOnlyPaymentsYou =>
+      'Record only payments you actually made.';
 
   @override
   String get btCreateSummary => 'Summary';
@@ -3886,7 +4142,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get btPaidAmountInvalid => 'Enter an amount above zero and not above the remaining debt.';
+  String get btPaidAmountInvalid =>
+      'Enter an amount above zero and not above the remaining debt.';
 
   @override
   String get btPaidDate => 'Payment date';
@@ -3950,19 +4207,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btPaidVoidTitle => 'Cancel the recorded payment?';
 
   @override
-  String get btPaidVoidBody => 'The payment stays in the history as cancelled and no longer counts in the remaining debt.';
+  String get btPaidVoidBody =>
+      'The payment stays in the history as cancelled and no longer counts in the remaining debt.';
 
   @override
   String get btPaidVoidReason => 'Reason (at least 3 characters)';
 
   @override
-  String get btPaidAmountTooHigh => 'The amount exceeds the remaining debt: someone has just recorded another payment.';
+  String get btPaidAmountTooHigh =>
+      'The amount exceeds the remaining debt: someone has just recorded another payment.';
 
   @override
-  String get btPaidRequestExceeds => 'This request exceeds the remaining debt after the recorded payments: reject it and ask the traveler for a new request.';
+  String get btPaidRequestExceeds =>
+      'This request exceeds the remaining debt after the recorded payments: reject it and ask the traveler for a new request.';
 
   @override
-  String get btPaidDebtClosed => 'The debt has been closed: the payment can no longer be cancelled.';
+  String get btPaidDebtClosed =>
+      'The debt has been closed: the payment can no longer be cancelled.';
 
   @override
   String btHistPaymentDeclared(String actor, String other) {
@@ -3978,7 +4239,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonLinkInvalid => 'The link is invalid.';
 
   @override
-  String get commonLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
+  String get commonLinkOpenFailed =>
+      'Could not open the link. You can copy it and open it in your browser.';
 
   @override
   String get commonUsefulLinks => 'Useful links';
@@ -4004,7 +4266,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreWeather => 'Weather';
 
   @override
-  String get tripMoreWeatherSubtitle => 'Forecast, climate, air and what to wear';
+  String get tripMoreWeatherSubtitle =>
+      'Forecast, climate, air and what to wear';
 
   @override
   String get convertTitle => 'Convert';
@@ -4053,7 +4316,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get convertUsWomen => 'US women';
 
   @override
-  String get convertSizesNote => 'Indicative table: sizes change between brands, always try them on.';
+  String get convertSizesNote =>
+      'Indicative table: sizes change between brands, always try them on.';
 
   @override
   String get convertTip => 'Tip';
@@ -4090,7 +4354,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get weatherTripFar => 'The trip is beyond the 16 days of forecast: meanwhile see the weather of these days at the destination and the typical climate of the period.';
+  String get weatherTripFar =>
+      'The trip is beyond the 16 days of forecast: meanwhile see the weather of these days at the destination and the typical climate of the period.';
 
   @override
   String get weatherTripDay => 'Trip';
@@ -4119,7 +4384,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherClimate => 'Typical climate of the period';
 
   @override
-  String weatherClimateBody(String years, String max, String min, String precip, String rainy) {
+  String weatherClimateBody(
+    String years,
+    String max,
+    String min,
+    String precip,
+    String rainy,
+  ) {
     return 'Average of the same days in $years: highs $max°, lows $min°, $precip mm of rain a day, rainy days $rainy%.';
   }
 
@@ -4138,7 +4409,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherAirNone => 'Air quality not available for this day.';
 
   @override
-  String get weatherPollenNone => 'Pollen: no data (only in Europe and in the pollen season).';
+  String get weatherPollenNone =>
+      'Pollen: no data (only in Europe and in the pollen season).';
 
   @override
   String weatherPollenLine(String kind, String level) {
@@ -4149,13 +4421,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherWear => 'What to wear';
 
   @override
-  String get weatherWearNote => 'Advice from fixed rules on temperature, rain, snow, wind and UV.';
+  String get weatherWearNote =>
+      'Advice from fixed rules on temperature, rain, snow, wind and UV.';
 
   @override
-  String get weatherUnavailable => 'Weather not available now. Try again later.';
+  String get weatherUnavailable =>
+      'Weather not available now. Try again later.';
 
   @override
-  String get weatherNoDestination => 'The trip has no destination on the map: add it in the trip settings.';
+  String get weatherNoDestination =>
+      'The trip has no destination on the map: add it in the trip settings.';
 
   @override
   String weatherForCity(String city) {
@@ -4166,7 +4441,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherRetry => 'Try again';
 
   @override
-  String get weatherStale => 'The weather service does not answer: you see the data of the last update.';
+  String get weatherStale =>
+      'The weather service does not answer: you see the data of the last update.';
 
   @override
   String weatherUpdated(String date, String time) {
@@ -4177,7 +4453,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherOpen3b => 'Open on 3B Meteo';
 
   @override
-  String get weatherSource => 'Weather data: Open-Meteo.com (CC BY 4.0), summarised by day.';
+  String get weatherSource =>
+      'Weather data: Open-Meteo.com (CC BY 4.0), summarised by day.';
 
   @override
   String get weatherSkyClear => 'Clear';
@@ -4285,7 +4562,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryInfoTitle => 'Country info';
 
   @override
-  String get countryInfoVerify => 'Always check official sources before leaving: this data comes from open sources and may be incomplete or out of date.';
+  String get countryInfoVerify =>
+      'Always check official sources before leaving: this data comes from open sources and may be incomplete or out of date.';
 
   @override
   String get countryInfoCountry => 'Country';
@@ -4352,13 +4630,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryInfoOfficial => 'Official pages';
 
   @override
-  String get countryInfoOfficialBody => 'Drinking water, health, documents, visas and entry requirements: we have no reliable open source, so we do not show them. Read them on the official page.';
+  String get countryInfoOfficialBody =>
+      'Drinking water, health, documents, visas and entry requirements: we have no reliable open source, so we do not show them. Read them on the official page.';
 
   @override
-  String get countryInfoViaggiareSicuri => 'Viaggiare Sicuri (Italian Foreign Ministry)';
+  String get countryInfoViaggiareSicuri =>
+      'Viaggiare Sicuri (Italian Foreign Ministry)';
 
   @override
-  String get countryInfoConsulate => 'Find the consulate (Italian Foreign Ministry)';
+  String get countryInfoConsulate =>
+      'Find the consulate (Italian Foreign Ministry)';
 
   @override
   String get countryInfoWikidata => 'Page on Wikidata';
@@ -4381,10 +4662,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreCountryInfo => 'Country info';
 
   @override
-  String get tripMoreCountryInfoSubtitle => 'Emergencies, plugs, driving, time zones and official pages';
+  String get tripMoreCountryInfoSubtitle =>
+      'Emergencies, plugs, driving, time zones and official pages';
 
   @override
-  String get tripMoreSearchSubtitle => 'Find an item in all the sections of the trip';
+  String get tripMoreSearchSubtitle =>
+      'Find an item in all the sections of the trip';
 
   @override
   String get tripSideBarSearch => 'Search the trip';
@@ -4402,7 +4685,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchHint => 'Search stays, transport, notes…';
 
   @override
-  String get searchStart => 'Write one or more words: I search names, texts, notes, addresses and booking codes in the trip sections. Other people\'s private notes and checklists never appear.';
+  String get searchStart =>
+      'Write one or more words: I search names, texts, notes, addresses and booking codes in the trip sections. Other people\'s private notes and checklists never appear.';
 
   @override
   String get searchRecent => 'Recent searches';
@@ -4444,7 +4728,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripSectionFocusHidden => 'The item you searched for is hidden by the active filters: change the filters to see it.';
+  String get tripSectionFocusHidden =>
+      'The item you searched for is hidden by the active filters: change the filters to see it.';
 
   @override
   String get tripMoreExport => 'Export';
@@ -4456,7 +4741,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreCalendar => 'Add to calendar';
 
   @override
-  String get tripMoreCalendarSubtitle => 'Stays, transport and bookings in your calendar';
+  String get tripMoreCalendarSubtitle =>
+      'Stays, transport and bookings in your calendar';
 
   @override
   String get exportTitle => 'Export';
@@ -4465,7 +4751,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportIcs => 'Calendar (.ics)';
 
   @override
-  String get exportIcsBody => 'Download a file to open with Google Calendar, Apple Calendar or Outlook. Times use the city time zone when you chose one, otherwise local time; stays fill the days from check-in to check-out; cancelled items are left out.';
+  String get exportIcsBody =>
+      'Download a file to open with Google Calendar, Apple Calendar or Outlook. Times use the city time zone when you chose one, otherwise local time; stays fill the days from check-in to check-out; cancelled items are left out.';
 
   @override
   String get exportIcsPick => 'What to put in the calendar';
@@ -4491,7 +4778,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportIcsFailed => 'Download failed: try again from the browser.';
 
   @override
-  String get calendarIntro => 'Download the calendar file and open it with Google Calendar, Apple, Outlook or another calendar. The file does not update by itself: if the trip changes, download it again.';
+  String get calendarIntro =>
+      'Download the calendar file and open it with Google Calendar, Apple, Outlook or another calendar. The file does not update by itself: if the trip changes, download it again.';
 
   @override
   String get calendarCheckInOut => 'Check-in and check-out';
@@ -4512,7 +4800,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarDownload => 'Download the calendar (.ics)';
 
   @override
-  String get calendarOnlyYou => 'Only you download the file: no shared link is created.';
+  String get calendarOnlyYou =>
+      'Only you download the file: no shared link is created.';
 
   @override
   String exportIcsCode(String code) {
@@ -4533,7 +4822,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreStats => 'Statistics';
 
   @override
-  String get tripMoreStatsSubtitle => 'Nights, places, expenses, transport and restaurants';
+  String get tripMoreStatsSubtitle =>
+      'Nights, places, expenses, transport and restaurants';
 
   @override
   String get statsTitle => 'Statistics';
@@ -4568,10 +4858,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get statsPlannedPartial => 'Partial: some amounts have no exchange rate.';
+  String get statsPlannedPartial =>
+      'Partial: some amounts have no exchange rate.';
 
   @override
-  String get statsPlannedNote => 'Planned: expected cost of the items. Spent: total of the linked expenses. Cancelled items excluded.';
+  String get statsPlannedNote =>
+      'Planned: expected cost of the items. Spent: total of the linked expenses. Cancelled items excluded.';
 
   @override
   String get budgetTrendByDay => 'By day';
@@ -4591,7 +4883,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsByPerson => 'Expenses by person';
 
   @override
-  String get statsExpensesNote => 'Shared expenses you take part in, in the trip currency, with the same rates and totals as the expenses dashboard; cancelled expenses do not count.';
+  String get statsExpensesNote =>
+      'Shared expenses you take part in, in the trip currency, with the same rates and totals as the expenses dashboard; cancelled expenses do not count.';
 
   @override
   String statsPartial(int count) {
@@ -4608,7 +4901,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsNoExpenses => 'No shared expenses.';
 
   @override
-  String get statsExpensesUnavailable => 'Expenses not available now: open the page again later.';
+  String get statsExpensesUnavailable =>
+      'Expenses not available now: open the page again later.';
 
   @override
   String get statsPlaces => 'Countries and cities';
@@ -4659,7 +4953,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsKmPerDay => 'Distance between stops per day';
 
   @override
-  String get statsKmNote => 'As the crow flies between the Itinerary stops: an estimate.';
+  String get statsKmNote =>
+      'As the crow flies between the Itinerary stops: an estimate.';
 
   @override
   String get statsInShort => 'In short';
@@ -4671,13 +4966,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportPdf => 'Trip PDF';
 
   @override
-  String get exportPdfBody => 'A summary to print or save as PDF: stays, transport, bookings and booked restaurants by date, with the links of the trip folder and of the memory albums. It opens in a new tab: choose «Save as PDF» when printing.';
+  String get exportPdfBody =>
+      'A summary to print or save as PDF: stays, transport, bookings and booked restaurants by date, with the links of the trip folder and of the memory albums. It opens in a new tab: choose «Save as PDF» when printing.';
 
   @override
   String get exportPdfButton => 'Open the PDF';
 
   @override
-  String get exportPdfBlocked => 'The browser blocked the new tab: allow pop-ups for this site and try again.';
+  String get exportPdfBlocked =>
+      'The browser blocked the new tab: allow pop-ups for this site and try again.';
 
   @override
   String get exportPdfName => 'Name';
@@ -4786,13 +5083,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auditTitle => 'Audit Trail';
 
   @override
-  String get auditIntro => 'Register of the changes to the trip sections: who, what and when, with the value before and after. Only the server writes it and nobody can change or delete it. Private notes and checklists are never in it.';
+  String get auditIntro =>
+      'Register of the changes to the trip sections: who, what and when, with the value before and after. Only the server writes it and nobody can change or delete it. Private notes and checklists are never in it.';
 
   @override
   String get auditEmpty => 'No change recorded with these filters.';
 
   @override
-  String get auditExpensesFiltersNote => 'Person, action and period do not apply to expenses: here is all the budget history you can see.';
+  String get auditExpensesFiltersNote =>
+      'Person, action and period do not apply to expenses: here is all the budget history you can see.';
 
   @override
   String get auditMore => 'Show more';
@@ -4932,7 +5231,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountLogoutFailed => 'Logout failed. Try again.';
 
   @override
-  String get driveBrowserLoadError => 'Unable to load the Google Drive folders.';
+  String get driveBrowserLoadError =>
+      'Unable to load the Google Drive folders.';
 
   @override
   String get driveBrowserNewFolder => 'New folder';
@@ -4959,7 +5259,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveBrowserEmpty => 'This folder is empty';
 
   @override
-  String get driveBrowserEmptyHint => 'You can create the trip folder here or add a new folder.';
+  String get driveBrowserEmptyHint =>
+      'You can create the trip folder here or add a new folder.';
 
   @override
   String get driveBrowserTripFolder => 'Trip folder';
@@ -5167,7 +5468,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get itineraryDeleteLegsBody => 'Every part of this transport (departure, stops and arrival) leaves the itinerary; the transport stays in its section.';
+  String get itineraryDeleteLegsBody =>
+      'Every part of this transport (departure, stops and arrival) leaves the itinerary; the transport stays in its section.';
 
   @override
   String itineraryPartDeparture(String place) {
@@ -5200,7 +5502,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get itineraryDatesFromElement => 'Day and time come from the linked element: change them in its section and they update here by themselves.';
+  String get itineraryDatesFromElement =>
+      'Day and time come from the linked element: change them in its section and they update here by themselves.';
 
   @override
   String get itineraryMoveUp => 'Move up';
@@ -5233,7 +5536,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itineraryReorderDone => 'Done';
 
   @override
-  String get itineraryReorderHint => 'Drag the items without a time. To move an item with a time, change its time.';
+  String get itineraryReorderHint =>
+      'Drag the items without a time. To move an item with a time, change its time.';
 
   @override
   String get itineraryReorderFilters => 'Remove the filters to reorder.';
@@ -5271,7 +5575,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itineraryFieldEndTime => 'End (HH:MM, optional)';
 
   @override
-  String get itineraryEmptyState => 'You build the itinerary: add the items you want, one at a time, from the button below or from the section cards.';
+  String get itineraryEmptyState =>
+      'You build the itinerary: add the items you want, one at a time, from the button below or from the section cards.';
 
   @override
   String get itineraryKindStay => 'Stay';
@@ -5307,10 +5612,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itineraryOutsideDates => 'Outside the dates';
 
   @override
-  String get itineraryOutsideDatesHint => 'These items have a day outside the trip dates: open them and choose a day.';
+  String get itineraryOutsideDatesHint =>
+      'These items have a day outside the trip dates: open them and choose a day.';
 
   @override
-  String get itineraryNoDates => 'The trip has no dates yet: set them to build the itinerary day by day.';
+  String get itineraryNoDates =>
+      'The trip has no dates yet: set them to build the itinerary day by day.';
 
   @override
   String get itineraryNoDatesAction => 'Set the dates';
@@ -5331,13 +5638,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapLegend => 'Legend';
 
   @override
-  String get mapLegendHint => 'The kind comes from the section, the category and the name of the place.';
+  String get mapLegendHint =>
+      'The kind comes from the section, the category and the name of the place.';
 
   @override
-  String get mapLegendRoutes => 'Dashed line and numbers: order of the day, not a route';
+  String get mapLegendRoutes =>
+      'Dashed line and numbers: order of the day, not a route';
 
   @override
-  String get mapLegendRoutesHint => 'It joins the stops of each day in the itinerary order. For the real way, open the route on Google Maps.';
+  String get mapLegendRoutesHint =>
+      'It joins the stops of each day in the itinerary order. For the real way, open the route on Google Maps.';
 
   @override
   String get mapKindStay => 'Stay';
@@ -5431,7 +5741,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapMissingTitle => 'Without a position';
 
   @override
-  String get mapMissingHint => 'These items are not on the map because they have no place. Tap to open the section and add one.';
+  String get mapMissingHint =>
+      'These items are not on the map because they have no place. Tap to open the section and add one.';
 
   @override
   String get mapError => 'Map not available now.';
@@ -5463,7 +5774,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapDirections => 'Directions';
 
   @override
-  String get mapNearNoPosition => 'Position not available: check the browser permission.';
+  String get mapNearNoPosition =>
+      'Position not available: check the browser permission.';
 
   @override
   String get mapNearEmpty => 'No place with a position in the trip.';
@@ -5475,7 +5787,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSupport => 'Support';
 
   @override
-  String get settingsSupportSubtitle => 'Report a problem, suggest an idea, contacts';
+  String get settingsSupportSubtitle =>
+      'Report a problem, suggest an idea, contacts';
 
   @override
   String get supportTitle => 'Support';
@@ -5502,7 +5815,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportContacts => 'Contacts';
 
   @override
-  String get supportContactsSubtitle => 'Write us an email at the support address';
+  String get supportContactsSubtitle =>
+      'Write us an email at the support address';
 
   @override
   String get supportEmailBugSubject => 'Amaterasu Trip: problem report';
@@ -5521,7 +5835,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supportNoTracking => 'No automatic error log and no usage statistics: only what you write reaches us.';
+  String get supportNoTracking =>
+      'No automatic error log and no usage statistics: only what you write reaches us.';
 
   @override
   String get faqGroup1 => 'Getting started';
@@ -5530,19 +5845,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ1 => 'How do I create a trip?';
 
   @override
-  String get faqA1 => 'Go to Trips and tap \"New trip\". Choose name, dates and destination: you can add the rest whenever you like.';
+  String get faqA1 =>
+      'Go to Trips and tap \"New trip\". Choose name, dates and destination: you can add the rest whenever you like.';
 
   @override
   String get faqQ2 => 'What are Before, During and After?';
 
   @override
-  String get faqA2 => 'They are the phases of the trip, set by its dates. The trip Home changes: before it helps you get ready, during it shows the day, after it gathers your memories.';
+  String get faqA2 =>
+      'They are the phases of the trip, set by its dates. The trip Home changes: before it helps you get ready, during it shows the day, after it gathers your memories.';
 
   @override
   String get faqQ3 => 'How do I sign in?';
 
   @override
-  String get faqA3 => 'With your email and a password, or with your Google account.';
+  String get faqA3 =>
+      'With your email and a password, or with your Google account.';
 
   @override
   String get faqQ4 => 'Can I change the language?';
@@ -5557,58 +5875,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ5 => 'How do I invite the group?';
 
   @override
-  String get faqA5 => 'Open the trip settings, then Travellers and \"Invite traveller\". Share the private link with whoever you want. You can revoke it or create a new one.';
+  String get faqA5 =>
+      'Open the trip settings, then Travellers and \"Invite traveller\". Share the private link with whoever you want. You can revoke it or create a new one.';
 
   @override
   String get faqQ6 => 'Who can edit the trip?';
 
   @override
-  String get faqA6 => 'Every traveller can add and edit the contents. Only the organizer can delete the trip.';
+  String get faqA6 =>
+      'Every traveller can add and edit the contents. Only the organizer can delete the trip.';
 
   @override
   String get faqQ7 => 'How do I leave a trip?';
 
   @override
-  String get faqA7 => 'In Travellers tap your name and then \"Leave trip\". The organizer cannot leave: they can delete the trip.';
+  String get faqA7 =>
+      'In Travellers tap your name and then \"Leave trip\". The organizer cannot leave: they can delete the trip.';
 
   @override
   String get faqQ8 => 'Does the app give directions?';
 
   @override
-  String get faqA8 => 'No. Tapping \"Directions\" or \"Open in Maps\" opens Google Maps with the route.';
+  String get faqA8 =>
+      'No. Tapping \"Directions\" or \"Open in Maps\" opens Google Maps with the route.';
 
   @override
   String get faqGroup3 => 'Expenses';
 
   @override
-  String get faqQ9 => 'What is the difference between group and personal expenses?';
+  String get faqQ9 =>
+      'What is the difference between group and personal expenses?';
 
   @override
-  String get faqA9 => 'Group expenses are split among the travellers and everyone sees them. Personal ones are visible only to you.';
+  String get faqA9 =>
+      'Group expenses are split among the travellers and everyone sees them. Personal ones are visible only to you.';
 
   @override
   String get faqQ10 => 'How do I settle up?';
 
   @override
-  String get faqA10 => 'In Expenses tap \"Balances\": you see who owes whom. When someone has paid you, even outside the app, tap \"Mark as paid\".';
+  String get faqA10 =>
+      'In Expenses tap \"Balances\": you see who owes whom. When someone has paid you, even outside the app, tap \"Mark as paid\".';
 
   @override
   String get faqQ11 => 'Can I use different currencies?';
 
   @override
-  String get faqA11 => 'Yes. Each expense stays in its own currency. Converted amounts are only a guide and do not change the expense.';
+  String get faqA11 =>
+      'Yes. Each expense stays in its own currency. Converted amounts are only a guide and do not change the expense.';
 
   @override
   String get faqQ12 => 'Who sees my personal expenses?';
 
   @override
-  String get faqA12 => 'Only you. The others see neither the amount nor the title.';
+  String get faqA12 =>
+      'Only you. The others see neither the amount nor the title.';
 
   @override
   String get faqQ20 => 'Why is a change pending?';
 
   @override
-  String get faqA20 => 'When someone changes a group expense, the people involved can reject the change. If nobody rejects it within 3 days, the change can be applied. The organizer can decide sooner: \"Apply now\" or \"Reject\".';
+  String get faqA20 =>
+      'When someone changes a group expense, the people involved can reject the change. If nobody rejects it within 3 days, the change can be applied. The organizer can decide sooner: \"Apply now\" or \"Reject\".';
 
   @override
   String get faqGroup4 => 'Account and privacy';
@@ -5617,25 +5945,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ13 => 'Where is my data?';
 
   @override
-  String get faqA13 => 'On protected Google Firebase servers. We only save what you write.';
+  String get faqA13 =>
+      'On protected Google Firebase servers. We only save what you write.';
 
   @override
   String get faqQ14 => 'How do I download my data?';
 
   @override
-  String get faqA14 => 'In Settings > Privacy > Data export: you get a single file with your profile and your trips\' data.';
+  String get faqA14 =>
+      'In Settings > Privacy > Data export: you get a single file with your profile and your trips\' data.';
 
   @override
   String get faqQ15 => 'How do I delete my account?';
 
   @override
-  String get faqA15 => 'In Settings > Account > Delete account. First delete the trips you organize; you leave the others automatically.';
+  String get faqA15 =>
+      'In Settings > Account > Delete account. First delete the trips you organize; you leave the others automatically.';
 
   @override
   String get faqQ16 => 'Do you collect statistics about me?';
 
   @override
-  String get faqA16 => 'No. The app uses no usage statistics and no profiling cookies.';
+  String get faqA16 =>
+      'No. The app uses no usage statistics and no profiling cookies.';
 
   @override
   String get faqGroup5 => 'Problems';
@@ -5644,22 +5976,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqQ17 => 'What works without a connection?';
 
   @override
-  String get faqA17 => 'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.';
+  String get faqA17 =>
+      'The Google map and the place photos need a connection. For the rest, try again as soon as you are back online.';
 
   @override
-  String get faqA17Offline => 'The trips you opened stay on the device and can be viewed offline, as long as the page stays open. The Google map and the place photos need a connection. You can see and remove the saved trips in Settings > Data and offline.';
+  String get faqA17Offline =>
+      'The trips you opened stay on the device and can be viewed offline, as long as the page stays open. The Google map and the place photos need a connection. You can see and remove the saved trips in Settings > Data and offline.';
 
   @override
   String get faqQ18 => 'How do I report a problem?';
 
   @override
-  String get faqA18 => 'In Support tap \"Report a problem\": your email app opens with the version already filled in.';
+  String get faqA18 =>
+      'In Support tap \"Report a problem\": your email app opens with the version already filled in.';
 
   @override
   String get faqQ19 => 'How do I suggest an idea?';
 
   @override
-  String get faqA19 => 'In Support tap \"Suggest an idea\": your email app opens.';
+  String get faqA19 =>
+      'In Support tap \"Suggest an idea\": your email app opens.';
 
   @override
   String get supportFaqSearch => 'Search the questions';
@@ -5706,73 +6042,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get complianceGdpr => 'GDPR';
 
   @override
-  String get complianceGdprWhy => 'Data in the European Union, only what you write.';
+  String get complianceGdprWhy =>
+      'Data in the European Union, only what you write.';
 
   @override
   String get complianceRights => 'Your rights';
 
   @override
-  String get complianceRightsWhy => 'See, correct, export to a file and delete your data from the app.';
+  String get complianceRightsWhy =>
+      'See, correct, export to a file and delete your data from the app.';
 
   @override
   String get complianceCookies => 'Cookies (ePrivacy)';
 
   @override
-  String get complianceCookiesWhy => 'No profiling cookies; the reCAPTCHA ones are still to be checked.';
+  String get complianceCookiesWhy =>
+      'No profiling cookies; the reCAPTCHA ones are still to be checked.';
 
   @override
   String get complianceAccessibility => 'Accessibility (EAA)';
 
   @override
-  String get complianceAccessibilityWhy => 'Bigger text, bold, a dyslexia-friendly font and fewer animations; a full check is still to do.';
+  String get complianceAccessibilityWhy =>
+      'Bigger text, bold, a dyslexia-friendly font and fewer animations; a full check is still to do.';
 
   @override
   String get compliancePayments => 'Payments (PSD2)';
 
   @override
-  String get compliancePaymentsWhy => 'The app does not move money: it only records expenses.';
+  String get compliancePaymentsWhy =>
+      'The app does not move money: it only records expenses.';
 
   @override
   String get complianceMinors => 'Minors (Italian Privacy Code)';
 
   @override
-  String get complianceMinorsWhy => 'The app does not ask for age: to check whether a minimum age is needed.';
+  String get complianceMinorsWhy =>
+      'The app does not ask for age: to check whether a minimum age is needed.';
 
   @override
   String get complianceTerms => 'Policy and terms';
 
   @override
-  String get complianceTermsWhy => 'The privacy policy is online; the terms of use are still to be written.';
+  String get complianceTermsWhy =>
+      'The privacy policy is online; the terms of use are still to be written.';
 
   @override
   String get complianceFirebase => 'Firebase and Google Cloud';
 
   @override
-  String get complianceFirebaseWhy => 'Security rules proven by tests, servers in Europe.';
+  String get complianceFirebaseWhy =>
+      'Security rules proven by tests, servers in Europe.';
 
   @override
   String get complianceMaps => 'Google Maps';
 
   @override
-  String get complianceMapsWhy => 'Photos are never saved; phone and website saved in your fields: to check.';
+  String get complianceMapsWhy =>
+      'Photos are never saved; phone and website saved in your fields: to check.';
 
   @override
   String get complianceDrive => 'Google Drive';
 
   @override
-  String get complianceDriveWhy => 'Only the files the app creates; Google\'s review is still to do before launch.';
+  String get complianceDriveWhy =>
+      'Only the files the app creates; Google\'s review is still to do before launch.';
 
   @override
   String get complianceOpenData => 'Open data';
 
   @override
-  String get complianceOpenDataWhy => 'Weather, Country info and rates with source and licence shown.';
+  String get complianceOpenDataWhy =>
+      'Weather, Country info and rates with source and licence shown.';
 
   @override
   String get complianceCfr => '21 CFR Part 11';
 
   @override
-  String get complianceCfrWhy => 'Only the inspiration for the Audit Trail, not a rule for us.';
+  String get complianceCfrWhy =>
+      'Only the inspiration for the Audit Trail, not a rule for us.';
 
   @override
   String get settingsAppearance => 'Appearance';
@@ -5811,7 +6159,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceCurrencies => 'Currencies';
 
   @override
-  String get appearanceIntro => 'Choose how the app shows texts, units, dates, times and amounts. The choices apply on this device and in your profile; saved amounts do not change.';
+  String get appearanceIntro =>
+      'Choose how the app shows texts, units, dates, times and amounts. The choices apply on this device and in your profile; saved amounts do not change.';
 
   @override
   String get appearanceDateTime => 'Date and time';
@@ -5860,7 +6209,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceThemeDark => 'Dark';
 
   @override
-  String get appearanceThemeSoon => 'The light theme and \"Same as system\" will come later: for now Amaterasu Trip is dark only.';
+  String get appearanceThemeSoon =>
+      'The light theme and \"Same as system\" will come later: for now Amaterasu Trip is dark only.';
 
   @override
   String appearanceCurrenciesSummaryV2(Object entry, Object shown) {
@@ -5874,16 +6224,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceDisplayOriginalShort => 'their original currency';
 
   @override
-  String get dataPageIntro => 'Downloaded trips open even without a connection. Google maps and photos need to be online.';
+  String get dataPageIntro =>
+      'Downloaded trips open even without a connection. Google maps and photos need to be online.';
 
   @override
   String get dataGroupOffline => 'Offline';
 
   @override
-  String get appearanceOriginalsUnchanged => 'Original amounts stay unchanged: the display currency only changes how you see them.';
+  String get appearanceOriginalsUnchanged =>
+      'Original amounts stay unchanged: the display currency only changes how you see them.';
 
   @override
-  String get appearanceSaveFailed => 'Choice saved on this device, but not in the profile. Try again later.';
+  String get appearanceSaveFailed =>
+      'Choice saved on this device, but not in the profile. Try again later.';
 
   @override
   String get appearancePreview => 'Preview';
@@ -5964,7 +6317,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get versionsOpen => 'Tap to see all versions';
 
   @override
-  String get commonLinksInvalid => 'Useful links: write addresses starting with http:// or https:// (at most 10).';
+  String get commonLinksInvalid =>
+      'Useful links: write addresses starting with http:// or https:// (at most 10).';
 
   @override
   String get commonLinkCopy => 'Copy link';
@@ -5976,7 +6330,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonMapsOpenFailed => 'Could not open Google Maps.';
 
   @override
-  String get staysEmptyBody => 'Add hotels, apartments and other places to stay: dates, booking and links in one place.';
+  String get staysEmptyBody =>
+      'Add hotels, apartments and other places to stay: dates, booking and links in one place.';
 
   @override
   String get staysAdd => 'Add accommodation';
@@ -6127,10 +6482,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysEmail => 'Email (optional)';
 
   @override
-  String get staysErrPhone => 'The phone can contain only digits, spaces and + ( ) . / - (4 to 40 characters).';
+  String get staysErrPhone =>
+      'The phone can contain only digits, spaces and + ( ) . / - (4 to 40 characters).';
 
   @override
-  String get staysErrEmail => 'Enter a valid email, for example name@example.com.';
+  String get staysErrEmail =>
+      'Enter a valid email, for example name@example.com.';
 
   @override
   String get staysContact => 'Contact';
@@ -6165,7 +6522,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placesContactCopied => 'Copied to the clipboard.';
 
   @override
-  String get placesContactOpenFailed => 'Unable to open the app. You can copy the details.';
+  String get placesContactOpenFailed =>
+      'Unable to open the app. You can copy the details.';
 
   @override
   String get placesContactClose => 'Close';
@@ -6217,7 +6575,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysSortDesc => 'Check-in: latest first';
 
   @override
-  String get staysNoMatchBody => 'Try changing or clearing the filters to see the other stays.';
+  String get staysNoMatchBody =>
+      'Try changing or clearing the filters to see the other stays.';
 
   @override
   String get staysViewCards => 'Cards';
@@ -6325,7 +6684,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysSaved => 'Accommodation saved.';
 
   @override
-  String get staysSaveError => 'Unable to save the accommodation. Check your connection and try again.';
+  String get staysSaveError =>
+      'Unable to save the accommodation. Check your connection and try again.';
 
   @override
   String get staysErrName => 'Enter the accommodation name.';
@@ -6348,7 +6708,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysErrOther => 'Enter where it was booked.';
 
   @override
-  String get staysErrLink => 'The link must start with http:// or https:// and contain no spaces.';
+  String get staysErrLink =>
+      'The link must start with http:// or https:// and contain no spaces.';
 
   @override
   String get staysErrGuests => 'At most 50 guests.';
@@ -6357,10 +6718,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysErrExpense => 'Invalid linked expense.';
 
   @override
-  String get staysErrCost => 'Invalid expected cost: enter an amount above zero in the currency format.';
+  String get staysErrCost =>
+      'Invalid expected cost: enter an amount above zero in the currency format.';
 
   @override
-  String get staysErrExtras => 'Arrival, access or tax: check the data (time, amount, people from 1 to 50).';
+  String get staysErrExtras =>
+      'Arrival, access or tax: check the data (time, amount, people from 1 to 50).';
 
   @override
   String get staysSectionArrival => 'Arrival, access and tax';
@@ -6390,7 +6753,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysCityTaxPersons => 'People paying the tax';
 
   @override
-  String get staysCityTaxPersonsHint => 'When empty, the guests of the stay are used.';
+  String get staysCityTaxPersonsHint =>
+      'When empty, the guests of the stay are used.';
 
   @override
   String staysLateArrivalValue(String time) {
@@ -6418,7 +6782,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String staysCityTaxValue(String total, String amount, int nights, int persons) {
+  String staysCityTaxValue(
+    String total,
+    String amount,
+    int nights,
+    int persons,
+  ) {
     return 'City tax: $total ($amount × $nights nights × $persons people)';
   }
 
@@ -6432,7 +6801,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysCostCurrency => 'Currency';
 
   @override
-  String get staysCostHint => 'Optional: it will be the starting amount of “Create expense”.';
+  String get staysCostHint =>
+      'Optional: it will be the starting amount of “Create expense”.';
 
   @override
   String get staysFreeCancellation => 'Free cancellation until';
@@ -6505,7 +6875,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get staysGapsHint => 'Just a reminder: if it is on purpose, you can ignore it.';
+  String get staysGapsHint =>
+      'Just a reminder: if it is on purpose, you can ignore it.';
 
   @override
   String get sectionsViewCards => 'Cards';
@@ -6535,7 +6906,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsSaved => 'Saved.';
 
   @override
-  String get sectionsSaveError => 'Could not save. Check the connection and try again.';
+  String get sectionsSaveError =>
+      'Could not save. Check the connection and try again.';
 
   @override
   String get sectionsLoadError => 'Could not load the data. Try again later.';
@@ -6552,7 +6924,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsDeleted => 'Deleted.';
 
   @override
-  String get sectionsDeleteError => 'Could not delete: only its creator or the trip owner can delete it.';
+  String get sectionsDeleteError =>
+      'Could not delete: only its creator or the trip owner can delete it.';
 
   @override
   String get sectionsOpenMap => 'Open in Google Maps';
@@ -6587,22 +6960,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsAddSearchMaps => 'Search Google Maps';
 
   @override
-  String get sectionsAddSearchMapsHint => 'Find the place and the address and position fill in by themselves';
+  String get sectionsAddSearchMapsHint =>
+      'Find the place and the address and position fill in by themselves';
 
   @override
   String get sectionsAddManual => 'Enter manually';
 
   @override
-  String get sectionsAddManualHint => 'Write the name, address and details yourself';
+  String get sectionsAddManualHint =>
+      'Write the name, address and details yourself';
 
   @override
-  String get sectionsAddChoiceHint => 'Choose how to start: you can change everything later.';
+  String get sectionsAddChoiceHint =>
+      'Choose how to start: you can change everything later.';
 
   @override
   String get sectionsAddPasteLink => 'Paste a link';
 
   @override
-  String get sectionsAddPasteLinkHint => 'From Google Maps or the place\'s website';
+  String get sectionsAddPasteLinkHint =>
+      'From Google Maps or the place\'s website';
 
   @override
   String get sectionsAddPasteLinkField => 'Link';
@@ -6611,7 +6988,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsAddPasteLinkGo => 'Continue';
 
   @override
-  String get sectionsAddPasteLinkUnknown => 'I can\'t find the name in the link: type it in the search.';
+  String get sectionsAddPasteLinkUnknown =>
+      'I can\'t find the name in the link: type it in the search.';
 
   @override
   String sectionsSummaryRestaurants(int count, int other) {
@@ -6743,7 +7121,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placesNoZone => 'No area';
 
   @override
-  String get placesOnce => 'Each place appears once, even if it is in more sections. Tap it to open it where it is saved.';
+  String get placesOnce =>
+      'Each place appears once, even if it is in more sections. Tap it to open it where it is saved.';
 
   @override
   String get placesViewList => 'List';
@@ -6807,7 +7186,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeOtherTrips => 'Other trips';
 
   @override
-  String get homeNoTrips => 'You have no trips planned yet: create one to start.';
+  String get homeNoTrips =>
+      'You have no trips planned yet: create one to start.';
 
   @override
   String get homeAllTrips => 'All my trips';
@@ -6842,13 +7222,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeOtherTripsTitle => 'Other trips';
 
   @override
-  String get homeOtherTripsNone => 'No other trips for now. New and finished trips will appear here.';
+  String get homeOtherTripsNone =>
+      'No other trips for now. New and finished trips will appear here.';
 
   @override
   String get homeMissingTitle => 'What is missing';
 
   @override
-  String get homeOtherTripsHikari => 'For now there is only this trip. When you create another one, you will find it here.';
+  String get homeOtherTripsHikari =>
+      'For now there is only this trip. When you create another one, you will find it here.';
 
   @override
   String get homeTripsError => 'Could not load the trips. Try again later.';
@@ -6907,7 +7289,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripCloseHikari => 'Welcome back! Four things and the trip is archived properly.';
+  String get tripCloseHikari =>
+      'Welcome back! Four things and the trip is archived properly.';
 
   @override
   String get tripCloseAccounts => 'Accounts settled';
@@ -6934,7 +7317,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripCloseReportHint => 'PDF of the whole trip, to keep';
 
   @override
-  String get tripCloseFooter => 'When you are done the trip moves to \"Archive\" (always available).';
+  String get tripCloseFooter =>
+      'When you are done the trip moves to \"Archive\" (always available).';
 
   @override
   String get tripCloseArchive => 'Archive the trip';
@@ -6968,7 +7352,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripHomePreparing => 'Getting ready';
 
   @override
-  String get tripHomePhaseByDates => 'the phase changes by itself with the dates';
+  String get tripHomePhaseByDates =>
+      'the phase changes by itself with the dates';
 
   @override
   String tripHomeDaysLeftLabel(int count) {
@@ -7113,19 +7498,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bucketLinkOpenFailed => 'Could not open the link. You can copy it and open it in your browser.';
+  String get bucketLinkOpenFailed =>
+      'Could not open the link. You can copy it and open it in your browser.';
 
   @override
-  String get bucketDeleteRequestBody => 'You are about to request deletion of this idea. It will not be deleted immediately: the Organiser must review the request.';
+  String get bucketDeleteRequestBody =>
+      'You are about to request deletion of this idea. It will not be deleted immediately: the Organiser must review the request.';
 
   @override
-  String get bucketFindPlaceHint => 'Find a place on Google Maps or enter details manually.';
+  String get bucketFindPlaceHint =>
+      'Find a place on Google Maps or enter details manually.';
 
   @override
-  String get bucketCheckFields => 'Check required fields, duration and links (up to 20 valid URLs).';
+  String get bucketCheckFields =>
+      'Check required fields, duration and links (up to 20 valid URLs).';
 
   @override
-  String get bucketNoDuplicateCreated => 'No second idea was created. You can change the name or select another place.';
+  String get bucketNoDuplicateCreated =>
+      'No second idea was created. You can change the name or select another place.';
 
   @override
   String bucketProposedDeletions(int count) {
@@ -7225,34 +7615,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketSendRequest => 'Send request';
 
   @override
-  String get bucketRequestSentTheActivity => 'Request sent. The idea remains visible pending review.';
+  String get bucketRequestSentTheActivity =>
+      'Request sent. The idea remains visible pending review.';
 
   @override
-  String get bucketRequestFailedOrAlready => 'Request failed or already exists. Check your permissions.';
+  String get bucketRequestFailedOrAlready =>
+      'Request failed or already exists. Check your permissions.';
 
   @override
-  String get bucketUnableToSaveThe => 'Unable to save the idea. Please try again.';
+  String get bucketUnableToSaveThe =>
+      'Unable to save the idea. Please try again.';
 
   @override
-  String get bucketThisActivityAlreadyExists => 'This idea is already in the Bucket list.';
+  String get bucketThisActivityAlreadyExists =>
+      'This idea is already in the Bucket list.';
 
   @override
   String get bucketSignInToSave => 'Sign in to save the idea.';
 
   @override
-  String get bucketYouDoNotHave => 'You do not have permission to create this idea.';
+  String get bucketYouDoNotHave =>
+      'You do not have permission to create this idea.';
 
   @override
-  String get bucketThisActivityNoLonger => 'This idea no longer exists. Refresh the Bucket list.';
+  String get bucketThisActivityNoLonger =>
+      'This idea no longer exists. Refresh the Bucket list.';
 
   @override
-  String get bucketTheActivityWasChanged => 'The idea was changed elsewhere. Refresh the Bucket list.';
+  String get bucketTheActivityWasChanged =>
+      'The idea was changed elsewhere. Refresh the Bucket list.';
 
   @override
-  String get bucketSomeProtectedActivityInformation => 'Some protected information of the idea cannot be changed.';
+  String get bucketSomeProtectedActivityInformation =>
+      'Some protected information of the idea cannot be changed.';
 
   @override
-  String get bucketSearchUnavailablePleaseRetry => 'Search unavailable. Please retry.';
+  String get bucketSearchUnavailablePleaseRetry =>
+      'Search unavailable. Please retry.';
 
   @override
   String get bucketUnableToLoadThis => 'Unable to load this place.';
@@ -7264,7 +7663,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketAddV2 => 'Add idea';
 
   @override
-  String get bucketEmptyV2 => 'No ideas yet. Add the first thing you would like to do.';
+  String get bucketEmptyV2 =>
+      'No ideas yet. Add the first thing you would like to do.';
 
   @override
   String get bucketMyVoteV2 => 'My vote';
@@ -7336,7 +7736,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketCustomCategoryOptional => 'Custom category (optional)';
 
   @override
-  String get bucketDurationInMinutesOptional => 'Duration in minutes (optional)';
+  String get bucketDurationInMinutesOptional =>
+      'Duration in minutes (optional)';
 
   @override
   String get bucketUsefulLinks => 'Useful links';
@@ -7414,7 +7815,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketRejectTheRequest => 'Reject the request?';
 
   @override
-  String get bucketTheActivityWillRemain => 'The idea will remain in the Bucket list.';
+  String get bucketTheActivityWillRemain =>
+      'The idea will remain in the Bucket list.';
 
   @override
   String get bucketDeletePermanently2 => 'Delete permanently';
@@ -7429,13 +7831,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketRequestRejected => 'Request rejected.';
 
   @override
-  String get bucketOperationNotCompletedRefresh => 'Operation not completed. Refresh and retry.';
+  String get bucketOperationNotCompletedRefresh =>
+      'Operation not completed. Refresh and retry.';
 
   @override
   String get bucketEdit => 'Edit';
 
   @override
-  String get bucketSearchActivityCityCategory => 'Search idea, city, category...';
+  String get bucketSearchActivityCityCategory =>
+      'Search idea, city, category...';
 
   @override
   String get bucketLoadingActivities => 'Loading ideas...';
@@ -7513,7 +7917,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketCountingActivities => 'Counting ideas…';
 
   @override
-  String get bucketFiltersApplyToLoaded => 'Filters apply to the ideas already shown: scroll to see more.';
+  String get bucketFiltersApplyToLoaded =>
+      'Filters apply to the ideas already shown: scroll to see more.';
 
   @override
   String get bucketNoResults => 'No results.';
@@ -7522,10 +7927,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucketLoadMoreActivities => 'Load more ideas';
 
   @override
-  String get bucketThisGoogleMapsPlace => 'This Google Maps place is already in the Bucket List.';
+  String get bucketThisGoogleMapsPlace =>
+      'This Google Maps place is already in the Bucket List.';
 
   @override
-  String get bucketAnActivityWithThe => 'An idea with the same name and city already exists.';
+  String get bucketAnActivityWithThe =>
+      'An idea with the same name and city already exists.';
 
   @override
   String get bucketVoteNotSavedPlease => 'Vote not saved. Please retry.';
@@ -7559,13 +7966,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sectionsExpenseLinkError => 'Expense created but not linked: link it with “Link existing expense”.';
+  String get sectionsExpenseLinkError =>
+      'Expense created but not linked: link it with “Link existing expense”.';
 
   @override
   String get sectionsExpensePickTitle => 'Choose a shared expense';
 
   @override
-  String get sectionsExpensePickEmpty => 'There are no shared expenses to link.';
+  String get sectionsExpensePickEmpty =>
+      'There are no shared expenses to link.';
 
   @override
   String get sectionsExpenseLoadError => 'Could not load the expenses.';
@@ -7594,7 +8003,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsCostCurrency => 'Currency';
 
   @override
-  String get sectionsCostHint => 'Optional: it will be the starting amount of “Create expense”.';
+  String get sectionsCostHint =>
+      'Optional: it will be the starting amount of “Create expense”.';
 
   @override
   String sectionsCostEstimated(String amount) {
@@ -7665,10 +8075,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sectionsErrLink => 'The link must start with http:// or https:// and contain no spaces.';
+  String get sectionsErrLink =>
+      'The link must start with http:// or https:// and contain no spaces.';
 
   @override
-  String get sectionsErrCost => 'Invalid expected cost: enter an amount above zero in the currency format.';
+  String get sectionsErrCost =>
+      'Invalid expected cost: enter an amount above zero in the currency format.';
 
   @override
   String get sectionsErrMembers => 'At most 50 travelers.';
@@ -7683,7 +8095,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportAdd => 'Add transport';
 
   @override
-  String get transportEmpty => 'No transport yet: add the flights, trains, buses, ferries, rentals and transfers of the trip.';
+  String get transportEmpty =>
+      'No transport yet: add the flights, trains, buses, ferries, rentals and transfers of the trip.';
 
   @override
   String get transportEditorNewTitle => 'New transport';
@@ -7822,10 +8235,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get transportWarningHint => 'Just a notice: check times and time zones.';
+  String get transportWarningHint =>
+      'Just a notice: check times and time zones.';
 
   @override
-  String get transportErrArrival => 'The arrival cannot be before the departure.';
+  String get transportErrArrival =>
+      'The arrival cannot be before the departure.';
 
   @override
   String get transportErrTime => 'Invalid time.';
@@ -7843,7 +8258,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteButton => 'Paste a confirmation (text)';
 
   @override
-  String get pasteIntro => 'Paste the text of the confirmation email. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
+  String get pasteIntro =>
+      'Paste the text of the confirmation email. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
 
   @override
   String get pasteField => 'Confirmation text';
@@ -7873,7 +8289,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pasteNothing => 'I can\'t find dates, times or codes: you can fill it in by hand.';
+  String get pasteNothing =>
+      'I can\'t find dates, times or codes: you can fill it in by hand.';
 
   @override
   String get pasteSave => 'Check and save';
@@ -7882,40 +8299,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteHikari => 'Let me show you how: five steps and you\'re done.';
 
   @override
-  String get pasteIntroV2 => 'Paste the confirmation email or load the PDF. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
+  String get pasteIntroV2 =>
+      'Paste the confirmation email or load the PDF. We read dates, times and codes: you check and save. No AI, nothing sent anywhere.';
 
   @override
-  String get pasteStep1 => 'Open the confirmation email (Booking, airline, etc.).';
+  String get pasteStep1 =>
+      'Open the confirmation email (Booking, airline, etc.).';
 
   @override
-  String get pasteStep2 => 'Select all the text of the email (computer: Ctrl+A; phone: press and hold > Select all).';
+  String get pasteStep2 =>
+      'Select all the text of the email (computer: Ctrl+A; phone: press and hold > Select all).';
 
   @override
   String get pasteStep3 => 'Copy (Ctrl+C or Copy).';
 
   @override
-  String get pasteStep4 => 'Come back here and paste into the box (Ctrl+V, press and hold > Paste, or the Paste button).';
+  String get pasteStep4 =>
+      'Come back here and paste into the box (Ctrl+V, press and hold > Paste, or the Paste button).';
 
   @override
-  String get pasteStep5 => 'Tap \"Check and save\": you see the fields found and fix them before saving.';
+  String get pasteStep5 =>
+      'Tap \"Check and save\": you see the fields found and fix them before saving.';
 
   @override
   String get pasteExampleTitle => 'Example of what we read';
 
   @override
-  String get pasteExample => 'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1';
+  String get pasteExample =>
+      'Booking ref: XK7P2Q\nAY1772 VCE 10:40 → HEL 14:45\nAY61 HEL 17:25 → HND 08:45+1';
 
   @override
   String get pasteFromClipboard => 'Paste';
 
   @override
-  String get pasteClipboardEmpty => 'The browser won\'t let me read the clipboard: use Ctrl+V or press and hold > Paste.';
+  String get pasteClipboardEmpty =>
+      'The browser won\'t let me read the clipboard: use Ctrl+V or press and hold > Paste.';
 
   @override
   String get pastePdf => 'Load a PDF';
 
   @override
-  String get pastePdfNothing => 'I can\'t read the text of this PDF: open it, copy the text and paste it here.';
+  String get pastePdfNothing =>
+      'I can\'t read the text of this PDF: open it, copy the text and paste it here.';
 
   @override
   String get noteAutoBadge => 'Automatic';
@@ -7930,7 +8355,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteAutoEmergencyTitle => 'Emergency numbers';
 
   @override
-  String get noteAutoEmergencySource => 'Updates by itself · from the trip country';
+  String get noteAutoEmergencySource =>
+      'Updates by itself · from the trip country';
 
   @override
   String get noteAddEmpty => 'Empty note';
@@ -7974,7 +8400,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteHintShort => 'From the email: dates, times and codes, no AI';
 
   @override
-  String get reservationEmpty => 'No bookings yet: add tickets, entries, tours and excursions.';
+  String get reservationEmpty =>
+      'No bookings yet: add tickets, entries, tours and excursions.';
 
   @override
   String get reservationEditorNewTitle => 'New booking';
@@ -8041,7 +8468,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restaurantAdd => 'Add restaurant';
 
   @override
-  String get restaurantEmpty => 'No restaurants yet: add places to eat and vote on them together.';
+  String get restaurantEmpty =>
+      'No restaurants yet: add places to eat and vote on them together.';
 
   @override
   String get restaurantEditorNewTitle => 'New restaurant';
@@ -8115,7 +8543,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restaurantSortDate => 'By reservation';
 
   @override
-  String get restaurantErrPhone => 'Invalid phone: use digits, spaces and + ( ) . / -';
+  String get restaurantErrPhone =>
+      'Invalid phone: use digits, spaces and + ( ) . / -';
 
   @override
   String get restaurantErrParty => 'People: enter a number from 1 to 100.';
@@ -8124,7 +8553,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedPlaceAdd => 'Save a place';
 
   @override
-  String get savedPlaceEmpty => 'No saved places: search on Google or paste a Google Maps link.';
+  String get savedPlaceEmpty =>
+      'No saved places: search on Google or paste a Google Maps link.';
 
   @override
   String get savedPlaceEditorNewTitle => 'New saved place';
@@ -8145,7 +8575,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedPlaceMapsLink => 'Google Maps link';
 
   @override
-  String get savedPlaceMapsLinkHint => 'Optional: pasting the link fills the name and position when available.';
+  String get savedPlaceMapsLinkHint =>
+      'Optional: pasting the link fills the name and position when available.';
 
   @override
   String savedPlaceAddedBy(String name) {
@@ -8186,7 +8617,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedPlaceArea => 'Area';
 
   @override
-  String get savedPlaceAreaHint => 'Neighbourhood or area, to group places close to each other.';
+  String get savedPlaceAreaHint =>
+      'Neighbourhood or area, to group places close to each other.';
 
   @override
   String get savedPlaceMinutes => 'Visit time (minutes)';
@@ -8245,7 +8677,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteAdd => 'New note';
 
   @override
-  String get noteEmpty => 'No notes: write reminders, checklists or the useful info of the trip.';
+  String get noteEmpty =>
+      'No notes: write reminders, checklists or the useful info of the trip.';
 
   @override
   String get noteEditorNewTitle => 'New note';
@@ -8278,7 +8711,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notePrivateSwitch => 'Private note';
 
   @override
-  String get notePrivateHint => 'Only its author can read it; the other travelers do not see it.';
+  String get notePrivateHint =>
+      'Only its author can read it; the other travelers do not see it.';
 
   @override
   String get notePinnedSwitch => 'Pin to the top';
@@ -8301,7 +8735,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteTemplateUsefulTitle => 'Useful info';
 
   @override
-  String get noteTemplateUsefulBody => 'Wi-Fi (network): \nWi-Fi password: \nStay address: \nEmergency number: 112\nEmbassy or consulate: \nTravel insurance: \nTaxi: ';
+  String get noteTemplateUsefulBody =>
+      'Wi-Fi (network): \nWi-Fi password: \nStay address: \nEmergency number: 112\nEmbassy or consulate: \nTravel insurance: \nTaxi: ';
 
   @override
   String get noteErrChecklist => 'The checklist can have at most 100 items.';
@@ -8313,7 +8748,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteTemplatePhrasesTitle => 'Useful phrases';
 
   @override
-  String get noteTemplatePhrasesBody => '# Useful phrases\n- Hello / Good morning: \n- Thank you: \n- Excuse me: \n- How much is it?: \n- Where is the toilet?: \n- The bill, please: \n- I\'m allergic to: \n- Help!: ';
+  String get noteTemplatePhrasesBody =>
+      '# Useful phrases\n- Hello / Good morning: \n- Thank you: \n- Excuse me: \n- How much is it?: \n- Where is the toilet?: \n- The bill, please: \n- I\'m allergic to: \n- Help!: ';
 
   @override
   String get noteTemplateContacts => 'Use the «Contacts» template';
@@ -8322,7 +8758,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteTemplateContactsTitle => 'Contacts';
 
   @override
-  String get noteTemplateContactsBody => '# Contacts\n- Emergency: 112\n- Embassy or consulate: \n- Accommodation: \n- Travel insurance: \n- Airline: \n- Taxi: \n- Contact at home: ';
+  String get noteTemplateContactsBody =>
+      '# Contacts\n- Emergency: 112\n- Embassy or consulate: \n- Accommodation: \n- Travel insurance: \n- Airline: \n- Taxi: \n- Contact at home: ';
 
   @override
   String get noteFormatTitle => 'Title (line starting with #)';
@@ -8346,7 +8783,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteLinkRemove => 'Remove the link';
 
   @override
-  String get noteLinkEmpty => 'No stay, transport, booking, restaurant or place in the trip.';
+  String get noteLinkEmpty =>
+      'No stay, transport, booking, restaurant or place in the trip.';
 
   @override
   String noteLinkedTo(String name, String section) {
@@ -8363,7 +8801,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingAdd => 'Add item';
 
   @override
-  String get shoppingEmpty => 'Nothing to buy yet: add gifts, souvenirs and things you need.';
+  String get shoppingEmpty =>
+      'Nothing to buy yet: add gifts, souvenirs and things you need.';
 
   @override
   String get shoppingEditorNewTitle => 'New item';
@@ -8389,7 +8828,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingForText => 'For whom (written by you)';
 
   @override
-  String get shoppingForTextHint => 'Also someone who is not travelling, e.g. «Grandma».';
+  String get shoppingForTextHint =>
+      'Also someone who is not travelling, e.g. «Grandma».';
 
   @override
   String get shoppingPriority => 'Priority';
@@ -8428,7 +8868,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packingAdd => 'Add to packing list';
 
   @override
-  String get packingEmpty => 'The packing list is empty: add what to bring, per person or for everyone.';
+  String get packingEmpty =>
+      'The packing list is empty: add what to bring, per person or for everyone.';
 
   @override
   String get packingEditorNewTitle => 'New packing item';
@@ -8461,7 +8902,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryAdd => 'New memory';
 
   @override
-  String get memoryEmpty => 'No memories yet: write the diary of each day or link the photo album.';
+  String get memoryEmpty =>
+      'No memories yet: write the diary of each day or link the photo album.';
 
   @override
   String get memoryEditorNewTitle => 'New memory';
@@ -8534,7 +8976,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryAlbumLink => 'Album link';
 
   @override
-  String get memoryAlbumHint => 'Photos stay in your service (Google Photos, iCloud…): only the link is saved here.';
+  String get memoryAlbumHint =>
+      'Photos stay in your service (Google Photos, iCloud…): only the link is saved here.';
 
   @override
   String get memoryOpenAlbum => 'Open the album';
@@ -8557,13 +9000,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetExportPdf => 'PDF (print or save as PDF)';
 
   @override
-  String get budgetExportError => 'Export failed. If a new tab should open, allow pop-ups for this site.';
+  String get budgetExportError =>
+      'Export failed. If a new tab should open, allow pop-ups for this site.';
 
   @override
-  String get budgetExportExpenseColumns => 'Date|Expense|Category|Status|Type|Total|Currency|Paid by|Shares|Notes';
+  String get budgetExportExpenseColumns =>
+      'Date|Expense|Category|Status|Type|Total|Currency|Paid by|Shares|Notes';
 
   @override
-  String get budgetExportRefundColumns => 'Refund of the expense|From|To|Amount|Currency|Status';
+  String get budgetExportRefundColumns =>
+      'Refund of the expense|From|To|Amount|Currency|Status';
 
   @override
   String get budgetExportTotalColumns => 'Currency|Total of the expenses';
@@ -8625,22 +9071,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glossDebtsTitle => 'Open balances';
 
   @override
-  String get glossCfrWhy => 'Only the inspiration for the Change log, not a rule for us.';
+  String get glossCfrWhy =>
+      'Only the inspiration for the Change log, not a rule for us.';
 
   @override
   String get glossBucketExists => 'This idea is already in the Bucket list.';
 
   @override
-  String get glossBucketGone => 'This idea no longer exists. Refresh the Bucket list.';
+  String get glossBucketGone =>
+      'This idea no longer exists. Refresh the Bucket list.';
 
   @override
-  String get glossBucketChanged => 'The idea was changed elsewhere. Refresh the Bucket list.';
+  String get glossBucketChanged =>
+      'The idea was changed elsewhere. Refresh the Bucket list.';
 
   @override
   String get glossBucketRemain => 'The idea will remain in the Bucket list.';
 
   @override
-  String get glossBucketPlaceExists => 'This Google Maps place is already in the Bucket list.';
+  String get glossBucketPlaceExists =>
+      'This Google Maps place is already in the Bucket list.';
 
   @override
   String get uiConfirmAgain => 'Are you sure? This cannot be undone.';
@@ -8751,7 +9201,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restaurantBlockFood => 'Allergens and diet';
 
   @override
-  String get restaurantAllergensHint => 'Allergens to tell the restaurant about (people\'s allergies are not saved).';
+  String get restaurantAllergensHint =>
+      'Allergens to tell the restaurant about (people\'s allergies are not saved).';
 
   @override
   String get restaurantAllergenNotes => 'Allergen note';
@@ -8789,10 +9240,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionsHoursNone => 'Google has no opening hours for this place.';
 
   @override
-  String get sectionsHoursError => 'Can\'t read the opening hours now. Try again later.';
+  String get sectionsHoursError =>
+      'Can\'t read the opening hours now. Try again later.';
 
   @override
-  String get sectionsHoursSource => 'Google hours and prices, read now and not saved: check them on the place\'s website.';
+  String get sectionsHoursSource =>
+      'Google hours and prices, read now and not saved: check them on the place\'s website.';
 
   @override
   String sectionsClosedDay(String date) {
@@ -8827,7 +9280,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripMoreChecklists => 'Checklists';
 
   @override
-  String get tripMoreChecklistsSubtitle => 'Packing, documents and things not to forget';
+  String get tripMoreChecklistsSubtitle =>
+      'Packing, documents and things not to forget';
 
   @override
   String get checklistTitle => 'Checklists';
@@ -8836,7 +9290,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checklistAdd => 'New checklist';
 
   @override
-  String get checklistEmpty => 'No checklists yet: start from a ready template like Packing.';
+  String get checklistEmpty =>
+      'No checklists yet: start from a ready template like Packing.';
 
   @override
   String get checklistTplPacking => 'Packing';
@@ -8890,37 +9345,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checklistCatGeneral => 'General';
 
   @override
-  String get checklistItemsClothes => 'T-shirts|Trousers|Underwear|Socks|Pyjamas|Sweater|Jacket|Comfortable shoes';
+  String get checklistItemsClothes =>
+      'T-shirts|Trousers|Underwear|Socks|Pyjamas|Sweater|Jacket|Comfortable shoes';
 
   @override
-  String get checklistItemsBathroom => 'Toothbrush and toothpaste|Deodorant|Shampoo|Sunscreen|Comb';
+  String get checklistItemsBathroom =>
+      'Toothbrush and toothpaste|Deodorant|Shampoo|Sunscreen|Comb';
 
   @override
-  String get checklistItemsAccessories => 'Sunglasses|Water bottle|Day backpack|Umbrella';
+  String get checklistItemsAccessories =>
+      'Sunglasses|Water bottle|Day backpack|Umbrella';
 
   @override
-  String get checklistItemsDocuments => 'ID card or passport|Driving licence|Health card|Tickets|Bookings|Travel insurance|Payment cards|Cash';
+  String get checklistItemsDocuments =>
+      'ID card or passport|Driving licence|Health card|Tickets|Bookings|Travel insurance|Payment cards|Cash';
 
   @override
-  String get checklistItemsBeforeTrip => 'Online check-in|Check document expiry dates|Tell the bank|Download maps|Change some currency|Pack the suitcase|Save the bookings';
+  String get checklistItemsBeforeTrip =>
+      'Online check-in|Check document expiry dates|Tell the bank|Download maps|Change some currency|Pack the suitcase|Save the bookings';
 
   @override
-  String get checklistItemsLeavingHome => 'Turn off the gas|Switch off the lights|Unplug devices|Close the windows|Take out the rubbish|Water the plants|Lock the door';
+  String get checklistItemsLeavingHome =>
+      'Turn off the gas|Switch off the lights|Unplug devices|Close the windows|Take out the rubbish|Water the plants|Lock the door';
 
   @override
-  String get checklistItemsMedicines => 'Usual medicines|Painkiller|Plasters|Disinfectant|Antihistamine';
+  String get checklistItemsMedicines =>
+      'Usual medicines|Painkiller|Plasters|Disinfectant|Antihistamine';
 
   @override
   String get checklistItemsHygiene => 'Hand sanitiser|Tissues|Sanitary pads';
 
   @override
-  String get checklistItemsElectronics => 'Phone charger|Power bank|Plug adapter|Headphones|Cables|Camera';
+  String get checklistItemsElectronics =>
+      'Phone charger|Power bank|Plug adapter|Headphones|Cables|Camera';
 
   @override
   String get checklistTplAfterTrip => 'After the trip';
 
   @override
-  String get checklistItemsAfterTrip => 'Download the photos to the trip folder|Settle the accounts|Wash the clothes|Write the memories|Give back what was lent';
+  String get checklistItemsAfterTrip =>
+      'Download the photos to the trip folder|Settle the accounts|Wash the clothes|Write the memories|Give back what was lent';
 
   @override
   String get checklistTplReturnPacking => 'Return suitcase';
@@ -8952,7 +9416,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checklistBoughtTitle => 'Bought on the trip · from Shopping';
 
   @override
-  String get checklistReturnHint => 'On the way back I show you what you had packed (Before column) and add what you bought on the trip.';
+  String get checklistReturnHint =>
+      'On the way back I show you what you had packed (Before column) and add what you bought on the trip.';
 
   @override
   String get checklistEditTitle => 'Edit checklist';
@@ -8990,8 +9455,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Shopping still has $count items of the old packing list: import them here as a checklist.',
-      one: 'Shopping still has 1 item of the old packing list: import it here as a checklist.',
+      other:
+          'Shopping still has $count items of the old packing list: import them here as a checklist.',
+      one:
+          'Shopping still has 1 item of the old packing list: import it here as a checklist.',
     );
     return '$_temp0';
   }
@@ -9059,7 +9526,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportCheckInHours => 'Online check-in: hours before departure';
 
   @override
-  String get transportCheckInHoursFlight => 'Online check-in: hours before (empty = 24)';
+  String get transportCheckInHoursFlight =>
+      'Online check-in: hours before (empty = 24)';
 
   @override
   String get transportCheckInLink => 'Check-in link';
@@ -9068,7 +9536,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportAirportMinutes => 'Arrive early: minutes';
 
   @override
-  String get transportAirportMinutesFlight => 'Be at the airport: minutes before (empty = 120)';
+  String get transportAirportMinutesFlight =>
+      'Be at the airport: minutes before (empty = 120)';
 
   @override
   String get transportFuel => 'Fuel (e.g. full to full)';
@@ -9118,7 +9587,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportFlightStatus => 'Flight status';
 
   @override
-  String get transportErrExtras => 'Check seats, check-in hours (0-168) and minutes (0-600).';
+  String get transportErrExtras =>
+      'Check seats, check-in hours (0-168) and minutes (0-600).';
 
   @override
   String get reservationBlockTickets => 'Tickets';
@@ -9136,7 +9606,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reservationTicketCode => 'Ticket code';
 
   @override
-  String get reservationTicketCodeHint => 'Text or code of the ticket: it is shown as a QR code. No file is uploaded.';
+  String get reservationTicketCodeHint =>
+      'Text or code of the ticket: it is shown as a QR code. No file is uploaded.';
 
   @override
   String get reservationShowTicket => 'Show ticket';
@@ -9180,13 +9651,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysExpenseView => 'View expense';
 
   @override
-  String get staysExpenseNotVisible => 'Linked expense (not visible to you or deleted).';
+  String get staysExpenseNotVisible =>
+      'Linked expense (not visible to you or deleted).';
 
   @override
   String get staysExpenseLinked => 'Expense linked to the accommodation.';
 
   @override
-  String get staysExpenseLinkError => 'The expense was created but not linked to the accommodation. Use \"Link an existing expense\" to link it.';
+  String get staysExpenseLinkError =>
+      'The expense was created but not linked to the accommodation. Use \"Link an existing expense\" to link it.';
 
   @override
   String get staysExpensePickTitle => 'Choose a shared expense';
@@ -9207,7 +9680,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripMissingName => 'The trip name is missing.';
 
   @override
-  String get createTripMissingDates => 'Departure and return dates are missing.';
+  String get createTripMissingDates =>
+      'Departure and return dates are missing.';
 
   @override
   String get createTripMissingDestination => 'The destination is missing.';
@@ -9219,7 +9693,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripSearchPlace => 'Search a city or a country';
 
   @override
-  String get createTripManualHikari => 'Google is not answering right now. Write the destination by hand: the trip is created all the same.';
+  String get createTripManualHikari =>
+      'Google is not answering right now. Write the destination by hand: the trip is created all the same.';
 
   @override
   String get createTripManualField => 'Write the destination by hand';
@@ -9234,7 +9709,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripChangePlace => 'Change';
 
   @override
-  String get createTripReadyHikari => 'The trip is ready! From here you can invite your companions or add the first stay.';
+  String get createTripReadyHikari =>
+      'The trip is ready! From here you can invite your companions or add the first stay.';
 
   @override
   String get pasteHintShortV2 => 'From the email: dates, times and codes';
@@ -9243,10 +9719,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripStorageSectionV2 => 'Trip archive';
 
   @override
-  String get createTripStorageSubtitleV2 => 'For now you can connect Google Drive.';
+  String get createTripStorageSubtitleV2 =>
+      'For now you can connect Google Drive.';
 
   @override
-  String get mapProblemHikariV2 => 'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.';
+  String get mapProblemHikariV2 =>
+      'The map does not open right now. The rest of the trip works and Directions still opens Google Maps.';
 
   @override
   String get auditFieldZoneV2 => 'Area';
@@ -9340,34 +9818,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String auditKindV2(String section) {
-    String _temp0 = intl.Intl.selectLogic(
-      section,
-      {
-        'transports': 'the transport',
-        'reservations': 'the booking',
-        'restaurants': 'the restaurant',
-        'savedPlaces': 'the place',
-        'notes': 'the note',
-        'shoppingItems': 'the purchase',
-        'checklists': 'the checklist',
-        'memories': 'the memory',
-        'itinerary': 'the stop',
-        'other': 'the item',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(section, {
+      'transports': 'the transport',
+      'reservations': 'the booking',
+      'restaurants': 'the restaurant',
+      'savedPlaces': 'the place',
+      'notes': 'the note',
+      'shoppingItems': 'the purchase',
+      'checklists': 'the checklist',
+      'memories': 'the memory',
+      'itinerary': 'the stop',
+      'other': 'the item',
+    });
     return '$_temp0';
   }
 
   @override
   String auditSentenceV2(String action, String name, String kind, String item) {
-    String _temp0 = intl.Intl.selectLogic(
-      action,
-      {
-        'create': '$name added $kind “$item”',
-        'delete': '$name deleted $kind “$item”',
-        'other': '$name changed $kind “$item”',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'create': '$name added $kind “$item”',
+      'delete': '$name deleted $kind “$item”',
+      'other': '$name changed $kind “$item”',
+    });
     return '$_temp0';
   }
 
@@ -9384,7 +9856,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysMissingPlaceV2 => 'The name of the stay is missing.';
 
   @override
-  String get staysStepsHikariV2 => 'Search the place on Google or just write its name: add the rest whenever you like.';
+  String get staysStepsHikariV2 =>
+      'Search the place on Google or just write its name: add the rest whenever you like.';
 
   @override
   String get staysArriveV2 => 'Arrival';
@@ -9396,7 +9869,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staysTimeAddV2 => 'Add the time';
 
   @override
-  String get noteEmptyAutoV2 => 'Above are the ready-made notes of the trip. The notes you write appear here.';
+  String get noteEmptyAutoV2 =>
+      'Above are the ready-made notes of the trip. The notes you write appear here.';
 
   @override
   String get speseEvenGroupV2 => 'You are all square with each other';
@@ -9441,7 +9915,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripCoverEndedJ => 'Finished';
 
   @override
-  String get mapEmptyHikariJ => 'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.';
+  String get mapEmptyHikariJ =>
+      'There are no places on the map yet. Add a stay, a restaurant or a place to see and it shows up here.';
 
   @override
   String transportZoneAheadK(String value) {
@@ -9492,8 +9967,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count expenses are outside the trip dates: they still count in the totals.',
-      one: '1 expense is outside the trip dates: it still counts in the totals.',
+      other:
+          '$count expenses are outside the trip dates: they still count in the totals.',
+      one:
+          '1 expense is outside the trip dates: it still counts in the totals.',
     );
     return '$_temp0';
   }
@@ -9540,7 +10017,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripNotFoundTitleB => 'This trip no longer exists';
 
   @override
-  String get tripNotFoundBodyB => 'It may have been deleted, or you are no longer part of the group.';
+  String get tripNotFoundBodyB =>
+      'It may have been deleted, or you are no longer part of the group.';
 
   @override
   String get tripNotFoundBackB => 'Back to trips';
@@ -9581,16 +10059,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sectionsLinkNthL(String n) {
-    String _temp0 = intl.Intl.selectLogic(
-      n,
-      {
-        '1': 'first link',
-        '2': 'second link',
-        '3': 'third link',
-        '4': 'fourth link',
-        'other': 'another link',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '1': 'first link',
+      '2': 'second link',
+      '3': 'third link',
+      '4': 'fourth link',
+      'other': 'another link',
+    });
     return '$_temp0';
   }
 
@@ -9610,7 +10085,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripRolesViewer => 'Read only';
 
   @override
-  String get tripRolesOneOrganizer => 'A trip always has one organiser. They can pass the role to someone else before leaving.';
+  String get tripRolesOneOrganizer =>
+      'A trip always has one organiser. They can pass the role to someone else before leaving.';
 
   @override
   String get tripRolesActView => 'See the whole trip';
@@ -9691,7 +10167,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveUploadFailedTitle => 'Upload failed';
 
   @override
-  String get driveUploadFailedBody => 'The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.';
+  String get driveUploadFailedBody =>
+      'The file did not reach Drive. You can try again, or paste the file link by hand: everything else is saved anyway.';
 
   @override
   String get driveUploadRetry => 'Try again';
@@ -9700,10 +10177,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveUploadPasteLink => 'Paste a link';
 
   @override
-  String get driveUploadLinkOnce => 'Link the folder once: in Settings › Drive folder choose the folder with Google Drive. From then on files upload from here; for now paste the link.';
+  String get driveUploadLinkOnce =>
+      'Link the folder once: in Settings › Drive folder choose the folder with Google Drive. From then on files upload from here; for now paste the link.';
 
   @override
-  String get driveUploadKeepsFiles => 'Files you uploaded to the Drive folder stay there: the app does not delete them.';
+  String get driveUploadKeepsFiles =>
+      'Files you uploaded to the Drive folder stay there: the app does not delete them.';
 
   @override
   String get readableLinksOpen => 'Invites and links';
@@ -9715,7 +10194,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readableLinksInviteTitle => 'Invite link';
 
   @override
-  String get readableLinksInviteHint => 'Whoever opens the link asks to join. You decide whether to approve.';
+  String get readableLinksInviteHint =>
+      'Whoever opens the link asks to join. You decide whether to approve.';
 
   @override
   String get readableLinksCopy => 'Copy';
@@ -9733,7 +10213,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readableLinksViewTitle => 'Read-only link';
 
   @override
-  String get readableLinksViewHint => 'Opens without an account. Expenses and notes are never in it.';
+  String get readableLinksViewHint =>
+      'Opens without an account. Expenses and notes are never in it.';
 
   @override
   String get readableLinksPartItinerary => 'Itinerary';
@@ -9760,7 +10241,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readableLinksOffTitle => 'Turn off the link?';
 
   @override
-  String get readableLinksOffBody => 'People with this link will not be able to use it any more.';
+  String get readableLinksOffBody =>
+      'People with this link will not be able to use it any more.';
 
   @override
   String get readableLinksError => 'That did not work. Try again.';
@@ -9769,7 +10251,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readableInviteTitle => 'Trip invite';
 
   @override
-  String get readableInviteBody => 'Ask to join: the organiser gets the request and approves you.';
+  String get readableInviteBody =>
+      'Ask to join: the organiser gets the request and approves you.';
 
   @override
   String get readableInviteAsk => 'Ask to join';
@@ -9783,13 +10266,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get readableInviteNotFound => 'This invite does not exist or is no longer active.';
+  String get readableInviteNotFound =>
+      'This invite does not exist or is no longer active.';
 
   @override
   String get readableInviteAlready => 'You are already in this trip.';
 
   @override
-  String get readableInviteTooMany => 'Too many attempts. Try again in an hour.';
+  String get readableInviteTooMany =>
+      'Too many attempts. Try again in an hour.';
 
   @override
   String get tripViewTitle => 'Read-only trip';
@@ -9810,7 +10295,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportPartBucket => 'Things to do, with the city';
 
   @override
-  String get exportPartChecklists => 'Shared lists, with the items already done';
+  String get exportPartChecklists =>
+      'Shared lists, with the items already done';
 
   @override
   String get exportPartNotes => 'Shared notes (not the private ones)';
@@ -9819,19 +10305,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportPdfBucketTitle => 'Bucket list';
 
   @override
-  String get noteAutoTaxiJapanese => 'この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)';
+  String get noteAutoTaxiJapanese =>
+      'この住所までお願いします。\n(Kono jūsho made onegaishimasu: please take me to this address)';
 
   @override
   String get noteAutoPhrasesJpTitle => 'Useful Japanese phrases';
 
   @override
-  String get noteAutoPhrasesJpBody => 'こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!';
+  String get noteAutoPhrasesJpBody =>
+      'こんにちは (Konnichiwa): Hello, good afternoon\nありがとうございます (Arigatō gozaimasu): Thank you\nすみません (Sumimasen): Excuse me / Sorry\nいくらですか？ (Ikura desu ka?): How much is it?\nトイレはどこですか？ (Toire wa doko desu ka?): Where is the toilet?\nお会計お願いします (Okaikei onegaishimasu): The bill, please\n英語のメニューはありますか？ (Eigo no menyū wa arimasu ka?): Do you have an English menu?\n助けてください！ (Tasukete kudasai!): Help!';
 
   @override
-  String get noteAutoPhrasesJpSource => 'Shown on trips to Japan · written by hand';
+  String get noteAutoPhrasesJpSource =>
+      'Shown on trips to Japan · written by hand';
 
   @override
-  String get checklistEmpty210 => 'No checklists yet: tap + and pick a ready template, like Packing.';
+  String get checklistEmpty210 =>
+      'No checklists yet: tap + and pick a ready template, like Packing.';
 
   @override
   String get bucketAdd210 => 'Add idea';
@@ -9931,7 +10421,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetReceiptTitle => 'Receipt';
 
   @override
-  String get budgetReceiptNote => 'The receipt does not change the amounts: nobody needs to approve it.';
+  String get budgetReceiptNote =>
+      'The receipt does not change the amounts: nobody needs to approve it.';
 
   @override
   String get budgetReceiptSaveLink => 'Save the link';
@@ -9946,7 +10437,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetReceiptRemoveTitle => 'Remove the receipt?';
 
   @override
-  String get budgetReceiptRemoveBody => 'The expense does not change. The file stays in the Drive folder: the app only removes the link.';
+  String get budgetReceiptRemoveBody =>
+      'The expense does not change. The file stays in the Drive folder: the app only removes the link.';
 
   @override
   String get budgetReceiptSaved => 'Receipt saved';
@@ -9999,19 +10491,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveConnectButton => 'Link the folder (once)';
 
   @override
-  String get driveConnectDone => 'Folder linked: from now on files upload from here.';
+  String get driveConnectDone =>
+      'Folder linked: from now on files upload from here.';
 
   @override
-  String get driveConnectFailed => 'Could not link the folder. Try again, or paste a link.';
+  String get driveConnectFailed =>
+      'Could not link the folder. Try again, or paste a link.';
 
   @override
   String get driveShareTitle => 'Share the folder';
 
   @override
-  String get driveShareSubtitle => 'Drive opens: tap Share and give the other travellers the Editor role.';
+  String get driveShareSubtitle =>
+      'Drive opens: tap Share and give the other travellers the Editor role.';
 
   @override
-  String get driveShareEmails => 'In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.';
+  String get driveShareEmails =>
+      'In Drive, people sharing a folder can see each other’s email. The app does not change permissions by itself and shows no emails.';
 
   @override
   String get driveShareFailed => 'Could not prepare the folder. Try again.';
@@ -10020,28 +10516,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyLinksTitle => 'Links, attempts and Drive files';
 
   @override
-  String get privacyLinksSubtitle => 'What is saved with invites, read-only links and uploaded files.';
+  String get privacyLinksSubtitle =>
+      'What is saved with invites, read-only links and uploaded files.';
 
   @override
-  String get privacyLinksInviteTitle => 'Invite links, join requests and read-only links';
+  String get privacyLinksInviteTitle =>
+      'Invite links, join requests and read-only links';
 
   @override
-  String get privacyLinksInvite => 'The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.';
+  String get privacyLinksInvite =>
+      'The organiser of a trip can create an easy-to-read invite link (for example /invito/giappone-2027-volpe-blu). Whoever opens it must sign in with a verified email account and can ask to join. We save the link (trip, who created it, when, whether it is active) and the request (trip, identifier of the person asking, link used, when). The organiser only sees the username of the person asking and decides whether to let them in. The link does not expire: the organiser can regenerate it (the old one stops working) or revoke it.';
 
   @override
-  String get privacyLinksView => 'The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.';
+  String get privacyLinksView =>
+      'The organiser can also create a read-only link (for example /vedi/giappone-2027-luna-verde-42), which opens without an account. Whoever opens it only sees the trip name, destination and dates and the parts the organiser chose: itinerary, stays and transport, bucket list and, only if the organiser turns them on, booking codes. They never see expenses, notes, checklists, memories, door codes, Wi-Fi, guests, or the names, usernames or emails of the travellers. The organiser can turn the link off at any time.';
 
   @override
   String get privacyLinksAttemptsTitle => 'Wrong-attempt counter';
 
   @override
-  String get privacyLinksAttempts => 'To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.';
+  String get privacyLinksAttempts =>
+      'To stop someone from guessing links by trying many of them, we count wrong attempts: after 10 attempts in one hour, further attempts are stopped for the rest of the hour. We do not save your identifier or your IP address, only a fingerprint (SHA-256 hash) of one of them, from which the value cannot be recovered, together with the number of attempts and the time of the first one. This data deletes itself: it expires 24 hours after the last wrong attempt and Firestore usually removes it within the following 24 hours.';
 
   @override
   String get privacyLinksDriveTitle => 'Files uploaded to Google Drive';
 
   @override
-  String get privacyLinksDrive => 'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.';
+  String get privacyLinksDrive =>
+      'When you use \"Add a file\" (for example the receipt of an expense), the file goes from your browser straight to Google Drive, into the trip folder: it does not pass through Amaterasu\'s servers or Firebase. The app only asks Google for permission to see the files and folders it creates or that you choose (drive.file) and saves only the link to the file and the ids of the trip folders. Sharing the folder happens in Google Drive, where participants can see each other\'s emails: the app does not change permissions and shows no emails.';
 
   @override
   String get speseStepWho => 'Who paid?';
@@ -10059,7 +10561,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speseReceiptLink => 'Receipt link';
 
   @override
-  String get speseReceiptHelp => 'Optional: the link to the file in the trip Drive folder.';
+  String get speseReceiptHelp =>
+      'Optional: the link to the file in the trip Drive folder.';
 
   @override
   String tripPrivacyInviteLinkTap(String status) {
@@ -10067,16 +10570,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripRolesAboutOrganizer => 'Organiser: does everything, including inviting people, changing roles and settings, closing or deleting the trip. There is only one.';
+  String get tripRolesAboutOrganizer =>
+      'Organiser: does everything, including inviting people, changing roles and settings, closing or deleting the trip. There is only one.';
 
   @override
-  String get tripRolesAboutEditor => 'Can edit: sees everything, adds and edits items, deletes their own and adds expenses.';
+  String get tripRolesAboutEditor =>
+      'Can edit: sees everything, adds and edits items, deletes their own and adds expenses.';
 
   @override
-  String get tripRolesAboutViewer => 'Read only: sees the whole trip and can export the report, but changes nothing.';
+  String get tripRolesAboutViewer =>
+      'Read only: sees the whole trip and can export the report, but changes nothing.';
 
   @override
-  String get budgetRevisionInfoAlone => 'The change only concerns you: it takes effect when you approve it.';
+  String get budgetRevisionInfoAlone =>
+      'The change only concerns you: it takes effect when you approve it.';
 
   @override
   String get bucketStepWhere => 'Where is it?';
@@ -10088,7 +10595,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageNotFoundTitle => 'This page does not exist';
 
   @override
-  String get pageNotFoundBody => 'The address is wrong or the page has moved. Go back to your trips from here.';
+  String get pageNotFoundBody =>
+      'The address is wrong or the page has moved. Go back to your trips from here.';
 
   @override
   String get tripDriveFolderSubtitle => 'Where the trip files go';
@@ -10106,10 +10614,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripDriveFolderUnchecked => 'Linked, not checked yet';
 
   @override
-  String get tripDriveFolderNeedsPermission => 'Google asks for permission again: tap \"Reconnect Google Drive\" and sign in with the account of the folder.';
+  String get tripDriveFolderNeedsPermission =>
+      'Google asks for permission again: tap \"Reconnect Google Drive\" and sign in with the account of the folder.';
 
   @override
-  String get tripDriveFolderNoAccess => 'This Google account can’t open the folder';
+  String get tripDriveFolderNoAccess =>
+      'This Google account can’t open the folder';
 
   @override
   String get tripDriveFolderNotFound => 'Folder deleted or not found';
@@ -10124,7 +10634,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripDriveFolderError => 'The check failed';
 
   @override
-  String get tripDriveFolderUnsupported => 'This folder is not on Google Drive: choose one on Google Drive.';
+  String get tripDriveFolderUnsupported =>
+      'This folder is not on Google Drive: choose one on Google Drive.';
 
   @override
   String get tripDriveFolderOpen => 'Open the folder';
@@ -10151,16 +10662,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripDriveFolderChecked => 'Folder checked: all good.';
 
   @override
-  String get tripDriveFolderReconnected => 'Google Drive reconnected: the folder opens.';
+  String get tripDriveFolderReconnected =>
+      'Google Drive reconnected: the folder opens.';
 
   @override
-  String get tripDriveFolderReconnectNoAccess => 'Google Drive is connected, but this account can’t open the trip folder.';
+  String get tripDriveFolderReconnectNoAccess =>
+      'Google Drive is connected, but this account can’t open the trip folder.';
 
   @override
   String get tripDriveFolderChangeTitle => 'Change folder?';
 
   @override
-  String get tripDriveFolderChangeBody => 'We link a new one. The files in the current folder stay where they are: we don’t move or delete them.';
+  String get tripDriveFolderChangeBody =>
+      'We link a new one. The files in the current folder stay where they are: we don’t move or delete them.';
 
   @override
   String get tripDriveFolderChanged => 'New folder linked.';
@@ -10169,10 +10683,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripDriveFolderYoursTitle => 'The folder stays yours';
 
   @override
-  String get tripDriveFolderYoursBody => 'The app keeps only the link: the files stay in your Google Drive and we only see the folder you choose.';
+  String get tripDriveFolderYoursBody =>
+      'The app keeps only the link: the files stay in your Google Drive and we only see the folder you choose.';
 
   @override
-  String get tripDriveFolderReadOnly => 'You can see the folder, but not change it.';
+  String get tripDriveFolderReadOnly =>
+      'You can see the folder, but not change it.';
 
   @override
   String get tripInviteOldActive => 'An old invite link is still active.';
@@ -10189,7 +10705,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripJoinRequestSent => 'Request sent. When the Organiser approves you, the trip appears among yours.';
+  String get tripJoinRequestSent =>
+      'Request sent. When the Organiser approves you, the trip appears among yours.';
 
   @override
   String driveUploadOnSave(String name) {
@@ -10206,7 +10723,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveSaveUploadFailedTitle => 'The file did not reach Drive';
 
   @override
-  String get driveSaveUploadFailedBody => 'You can try again, save the form without the file or go back to the form.';
+  String get driveSaveUploadFailedBody =>
+      'You can try again, save the form without the file or go back to the form.';
 
   @override
   String get driveSaveWithoutFile => 'Save without the file';
@@ -10218,7 +10736,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveSaveFailedTitle => 'The form was not saved';
 
   @override
-  String get driveSaveFailedBody => 'The file is already in Drive: Try again saves with the same file. If you close the form, the file just uploaded goes to the Drive trash.';
+  String get driveSaveFailedBody =>
+      'The file is already in Drive: Try again saves with the same file. If you close the form, the file just uploaded goes to the Drive trash.';
 
   @override
   String get driveSaveClose => 'Close the form';
@@ -10244,19 +10763,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripInformationRemoveCityBody => 'The items of the trip in this city stay.';
+  String get tripInformationRemoveCityBody =>
+      'The items of the trip in this city stay.';
 
   @override
   String get memoryLinkAlbum => 'Link an album';
 
   @override
-  String get memoryPhotosEmpty => 'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.';
+  String get memoryPhotosEmpty =>
+      'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.';
 
   @override
   String get driveUseFolder => 'Use the Drive folder';
 
   @override
-  String get driveUseFolderShareLine => 'Others can open it only if the folder is shared with them.';
+  String get driveUseFolderShareLine =>
+      'Others can open it only if the folder is shared with them.';
 
   @override
   String get driveUseFolderTitle => 'Drive folder';
@@ -10265,13 +10787,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get driveUseFolderNoneOwner => 'This trip has no Drive folder yet.';
 
   @override
-  String get driveUseFolderNoneOther => 'Ask the Organiser to link the Drive folder.';
+  String get driveUseFolderNoneOther =>
+      'Ask the Organiser to link the Drive folder.';
 
   @override
   String get driveUseFolderConnect => 'Link the folder';
 
   @override
-  String get driveUseFolderPopupClosed => 'The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.';
+  String get driveUseFolderPopupClosed =>
+      'The Google window was closed or the browser blocked it. If the browser blocks pop-ups, allow them for this site and try again.';
 
   @override
   String get driveUseFolderAdded => 'Folder link added.';
@@ -10297,13 +10821,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checklistDragHandle => 'Hold and drag to move';
 
   @override
-  String get itineraryReorderFew => 'Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.';
+  String get itineraryReorderFew =>
+      'Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.';
 
   @override
-  String get tripInviteNotCopied => 'Link created, but not copied. Tap Copy again.';
+  String get tripInviteNotCopied =>
+      'Link created, but not copied. Tap Copy again.';
 
   @override
-  String get itineraryShareCopied => 'This browser cannot share: the day plan was copied, paste it where you like.';
+  String get itineraryShareCopied =>
+      'This browser cannot share: the day plan was copied, paste it where you like.';
 
   @override
   String get itineraryShareFailed => 'The plan could not be shared or copied.';
@@ -10345,7 +10872,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get budgetRevisionPlannedPaid => 'The status is “Planned”: nobody should have paid yet. Set who paid to 0 or change the status.';
+  String get budgetRevisionPlannedPaid =>
+      'The status is “Planned”: nobody should have paid yet. Set who paid to 0 or change the status.';
 
   @override
   String budgetRevisionOutstandingFull(String total) {
@@ -10355,5 +10883,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String budgetRevisionPaidShort(String paid, String total) {
     return 'The status is “Paid”: who paid adds up to $paid, but it must be $total.';
+  }
+
+  @override
+  String tripDatesOutsideStays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stays',
+      one: '1 stay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideTransports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transports',
+      one: '1 transport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDatesOutsideBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripDatesShiftTitle => 'The return moves too';
+
+  @override
+  String tripDatesShiftBody(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'The departure is after the old return: the return moves to $date, so the trip stays $_temp0 long.';
   }
 }

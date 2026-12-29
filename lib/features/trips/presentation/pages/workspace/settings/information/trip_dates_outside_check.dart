@@ -6,6 +6,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/reservations/providers/trip_reservations_provider.dart';
+import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_provider.dart';
+import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
+
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_day.dart';
@@ -14,15 +19,23 @@ import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repos
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
-/// Stops and expenses of [tripId] outside [start]..[end]; (0, 0) when
-/// they cannot be read now.
-Future<(int, int)> tripDatesOutsideCount(
+/// What of [tripId] falls outside [start]..[end]; 0 for what cannot be
+/// read now. Giro 20 (punto 38): also stays, transports and bookings.
+typedef TripDatesOutside = ({
+  int stops,
+  int expenses,
+  int stays,
+  int transports,
+  int bookings,
+});
+
+Future<TripDatesOutside> tripDatesOutsideCount(
   WidgetRef ref,
   String tripId,
   DateTime start,
   DateTime end,
 ) async {
-  var stops = 0, expenses = 0;
+  var stops = 0, expenses = 0, stays = 0, transports = 0, bookings = 0;
   try {
     final items = await ref
         .read(tripItineraryRepositoryProvider)
@@ -42,7 +55,51 @@ Future<(int, int)> tripDatesOutsideCount(
       end,
     );
   } catch (_) {}
-  return (stops, expenses);
+  if (amaterasuModuliChiariEnabled) {
+    try {
+      final list = await ref
+          .read(tripStaysRepositoryProvider)
+          .watch(tripId)
+          .first;
+      // A stay counts once even with both days outside.
+      stays = list
+          .where(
+            (s) =>
+                speseV2OutsideCount(
+                  [s.checkInDate, s.checkOutDate],
+                  start,
+                  end,
+                ) >
+                0,
+          )
+          .length;
+    } catch (_) {}
+    try {
+      final list = await ref
+          .read(tripTransportsStoreProvider)
+          .watch(tripId)
+          .first;
+      transports = speseV2OutsideCount(
+        list.map((t) => t.departureDate),
+        start,
+        end,
+      );
+    } catch (_) {}
+    try {
+      final list = await ref
+          .read(tripReservationsStoreProvider)
+          .watch(tripId)
+          .first;
+      bookings = speseV2OutsideCount(list.map((r) => r.date), start, end);
+    } catch (_) {}
+  }
+  return (
+    stops: stops,
+    expenses: expenses,
+    stays: stays,
+    transports: transports,
+    bookings: bookings,
+  );
 }
 
 /// True to go on with the new dates: nothing outside, or the traveler
@@ -55,26 +112,27 @@ Future<bool> tripDatesOutsideConfirm(
   DateTime end,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-  final (stops, expenses) = await tripDatesOutsideCount(
-    ref,
-    tripId,
-    start,
-    end,
-  );
-  if (stops == 0 && expenses == 0) return true;
-  if (!context.mounted) return false;
+  final out = await tripDatesOutsideCount(ref, tripId, start, end);
   final parts = [
-    if (stops > 0) l10n.tripDatesOutsideStopsA(stops),
-    if (expenses > 0) l10n.tripDatesOutsideExpensesA(expenses),
+    if (out.stops > 0) l10n.tripDatesOutsideStopsA(out.stops),
+    if (out.stays > 0) l10n.tripDatesOutsideStays(out.stays),
+    if (out.transports > 0) l10n.tripDatesOutsideTransports(out.transports),
+    if (out.bookings > 0) l10n.tripDatesOutsideBookings(out.bookings),
+    if (out.expenses > 0) l10n.tripDatesOutsideExpensesA(out.expenses),
   ];
+  if (parts.isEmpty) return true;
+  if (!context.mounted) return false;
   return confirmAmaterasuAction(
     context,
     keyPrefix: 'trip-dates-outside',
     title: l10n.tripDatesOutsideTitleA,
     body: l10n.tripDatesOutsideA(
-      parts.length == 2
-          ? l10n.tripDatesOutsideAndA(parts[0], parts[1])
-          : parts.single,
+      parts.length == 1
+          ? parts.single
+          : l10n.tripDatesOutsideAndA(
+              parts.sublist(0, parts.length - 1).join(', '),
+              parts.last,
+            ),
     ),
     confirmLabel: l10n.tripDatesOutsideSaveA,
     mascot: HikariMoods.tip,

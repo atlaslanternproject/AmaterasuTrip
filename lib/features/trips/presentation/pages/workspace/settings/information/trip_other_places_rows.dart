@@ -2,6 +2,7 @@
 // destinazione. Si tolgono (con conferma) e se ne aggiunge un'altra con la
 // stessa pagina di ricerca del Nuovo viaggio. Solo l'Organizzatore.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,7 +40,10 @@ class TripOtherPlacesRows extends ConsumerWidget {
 
   Future<void> _add(BuildContext context, WidgetRef ref) async {
     final place = await Navigator.of(context).push<TripDestination>(
-      MaterialPageRoute(builder: (_) => const TripDestinationPage()),
+      MaterialPageRoute(
+        builder: (_) =>
+            TripDestinationPage(citiesOnly: amaterasuModuliChiariEnabled),
+      ),
     );
     if (place == null || !context.mounted) return;
     final city = tripPlaceCity(place.label);

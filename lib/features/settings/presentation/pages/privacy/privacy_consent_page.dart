@@ -22,7 +22,11 @@ class PrivacyConsentPage extends StatelessWidget {
       children: [
         Text(
           l10n.privacyConsentIntro,
-          style: const TextStyle(color: _textColor, fontSize: AmaterasuTextSize.body, height: 1.55),
+          style: const TextStyle(
+            color: _textColor,
+            fontSize: AmaterasuTextSize.body,
+            height: 1.55,
+          ),
         ),
         const SizedBox(height: AmaterasuSpacing.lg),
         _ConsentSection(

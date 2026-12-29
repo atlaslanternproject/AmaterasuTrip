@@ -78,6 +78,7 @@ void main() {
     } else {
       // Spese v2: "Di gruppo" or "Solo mia" on the second step.
       await tester.enterText(find.byKey(const Key('spese-v2-amount')), '360');
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('spese-v2-step-next')));
       await tester.pumpAndSettle();
       expect(find.text('Di gruppo'), findsOneWidget);

@@ -853,64 +853,66 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                   ),
                 ),
                 actions: [
-                  SizedBox(
-                    width: double.infinity,
-                    child: Row(
-                      children: [
+                  Builder(
+                    builder: (_) {
+                      final buttons = <Widget>[
                         if (existing != null)
-                          Expanded(
-                            child: TextButton.icon(
-                              onPressed: saving || selecting
-                                  ? null
-                                  : () async {
-                                      final requested =
-                                          await _confirmDeletionRequest(
-                                            dialogContext,
-                                            existing,
-                                          );
-                                      if (requested && dialogContext.mounted) {
-                                        Navigator.pop(dialogContext);
-                                      }
-                                    },
-                              icon: const Icon(
-                                (amaterasuRoundedIconsEnabled
-                                    ? Icons.delete_rounded
-                                    : Icons.delete_outline),
-                                color: AmaterasuColors.accentSalmon,
-                              ),
-                              label: Text(
-                                _l.bucketDelete2,
-                                style: const TextStyle(
-                                  color: AmaterasuColors.accentSalmon,
-                                ),
-                              ),
-                            ),
-                          ),
-                        Expanded(
-                          child: Builder(
-                            builder: (inner) => TextButton(
-                              onPressed: saving
-                                  ? null
-                                  : () => AmaterasuUnsavedGuard.close(inner),
-                              child: Text(_l.bucketCancel),
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: FilledButton.icon(
-                            onPressed: saving || selecting ? null : save,
+                          TextButton.icon(
+                            onPressed: saving || selecting
+                                ? null
+                                : () async {
+                                    final requested =
+                                        await _confirmDeletionRequest(
+                                          dialogContext,
+                                          existing,
+                                        );
+                                    if (requested && dialogContext.mounted) {
+                                      Navigator.pop(dialogContext);
+                                    }
+                                  },
                             icon: const Icon(
                               (amaterasuRoundedIconsEnabled
-                                  ? Icons.check_rounded
-                                  : Icons.check),
+                                  ? Icons.delete_rounded
+                                  : Icons.delete_outline),
+                              color: AmaterasuColors.accentSalmon,
                             ),
                             label: Text(
-                              saving ? _l.bucketSaving : _l.bucketSave,
+                              _l.bucketDelete2,
+                              style: const TextStyle(
+                                color: AmaterasuColors.accentSalmon,
+                              ),
                             ),
                           ),
+                        Builder(
+                          builder: (inner) => TextButton(
+                            onPressed: saving
+                                ? null
+                                : () => AmaterasuUnsavedGuard.close(inner),
+                            child: Text(_l.bucketCancel),
+                          ),
                         ),
-                      ],
-                    ),
+                        FilledButton.icon(
+                          onPressed: saving || selecting ? null : save,
+                          icon: const Icon(
+                            (amaterasuRoundedIconsEnabled
+                                ? Icons.check_rounded
+                                : Icons.check),
+                          ),
+                          label: Text(saving ? _l.bucketSaving : _l.bucketSave),
+                        ),
+                      ];
+                      // Giro 20 (punto 33): il testo dei pulsanti non va a capo.
+                      return amaterasuModuliChiariEnabled
+                          ? AmaterasuActionRow(children: buttons)
+                          : SizedBox(
+                              width: double.infinity,
+                              child: Row(
+                                children: [
+                                  for (final b in buttons) Expanded(child: b),
+                                ],
+                              ),
+                            );
+                    },
                   ),
                 ],
               ),

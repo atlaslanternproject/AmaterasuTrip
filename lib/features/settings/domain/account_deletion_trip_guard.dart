@@ -6,7 +6,7 @@
 /// almeno un viaggio. Resta uno [StateError], come prima.
 class AccountDeletionBlockedByTripsError extends StateError {
   AccountDeletionBlockedByTripsError()
-      : super('Secure trip cleanup is required before account deletion.');
+    : super('Secure trip cleanup is required before account deletion.');
 }
 
 /// Temporary protection against orphaned trip membership.

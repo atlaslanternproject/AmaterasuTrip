@@ -1,6 +1,6 @@
 // "Incolla un link" del pannello Aggiungi (blocco D, tavola PopAggiungi):
 // dal link di Google Maps o del sito del locale ricava solo un testo da
-// cercare. Nessuna chiamata esterna: la ricerca parte al tocco su Cerca.
+// cercare. La ricerca (una sola) parte da sé dopo Continua (giro 20).
 
 /// Il nome da cercare contenuto in [link], oppure null se non si capisce.
 String? amaterasuPlaceQueryFromLink(String link) {

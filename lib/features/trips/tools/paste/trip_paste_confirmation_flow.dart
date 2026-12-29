@@ -22,7 +22,10 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport.da
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_extras.dart';
 import 'trip_confirmation_parser.dart';
+import 'trip_paste_flight_times.dart';
 import 'trip_paste_confirmation_sheet.dart';
 
 /// Le tratte trovate come trasporti nuovi (id vuoto: l'editor li crea).
@@ -43,6 +46,13 @@ List<TripTransport> tripTransportsFromConfirmation(
       to: TripSectionPlace(name: leg.to),
       departureTime: leg.departureTime,
       arrivalTime: leg.arrivalTime,
+      // Giro 20 (punto 35): giorno di arrivo e fusi, se si riconoscono.
+      arrivalDate: amaterasuModuliChiariEnabled
+          ? tripPasteFlightArrival(leg, c.date ?? today)
+          : null,
+      extras: amaterasuModuliChiariEnabled
+          ? tripPasteFlightExtras(leg)
+          : const TripTransportExtras(),
       carrier: leg.carrier,
       number: leg.number,
       bookingCode: c.code,

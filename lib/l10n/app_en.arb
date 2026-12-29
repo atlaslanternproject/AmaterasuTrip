@@ -3497,5 +3497,14 @@
   "budgetRevisionOutstandingFull": "The status is “Outstanding”: who paid must add up to less than {total}.",
   "@budgetRevisionOutstandingFull": {"placeholders":{"total":{"type":"String"}}},
   "budgetRevisionPaidShort": "The status is “Paid”: who paid adds up to {paid}, but it must be {total}.",
-  "@budgetRevisionPaidShort": {"placeholders":{"paid":{"type":"String"},"total":{"type":"String"}}}
+  "@budgetRevisionPaidShort": {"placeholders":{"paid":{"type":"String"},"total":{"type":"String"}}},
+  "tripDatesOutsideStays": "{count, plural, =1{1 stay} other{{count} stays}}",
+  "@tripDatesOutsideStays": {"placeholders":{"count":{"type":"int"}}},
+  "tripDatesOutsideTransports": "{count, plural, =1{1 transport} other{{count} transports}}",
+  "@tripDatesOutsideTransports": {"placeholders":{"count":{"type":"int"}}},
+  "tripDatesOutsideBookings": "{count, plural, =1{1 booking} other{{count} bookings}}",
+  "@tripDatesOutsideBookings": {"placeholders":{"count":{"type":"int"}}},
+  "tripDatesShiftTitle": "The return moves too",
+  "tripDatesShiftBody": "The departure is after the old return: the return moves to {date}, so the trip stays {days, plural, =1{1 day} other{{days} days}} long.",
+  "@tripDatesShiftBody": {"placeholders":{"date":{"type":"String"},"days":{"type":"int"}}}
 }

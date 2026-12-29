@@ -35,6 +35,7 @@ import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_dialog_frame.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'trip_dates_outside_check.dart';
+import 'trip_dates_shift.dart';
 
 class TripInformationSettingsPage extends ConsumerStatefulWidget {
   const TripInformationSettingsPage({super.key, required this.tripId});
@@ -360,12 +361,31 @@ class _TripInformationSettingsPageState
     await _saveTripInformation(trip: trip, description: result);
   }
 
+  /// Giro 20 (punto 37): the place saved with the trip, if it has one.
+  TripDestination? _current(Trip trip) {
+    final d = trip.destinationData;
+    if (d == null || d.placeId.isEmpty) return null;
+    return TripDestination(
+      placeId: d.placeId,
+      displayName: d.displayName,
+      formattedAddress: d.formattedAddress,
+      latitude: d.latitude,
+      longitude: d.longitude,
+      country: d.country,
+      countryCode: d.countryCode,
+      administrativeArea: d.administrativeArea,
+      locality: d.locality,
+    );
+  }
+
   Future<void> _editDestination(Trip trip) async {
     final selectedDestination = await Navigator.of(context)
         .push<TripDestination>(
           MaterialPageRoute(
-            builder: (context) =>
-                TripDestinationPage(initialDestination: trip.destination),
+            builder: (context) => TripDestinationPage(
+              initialDestination: trip.destination,
+              initial: _current(trip),
+            ),
           ),
         );
 
@@ -406,6 +426,12 @@ class _TripInformationSettingsPageState
 
     if (endDate.isBefore(selectedDate)) {
       endDate = selectedDate;
+      // Giro 20 (punto 38): keep the length of the trip, and say it.
+      if (amaterasuModuliChiariEnabled) {
+        endDate = tripShiftedEnd(trip.startDate, trip.endDate, selectedDate);
+        final go = await tripDatesShiftConfirm(context, selectedDate, endDate);
+        if (!go || !mounted) return;
+      }
     }
 
     await _saveTripInformation(

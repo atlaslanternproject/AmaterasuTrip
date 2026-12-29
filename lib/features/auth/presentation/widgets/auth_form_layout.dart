@@ -26,6 +26,7 @@ class AuthFormLayout extends StatelessWidget {
 
   final String title;
   final String subtitle;
+
   /// "Continua con Google" e "oppure"; null nelle pagine senza Google
   /// (Verifica email, Crea username).
   final Widget? google;

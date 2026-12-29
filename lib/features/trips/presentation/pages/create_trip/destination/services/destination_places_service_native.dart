@@ -7,6 +7,7 @@ const MethodChannel _channel = MethodChannel('com.amaterasutrip/places');
 Future<List<Map<Object?, Object?>>> search(
   String query, {
   required String languageCode,
+  bool citiesOnly = false,
 }) async {
   final result = await _channel.invokeMethod<List<Object?>>(
     'searchDestinations',

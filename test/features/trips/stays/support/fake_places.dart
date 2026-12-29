@@ -9,6 +9,7 @@ class FakePlaces implements DestinationPlacesService {
   Future<List<DestinationPrediction>> search(
     String query, {
     required String languageCode,
+    bool citiesOnly = false,
   }) async => [
     DestinationPrediction.fromMap({
       'placeId': 'ChIJ-kyoto',
