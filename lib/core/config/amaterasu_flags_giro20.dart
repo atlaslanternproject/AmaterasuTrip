@@ -35,3 +35,7 @@ const bool amaterasuModuliChiariEnabled = amaterasu210;
 /// Gruppo D: mappa, dati e testi (codici aeroporto, "Sei in pari", FAQ,
 /// singolare e plurale, Solo lettura senza pulsanti che il server rifiuta).
 const bool amaterasuDatiTestiEnabled = amaterasu210;
+
+/// Gruppo E (2.1.8): i punti minori di VERIFICA-168 (margini, date, barre,
+/// frecce, Aggiorna, doppioni e testi nelle sezioni).
+const bool amaterasuPuntiMinoriEnabled = amaterasu210;

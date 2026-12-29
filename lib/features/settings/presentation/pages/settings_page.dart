@@ -44,10 +44,15 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       body: ListView(
+        // Giro 20 (S114): the cards start at the title's edge.
         padding: const EdgeInsets.fromLTRB(
-          AmaterasuSpacing.legacy20,
+          amaterasuPuntiMinoriEnabled
+              ? AmaterasuSpacing.md
+              : AmaterasuSpacing.legacy20,
           AmaterasuSpacing.sm2,
-          AmaterasuSpacing.legacy20,
+          amaterasuPuntiMinoriEnabled
+              ? AmaterasuSpacing.md
+              : AmaterasuSpacing.legacy20,
           AmaterasuSpacing.xl,
         ),
         children: [

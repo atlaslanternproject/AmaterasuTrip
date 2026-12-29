@@ -5,6 +5,7 @@
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/format/amaterasu_format.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,11 +92,14 @@ class _TripOverviewContent extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final phase = tripHomePhaseOf(trip, now);
 
-    final hero = _TripHero(
-      trip: trip,
-      onSettingsPressed: () {
-        context.push('/trips/${trip.id}/settings');
-      },
+    final hero = _tripHomeCover(
+      context,
+      _TripHero(
+        trip: trip,
+        onSettingsPressed: () {
+          context.push('/trips/${trip.id}/settings');
+        },
+      ),
     );
     final content = <Widget>[
       Text(

@@ -3,6 +3,7 @@
 // voti ai posti, cartella dei ricordi, report), poi "Archivia il viaggio"
 // (giro 20: conferma e archivia qui, TripCloseArchiveButton).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,11 +94,16 @@ class _TripCloseStepsPageState extends State<TripCloseStepsPage> {
     return Scaffold(
       backgroundColor: AmaterasuColors.background,
       appBar: AppBar(title: Text(l10n.tripCloseTitle)),
+      // Giro 20 (D36): as wide as the other pages, from the same edge.
       body: Align(
-        alignment: Alignment.topCenter,
+        alignment: amaterasuPuntiMinoriEnabled
+            ? Alignment.topLeft
+            : Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
-            maxWidth: AmaterasuLayout.narrowMaxWidth,
+            maxWidth: amaterasuPuntiMinoriEnabled
+                ? AmaterasuLayout.listMaxWidth
+                : AmaterasuLayout.narrowMaxWidth,
           ),
           child: ListView(
             padding: const EdgeInsets.all(AmaterasuSpacing.md),

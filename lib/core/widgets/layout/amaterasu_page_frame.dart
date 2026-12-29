@@ -57,6 +57,13 @@ class AmaterasuPageFrame extends StatelessWidget {
     AmaterasuPageKind.full => double.infinity,
   };
 
+  /// Giro 20 (S62, S114, D36): lists sit in the same column as the wide
+  /// pages, from its left edge, so titles never jump from page to page.
+  double get _outer =>
+      amaterasuPuntiMinoriEnabled && kind == AmaterasuPageKind.list
+      ? maxWidthOf(AmaterasuPageKind.wide)
+      : maxWidthOf(kind);
+
   @override
   Widget build(BuildContext context) {
     if (!enabled || kind == AmaterasuPageKind.full) return child;
@@ -108,8 +115,16 @@ class AmaterasuPageFrame extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: extra),
         child: ConstrainedBox(
           key: Key('amaterasu-page-frame-${kind.name}'),
-          constraints: BoxConstraints(maxWidth: maxWidthOf(kind)),
-          child: child,
+          constraints: BoxConstraints(maxWidth: _outer),
+          child: _outer == maxWidthOf(kind)
+              ? child
+              : Align(
+                  alignment: Alignment.topLeft,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: maxWidthOf(kind)),
+                    child: child,
+                  ),
+                ),
         ),
       ),
     );

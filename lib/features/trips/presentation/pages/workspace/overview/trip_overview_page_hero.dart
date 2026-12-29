@@ -18,6 +18,11 @@ class _TripHero extends StatelessWidget {
     final coverUrl = trip.coverUrl?.trim();
     final hasCover = coverUrl != null && coverUrl.isNotEmpty;
     final topSafePadding = MediaQuery.paddingOf(context).top;
+    // Giro 20 (S13): on the computer the trip settings are in the side bar.
+    final desktop =
+        amaterasuPuntiMinoriEnabled &&
+        AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+            AmaterasuFormat.desktop;
 
     return SizedBox(
       // Quinto giro, scelta 2: compact cover, the tiles show sooner.
@@ -65,16 +70,17 @@ class _TripHero extends StatelessWidget {
 
           // Solo Impostazioni.
           // Il menu "..." viene rimosso finché non avrà azioni reali.
-          Positioned(
-            top: topSafePadding + 12,
-            right: 16,
-            child: _HeroButton(
-              icon: (amaterasuRoundedIconsEnabled
-                  ? Icons.settings_rounded
-                  : Icons.settings_outlined),
-              onPressed: onSettingsPressed,
+          if (!desktop)
+            Positioned(
+              top: topSafePadding + 12,
+              right: 16,
+              child: _HeroButton(
+                icon: (amaterasuRoundedIconsEnabled
+                    ? Icons.settings_rounded
+                    : Icons.settings_outlined),
+                onPressed: onSettingsPressed,
+              ),
             ),
-          ),
 
           // Settimo giro, blocco C: the 16 px edge of the cards below.
           Positioned(
