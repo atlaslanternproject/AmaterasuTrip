@@ -65,6 +65,16 @@ class TripItineraryLine extends StatelessWidget {
   /// Transit nights are grouped under a key that no stay name has.
   static const _mark = '\u0000';
 
+  /// Giro 20 (punto 40): the last day of the trip is the day you leave
+  /// (check-out): it goes with the night before, not "Senza alloggio".
+  String? _key(DateTime d) {
+    final own = sleepOf(d) ?? _transit(d);
+    if (own != null || !amaterasuDatiTestiEnabled) return own;
+    if (days.length < 2 || d != days.last) return null;
+    final before = days[days.length - 2];
+    return sleepOf(before) ?? _transit(before);
+  }
+
   String? _transit(DateTime d) {
     final t = transitOf?.call(d);
     return t == null ? null : '$_mark$t';
@@ -85,7 +95,7 @@ class TripItineraryLine extends StatelessWidget {
         ),
         for (final (stay, group) in tripItineraryLineGroups(
           days,
-          (d) => sleepOf(d) ?? _transit(d),
+          _key,
         )) ...[
           Padding(
             padding: const EdgeInsets.only(
@@ -97,7 +107,12 @@ class TripItineraryLine extends StatelessWidget {
                   ? l10n.itineraryLineNoStay
                   : stay.startsWith(_mark)
                   ? l10n.itineraryLineInTransit(stay.substring(1))
-                  : l10n.itineraryLineNights(stay, group.length),
+                  : l10n.itineraryLineNights(
+                      stay,
+                      amaterasuDatiTestiEnabled
+                          ? group.where((d) => sleepOf(d) != null).length
+                          : group.length,
+                    ),
               style: const TextStyle(
                 color: AmaterasuColors.accentGold,
                 fontWeight: FontWeight.w600,

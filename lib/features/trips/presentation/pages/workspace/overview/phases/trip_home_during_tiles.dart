@@ -24,6 +24,7 @@ import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_inf
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'trip_home_during_data.dart';
+import 'trip_home_local_zone.dart';
 import 'trip_home_tile.dart';
 import 'trip_home_today_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -85,9 +86,13 @@ class TripHomeDuringTiles extends ConsumerWidget {
     final country = code == null
         ? null
         : ref.watch(tripCountryInfoBookProvider).asData?.value.countries[code];
-    final iana = country?.timeZones.where((z) => z.contains('/')).toList();
-    final zone =
-        data?.zone ?? (iana != null && iana.length == 1 ? iana.first : null);
+    final zone = tripHomeLocalZone(
+      ref,
+      tripId,
+      todayZone: data?.zone,
+      code: code,
+      country: country,
+    );
     final time = zone == null
         ? null
         : AmaterasuZoneClock.localTimeNow(zone, now: now);

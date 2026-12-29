@@ -61,21 +61,45 @@ String? _placeNotName(Object? place, Object? title) {
 }
 
 /// Itinerary rows, by day and order: the name, then day, time and place.
+/// Giro 20 (punto 43): by time inside a day, and a stay says "Check-in"
+/// or "Check-out" ([stays] and the two labels from the page).
 List<TripViewRow> tripViewItinerary(
   Object? list,
   String locale, {
   DateTime? now,
+  Object? stays,
+  String Function(String name)? checkIn,
+  String Function(String name)? checkOut,
 }) {
   final items = _items(list)
     ..sort((a, b) {
       final day = tripViewDay(a['day']).compareTo(tripViewDay(b['day']));
       if (day != 0) return day;
+      if (stays != null) {
+        final time = '${a['time'] ?? ''}'.compareTo('${b['time'] ?? ''}');
+        if (time != 0) return time;
+      }
       return ((a['order'] as num?) ?? 0).compareTo((b['order'] as num?) ?? 0);
     });
+  String title(Map<Object?, Object?> i) {
+    final name = _join([i['title']]);
+    final day = tripViewDay(i['day']);
+    for (final s in _items(stays)) {
+      if (_join([s['name']]).toLowerCase() != name.toLowerCase()) continue;
+      if (checkIn != null && tripViewDay(s['checkInDate']) == day) {
+        return checkIn(name);
+      }
+      if (checkOut != null && tripViewDay(s['checkOutDate']) == day) {
+        return checkOut(name);
+      }
+    }
+    return name;
+  }
+
   return [
     for (final i in items)
       (
-        title: _join([i['title']]),
+        title: title(i),
         subtitle: _join([
           tripViewDayText(i['day'], locale, now: now),
           i['time'],

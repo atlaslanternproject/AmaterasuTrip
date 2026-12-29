@@ -3506,5 +3506,6 @@
   "@tripDatesOutsideBookings": {"placeholders":{"count":{"type":"int"}}},
   "tripDatesShiftTitle": "The return moves too",
   "tripDatesShiftBody": "The departure is after the old return: the return moves to {date}, so the trip stays {days, plural, =1{1 day} other{{days} days}} long.",
-  "@tripDatesShiftBody": {"placeholders":{"date":{"type":"String"},"days":{"type":"int"}}}
+  "@tripDatesShiftBody": {"placeholders":{"date":{"type":"String"},"days":{"type":"int"}}},
+  "itineraryDayStillEmpty": "Day still empty. Add with the +."
 }

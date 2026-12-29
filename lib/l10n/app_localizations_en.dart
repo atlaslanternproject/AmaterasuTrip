@@ -10403,4 +10403,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'The departure is after the old return: the return moves to $date, so the trip stays $_temp0 long.';
   }
+
+  @override
+  String get itineraryDayStillEmpty => 'Day still empty. Add with the +.';
 }

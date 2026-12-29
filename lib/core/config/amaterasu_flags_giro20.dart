@@ -31,3 +31,7 @@ const bool amaterasuPulsantiVeriEnabled = amaterasu210;
 /// Gruppo C: i moduli. Avanti si ferma al passo con il campo obbligatorio
 /// vuoto e dice cosa manca; l'errore sparisce appena il campo va bene.
 const bool amaterasuModuliChiariEnabled = amaterasu210;
+
+/// Gruppo D: mappa, dati e testi (codici aeroporto, "Sei in pari", FAQ,
+/// singolare e plurale, Solo lettura senza pulsanti che il server rifiuta).
+const bool amaterasuDatiTestiEnabled = amaterasu210;

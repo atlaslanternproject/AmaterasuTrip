@@ -10415,4 +10415,7 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return 'La partenza va dopo il vecchio ritorno: il ritorno passa al $date, così il viaggio resta di $_temp0.';
   }
+
+  @override
+  String get itineraryDayStillEmpty => 'Giornata ancora vuota. Aggiungi con il +.';
 }

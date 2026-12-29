@@ -18568,6 +18568,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The departure is after the old return: the return moves to {date}, so the trip stays {days, plural, =1{1 day} other{{days} days}} long.'**
   String tripDatesShiftBody(String date, int days);
+
+  /// No description provided for @itineraryDayStillEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Day still empty. Add with the +.'**
+  String get itineraryDayStillEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

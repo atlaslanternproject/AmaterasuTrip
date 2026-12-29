@@ -5,6 +5,7 @@ import 'package:amaterasutrip/features/trips/presentation/pages/workspace/widget
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 void main() {
   testWidgets('five choices, each returns its page', (tester) async {
@@ -32,7 +33,8 @@ void main() {
       'quick-expense',
       'quick-day-note',
       'quick-place',
-      'quick-done',
+      // Giro 20 (punto 13): "Segna fatto" is gone (no room in the rules).
+      if (!amaterasuApriNuovoEnabled) 'quick-done',
       'quick-photos',
       'quick-close',
     ]) {
@@ -40,6 +42,12 @@ void main() {
     }
     await tester.tap(find.byKey(const Key('quick-place')));
     await tester.pumpAndSettle();
-    expect(chosen, '/trips/t1/more/saved-places');
+    // Giro 20 (punto 14): the page opens its "Nuovo" at once.
+    expect(
+      chosen,
+      amaterasuApriNuovoEnabled
+          ? '/trips/t1/more/saved-places?add=1'
+          : '/trips/t1/more/saved-places',
+    );
   });
 }

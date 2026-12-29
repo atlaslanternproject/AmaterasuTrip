@@ -3,6 +3,7 @@
 // (Itinerario, Alloggi e trasporti, Bucket list scelti dall'Organizzatore),
 // con le stesse righe dell'app (giro 14).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -85,7 +86,15 @@ class _Body extends StatelessWidget {
       (
         l10n.readableLinksPartItinerary,
         Icons.route_rounded,
-        tripViewItinerary(data['itinerary'], locale),
+        amaterasuDatiTestiEnabled
+            ? tripViewItinerary(
+                data['itinerary'],
+                locale,
+                stays: data['stays'] ?? const [],
+                checkIn: l10n.itineraryPartCheckIn,
+                checkOut: l10n.itineraryPartCheckOut,
+              )
+            : tripViewItinerary(data['itinerary'], locale),
       ),
       (
         l10n.statsPlannedStays,

@@ -3318,5 +3318,6 @@
   "tripDatesOutsideTransports": "{count, plural, =1{1 trasporto} other{{count} trasporti}}",
   "tripDatesOutsideBookings": "{count, plural, =1{1 prenotazione} other{{count} prenotazioni}}",
   "tripDatesShiftTitle": "Si sposta anche il ritorno",
-  "tripDatesShiftBody": "La partenza va dopo il vecchio ritorno: il ritorno passa al {date}, così il viaggio resta di {days, plural, =1{1 giorno} other{{days} giorni}}."
+  "tripDatesShiftBody": "La partenza va dopo il vecchio ritorno: il ritorno passa al {date}, così il viaggio resta di {days, plural, =1{1 giorno} other{{days} giorni}}.",
+  "itineraryDayStillEmpty": "Giornata ancora vuota. Aggiungi con il +."
 }

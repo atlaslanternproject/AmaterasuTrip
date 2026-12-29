@@ -44,7 +44,9 @@ extension _ItineraryScreenActions on _State {
     }
     // The day just used is the default of the next addition.
     if (items != null && items.isNotEmpty) {
-      TripItineraryDayMemory.remember(widget.tripId, items.last.day);
+      TripItineraryDayMemory.rememberAdded(widget.tripId, [
+        for (final i in items) i.day,
+      ]);
     }
   });
 
