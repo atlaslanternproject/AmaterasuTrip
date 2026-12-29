@@ -13,6 +13,8 @@ import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_segments.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_evening_memory_sheet.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 
 /// Diario (false) o Foto (true).
 class TripMemoriesViews extends StatelessWidget {
@@ -46,6 +48,33 @@ List<TripMemory> tripMemoriesOfView(List<TripMemory> items, bool photos) => [
   for (final m in items)
     if (m.isAlbum == photos) m,
 ];
+
+/// "Collega un album" (giro 20, punto 54): opens a new memory on Album.
+class TripMemoriesLinkAlbumButton extends StatelessWidget {
+  const TripMemoriesLinkAlbumButton({
+    super.key,
+    required this.tripId,
+    required this.onPressed,
+  });
+
+  final String tripId;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => TripCanGate(
+    tripId: tripId,
+    action: TripAction.addEdit,
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: AmaterasuButton.secondary(
+        key: const Key('memory-link-album'),
+        icon: Icons.add_link_rounded,
+        label: AppLocalizations.of(context)!.memoryLinkAlbum,
+        onPressed: onPressed,
+      ),
+    ),
+  );
+}
 
 /// "Apri la cartella Drive" (solo se il viaggio ne ha una).
 class TripMemoriesDriveButton extends ConsumerWidget {

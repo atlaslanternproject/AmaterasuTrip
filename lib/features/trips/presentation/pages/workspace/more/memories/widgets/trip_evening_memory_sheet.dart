@@ -21,6 +21,7 @@ import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_stars.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_memories_v2.dart';
+import '../editor/trip_memory_editor_open.dart';
 
 /// Caratteri del ricordo della sera.
 const tripEveningMemoryMax = 500;
@@ -202,6 +203,19 @@ class _EveningState extends ConsumerState<_Evening> {
           TripMemoriesDriveButton(
             tripId: widget.tripId,
             label: l10n.memoryEveningPhotos,
+          ),
+          // Giro 20 (punto 54): the album opens over this panel, so the
+          // text already written stays.
+          const SizedBox(height: AmaterasuSpacing.sm),
+          TripMemoriesLinkAlbumButton(
+            tripId: widget.tripId,
+            onPressed: () => showTripMemoryEditor(
+              context,
+              ref,
+              tripId: widget.tripId,
+              today: widget.today,
+              album: true,
+            ),
           ),
           const SizedBox(height: AmaterasuSpacing.md),
           AmaterasuButton.primary(

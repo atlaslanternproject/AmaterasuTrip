@@ -10245,4 +10245,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripInformationRemoveCityBody => 'The items of the trip in this city stay.';
+
+  @override
+  String get memoryLinkAlbum => 'Link an album';
+
+  @override
+  String get memoryPhotosEmpty => 'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.';
 }

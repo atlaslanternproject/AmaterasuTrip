@@ -27,6 +27,9 @@ import 'package:amaterasutrip/features/trips/sections/editor/trip_section_place_
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_drive_files.dart';
+import 'package:amaterasutrip/core/links/amaterasu_web_link.dart';
+
+part 'trip_memory_editor_blocks.dart';
 
 class TripMemoryEditor extends StatefulWidget {
   const TripMemoryEditor({
@@ -37,6 +40,7 @@ class TripMemoryEditor extends StatefulWidget {
     this.initial,
     this.today,
     this.places,
+    this.album = false,
   });
 
   final String tripId;
@@ -44,6 +48,9 @@ class TripMemoryEditor extends StatefulWidget {
   final Future<void> Function(TripMemory item) onSave;
   final TripMemory? initial;
   final DateTime? today;
+
+  /// Giro 20 (punto 54): a new memory starts on Album ("Collega un album").
+  final bool album;
 
   /// Google place search (1.115.0); null: no place field.
   final DestinationPlacesService? places;
@@ -55,7 +62,8 @@ class TripMemoryEditor extends StatefulWidget {
 class _TripMemoryEditorState extends State<TripMemoryEditor>
     with TripSectionEditorSave {
   late final _i = widget.initial;
-  late var _kind = _i?.kind ?? TripMemoryKind.day;
+  late var _kind =
+      _i?.kind ?? (widget.album ? TripMemoryKind.album : TripMemoryKind.day);
   late DateTime? _date =
       _i?.date ?? DateUtils.dateOnly(widget.today ?? DateTime.now());
   late int? _rating = _i?.rating;
@@ -94,6 +102,10 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
     );
   }
 
+  void _refresh() => setState(() {});
+  void _setDate(DateTime? d) => setState(() => _date = d);
+  void _setRating(int? r) => setState(() => _rating = r);
+
   @override
   void dispose() {
     _drive.dispose();
@@ -119,7 +131,9 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
       moment: album ? null : clean(_moment),
       text: album ? null : clean(_text),
       title: album ? clean(_title) : null,
-      url: album ? clean(_url) : null,
+      url: album
+          ? TripSectionFields.clean(AmaterasuWebLink.tidy(_url.text))
+          : null,
       usefulLinks: _links.links,
       place: album ? const TripSectionPlace() : _place.toPlace(),
     );
@@ -141,21 +155,6 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
     );
   }
 
-  Widget _field(
-    String key,
-    TextEditingController c,
-    String label,
-    int max, {
-    int lines = 1,
-  }) => TextField(
-    key: Key('memory-$key'),
-    controller: c,
-    maxLength: max,
-    minLines: lines,
-    maxLines: lines == 1 ? 1 : lines + 6,
-    decoration: InputDecoration(labelText: label),
-  );
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -171,70 +170,27 @@ class _TripMemoryEditorState extends State<TripMemoryEditor>
       savingLabel: savingLabel,
       onSave: _save,
       children: [
-        TripSectionBlock(
-          title: l10n.memoryBlockKind,
-          icon: (amaterasuRoundedIconsEnabled
-              ? Icons.auto_stories_rounded
-              : Icons.auto_stories_outlined),
-          children: [
-            TripSectionChoices<TripMemoryKind>(
-              keyPrefix: 'memory-kind',
-              values: TripMemoryKind.values,
-              codeOf: (k) => k.name,
-              labelOf: (k) => k == TripMemoryKind.album
-                  ? l10n.memoryAlbum
-                  : l10n.memoryDiary,
-              selected: _kind,
-              onChanged: (k) => setState(() => _kind = k ?? _kind),
-            ),
-          ],
-        ),
-        if (album)
+        // Giro 20 (punto 54): "Collega un album" starts on the album.
+        if (!widget.album || _i != null)
           TripSectionBlock(
-            title: l10n.memoryAlbum,
+            title: l10n.memoryBlockKind,
             icon: (amaterasuRoundedIconsEnabled
-                ? Icons.photo_library_rounded
-                : Icons.photo_library_outlined),
+                ? Icons.auto_stories_rounded
+                : Icons.auto_stories_outlined),
             children: [
-              _field('title', _title, l10n.memoryAlbumName, 200),
-              _field('url', _url, l10n.memoryAlbumLink, 2048),
-              Text(l10n.memoryAlbumHint),
-            ],
-          )
-        else
-          TripSectionBlock(
-            title: l10n.memoryDiary,
-            icon: Icons.edit_note_rounded,
-            children: [
-              TripSectionDayButton(
-                fieldKey: 'memory-day',
-                label: l10n.memoryDay,
-                value: _date,
-                onChanged: (d) => setState(() => _date = d),
+              TripSectionChoices<TripMemoryKind>(
+                keyPrefix: 'memory-kind',
+                values: TripMemoryKind.values,
+                codeOf: (k) => k.name,
+                labelOf: (k) => k == TripMemoryKind.album
+                    ? l10n.memoryAlbum
+                    : l10n.memoryDiary,
+                selected: _kind,
+                onChanged: (k) => setState(() => _kind = k ?? _kind),
               ),
-              const SizedBox(height: AmaterasuSpacing.sm),
-              Text(l10n.memoryRating),
-              TripSectionChoices<int>(
-                keyPrefix: 'memory-rating',
-                values: const [1, 2, 3, 4, 5],
-                codeOf: (r) => '$r',
-                labelOf: tripSectionStars,
-                selected: _rating,
-                allowNone: true,
-                onChanged: (r) => setState(() => _rating = r),
-              ),
-              _field('moment', _moment, l10n.memoryMoment, 300),
-              if (widget.places case final places?)
-                TripSectionPlaceField(
-                  keyPrefix: 'memory-place',
-                  label: l10n.memoryPlace,
-                  draft: _place,
-                  places: places,
-                  onChanged: () => setState(() {}),
-                ),
-              _field('text', _text, l10n.memoryText, 10000, lines: 4),
             ],
           ),
+        if (album) _albumBlock(l10n) else _diaryBlock(l10n),
         TripSectionLinksBlock(
           keyPrefix: 'memory',
           draft: _links,

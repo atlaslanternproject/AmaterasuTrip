@@ -3457,5 +3457,7 @@
   "itineraryEndWithoutStart": "Write the start time too.",
   "tripInformationOtherCity": "Other city",
   "tripInformationRemoveCityTitle": "Remove {city}?",
-  "tripInformationRemoveCityBody": "The items of the trip in this city stay."
+  "tripInformationRemoveCityBody": "The items of the trip in this city stay.",
+  "memoryLinkAlbum": "Link an album",
+  "memoryPhotosEmpty": "No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here."
 }

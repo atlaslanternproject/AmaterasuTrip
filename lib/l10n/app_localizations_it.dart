@@ -10257,4 +10257,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripInformationRemoveCityBody => 'Le voci del viaggio in questa città restano.';
+
+  @override
+  String get memoryLinkAlbum => 'Collega un album';
+
+  @override
+  String get memoryPhotosEmpty => 'Nessun album ancora. Tocca \"Collega un album\" e incolla il link di Google Foto, iCloud o di un altro sito: qui si salva solo il link.';
 }

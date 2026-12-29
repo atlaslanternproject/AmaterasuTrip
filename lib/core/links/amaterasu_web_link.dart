@@ -23,6 +23,35 @@ abstract final class AmaterasuWebLink {
 
   static bool isValid(String? raw) => parse(raw) != null;
 
+  static final _withScheme = RegExp(
+    r'https?://[^\s<>"]+',
+    caseSensitive: false,
+  );
+  static final _bare = RegExp(
+    r'^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(/\S*)?$',
+    caseSensitive: false,
+  );
+
+  /// Giro 20 (punto 54): what is pasted becomes a link. A text with one
+  /// link keeps the link (Google Foto shares "Guarda il mio album:
+  /// https://photos.app.goo.gl/…"); without https:// it is added. Anything
+  /// else is returned trimmed, so the field can say it is wrong.
+  static String tidy(String raw) {
+    final text = raw.trim();
+    if (text.isEmpty) return text;
+    final found = _withScheme.allMatches(text).toList();
+    if (found.length == 1) {
+      return found.single.group(0)!.replaceAll(RegExp(r'[.,;:!?)\]]+$'), '');
+    }
+    if (found.isNotEmpty) return text;
+    final words = [
+      for (final w in text.split(RegExp(r'\s+')))
+        if (_bare.hasMatch(w)) w,
+    ];
+    if (words.length == 1) return 'https://${words.single}';
+    return text;
+  }
+
   /// Text shown on a link chip: the site name (host), or [fallback].
   static String label(String raw, String fallback) =>
       Uri.tryParse(raw.trim())?.host.isNotEmpty == true

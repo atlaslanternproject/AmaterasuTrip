@@ -76,5 +76,7 @@ TripSectionEntry tripMemoryEntry(
           text,
         ),
     ],
+    // Giro 20 (punto 54): the diary shows its links and Drive files too.
+    links: TripSectionLabels.usefulLinks(item.usefulLinks, l10n),
   );
 }

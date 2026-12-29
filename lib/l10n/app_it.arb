@@ -3281,5 +3281,7 @@
   "itineraryEndWithoutStart": "Scrivi anche l'ora di inizio.",
   "tripInformationOtherCity": "Altra città",
   "tripInformationRemoveCityTitle": "Togliere {city}?",
-  "tripInformationRemoveCityBody": "Le voci del viaggio in questa città restano."
+  "tripInformationRemoveCityBody": "Le voci del viaggio in questa città restano.",
+  "memoryLinkAlbum": "Collega un album",
+  "memoryPhotosEmpty": "Nessun album ancora. Tocca \"Collega un album\" e incolla il link di Google Foto, iCloud o di un altro sito: qui si salva solo il link."
 }

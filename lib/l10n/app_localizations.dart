@@ -18352,6 +18352,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The items of the trip in this city stay.'**
   String get tripInformationRemoveCityBody;
+
+  /// No description provided for @memoryLinkAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an album'**
+  String get memoryLinkAlbum;
+
+  /// No description provided for @memoryPhotosEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No albums yet. Tap \"Link an album\" and paste the link from Google Photos, iCloud or another site: only the link is saved here.'**
+  String get memoryPhotosEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

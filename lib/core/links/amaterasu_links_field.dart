@@ -25,7 +25,7 @@ class AmaterasuLinksDraft {
   /// Filled links, trimmed, in order.
   List<String> get links => [
     for (final row in rows)
-      if (row.text.trim().isNotEmpty) row.text.trim(),
+      if (row.text.trim().isNotEmpty) AmaterasuWebLink.tidy(row.text),
   ];
 
   bool get valid =>
@@ -61,6 +61,12 @@ class AmaterasuLinksDraft {
   }
 }
 
+/// The error under a link field: null when empty or a good link.
+String? amaterasuLinkError(String text, AppLocalizations l10n) =>
+    text.trim().isEmpty || AmaterasuWebLink.isValid(AmaterasuWebLink.tidy(text))
+    ? null
+    : l10n.commonLinkInvalid;
+
 class AmaterasuLinksField extends StatelessWidget {
   const AmaterasuLinksField({
     super.key,
@@ -88,8 +94,11 @@ class AmaterasuLinksField extends StatelessWidget {
                   key: Key('$keyPrefix-link-$i'),
                   controller: draft.rows[i],
                   keyboardType: TextInputType.url,
+                  onChanged: (_) => onChanged(),
                   decoration: InputDecoration(
                     labelText: l10n.commonLinkNumber(i + 1),
+                    // Giro 20 (punto 54): the error under the field.
+                    errorText: amaterasuLinkError(draft.rows[i].text, l10n),
                     prefixIcon: const Icon(
                       (amaterasuRoundedIconsEnabled
                           ? Icons.link_rounded
