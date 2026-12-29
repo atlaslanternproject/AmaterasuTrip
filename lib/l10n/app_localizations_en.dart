@@ -10467,4 +10467,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String b6AmountsIn(String symbol) {
     return 'Amounts in $symbol';
   }
+
+  @override
+  String get itineraryEditTitle => 'Edit item';
+
+  @override
+  String get itineraryBlockActualReal => 'How it really went';
+
+  @override
+  String get itineraryTimePick => 'Pick a time';
+
+  @override
+  String get itineraryEmptyStateNamed => 'You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.';
 }

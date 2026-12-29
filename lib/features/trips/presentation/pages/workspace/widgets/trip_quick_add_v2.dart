@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_tile.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_sheet.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
@@ -21,23 +22,12 @@ Future<String?> showTripQuickAddChoices(BuildContext context, String tripId) {
     context,
     builder: (sheet) {
       Widget choice(String key, IconData icon, String t, String s, String r) =>
-          ListTile(
+          AmaterasuChoiceTile(
             key: Key(key),
             onTap: () => Navigator.pop(sheet, r),
-            leading: CircleAvatar(
-              backgroundColor: AmaterasuColors.accentBudget.withValues(
-                alpha: 0.15,
-              ),
-              child: Icon(icon, color: AmaterasuColors.accentBudget),
-            ),
-            title: Text(
-              t,
-              style: const TextStyle(color: AmaterasuColors.textPrimary),
-            ),
-            subtitle: Text(
-              s,
-              style: const TextStyle(color: AmaterasuColors.textSecondary),
-            ),
+            icon: icon,
+            title: t,
+            subtitle: s,
           );
       final base = '/trips/$tripId';
       return SingleChildScrollView(

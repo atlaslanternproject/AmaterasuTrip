@@ -10485,4 +10485,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String b6AmountsIn(String symbol) {
     return 'Importi in $symbol';
   }
+
+  @override
+  String get itineraryEditTitle => 'Modifica voce';
+
+  @override
+  String get itineraryBlockActualReal => 'Com\'è andata davvero';
+
+  @override
+  String get itineraryTimePick => 'Scegli l\'ora';
+
+  @override
+  String get itineraryEmptyStateNamed => 'L\'itinerario lo costruisci tu: aggiungi le voci che vuoi, una alla volta, con \"Aggiungi voce\" o dalle card delle sezioni.';
 }

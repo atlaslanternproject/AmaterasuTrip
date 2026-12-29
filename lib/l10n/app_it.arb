@@ -3334,5 +3334,9 @@
   "staysTypeToChoose": "Da scegliere",
   "speseNotPaidYet": "Non ancora pagata",
   "b6MineTitle": "Le mie spese",
-  "b6AmountsIn": "Importi in {symbol}"
+  "b6AmountsIn": "Importi in {symbol}",
+  "itineraryEditTitle": "Modifica voce",
+  "itineraryBlockActualReal": "Com'è andata davvero",
+  "itineraryTimePick": "Scegli l'ora",
+  "itineraryEmptyStateNamed": "L'itinerario lo costruisci tu: aggiungi le voci che vuoi, una alla volta, con \"Aggiungi voce\" o dalle card delle sezioni."
 }

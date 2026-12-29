@@ -7,6 +7,7 @@
 // mappa, 130 %.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_choice_tile.dart';
 import 'package:amaterasutrip/features/trips/itinerary/data/trip_itinerary_repository.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_ref.dart';
@@ -173,6 +174,30 @@ void main() {
     final store = await open(tester, items: const []);
     await tapKey(tester, 'itinerary-add');
     await tapKey(tester, 'itinerary-add-free');
+    if (amaterasuPuntiMinoriEnabled) {
+      // Giro 20 (D24, D25): a title and steps like every "Nuovo".
+      expect(find.text('Voce libera'), findsWidgets);
+      final next = tester.widget<FilledButton>(
+        find.descendant(
+          of: find.byKey(const Key('itinerary-new-step-next')),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      expect(next.onPressed, isNull);
+      await tester.enterText(
+        find.byKey(const Key('itinerary-edit-title')),
+        'Cena a Pontocho',
+      );
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'itinerary-new-step-next');
+      // D26: the clock next to the time.
+      expect(find.byKey(const Key('itinerary-edit-time-pick')), findsOneWidget);
+      await tapKey(tester, 'itinerary-new-step-next');
+      await tapKey(tester, 'itinerary-new-save');
+      expect(store.created.single.title, 'Cena a Pontocho');
+      expect(store.created.single.createdByUid, 'anna');
+      return;
+    }
     final save = tester.widget<FilledButton>(
       find.descendant(
         of: find.byKey(const Key('itinerary-edit-save')),
@@ -190,6 +215,26 @@ void main() {
     expect(store.created.single.title, 'Cena a Pontocho');
     expect(store.created.single.createdByUid, 'anna');
   });
+
+  testWidgets(
+    'giro 20 (D21-D23): add menu like Al volo, no Shopping',
+    (tester) async {
+      await open(tester);
+      await tapKey(tester, 'itinerary-add');
+      expect(find.byType(AmaterasuChoiceTile), findsWidgets);
+      expect(
+        find.byKey(const Key('itinerary-add-section-shopping')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const Key('itinerary-add-section-restaurants')),
+        findsOneWidget,
+      );
+      await tapKey(tester, 'itinerary-add-close');
+      expect(find.byKey(const Key('itinerary-add-free')), findsNothing);
+    },
+    skip: !amaterasuPuntiMinoriEnabled,
+  );
 
   testWidgets('"+": choose a section, then search its elements', (
     tester,

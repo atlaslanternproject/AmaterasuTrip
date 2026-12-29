@@ -18664,6 +18664,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amounts in {symbol}'**
   String b6AmountsIn(String symbol);
+
+  /// No description provided for @itineraryEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get itineraryEditTitle;
+
+  /// No description provided for @itineraryBlockActualReal.
+  ///
+  /// In en, this message translates to:
+  /// **'How it really went'**
+  String get itineraryBlockActualReal;
+
+  /// No description provided for @itineraryTimePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get itineraryTimePick;
+
+  /// No description provided for @itineraryEmptyStateNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.'**
+  String get itineraryEmptyStateNamed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
