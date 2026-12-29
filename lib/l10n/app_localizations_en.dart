@@ -10479,4 +10479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itineraryEmptyStateNamed => 'You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.';
+
+  @override
+  String get transportSharedExpense => 'One expense for the outbound and return';
 }

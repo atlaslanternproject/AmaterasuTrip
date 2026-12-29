@@ -148,6 +148,7 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
                   : TripSectionList<TripTransport>(
                       itinerarySection: TripSearchSection.transports,
                       keyPrefix: 'transport',
+                      shortCards: true,
                       items: shown,
                       view: view,
                       header: [
@@ -162,6 +163,12 @@ class _TripTransportPageState extends ConsumerState<TripTransportPage>
                         nameOf,
                         now: widget.today,
                         layover: layovers[item.id],
+                        sharedExpense:
+                            item.expenseId != null &&
+                            items
+                                    .where((t) => t.expenseId == item.expenseId)
+                                    .length >
+                                1,
                       ),
                       statusOf: (item) => (
                         TripSectionLabels.status(item.status, l10n),

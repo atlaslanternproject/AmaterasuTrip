@@ -18688,6 +18688,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.'**
   String get itineraryEmptyStateNamed;
+
+  /// No description provided for @transportSharedExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'One expense for the outbound and return'**
+  String get transportSharedExpense;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

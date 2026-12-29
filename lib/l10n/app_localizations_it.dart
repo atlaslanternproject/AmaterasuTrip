@@ -10497,4 +10497,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itineraryEmptyStateNamed => 'L\'itinerario lo costruisci tu: aggiungi le voci che vuoi, una alla volta, con \"Aggiungi voce\" o dalle card delle sezioni.';
+
+  @override
+  String get transportSharedExpense => 'Spesa unica per andata e ritorno';
 }

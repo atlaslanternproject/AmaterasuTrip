@@ -47,6 +47,23 @@ class TripSectionEntry {
     this.website,
   });
 
+  /// Giro 20 (S63, S76): the short card on the phone, without the lines
+  /// and links (they are in the detail).
+  TripSectionEntry get short => TripSectionEntry(
+    id: id,
+    icon: icon,
+    title: title,
+    subtitle: subtitle,
+    highlight: highlight,
+    chips: chips,
+    inactive: inactive,
+    photoPlaceId: photoPlaceId,
+    maps: maps,
+    phone: phone,
+    email: email,
+    website: website,
+  );
+
   final String id;
   final IconData icon;
   final String title;

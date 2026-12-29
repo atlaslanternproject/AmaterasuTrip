@@ -141,7 +141,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('transport-layover-b')), findsOneWidget);
     expect(find.text('Scalo di 2 h 30 min a Doha'), findsOneWidget);
-    expect(find.text('Posti: Bruno C · 23A'), findsOneWidget);
+    // Giro 20 (S66): the seat never broken on two lines.
+    expect(
+      find.text(
+        amaterasuPuntiMinoriEnabled
+            ? 'Posti: Bruno\u00A0C\u00A0·\u00A023A'
+            : 'Posti: Bruno C · 23A',
+      ),
+      findsOneWidget,
+    );
     if (amaterasuTripDataV2Enabled) {
       // Blocco E: more than 48 hours away, the day and time (24 h before
       // the 10:00 and 14:30 departures). Giro 11 (F5): "Il check-in apre

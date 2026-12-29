@@ -24,6 +24,7 @@ AmaterasuInfoActions tripSectionDetailActions(
   TripItineraryAddButton? itinerary,
   AmaterasuLaunch? launch,
   List<Widget> more = const [],
+  bool fold = false,
 }) {
   final l10n = AppLocalizations.of(context)!;
   final id = entry.id;
@@ -45,6 +46,7 @@ AmaterasuInfoActions tripSectionDetailActions(
               );
   return AmaterasuInfoActions(
     key: Key('$keyPrefix-detail-row-$id'),
+    fold: fold,
     primary: onOpen != null
         ? AmaterasuButton.primary(
             key: Key('$keyPrefix-detail-open-$id'),

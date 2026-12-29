@@ -41,7 +41,7 @@ void main() {
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_actions.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_button.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/more/hotels/widgets/trip_stay_expense_footer.dart', // da sistemare (modulo approvato: dopo il tuo ok)
-      'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_during_tiles.dart', // resta: apre la finestra Nuova spesa del modulo Spese approvato
+      'lib/features/trips/presentation/pages/workspace/overview/phases/trip_home_quick_add.dart', // resta: apre la finestra Nuova spesa del modulo Spese approvato (giro 20: spostata da trip_home_during_tiles.dart)
       'lib/features/trips/presentation/pages/workspace/settings/information/trip_information_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/settings/management/trip_management_settings_page.dart', // da sistemare (modulo approvato: dopo il tuo ok)
       'lib/features/trips/presentation/pages/workspace/settings/travellers/trip_travellers_member_actions.dart',

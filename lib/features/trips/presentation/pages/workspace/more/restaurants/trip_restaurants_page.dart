@@ -131,6 +131,7 @@ class _TripRestaurantsPageState extends ConsumerState<TripRestaurantsPage>
               child: TripSectionList<TripRestaurant>(
                 itinerarySection: TripSearchSection.restaurants,
                 keyPrefix: 'restaurant',
+                shortCards: true,
                 items: shown,
                 view: view,
                 header: [

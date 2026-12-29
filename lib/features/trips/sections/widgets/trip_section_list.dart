@@ -71,6 +71,7 @@ class TripSectionList<T extends TripSectionItem>
     this.itinerarySection,
     this.itineraryIf,
     this.detailOf,
+    this.shortCards = false,
   });
 
   final String keyPrefix;
@@ -110,6 +111,9 @@ class TripSectionList<T extends TripSectionItem>
 
   /// Content only in the sheet (giro 2), e.g. every entry of a checklist.
   final Widget? Function(T item)? detailOf;
+
+  /// Giro 20 (S63, S76): short cards on the phone, the rest in the detail.
+  final bool shortCards;
 
   @override
   ConsumerState<TripSectionList<T>> createState() => _TripSectionListState<T>();

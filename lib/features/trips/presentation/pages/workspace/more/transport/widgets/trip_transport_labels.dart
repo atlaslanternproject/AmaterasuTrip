@@ -119,4 +119,9 @@ abstract final class TripTransportLabels {
     '+13:00',
     '+14:00',
   ];
+
+  /// Giro 20 (S66): seats like "33-60" never broken on two lines.
+  static String seats(String text) => !amaterasuPuntiMinoriEnabled
+      ? text
+      : text.replaceAll('-', '\u2011').replaceAll(' ', '\u00A0');
 }
