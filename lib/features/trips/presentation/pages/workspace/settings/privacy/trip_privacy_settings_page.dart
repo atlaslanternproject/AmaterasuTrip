@@ -100,7 +100,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                   final archive = trip.cloudArchive;
 
                   final archiveText = archive == null
-                      ? l10n.tripPrivacyExternalArchiveNone
+                      ? (amaterasuPuntiMinoriEnabled
+                            ? l10n.tripPrivacyExternalArchiveNoneK
+                            : l10n.tripPrivacyExternalArchiveNone)
                       : l10n.tripPrivacyExternalArchiveConnected(
                           _providerLabel(l10n, archive.provider),
                         );
@@ -227,7 +229,9 @@ class TripPrivacySettingsPage extends ConsumerWidget {
                         icon: (amaterasuRoundedIconsEnabled
                             ? Icons.cloud_rounded
                             : Icons.cloud_outlined),
-                        title: l10n.tripPrivacyExternalArchive,
+                        title: amaterasuPuntiMinoriEnabled
+                            ? l10n.tripPrivacyExternalArchiveK
+                            : l10n.tripPrivacyExternalArchive,
                         body:
                             '$archiveText\n\n'
                             '${l10n.tripPrivacyExternalControl}',

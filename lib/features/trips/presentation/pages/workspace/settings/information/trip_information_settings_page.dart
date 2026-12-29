@@ -180,22 +180,24 @@ class _TripInformationSettingsPageState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AmaterasuSpacing.legacy18,
-              AmaterasuSpacing.legacy18,
-              AmaterasuSpacing.legacy18,
-              AmaterasuSpacing.sm2,
-            ),
-            child: Text(
-              l10n.tripInformationSectionTitle,
-              style: const TextStyle(
-                color: _titleColor,
-                fontSize: AmaterasuTextSize.legacy18,
-                fontWeight: FontWeight.w700,
+          // Giro 20 (D31): "Informazioni" once, the title of the page.
+          if (!amaterasuPuntiMinoriEnabled)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AmaterasuSpacing.legacy18,
+                AmaterasuSpacing.legacy18,
+                AmaterasuSpacing.legacy18,
+                AmaterasuSpacing.sm2,
+              ),
+              child: Text(
+                l10n.tripInformationSectionTitle,
+                style: const TextStyle(
+                  color: _titleColor,
+                  fontSize: AmaterasuTextSize.legacy18,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
           _InformationRow(
             icon: (amaterasuRoundedIconsEnabled
                 ? Icons.badge_rounded

@@ -18706,6 +18706,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm'**
   String get destinationPickerConfirmK;
+
+  /// No description provided for @tripSettingsPrivacyShortK.
+  ///
+  /// In en, this message translates to:
+  /// **'Access, invite link, Drive folder'**
+  String get tripSettingsPrivacyShortK;
+
+  /// No description provided for @tripPrivacyExternalArchiveK.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive folder'**
+  String get tripPrivacyExternalArchiveK;
+
+  /// No description provided for @tripPrivacyExternalArchiveNoneK.
+  ///
+  /// In en, this message translates to:
+  /// **'No Drive folder is linked to this trip.'**
+  String get tripPrivacyExternalArchiveNoneK;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -15,6 +15,8 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport_sc
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/profile/models/user_profile.dart';
+import 'package:amaterasutrip/features/settings/presentation/pages/profile/widgets/profile_view_card.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/models/trip_destination.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/widgets/destination_result_card.dart';
 import 'package:amaterasutrip/core/theme/app_theme.dart';
@@ -198,6 +200,39 @@ void _tests() {
         ),
       );
       expect(find.byKey(const Key('destination-result-icon')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  test('74 D30: the Drive folder is not an "archivio"', () {
+    final it = lookupAppLocalizations(const Locale('it'));
+    for (final text in [
+      it.tripSettingsPrivacyShortK,
+      it.tripPrivacyExternalArchiveK,
+      it.tripPrivacyExternalArchiveNoneK,
+    ]) {
+      expect(text.toLowerCase(), isNot(contains('archivio')));
+    }
+  });
+
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets('74 S111: the name once in Profilo at $width', (tester) async {
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ProfileViewCard(
+              profile: UserProfile(uid: 'u', username: 'Yato', email: 'y@x.it'),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Yato'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

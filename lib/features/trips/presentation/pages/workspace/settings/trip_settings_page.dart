@@ -71,8 +71,12 @@ class TripSettingsPage extends ConsumerWidget {
         ),
       _TripSettingsItem(
         title: l10n.tripSettingsPrivacy,
+        // Giro 20 (D30): the Drive folder is not an "archivio" (that word
+        // is for Gestione: archivia il viaggio).
         subtitle: amaterasuModuliApprovati2Enabled
-            ? l10n.tripSettingsPrivacyShort
+            ? (amaterasuPuntiMinoriEnabled
+                  ? l10n.tripSettingsPrivacyShortK
+                  : l10n.tripSettingsPrivacyShort)
             : l10n.tripSettingsPrivacySubtitle,
         icon: Icons.lock_outline_rounded,
         route: '/trips/$tripId/settings/privacy',

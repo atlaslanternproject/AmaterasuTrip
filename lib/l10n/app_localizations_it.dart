@@ -10506,4 +10506,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get destinationPickerConfirmK => 'Conferma';
+
+  @override
+  String get tripSettingsPrivacyShortK => 'Accesso, link di invito, cartella Drive';
+
+  @override
+  String get tripPrivacyExternalArchiveK => 'Cartella Drive';
+
+  @override
+  String get tripPrivacyExternalArchiveNoneK => 'Nessuna cartella Drive è collegata a questo viaggio.';
 }

@@ -58,13 +58,15 @@ class ProfileViewCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          ProfileInfoRow(
-            icon: (amaterasuRoundedIconsEnabled
-                ? Icons.alternate_email_rounded
-                : Icons.alternate_email),
-            label: l10n.profileUsername,
-            value: _valueOrDash(profile.username),
-          ),
+          // Giro 20 (S111): the name is already in the header above.
+          if (!amaterasuPuntiMinoriEnabled)
+            ProfileInfoRow(
+              icon: (amaterasuRoundedIconsEnabled
+                  ? Icons.alternate_email_rounded
+                  : Icons.alternate_email),
+              label: l10n.profileUsername,
+              value: _valueOrDash(profile.username),
+            ),
           // Quinto giro (blocco B, tavola Profilo): no first and last name
           // in view, the email hidden; the saved data does not change.
           if (!amaterasuBugPrivacyEnabled) ...[
@@ -77,7 +79,8 @@ class ProfileViewCard extends StatelessWidget {
               value: _fullName,
             ),
           ],
-          const ProfileDivider(),
+          if (!amaterasuPuntiMinoriEnabled || !amaterasuBugPrivacyEnabled)
+            const ProfileDivider(),
           ProfileInfoRow(
             icon: (amaterasuRoundedIconsEnabled
                 ? Icons.email_rounded
