@@ -11,6 +11,7 @@ import 'package:amaterasutrip/core/widgets/settings/amaterasu_group_label.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
@@ -30,7 +31,13 @@ class TripMoreTiles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final groups = tripMoreGroups(AppLocalizations.of(context)!, tripId);
+    final groups = tripMoreGroups(
+      AppLocalizations.of(context)!,
+      tripId,
+      desktop:
+          AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) ==
+          AmaterasuFormat.desktop,
+    );
     return LayoutBuilder(
       builder: (context, box) {
         final inner = box.maxWidth - 2 * AmaterasuSpacing.pageEdge;
@@ -62,29 +69,65 @@ class TripMoreTiles extends StatelessWidget {
                     ),
                   ),
                 ),
-              GridView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: columns,
-                  mainAxisSpacing: AmaterasuSpacing.sm2,
-                  crossAxisSpacing: AmaterasuSpacing.sm2,
-                  // Icon and two lines of name, also with larger text.
-                  mainAxisExtent:
-                      _tileHeight *
-                      MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6),
+              if (amaterasuPuntiMinoriEnabled)
+                _rows(context, items, columns)
+              else
+                GridView(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    mainAxisSpacing: AmaterasuSpacing.sm2,
+                    crossAxisSpacing: AmaterasuSpacing.sm2,
+                    // Icon and two lines of name, also with larger text.
+                    mainAxisExtent:
+                        _tileHeight *
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(1).clamp(1.0, 1.6),
+                  ),
+                  children: [
+                    for (final item in items)
+                      _Tile(item: item, onTap: () => context.go(item.route)),
+                  ],
                 ),
-                children: [
-                  for (final item in items)
-                    _Tile(item: item, onTap: () => context.go(item.route)),
-                ],
-              ),
             ],
           ],
         );
       },
     );
   }
+}
+
+/// Giro 20 (S90): rows without holes; the last row shares the width.
+Widget _rows(BuildContext context, List<TripMoreItem> items, int columns) {
+  final height =
+      _tileHeight * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+  return Column(
+    children: [
+      for (var i = 0; i < items.length; i += columns)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AmaterasuSpacing.sm2),
+          child: SizedBox(
+            height: height,
+            child: Row(
+              children: [
+                for (final (n, item)
+                    in items.skip(i).take(columns).indexed) ...[
+                  if (n > 0) const SizedBox(width: AmaterasuSpacing.sm2),
+                  Expanded(
+                    child: _Tile(
+                      item: item,
+                      onTap: () => context.go(item.route),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+    ],
+  );
 }
 
 class _Tile extends StatelessWidget {
@@ -95,7 +138,9 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: item.subtitle,
+    // Giro 20 (S90): no hint over the name; the description stays for
+    // screen readers.
+    message: amaterasuPuntiMinoriEnabled ? '' : item.subtitle,
     child: Semantics(
       button: true,
       label: '${item.title}. ${item.subtitle}',
@@ -124,7 +169,9 @@ class _Tile extends StatelessWidget {
               child: Text(
                 item.title,
                 textAlign: TextAlign.center,
-                maxLines: 2,
+                // Giro 20 (S90): names on one line.
+                maxLines: amaterasuPuntiMinoriEnabled ? 1 : 2,
+                softWrap: !amaterasuPuntiMinoriEnabled,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AmaterasuColors.textPrimary,

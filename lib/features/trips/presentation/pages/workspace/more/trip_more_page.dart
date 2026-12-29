@@ -15,9 +15,10 @@ import 'trip_more_card.dart';
 import 'trip_more_grid.dart';
 import 'trip_more_items.dart';
 import 'trip_more_tiles.dart';
+import 'trip_more_search_bar.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_layout.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 
 class TripMorePage extends StatelessWidget {
@@ -26,9 +27,6 @@ class TripMorePage extends StatelessWidget {
   final String tripId;
 
   static const Color _backgroundColor = AmaterasuColors.page;
-  static const Color _surfaceColor = AmaterasuColors.surfaceWarm;
-  static const Color _borderColor = AmaterasuColors.borderAccent;
-  static const Color _accentColor = AmaterasuColors.accentBudget;
   static const Color _titleColor = AmaterasuColors.textPrimary;
   static const Color _secondaryTextColor = AmaterasuColors.textSecondary;
 
@@ -125,47 +123,19 @@ class TripMorePage extends StatelessWidget {
                   ],
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AmaterasuSpacing.pageEdge,
-                0,
-                AmaterasuSpacing.pageEdge,
-                AmaterasuSpacing.xs,
-              ),
-              child: Material(
-                color: _surfaceColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-                  side: const BorderSide(color: _borderColor),
+            // Giro 20 (S87): on the computer the general search is enough.
+            if (!amaterasuPuntiMinoriEnabled ||
+                AmaterasuLayout.formatOf(MediaQuery.sizeOf(context).width) !=
+                    AmaterasuFormat.desktop)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AmaterasuSpacing.pageEdge,
+                  0,
+                  AmaterasuSpacing.pageEdge,
+                  AmaterasuSpacing.xs,
                 ),
-                child: InkWell(
-                  key: const Key('more-search'),
-                  borderRadius: BorderRadius.circular(AmaterasuRadius.md),
-                  onTap: () => context.go('/trips/$tripId/more/search'),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AmaterasuSpacing.md,
-                      vertical: AmaterasuSpacing.legacy14,
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.search_rounded, color: _accentColor),
-                        const SizedBox(width: AmaterasuSpacing.sm2),
-                        Expanded(
-                          child: Text(
-                            l10n.tripMoreSearchSubtitle,
-                            style: const TextStyle(
-                              color: _secondaryTextColor,
-                              fontSize: AmaterasuTextSize.body,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                child: TripMoreSearchBar(tripId: tripId),
               ),
-            ),
             Expanded(
               // Step 6h: three groups in a two-column grid (behind a switch).
               // Quinto giro, scelta 3: tiles grid first.

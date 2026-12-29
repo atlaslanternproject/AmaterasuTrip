@@ -9,8 +9,9 @@ import 'trip_more_items.dart';
 /// The three groups of the grid (step 6h): title and voices.
 List<(String, List<TripMoreItem>)> tripMoreGroups(
   AppLocalizations l10n,
-  String tripId,
-) {
+  String tripId, {
+  bool desktop = false,
+}) {
   final all = {for (final i in tripMoreItems(l10n, tripId)) i.id: i};
   List<TripMoreItem> pick(List<String> ids) => [for (final id in ids) all[id]!];
   return [
@@ -46,7 +47,8 @@ List<(String, List<TripMoreItem>)> tripMoreGroups(
       pick([
         'map',
         'audit',
-        'settings',
+        // Giro 20 (S88): on the computer it is already in the side bar.
+        if (!(desktop && amaterasuPuntiMinoriEnabled)) 'settings',
         if (amaterasuPiccoliEnabled) 'travellers',
       ]),
     ),
