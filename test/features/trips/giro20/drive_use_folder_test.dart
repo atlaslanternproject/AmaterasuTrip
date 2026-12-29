@@ -183,245 +183,254 @@ Future<List<String>> _saved(WidgetTester tester, _Run run) async {
 }
 
 void main() {
-  if (!amaterasuUsaCartellaEnabled) {
-    test('spento: nessun pulsante', () {});
-    return;
-  }
+  // The giro 20 changes are behind the 2.1.0 and preview switches: with
+  // them off (check_all) these tests have nothing to check.
+  group('giro 20', () {
+    if (!amaterasuUsaCartellaEnabled) {
+      test('spento: nessun pulsante', () {});
+      return;
+    }
 
-  test('one name per section, same folder once', () {
-    expect(
-      tripDriveFolderNameFor(const ['Ricordi', '2027-08-18'], _google),
-      'Ricordi',
-    );
-    expect(tripDriveFolderNameFor(const [], _google), 'PROVA');
-    expect(
-      tripDriveFolderLink('x1', 'Ricordi'),
-      'https://drive.google.com/drive/folders/x1#Ricordi',
-    );
-    expect(
-      tripDriveFolderAlready(const [
-        'https://drive.google.com/drive/folders/x1234567890',
-      ], 'https://drive.google.com/drive/folders/x1234567890#Ricordi'),
-      isTrue,
-    );
-  });
-
-  for (final width in [360.0, 390.0, 1280.0]) {
-    testWidgets('Google folder: the day of Ricordi, readable ($width)', (
-      tester,
-    ) async {
-      final linker = _Linker();
-      final run = await _open(tester, linker, width: width);
-      await _useFolder(tester);
-      expect(linker.paths.single, ['Ricordi', '2027-08-18']);
-      expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
+    test('one name per section, same folder once', () {
       expect(
-        find.text(
-          'Gli altri la aprono solo se la cartella è condivisa con loro.',
-        ),
-        findsWidgets,
+        tripDriveFolderNameFor(const ['Ricordi', '2027-08-18'], _google),
+        'Ricordi',
       );
-      expect(tester.takeException(), isNull);
-      final links = await _saved(tester, run);
+      expect(tripDriveFolderNameFor(const [], _google), 'PROVA');
       expect(
-        links.last,
-        'https://drive.google.com/drive/folders/2027-08-18-id#Ricordi',
+        tripDriveFolderLink('x1', 'Ricordi'),
+        'https://drive.google.com/drive/folders/x1#Ricordi',
+      );
+      expect(
+        tripDriveFolderAlready(const [
+          'https://drive.google.com/drive/folders/x1234567890',
+        ], 'https://drive.google.com/drive/folders/x1234567890#Ricordi'),
+        isTrue,
       );
     });
 
-    testWidgets('no folder, organiser: link it, the form keeps its data '
-        '($width)', (tester) async {
+    for (final width in [360.0, 390.0, 1280.0]) {
+      testWidgets('Google folder: the day of Ricordi, readable ($width)', (
+        tester,
+      ) async {
+        final linker = _Linker();
+        final run = await _open(tester, linker, width: width);
+        await _useFolder(tester);
+        expect(linker.paths.single, ['Ricordi', '2027-08-18']);
+        expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
+        expect(
+          find.text(
+            'Gli altri la aprono solo se la cartella è condivisa con loro.',
+          ),
+          findsWidgets,
+        );
+        expect(tester.takeException(), isNull);
+        final links = await _saved(tester, run);
+        expect(
+          links.last,
+          'https://drive.google.com/drive/folders/2027-08-18-id#Ricordi',
+        );
+      });
+
+      testWidgets('no folder, organiser: link it, the form keeps its data '
+          '($width)', (tester) async {
+        final linker = _Linker();
+        final run = await _open(
+          tester,
+          linker,
+          archive: null,
+          linkedLater: _google,
+          width: width,
+        );
+        await tester.tap(find.text('Diario del giorno'));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(const Key('memory-moment')), 'Fado');
+        await _useFolder(tester);
+        expect(
+          find.text('Questo viaggio non ha ancora una cartella Drive.'),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('drive-problem-paste')), findsOneWidget);
+        expect(find.byKey(const Key('drive-problem-cancel')), findsOneWidget);
+        await _tap(tester, 'drive-problem-connect');
+        expect(run.pages, 1);
+        expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
+        expect(find.text('Fado'), findsOneWidget);
+        await _tap(tester, 'memory-save');
+        expect(run.saved.single.moment, 'Fado');
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('no folder, other traveller: ask the organiser', (
+      tester,
+    ) async {
+      await _open(tester, _Linker(), archive: null, role: TripRole.traveler);
+      await _useFolder(tester);
+      expect(
+        find.text("Chiedi all'Organizzatore di collegare la cartella Drive."),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('drive-problem-connect')), findsNothing);
+      await _tap(tester, 'drive-problem-paste');
+      expect(find.text('Cartella Drive · Ricordi'), findsNothing);
+    });
+
+    testWidgets('a folder that is only a link: that link', (tester) async {
       final linker = _Linker();
       final run = await _open(
         tester,
         linker,
-        archive: null,
-        linkedLater: _google,
-        width: width,
-      );
-      await tester.tap(find.text('Diario del giorno'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byKey(const Key('memory-moment')), 'Fado');
-      await _useFolder(tester);
-      expect(
-        find.text('Questo viaggio non ha ancora una cartella Drive.'),
-        findsOneWidget,
-      );
-      expect(find.byKey(const Key('drive-problem-paste')), findsOneWidget);
-      expect(find.byKey(const Key('drive-problem-cancel')), findsOneWidget);
-      await _tap(tester, 'drive-problem-connect');
-      expect(run.pages, 1);
-      expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
-      expect(find.text('Fado'), findsOneWidget);
-      await _tap(tester, 'memory-save');
-      expect(run.saved.single.moment, 'Fado');
-      expect(tester.takeException(), isNull);
-    });
-  }
-
-  testWidgets('no folder, other traveller: ask the organiser', (tester) async {
-    await _open(tester, _Linker(), archive: null, role: TripRole.traveler);
-    await _useFolder(tester);
-    expect(
-      find.text("Chiedi all'Organizzatore di collegare la cartella Drive."),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('drive-problem-connect')), findsNothing);
-    await _tap(tester, 'drive-problem-paste');
-    expect(find.text('Cartella Drive · Ricordi'), findsNothing);
-  });
-
-  testWidgets('a folder that is only a link: that link', (tester) async {
-    final linker = _Linker();
-    final run = await _open(
-      tester,
-      linker,
-      archive: const TripCloudArchive(
-        provider: TripCloudProvider.googleDrive,
-        folderId: '',
-        folderName: 'PROVA',
-        folderUrl: 'https://drive.google.com/drive/folders/pasted-id',
-      ),
-    );
-    await _useFolder(tester);
-    expect(linker.paths, isEmpty);
-    expect(find.text('Cartella Drive · PROVA'), findsOneWidget);
-    final links = await _saved(tester, run);
-    expect(
-      links.last,
-      startsWith('https://drive.google.com/drive/folders/pasted-id'),
-    );
-  });
-
-  testWidgets('a folder on OneDrive: its link', (tester) async {
-    final run = await _open(
-      tester,
-      _Linker(),
-      archive: const TripCloudArchive(
-        provider: TripCloudProvider.oneDrive,
-        folderId: '',
-        folderName: 'Viaggio',
-        folderUrl: 'https://1drv.ms/f/s!abc',
-      ),
-    );
-    await _useFolder(tester);
-    final links = await _saved(tester, run);
-    expect(links.last, 'https://1drv.ms/f/s!abc');
-  });
-
-  final errors = {
-    TripArchiveStatus.authorizationRequired: (
-      'Google chiede di nuovo il permesso',
-      'drive-problem-reconnect',
-    ),
-    TripArchiveStatus.inaccessible: (
-      'Questo account Google non apre la cartella',
-      'drive-problem-reconnect',
-    ),
-    TripArchiveStatus.notFound: (
-      'Cartella eliminata o non trovata',
-      'drive-problem-connect',
-    ),
-    TripArchiveStatus.insufficientSpace: (
-      'Lo spazio su Google Drive è finito',
-      'drive-problem-retry',
-    ),
-    TripArchiveStatus.networkUnavailable: (
-      'Non controllata: manca la rete',
-      'drive-problem-retry',
-    ),
-  };
-  for (final MapEntry(key: status, value: (text, button)) in errors.entries) {
-    testWidgets('Drive says ${status.name}: its text and $button', (
-      tester,
-    ) async {
-      final linker = _Linker()
-        ..failures.add(StateError('drive'))
-        ..status = status;
-      final run = await _open(tester, linker);
-      await _useFolder(tester);
-      expect(find.textContaining(text), findsOneWidget);
-      await _tap(tester, button);
-      if (status == TripArchiveStatus.authorizationRequired ||
-          status == TripArchiveStatus.inaccessible) {
-        expect(linker.reconnects, 1);
-      }
-      if (status == TripArchiveStatus.notFound) expect(run.pages, 1);
-      // Tried again, and this time the folder is there.
-      expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
-    });
-  }
-
-  testWidgets('the Google window closed: say it, Riprova', (tester) async {
-    final linker = _Linker()
-      ..failures.add(
-        const GoogleDriveArchiveException(
-          GoogleDriveArchiveError.authorizationDenied,
+        archive: const TripCloudArchive(
+          provider: TripCloudProvider.googleDrive,
+          folderId: '',
+          folderName: 'PROVA',
+          folderUrl: 'https://drive.google.com/drive/folders/pasted-id',
         ),
       );
-    await _open(tester, linker);
-    await _useFolder(tester);
-    expect(
-      find.textContaining('La finestra di Google si è chiusa'),
-      findsOneWidget,
-    );
-    await _tap(tester, 'drive-problem-retry');
-    expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
-  });
+      await _useFolder(tester);
+      expect(linker.paths, isEmpty);
+      expect(find.text('Cartella Drive · PROVA'), findsOneWidget);
+      final links = await _saved(tester, run);
+      expect(
+        links.last,
+        startsWith('https://drive.google.com/drive/folders/pasted-id'),
+      );
+    });
 
-  testWidgets('the same folder is not added twice', (tester) async {
-    final run = await _open(tester, _Linker());
-    await _useFolder(tester);
-    await _useFolder(tester);
-    expect(find.text('Questa cartella è già tra i link.'), findsOneWidget);
-    final links = await _saved(tester, run);
-    expect(links.where((l) => l.contains('#Ricordi')), hasLength(1));
-  });
+    testWidgets('a folder on OneDrive: its link', (tester) async {
+      final run = await _open(
+        tester,
+        _Linker(),
+        archive: const TripCloudArchive(
+          provider: TripCloudProvider.oneDrive,
+          folderId: '',
+          folderName: 'Viaggio',
+          folderUrl: 'https://1drv.ms/f/s!abc',
+        ),
+      );
+      await _useFolder(tester);
+      final links = await _saved(tester, run);
+      expect(links.last, 'https://1drv.ms/f/s!abc');
+    });
 
-  testWidgets('album: the Ricordi folder and "Foto del viaggio"', (
-    tester,
-  ) async {
-    final linker = _Linker();
-    final run = await _open(tester, linker, initial: _album);
-    if (find.byKey(const Key('memory-album-drive-folder')).evaluate().isEmpty) {
-      await tester.tap(find.text('Album').first);
-      await tester.pumpAndSettle();
+    final errors = {
+      TripArchiveStatus.authorizationRequired: (
+        'Google chiede di nuovo il permesso',
+        'drive-problem-reconnect',
+      ),
+      TripArchiveStatus.inaccessible: (
+        'Questo account Google non apre la cartella',
+        'drive-problem-reconnect',
+      ),
+      TripArchiveStatus.notFound: (
+        'Cartella eliminata o non trovata',
+        'drive-problem-connect',
+      ),
+      TripArchiveStatus.insufficientSpace: (
+        'Lo spazio su Google Drive è finito',
+        'drive-problem-retry',
+      ),
+      TripArchiveStatus.networkUnavailable: (
+        'Non controllata: manca la rete',
+        'drive-problem-retry',
+      ),
+    };
+    for (final MapEntry(key: status, value: (text, button)) in errors.entries) {
+      testWidgets('Drive says ${status.name}: its text and $button', (
+        tester,
+      ) async {
+        final linker = _Linker()
+          ..failures.add(StateError('drive'))
+          ..status = status;
+        final run = await _open(tester, linker);
+        await _useFolder(tester);
+        expect(find.textContaining(text), findsOneWidget);
+        await _tap(tester, button);
+        if (status == TripArchiveStatus.authorizationRequired ||
+            status == TripArchiveStatus.inaccessible) {
+          expect(linker.reconnects, 1);
+        }
+        if (status == TripArchiveStatus.notFound) expect(run.pages, 1);
+        // Tried again, and this time the folder is there.
+        expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
+      });
     }
-    await _tap(tester, 'memory-album-drive-folder');
-    expect(linker.paths.single, ['Ricordi']);
-    expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
-    await _tap(tester, 'memory-save');
-    expect(run.saved.single.title, 'Foto del viaggio');
-    expect(
-      run.saved.single.url,
-      'https://drive.google.com/drive/folders/Ricordi-id#Ricordi',
-    );
-  });
 
-  testWidgets('Solo lettura: no button', (tester) async {
-    await _open(tester, _Linker(), role: TripRole.viewer);
-    if (find.text('Link utili').evaluate().isNotEmpty) {
-      await tester.tap(find.text('Link utili'));
-      await tester.pumpAndSettle();
-    }
-    expect(find.byKey(const Key('memory-drive-folder')), findsNothing);
-  });
+    testWidgets('the Google window closed: say it, Riprova', (tester) async {
+      final linker = _Linker()
+        ..failures.add(
+          const GoogleDriveArchiveException(
+            GoogleDriveArchiveError.authorizationDenied,
+          ),
+        );
+      await _open(tester, linker);
+      await _useFolder(tester);
+      expect(
+        find.textContaining('La finestra di Google si è chiusa'),
+        findsOneWidget,
+      );
+      await _tap(tester, 'drive-problem-retry');
+      expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
+    });
 
-  testWidgets("Aggiungi un file without a folder: shown, says why", (
-    tester,
-  ) async {
-    await _open(tester, _Linker(), archive: null);
-    if (find.byKey(const Key("memory-drive-missing")).evaluate().isEmpty) {
-      await tester.tap(find.text("Link utili"));
-      await tester.pumpAndSettle();
-    }
-    if (!amaterasuDriveCaricaEnabled) return;
-    await _tap(tester, "memory-drive-missing");
-    expect(
-      find.text("Questo viaggio non ha ancora una cartella Drive."),
-      findsOneWidget,
-    );
-    await _tap(tester, "drive-problem-cancel");
-    expect(find.byKey(const Key("drive-problem-card")), findsNothing);
-  });
+    testWidgets('the same folder is not added twice', (tester) async {
+      final run = await _open(tester, _Linker());
+      await _useFolder(tester);
+      await _useFolder(tester);
+      expect(find.text('Questa cartella è già tra i link.'), findsOneWidget);
+      final links = await _saved(tester, run);
+      expect(links.where((l) => l.contains('#Ricordi')), hasLength(1));
+    });
+
+    testWidgets('album: the Ricordi folder and "Foto del viaggio"', (
+      tester,
+    ) async {
+      final linker = _Linker();
+      final run = await _open(tester, linker, initial: _album);
+      if (find
+          .byKey(const Key('memory-album-drive-folder'))
+          .evaluate()
+          .isEmpty) {
+        await tester.tap(find.text('Album').first);
+        await tester.pumpAndSettle();
+      }
+      await _tap(tester, 'memory-album-drive-folder');
+      expect(linker.paths.single, ['Ricordi']);
+      expect(find.text('Cartella Drive · Ricordi'), findsOneWidget);
+      await _tap(tester, 'memory-save');
+      expect(run.saved.single.title, 'Foto del viaggio');
+      expect(
+        run.saved.single.url,
+        'https://drive.google.com/drive/folders/Ricordi-id#Ricordi',
+      );
+    });
+
+    testWidgets('Solo lettura: no button', (tester) async {
+      await _open(tester, _Linker(), role: TripRole.viewer);
+      if (find.text('Link utili').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Link utili'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const Key('memory-drive-folder')), findsNothing);
+    });
+
+    testWidgets("Aggiungi un file without a folder: shown, says why", (
+      tester,
+    ) async {
+      await _open(tester, _Linker(), archive: null);
+      if (find.byKey(const Key("memory-drive-missing")).evaluate().isEmpty) {
+        await tester.tap(find.text("Link utili"));
+        await tester.pumpAndSettle();
+      }
+      if (!amaterasuDriveCaricaEnabled) return;
+      await _tap(tester, "memory-drive-missing");
+      expect(
+        find.text("Questo viaggio non ha ancora una cartella Drive."),
+        findsOneWidget,
+      );
+      await _tap(tester, "drive-problem-cancel");
+      expect(find.byKey(const Key("drive-problem-card")), findsNothing);
+    });
+  }, skip: !(amaterasu210 && amaterasuPreview));
 }
