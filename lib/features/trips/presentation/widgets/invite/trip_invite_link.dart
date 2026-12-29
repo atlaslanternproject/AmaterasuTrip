@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/links/amaterasu_site_url.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:amaterasutrip/features/trips/data/repositories/trip_invite_repository.dart';
@@ -49,7 +50,16 @@ Future<void> switchOffOldInvite(WidgetRef ref, String tripId) async {
 /// Copies [url] and says so.
 Future<void> copyTripInvite(BuildContext context, String url) async {
   final l10n = AppLocalizations.of(context)!;
-  await Clipboard.setData(ClipboardData(text: url));
+  try {
+    await Clipboard.setData(ClipboardData(text: url));
+  } catch (_) {
+    // Giro 20 (punto 26): the link is made, only the copy failed.
+    if (!amaterasuPulsantiVeriEnabled) rethrow;
+    if (context.mounted) {
+      showAmaterasuMessage(context, l10n.tripInviteNotCopied);
+    }
+    return;
+  }
   if (context.mounted) {
     showAmaterasuMessage(context, l10n.tripTravellersInviteCopied);
   }

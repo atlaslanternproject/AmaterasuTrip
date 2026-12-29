@@ -4,6 +4,7 @@
 // messaggio è lo stato vuoto comune (TripSectionEmpty).
 
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_auto_add.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -48,7 +49,8 @@ class TripMapEmpty extends ConsumerWidget {
       actionIcon: Icons.add_location_alt_rounded,
       keepButton: true,
       inline: inline,
-      onAdd: () => context.go('/trips/$tripId/more/saved-places'),
+      onAdd: () =>
+          context.go(amaterasuAddRoute('/trips/$tripId/more/saved-places')),
     );
     if (place == null) {
       return Center(key: const Key('map-empty'), child: hello(inline: false));

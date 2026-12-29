@@ -202,9 +202,15 @@ class _TripItineraryDayViewState extends State<TripItineraryDayView> {
             ],
           ),
         ),
-        if (widget.filtered)
+        if (widget.filtered ||
+            (amaterasuPulsantiVeriEnabled &&
+                items.isNotEmpty &&
+                items.where((i) => i.time == null).length < 2))
           Text(
-            l10n.itineraryReorderFilters,
+            // Giro 20 (punto 27): why "Riordina" is grey.
+            widget.filtered
+                ? l10n.itineraryReorderFilters
+                : l10n.itineraryReorderFew,
             style: const TextStyle(
               color: AmaterasuColors.textMuted,
               fontSize: AmaterasuTextSize.label,

@@ -3,6 +3,7 @@
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_auto_add.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

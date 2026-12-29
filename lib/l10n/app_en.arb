@@ -3473,5 +3473,10 @@
   "driveFolderLinkName": "Drive folder · {name}",
   "driveFolderLinkPlain": "Drive folder",
   "memoryAlbumDefaultName": "Trip photos",
-  "@driveFolderLinkName": {"placeholders":{"name":{"type":"String"}}}
+  "@driveFolderLinkName": {"placeholders":{"name":{"type":"String"}}},
+  "checklistDragHandle": "Hold and drag to move",
+  "itineraryReorderFew": "Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.",
+  "tripInviteNotCopied": "Link created, but not copied. Tap Copy again.",
+  "itineraryShareCopied": "This browser cannot share: the day plan was copied, paste it where you like.",
+  "itineraryShareFailed": "The plan could not be shared or copied."
 }

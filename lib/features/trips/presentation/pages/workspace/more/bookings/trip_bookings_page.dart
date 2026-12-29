@@ -109,6 +109,10 @@ class _TripBookingsPageState extends ConsumerState<TripBookingsPage>
       summary: (l) => TripSectionSummaries.bookings(l10n, l, DateTime.now()),
       emptyIcon: Icons.confirmation_number_rounded,
       emptyText: l10n.reservationEmpty,
+      // Giro 20 (punto 24): also with no booking yet.
+      lead: amaterasuSectionsV2Enabled && amaterasuPulsantiVeriEnabled
+          ? TripPasteConfirmationButton(tripId: tripId)
+          : null,
       body: (items) {
         final shown = _filter.apply(
           items,

@@ -10304,4 +10304,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memoryAlbumDefaultName => 'Foto del viaggio';
+
+  @override
+  String get checklistDragHandle => 'Tieni premuto e trascina per spostare';
+
+  @override
+  String get itineraryReorderFew => 'Riordina sposta le voci senza orario: ne servono almeno due. Quelle con l\'orario restano in ordine di ora.';
+
+  @override
+  String get tripInviteNotCopied => 'Link creato, ma non copiato. Tocca Copia di nuovo.';
+
+  @override
+  String get itineraryShareCopied => 'Questo browser non condivide: il programma del giorno è stato copiato, incollalo dove vuoi.';
+
+  @override
+  String get itineraryShareFailed => 'Non è stato possibile né condividere né copiare il programma.';
 }

@@ -18442,6 +18442,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip photos'**
   String get memoryAlbumDefaultName;
+
+  /// No description provided for @checklistDragHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold and drag to move'**
+  String get checklistDragHandle;
+
+  /// No description provided for @itineraryReorderFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.'**
+  String get itineraryReorderFew;
+
+  /// No description provided for @tripInviteNotCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link created, but not copied. Tap Copy again.'**
+  String get tripInviteNotCopied;
+
+  /// No description provided for @itineraryShareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser cannot share: the day plan was copied, paste it where you like.'**
+  String get itineraryShareCopied;
+
+  /// No description provided for @itineraryShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan could not be shared or copied.'**
+  String get itineraryShareFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

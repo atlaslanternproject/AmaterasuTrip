@@ -33,7 +33,11 @@ class TripPlacesCollector extends ConsumerWidget {
     required this.savedList,
     this.toolbar,
     this.empty,
+    this.onOwn,
   });
+
+  /// Giro 20 (punto 20): a place saved here opens on this page.
+  final ValueChanged<String>? onOwn;
 
   final String tripId;
 
@@ -138,7 +142,7 @@ class TripPlacesCollector extends ConsumerWidget {
         ?toolbar,
         pills,
         Expanded(
-          child: _ZonedList(tripId: tripId, places: shown),
+          child: _ZonedList(tripId: tripId, places: shown, onOwn: onOwn),
         ),
       ],
     );

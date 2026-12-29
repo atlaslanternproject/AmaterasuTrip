@@ -3297,5 +3297,10 @@
   "driveFolderLinkName": "Cartella Drive · {name}",
   "driveFolderLinkPlain": "Cartella Drive",
   "memoryAlbumDefaultName": "Foto del viaggio",
-  "@driveFolderLinkName": {"placeholders":{"name":{"type":"String"}}}
+  "@driveFolderLinkName": {"placeholders":{"name":{"type":"String"}}},
+  "checklistDragHandle": "Tieni premuto e trascina per spostare",
+  "itineraryReorderFew": "Riordina sposta le voci senza orario: ne servono almeno due. Quelle con l'orario restano in ordine di ora.",
+  "tripInviteNotCopied": "Link creato, ma non copiato. Tocca Copia di nuovo.",
+  "itineraryShareCopied": "Questo browser non condivide: il programma del giorno è stato copiato, incollalo dove vuoi.",
+  "itineraryShareFailed": "Non è stato possibile né condividere né copiare il programma."
 }

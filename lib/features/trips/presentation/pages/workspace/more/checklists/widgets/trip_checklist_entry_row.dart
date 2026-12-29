@@ -124,7 +124,8 @@ class _TripChecklistEntryRowState extends State<TripChecklistEntryRow> {
           ),
         ),
         SizedBox(
-          width: 52,
+          // Giro 20 (punto 23): room for "×12".
+          width: amaterasuPulsantiVeriEnabled ? 76 : 52,
           child: Focus(
             onFocusChange: (focused) {
               if (!focused) _saveQuantity();

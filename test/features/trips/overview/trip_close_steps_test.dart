@@ -4,6 +4,7 @@
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_close_steps_page.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,11 +17,13 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('it'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: TripCloseStepsPage(trip: trip, now: DateTime(2027, 4, 22)),
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: TripCloseStepsPage(trip: trip, now: DateTime(2027, 4, 22)),
+        ),
       ),
     );
     await tester.pumpAndSettle();

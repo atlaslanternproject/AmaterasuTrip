@@ -19,3 +19,11 @@ const bool amaterasuCittaViaggioEnabled = amaterasu210;
 /// Punti 55 e 25: "Usa la cartella del Drive" accanto ai link, e i
 /// pulsanti Drive sempre visibili a chi modifica, con il motivo se non vanno.
 const bool amaterasuUsaCartellaEnabled = amaterasu210;
+
+/// Punti 14 e 16: i collegamenti "aggiungi" aprono subito il "Nuovo"
+/// della pagina (?add=1), non l'elenco.
+const bool amaterasuApriNuovoEnabled = amaterasu210;
+
+/// Gruppo B: i pulsanti fanno quello che dicono (Indicazioni solo con un
+/// luogo, Archivia qui, Conti apre Conti, la voce della mappa, le righe).
+const bool amaterasuPulsantiVeriEnabled = amaterasu210;

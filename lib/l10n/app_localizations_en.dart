@@ -10292,4 +10292,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryAlbumDefaultName => 'Trip photos';
+
+  @override
+  String get checklistDragHandle => 'Hold and drag to move';
+
+  @override
+  String get itineraryReorderFew => 'Reorder moves the items without a time: at least two are needed. Items with a time stay in time order.';
+
+  @override
+  String get tripInviteNotCopied => 'Link created, but not copied. Tap Copy again.';
+
+  @override
+  String get itineraryShareCopied => 'This browser cannot share: the day plan was copied, paste it where you like.';
+
+  @override
+  String get itineraryShareFailed => 'The plan could not be shared or copied.';
 }

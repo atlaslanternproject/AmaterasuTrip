@@ -2,6 +2,7 @@
 // prima le informazioni; "Portami alla selezione" apre la sezione e segna
 // l'elemento da evidenziare (sezioni nuove) o usa ?focus= (bucket list).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_panel.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
@@ -65,10 +66,15 @@ Future<(ProviderContainer, GoRouter)> open(
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('map-open-section')));
   await tester.pumpAndSettle();
-  expect(find.byKey(const Key('map-info')), findsOneWidget);
-  expect(find.textContaining('Arashiyama'), findsWidgets);
-  await tester.tap(find.byKey(const Key('map-go-to')));
-  await tester.pumpAndSettle();
+  // Giro 20 (punto 19): straight to the element, no second popup.
+  if (!amaterasuPulsantiVeriEnabled) {
+    expect(find.byKey(const Key('map-info')), findsOneWidget);
+    expect(find.textContaining('Arashiyama'), findsWidgets);
+    await tester.tap(find.byKey(const Key('map-go-to')));
+    await tester.pumpAndSettle();
+  } else {
+    expect(find.byKey(const Key('map-info')), findsNothing);
+  }
   return (container, router);
 }
 

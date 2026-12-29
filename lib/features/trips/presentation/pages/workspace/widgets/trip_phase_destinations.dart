@@ -5,6 +5,7 @@
 // Dopo: Riepilogo, Ricordi, Conti, Altro. Nessuna funzione sparisce: il
 // resto è in Altro. La fase la decidono le date (trip_home_phase.dart).
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_nav_destinations.dart';
@@ -84,7 +85,10 @@ List<TripPhaseVoice>? tripPhaseVoices(
           Icons.account_balance_wallet_rounded,
           l10n.tripNavAccounts,
         ),
-        route: '/trips/$tripId/more/expenses',
+        // Giro 20 (punto 18): Conti, not the list of expenses.
+        route: amaterasuPulsantiVeriEnabled
+            ? '/trips/$tripId/more/expenses?view=conti'
+            : '/trips/$tripId/more/expenses',
       ),
       more,
     ],
@@ -96,7 +100,7 @@ int tripPhaseSelected(List<TripPhaseVoice> voices, String location) {
   for (final (i, v) in voices.indexed) {
     if (v.route != null &&
         v.route != voices.last.route &&
-        v.route == location) {
+        (v.route == location || v.route!.split('?').first == location)) {
       return i;
     }
   }

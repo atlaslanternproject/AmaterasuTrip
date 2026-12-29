@@ -105,7 +105,9 @@ class TripHomeTodayTile extends StatelessWidget {
               ),
             ),
           ),
-        if (next != null && amaterasuPhasesV2Enabled)
+        if (next != null &&
+            amaterasuPhasesV2Enabled &&
+            (!amaterasuPulsantiVeriEnabled || next.place != null))
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
@@ -114,7 +116,7 @@ class TripHomeTodayTile extends StatelessWidget {
               label: Text(l10n.tripHomeDirections),
               onPressed: () => AmaterasuLinkOpener.openMaps(
                 context,
-                AmaterasuWebLink.directionsTo(next.name),
+                AmaterasuWebLink.directionsTo(next.place ?? next.name),
                 failedMessage: l10n.commonLinkOpenFailed,
               ),
             ),

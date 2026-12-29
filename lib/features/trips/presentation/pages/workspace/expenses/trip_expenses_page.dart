@@ -47,9 +47,17 @@ part 'trip_expenses_page_phone.dart';
 part 'trip_expenses_page_header_v2.dart';
 
 class TripExpensesPage extends StatefulWidget {
-  const TripExpensesPage({super.key, required this.tripId, this.api});
+  const TripExpensesPage({
+    super.key,
+    required this.tripId,
+    this.api,
+    this.openConti = false,
+  });
 
   final String tripId;
+
+  /// Giro 20 (punto 18): "Conti" of the Dopo bar opens Conti right away.
+  final bool openConti;
 
   /// Defaults to the Firebase-backed API; replaceable in widget tests.
   final BudgetApi? api;
@@ -80,6 +88,11 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _restoreDisplayCurrency();
+      if (mounted && widget.openConti) {
+        _currency.then((c) {
+          if (mounted) _openConti(_displayCurrency ?? c);
+        });
+      }
     });
     // B8.6: keep traveler names inside shared expenses (best effort).
     _api.syncParticipantNames;

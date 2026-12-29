@@ -12,6 +12,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_checklist_entry_row.dart';
 import 'trip_checklist_progress.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 
 class TripChecklistCategory extends StatefulWidget {
   const TripChecklistCategory({
@@ -75,6 +76,29 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
     trailing: widget.trailingOf?.call(e),
   );
 
+  Widget _handled(int i, TripChecklistEntry e, AppLocalizations l10n) => Row(
+    key: ValueKey('handle-${e.id}'),
+    children: [
+      ReorderableDragStartListener(
+        index: i,
+        child: Tooltip(
+          message: l10n.checklistDragHandle,
+          child: Padding(
+            key: Key('checklist-handle-${e.id}'),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AmaterasuSpacing.xs,
+            ),
+            child: const Icon(
+              Icons.drag_indicator_rounded,
+              color: AmaterasuColors.textMuted,
+            ),
+          ),
+        ),
+      ),
+      Expanded(child: _row(e)),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -96,13 +120,18 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
           ReorderableListView(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            buildDefaultDragHandles: true,
+            // Giro 20 (punto 23): an own handle with its own room, not
+            // the automatic one over the Shopping cart.
+            buildDefaultDragHandles: !amaterasuPulsantiVeriEnabled,
             onReorderItem: (from, to) {
               final ids = [for (final e in widget.shown) e.id];
               ids.insert(to, ids.removeAt(from));
               reorder(ids);
             },
-            children: [for (final e in widget.shown) _row(e)],
+            children: [
+              for (final (i, e) in widget.shown.indexed)
+                amaterasuPulsantiVeriEnabled ? _handled(i, e, l10n) : _row(e),
+            ],
           ),
         Row(
           children: [

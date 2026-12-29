@@ -33,6 +33,8 @@ typedef TripHomeTodayEntry = ({
   String? time,
   String name,
   String page,
+  // Giro 20 (punto 15): where Indicazioni goes; null = no button.
+  String? place,
 });
 
 class TripHomeDuring {
@@ -53,6 +55,14 @@ class TripHomeDuring {
   static bool _same(DateTime? a, DateTime b) =>
       a != null && a.year == b.year && a.month == b.month && a.day == b.day;
 
+  /// The first non-empty of [a] and [b].
+  static String? _place(String? a, String? b) {
+    for (final v in [a, b]) {
+      if (v != null && v.trim().isNotEmpty) return v.trim();
+    }
+    return null;
+  }
+
   /// Entries of [now]'s day: timed ones by time, then the others.
   List<TripHomeTodayEntry> today(DateTime now) {
     final out = <TripHomeTodayEntry>[
@@ -64,6 +74,7 @@ class TripHomeDuring {
               time: s.checkInTime,
               name: s.name,
               page: 'hotels',
+              place: _place(s.address, s.name),
             ),
           if (_same(s.checkOutDate, now))
             (
@@ -71,6 +82,7 @@ class TripHomeDuring {
               time: s.checkOutTime,
               name: s.name,
               page: 'hotels',
+              place: _place(s.address, s.name),
             ),
         ],
       for (final t in transports)
@@ -80,6 +92,7 @@ class TripHomeDuring {
             time: t.departureTime,
             name: t.route.isEmpty ? (t.carrier ?? '') : t.route,
             page: 'transport',
+            place: null,
           ),
       for (final r in reservations)
         if (r.status != TripBookingStatus.cancelled && _same(r.date, now))
@@ -88,6 +101,7 @@ class TripHomeDuring {
             time: r.time,
             name: r.name,
             page: 'bookings',
+            place: _place(r.place.address, r.place.name),
           ),
       for (final r in restaurants)
         if (_same(r.reservationDate, now))
@@ -96,6 +110,7 @@ class TripHomeDuring {
             time: r.reservationTime,
             name: r.name,
             page: 'restaurants',
+            place: _place(r.place.address, r.place.name ?? r.name),
           ),
       // Linked items are the elements above: only the free ones.
       for (final i in itinerary)
@@ -105,6 +120,7 @@ class TripHomeDuring {
             time: i.time,
             name: i.title,
             page: '',
+            place: _place(null, i.place?.name),
           ),
     ];
     int rank(TripHomeTodayEntry e) => e.time == null ? 1 : 0;

@@ -173,6 +173,7 @@ class _TripSavedPlacesPageState extends ConsumerState<TripSavedPlacesPage>
             launch: widget.launch,
           ),
           toolbar: toolbar,
+          items: items,
           empty: TripSectionEmpty(
             keyPrefix: 'saved-place',
             icon: Icons.bookmark_rounded,

@@ -5,13 +5,19 @@
 part of 'trip_places_collector.dart';
 
 class _ZonedList extends StatelessWidget {
-  const _ZonedList({required this.tripId, required this.places});
+  const _ZonedList({required this.tripId, required this.places, this.onOwn});
 
   final String tripId;
   final List<TripCollectedPlace> places;
+  final ValueChanged<String>? onOwn;
 
   void _open(BuildContext context, TripCollectedPlace p) {
     final r = p.refs.first;
+    // Giro 20 (punto 20): already on Luoghi salvati, "Vai a" moved
+    // nothing: the place opens here.
+    if (r.section == TripSearchSection.savedPlaces && onOwn != null) {
+      return onOwn!(r.refId);
+    }
     final route = r.section.route(tripId, r.refId);
     if (r.section.highlights) {
       tripSectionGoTo(context, route: route, id: r.refId);

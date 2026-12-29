@@ -420,7 +420,10 @@ final amaterasuRouter = GoRouter(
           builder: (context, state) {
             final tripId = state.pathParameters['tripId']!;
 
-            return TripExpensesPage(tripId: tripId);
+            return TripExpensesPage(
+              tripId: tripId,
+              openConti: state.uri.queryParameters['view'] == 'conti',
+            );
           },
         ),
 

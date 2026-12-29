@@ -6,6 +6,7 @@
 // giro 14: sotto di lui lo stato vuoto sta al centro dello spazio rimasto.
 
 import 'package:flutter/material.dart';
+import 'amaterasu_auto_add.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
@@ -149,9 +150,13 @@ class AmaterasuListPage<T> extends StatelessWidget {
       backgroundColor: AmaterasuColors.page,
       floatingActionButton: floatingAdd,
       body: SafeArea(
-        child: onAdd == null
-            ? page
-            : AmaterasuShortcuts(onAdd: onAdd!, child: page),
+        child: AmaterasuAutoAdd(
+          // Giro 20 (punti 14 e 16): ?add=1 opens "Nuovo" once loaded.
+          onAdd: items.hasValue ? onAdd : null,
+          child: onAdd == null
+              ? page
+              : AmaterasuShortcuts(onAdd: onAdd!, child: page),
+        ),
       ),
     );
   }
