@@ -59,6 +59,7 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_stepper.dart';
 import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 // Settimo giro, blocco A: the page with the common kit.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:amaterasutrip/features/trips/map/trip_map_sources.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';

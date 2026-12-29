@@ -53,7 +53,7 @@ class TripPlacesCollector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final data = ref.watch(tripMapDataProvider(tripId));
-    final catalog = data.asData?.value.catalog;
+    final catalog = data.value?.catalog;
     if (catalog == null) {
       // Lancio 2.0.0: if the other sections cannot be read, the saved
       // places of always (their own data) instead of a sun that never stops.

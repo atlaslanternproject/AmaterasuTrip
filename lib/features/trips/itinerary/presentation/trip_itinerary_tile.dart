@@ -5,17 +5,16 @@
 
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_detail.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
-import 'package:amaterasutrip/core/widgets/buttons/amaterasu_edit_button.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_confirm.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_chip.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import 'trip_itinerary_thumb.dart';
+import 'trip_itinerary_tile_actions.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -114,128 +113,114 @@ class TripItineraryTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(AmaterasuRadius.md),
         border: Border.all(color: AmaterasuColors.borderWarm),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
+      // Giro 20 (punto 4): the title keeps its room; the buttons give way.
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final fit = tripItineraryTileFit(
+            box.maxWidth,
+            fixed: 76,
+            buttons: [
+              onUp != null || onDown != null,
+              onInfo != null,
+              onDelete != null,
+            ].where((b) => b).length,
+          );
+          final actions = TripItineraryTileActions(
+            id: i.id,
+            compact: fit != TripItineraryTileFit.wide,
+            onEdit: onEdit,
+            onUp: onUp,
+            onDown: onDown,
+            onInfo: onInfo,
+            onDelete: onDelete == null ? null : () => _confirmDelete(context),
+          );
+          final row = Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TripItineraryThumb(icon: tripItineraryIcon(i)),
-              if (number != null)
-                Positioned(
-                  left: -6,
-                  top: -6,
-                  child: Container(
-                    key: Key('itinerary-number-${i.id}'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AmaterasuSpacing.legacy6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AmaterasuColors.accentBudget,
-                      borderRadius: BorderRadius.circular(
-                        AmaterasuRadius.legacy10,
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  TripItineraryThumb(icon: tripItineraryIcon(i)),
+                  if (number != null)
+                    Positioned(
+                      left: -6,
+                      top: -6,
+                      child: Container(
+                        key: Key('itinerary-number-${i.id}'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AmaterasuSpacing.legacy6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AmaterasuColors.accentBudget,
+                          borderRadius: BorderRadius.circular(
+                            AmaterasuRadius.legacy10,
+                          ),
+                        ),
+                        child: Text(
+                          '$number',
+                          style: const TextStyle(
+                            color: AmaterasuColors.textPrimary,
+                            fontSize: AmaterasuTextSize.label,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
                     ),
-                    child: Text(
-                      '$number',
+                ],
+              ),
+              const SizedBox(width: AmaterasuSpacing.sm2),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: changed
+                            ? AmaterasuColors.textMuted
+                            : AmaterasuColors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                        decoration: changed ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                    if (changed)
+                      Text(
+                        l10n.itineraryActual(i.actual!),
+                        key: Key('itinerary-actual-${i.id}'),
+                        style: const TextStyle(
+                          color: AmaterasuColors.accentGold,
+                        ),
+                      ),
+                    Text(
+                      meta,
                       style: const TextStyle(
-                        color: AmaterasuColors.textPrimary,
+                        color: AmaterasuColors.textMuted,
                         fontSize: AmaterasuTextSize.label,
-                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ),
+                    if (i.status != null)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: AmaterasuSpacing.xs,
+                        ),
+                        child: TripSectionChip(
+                          label: TripSectionLabels.status(i.status!, l10n),
+                          color: TripSectionLabels.statusColor(i.status!),
+                        ),
+                      ),
+                  ],
                 ),
+              ),
+              if (fit != TripItineraryTileFit.below) actions,
             ],
-          ),
-          const SizedBox(width: AmaterasuSpacing.sm2),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: changed
-                        ? AmaterasuColors.textMuted
-                        : AmaterasuColors.textPrimary,
-                    fontWeight: FontWeight.w600,
-                    decoration: changed ? TextDecoration.lineThrough : null,
-                  ),
-                ),
-                if (changed)
-                  Text(
-                    l10n.itineraryActual(i.actual!),
-                    key: Key('itinerary-actual-${i.id}'),
-                    style: const TextStyle(color: AmaterasuColors.accentGold),
-                  ),
-                Text(
-                  meta,
-                  style: const TextStyle(
-                    color: AmaterasuColors.textMuted,
-                    fontSize: AmaterasuTextSize.label,
-                  ),
-                ),
-                if (i.status != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: AmaterasuSpacing.xs),
-                    child: TripSectionChip(
-                      label: TripSectionLabels.status(i.status!, l10n),
-                      color: TripSectionLabels.statusColor(i.status!),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          if (onUp != null || onDown != null)
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final (key, icon, tap, tip) in [
-                  (
-                    'up',
-                    Icons.keyboard_arrow_up_rounded,
-                    onUp,
-                    l10n.itineraryMoveUp,
-                  ),
-                  (
-                    'down',
-                    Icons.keyboard_arrow_down_rounded,
-                    onDown,
-                    l10n.itineraryMoveDown,
-                  ),
-                ])
-                  IconButton(
-                    key: Key('itinerary-$key-${i.id}'),
-                    tooltip: tip,
-                    visualDensity: VisualDensity.compact,
-                    icon: Icon(icon),
-                    color: AmaterasuColors.textSecondary,
-                    onPressed: tap,
-                  ),
-              ],
-            ),
-          if (onInfo != null)
-            IconButton(
-              key: Key('itinerary-info-${i.id}'),
-              tooltip: l10n.sectionsInfo,
-              color: AmaterasuColors.textSecondary,
-              icon: Icon(tripSectionDetailIcon),
-              onPressed: onInfo,
-            ),
-          AmaterasuEditButton(
-            key: Key('itinerary-edit-${i.id}'),
-            onPressed: onEdit,
-          ),
-          if (onDelete != null)
-            IconButton(
-              key: Key('itinerary-delete-${i.id}'),
-              tooltip: l10n.itineraryDelete,
-              color: AmaterasuColors.accentErrorSoft,
-              icon: const Icon(Icons.delete_outline_rounded),
-              onPressed: () => _confirmDelete(context),
-            ),
-        ],
+          );
+          if (fit != TripItineraryTileFit.below) return row;
+          // Very narrow: the buttons under the whole item.
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [row, actions],
+          );
+        },
       ),
     );
   }

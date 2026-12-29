@@ -1,4 +1,5 @@
-// Dati veri della Mappa (solo lettura, una volta per apertura): tutti gli
+// Dati veri della Mappa (solo lettura; dal giro 20 si rileggono quando
+// una sezione cambia): tutti gli
 // elementi con posizione di alloggi, trasporti (partenza e arrivo),
 // prenotazioni, ristoranti, luoghi salvati e bucket list, con gli store e
 // le letture che le sezioni già hanno. Annullati esclusi; quelli senza
@@ -6,6 +7,7 @@
 // (con e senza posizione) per l'Itinerario.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import 'package:amaterasutrip/features/trips/reservations/providers/trip_reservations_provider.dart';
 import 'package:amaterasutrip/features/trips/restaurants/models/trip_restaurant_status.dart';
@@ -321,11 +323,24 @@ final tripMapLoaderProvider = Provider<TripMapLoader>(
   },
 );
 
-/// Read once per opening of the page; "Aggiorna" reads again.
+/// Giro 20 (punto 6): read again whenever a section that feeds it
+/// changes (add, edit, delete), so Luoghi salvati, Mappa and Itinerario
+/// follow at once. The live lists are the ones the sections already keep:
+/// Firestore shares the listen, no extra reads.
 final tripMapDataProvider = FutureProvider.autoDispose
-    .family<TripMapData, String>(
-      (ref, tripId) => ref.watch(tripMapLoaderProvider)(tripId),
-    );
+    .family<TripMapData, String>((ref, tripId) {
+      for (final source in <ProviderListenable<Object?>>[
+        tripStaysProvider(tripId).select((v) => v.value),
+        tripTransportsProvider(tripId).select((v) => v.value),
+        tripReservationsProvider(tripId).select((v) => v.value),
+        tripRestaurantsProvider(tripId).select((v) => v.value),
+        tripSavedPlacesProvider(tripId).select((v) => v.value),
+        tripShoppingProvider(tripId).select((v) => v.value),
+      ]) {
+        ref.watch(source);
+      }
+      return ref.watch(tripMapLoaderProvider)(tripId);
+    });
 
 /// Position of a stay for its check-in and check-out items.
 TripItineraryPlace? _stayPlace(TripStay s) =>

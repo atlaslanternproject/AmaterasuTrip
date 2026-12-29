@@ -104,7 +104,7 @@ class _State extends ConsumerState<TripItineraryScreen> {
         : TripItineraryLogic.days(trip.startDate, trip.endDate);
     final names = ref.watch(tripStaysMemberNamesProvider(widget.tripId));
     final catalog =
-        ref.watch(tripMapDataProvider(widget.tripId)).asData?.value.catalog ??
+        ref.watch(tripMapDataProvider(widget.tripId)).value?.catalog ??
         const [];
     final live = {for (final c in catalog) '${c.section.name}/${c.refId}': c};
     final saved =

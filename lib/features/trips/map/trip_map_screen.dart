@@ -91,7 +91,7 @@ class _TripMapScreenState extends ConsumerState<TripMapScreen> {
                     ),
                     onPressed: () => showTripMapNear(
                       context,
-                      data.asData?.value.points ?? const [],
+                      data.value?.points ?? const [],
                     ),
                   ),
                 IconButton(
