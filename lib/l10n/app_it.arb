@@ -3331,5 +3331,8 @@
   "searchFilterAll": "Tutte",
   "tripHomeMemoriesHint": "Rileggi il diario e apri gli album del viaggio.",
   "tripHomeExportHint": "Il PDF del viaggio, da tenere o da condividere.",
-  "staysTypeToChoose": "Da scegliere"
+  "staysTypeToChoose": "Da scegliere",
+  "speseNotPaidYet": "Non ancora pagata",
+  "b6MineTitle": "Le mie spese",
+  "b6AmountsIn": "Importi in {symbol}"
 }

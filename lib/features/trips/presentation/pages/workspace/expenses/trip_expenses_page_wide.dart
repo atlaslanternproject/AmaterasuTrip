@@ -101,16 +101,33 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                           Icons.receipt_long_rounded,
                         ),
                       ),
-                      AmaterasuButton.tertiary(
-                        key: const Key('spese-v2-table-switch'),
-                        label: _table
-                            ? l10n.speseViewCards
-                            : l10n.speseViewTable,
-                        icon: _table
-                            ? Icons.view_agenda_rounded
-                            : Icons.table_rows_rounded,
-                        onPressed: () => setState(() => _table = !_table),
-                      ),
+                      // Giro 20 (S44): the Card / Elenco choice of the
+                      // other pages.
+                      if (amaterasuPuntiMinoriEnabled)
+                        TripSectionSegments<bool>(
+                          keyPrefix: 'spese-v2-view',
+                          values: const [false, true],
+                          codeOf: (table) => table ? 'list' : 'cards',
+                          labelOf: (table) => table
+                              ? l10n.sectionsViewList
+                              : l10n.sectionsViewCards,
+                          iconOf: (table) => table
+                              ? Icons.view_list_rounded
+                              : Icons.grid_view_rounded,
+                          selected: _table,
+                          onChanged: (table) => setState(() => _table = table),
+                        )
+                      else
+                        AmaterasuButton.tertiary(
+                          key: const Key('spese-v2-table-switch'),
+                          label: _table
+                              ? l10n.speseViewCards
+                              : l10n.speseViewTable,
+                          icon: _table
+                              ? Icons.view_agenda_rounded
+                              : Icons.table_rows_rounded,
+                          onPressed: () => setState(() => _table = !_table),
+                        ),
                     ],
                   ),
                   StreamBuilder<Map<String, String>>(

@@ -59,6 +59,22 @@ extension _BudgetCategoryDashboardStateWidgets
     Widget wrap(List<Widget> items) =>
         Wrap(spacing: 10, runSpacing: 10, children: items);
     if (!amaterasuSpeseTavoleEnabled) return wrap(children);
+    // Giro 20 (D28): four tiles go 4 in a row or 2 and 2, never 3 and 1.
+    if (amaterasuPuntiMinoriEnabled && children.length == 4) {
+      return LayoutBuilder(
+        builder: (context, box) {
+          final n = box.maxWidth >= 4 * 220 + 30
+              ? 4
+              : box.maxWidth >= 2 * 220 + 10
+              ? 2
+              : 1;
+          final width = (box.maxWidth - (n - 1) * 10) / n;
+          return wrap([
+            for (final child in children) SizedBox(width: width, child: child),
+          ]);
+        },
+      );
+    }
     return LayoutBuilder(
       builder: (context, box) => box.maxWidth >= 2 * 220 + 10
           ? wrap(children)
@@ -122,6 +138,12 @@ extension _BudgetCategoryDashboardStateWidgets
   Widget _tappable(VoidCallback? onTap, Widget number, AppLocalizations l10n) =>
       onTap == null
       ? number
+      // Giro 20 (S33): one (i) per tile, the one of the title.
+      : amaterasuPuntiMinoriEnabled
+      ? Tooltip(
+          message: l10n.soldiExplainHint,
+          child: InkWell(onTap: onTap, child: number),
+        )
       : Tooltip(
           message: l10n.soldiExplainHint,
           child: InkWell(

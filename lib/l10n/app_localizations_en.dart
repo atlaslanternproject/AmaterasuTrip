@@ -10456,4 +10456,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get staysTypeToChoose => 'To choose';
+
+  @override
+  String get speseNotPaidYet => 'Not paid yet';
+
+  @override
+  String get b6MineTitle => 'My expenses';
+
+  @override
+  String b6AmountsIn(String symbol) {
+    return 'Amounts in $symbol';
+  }
 }

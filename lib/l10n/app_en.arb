@@ -3520,5 +3520,9 @@
   "searchFilterAll": "All",
   "tripHomeMemoriesHint": "Read the diary again and open the trip albums.",
   "tripHomeExportHint": "The trip PDF, to keep or to share.",
-  "staysTypeToChoose": "To choose"
+  "staysTypeToChoose": "To choose",
+  "speseNotPaidYet": "Not paid yet",
+  "b6MineTitle": "My expenses",
+  "b6AmountsIn": "Amounts in {symbol}",
+  "@b6AmountsIn": {"placeholders":{"symbol":{"type":"String"}}}
 }

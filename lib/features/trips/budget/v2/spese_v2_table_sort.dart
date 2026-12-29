@@ -4,6 +4,7 @@
 // minime intere.
 
 import 'package:flutter/widgets.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'package:amaterasutrip/features/trips/budget/calculations/budget_money_formatter.dart';
@@ -104,6 +105,9 @@ String speseV2Shown(
       return units == null ? '—' : BudgetMoneyFormatter.format(units, currency);
     case SpeseV2Column.title:
       return label.isEmpty ? budgetL10n(it).btUntitledExpense : label;
+    // Giro 20 (S42): nobody paid yet is said, never "Pagato da —".
+    case SpeseV2Column.payer when label.isEmpty && amaterasuPuntiMinoriEnabled:
+      return budgetL10n(it).speseNotPaidYet;
     default:
       return label.isEmpty ? '—' : label;
   }

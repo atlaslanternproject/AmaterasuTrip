@@ -61,7 +61,7 @@ extension _BudgetCategoryDashboardStateSummary
         ? l10n.b6PersonalTotal
         : (amaterasuSoldiEnabled ? l10n.soldiMyShareGroup : l10n.b6MyShare);
     final visiblePrimary = converted == 0 && hasExpenses
-        ? '— $target'
+        ? '— ${amaterasuPuntiMinoriEnabled ? amaterasuCurrencySymbol(target) : target}'
         : _money(_chartPersonal ? total : myShare, target);
     final visiblePaid = converted == 0 && hasExpenses
         ? '—'
@@ -142,7 +142,7 @@ extension _BudgetCategoryDashboardStateSummary
           _overviewMetric(
             budgetL10n(it).btDashMyAdvances,
             converted == 0 && hasExpenses
-                ? '— $target'
+                ? '— ${amaterasuPuntiMinoriEnabled ? amaterasuCurrencySymbol(target) : target}'
                 : _money(myAdvances, target),
             info: l10n.budgetIPaidInfo,
             onTap: explain(
@@ -191,13 +191,17 @@ extension _BudgetCategoryDashboardStateSummary
         if (amaterasuSpeseV2Enabled && converted > 0)
           FutureBuilder<int?>(
             future: widget.api.tripDays,
-            builder: (context, days) => SpeseV2DailyAverage(
-              daily: daily,
-              total: total,
-              myShare: myShare,
-              currency: target,
-              personal: _chartPersonal,
-              tripDays: days.data,
+            builder: (context, days) => FutureBuilder<Map<String, String>>(
+              future: widget.api.travelerNameMap,
+              builder: (context, names) => SpeseV2DailyAverage(
+                daily: daily,
+                total: total,
+                myShare: myShare,
+                currency: target,
+                personal: _chartPersonal,
+                tripDays: days.data,
+                alone: amaterasuPuntiMinoriEnabled && names.data?.length == 1,
+              ),
             ),
           ),
         if (ordered.isEmpty)

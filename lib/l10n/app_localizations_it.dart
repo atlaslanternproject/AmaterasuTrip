@@ -10474,4 +10474,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get staysTypeToChoose => 'Da scegliere';
+
+  @override
+  String get speseNotPaidYet => 'Non ancora pagata';
+
+  @override
+  String get b6MineTitle => 'Le mie spese';
+
+  @override
+  String b6AmountsIn(String symbol) {
+    return 'Importi in $symbol';
+  }
 }

@@ -8,6 +8,7 @@ import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_
 import 'package:amaterasutrip/features/trips/budget/presentation/personal_trip_budget_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import '../support/fake_budget_api.dart';
 import '../../../../support/soldi_v2.dart';
@@ -128,6 +129,39 @@ void main() {
       expect(BudgetTrend.from({}).points, isEmpty);
     });
   });
+
+  group('giro 20 E (Spese)', () {
+    for (final width in [360.0, 390.0, 700.0, 1280.0]) {
+      testWidgets('tiles 4 or 2 and 2, one title, no lone EUR ($width)', (
+        tester,
+      ) async {
+        await setScreen(tester, Size(width, 2400));
+        await tester.pumpWidget(dashboard(tripApi()));
+        await tester.pumpAndSettle();
+        // S34: these tiles are not "per categoria".
+        expect(find.text('Spese del gruppo per categoria'), findsNothing);
+        // S35: never "EUR" alone.
+        expect(find.text('EUR'), findsNothing);
+        // D28: four tiles, never three in a row and one alone below.
+        final rows = <double, int>{};
+        for (final label in [
+          'Totale del gruppo',
+          'Ho pagato',
+          'Pagato ai fornitori',
+          'Ai fornitori restano da pagare',
+        ]) {
+          final found = find.text(label);
+          if (found.evaluate().isEmpty) continue;
+          final y = tester.getTopLeft(found.first).dy.roundToDouble();
+          rows[y] = (rows[y] ?? 0) + 1;
+        }
+        final tiles = rows.values.fold(0, (a, b) => a + b);
+        if (tiles == 4) {
+          expect(rows.values.contains(3), isFalse, reason: '$rows');
+        }
+      });
+    }
+  }, skip: !amaterasuPuntiMinoriEnabled);
 
   group('category dashboard', () {
     testWidgets('group view shows both charts and keeps cancelled out', (

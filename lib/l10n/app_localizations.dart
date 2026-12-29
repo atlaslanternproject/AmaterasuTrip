@@ -18646,6 +18646,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To choose'**
   String get staysTypeToChoose;
+
+  /// No description provided for @speseNotPaidYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get speseNotPaidYet;
+
+  /// No description provided for @b6MineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My expenses'**
+  String get b6MineTitle;
+
+  /// No description provided for @b6AmountsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts in {symbol}'**
+  String b6AmountsIn(String symbol);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
