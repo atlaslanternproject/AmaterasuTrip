@@ -6,24 +6,21 @@
 
 import 'package:flutter/material.dart';
 
+export 'trip_section_detail_photo.dart' show tripSectionDetailImageHeight;
+
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
 import 'package:amaterasutrip/core/links/amaterasu_link_chip.dart';
-import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_text_size.dart';
-import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
 import 'trip_section_card_parts.dart';
+import 'trip_section_detail_photo.dart';
 import 'trip_section_detail_when.dart';
 import 'trip_section_entry.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
-
-/// Height of the picture at the top of the sheet.
-const double tripSectionDetailImageHeight = 200;
 
 class TripSectionDetail extends StatelessWidget {
   const TripSectionDetail({
@@ -33,7 +30,11 @@ class TripSectionDetail extends StatelessWidget {
     this.extra,
     this.actions = const [],
     this.top,
+    this.photoBox = true,
   });
+
+  /// The box with the section icon when there is no photo.
+  final bool photoBox;
 
   final String keyPrefix;
   final TripSectionEntry entry;
@@ -57,42 +58,11 @@ class TripSectionDetail extends StatelessWidget {
       key: Key('$keyPrefix-detail-${entry.id}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Stack(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AmaterasuRadius.md2),
-              child: entry.photoPlaceId != null
-                  ? AmaterasuPlacePhotoCarousel(
-                      placeId: entry.photoPlaceId,
-                      placeholderIcon: entry.icon,
-                      keyPrefix: '$keyPrefix-detail',
-                      height: tripSectionDetailImageHeight,
-                    )
-                  : amaterasuInfoPanelV2Enabled
-                  ? AmaterasuInfoPlaceholder(
-                      icon: entry.icon,
-                      height: tripSectionDetailImageHeight,
-                    )
-                  : Container(
-                      height: tripSectionDetailImageHeight,
-                      color: AmaterasuColors.surfaceRaised,
-                      alignment: Alignment.center,
-                      child: Icon(
-                        entry.icon,
-                        size: AmaterasuSpacing.xxl,
-                        color: AmaterasuColors.accentBudget,
-                      ),
-                    ),
-            ),
-            if (corner != null && !amaterasuInfoPanelV2Enabled)
-              Positioned(
-                top: AmaterasuSpacing.sm,
-                right: AmaterasuSpacing.sm,
-                child: corner,
-              ),
-          ],
-        ),
-        const SizedBox(height: AmaterasuSpacing.md),
+        // Giro 20 (S49): no photo and no [photoBox], no empty box.
+        if (entry.photoPlaceId != null || photoBox) ...[
+          tripSectionDetailPhoto(entry, keyPrefix, corner),
+          const SizedBox(height: AmaterasuSpacing.md),
+        ],
         Text(
           amaterasuShownName(entry.title),
           style: TextStyle(
