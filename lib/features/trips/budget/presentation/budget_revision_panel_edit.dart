@@ -294,6 +294,19 @@ extension _BudgetRevisionPanelStateEdit on _BudgetRevisionPanelState {
         'proposalId': proposalId,
         'snapshot': proposed,
       });
+      // Giro 20 (punto 51): alone in the expense, nobody else approves:
+      // the change is approved at once with the existing function.
+      final alone = {
+        ...people,
+        ...(proposed['shares'] as Map).keys.cast<String>(),
+        ...(proposed['advances'] as Map).keys.cast<String>(),
+      };
+      if (amaterasuModuliChiariEnabled &&
+          alone.length == 1 &&
+          alone.contains(widget.api.currentUid) &&
+          mounted) {
+        await _decide(proposalId, true);
+      }
     } finally {
       // showDialog resolves on pop, before the reverse transition ends.
       // Disposing before Route.completed causes use-after-dispose on Flutter Web.

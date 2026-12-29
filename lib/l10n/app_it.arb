@@ -2192,7 +2192,7 @@
   "sectionsAddPasteLinkUnknown": "Non trovo il nome nel link: scrivilo nella ricerca.",
   "sectionsSummaryRestaurants": "{count, plural, =1{1 ristorante} other{{count} ristoranti}} · {other} prenotati",
   "@sectionsSummaryRestaurants": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}},
-  "sectionsSummaryTransport": "{count, plural, =1{1 tratta} other{{count} tratte}} · {other} prenotate",
+  "sectionsSummaryTransport": "{count, plural, =1{1 tratta} other{{count} tratte}} · {other, plural, =1{1 prenotata} other{{other} prenotate}}",
   "@sectionsSummaryTransport": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}},
   "sectionsSummaryBookings": "{count, plural, =1{1 prenotazione} other{{count} prenotazioni}}",
   "@sectionsSummaryBookings": {"placeholders":{"count":{"type":"int"}}},
@@ -2211,7 +2211,7 @@
   "sectionsSummaryStays": "{count, plural, =1{1 alloggio} other{{count} alloggi}} · {other, plural, =1{1 notte coperta} other{{other} notti coperte}}",
   "@sectionsSummaryStays": {"placeholders":{"count":{"type":"int"},"other":{"type":"int"}}},
   "sectionsStaysAllCovered": "Tutte le {count} notti hanno un alloggio",
-  "placesAllIntro": "Tutti i {count} luoghi del viaggio, da ogni sezione",
+  "placesAllIntro": "{count, plural, =1{L'unico luogo del viaggio, da ogni sezione} other{Tutti i {count} luoghi del viaggio, da ogni sezione}}",
   "@placesAllIntro": {"placeholders":{"count":{"type":"int"}}},
   "placesAll": "Tutti",
   "placesOther": "Altri luoghi",
@@ -3319,5 +3319,12 @@
   "tripDatesOutsideBookings": "{count, plural, =1{1 prenotazione} other{{count} prenotazioni}}",
   "tripDatesShiftTitle": "Si sposta anche il ritorno",
   "tripDatesShiftBody": "La partenza va dopo il vecchio ritorno: il ritorno passa al {date}, così il viaggio resta di {days, plural, =1{1 giorno} other{{days} giorni}}.",
-  "itineraryDayStillEmpty": "Giornata ancora vuota. Aggiungi con il +."
+  "itineraryDayStillEmpty": "Giornata ancora vuota. Aggiungi con il +.",
+  "sectionsSummaryNotesAll": "{count, plural, =1{1 nota} other{{count} note}}",
+  "noteAddTemplateHintV2": "Info utili, frasi, contatti",
+  "faqA5V2": "Invita solo l'organizzatore. Nel viaggio apri Altro > Viaggiatori e tocca \"Invita viaggiatore\", poi condividi il link. Chi lo apre chiede di entrare: l'organizzatore accetta la richiesta in Viaggiatori. Puoi spegnere il link o crearne uno nuovo.",
+  "faqA6V2": "Dipende dal ruolo. L'organizzatore può fare tutto; \"Può modificare\" aggiunge e cambia le voci; \"Solo lettura\" guarda soltanto. I ruoli li vedi in Altro > Viaggiatori > Ruoli e privilegi. Solo l'organizzatore elimina il viaggio.",
+  "faqA7V2": "In Altro > Viaggiatori tocca il tuo nome e poi \"Lascia il viaggio\". L'organizzatore prima passa il ruolo a un altro, oppure elimina il viaggio.",
+  "faqA10V2": "In Spese tocca \"Conti\": vedi chi deve a chi. Quando un rimborso è fatto, anche fuori dall'app, chi ha dato i soldi tocca \"Ho pagato\" e chi li ha ricevuti tocca \"Confermo\".",
+  "faqA14V2": "In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi."
 }

@@ -1,6 +1,7 @@
 // "+" delle Note (blocco D, decisione 15): chiede "Nota vuota" o "Da
 // modello" con le stesse righe del pannello Aggiungi delle sezioni.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -41,7 +42,10 @@ Future<bool?> askTripNoteKind(BuildContext context) {
             key: const Key('note-add-template'),
             icon: Icons.auto_awesome_motion_rounded,
             title: l10n.noteAddTemplate,
-            subtitle: l10n.noteAddTemplateHint,
+            // Giro 20 (punto 48): there is no "to do" template.
+            subtitle: amaterasuDatiTestiEnabled
+                ? l10n.noteAddTemplateHintV2
+                : l10n.noteAddTemplateHint,
             onTap: () => Navigator.pop(sheet, true),
           ),
         ],

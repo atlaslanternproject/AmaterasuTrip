@@ -12254,7 +12254,7 @@ abstract class AppLocalizations {
   /// No description provided for @placesAllIntro.
   ///
   /// In en, this message translates to:
-  /// **'All {count} places of the trip, from every section'**
+  /// **'{count, plural, =1{The only place of the trip, from every section} other{All {count} places of the trip, from every section}}'**
   String placesAllIntro(int count);
 
   /// No description provided for @placesAll.
@@ -18574,6 +18574,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day still empty. Add with the +.'**
   String get itineraryDayStillEmpty;
+
+  /// No description provided for @sectionsSummaryNotesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 note} other{{count} notes}}'**
+  String sectionsSummaryNotesAll(int count);
+
+  /// No description provided for @noteAddTemplateHintV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Useful info, phrases, contacts'**
+  String get noteAddTemplateHintV2;
+
+  /// No description provided for @faqA5V2.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the organiser invites. In the trip open More > Travellers and tap \"Invite traveller\", then share the link. Whoever opens it asks to join: the organiser accepts the request in Travellers. You can turn the link off or make a new one.'**
+  String get faqA5V2;
+
+  /// No description provided for @faqA6V2.
+  ///
+  /// In en, this message translates to:
+  /// **'It depends on the role. The organiser can do everything; \"Can edit\" adds and changes items; \"Read only\" only looks. You see the roles in More > Travellers > Roles and permissions. Only the organiser deletes the trip.'**
+  String get faqA6V2;
+
+  /// No description provided for @faqA7V2.
+  ///
+  /// In en, this message translates to:
+  /// **'In More > Travellers tap your name, then \"Leave trip\". The organiser first passes the role to someone else, or deletes the trip.'**
+  String get faqA7V2;
+
+  /// No description provided for @faqA10V2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Expenses tap \"Accounts\": you see who owes whom. When a refund is done, also outside the app, whoever gave the money taps \"I paid\" and whoever got it taps \"I confirm\".'**
+  String get faqA10V2;
+
+  /// No description provided for @faqA14V2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.'**
+  String get faqA14V2;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

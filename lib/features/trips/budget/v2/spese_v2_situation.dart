@@ -111,9 +111,20 @@ class _SituationState extends State<SpeseV2Situation> {
             // Giro 14 (punto 11): da soli non c'è nessuno con cui essere in pari.
             if (currencies.isEmpty && widget.names.length > 1)
               AmaterasuStatusPill.tone(
-                label: amaterasuBugStatiEnabled
+                // Giro 20 (punto 47): with others still settling, it is you
+                // who are even, not the group.
+                label: amaterasuDatiTestiEnabled && count > 0
+                    ? l10n.speseEven
+                    : amaterasuBugStatiEnabled
                     ? l10n.speseEvenGroupV2
                     : l10n.speseEven,
+                tone: AmaterasuStatusTone.success,
+              )
+            // Giro 20 (punto 47): alone, never an empty "La tua situazione".
+            else if (currencies.isEmpty && amaterasuDatiTestiEnabled)
+              AmaterasuStatusPill.tone(
+                key: const Key('spese-v2-even'),
+                label: l10n.speseEven,
                 tone: AmaterasuStatusTone.success,
               ),
             for (final c in currencies) ...[

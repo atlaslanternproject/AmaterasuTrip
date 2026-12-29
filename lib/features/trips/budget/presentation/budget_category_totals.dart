@@ -85,6 +85,7 @@ class BudgetCategoryTotals {
   final daily = <DateTime, int>{};
   String? mostRecentTitle;
   DateTime? mostRecentDate;
+  int mostRecentCreated = 0;
 
   /// The expenses behind the totals, in the same order as the list.
   final lines = <BudgetTotalsLine>[];
@@ -143,10 +144,16 @@ class BudgetCategoryTotals {
         }
       }
       final expenseTime = budgetExpenseDay(data);
+      // Giro 20 (punto 47): on the same day, the one written last.
+      final created = budgetExpenseCreatedMs(data);
       if (expenseTime != null &&
           (r.mostRecentDate == null ||
-              expenseTime.isAfter(r.mostRecentDate!))) {
+              expenseTime.isAfter(r.mostRecentDate!) ||
+              (amaterasuDatiTestiEnabled &&
+                  expenseTime == r.mostRecentDate &&
+                  created >= r.mostRecentCreated))) {
         r.mostRecentDate = expenseTime;
+        r.mostRecentCreated = created;
         r.mostRecentTitle = data['title']?.toString() ?? '';
       }
       if (expenseTime != null) {

@@ -6632,7 +6632,13 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$count tratte',
       one: '1 tratta',
     );
-    return '$_temp0 · $other prenotate';
+    String _temp1 = intl.Intl.pluralLogic(
+      other,
+      locale: localeName,
+      other: '$other prenotate',
+      one: '1 prenotata',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -6730,7 +6736,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String placesAllIntro(int count) {
-    return 'Tutti i $count luoghi del viaggio, da ogni sezione';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tutti i $count luoghi del viaggio, da ogni sezione',
+      one: 'L\'unico luogo del viaggio, da ogni sezione',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -10418,4 +10430,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itineraryDayStillEmpty => 'Giornata ancora vuota. Aggiungi con il +.';
+
+  @override
+  String sectionsSummaryNotesAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count note',
+      one: '1 nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteAddTemplateHintV2 => 'Info utili, frasi, contatti';
+
+  @override
+  String get faqA5V2 => 'Invita solo l\'organizzatore. Nel viaggio apri Altro > Viaggiatori e tocca \"Invita viaggiatore\", poi condividi il link. Chi lo apre chiede di entrare: l\'organizzatore accetta la richiesta in Viaggiatori. Puoi spegnere il link o crearne uno nuovo.';
+
+  @override
+  String get faqA6V2 => 'Dipende dal ruolo. L\'organizzatore può fare tutto; \"Può modificare\" aggiunge e cambia le voci; \"Solo lettura\" guarda soltanto. I ruoli li vedi in Altro > Viaggiatori > Ruoli e privilegi. Solo l\'organizzatore elimina il viaggio.';
+
+  @override
+  String get faqA7V2 => 'In Altro > Viaggiatori tocca il tuo nome e poi \"Lascia il viaggio\". L\'organizzatore prima passa il ruolo a un altro, oppure elimina il viaggio.';
+
+  @override
+  String get faqA10V2 => 'In Spese tocca \"Conti\": vedi chi deve a chi. Quando un rimborso è fatto, anche fuori dall\'app, chi ha dato i soldi tocca \"Ho pagato\" e chi li ha ricevuti tocca \"Confermo\".';
+
+  @override
+  String get faqA14V2 => 'In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.';
 }
