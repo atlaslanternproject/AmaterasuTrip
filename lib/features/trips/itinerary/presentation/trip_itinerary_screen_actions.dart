@@ -131,15 +131,19 @@ extension _ItineraryScreenActions on _State {
     required TripItineraryView view,
     required Future<void> Function() onAdd,
   }) => [
-    IconButton(
-      key: const Key('itinerary-refresh'),
-      tooltip: l10n.searchRefresh,
-      icon: const Icon(
-        (amaterasuRoundedIconsEnabled ? Icons.refresh_rounded : Icons.refresh),
-        color: AmaterasuColors.textPrimary,
+    // Giro 20 (S61): the data follow the sections by themselves.
+    if (!amaterasuPuntiMinoriEnabled)
+      IconButton(
+        key: const Key('itinerary-refresh'),
+        tooltip: l10n.searchRefresh,
+        icon: const Icon(
+          (amaterasuRoundedIconsEnabled
+              ? Icons.refresh_rounded
+              : Icons.refresh),
+          color: AmaterasuColors.textPrimary,
+        ),
+        onPressed: () => ref.invalidate(tripMapDataProvider(widget.tripId)),
       ),
-      onPressed: () => ref.invalidate(tripMapDataProvider(widget.tripId)),
-    ),
     // Giro 2, blocco D: on computers "Aggiungi voce" written, like the
     // other sections; on phones the "+" stays.
     // Settimo giro, blocco B: on the phone the "+" is at the bottom.

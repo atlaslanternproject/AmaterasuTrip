@@ -10459,4 +10459,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get faqA14V2 => 'In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.';
+
+  @override
+  String get searchFilterSection => 'Sezione';
+
+  @override
+  String get searchFilterAll => 'Tutte';
 }

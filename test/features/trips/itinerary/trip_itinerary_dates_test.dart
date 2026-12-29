@@ -223,5 +223,10 @@ void main() {
     await showDay(tester, 2);
     expect(find.textContaining('fino al'), findsOneWidget);
     expect(find.byKey(const Key('itinerary-empty-days')), findsOneWidget);
+    // Giro 20 (S61): no Aggiorna, the data follow the sections.
+    expect(
+      find.byKey(const Key('itinerary-refresh')),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
   });
 }

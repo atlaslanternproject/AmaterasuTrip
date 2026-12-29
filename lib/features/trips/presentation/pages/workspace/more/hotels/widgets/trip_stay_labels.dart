@@ -97,6 +97,10 @@ abstract final class TripStayLabels {
   /// Short period with nights, e.g. "12 apr – 15 apr 2027 · 3 notti".
   static String period(BuildContext context, TripStay stay) {
     final nights = AppLocalizations.of(context)!.staysNights(stay.nights);
+    // Giro 20 (S24): the same period as the card.
+    if (amaterasuPuntiMinoriEnabled) {
+      return '${AmaterasuDates.period(context, stay.checkInDate, stay.checkOutDate)} · $nights';
+    }
     return '${AmaterasuDates.day(context, stay.checkInDate)} – '
         '${AmaterasuDates.day(context, stay.checkOutDate)} · $nights';
   }

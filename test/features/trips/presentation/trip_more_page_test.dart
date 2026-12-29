@@ -77,6 +77,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await open(tester);
     expect(tester.takeException(), isNull);
+    // Giro 20 (S89): Altro is a page of the bar, no back arrow.
+    expect(
+      find.byIcon(Icons.arrow_back_rounded),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
     // Settimo giro (M33): Viaggiatori is back in the group Viaggio, as the
     // real page of the trip settings (not the old placeholder).
     expect(

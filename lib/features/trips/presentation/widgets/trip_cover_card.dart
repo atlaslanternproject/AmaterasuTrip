@@ -97,11 +97,15 @@ class TripCoverCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        tripCoverLine(
-                          AmaterasuDates.day(context, trip.startDate),
-                          AmaterasuDates.day(context, trip.endDate),
-                          l10n.tripsTravellers(trip.memberUids.length),
-                        ),
+                        // Giro 20 (S6, S109): the common period, one line.
+                        amaterasuPuntiMinoriEnabled
+                            ? '${AmaterasuDates.period(context, trip.startDate, trip.endDate)} · '
+                                  '${AmaterasuDates.keepTogether(l10n.tripsTravellers(trip.memberUids.length))}'
+                            : tripCoverLine(
+                                AmaterasuDates.day(context, trip.startDate),
+                                AmaterasuDates.day(context, trip.endDate),
+                                l10n.tripsTravellers(trip.memberUids.length),
+                              ),
                         style: const TextStyle(
                           color: AmaterasuColors.textSecondary,
                           fontSize: AmaterasuTextSize.bodySmall,

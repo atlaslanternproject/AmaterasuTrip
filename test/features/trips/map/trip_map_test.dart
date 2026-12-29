@@ -237,6 +237,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      // Giro 20 (D19): no Aggiorna and no back arrow on a page of the bar.
+      expect(
+        find.byKey(const Key('map-refresh')),
+        amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+      );
+      if (amaterasuPuntiMinoriEnabled) {
+        expect(find.byIcon(Icons.arrow_back_rounded), findsNothing);
+      }
       expect(find.text('6 luoghi · 1 senza posizione'), findsOneWidget);
       expect(find.textContaining('Bozza'), findsNothing);
       // The counter lists the elements without a position.

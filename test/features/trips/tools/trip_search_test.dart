@@ -5,6 +5,7 @@
 // che lo store restituisce), pagina con filtro, pagine da 20, tocco che
 // apre la sezione giusta, nessun errore di spazio al 130 %.
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist.dart';
 import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_codec.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_focus.dart';
@@ -195,10 +196,26 @@ void main() {
       300,
       scrollable: list,
     );
-    final stays = find.byKey(const Key('search-section-stays'));
+    // Giro 20 (S94): the common Filtri pill instead of the chips, no
+    // Aggiorna (the data are read again each time the page opens).
+    expect(
+      find.byKey(const Key('search-refresh')),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
+    final stays = find.byKey(
+      Key(
+        amaterasuPuntiMinoriEnabled ? 'search-filters' : 'search-section-stays',
+      ),
+    );
     await tester.scrollUntilVisible(stays, -300, scrollable: list);
     await tester.tap(stays);
     await tester.pumpAndSettle();
+    if (amaterasuPuntiMinoriEnabled) {
+      await tester.tap(find.byKey(const Key('search-filter-stays')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('search-sheet-done')));
+      await tester.pumpAndSettle();
+    }
     expect(find.text('1 risultato'), findsOneWidget);
     await tester.tap(find.byKey(const Key('search-result-stays-s1')));
     await tester.pumpAndSettle();

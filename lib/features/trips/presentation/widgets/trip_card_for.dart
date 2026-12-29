@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/models/trip.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'trip_card.dart';
@@ -42,9 +43,11 @@ TripCard tripCardFor(
       TripCardStatus.completed => l10n.tripsCompleted,
     },
     title: trip.name,
-    date:
-        '${AmaterasuDates.day(context, trip.startDate)} — '
-        '${AmaterasuDates.day(context, trip.endDate)}',
+    // Giro 20 (S109): the common period, never on two lines.
+    date: amaterasuPuntiMinoriEnabled
+        ? AmaterasuDates.period(context, trip.startDate, trip.endDate)
+        : '${AmaterasuDates.day(context, trip.startDate)} — '
+              '${AmaterasuDates.day(context, trip.endDate)}',
     destination: trip.destination,
     footer: switch (status) {
       TripCardStatus.inProgress => l10n.tripsDayProgress(

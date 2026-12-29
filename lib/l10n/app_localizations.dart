@@ -18616,6 +18616,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.'**
   String get faqA14V2;
+
+  /// No description provided for @searchFilterSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get searchFilterSection;
+
+  /// No description provided for @searchFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchFilterAll;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

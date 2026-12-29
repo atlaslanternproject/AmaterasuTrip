@@ -46,7 +46,10 @@ class TripMorePage extends StatelessWidget {
             if (amaterasuMarginiEnabled)
               AmaterasuPageHeader(
                 title: l10n.tripMoreTitle,
-                onBack: () => context.go('/trips/$tripId'),
+                // Giro 20 (S89): Altro is a page of the bar, no arrow.
+                onBack: amaterasuPuntiMinoriEnabled
+                    ? null
+                    : () => context.go('/trips/$tripId'),
                 subtitle: Consumer(
                   builder: (context, ref, _) => Text(
                     amaterasuAncoraDaFareEnabled
@@ -71,16 +74,18 @@ class TripMorePage extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).backButtonTooltip,
-                      onPressed: () => context.go('/trips/$tripId'),
-                      icon: const Icon(
-                        Icons.arrow_back_rounded,
-                        color: _titleColor,
+                    // Giro 20 (S89): Altro is a page of the bar, no arrow.
+                    if (!amaterasuPuntiMinoriEnabled)
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
+                        onPressed: () => context.go('/trips/$tripId'),
+                        icon: const Icon(
+                          Icons.arrow_back_rounded,
+                          color: _titleColor,
+                        ),
                       ),
-                    ),
                     const SizedBox(width: AmaterasuSpacing.xs),
                     Expanded(
                       child: Column(

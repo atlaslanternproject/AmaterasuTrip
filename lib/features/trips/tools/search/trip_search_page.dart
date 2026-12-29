@@ -37,6 +37,10 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
   void initState() {
     super.initState();
     _uid = ref.read(tripSearchUidProvider);
+    // Giro 20 (S94): fresh data each time the page opens, no Aggiorna.
+    if (amaterasuPuntiMinoriEnabled) {
+      ref.invalidate(tripSearchDocsProvider(widget.tripId));
+    }
     TripSearchRecent.load(_uid, widget.tripId).then((list) {
       if (mounted) setState(() => _recent = list);
     });
@@ -93,16 +97,18 @@ class _TripSearchPageState extends ConsumerState<TripSearchPage> {
                       ),
                     )
                   : null,
-              action: IconButton(
-                key: const Key('search-refresh'),
-                tooltip: l10n.searchRefresh,
-                onPressed: () =>
-                    ref.invalidate(tripSearchDocsProvider(widget.tripId)),
-                icon: const Icon(
-                  Icons.refresh_rounded,
-                  color: AmaterasuColors.textPrimary,
-                ),
-              ),
+              action: amaterasuPuntiMinoriEnabled
+                  ? null
+                  : IconButton(
+                      key: const Key('search-refresh'),
+                      tooltip: l10n.searchRefresh,
+                      onPressed: () =>
+                          ref.invalidate(tripSearchDocsProvider(widget.tripId)),
+                      icon: const Icon(
+                        Icons.refresh_rounded,
+                        color: AmaterasuColors.textPrimary,
+                      ),
+                    ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(

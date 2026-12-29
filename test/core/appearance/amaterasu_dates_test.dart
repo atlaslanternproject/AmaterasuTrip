@@ -129,12 +129,14 @@ void main() {
         const AmaterasuAppearance(),
         (c) =>
             AmaterasuDates.day(c, day) ==
-                (amaterasuFormattatoriEnabled
-                    ? amaterasuFormatData(
-                        day,
-                        Localizations.localeOf(c).toLanguageTag(),
-                      )
-                    : MaterialLocalizations.of(c).formatMediumDate(day))
+                AmaterasuDates.keepTogether(
+                  amaterasuFormattatoriEnabled
+                      ? amaterasuFormatData(
+                          day,
+                          Localizations.localeOf(c).toLanguageTag(),
+                        )
+                      : MaterialLocalizations.of(c).formatMediumDate(day),
+                )
             ? 'same'
             : 'different',
       ),

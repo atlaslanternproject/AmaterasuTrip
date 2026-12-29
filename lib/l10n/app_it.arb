@@ -3326,5 +3326,7 @@
   "faqA6V2": "Dipende dal ruolo. L'organizzatore può fare tutto; \"Può modificare\" aggiunge e cambia le voci; \"Solo lettura\" guarda soltanto. I ruoli li vedi in Altro > Viaggiatori > Ruoli e privilegi. Solo l'organizzatore elimina il viaggio.",
   "faqA7V2": "In Altro > Viaggiatori tocca il tuo nome e poi \"Lascia il viaggio\". L'organizzatore prima passa il ruolo a un altro, oppure elimina il viaggio.",
   "faqA10V2": "In Spese tocca \"Conti\": vedi chi deve a chi. Quando un rimborso è fatto, anche fuori dall'app, chi ha dato i soldi tocca \"Ho pagato\" e chi li ha ricevuti tocca \"Confermo\".",
-  "faqA14V2": "In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi."
+  "faqA14V2": "In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.",
+  "searchFilterSection": "Sezione",
+  "searchFilterAll": "Tutte"
 }

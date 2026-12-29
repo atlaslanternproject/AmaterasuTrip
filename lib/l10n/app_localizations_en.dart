@@ -10441,4 +10441,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqA14V2 => 'In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.';
+
+  @override
+  String get searchFilterSection => 'Section';
+
+  @override
+  String get searchFilterAll => 'All';
 }
