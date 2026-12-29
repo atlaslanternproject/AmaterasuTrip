@@ -142,8 +142,12 @@ class _TableState extends State<SpeseV2ExpenseTable> {
     }
     final line = speseV2RowLine();
     final pick = widget.onPick;
-    if (pick != null && widget.pickedId == null) {
-      final first = docs.first;
+    // Giro 20 (punto 7): never a cancelled expense by itself (its detail
+    // closes), only the first one still standing.
+    final first = docs
+        .where((d) => d.data()['lifecycle'] != 'cancelled')
+        .firstOrNull;
+    if (pick != null && widget.pickedId == null && first != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && widget.pickedId == null) pick(first.id, first.data());
       });

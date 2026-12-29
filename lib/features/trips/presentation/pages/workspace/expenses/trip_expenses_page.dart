@@ -6,6 +6,7 @@ import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/widgets/filters/amaterasu_filter_icon_button.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
 import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
@@ -67,6 +68,10 @@ class _TripExpensesPageState extends State<TripExpensesPage> {
 
   String? _pickedId; // giro 2: expense in the info panel (computer)
   Map<String, dynamic>? _pickedData;
+
+  /// Giro 20 (punto 7): the tab and the live list of the picked expense.
+  bool _pickedPersonal = false;
+  Stream<QuerySnapshot<Map<String, dynamic>>>? _pickedList;
   BudgetExpenseFilters _filters = const BudgetExpenseFilters();
   String? _displayCurrency;
 

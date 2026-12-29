@@ -30,13 +30,13 @@ extension _TripExpensesPageStateWide on _TripExpensesPageState {
                 ? Icons.groups_rounded
                 : Icons.groups_outlined),
             selected: !_showPersonal,
-            onTap: () => setState(() => _showPersonal = false),
+            onTap: () => _showKind(false),
           ),
           _tab(
             label: budgetL10n(it).btPagePersonal,
             icon: Icons.lock_outline_rounded,
             selected: _showPersonal,
-            onTap: () => setState(() => _showPersonal = true),
+            onTap: () => _showKind(true),
           ),
         ],
       ),

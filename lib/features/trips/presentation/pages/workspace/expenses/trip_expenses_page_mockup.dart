@@ -14,13 +14,50 @@ extension _TripExpensesPageMockup on _TripExpensesPageState {
   void _pickExpense(String id, Map<String, dynamic> data) => setState(() {
     _pickedId = id;
     _pickedData = data;
+    _pickedPersonal = _showPersonal;
+    _pickedList = _showPersonal
+        ? _api.privateExpenses()
+        : _api.sharedExpenses();
   });
+
+  /// Giro 20 (punto 7): another tab never keeps the detail of this one.
+  void _showKind(bool personal) => setState(() {
+    if (personal != _showPersonal) _closeExpense();
+    _showPersonal = personal;
+  });
+
+  void _closeExpense() {
+    _pickedId = null;
+    _pickedData = null;
+    _pickedList = null;
+  }
 
   /// The chosen expense in the common info panel (table on the computer).
   Widget? _expenseSheet(String shown) {
     final id = _pickedId;
     final data = _pickedData;
     if (!_table || id == null || data == null) return null;
+    if (_pickedPersonal != _showPersonal) return null;
+    // The detail follows the expense: cancelled or gone, it closes.
+    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      stream: _pickedList,
+      builder: (context, list) {
+        final docs = list.data?.docs;
+        final live = docs == null
+            ? data
+            : docs.where((d) => d.id == id).firstOrNull?.data();
+        if (live == null || live['lifecycle'] == 'cancelled') {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _pickedId == id) setState(_closeExpense);
+          });
+          return const SizedBox.shrink();
+        }
+        return _expensePanel(id, live, shown);
+      },
+    );
+  }
+
+  Widget _expensePanel(String id, Map<String, dynamic> data, String shown) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AmaterasuSpacing.md),
       child: AmaterasuInfoPanel(
@@ -29,7 +66,7 @@ extension _TripExpensesPageMockup on _TripExpensesPageState {
           expense: data,
           expenseId: id,
           api: _api,
-          isPrivate: _showPersonal,
+          isPrivate: _pickedPersonal,
           displayCurrency: shown,
           embedded: true,
         ),
