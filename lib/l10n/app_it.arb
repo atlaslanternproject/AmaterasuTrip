@@ -3339,5 +3339,7 @@
   "itineraryBlockActualReal": "Com'è andata davvero",
   "itineraryTimePick": "Scegli l'ora",
   "itineraryEmptyStateNamed": "L'itinerario lo costruisci tu: aggiungi le voci che vuoi, una alla volta, con \"Aggiungi voce\" o dalle card delle sezioni.",
-  "transportSharedExpense": "Spesa unica per andata e ritorno"
+  "transportSharedExpense": "Spesa unica per andata e ritorno",
+  "destinationPickerMapLabelK": "Mappa del mondo",
+  "destinationPickerConfirmK": "Conferma"
 }

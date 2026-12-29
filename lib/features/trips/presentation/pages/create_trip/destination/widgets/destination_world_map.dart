@@ -323,9 +323,10 @@ class _DestinationWorldMapState extends State<DestinationWorldMap> {
                   ),
                 ),
 
+              // Giro 20 (D1): well inside the map, never at the edge.
               Positioned(
-                right: 12,
-                bottom: 12,
+                right: amaterasuPuntiMinoriEnabled ? AmaterasuSpacing.md : 12,
+                bottom: amaterasuPuntiMinoriEnabled ? AmaterasuSpacing.md : 12,
                 child: Column(
                   children: [
                     _MapButton(

@@ -15,6 +15,8 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport_sc
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/models/trip_destination.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/widgets/destination_result_card.dart';
 import 'package:amaterasutrip/core/theme/app_theme.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/trip_created_page.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/widgets/trip_name_field.dart';
@@ -145,6 +147,58 @@ void _tests() {
       expect(field.decoration!.enabledBorder, InputBorder.none);
       expect(field.decoration!.focusedBorder, InputBorder.none);
       expect(field.decoration!.filled, isFalse);
+    });
+  }
+
+  test('73 D3: the country written once', () {
+    const portugal = TripDestination(
+      placeId: 'p',
+      displayName: 'Portogallo',
+      formattedAddress: 'Portogallo',
+      latitude: 39,
+      longitude: -8,
+      country: 'Portogallo',
+    );
+    expect(tripDestinationCountryShown(portugal), isTrue);
+    const lisbon = TripDestination(
+      placeId: 'l',
+      displayName: 'Lisbona',
+      formattedAddress: 'Lisbona',
+      latitude: 38,
+      longitude: -9,
+      country: 'Portogallo',
+    );
+    expect(tripDestinationCountryShown(lisbon), isFalse);
+  });
+
+  test('73 S107: Mappa del mondo and Conferma, not in capitals', () {
+    final it = lookupAppLocalizations(const Locale('it'));
+    expect(it.destinationPickerMapLabelK, 'Mappa del mondo');
+    expect(it.destinationPickerConfirmK, 'Conferma');
+  });
+
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets('73 D2: a neutral icon, never an empty box, at $width', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(width, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: DestinationResultCard(
+              flag: '',
+              title: 'Lisbona',
+              subtitle: 'Portogallo',
+              isSelected: false,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+      expect(find.byKey(const Key('destination-result-icon')), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   }
 }

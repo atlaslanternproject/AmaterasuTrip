@@ -10500,4 +10500,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get transportSharedExpense => 'Spesa unica per andata e ritorno';
+
+  @override
+  String get destinationPickerMapLabelK => 'Mappa del mondo';
+
+  @override
+  String get destinationPickerConfirmK => 'Conferma';
 }

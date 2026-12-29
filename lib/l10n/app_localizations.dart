@@ -18694,6 +18694,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One expense for the outbound and return'**
   String get transportSharedExpense;
+
+  /// No description provided for @destinationPickerMapLabelK.
+  ///
+  /// In en, this message translates to:
+  /// **'World map'**
+  String get destinationPickerMapLabelK;
+
+  /// No description provided for @destinationPickerConfirmK.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get destinationPickerConfirmK;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3529,5 +3529,7 @@
   "itineraryBlockActualReal": "How it really went",
   "itineraryTimePick": "Pick a time",
   "itineraryEmptyStateNamed": "You build the itinerary: add the items you want, one at a time, with \"Add item\" or from the section cards.",
-  "transportSharedExpense": "One expense for the outbound and return"
+  "transportSharedExpense": "One expense for the outbound and return",
+  "destinationPickerMapLabelK": "World map",
+  "destinationPickerConfirmK": "Confirm"
 }

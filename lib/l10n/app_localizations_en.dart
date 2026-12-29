@@ -10482,4 +10482,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transportSharedExpense => 'One expense for the outbound and return';
+
+  @override
+  String get destinationPickerMapLabelK => 'World map';
+
+  @override
+  String get destinationPickerConfirmK => 'Confirm';
 }

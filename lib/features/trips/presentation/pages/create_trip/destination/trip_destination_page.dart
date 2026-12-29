@@ -302,7 +302,10 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                   const SizedBox(height: AmaterasuSpacing.legacy18),
 
                   DestinationWorldMap(
-                    label: l10n.destinationPickerMapLabel,
+                    // Giro 20 (S107): words, not capitals.
+                    label: amaterasuPuntiMinoriEnabled
+                        ? l10n.destinationPickerMapLabelK
+                        : l10n.destinationPickerMapLabel,
                     latitude: destination?.latitude,
                     longitude: destination?.longitude,
                     isResolvingLocation: _resolvingMapTap,
@@ -422,7 +425,11 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                                 color: _accentColor.withValues(alpha: 0.45),
                               ),
                             ),
-                            child: destination.flagEmoji.isNotEmpty
+                            // Giro 20 (D2): flags are not drawn on
+                            // Windows; a neutral icon, never a black box.
+                            child:
+                                destination.flagEmoji.isNotEmpty &&
+                                    !amaterasuPuntiMinoriEnabled
                                 ? Text(
                                     destination.flagEmoji,
                                     style: const TextStyle(
@@ -447,9 +454,12 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
-                                if (destination
-                                    .formattedAddress
-                                    .isNotEmpty) ...[
+                                // Giro 20 (D3): the country written once.
+                                if (destination.formattedAddress.isNotEmpty &&
+                                    !(amaterasuPuntiMinoriEnabled &&
+                                        destination.formattedAddress.trim() ==
+                                            destination.displayName
+                                                .trim())) ...[
                                   const SizedBox(height: AmaterasuSpacing.xs),
                                   Text(
                                     destination.formattedAddress,
@@ -461,7 +471,11 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                                   ),
                                 ],
                                 if (destination.country != null &&
-                                    destination.country!.isNotEmpty) ...[
+                                    destination.country!.isNotEmpty &&
+                                    !(amaterasuPuntiMinoriEnabled &&
+                                        tripDestinationCountryShown(
+                                          destination,
+                                        ))) ...[
                                   const SizedBox(
                                     height: AmaterasuSpacing.legacy7,
                                   ),
@@ -517,10 +531,12 @@ class _TripDestinationPageState extends State<TripDestinationPage> {
                     ),
                   ),
                   child: Text(
-                    l10n.destinationPickerConfirm,
-                    style: const TextStyle(
+                    amaterasuPuntiMinoriEnabled
+                        ? l10n.destinationPickerConfirmK
+                        : l10n.destinationPickerConfirm,
+                    style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.7,
+                      letterSpacing: amaterasuPuntiMinoriEnabled ? null : 0.7,
                     ),
                   ),
                 ),
