@@ -21,6 +21,8 @@ import 'package:amaterasutrip/features/trips/checklists/models/trip_checklist_to
 import 'package:amaterasutrip/features/trips/checklists/providers/trip_checklists_provider.dart';
 import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
 import 'widgets/trip_checklist_category.dart';
 import 'widgets/trip_checklist_entry_sheet.dart';
@@ -102,6 +104,10 @@ class _TripChecklistDetailPageState
     String? Function(String?) nameOf,
   ) {
     final categories = list.shownCategories;
+    // Giro 20 (punto 52): Solo lettura does not see what the server refuses.
+    final readOnly =
+        amaterasuDatiTestiEnabled &&
+        !ref.watch(tripCanProvider((widget.tripId, TripAction.addEdit)));
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -136,6 +142,7 @@ class _TripChecklistDetailPageState
             ),
             for (final category in categories)
               TripChecklistCategory(
+                readOnly: readOnly,
                 trailingOf: (e) => _return(list)
                     ? TripChecklistBeforeCount(tripId: widget.tripId, entry: e)
                     : TripChecklistShoppingLink(list: list, entry: e),
@@ -166,19 +173,20 @@ class _TripChecklistDetailPageState
                             .reorder(list, ids),
                       ),
               ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                key: const Key('checklist-add-category'),
-                onPressed: () => _addCategory(list, l10n),
-                icon: const Icon(
-                  (amaterasuRoundedIconsEnabled
-                      ? Icons.add_rounded
-                      : Icons.add),
+            if (!readOnly)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const Key('checklist-add-category'),
+                  onPressed: () => _addCategory(list, l10n),
+                  icon: const Icon(
+                    (amaterasuRoundedIconsEnabled
+                        ? Icons.add_rounded
+                        : Icons.add),
+                  ),
+                  label: Text(l10n.checklistAddCategory),
                 ),
-                label: Text(l10n.checklistAddCategory),
               ),
-            ),
             if (_return(list))
               TripChecklistBoughtSection(tripId: widget.tripId),
           ],

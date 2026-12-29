@@ -106,3 +106,14 @@ int tripPhaseSelected(List<TripPhaseVoice> voices, String location) {
   }
   return voices.length - 1;
 }
+
+/// Giro 20 (punto 52): without [canAdd] (Solo lettura) no "Al volo".
+List<TripPhaseVoice>? tripPhaseVoicesFor(
+  List<TripPhaseVoice>? voices, {
+  required bool canAdd,
+}) => voices == null || canAdd
+    ? voices
+    : [
+        for (final v in voices)
+          if (!v.quickAdd) v,
+      ];

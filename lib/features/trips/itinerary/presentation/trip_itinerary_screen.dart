@@ -3,6 +3,8 @@
 // letto con la Mappa); viste ricordate (la prima volta secondo la fase del
 // viaggio), filtri, aggiungi, modifica; elimina solo autore o proprietario.
 
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
+import 'package:amaterasutrip/features/trips/providers/trip_can_provider.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_add_button.dart';
@@ -149,7 +151,10 @@ class _State extends ConsumerState<TripItineraryScreen> {
     );
     return Scaffold(
       backgroundColor: AmaterasuColors.page,
-      floatingActionButton: tripItineraryFab(context, days, add),
+      // Giro 20 (punto 52): no "+" for Solo lettura.
+      floatingActionButton: _canAdd
+          ? tripItineraryFab(context, days, add)
+          : null,
       body: SafeArea(
         child: Column(
           children: [

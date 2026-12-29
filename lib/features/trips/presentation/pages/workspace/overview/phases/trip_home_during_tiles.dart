@@ -1,8 +1,6 @@
 // Riquadri della fase "Durante" della Home del viaggio (1.98.0): "Oggi",
-// "Sul posto" (ora locale della destinazione e numeri di emergenza dal file
-// Info paese, nessuna rete) e pulsanti rapidi (stesso dialogo "Crea spesa"
-// della pagina spese, stesso editor delle note). Con amaterasuPhasesV2Enabled
-// anche l'ora di casa, Converti ed Emergenze (tavola TripDurante).
+// "Sul posto" (ora locale ed emergenze da Info paese, ora di casa) e pulsanti
+// rapidi (Crea spesa, nota, Converti, Emergenze; tavola TripDurante).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
@@ -158,22 +156,25 @@ class TripHomeDuringTiles extends ConsumerWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                AmaterasuButton.secondary(
-                  key: const Key('trip-home-add-expense'),
-                  icon: (amaterasuRoundedIconsEnabled
-                      ? Icons.receipt_long_rounded
-                      : Icons.receipt_long_outlined),
-                  label: l10n.tripHomeAddExpense,
-                  onPressed: () => _addExpense(context, ref),
-                ),
-                AmaterasuButton.secondary(
-                  key: const Key('trip-home-add-note'),
-                  icon: (amaterasuRoundedIconsEnabled
-                      ? Icons.sticky_note_2_rounded
-                      : Icons.sticky_note_2_outlined),
-                  label: l10n.tripHomeAddNote,
-                  onPressed: () => _addNote(context, ref),
-                ),
+                // Giro 20 (punto 52): adding is not for Solo lettura.
+                if (tripHomeCanAdd(ref, tripId)) ...[
+                  AmaterasuButton.secondary(
+                    key: const Key('trip-home-add-expense'),
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.receipt_long_rounded
+                        : Icons.receipt_long_outlined),
+                    label: l10n.tripHomeAddExpense,
+                    onPressed: () => _addExpense(context, ref),
+                  ),
+                  AmaterasuButton.secondary(
+                    key: const Key('trip-home-add-note'),
+                    icon: (amaterasuRoundedIconsEnabled
+                        ? Icons.sticky_note_2_rounded
+                        : Icons.sticky_note_2_outlined),
+                    label: l10n.tripHomeAddNote,
+                    onPressed: () => _addNote(context, ref),
+                  ),
+                ],
                 if (amaterasuPhasesV2Enabled) ...[
                   AmaterasuButton.secondary(
                     key: const Key('trip-home-convert'),

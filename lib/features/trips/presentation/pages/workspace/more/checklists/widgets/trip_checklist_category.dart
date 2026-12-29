@@ -27,7 +27,11 @@ class TripChecklistCategory extends StatefulWidget {
     required this.onAdd,
     required this.onReorder,
     this.trailingOf,
+    this.readOnly = false,
   });
+
+  /// Giro 20 (punto 52): no adding, ticking or moving for Solo lettura.
+  final bool readOnly;
 
   final String name;
 
@@ -74,6 +78,7 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
     onQuantity: (q) => widget.onQuantity(e, q),
     onOpen: () => widget.onOpen(e),
     trailing: widget.trailingOf?.call(e),
+    readOnly: widget.readOnly,
   );
 
   Widget _handled(int i, TripChecklistEntry e, AppLocalizations l10n) => Row(
@@ -103,7 +108,7 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final done = widget.all.where((e) => e.done).length;
-    final reorder = widget.onReorder;
+    final reorder = widget.readOnly ? null : widget.onReorder;
     return AmaterasuFoldSection(
       key: Key('checklist-category-${widget.name}'),
       title: widget.name,
@@ -133,32 +138,33 @@ class _TripChecklistCategoryState extends State<TripChecklistCategory> {
                 amaterasuPulsantiVeriEnabled ? _handled(i, e, l10n) : _row(e),
             ],
           ),
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                key: Key('checklist-add-${widget.name}'),
-                controller: _new,
-                maxLength: TripChecklistCodec.textMax,
-                onSubmitted: (_) => _add(),
-                decoration: InputDecoration(
-                  hintText: l10n.checklistAddEntry,
-                  counterText: '',
+        if (!widget.readOnly)
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  key: Key('checklist-add-${widget.name}'),
+                  controller: _new,
+                  maxLength: TripChecklistCodec.textMax,
+                  onSubmitted: (_) => _add(),
+                  decoration: InputDecoration(
+                    hintText: l10n.checklistAddEntry,
+                    counterText: '',
+                  ),
                 ),
               ),
-            ),
-            IconButton(
-              key: Key('checklist-add-go-${widget.name}'),
-              tooltip: l10n.checklistAddEntry,
-              onPressed: _add,
-              icon: const Icon(
-                (amaterasuRoundedIconsEnabled
-                    ? Icons.add_circle_rounded
-                    : Icons.add_circle_outline),
+              IconButton(
+                key: Key('checklist-add-go-${widget.name}'),
+                tooltip: l10n.checklistAddEntry,
+                onPressed: _add,
+                icon: const Icon(
+                  (amaterasuRoundedIconsEnabled
+                      ? Icons.add_circle_rounded
+                      : Icons.add_circle_outline),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
       ],
     );
   }

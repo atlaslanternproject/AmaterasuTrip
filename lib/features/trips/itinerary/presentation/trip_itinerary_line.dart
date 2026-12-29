@@ -93,10 +93,7 @@ class TripItineraryLine extends StatelessWidget {
           l10n.itineraryLineHint,
           style: const TextStyle(color: AmaterasuColors.textSecondary),
         ),
-        for (final (stay, group) in tripItineraryLineGroups(
-          days,
-          _key,
-        )) ...[
+        for (final (stay, group) in tripItineraryLineGroups(days, _key)) ...[
           Padding(
             padding: const EdgeInsets.only(
               top: AmaterasuSpacing.md,

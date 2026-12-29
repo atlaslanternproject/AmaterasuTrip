@@ -3,6 +3,8 @@
 // matita e cestino (doppia conferma). "Previsto / fatto": la proposta è
 // barrata e sotto c'è cosa si è fatto davvero.
 
+import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
+import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
 import 'package:flutter/material.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
@@ -125,14 +127,21 @@ class TripItineraryTile extends StatelessWidget {
               onDelete != null,
             ].where((b) => b).length,
           );
-          final actions = TripItineraryTileActions(
-            id: i.id,
-            compact: fit != TripItineraryTileFit.wide,
-            onEdit: onEdit,
-            onUp: onUp,
-            onDown: onDown,
-            onInfo: onInfo,
-            onDelete: onDelete == null ? null : () => _confirmDelete(context),
+          // Giro 20 (punto 52): Solo lettura sees only "Info".
+          final actions = TripCanBuilder(
+            tripId: i.tripId,
+            action: TripAction.addEdit,
+            builder: (context, can) => TripItineraryTileActions(
+              id: i.id,
+              compact: fit != TripItineraryTileFit.wide,
+              onEdit: can ? onEdit : null,
+              onUp: can ? onUp : null,
+              onDown: can ? onDown : null,
+              onInfo: onInfo,
+              onDelete: onDelete == null || !can
+                  ? null
+                  : () => _confirmDelete(context),
+            ),
           );
           final row = Row(
             crossAxisAlignment: CrossAxisAlignment.start,

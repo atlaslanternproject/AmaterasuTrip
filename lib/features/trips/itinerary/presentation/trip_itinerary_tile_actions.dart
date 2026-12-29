@@ -37,7 +37,7 @@ class TripItineraryTileActions extends StatelessWidget {
     super.key,
     required this.id,
     required this.compact,
-    required this.onEdit,
+    this.onEdit,
     this.onUp,
     this.onDown,
     this.onInfo,
@@ -46,7 +46,7 @@ class TripItineraryTileActions extends StatelessWidget {
 
   final String id;
   final bool compact;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
   final VoidCallback? onUp, onDown, onInfo, onDelete;
 
   @override
@@ -92,11 +92,12 @@ class TripItineraryTileActions extends StatelessWidget {
             icon: Icon(tripSectionDetailIcon),
             onPressed: onInfo,
           ),
-        AmaterasuEditButton(
-          key: Key('itinerary-edit-$id'),
-          compact: compact,
-          onPressed: onEdit,
-        ),
+        if (onEdit case final edit?)
+          AmaterasuEditButton(
+            key: Key('itinerary-edit-$id'),
+            compact: compact,
+            onPressed: edit,
+          ),
         if (onDelete != null)
           IconButton(
             key: Key('itinerary-delete-$id'),
