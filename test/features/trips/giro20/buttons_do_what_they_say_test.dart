@@ -85,8 +85,9 @@ void main() {
     return;
   }
 
-  testWidgets('Al volo: no "Segna fatto", Posto trovato ora opens Nuovo',
-      (tester) async {
+  testWidgets('Al volo: no "Segna fatto", Posto trovato ora opens Nuovo', (
+    tester,
+  ) async {
     String? picked;
     await tester.pumpWidget(
       _app(
@@ -199,8 +200,9 @@ void main() {
     expect(opened, ['info i1']);
   });
 
-  testWidgets('checklist panel on the computer: the boxes tick',
-      (tester) async {
+  testWidgets('checklist panel on the computer: the boxes tick', (
+    tester,
+  ) async {
     final entries = _Entries();
     const list = TripChecklist(
       id: 'c1',
@@ -222,8 +224,7 @@ void main() {
     expect(entries.done, [('e1', true)]);
   });
 
-  testWidgets('Copia invito: link made but not copied says so',
-      (tester) async {
+  testWidgets('Copia invito: link made but not copied says so', (tester) async {
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       SystemChannels.platform,
       (call) async => call.method == 'Clipboard.setData'
@@ -254,8 +255,9 @@ void main() {
     );
   });
 
-  testWidgets('Condividi il giorno without sharing: copied, and said',
-      (tester) async {
+  testWidgets('Condividi il giorno without sharing: copied, and said', (
+    tester,
+  ) async {
     final old = tripItineraryShareStatus;
     tripItineraryShareStatus = (_) async => ShareResultStatus.unavailable;
     addTearDown(() => tripItineraryShareStatus = old);
@@ -279,17 +281,14 @@ void main() {
       _app(
         Builder(
           builder: (context) => TextButton(
-            onPressed: () => tripItineraryShareDay(
-              context,
-              DateTime(2027, 4, 12),
-              [
-                TripItineraryItem(
-                  day: DateTime(2027, 4, 12),
-                  kind: TripItineraryKind.free,
-                  title: 'Tram 28',
-                ),
-              ],
-            ),
+            onPressed: () =>
+                tripItineraryShareDay(context, DateTime(2027, 4, 12), [
+                  TripItineraryItem(
+                    day: DateTime(2027, 4, 12),
+                    kind: TripItineraryKind.free,
+                    title: 'Tram 28',
+                  ),
+                ]),
             child: const Text('condividi'),
           ),
         ),

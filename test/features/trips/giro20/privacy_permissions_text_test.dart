@@ -7,9 +7,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  Map<String, dynamic> arb(String lang) => jsonDecode(
-        File('lib/l10n/app_$lang.arb').readAsStringSync(),
-      ) as Map<String, dynamic>;
+  Map<String, dynamic> arb(String lang) =>
+      jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
+          as Map<String, dynamic>;
 
   test('i testi dei permessi non promettono funzioni future', () {
     for (final lang in ['it', 'en']) {
@@ -25,8 +25,10 @@ void main() {
       expect(all, isNot(contains('become available')));
       expect(all, isNot(contains('does not currently use')));
       expect(all, contains('drive.file'));
-      expect(a['privacyPermissionsLocationBody'],
-          contains(lang == 'it' ? 'Vicino a me' : 'Near me'));
+      expect(
+        a['privacyPermissionsLocationBody'],
+        contains(lang == 'it' ? 'Vicino a me' : 'Near me'),
+      );
     }
   });
 

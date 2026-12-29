@@ -3,24 +3,21 @@
 // nella cornice comune delle sezioni. Chi l'ha comprato si salva da solo.
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:flutter/material.dart';
-
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
-
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
-
+import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_block.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_categories_block.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_cost_field.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
+import 'package:amaterasutrip/features/trips/sections/editor/trip_section_links_block.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_fields.dart';
 import 'package:amaterasutrip/features/trips/sections/models/trip_section_priority.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_labels.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_codecs.dart';
 import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 import 'trip_shopping_draft.dart';
-import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 
 class TripShoppingEditor extends StatefulWidget {
   const TripShoppingEditor({
@@ -54,27 +51,28 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
     super.dispose();
   }
 
+  List<String> _problems(AppLocalizations l10n) => [
+    for (final p in const TripShoppingItemCodec().problems(
+      _d.toItem(tripId: widget.tripId, authorUid: widget.authorUid),
+    ))
+      TripSectionLabels.problem(p, l10n, fieldLabel: (_) => l10n.shoppingName),
+  ];
+
   Future<void> _save() {
     final l10n = AppLocalizations.of(context)!;
     final item = _d.toItem(tripId: widget.tripId, authorUid: widget.authorUid);
-    return saveWith(
-      problems: [
-        for (final p in const TripShoppingItemCodec().problems(item))
-          TripSectionLabels.problem(
-            p,
-            l10n,
-            fieldLabel: (_) => l10n.shoppingName,
-          ),
-      ],
-      save: () => widget.onSave(item),
-    );
+    return saveWith(problems: _problems(l10n), save: () => widget.onSave(item));
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final d = _d;
-    void changed() => setState(() {});
+    void changed() {
+      setState(() {});
+      keepOnly(_problems(l10n));
+    }
+
     return TripSectionEditorFrame(
       isNew: widget.initial == null || widget.initial!.id.isEmpty,
       keyPrefix: 'shopping',
@@ -86,6 +84,9 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
       onSave: _save,
       children: [
         TripSectionBlock(
+          missing: d.name.text.trim().isEmpty
+              ? l10n.sectionsErrRequired(l10n.shoppingName)
+              : null,
           title: l10n.shoppingBlockItem,
           icon: (amaterasuRoundedIconsEnabled
               ? Icons.shopping_bag_rounded
@@ -94,6 +95,7 @@ class _TripShoppingEditorState extends State<TripShoppingEditor>
             TextField(
               key: const Key('shopping-name'),
               controller: d.name,
+              onChanged: (_) => changed(),
               maxLength: TripSectionFields.nameMax,
               decoration: InputDecoration(labelText: l10n.shoppingName),
             ),

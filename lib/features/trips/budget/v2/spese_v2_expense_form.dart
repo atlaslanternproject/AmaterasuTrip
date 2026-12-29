@@ -25,6 +25,8 @@ import 'spese_v2_split.dart';
 import 'spese_v2_summary_line.dart';
 
 part 'spese_v2_expense_steps.dart';
+part 'spese_v2_expense_checks.dart';
+part 'spese_v2_expense_split_step.dart';
 part 'spese_v2_expense_values.dart';
 part 'spese_v2_expense_save.dart';
 
@@ -141,7 +143,10 @@ class _FormState extends State<SpeseV2ExpenseForm> {
               if (_shared) l10n.speseStepSplit,
               l10n.speseCheck,
             ],
-      messages: _messages,
+      messages: _stillTrue(l10n),
+      missingOf: amaterasuModuliChiariEnabled
+          ? (step) => _missingAt(step, l10n)
+          : null,
       saving: _saving,
       savingLabel: _savingLabel,
       onSave: _save,

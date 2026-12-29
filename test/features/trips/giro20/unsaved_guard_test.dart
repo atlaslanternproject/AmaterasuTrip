@@ -163,9 +163,7 @@ void main() {
     expect(_editor, findsNothing);
   }, skip: _skip);
 
-  testWidgets('written and put back as before: closes at once', (
-    tester,
-  ) async {
+  testWidgets('written and put back as before: closes at once', (tester) async {
     await _open(tester, initial: _note);
     await _write(tester, 'Treni e bus');
     await _write(tester, 'Treni');

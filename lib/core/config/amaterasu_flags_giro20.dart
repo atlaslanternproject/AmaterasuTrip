@@ -27,3 +27,7 @@ const bool amaterasuApriNuovoEnabled = amaterasu210;
 /// Gruppo B: i pulsanti fanno quello che dicono (Indicazioni solo con un
 /// luogo, Archivia qui, Conti apre Conti, la voce della mappa, le righe).
 const bool amaterasuPulsantiVeriEnabled = amaterasu210;
+
+/// Gruppo C: i moduli. Avanti si ferma al passo con il campo obbligatorio
+/// vuoto e dice cosa manca; l'errore sparisce appena il campo va bene.
+const bool amaterasuModuliChiariEnabled = amaterasu210;

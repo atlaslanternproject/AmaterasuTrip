@@ -480,14 +480,31 @@ extension _BucketActivityEditor on _TripBucketListPageState {
                   children: [
                     Expanded(
                       child: TextField(
+                        key: Key('bucket-link-$i'),
                         controller: linkControllers[i],
                         keyboardType: TextInputType.url,
-                        decoration: decoration(
-                          [_l.bucketLink, (i + 1).toString()].join(' '),
-                          (amaterasuRoundedIconsEnabled
-                              ? Icons.link_rounded
-                              : Icons.link_outlined),
-                        ),
+                        // Giro 20 (punto 30): which link is wrong, under it.
+                        onChanged: amaterasuModuliChiariEnabled
+                            ? (_) => setDialogState(() {})
+                            : null,
+                        decoration:
+                            decoration(
+                              [_l.bucketLink, (i + 1).toString()].join(' '),
+                              (amaterasuRoundedIconsEnabled
+                                  ? Icons.link_rounded
+                                  : Icons.link_outlined),
+                            ).copyWith(
+                              errorText:
+                                  amaterasuModuliChiariEnabled &&
+                                      linkControllers[i].text
+                                          .trim()
+                                          .isNotEmpty &&
+                                      !AmaterasuWebLink.isValid(
+                                        linkControllers[i].text,
+                                      )
+                                  ? _l.commonLinkInvalid
+                                  : null,
+                            ),
                       ),
                     ),
                     IconButton(

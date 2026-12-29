@@ -18472,6 +18472,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The plan could not be shared or copied.'**
   String get itineraryShareFailed;
+
+  /// No description provided for @speseSplitPercentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to reach 100%: {percent}%'**
+  String speseSplitPercentLeft(String percent);
+
+  /// No description provided for @speseSplitPercentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Total 100%: it adds up.'**
+  String get speseSplitPercentDone;
+
+  /// No description provided for @speseSplitPercentOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 100% by: {percent}%'**
+  String speseSplitPercentOver(String percent);
+
+  /// No description provided for @budgetRevisionBadTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'The total is not a valid amount.'**
+  String get budgetRevisionBadTotal;
+
+  /// No description provided for @budgetRevisionBadAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount for {name} is not valid.'**
+  String budgetRevisionBadAmount(String name);
+
+  /// No description provided for @budgetRevisionOverTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount for {name} is more than the total {total}.'**
+  String budgetRevisionOverTotal(String name, String total);
+
+  /// No description provided for @budgetRevisionSharesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The shares add up to {shares}, but the total is {total}.'**
+  String budgetRevisionSharesOff(String shares, String total);
+
+  /// No description provided for @budgetRevisionPaidOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid adds up to {paid}, more than the total {total}.'**
+  String budgetRevisionPaidOver(String paid, String total);
+
+  /// No description provided for @budgetRevisionPlannedPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The status is “Planned”: nobody should have paid yet. Set who paid to 0 or change the status.'**
+  String get budgetRevisionPlannedPaid;
+
+  /// No description provided for @budgetRevisionOutstandingFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The status is “Outstanding”: who paid must add up to less than {total}.'**
+  String budgetRevisionOutstandingFull(String total);
+
+  /// No description provided for @budgetRevisionPaidShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The status is “Paid”: who paid adds up to {paid}, but it must be {total}.'**
+  String budgetRevisionPaidShort(String paid, String total);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

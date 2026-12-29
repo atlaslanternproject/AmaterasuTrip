@@ -26,7 +26,12 @@ class TripSectionEditorSteps extends StatelessWidget {
     required this.onSave,
     this.stepLabels,
     this.savingLabel,
+    this.missingOf,
   });
+
+  /// Giro 20 (punto 28): what is missing on a step, when the steps are
+  /// not blocks (Nuova spesa); otherwise read from each block.
+  final String? Function(int step)? missingOf;
 
   final String keyPrefix;
   final String title;
@@ -51,11 +56,22 @@ class TripSectionEditorSteps extends StatelessWidget {
     saving: saving,
     onSave: onSave,
     saveLabel: savingLabel,
+    // Giro 20 (punto 28): Avanti stops on the block with a field missing.
+    canAdvance: amaterasuModuliChiariEnabled
+        ? (step) => _missing(step) == null
+        : null,
+    missingOf: amaterasuModuliChiariEnabled ? _missing : null,
     // Blocco D (tavola NuovoFasi): "Passo N di M · nome del blocco".
     stepLabels: amaterasuSectionsV2Enabled
         ? (stepLabels ?? _labels(context))
         : null,
   );
+
+  String? _missing(int step) {
+    if (missingOf case final of?) return of(step);
+    final s = step < steps.length ? steps[step] : null;
+    return s is TripSectionBlock ? s.missing : null;
+  }
 
   List<String> _labels(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

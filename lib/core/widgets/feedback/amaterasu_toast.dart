@@ -174,6 +174,7 @@ class _ToastLayer extends StatelessWidget {
                     ),
                     child: amaterasuHikariToastEnabled
                         ? AmaterasuToastHikari(
+                            mood: amaterasuToastMood(kind),
                             color: color,
                             duration: duration,
                             child: _content(icon, color),

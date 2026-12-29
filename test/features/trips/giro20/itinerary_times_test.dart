@@ -88,42 +88,50 @@ void main() {
   });
 
   for (final width in [360.0, 390.0, 1280.0]) {
-    testWidgets('"2130" and "2245" saved as 21:30 and 22:45 ($width px)', (
-      tester,
-    ) async {
-      final run = await _open(tester, width);
-      await _times(tester, '2130', '2245');
-      await _save(tester);
-      expect(run.saved?.time, '21:30');
-      expect(run.saved?.endTime, '22:45');
-    }, skip: !amaterasuOreScritteEnabled);
+    testWidgets(
+      '"2130" and "2245" saved as 21:30 and 22:45 ($width px)',
+      (tester) async {
+        final run = await _open(tester, width);
+        await _times(tester, '2130', '2245');
+        await _save(tester);
+        expect(run.saved?.time, '21:30');
+        expect(run.saved?.endTime, '22:45');
+      },
+      skip: !amaterasuOreScritteEnabled,
+    );
 
-    testWidgets('a wrong time: error under the field, not saved ($width px)', (
-      tester,
-    ) async {
-      final run = await _open(tester, width);
-      await _times(tester, '2560', '');
-      await _save(tester);
-      expect(run.closed, isFalse);
-      expect(find.text("Scrivi l'ora come 21:30."), findsOneWidget);
-      // Fixed: the error goes away at once.
-      await tester.enterText(
-        find.byKey(const Key('itinerary-edit-time')),
-        '21:30',
-      );
-      await tester.pump();
-      expect(find.text("Scrivi l'ora come 21:30."), findsNothing);
-    }, skip: !amaterasuOreScritteEnabled);
+    testWidgets(
+      'a wrong time: error under the field, not saved ($width px)',
+      (tester) async {
+        final run = await _open(tester, width);
+        await _times(tester, '2560', '');
+        await _save(tester);
+        expect(run.closed, isFalse);
+        expect(find.text("Scrivi l'ora come 21:30."), findsOneWidget);
+        // Fixed: the error goes away at once.
+        await tester.enterText(
+          find.byKey(const Key('itinerary-edit-time')),
+          '21:30',
+        );
+        await tester.pump();
+        expect(find.text("Scrivi l'ora come 21:30."), findsNothing);
+      },
+      skip: !amaterasuOreScritteEnabled,
+    );
   }
 
-  testWidgets('end without start, end before start: errors', (tester) async {
-    final run = await _open(tester, 390);
-    await _times(tester, '', '10:00');
-    await _save(tester);
-    expect(find.text("Scrivi anche l'ora di inizio."), findsOneWidget);
-    await _times(tester, '11:00', '10:00');
-    await _save(tester);
-    expect(find.text("La fine è prima dell'inizio."), findsOneWidget);
-    expect(run.closed, isFalse);
-  }, skip: !amaterasuOreScritteEnabled);
+  testWidgets(
+    'end without start, end before start: errors',
+    (tester) async {
+      final run = await _open(tester, 390);
+      await _times(tester, '', '10:00');
+      await _save(tester);
+      expect(find.text("Scrivi anche l'ora di inizio."), findsOneWidget);
+      await _times(tester, '11:00', '10:00');
+      await _save(tester);
+      expect(find.text("La fine è prima dell'inizio."), findsOneWidget);
+      expect(run.closed, isFalse);
+    },
+    skip: !amaterasuOreScritteEnabled,
+  );
 }

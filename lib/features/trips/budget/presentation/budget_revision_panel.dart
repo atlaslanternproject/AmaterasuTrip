@@ -16,6 +16,7 @@ import 'budget_expense_receipt.dart';
 import 'package:amaterasutrip/features/trips/domain/access/trip_permission_table.dart';
 import 'package:amaterasutrip/features/trips/presentation/widgets/trip_can_gate.dart';
 import 'budget_people.dart';
+import 'budget_revision_check.dart';
 import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_revision_rule.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';

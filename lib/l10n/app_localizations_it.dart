@@ -10319,4 +10319,53 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itineraryShareFailed => 'Non è stato possibile né condividere né copiare il programma.';
+
+  @override
+  String speseSplitPercentLeft(String percent) {
+    return 'Per arrivare a 100% manca: $percent%';
+  }
+
+  @override
+  String get speseSplitPercentDone => 'Totale 100%: torna.';
+
+  @override
+  String speseSplitPercentOver(String percent) {
+    return 'Supera 100% di: $percent%';
+  }
+
+  @override
+  String get budgetRevisionBadTotal => 'Il totale non è un importo valido.';
+
+  @override
+  String budgetRevisionBadAmount(String name) {
+    return 'L\'importo di $name non è valido.';
+  }
+
+  @override
+  String budgetRevisionOverTotal(String name, String total) {
+    return 'L\'importo di $name supera il totale $total.';
+  }
+
+  @override
+  String budgetRevisionSharesOff(String shares, String total) {
+    return 'Le quote fanno $shares, ma il totale è $total.';
+  }
+
+  @override
+  String budgetRevisionPaidOver(String paid, String total) {
+    return 'Chi ha pagato fa $paid, più del totale $total.';
+  }
+
+  @override
+  String get budgetRevisionPlannedPaid => 'Lo stato è «Prevista»: nessuno deve aver già pagato. Metti 0 in chi ha pagato o cambia lo stato.';
+
+  @override
+  String budgetRevisionOutstandingFull(String total) {
+    return 'Lo stato è «Da saldare»: chi ha pagato deve fare meno di $total.';
+  }
+
+  @override
+  String budgetRevisionPaidShort(String paid, String total) {
+    return 'Lo stato è «Saldata»: chi ha pagato fa $paid, ma deve fare $total.';
+  }
 }

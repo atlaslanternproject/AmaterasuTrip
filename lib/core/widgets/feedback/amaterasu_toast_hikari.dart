@@ -4,6 +4,9 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
+import 'amaterasu_toast.dart' show AmaterasuToastKind;
+
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/core/widgets/mascot/amaterasu_mascot.dart';
@@ -14,13 +17,27 @@ import 'package:amaterasutrip/core/widgets/mascot/hikari_mood.dart';
 /// not also wait for the toast to end.
 bool amaterasuToastBarAnimation = true;
 
+/// Giro 20 (punto 30): Hikari celebrates only a success.
+HikariMood amaterasuToastMood(AmaterasuToastKind kind) =>
+    !amaterasuModuliChiariEnabled
+    ? HikariMoods.toast
+    : switch (kind) {
+        AmaterasuToastKind.success => HikariMoods.toast,
+        AmaterasuToastKind.warning => HikariMoods.toastWarning,
+        AmaterasuToastKind.info => HikariMoods.toastInfo,
+      };
+
 class AmaterasuToastHikari extends StatelessWidget {
   const AmaterasuToastHikari({
     super.key,
     required this.color,
     required this.duration,
     required this.child,
+    this.mood = HikariMoods.toast,
   });
+
+  /// Giro 20: celebrating only for a success.
+  final HikariMood mood;
 
   final Color color;
   final Duration duration;
@@ -33,11 +50,11 @@ class AmaterasuToastHikari extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(top: AmaterasuSpacing.sm),
+        Padding(
+          padding: const EdgeInsets.only(top: AmaterasuSpacing.sm),
           child: AmaterasuMascot(
-            key: Key('amaterasu-toast-hikari'),
-            mood: HikariMoods.toast,
+            key: const Key('amaterasu-toast-hikari'),
+            mood: mood,
             size: 72,
             inToast: true,
           ),

@@ -10307,4 +10307,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itineraryShareFailed => 'The plan could not be shared or copied.';
+
+  @override
+  String speseSplitPercentLeft(String percent) {
+    return 'Left to reach 100%: $percent%';
+  }
+
+  @override
+  String get speseSplitPercentDone => 'Total 100%: it adds up.';
+
+  @override
+  String speseSplitPercentOver(String percent) {
+    return 'Over 100% by: $percent%';
+  }
+
+  @override
+  String get budgetRevisionBadTotal => 'The total is not a valid amount.';
+
+  @override
+  String budgetRevisionBadAmount(String name) {
+    return 'The amount for $name is not valid.';
+  }
+
+  @override
+  String budgetRevisionOverTotal(String name, String total) {
+    return 'The amount for $name is more than the total $total.';
+  }
+
+  @override
+  String budgetRevisionSharesOff(String shares, String total) {
+    return 'The shares add up to $shares, but the total is $total.';
+  }
+
+  @override
+  String budgetRevisionPaidOver(String paid, String total) {
+    return 'Who paid adds up to $paid, more than the total $total.';
+  }
+
+  @override
+  String get budgetRevisionPlannedPaid => 'The status is “Planned”: nobody should have paid yet. Set who paid to 0 or change the status.';
+
+  @override
+  String budgetRevisionOutstandingFull(String total) {
+    return 'The status is “Outstanding”: who paid must add up to less than $total.';
+  }
+
+  @override
+  String budgetRevisionPaidShort(String paid, String total) {
+    return 'The status is “Paid”: who paid adds up to $paid, but it must be $total.';
+  }
 }

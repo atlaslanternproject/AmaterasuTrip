@@ -34,7 +34,10 @@ void main() {
 
   test('the popup and the row no longer promise "all its content"', () {
     final l10n = AppLocalizationsIt();
-    expect(l10n.tripManagementFinalDuplicateConfirmBody, isNot(contains('tutti')));
+    expect(
+      l10n.tripManagementFinalDuplicateConfirmBody,
+      isNot(contains('tutti')),
+    );
     expect(
       l10n.tripManagementFinalDuplicateConfirmBody,
       startsWith('Copia nome, date, destinazione e bucket list.'),

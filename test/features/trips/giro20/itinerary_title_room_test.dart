@@ -80,10 +80,12 @@ void main() {
       // Side bar of the app (up to 260) and the right column of the board.
       final width = screen - 260;
       final line = tripItineraryLineFits(width, AmaterasuLayout.infoPanelWidth);
-      final middle =
-          width - (line ? 340 : 0) - AmaterasuLayout.infoPanelWidth;
-      expect(middle, greaterThanOrEqualTo(tripItineraryMiddleMin - 80),
-          reason: '$screen px');
+      final middle = width - (line ? 340 : 0) - AmaterasuLayout.infoPanelWidth;
+      expect(
+        middle,
+        greaterThanOrEqualTo(tripItineraryMiddleMin - 80),
+        reason: '$screen px',
+      );
       if (line) expect(middle, greaterThanOrEqualTo(tripItineraryMiddleMin));
     }
   });

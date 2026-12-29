@@ -20,6 +20,14 @@ mixin TripSectionEditorSave<W extends StatefulWidget> on State<W> {
   /// Giro 19: the text of Save while the files go to Drive.
   String? savingLabel;
 
+  /// Giro 20 (punto 29): only the problems still there stay red, as soon
+  /// as a field is right again.
+  void keepOnly(List<String> now) {
+    if (!amaterasuModuliChiariEnabled || messages.isEmpty) return;
+    final kept = [for (final m in messages) if (now.contains(m)) m];
+    if (kept.length != messages.length) setState(() => messages = kept);
+  }
+
   Future<void> saveWith({
     required List<String> problems,
     required Future<void> Function() save,

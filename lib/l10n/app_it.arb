@@ -3302,5 +3302,16 @@
   "itineraryReorderFew": "Riordina sposta le voci senza orario: ne servono almeno due. Quelle con l'orario restano in ordine di ora.",
   "tripInviteNotCopied": "Link creato, ma non copiato. Tocca Copia di nuovo.",
   "itineraryShareCopied": "Questo browser non condivide: il programma del giorno è stato copiato, incollalo dove vuoi.",
-  "itineraryShareFailed": "Non è stato possibile né condividere né copiare il programma."
+  "itineraryShareFailed": "Non è stato possibile né condividere né copiare il programma.",
+  "speseSplitPercentLeft": "Per arrivare a 100% manca: {percent}%",
+  "speseSplitPercentDone": "Totale 100%: torna.",
+  "speseSplitPercentOver": "Supera 100% di: {percent}%",
+  "budgetRevisionBadTotal": "Il totale non è un importo valido.",
+  "budgetRevisionBadAmount": "L'importo di {name} non è valido.",
+  "budgetRevisionOverTotal": "L'importo di {name} supera il totale {total}.",
+  "budgetRevisionSharesOff": "Le quote fanno {shares}, ma il totale è {total}.",
+  "budgetRevisionPaidOver": "Chi ha pagato fa {paid}, più del totale {total}.",
+  "budgetRevisionPlannedPaid": "Lo stato è «Prevista»: nessuno deve aver già pagato. Metti 0 in chi ha pagato o cambia lo stato.",
+  "budgetRevisionOutstandingFull": "Lo stato è «Da saldare»: chi ha pagato deve fare meno di {total}.",
+  "budgetRevisionPaidShort": "Lo stato è «Saldata»: chi ha pagato fa {paid}, ma deve fare {total}."
 }
