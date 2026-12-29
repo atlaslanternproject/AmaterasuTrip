@@ -5,6 +5,15 @@
 
 part of 'trip_created_page.dart';
 
+/// The title with its last word never alone on a line; giro 20 (D11):
+/// "è pronto!" also stays with the end of the name.
+String tripCreatedTitleText(AppLocalizations l10n, String name) => l10n
+    .tripCreatedTitle(name)
+    .replaceFirstMapped(
+      RegExp(amaterasuPuntiMinoriEnabled ? r' (\S+) (\S+)$' : r' (\S+)$'),
+      (m) => m.groupCount == 2 ? '\u00A0${m[1]}\u00A0${m[2]}' : '\u00A0${m[1]}',
+    );
+
 extension _TripCreatedV2 on _TripCreatedPageState {
   Widget _v2(AppLocalizations l10n) {
     final start = widget.startDate;
@@ -37,12 +46,7 @@ extension _TripCreatedV2 on _TripCreatedPageState {
                   Text(
                     // Ottavo giro: the last word never alone on a line.
                     amaterasuNuovoViaggioEnabled
-                        ? l10n
-                              .tripCreatedTitle(widget.tripName)
-                              .replaceFirstMapped(
-                                RegExp(r' (\S+)$'),
-                                (m) => '\u00A0${m[1]}',
-                              )
+                        ? tripCreatedTitleText(l10n, widget.tripName)
                         : l10n.tripCreatedTitle(widget.tripName),
                     textAlign: TextAlign.center,
                     style: const TextStyle(

@@ -61,6 +61,15 @@ class TripNameField extends StatelessWidget {
               ),
               decoration: InputDecoration(
                 border: InputBorder.none,
+                // Giro 20 (S103): one border only, the one of the box (the
+                // theme of the fields would draw a second one inside).
+                enabledBorder: amaterasuPuntiMinoriEnabled
+                    ? InputBorder.none
+                    : null,
+                focusedBorder: amaterasuPuntiMinoriEnabled
+                    ? InputBorder.none
+                    : null,
+                filled: amaterasuPuntiMinoriEnabled ? false : null,
                 isDense: true,
                 labelText: label,
                 labelStyle: const TextStyle(

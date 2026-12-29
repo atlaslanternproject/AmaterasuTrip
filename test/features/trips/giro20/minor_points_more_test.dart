@@ -15,6 +15,9 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport_sc
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/app_theme.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/trip_created_page.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/widgets/trip_name_field.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/shopping/widgets/trip_shopping_entries.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
@@ -110,4 +113,38 @@ void _tests() {
     // S74
     expect(linked.maps, isNull);
   });
+
+  test('72 D11: "è pronto!" never alone on a line', () {
+    final it = lookupAppLocalizations(const Locale('it'));
+    final title = tripCreatedTitleText(it, 'Giappone 2027');
+    expect(title, 'Giappone 2027\u00A0è\u00A0pronto!');
+  });
+
+  for (final width in [360.0, 390.0, 1280.0]) {
+    testWidgets('72 S103: one border in the name field at $width', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: appTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: TripNameField(
+              controller: TextEditingController(),
+              label: 'Nome',
+              hint: 'Giappone 2027',
+            ),
+          ),
+        ),
+      );
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.decoration!.enabledBorder, InputBorder.none);
+      expect(field.decoration!.focusedBorder, InputBorder.none);
+      expect(field.decoration!.filled, isFalse);
+    });
+  }
 }
