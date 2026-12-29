@@ -3,6 +3,7 @@
 // essenziale), entrambe con le azioni rapide sempre raggiungibili.
 
 import 'package:flutter/material.dart';
+import 'trip_section_struck.dart';
 
 import 'package:amaterasutrip/core/places/widgets/amaterasu_place_photo_carousel.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -179,9 +180,7 @@ Widget _title(TripSectionEntry entry, double size, int lines) => Text(
   maxLines: lines,
   overflow: TextOverflow.ellipsis,
   style: TextStyle(
-    color: entry.inactive
-        ? AmaterasuColors.textMuted
-        : AmaterasuColors.textCream,
+    color: tripSectionTitleColor(entry.inactive),
     fontSize: size,
     fontWeight: FontWeight.w700,
     decoration: entry.inactive ? TextDecoration.lineThrough : null,

@@ -44,6 +44,9 @@ TripSectionEntry tripShoppingEntry(
   // Sesto giro (G13): a linked expense means bought (only shown, the saved
   // data do not change).
   final bought = tripShoppingBoughtShown(item);
+  // Giro 20 (S71): with a linked expense the euro is the one the server
+  // saved in it; the lines keep the amount as written, not converted again.
+  final convert = !amaterasuPuntiMinoriEnabled || item.expenseId == null;
   return TripSectionEntry(
     id: item.id,
     icon: (amaterasuRoundedIconsEnabled
@@ -91,7 +94,9 @@ TripSectionEntry tripShoppingEntry(
               ? Icons.savings_rounded
               : Icons.savings_outlined),
           l10n.shoppingBudgetValue(budget),
-          money: (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!),
+          money: convert
+              ? (item.estimatedCostMinorUnits!, item.estimatedCostCurrency!)
+              : null,
           moneyText: l10n.shoppingBudgetValue,
         ),
       if (price != null)
@@ -100,7 +105,9 @@ TripSectionEntry tripShoppingEntry(
               ? Icons.payments_rounded
               : Icons.payments_outlined),
           l10n.shoppingPriceValue(price),
-          money: (item.actualCostMinorUnits!, item.actualCostCurrency!),
+          money: convert
+              ? (item.actualCostMinorUnits!, item.actualCostCurrency!)
+              : null,
           moneyText: l10n.shoppingPriceValue,
         ),
       if (item.notes case final notes?)
@@ -113,11 +120,21 @@ TripSectionEntry tripShoppingEntry(
     ],
     links: TripSectionLabels.usefulLinks(item.usefulLinks, l10n),
     // Giro 2: "Apri in Maps" for the shop, in place of the itinerary.
-    maps: amaterasuRitocchiEnabled && (item.where ?? '').trim().isNotEmpty
+    // Giro 20 (S74): not for a website or an online shop.
+    maps:
+        amaterasuRitocchiEnabled &&
+            (item.where ?? '').trim().isNotEmpty &&
+            !(amaterasuPuntiMinoriEnabled && tripShoppingOnline(item.where!))
         ? AmaterasuWebLink.directionsTo(item.where!.trim())
         : null,
   );
 }
+
+/// Giro 20 (S74): "where" is a website or an online shop, not a place.
+bool tripShoppingOnline(String where) => RegExp(
+  r'https?://|www\.|\.(com|it|net|org|jp|co|shop|store)\b|\b(online|amazon|ebay|aliexpress|zalando|internet|sito|web)\b',
+  caseSensitive: false,
+).hasMatch(where);
 
 TripSectionEntry tripPackingEntry(
   BuildContext context,

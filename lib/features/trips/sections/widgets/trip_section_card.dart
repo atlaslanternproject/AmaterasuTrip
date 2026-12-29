@@ -5,6 +5,7 @@
 // nome, date, stato e una riga; il resto lo aggiunge il pannello.
 
 import 'package:flutter/material.dart';
+import 'trip_section_struck.dart';
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'trip_section_card_pills.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_fonts.dart';
@@ -167,9 +168,7 @@ class _Titles extends StatelessWidget {
           maxLines: amaterasuCardStretteEnabled ? 2 : null,
           overflow: amaterasuCardStretteEnabled ? TextOverflow.ellipsis : null,
           style: TextStyle(
-            color: muted
-                ? AmaterasuColors.textMuted
-                : AmaterasuColors.textCream,
+            color: tripSectionTitleColor(muted),
             fontSize: wide ? 20 : 18,
             fontFamily: AmaterasuFonts.title,
             fontWeight: FontWeight.w700,

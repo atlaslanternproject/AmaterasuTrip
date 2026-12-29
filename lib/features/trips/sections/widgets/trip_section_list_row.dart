@@ -5,6 +5,7 @@
 // intere (giro 16, trip_section_list_line.dart).
 
 import 'package:flutter/material.dart';
+import 'trip_section_struck.dart';
 
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
@@ -129,9 +130,7 @@ class TripSectionListRow extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: inactive
-                        ? AmaterasuColors.textMuted
-                        : AmaterasuColors.textCream,
+                    color: tripSectionTitleColor(inactive),
                     fontWeight: FontWeight.w700,
                     decoration: inactive ? TextDecoration.lineThrough : null,
                   ),

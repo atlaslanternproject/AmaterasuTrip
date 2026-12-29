@@ -4,6 +4,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/transport/widgets/trip_transport_extras_lines.dart';
@@ -14,6 +15,11 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport_sc
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_stop.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
+import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/shopping/widgets/trip_shopping_entries.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_entry.dart';
+import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_struck.dart';
+import 'package:amaterasutrip/features/trips/shopping/models/trip_shopping_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_tabs.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_view.dart';
 
@@ -51,5 +57,57 @@ void _tests() {
     );
     final all = lines.map((l) => l.text).join(' | ');
     expect(dubai.allMatches(all).length, 1, reason: all);
+  });
+
+  test('69 S72: a struck title stays readable', () {
+    expect(tripSectionTitleColor(true), AmaterasuColors.textSecondary);
+    expect(tripSectionTitleColor(false), AmaterasuColors.textCream);
+  });
+
+  test('69 S74: Maps only for a real place', () {
+    for (final online in ['Amazon', 'amazon.it', 'www.uniqlo.com', 'online']) {
+      expect(tripShoppingOnline(online), isTrue, reason: online);
+    }
+    for (final shop in ['Don Quijote, Shibuya', 'Mercato Nishiki']) {
+      expect(tripShoppingOnline(shop), isFalse, reason: shop);
+    }
+  });
+
+  testWidgets('69 S71, S74: the saved expense rate, no Maps for Amazon', (
+    tester,
+  ) async {
+    late TripSectionEntry linked;
+    const item = TripShoppingItem(
+      id: 's',
+      tripId: 't',
+      createdByUid: 'u',
+      name: 'Teiera',
+      actualCostMinorUnits: 12000,
+      actualCostCurrency: 'JPY',
+      expenseId: 'e1',
+      where: 'Amazon',
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('it'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            linked = tripShoppingEntry(context, item, (u) => u);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    // S71: not converted again, the euro is the one of the expense.
+    expect(linked.lines.single.money, isNull);
+    // S74
+    expect(linked.maps, isNull);
   });
 }
