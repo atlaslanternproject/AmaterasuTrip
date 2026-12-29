@@ -10246,4 +10246,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itineraryEndWithoutStart => 'Scrivi anche l\'ora di inizio.';
+
+  @override
+  String get tripInformationOtherCity => 'Altra città';
+
+  @override
+  String tripInformationRemoveCityTitle(Object city) {
+    return 'Togliere $city?';
+  }
+
+  @override
+  String get tripInformationRemoveCityBody => 'Le voci del viaggio in questa città restano.';
 }

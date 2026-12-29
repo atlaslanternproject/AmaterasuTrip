@@ -19,6 +19,7 @@ import 'package:amaterasutrip/features/trips/providers/trip_cloud_archive_provid
 import 'package:amaterasutrip/features/trips/providers/trip_management_provider.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/currency/trip_currency_picker_sheet.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/models/trip_destination.dart';
+import 'trip_other_places_rows.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/services/destination_places_service.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/create_trip/destination/trip_destination_page.dart';
 import 'package:amaterasutrip/features/trips/providers/trip_provider.dart';
@@ -210,6 +211,8 @@ class _TripInformationSettingsPageState
             onTap: () => _editDestination(trip),
             value: trip.destination,
           ),
+          // Giro 20 (punto 10): the other cities, added and removed here.
+          if (amaterasuCittaViaggioEnabled) TripOtherPlacesRows(trip: trip),
           _InformationRow(
             icon: Icons.flight_takeoff_rounded,
             label: l10n.tripInformationStartDate,

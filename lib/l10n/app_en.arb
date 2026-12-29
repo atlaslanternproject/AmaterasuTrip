@@ -3454,5 +3454,8 @@
   "driveRenameKept": "Saved. The file on Drive keeps its old name.",
   "itineraryTimeBad": "Write the time like 21:30.",
   "itineraryEndBeforeStart": "The end is before the start.",
-  "itineraryEndWithoutStart": "Write the start time too."
+  "itineraryEndWithoutStart": "Write the start time too.",
+  "tripInformationOtherCity": "Other city",
+  "tripInformationRemoveCityTitle": "Remove {city}?",
+  "tripInformationRemoveCityBody": "The items of the trip in this city stay."
 }

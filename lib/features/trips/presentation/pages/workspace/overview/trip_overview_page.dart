@@ -30,6 +30,7 @@ import 'package:amaterasutrip/core/theme/amaterasu_radius.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_tones.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_veils.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_legacy_surfaces.dart';
+import 'package:amaterasutrip/features/trips/models/trip_places.dart';
 
 part 'trip_overview_page_hero.dart';
 part 'trip_overview_page_hero_parts.dart';

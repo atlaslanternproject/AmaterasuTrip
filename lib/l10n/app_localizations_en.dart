@@ -10234,4 +10234,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itineraryEndWithoutStart => 'Write the start time too.';
+
+  @override
+  String get tripInformationOtherCity => 'Other city';
+
+  @override
+  String tripInformationRemoveCityTitle(Object city) {
+    return 'Remove $city?';
+  }
+
+  @override
+  String get tripInformationRemoveCityBody => 'The items of the trip in this city stay.';
 }

@@ -17,6 +17,7 @@ class TripDestinationData {
     this.countryCode,
     this.administrativeArea,
     this.locality,
+    this.otherPlaces = const [],
   });
 
   final String placeId;
@@ -29,6 +30,9 @@ class TripDestinationData {
   final String? administrativeArea;
   final String? locality;
 
+  /// Giro 20 (punto 10): the cities added after the first one.
+  final List<String> otherPlaces;
+
   factory TripDestinationData.fromMap(Map<String, dynamic> data) {
     return TripDestinationData(
       placeId: data['placeId'] as String? ?? '',
@@ -40,6 +44,10 @@ class TripDestinationData {
       countryCode: data['countryCode'] as String?,
       administrativeArea: data['administrativeArea'] as String?,
       locality: data['locality'] as String?,
+      otherPlaces: [
+        for (final p in (data['otherPlaces'] as List?) ?? const [])
+          if (p is String && p.trim().isNotEmpty) p.trim(),
+      ],
     );
   }
 }

@@ -3278,5 +3278,8 @@
   "driveRenameKept": "Salvato. Il file su Drive tiene il nome di prima.",
   "itineraryTimeBad": "Scrivi l'ora come 21:30.",
   "itineraryEndBeforeStart": "La fine è prima dell'inizio.",
-  "itineraryEndWithoutStart": "Scrivi anche l'ora di inizio."
+  "itineraryEndWithoutStart": "Scrivi anche l'ora di inizio.",
+  "tripInformationOtherCity": "Altra città",
+  "tripInformationRemoveCityTitle": "Togliere {city}?",
+  "tripInformationRemoveCityBody": "Le voci del viaggio in questa città restano."
 }

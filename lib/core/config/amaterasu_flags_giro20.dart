@@ -11,3 +11,7 @@ const bool amaterasuAvvisoModificheEnabled = amaterasu210;
 /// Punto 9: un'ora scritta male non sparisce: "2130" diventa 21:30, se non
 /// è chiaro c'è l'errore sotto il campo; la fine non va prima dell'inizio.
 const bool amaterasuOreScritteEnabled = amaterasu210;
+
+/// Punto 10: tutte le città del viaggio in Home, Informazioni (dove si
+/// aggiungono e si tolgono) e Statistiche.
+const bool amaterasuCittaViaggioEnabled = amaterasu210;

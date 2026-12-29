@@ -18334,6 +18334,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write the start time too.'**
   String get itineraryEndWithoutStart;
+
+  /// No description provided for @tripInformationOtherCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Other city'**
+  String get tripInformationOtherCity;
+
+  /// No description provided for @tripInformationRemoveCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {city}?'**
+  String tripInformationRemoveCityTitle(Object city);
+
+  /// No description provided for @tripInformationRemoveCityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The items of the trip in this city stay.'**
+  String get tripInformationRemoveCityBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

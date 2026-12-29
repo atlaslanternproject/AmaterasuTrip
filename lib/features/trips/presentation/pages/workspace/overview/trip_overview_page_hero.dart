@@ -120,7 +120,10 @@ class _TripHero extends StatelessWidget {
                     const SizedBox(width: AmaterasuSpacing.legacy5),
                     Expanded(
                       child: Text(
-                        trip.destination,
+                        // Giro 20 (punto 10): all the cities of the trip.
+                        amaterasuCittaViaggioEnabled
+                            ? tripPlacesLine(trip)
+                            : trip.destination,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

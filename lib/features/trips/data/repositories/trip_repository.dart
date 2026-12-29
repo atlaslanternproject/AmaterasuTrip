@@ -137,6 +137,18 @@ class TripRepository {
     return tripRef.id;
   }
 
+  /// Giro 20 (punto 10): the other cities of the trip (Informazioni).
+  Future<void> updateTripOtherPlaces(
+    String tripId,
+    List<String> otherPlaces,
+  ) async {
+    final tripRef = await _ownedTripReference(tripId);
+    await tripRef.update({
+      'destinationData.otherPlaces': otherPlaces,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   Future<void> updateTripInformation({
     required String tripId,
     required String name,
