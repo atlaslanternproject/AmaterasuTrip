@@ -3,26 +3,20 @@
 // rapidi (Crea spesa, nota, Converti, Emergenze; tavola TripDurante).
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
-import 'package:amaterasutrip/core/widgets/dialogs/amaterasu_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:amaterasutrip/core/appearance/amaterasu_entry_currency.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/time_zones/amaterasu_zone_clock.dart';
 import 'package:amaterasutrip/core/widgets/buttons/amaterasu_button.dart';
-import 'package:amaterasutrip/features/trips/budget/v2/spese_v2_create.dart';
-import 'package:amaterasutrip/features/trips/notes/providers/trip_notes_provider.dart';
-import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/notes/editor/trip_note_editor.dart';
-import 'package:amaterasutrip/features/trips/sections/editor/trip_section_editor_frame.dart';
-import 'package:amaterasutrip/features/trips/stays/providers/trip_stays_context_provider.dart';
 import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_info_data.dart';
 import 'package:amaterasutrip/features/trips/tools/country_info/trip_country_info_entries.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:amaterasutrip/core/appearance/amaterasu_dates.dart';
 import 'trip_home_during_data.dart';
 import 'trip_home_local_zone.dart';
+import 'trip_home_quick_add.dart';
 import 'trip_home_tile.dart';
 import 'trip_home_today_tile.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
@@ -40,41 +34,6 @@ class TripHomeDuringTiles extends ConsumerWidget {
 
   /// Nono giro, blocco E: "Giorno 3 di 10" inside the card "Oggi".
   final String? dayText;
-
-  Future<void> _addExpense(BuildContext context, WidgetRef ref) async {
-    final api = ref.read(tripStaysBudgetApiProvider(tripId));
-    final currency =
-        amaterasuDefaultEntryCurrency(context) ?? await api.tripCurrency();
-    if (!context.mounted) return;
-    await showDialog<bool>(
-      context: context,
-      // Same look as on the expenses page.
-      builder: (dialogContext) => Theme(
-        data: Theme.of(dialogContext).copyWith(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: AmaterasuColors.accentBudget,
-            brightness: Brightness.dark,
-          ),
-        ),
-        child: speseV2CreateDialog(api: api, currency: currency),
-      ),
-    );
-  }
-
-  Future<void> _addNote(BuildContext context, WidgetRef ref) async {
-    final store = ref.read(tripNotesStoreProvider);
-    final uid = store.currentUid;
-    if (uid == null) return;
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final saved = await showTripSectionEditor(
-      context,
-      TripNoteEditor(tripId: tripId, authorUid: uid, onSave: store.create),
-    );
-    if (saved) {
-      showAmaterasuMessageOn(messenger, l10n.sectionsSaved);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -156,15 +115,17 @@ class TripHomeDuringTiles extends ConsumerWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                // Giro 20 (punto 52): adding is not for Solo lettura.
-                if (tripHomeCanAdd(ref, tripId)) ...[
+                // Giro 20 (punto 52): adding is not for Solo lettura; D13:
+                // Spesa and Nota are already in Al volo.
+                if (!amaterasuPuntiMinoriEnabled &&
+                    tripHomeCanAdd(ref, tripId)) ...[
                   AmaterasuButton.secondary(
                     key: const Key('trip-home-add-expense'),
                     icon: (amaterasuRoundedIconsEnabled
                         ? Icons.receipt_long_rounded
                         : Icons.receipt_long_outlined),
                     label: l10n.tripHomeAddExpense,
-                    onPressed: () => _addExpense(context, ref),
+                    onPressed: () => tripHomeAddExpense(context, ref, tripId),
                   ),
                   AmaterasuButton.secondary(
                     key: const Key('trip-home-add-note'),
@@ -172,7 +133,7 @@ class TripHomeDuringTiles extends ConsumerWidget {
                         ? Icons.sticky_note_2_rounded
                         : Icons.sticky_note_2_outlined),
                     label: l10n.tripHomeAddNote,
-                    onPressed: () => _addNote(context, ref),
+                    onPressed: () => tripHomeAddNote(context, ref, tripId),
                   ),
                 ],
                 if (amaterasuPhasesV2Enabled) ...[
@@ -182,13 +143,16 @@ class TripHomeDuringTiles extends ConsumerWidget {
                     label: l10n.tripHomeConvert,
                     onPressed: () => context.go('/trips/$tripId/more/convert'),
                   ),
-                  AmaterasuButton.secondary(
-                    key: const Key('trip-home-emergencies'),
-                    icon: Icons.emergency_rounded,
-                    label: l10n.tripHomeEmergencies,
-                    onPressed: () =>
-                        context.go('/trips/$tripId/more/country-info'),
-                  ),
+                  // D14: the numbers are already in the card above.
+                  if (!amaterasuPuntiMinoriEnabled ||
+                      !(country?.emergency.isNotEmpty ?? false))
+                    AmaterasuButton.secondary(
+                      key: const Key('trip-home-emergencies'),
+                      icon: Icons.emergency_rounded,
+                      label: l10n.tripHomeEmergencies,
+                      onPressed: () =>
+                          context.go('/trips/$tripId/more/country-info'),
+                    ),
                 ],
               ],
             ),

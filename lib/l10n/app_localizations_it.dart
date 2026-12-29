@@ -10465,4 +10465,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchFilterAll => 'Tutte';
+
+  @override
+  String get tripHomeMemoriesHint => 'Rileggi il diario e apri gli album del viaggio.';
+
+  @override
+  String get tripHomeExportHint => 'Il PDF del viaggio, da tenere o da condividere.';
 }

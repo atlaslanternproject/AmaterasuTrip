@@ -63,7 +63,10 @@ class _TripCloseStepsPageState extends State<TripCloseStepsPage> {
     ).difference(DateTime.utc(end.year, end.month, end.day)).inDays;
     final texts = {
       'accounts': (
-        l10n.tripCloseAccounts,
+        // Giro 20 (D35): always "Conti", also in the closing step.
+        amaterasuPuntiMinoriEnabled
+            ? l10n.speseContiTitle
+            : l10n.tripCloseAccounts,
         l10n.tripCloseAccountsHint,
         'more/expenses',
         Icons.balance_rounded,

@@ -95,12 +95,21 @@ List<Widget> homeV2Children(
     Row(
       children: [
         Expanded(child: _title(l10n.homeOtherTripsTitle)),
-        TextButton.icon(
-          key: const Key('home-new'),
-          onPressed: create,
-          icon: const Icon(Icons.add_rounded),
-          label: Text(l10n.tripsNewTrip),
-        ),
+        // Giro 20 (S7): a real button, not a text link.
+        if (amaterasuPuntiMinoriEnabled)
+          AmaterasuButton.secondary(
+            key: const Key('home-new'),
+            onPressed: create,
+            icon: Icons.add_rounded,
+            label: l10n.tripsNewTrip,
+          )
+        else
+          TextButton.icon(
+            key: const Key('home-new'),
+            onPressed: create,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(l10n.tripsNewTrip),
+          ),
       ],
     ),
     for (final trip in others) ...[
@@ -110,7 +119,10 @@ List<Widget> homeV2Children(
     if (amaterasuHomeComputerEnabled && next != null && others.isEmpty)
       KeyedSubtree(
         key: const Key('home-others-none'),
-        child: AmaterasuHikariNote(text: l10n.homeOtherTripsHikari),
+        child: AmaterasuHikariNote(
+          text: l10n.homeOtherTripsHikari,
+          named: !amaterasuPuntiMinoriEnabled,
+        ),
       )
     else if (amaterasuViaggiCardEnabled && trips != null && others.isEmpty)
       Text(

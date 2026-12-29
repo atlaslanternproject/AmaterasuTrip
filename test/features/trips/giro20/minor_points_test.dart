@@ -12,6 +12,13 @@ import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_nav_destinations.dart';
 import 'package:amaterasutrip/core/widgets/navigation/amaterasu_side_bar.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_timeline.dart';
+import 'package:amaterasutrip/core/widgets/mascot/amaterasu_hikari_note.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_before_data.dart';
+import 'package:amaterasutrip/features/trips/presentation/pages/workspace/overview/phases/trip_home_display_name.dart';
+import 'package:amaterasutrip/features/trips/sections/models/trip_section_place.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_extras.dart';
+import 'package:amaterasutrip/features/trips/transports/models/trip_transport_type.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 
 import 'package:amaterasutrip/core/widgets/layout/amaterasu_page_frame.dart';
@@ -151,5 +158,49 @@ void main() {
         }
       });
     }
+
+    test(
+      '60 home: the same flight has the same name in Prontezza and Scadenze',
+      () {
+        final flight = TripTransport(
+          tripId: 't1',
+          createdByUid: 'anna',
+          type: TripTransportType.flight,
+          departureDate: DateTime(2027, 9, 4),
+          departureTime: '10:00',
+          from: const TripSectionPlace(name: 'Aeroporto di Venezia Marco Polo'),
+          to: const TripSectionPlace(name: 'Narita International Airport'),
+          extras: const TripTransportExtras(
+            departureCity: 'Venezia',
+            arrivalCity: 'Tokyo',
+          ),
+        );
+        final data = TripHomeBefore(
+          stays: const [],
+          transports: [flight],
+          reservations: const [],
+          checklists: const [],
+          hasPersonalBudget: false,
+        );
+        final deadline = data.deadlines(DateTime(2027, 9, 1)).single;
+        expect(deadline.name, tripHomeLegName(flight));
+        expect(deadline.name, 'Venezia → Tokyo');
+      },
+    );
+
+    testWidgets('60 home: Hikari is in view, no name above her text', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('it'),
+          home: Scaffold(body: AmaterasuHikariNote(text: 'Ciao', named: false)),
+        ),
+      );
+      expect(find.text('Hikari'), findsNothing);
+      expect(find.text('Ciao'), findsOneWidget);
+    });
   }, skip: !(amaterasu210 && amaterasuPreview));
 }

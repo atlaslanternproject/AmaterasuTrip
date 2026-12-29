@@ -20,6 +20,7 @@ import 'package:amaterasutrip/features/trips/transports/models/trip_transport.da
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_nights.dart';
 import 'package:amaterasutrip/features/trips/transports/models/trip_transport_schedule.dart';
 import 'package:amaterasutrip/features/trips/transports/providers/trip_transports_provider.dart';
+import 'trip_home_display_name.dart';
 
 /// Kind of a deadline before the trip.
 enum TripHomeDeadlineKind { bookBy, freeCancellation, checkIn }
@@ -157,7 +158,11 @@ class TripHomeBefore {
           (
             kind: TripHomeDeadlineKind.checkIn,
             at: d,
-            name: t.route.isEmpty ? (t.carrier ?? '') : t.route,
+            name: amaterasuPuntiMinoriEnabled
+                ? tripHomeLegName(t)
+                : t.route.isEmpty
+                ? (t.carrier ?? '')
+                : t.route,
             section: 'transport',
           ),
     ]..sort((a, b) => a.at.compareTo(b.at));

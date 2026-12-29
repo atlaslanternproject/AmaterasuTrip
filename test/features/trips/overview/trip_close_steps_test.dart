@@ -6,6 +6,7 @@ import 'package:amaterasutrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'trip_home_phase_test.dart' show trip;
@@ -28,6 +29,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('0 di 4'), findsOneWidget);
+    // Giro 20 (D35): always "Conti", never "Conti chiusi".
+    expect(
+      find.text('Conti chiusi'),
+      amaterasuPuntiMinoriEnabled ? findsNothing : findsOneWidget,
+    );
     expect(find.textContaining('tornato da 3 giorni'), findsOneWidget);
     await tester.tap(find.byKey(const Key('trip-close-report-done')));
     await tester.pumpAndSettle();

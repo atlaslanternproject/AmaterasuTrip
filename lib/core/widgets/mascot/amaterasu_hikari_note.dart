@@ -19,10 +19,15 @@ class AmaterasuHikariNote extends StatelessWidget {
     super.key,
     required this.text,
     this.mood = HikariMoods.guide,
+    this.named = true,
   });
 
   final String text;
   final HikariMood mood;
+
+  /// The name "Hikari" above the text; off where Hikari is already in
+  /// view (giro 20, S8).
+  final bool named;
 
   @override
   Widget build(BuildContext context) {
@@ -45,15 +50,17 @@ class AmaterasuHikariNote extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  AppLocalizations.of(context)!.mascotLabel,
-                  style: const TextStyle(
-                    color: AmaterasuColors.accentAmber,
-                    fontSize: AmaterasuTextSize.label,
-                    fontWeight: FontWeight.w700,
+                if (named) ...[
+                  Text(
+                    AppLocalizations.of(context)!.mascotLabel,
+                    style: const TextStyle(
+                      color: AmaterasuColors.accentAmber,
+                      fontSize: AmaterasuTextSize.label,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(height: AmaterasuSpacing.xs),
+                  const SizedBox(height: AmaterasuSpacing.xs),
+                ],
                 Text(
                   text,
                   style: const TextStyle(

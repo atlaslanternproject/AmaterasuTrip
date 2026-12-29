@@ -18628,6 +18628,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get searchFilterAll;
+
+  /// No description provided for @tripHomeMemoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the diary again and open the trip albums.'**
+  String get tripHomeMemoriesHint;
+
+  /// No description provided for @tripHomeExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip PDF, to keep or to share.'**
+  String get tripHomeExportHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

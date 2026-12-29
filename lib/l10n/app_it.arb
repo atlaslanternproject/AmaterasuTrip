@@ -3328,5 +3328,7 @@
   "faqA10V2": "In Spese tocca \"Conti\": vedi chi deve a chi. Quando un rimborso è fatto, anche fuori dall'app, chi ha dato i soldi tocca \"Ho pagato\" e chi li ha ricevuti tocca \"Confermo\".",
   "faqA14V2": "In Impostazioni > Privacy e legale > Esportazione dei dati: ricevi un solo file con il tuo profilo e i dati dei tuoi viaggi.",
   "searchFilterSection": "Sezione",
-  "searchFilterAll": "Tutte"
+  "searchFilterAll": "Tutte",
+  "tripHomeMemoriesHint": "Rileggi il diario e apri gli album del viaggio.",
+  "tripHomeExportHint": "Il PDF del viaggio, da tenere o da condividere."
 }

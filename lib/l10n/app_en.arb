@@ -3517,5 +3517,7 @@
   "faqA10V2": "In Expenses tap \"Accounts\": you see who owes whom. When a refund is done, also outside the app, whoever gave the money taps \"I paid\" and whoever got it taps \"I confirm\".",
   "faqA14V2": "In Settings > Privacy and legal > Data export: you get one file with your profile and the data of your trips.",
   "searchFilterSection": "Section",
-  "searchFilterAll": "All"
+  "searchFilterAll": "All",
+  "tripHomeMemoriesHint": "Read the diary again and open the trip albums.",
+  "tripHomeExportHint": "The trip PDF, to keep or to share."
 }

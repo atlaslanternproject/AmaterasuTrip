@@ -44,7 +44,9 @@ class TripHomeBeforeTiles extends ConsumerWidget {
       t.extras.arrivalCity ?? t.to.name,
     ].whereType<String>().join(' → ');
     String leg(TripTransport t) => [
-      if (amaterasuPiccoliEnabled && cities(t).isNotEmpty)
+      if (amaterasuPuntiMinoriEnabled)
+        tripHomeLegName(t)
+      else if (amaterasuPiccoliEnabled && cities(t).isNotEmpty)
         cities(t)
       else if (t.route.isNotEmpty)
         t.route
