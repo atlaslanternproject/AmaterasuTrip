@@ -47,9 +47,18 @@ extension _TripSavedPlacesFilters on _TripSavedPlacesPageState {
   }
 
   /// Group titles when grouping by area or by day.
-  String Function(TripSavedPlace)? _groupOf(BuildContext context) {
+  String Function(TripSavedPlace)? _groupOf(
+    BuildContext context, [
+    List<TripSavedPlace> items = const [],
+  ]) {
     final l10n = AppLocalizations.of(context)!;
+    // Giro 20 (punto 45): one group for "Lisboa" and "Lisbona".
+    final group = amaterasuZoneGrouper([for (final p in items) p.area]);
     return switch (_sort) {
+      'area' when amaterasuDatiTestiEnabled =>
+        (p) =>
+            group(p.area, '${p.name} ${p.place.address ?? ''}') ??
+            l10n.savedPlaceNoArea,
       'area' => (p) => p.area ?? l10n.savedPlaceNoArea,
       'day' =>
         (p) => p.plannedDay == null

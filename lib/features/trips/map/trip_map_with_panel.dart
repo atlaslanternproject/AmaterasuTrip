@@ -44,6 +44,7 @@ class TripMapWithPanel extends StatelessWidget {
     final shown = selected ?? tripMapFirstPoint(points, DateTime.now());
     return AmaterasuInfoLayout(
       keyPrefix: 'map',
+      edgeGap: amaterasuDatiTestiEnabled,
       list: map,
       panel: shown == null
           ? null

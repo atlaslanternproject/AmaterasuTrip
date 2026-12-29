@@ -33,6 +33,16 @@ extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
     // Giro 16 (punto 2): the world as tall as the map, lower only when the
     // places need it (Italy and Japan on the phone); behind the world the
     // dark colour of web/index.html, never white.
+    // Giro 20 (punto 39): the view stays inside the world (Google keeps
+    // it there), so nothing white above or below it.
+    cameraTargetBounds: amaterasuDatiTestiEnabled
+        ? CameraTargetBounds(
+            LatLngBounds(
+              southwest: const LatLng(-85, -180),
+              northeast: const LatLng(85, 179.99),
+            ),
+          )
+        : CameraTargetBounds.unbounded,
     minMaxZoomPreference: MinMaxZoomPreference(
       tripMapMinZoom(
         [for (final p in widget.points) (p.latitude, p.longitude)],

@@ -21,7 +21,12 @@ class AmaterasuInfoLayout extends StatelessWidget {
     required this.keyPrefix,
     required this.list,
     required this.panel,
+    this.edgeGap = false,
   });
+
+  /// Giro 20 (punto 39): room between the panel and the window edge, for
+  /// a list that reaches the edge (the map).
+  final bool edgeGap;
 
   final String keyPrefix;
   final Widget list;
@@ -47,6 +52,7 @@ class AmaterasuInfoLayout extends StatelessWidget {
           Expanded(child: list),
           const SizedBox(width: AmaterasuSpacing.md),
           AmaterasuInfoPanel(key: Key('$keyPrefix-info-panel'), child: content),
+          if (edgeGap) const SizedBox(width: AmaterasuSpacing.md),
         ],
       ),
     );

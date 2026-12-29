@@ -9,6 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:amaterasutrip/core/format/amaterasu_display_name.dart';
+import 'package:amaterasutrip/core/widgets/layout/amaterasu_info_panel.dart';
+import 'package:amaterasutrip/core/widgets/navigation/amaterasu_nav_destinations.dart';
+import 'package:amaterasutrip/features/trips/map/trip_map_zoom.dart';
 import 'package:amaterasutrip/core/time_zones/amaterasu_country_zone.dart';
 import 'package:amaterasutrip/features/support/presentation/support_faq.dart';
 import 'package:amaterasutrip/features/trips/budget/presentation/budget_expense_filters.dart';
@@ -18,6 +21,7 @@ import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_day
 import 'package:amaterasutrip/features/trips/itinerary/models/trip_itinerary_item.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_line.dart';
 import 'package:amaterasutrip/features/trips/itinerary/presentation/trip_itinerary_tile.dart';
+import 'package:amaterasutrip/features/trips/models/trip_places.dart';
 import 'package:amaterasutrip/features/trips/notes/models/trip_note.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/view/trip_view_lines.dart';
 import 'package:amaterasutrip/features/trips/presentation/pages/workspace/more/checklists/widgets/trip_checklist_category.dart';
@@ -45,6 +49,38 @@ Widget _app(Widget child, {TripRole? role}) => ProviderScope(
 );
 
 void main() {
+  test('point 39: the map never goes below the world height', () {
+    // Italy and Japan on a 360 x 600 phone.
+    final zoom = tripMapMinZoom([(45.4, 12.3), (35.7, 139.7)], 360, 600);
+    expect(zoom, tripMapFillZoom(600));
+  });
+
+  testWidgets('point 39: the map panel keeps a margin on the right', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AmaterasuInfoLayout(
+            keyPrefix: 'map',
+            edgeGap: true,
+            list: const SizedBox.expand(),
+            panel: const Text('Museo'),
+          ),
+        ),
+      ),
+    );
+    final panel = tester.getRect(find.byKey(const Key('map-info-panel')));
+    expect(panel.right, lessThan(1280));
+  });
+
+  test('point 53: the first voice of the trip bar says "Viaggio"', () {
+    expect(amaterasuTripDestinations(_it).first.label, _it.tripSideBarTrip);
+  });
+
   testWidgets('point 40: the check-out day is not "Senza alloggio"', (
     tester,
   ) async {
@@ -126,6 +162,14 @@ void main() {
     expect(amaterasuShownName('LIS → VCE'), 'LIS → VCE');
     expect(amaterasuShownName('VCE'), 'VCE');
     expect(amaterasuShownName('HOTEL NIKKO HIMEJI'), 'Hotel Nikko Himeji');
+  });
+
+  test('point 45: "Lisboa" and "Lisbona" are one zone', () {
+    final group = amaterasuZoneGrouper(['Lisbona', 'Lisboa', null, 'Porto']);
+    expect(group('Lisboa', 'Time Out Market'), 'Lisbona');
+    expect(group(null, 'Rua Augusta 24, 1100 Lisboa'), 'Lisbona');
+    expect(group(null, 'Port wine bar'), isNull);
+    expect(group('Porto', ''), 'Porto');
   });
 
   test('point 46: local time also in countries with more zones', () {

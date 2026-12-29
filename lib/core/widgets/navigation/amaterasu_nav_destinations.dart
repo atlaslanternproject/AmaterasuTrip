@@ -58,7 +58,8 @@ List<AmaterasuNavDestination> amaterasuTripDestinations(
   AmaterasuNavDestination(
     icon: Icons.luggage_outlined,
     selectedIcon: Icons.luggage_rounded,
-    label: l10n.tripNavTrips,
+    // Giro 20 (punto 53): it opens this trip, as in the side bar.
+    label: amaterasuDatiTestiEnabled ? l10n.tripSideBarTrip : l10n.tripNavTrips,
   ),
   AmaterasuNavDestination(
     icon: Icons.map_outlined,
