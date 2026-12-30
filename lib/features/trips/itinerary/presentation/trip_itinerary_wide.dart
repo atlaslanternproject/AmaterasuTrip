@@ -6,9 +6,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
-import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
 import '../models/trip_itinerary_day_memory.dart';
 import '../models/trip_itinerary_item.dart';
+import 'trip_itinerary_day_map_box.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_day_map.dart';
 import 'trip_itinerary_day_view.dart';
@@ -137,11 +137,11 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
                         borderRadius: BorderRadius.circular(AmaterasuRadius.lg),
                         child: SizedBox(
                           width: AmaterasuLayout.infoPanelWidth,
-                          child: TripMapView(
-                            key: const Key('itinerary-wide-map'),
+                          child: TripItineraryDayMapBox(
+                            mapKey: const Key('itinerary-wide-map'),
                             tripId: tripId,
                             points: dayPoints,
-                            routes: tripMapRoutes(dayPoints),
+                            tripHasPoints: points.isNotEmpty,
                           ),
                         ),
                       ),
@@ -185,11 +185,11 @@ class _TripItineraryWideState extends State<TripItineraryWide> {
             if (withMap && !board)
               SizedBox(
                 width: 380,
-                child: TripMapView(
-                  key: const Key('itinerary-wide-map'),
+                child: TripItineraryDayMapBox(
+                  mapKey: const Key('itinerary-wide-map'),
                   tripId: tripId,
                   points: dayPoints,
-                  routes: tripMapRoutes(dayPoints),
+                  tripHasPoints: points.isNotEmpty,
                 ),
               ),
           ],

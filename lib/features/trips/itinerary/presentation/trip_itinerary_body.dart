@@ -8,16 +8,15 @@ import 'package:go_router/go_router.dart';
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 import 'package:amaterasutrip/core/widgets/common/amaterasu_loader.dart';
-import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
 import 'package:amaterasutrip/features/trips/sections/widgets/trip_section_empty.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
-import '../models/trip_itinerary_logic.dart';
 import 'trip_itinerary_day_content.dart';
 import 'trip_itinerary_day_map.dart';
 import 'trip_itinerary_day_view.dart';
 import 'trip_itinerary_line.dart';
+import 'trip_itinerary_pins.dart';
 import 'trip_itinerary_wide.dart';
 import 'trip_itinerary_timeline.dart';
 import 'trip_itinerary_view.dart';
@@ -79,20 +78,10 @@ class TripItineraryBody extends StatelessWidget {
         onAdd: onAdd,
       );
     }
-    // Pins in the one true order of each day, numbered like the cards; a
-    // stay has one pin (its first item), not one per item (1.105.0).
-    final stayPins = <String>{};
-    bool pinned(TripItineraryItem i) =>
-        (i.part != TripItineraryPart.checkIn &&
-            i.part != TripItineraryPart.checkOut) ||
-        stayPins.add('${i.section?.name}/${i.refId}');
-    final points = [
-      for (final d in days)
-        if (TripItineraryLogic.ofDay(shown, d) case final day
-            when day.isNotEmpty)
-          for (final (n, i) in tripItineraryNumbered(day).indexed)
-            if (pinned(i)) ?TripMapPoint.ofItem(i, number: n + 1),
-    ];
+    // Pins in the one true order of each day, numbered like the cards.
+    // 2.1.9: a stay has one pin per day (check-out day too), one in "Tutti".
+    final points = tripItineraryPins(shown, days);
+    final allPoints = tripItineraryPins(shown, days, perDay: false);
     // Blocco E (ItinComputer): su schermo largo l'elenco dei giorni a
     // sinistra e il giorno scelto a destra.
     final wide =
@@ -168,14 +157,15 @@ class TripItineraryBody extends StatelessWidget {
             TripItineraryDayMap(
               tripId: tripId,
               points: points,
+              allPoints: allPoints,
               all: all,
               days: days,
               units: actions.units,
             ),
           TripItineraryView.map => TripMapView(
             tripId: tripId,
-            points: points,
-            routes: tripMapRoutes(points),
+            points: allPoints,
+            routes: tripMapRoutes(allPoints),
           ),
         },
       ),
