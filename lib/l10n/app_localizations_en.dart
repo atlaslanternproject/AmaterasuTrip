@@ -10497,4 +10497,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripPrivacyExternalArchiveNoneK => 'No Drive folder is linked to this trip.';
+
+  @override
+  String get itineraryMapDayNone => 'No places on this day';
 }

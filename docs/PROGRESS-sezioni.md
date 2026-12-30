@@ -10,6 +10,12 @@ del 10/12/2026 (App Check, documenti, test guardiani, cache del sito,
 avviso di nuova versione, moduli comuni, mascotte Hikari dietro un
 interruttore spento).
 
+## Correzione urgente mappa = 2.1.9 (fix/2-1-9, 2.1.9+258)
+Esiste già? Sì: si corregge la causa comune (confini del mondo in trip_map_zoom.dart,
+simmetrici -179.99..179.99) e i segnaposto in un solo modulo (tripItineraryPins:
+per giorno, uno per alloggio in "Tutti"); TripItineraryDayMapBox per il giorno vuoto.
+Test: map/trip_map_world_bounds, itinerary/trip_itinerary_pins; collaudo_mappa.sh.
+
 ## Giro 20 (E) = 2.1.8, punti minori di VERIFICA-168 (fix/2-1-8, 2.1.8+257)
 Esiste già? Sì: cause comuni (AmaterasuPageFrame, AmaterasuDates.keepTogether,
 TripSectionList con shortCards, AmaterasuInfoActions con fold, AmaterasuChoiceTile

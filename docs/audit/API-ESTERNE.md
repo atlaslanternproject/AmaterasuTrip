@@ -163,6 +163,12 @@ possono cambiare: ricontrollare prima di ogni nuova funzione.
 - Fonti: [AviationStack prezzi](https://aviationstack.com/pricing),
   [changelog](https://docs.apilayer.com/changelog/docs/aviationstack).
 
+### Maps JavaScript API nel collaudo (2.1.9, solo dal computer di chi pubblica)
+- tool/collaudo_mappa.sh apre in Chrome senza finestra una pagina locale
+  (tool/collaudo/mappa_centro.html) che carica Maps JS SENZA chiave
+  (modalità sviluppo): tre caricamenti a collaudo, nessun costo, nessun
+  segreto. Gli utenti non la vedono e l'app non la chiama.
+
 ## Attribuzione delle foto di Google Places
 - I termini chiedono di mostrare l'attribuzione dell'autore di ogni
   foto che la fornisce (nome con link al profilo), vicino all'immagine.

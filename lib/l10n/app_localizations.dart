@@ -18724,6 +18724,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Drive folder is linked to this trip.'**
   String get tripPrivacyExternalArchiveNoneK;
+
+  /// No description provided for @itineraryMapDayNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No places on this day'**
+  String get itineraryMapDayNone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

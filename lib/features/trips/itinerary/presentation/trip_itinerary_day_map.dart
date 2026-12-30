@@ -9,11 +9,11 @@ import 'package:amaterasutrip/core/widgets/layout/amaterasu_horizontal_strip.dar
 import 'package:amaterasutrip/core/theme/amaterasu_colors.dart';
 import 'package:amaterasutrip/core/theme/amaterasu_spacing.dart';
 import 'package:amaterasutrip/features/trips/map/trip_map_point.dart';
-import 'package:amaterasutrip/features/trips/map/trip_map_view.dart';
 import 'package:amaterasutrip/features/trips/sections/editor/trip_section_chips.dart';
 import 'package:amaterasutrip/l10n/app_localizations.dart';
 import '../models/trip_itinerary_item.dart';
 import '../models/trip_itinerary_logic.dart';
+import 'trip_itinerary_day_map_box.dart';
 import 'trip_itinerary_line.dart';
 import 'trip_itinerary_timeline.dart';
 import 'trip_day_pills.dart';
@@ -43,6 +43,7 @@ class TripItineraryDayMap extends StatefulWidget {
     super.key,
     required this.tripId,
     required this.points,
+    this.allPoints,
     required this.all,
     required this.days,
     required this.units,
@@ -50,6 +51,9 @@ class TripItineraryDayMap extends StatefulWidget {
 
   final String tripId;
   final List<TripMapPoint> points;
+
+  /// 2.1.9: one pin per stay for "Tutti" (null: [points]).
+  final List<TripMapPoint>? allPoints;
   final List<TripItineraryItem> all;
   final List<DateTime> days;
   final String units;
@@ -71,7 +75,7 @@ class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
         ? null
         : widget.days[_day];
     final points = day == null
-        ? widget.points
+        ? widget.allPoints ?? widget.points
         : tripItineraryPointsOfDay(widget.points, day);
     final choices = TripSectionChoices<int>(
       keyPrefix: 'itinerary-map-day',
@@ -146,10 +150,10 @@ class _TripItineraryDayMapState extends State<TripItineraryDayMap> {
             ),
           ),
         Expanded(
-          child: TripMapView(
+          child: TripItineraryDayMapBox(
             tripId: widget.tripId,
             points: points,
-            routes: tripMapRoutes(points),
+            tripHasPoints: widget.points.isNotEmpty,
           ),
         ),
       ],

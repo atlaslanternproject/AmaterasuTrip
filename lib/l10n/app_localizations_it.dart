@@ -10515,4 +10515,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripPrivacyExternalArchiveNoneK => 'Nessuna cartella Drive è collegata a questo viaggio.';
+
+  @override
+  String get itineraryMapDayNone => 'Nessun luogo in questo giorno';
 }

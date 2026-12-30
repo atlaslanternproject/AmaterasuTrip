@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Collaudo 2.1.9: la mappa con i confini del mondo dell'app (west e east
+     dall'indirizzo) e il primo luogo al centro. Scrive nel titolo la
+     longitudine vera del centro letta da Google Maps (map.getCenter()).
+     Nessuna chiave: Maps JS in modalità sviluppo, nessun costo. -->
+<html><head><meta charset="utf-8"><title>attesa</title></head>
+<body style="margin:0"><div id="m" style="width:800px;height:600px"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const num = (k, d) => (q.has(k) ? Number(q.get(k)) : d);
+  function init() {
+    const center = { lat: num('lat', 38.72), lng: num('lng', -9.14) };
+    const map = new google.maps.Map(document.getElementById('m'), {
+      center, zoom: num('zoom', 12),
+      restriction: { latLngBounds: new google.maps.LatLngBounds(
+        { lat: -85, lng: num('west', -179.99) },
+        { lat: 85, lng: num('east', 179.99) }) },
+    });
+    const write = () => {
+      const c = map.getCenter();
+      document.title = 'lng=' + c.lng().toFixed(2) + ' lat=' + c.lat().toFixed(2);
+    };
+    google.maps.event.addListenerOnce(map, 'idle', write);
+    setTimeout(write, 4000);
+  }
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?callback=init"></script>
+</body></html>

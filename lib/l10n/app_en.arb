@@ -3534,5 +3534,6 @@
   "destinationPickerConfirmK": "Confirm",
   "tripSettingsPrivacyShortK": "Access, invite link, Drive folder",
   "tripPrivacyExternalArchiveK": "Drive folder",
-  "tripPrivacyExternalArchiveNoneK": "No Drive folder is linked to this trip."
+  "tripPrivacyExternalArchiveNoneK": "No Drive folder is linked to this trip.",
+  "itineraryMapDayNone": "No places on this day"
 }

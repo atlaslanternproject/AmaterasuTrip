@@ -6,6 +6,7 @@
 # si pubblica direttamente sul sito vero, quindi accetta anche
 # https://amaterasutrip.web.app. Correzione 2.1.1: anche i file che l'app
 # carica (200 e tipo giusto, mai la pagina HTML) e i link leggibili senza #.
+# 2.1.9: anche la mappa in Chrome senza finestra (tool/collaudo_mappa.sh).
 # Uso: bash tool/collaudo_anteprima.sh URL
 set -u
 url="${1:-}"
@@ -76,5 +77,8 @@ while IFS= read -r font; do
     check "font $font uguale alla build" '[[ "$online" == "$local_sum" ]]'
   fi
 done <<< "$fonts"
+
+# 2.1.9: la mappa in un browser vero punta sul luogo giusto.
+bash tool/collaudo_mappa.sh || fail=1
 
 if [[ $fail -eq 0 ]]; then echo "COLLAUDO OK"; else echo "COLLAUDO ROSSO"; exit 1; fi

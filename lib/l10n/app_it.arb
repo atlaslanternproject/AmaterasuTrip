@@ -3344,5 +3344,6 @@
   "destinationPickerConfirmK": "Conferma",
   "tripSettingsPrivacyShortK": "Accesso, link di invito, cartella Drive",
   "tripPrivacyExternalArchiveK": "Cartella Drive",
-  "tripPrivacyExternalArchiveNoneK": "Nessuna cartella Drive è collegata a questo viaggio."
+  "tripPrivacyExternalArchiveNoneK": "Nessuna cartella Drive è collegata a questo viaggio.",
+  "itineraryMapDayNone": "Nessun luogo in questo giorno"
 }
