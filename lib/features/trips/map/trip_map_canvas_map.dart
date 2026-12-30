@@ -38,8 +38,14 @@ extension _GoogleTripMapCanvasStateParts on _GoogleTripMapCanvasState {
     cameraTargetBounds: amaterasuDatiTestiEnabled
         ? CameraTargetBounds(
             LatLngBounds(
-              southwest: const LatLng(-85, -180),
-              northeast: const LatLng(85, 179.99),
+              southwest: LatLng(
+                tripMapWorldSouthWest.$1,
+                tripMapWorldSouthWest.$2,
+              ),
+              northeast: LatLng(
+                tripMapWorldNorthEast.$1,
+                tripMapWorldNorthEast.$2,
+              ),
             ),
           )
         : CameraTargetBounds.unbounded,

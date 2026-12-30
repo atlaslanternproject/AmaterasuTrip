@@ -7,6 +7,13 @@ import 'dart:math' as math;
 
 import 'package:amaterasutrip/core/config/amaterasu_flags.dart';
 
+/// The world the view stays in (giro 20, punto 39), as (lat, lng).
+/// 2.1.9: symmetric. With -180 to the west Google Maps JS moves the centre
+/// to longitude 180 (Lisbon black sea, Japan out of view); never 180 to
+/// the east either, LatLng turns it into -180.
+const tripMapWorldSouthWest = (-85.0, -179.99);
+const tripMapWorldNorthEast = (85.0, 179.99);
+
 /// Margin around the points when the map frames them (as in _fit).
 const double tripMapFitPadding = 60;
 
